@@ -87,6 +87,94 @@ pre{background:#f4f1e8;border:1px solid var(--line);border-radius:8px;padding:10
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.g2,.g2e{grid-template-columns:1fr}}
 @media(max-width:760px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}.nav{display:flex;overflow-x:auto;width:100%}.nav a{white-space:nowrap;flex:none}.side .src{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.heat{grid-template-columns:40px repeat(24,minmax(0,1fr));font-size:9px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mu);font-size:12.5px}}
+
+/* ===== v3 · modern classic ===== */
+:root{--shadow:0 1px 2px rgba(19,35,63,.05),0 10px 28px -16px rgba(19,35,63,.22);--r:14px}
+body{background:radial-gradient(1200px 500px at 90% -10%,#efe7d3 0,transparent 60%),var(--paper)}
+.card,.kpi{border-radius:var(--r);box-shadow:var(--shadow);border-color:#e8e2d3}
+.side{padding:22px 14px;gap:16px;background:linear-gradient(180deg,#152846 0%,#0f1d35 55%,#0b1629 100%)}
+.nav{gap:6px}
+.nav a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:11px;align-items:center;padding:8px 10px;border-radius:12px;min-height:54px;position:relative;transition:background .18s,color .18s}
+.nav .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);transition:background .18s}
+.nav .tx{display:grid;line-height:1.25;font-size:14.5px}
+.nav .tx small{font-weight:500;font-size:11.5px;color:#8fa0c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav a:hover .ic{background:rgba(231,207,147,.16)}
+.nav a.on{background:linear-gradient(90deg,rgba(231,207,147,.20),rgba(231,207,147,.03));box-shadow:inset 3px 0 0 var(--gold)}
+.nav a.on .ic{background:linear-gradient(145deg,#f3dfa9,#c99a3b);color:var(--navy);border-color:transparent;box-shadow:0 4px 14px -4px rgba(201,154,59,.7)}
+.nav a.on .tx small{color:var(--gold2)}
+.bd{font-style:normal;font-size:11.5px;font-weight:700;min-width:22px;height:22px;padding:0 7px;border-radius:99px;display:none;place-items:center}
+.bd.show{display:grid}.bd.red{background:#d9534f;color:#fff;box-shadow:0 0 0 3px rgba(217,83,79,.18)}.bd.green{background:rgba(95,211,154,.16);color:#7fe0ae}.bd.gold{background:rgba(231,207,147,.18);color:var(--gold2)}
+.nav a.adm{display:none}body.admin .nav a.adm{display:grid}
+.side .src{display:grid;gap:8px}
+.lo{justify-self:start;background:none;border:1px solid rgba(255,255,255,.14);color:#b9c5dc;border-radius:8px;padding:5px 10px;font-size:12.5px;cursor:pointer;min-height:32px}.lo:hover{color:#fff;border-color:var(--gold2)}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #e6dfcd;border-radius:99px;padding:6px 12px 6px 10px;font-size:13px;font-weight:600;color:var(--navy);box-shadow:var(--shadow)}
+.chip i{width:9px;height:9px;border-radius:50%;background:#2fb37a;box-shadow:0 0 0 0 rgba(47,179,122,.6);animation:pulse 2.2s infinite}
+.chip.stale i{background:#d9a23a;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,179,122,.55)}70%{box-shadow:0 0 0 9px rgba(47,179,122,0)}100%{box-shadow:0 0 0 0 rgba(47,179,122,0)}}
+.top{align-items:center;border-bottom:0;position:relative;padding-bottom:16px}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--navy),var(--gold) 55%,transparent)}
+.top .chip{margin-left:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;background:linear-gradient(125deg,#13233f 0%,#1d3a66 60%,#24497d 100%);color:#e9eef8;border-radius:18px;padding:22px 24px;margin-bottom:16px;box-shadow:0 18px 40px -22px rgba(19,35,63,.75);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(231,207,147,.22),transparent 70%)}
+.hero .eyebrow{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.hero .big{font-family:'Noto Serif Thai',serif;font-size:clamp(30px,4vw,46px);line-height:1.1;color:#fff;margin:6px 0 4px}
+.hero .big small{font-size:.45em;color:#c7d3ea;font-family:Sarabun;font-weight:600;margin-left:6px}
+.hero .say{font-size:15.5px;color:#d5def0}
+.hero .say b{color:#fff}
+.hero .tag{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.1)}
+.hero .tag.good{background:rgba(95,211,154,.16);color:#9ff0c4}.hero .tag.bad{background:rgba(255,120,110,.16);color:#ffb3ab}
+.hero .st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;position:relative}
+.hero .st h3{color:#fff;font-size:14.5px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.hero .st h3 span{font-family:Sarabun;font-weight:600;font-size:12.5px;color:var(--gold2)}
+.hero .ml{display:grid;gap:6px;max-height:156px;overflow:auto}
+.hero .ml a{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;color:#e3e9f5;text-decoration:none;font-size:13.5px;padding:4px 6px;border-radius:8px}
+.hero .ml a:hover{background:rgba(255,255,255,.07)}
+.hero .ml i{width:9px;height:9px;border-radius:50%}
+.hero .ml em{font-style:normal;color:#9fb0cf;font-size:12.5px;white-space:nowrap}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi{padding:16px 16px 14px 16px;display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;align-items:start}
+.kpi .ki{grid-row:span 3;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#eef4fb;color:var(--water)}
+.kpi .ki svg{width:21px;height:21px}
+.kpi.k2 .ki{background:#fbf1dc;color:var(--gold)}.kpi.k3 .ki{background:#e8f4ee;color:var(--ok)}.kpi.k4 .ki{background:#efeaf7;color:#6a4ea6}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mc{background:var(--card);border:1px solid #e8e2d3;border-radius:var(--r);box-shadow:var(--shadow);padding:16px;cursor:pointer;display:grid;gap:10px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.mc:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(19,35,63,.06),0 16px 34px -18px rgba(19,35,63,.35)}
+.mc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ok)}
+.mc.warn::before{background:var(--warn)}.mc.bad::before{background:var(--bad)}.mc.off::before{background:#a3abba}
+.mc .mh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mc .mh b{font-family:'Noto Serif Thai';font-size:17px;color:var(--navy)}
+.mc .mv{font-family:'Noto Serif Thai';font-size:28px;color:var(--navy);line-height:1}
+.mc .mv small{font-size:13px;color:var(--mu);font-family:Sarabun;font-weight:600}
+.mc .lbl{font-size:12px;color:var(--mu);font-weight:600;margin-top:2px}
+.mc .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mc .two div{background:#faf7ef;border-radius:10px;padding:8px 10px}
+.mc .two b{display:block;font-size:15px;color:var(--ink)}
+.mc .spark{width:100%;height:36px}
+.mc .meta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mu);align-items:center}
+.mc .meta span{display:inline-flex;align-items:center;gap:6px}
+.batt{width:26px;height:12px;border:1.5px solid #8b93a5;border-radius:3px;position:relative;display:inline-block}
+.batt::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;background:#8b93a5;border-radius:1px}
+.batt i{position:absolute;left:1px;top:1px;bottom:1px;border-radius:1px;background:var(--ok)}
+.bars{display:inline-flex;gap:2px;align-items:flex-end;height:12px}.bars i{width:3px;background:#d3d7e0;border-radius:1px}.bars i.on{background:var(--water)}
+.mc .foot{font-size:12px;color:var(--mu);border-top:1px dashed var(--line);padding-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #e6dfcd;border-radius:12px;padding:8px 12px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow)}
+.chips span b{font-family:'Noto Serif Thai';font-size:18px;color:var(--navy)}
+.chips span i{width:9px;height:9px;border-radius:50%}
+/* lock */
+.lock{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:radial-gradient(900px 500px at 80% 0%,rgba(231,207,147,.18),transparent 60%),linear-gradient(160deg,#13233f,#0b1629)}
+body.locked .lock{display:grid}body.locked .app{filter:blur(6px);pointer-events:none;user-select:none}
+.lockcard{width:min(420px,100%);background:var(--card);border-radius:20px;padding:28px 26px;display:grid;gap:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.logo.big{color:var(--navy)}.logo.big small{color:var(--gold)}
+.lockcard input[type=password]{width:100%}
+.lockcard .btn{min-height:46px;font-size:16px}
+.remember{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mu)}
+.lockerr{min-height:20px;font-size:13.5px;color:var(--bad);font-weight:600}
+.lockfoot{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--mu)}.lockfoot svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--gold)}
+.lockhome{font-size:13.5px;color:var(--water);text-decoration:none}
+@media(max-width:1100px){.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.nav a{grid-template-columns:30px auto auto;min-height:46px;padding:6px 8px}.nav .ic{width:30px;height:30px}.nav .tx small{display:none}.top .chip{margin-left:0}.side .src{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -96,18 +184,19 @@ pre{background:#f4f1e8;border:1px solid var(--line);border-radius:8px;padding:10
   <div class="logo"><i>C</i><div>CoreDash Water<small>SMCV4 · Clamp-on DCC</small></div></div>
   <div class="tools"><a class="home" id="homeBtn" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>หน้าหลัก</a><span class="lang" id="langSeg"><a href="?lang=th" data-l="th">TH</a><a href="?lang=en" data-l="en">EN</a></span></div>
   <nav class="nav" id="nav">
-   <a href="#overview" data-p="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>ภาพรวม</a>
-   <a href="#usage" data-p="usage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>ช่วงเวลาที่ใช้น้ำ</a>
-   <a href="#meters" data-p="meters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-3"/></svg>มิเตอร์</a>
-   <a href="#events" data-p="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>เหตุการณ์</a>
-   <a href="#data" data-p="data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg>แหล่งข้อมูล</a>
+   <a href="#overview" data-p="overview"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg></span><span class="tx">ภาพรวม<small id="cap-overview">สรุปภาพรวม</small></span><em class="bd" id="bd-overview"></em></a>
+   <a href="#usage" data-p="usage"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span class="tx">ช่วงเวลาที่ใช้น้ำ<small id="cap-usage">วัน · ชั่วโมง · กลางคืน</small></span><em class="bd" id="bd-usage"></em></a>
+   <a href="#meters" data-p="meters"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-3"/></svg></span><span class="tx">มิเตอร์<small id="cap-meters">สถานะรายเครื่อง</small></span><em class="bd" id="bd-meters"></em></a>
+   <a href="#events" data-p="events"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span><span class="tx">เหตุการณ์<small id="cap-events">แจ้งเตือนและประวัติ</small></span><em class="bd" id="bd-events"></em></a>
+   <a href="#data" data-p="data" class="adm"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg></span><span class="tx">ตั้งค่าแหล่งข้อมูล<small id="cap-data">สำหรับผู้ดูแลระบบ</small></span><em class="bd" id="bd-data"></em></a>
   </nav>
-  <div class="src" id="srcBox"></div>
+  <div class="src"><div id="srcBox"></div><button type="button" class="lo" id="logoutBtn">ออกจากระบบ</button></div>
  </aside>
 
  <main>
   <div class="top">
    <div><h1 id="title">ภาพรวมการใช้น้ำ</h1><p id="subtitle"></p></div>
+   <div class="chip" id="liveChip"></div>
    <div class="ctl">
     <select id="meterSel" aria-label="เลือกมิเตอร์"></select>
     <div class="seg" id="rangeSeg"><button data-d="7">7 วัน</button><button data-d="30" class="on">30 วัน</button></div>
@@ -116,6 +205,7 @@ pre{background:#f4f1e8;border:1px solid var(--line);border-radius:8px;padding:10
   <div class="banner" id="demoBanner">กำลังแสดง<b>ข้อมูลตัวอย่าง</b> (จำลองรูปแบบส่งทุก 15 นาที) · ไปที่ <a href="#data">แหล่งข้อมูล</a> เพื่อเชื่อม Gateway หรือวาง JSON จริงจาก MQTT</div>
 
   <section class="page" id="p-overview">
+   <div class="hero" id="hero"></div>
    <div class="kpis" id="kpis"></div>
    <div class="g2">
     <div class="card"><h2>ปริมาณน้ำรายวัน</h2><div class="sub" id="dailySub"></div><div class="fig"><canvas id="cDaily"></canvas></div></div>
@@ -136,22 +226,23 @@ pre{background:#f4f1e8;border:1px solid var(--line);border-radius:8px;padding:10
   </section>
 
   <section class="page" id="p-meters">
-   <div class="card"><h2>มิเตอร์ทั้งหมด</h2><div class="sub">คลิกแถวเพื่อดูมิเตอร์นั้นในหน้าภาพรวม · ออนไลน์ = รายงานภายใน 45 นาที</div>
-    <div class="scroll"><table class="stack" id="meterTable"></table></div></div>
+   <div class="sechead"><div><h2>มิเตอร์ทั้งหมด</h2><div class="sub">คลิกการ์ดเพื่อดูมิเตอร์นั้นในหน้าภาพรวม · ออนไลน์ = มีรายงานภายใน 3 ชั่วโมง (DCC ส่งข้อมูลเป็นชุดราวชั่วโมงละครั้ง)</div></div></div>
+   <div class="mgrid" id="meterGrid"></div>
   </section>
 
   <section class="page" id="p-events">
-   <div class="card" style="margin-bottom:14px"><h2>เหตุการณ์และแจ้งเตือน</h2><div class="sub">แม่เหล็ก · น้ำรั่ว · ท่อแตก · ไหลย้อน · แบตเตอรี่ต่ำ · ขาดการรายงาน</div>
+   <div class="chips" id="evChips"></div>
+   <div class="card" style="margin-bottom:14px"><h2>เหตุการณ์และแจ้งเตือน</h2><div class="sub">แม่เหล็ก · น้ำรั่ว · ท่อแตก · ไหลย้อน · แบตเตอรี่ต่ำ · ขาดการรายงานเกิน 3 ชั่วโมง</div>
     <div class="scroll"><table class="stack" id="eventTable"></table></div></div>
-   <div class="card"><h2>ข้อความล่าสุด</h2><div class="sub">ค่าที่อ่านได้ต่อรอบรายงาน (15 นาที)</div><div class="scroll"><table class="stack" id="rawTable"></table></div></div>
+   <div class="card"><h2>ข้อความล่าสุด</h2><div class="sub">ค่าที่อ่านได้ทุก 15 นาที (จาก topic data) และสถานะล่าสุด (shadow)</div><div class="scroll"><table class="stack" id="rawTable"></table></div></div>
   </section>
 
   <section class="page" id="p-data">
-   <div class="card" style="margin-bottom:14px"><h2>0 · รับสดจาก MQTT (WebSocket)</h2>
-    <div class="sub">เบราว์เซอร์ต่อ broker ผ่าน WebSocket แล้วรับข้อความ <code>drago/dcc/+/shadow/update</code> ทุกมิเตอร์ เลขมิเตอร์มาจาก V4MID ในข้อความเอง · ข้อมูลที่รับได้เก็บไว้ในเครื่องนี้ · รหัสผ่านไม่ถูกส่งไปที่อื่นนอกจาก broker</div>
+   <div class="card" style="margin-bottom:14px"><div class="banner" style="margin-bottom:12px">หน้านี้สำหรับผู้ดูแลระบบ · ข้อมูลหลักมาจากไฟล์ที่ GitHub Actions เก็บและ<b>เข้ารหัส</b>ไว้ทุกชั่วโมง ไม่ต้องตั้งค่าอะไรในหน้านี้</div><h2>0 · รับสดจาก MQTT (WebSocket)</h2>
+    <div class="sub">เบราว์เซอร์ต่อ broker ผ่าน WebSocket แล้วรับข้อความ <code>drago/dcc/+/shadow/update</code> และ <code>drago/dcc/+/data</code> ทุกมิเตอร์ เลขมิเตอร์มาจาก V4MID ในข้อความเอง · ข้อมูลที่รับได้เก็บไว้ในเครื่องนี้ · รหัสผ่านไม่ถูกส่งไปที่อื่นนอกจาก broker</div>
     <div class="form">
      <label class="field">ที่อยู่ WebSocket<input type="text" id="lvUrl" value="wss://mqtt-broker.dragodssplus.com:8084/mqtt"></label>
-     <label class="field">Topic<input type="text" id="lvTopic" value="drago/dcc/+/shadow/update"></label>
+     <label class="field">Topic<input type="text" id="lvTopic" value="drago/dcc/+/shadow/update,drago/dcc/+/data"></label>
      <label class="field">Username<input type="text" id="lvUser" value="drago" autocomplete="off"></label>
      <label class="field">Password<input type="password" id="lvPass" autocomplete="off"></label>
     </div>
@@ -186,6 +277,19 @@ pre{background:#f4f1e8;border:1px solid var(--line);border-radius:8px;padding:10
  </main>
 </div>
 
+<div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lockT">
+ <form class="lockcard" id="lockForm" autocomplete="off">
+  <div class="logo big"><i>C</i><div>CoreDash Water<small>SMCV4 · Clamp-on DCC</small></div></div>
+  <h2 id="lockT">ข้อมูลการใช้น้ำ</h2>
+  <p class="mu">กรุณาใส่รหัสผ่านเพื่อเปิดดูข้อมูล</p>
+  <label class="field">รหัสผ่าน<input type="password" id="lockPass" autocomplete="current-password" required></label>
+  <label class="remember"><input type="checkbox" id="lockRem" checked> จำรหัสในเครื่องนี้</label>
+  <button class="btn pri" id="lockBtn" type="submit">เข้าสู่ระบบ</button>
+  <div class="lockerr" id="lockErr" aria-live="polite"></div>
+  <p class="lockfoot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>ข้อมูลเข้ารหัส AES-256 · ผู้ที่ไม่มีรหัสเปิดอ่านไม่ได้ แม้จะเข้าถึงไฟล์ได้</p>
+  <a class="lockhome" id="lockHome" href="../">‹ กลับหน้าหลัก</a>
+ </form>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 {
@@ -193,10 +297,11 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('cdw.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cdw.'+k,JSON.stringify(v))}catch(e){}}};
 const S={days:30,meter:'ALL',src:'demo',price:store.get('price',10.5),unit:store.get('unit2',0.001),leakTh:store.get('leakTh',5),map:store.get('map',{}),meters:{},raw:[]};
-const H=36e5,D=864e5,Q=9e5;
+const H=36e5,D=864e5,Q=9e5,ONLINE_MS=3*36e5,GAP_MS=3*36e5; /* DCC ส่งเป็นชุดราวชั่วโมงละครั้ง */
 const fmt=(v,d=1)=>v==null||!isFinite(v)?'—':v.toLocaleString(LOC,{minimumFractionDigits:d,maximumFractionDigits:d});
 const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dlab=t=>new Date(t).toLocaleDateString(LOC,{day:'numeric',month:'short'});
+const ago=t=>{if(!t)return '—';const m=Math.round((Date.now()-t)/6e4);return m<1?'เมื่อสักครู่':m<60?m+' นาทีที่แล้ว':m<48*60?Math.round(m/60)+' ชม.ที่แล้ว':Math.round(m/1440)+' วันที่แล้ว';};
 const tlab=t=>new Date(t).toLocaleString(LOC,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 /* ---------- language TH / EN ---------- */
 const LANG=(()=>{let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q==='en'||q==='th'){store.set('lang',q);return q}return store.get('lang','th')==='en'?'en':'th'})();
@@ -209,6 +314,9 @@ const EN_RX=[
  [/คิดเป็น ([\d.,]+)% ของทั้งช่วง/g,'$1% of the period'],
  [/(\d+) วันล่าสุด · แท่งสีทอง = วันนี้ \(ยังไม่ครบวัน\) · รวม ([\d.,]+) ลบ\.ม\./g,'Last $1 days · gold bar = today (in progress) · total $2 m³'],
  [/(\d+) วันล่าสุด ไม่นับวันนี้/g,'last $1 days, excluding today'],
+ [/(\d+) นาทีที่แล้ว/g,'$1 min ago'],[/(\d+) ชม\.ที่แล้ว/g,'$1 h ago'],[/(\d+) วันที่แล้ว/g,'$1 days ago'],
+ [/ออนไลน์ (\d+)\/(\d+) เครื่อง/g,'$1/$2 online'],[/^(\d+) รายการยังไม่หาย$/g,'$1 still open'],[/ช่วงพีค (\d\d:\d\d) น\./g,'Peak $1'],
+ [/<b>น้อยกว่า<\/b>เมื่อวาน/g,'<b>less</b> than yesterday'],
  [/ได้ (\d+) จุด จาก (\d+) มิเตอร์/g,'Got $1 points from $2 meters'],[/เพิ่ม (\d+) ข้อความ Drago/g,'Added $1 Drago messages'],[/อ่านได้ (\d+) ข้อความ/g,'Read $1 messages'],[/ข้าม (\d+)/g,'skipped $1'],
  [/ล่าสุด มิเตอร์ (\S+) เมื่อ/g,'latest: meter $1 at'],
  [/(\d+) มิเตอร์/g,'$1 meters'],[/มิเตอร์ (\d+)/g,'Meter $1'],[/^มิเตอร์$/g,'Meters'],[/(\d+) ข้อความ/g,'$1 messages'],[/(\d+) จุด/g,'$1 points'],
@@ -249,7 +357,53 @@ const EN_TX={
  'ใส่ที่อยู่ API Key และเลขมิเตอร์':'Enter the address, API key and meter IDs','กำลังดึงข้อมูล…':'Fetching…','Gateway ตอบกลับแต่ยังไม่มีข้อมูล':'Gateway replied but has no data yet','เชื่อมไม่ได้':'Cannot connect','(ตรวจที่อยู่ API Key และ cors ใน config)':'(check the address, API key and cors in config)',
  'ยังไม่มีข้อมูล':'No data yet','วันนี้':'Today','เฉลี่ย':'Average','เช้า':'Morning','กลางวัน':'Day','เย็น':'Evening','กลางคืน':'Night',
  'บาท/ลบ.ม.':'THB/m³','ลิตร/ชม. (ต่ำสุด)':'L/h (minimum)','ลิตร/ชม.':'L/h','ลบ.ม.':'m³','ม³/ชม.':'m³/h','ม³':'m³','ลิตร':'L','ชม.':'h','นาที':'min',
- 'หน้าหลัก':'Home','ข้อมูลยังไม่พอวิเคราะห์':'Not enough data yet','ต้องมีรายงานอย่างน้อย 2 รอบต่อมิเตอร์ (ห่างกัน 15 นาที) กราฟและสรุปจะเริ่มขึ้นเอง':'At least 2 reports per meter (15 minutes apart) are needed; charts and insights will appear automatically','ยังไม่มีข้อมูลจริง':'No real data yet','ระบบเก็บข้อมูลจาก MQTT อัปเดตทุกชั่วโมง หรือไปที่':'The MQTT collector updates every hour, or go to','เพื่อเชื่อมสดหรือวางข้อความจาก MQTTX':'to connect live or paste messages from MQTTX','ข้อมูลจริง · อัปเดต':'Real data · updated','ใช้ข้อมูลจริง':'Use real data','ดูข้อมูลตัวอย่าง (จำลอง)':'View sample data (simulated)',
+ 'หน้าหลัก':'Home',
+ 'สรุปภาพรวม':'Summary',
+ 'วัน · ชั่วโมง · กลางคืน':'Day · hour · night',
+ 'สถานะรายเครื่อง':'Status per meter',
+ 'แจ้งเตือนและประวัติ':'Alerts & history',
+ 'ตั้งค่าแหล่งข้อมูล':'Data source settings',
+ 'สำหรับผู้ดูแลระบบ':'Administrators only',
+ 'ออกจากระบบ':'Sign out',
+ 'ม³ ใช้น้ำวันนี้':'m³ used today',
+ 'มากกว่า':'more',
+ 'น้อยกว่า':'less',
+ 'เมื่อวาน ณ เวลาเดียวกัน':'than yesterday at the same time',
+ 'ยังไม่มีข้อมูลเมื่อวานให้เทียบ':'No data from yesterday to compare yet',
+ 'ทุกมิเตอร์ทำงานปกติ':'All meters working normally',
+ 'สถานะมิเตอร์':'Meter status',
+ 'ใช้น้ำเดือนนี้':'Used this month',
+ 'ประมาณการทั้งเดือน':'Month forecast',
+ 'ถ้าใช้ในอัตราเดิม':'at the current rate',
+ 'ไม่มีรายการค้าง':'Nothing open',
+ 'ข้อมูลจริง':'Real data',
+ 'อัปเดต':'updated',
+ 'เมื่อสักครู่':'just now',
+ 'คลิกการ์ดเพื่อดูมิเตอร์นั้นในหน้าภาพรวม · ออนไลน์ = มีรายงานภายใน 3 ชั่วโมง (DCC ส่งข้อมูลเป็นชุดราวชั่วโมงละครั้ง)':'Click a card to open that meter in the overview · online = reported within 3 hours (the DCC uploads in batches about once an hour)',
+ 'ค่าสะสมล่าสุด':'Latest totalizer',
+ 'แบตเตอรี่มิเตอร์':'Meter battery',
+ 'ทั้งหมด':'All',
+ 'ยังไม่หาย':'Still open',
+ 'ขาดการรายงานเกิน 3 ชั่วโมง':'no report for over 3 hours',
+ 'ค่าที่อ่านได้ทุก 15 นาที (จาก topic data) และสถานะล่าสุด (shadow)':'15-minute readings (data topic) and latest status (shadow)',
+ 'ค่าละเอียดทุก 15 นาที':'15-minute resolution',
+ 'ข้อมูลการใช้น้ำ':'Water usage data',
+ 'กรุณาใส่รหัสผ่านเพื่อเปิดดูข้อมูล':'Enter the password to view the data',
+ 'รหัสผ่าน':'Password',
+ 'จำรหัสในเครื่องนี้':'Remember on this device',
+ 'เข้าสู่ระบบ':'Sign in',
+ 'ข้อมูลเข้ารหัส AES-256 · ผู้ที่ไม่มีรหัสเปิดอ่านไม่ได้ แม้จะเข้าถึงไฟล์ได้':'Data is AES-256 encrypted · without the password it cannot be read, even if the file is downloaded',
+ '‹ กลับหน้าหลัก':'‹ Back to home',
+ 'รหัสผ่านไม่ถูกต้อง หรือรหัสถูกเปลี่ยนแล้ว':'Wrong password, or the password has changed',
+ 'รหัสผ่านไม่ถูกต้อง':'Wrong password',
+ 'กำลังตรวจสอบ…':'Checking…',
+ 'หน้านี้สำหรับผู้ดูแลระบบ · ข้อมูลหลักมาจากไฟล์ที่ GitHub Actions เก็บและ':'Administrators only · the main data comes from the file GitHub Actions collects and ',
+ 'เข้ารหัส':'encrypts',
+ 'ไว้ทุกชั่วโมง ไม่ต้องตั้งค่าอะไรในหน้านี้':' every hour; nothing needs to be set here',
+ 'รายการต้องตรวจสอบ':'items need attention',
+ 'วันนี้':'Today',
+ 'DCC':'DCC',
+'ข้อมูลยังไม่พอวิเคราะห์':'Not enough data yet','ต้องมีรายงานอย่างน้อย 2 รอบต่อมิเตอร์ (ห่างกัน 15 นาที) กราฟและสรุปจะเริ่มขึ้นเอง':'At least 2 reports per meter (15 minutes apart) are needed; charts and insights will appear automatically','ยังไม่มีข้อมูลจริง':'No real data yet','ระบบเก็บข้อมูลจาก MQTT อัปเดตทุกชั่วโมง หรือไปที่':'The MQTT collector updates every hour, or go to','เพื่อเชื่อมสดหรือวางข้อความจาก MQTTX':'to connect live or paste messages from MQTTX','ข้อมูลจริง · อัปเดต':'Real data · updated','ใช้ข้อมูลจริง':'Use real data','ดูข้อมูลตัวอย่าง (จำลอง)':'View sample data (simulated)',
  'วางข้อความจาก MQTTX ได้ทั้งก้อน (topic drago/dcc/…/shadow/update) เช่น {"state":{"reported":{"V4MID":"69090014","V4Epoch":1795798140,"V4TotalVolume":10426,"V4Flowrate":0,"V4Vbat":3070,"DccTemp":30,"MODEM":{"RSSI":23}}}} · หรือไฟล์ Export จาก MQTTX (.json)':'Paste whole MQTTX messages (topic drago/dcc/…/shadow/update), e.g. {"state":{"reported":{"V4MID":"69090014","V4Epoch":1795798140,"V4TotalVolume":10426,"V4Flowrate":0,"V4Vbat":3070,"DccTemp":30,"MODEM":{"RSSI":23}}}} · or an MQTTX export file (.json)'
 };
 const EN_KEYS=Object.keys(EN_TX).sort((a,b)=>b.length-a.length);
@@ -263,7 +417,7 @@ function trChart(cfg){if(LANG!=='en')return cfg;const d=cfg.data||{};if(d.labels
  const wrap=o=>{if(!o||typeof o!=='object')return;for(const k in o){const v=o[k];if(typeof v==='function')o[k]=function(...a){return trAny(v.apply(this,a))};else if(typeof v==='string')o[k]=tr(v);else if(v&&typeof v==='object'&&!(v instanceof HTMLElement))wrap(v);}};wrap(cfg.options);return cfg;}
 if(LANG==='en'){document.documentElement.lang='en';new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode);if(m.type==='attributes')trNode(m.target);}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});trNode(document.body);}
 (()=>{const a=$('langSeg');if(!a)return;a.querySelectorAll('a').forEach(x=>{x.classList.toggle('on',x.dataset.l===LANG);x.onclick=e=>{e.preventDefault();store.set('lang',x.dataset.l);const u=new URL(location.href);u.searchParams.set('lang',x.dataset.l);location.href=u.toString();};});
- $('homeBtn').href=LANG==='en'?'../en.html':'../';})();
+ $('homeBtn').href=LANG==='en'?'../en.html':'../';$('lockHome').href=$('homeBtn').href;})();
 const WD=LANG==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
 
 /* ---------- field detection ---------- */
@@ -289,10 +443,21 @@ function unwrap(m){if(!m||typeof m!=='object')return m;let topic=m.topic;
   flow:noread||fl==null?null:fl/1000,battery:noread||bat==null?null:bat/1000,_noread:noread?1:undefined,dcc:r.DccUID,rssi:csq==null?null:(csq>=0&&csq<=31?2*csq-113:csq),temp:r.DccTemp,event:r.V4Event,
   dccbat:num(r.DccVbat)==null?null:r.DccVbat/1000,online:M.ONLINE,isp:M.ISP,alarm:al,_drago:1};}
 const BAT_LOW=3.0;
+/* drago/dcc/<id>/data: {"V4MID":"…","DccRssi":31,"DccVbat":100,"Values":["seq,YYYYMMDD,HH:MM,total,flow,vbat,code,forward,reverse",…]} → 1 แถวต่อ 15 นาที */
+function unwrapAll(m){if(!m||typeof m!=='object')return [m];let topic=m.topic,j=m;
+ if(typeof m.payload==='string'){try{j=JSON.parse(m.payload)}catch(e){return []}}else if(m.payload&&typeof m.payload==='object')j=m.payload;
+ if(j&&Array.isArray(j.Values)){const id=String(j.V4MID||(topic||'').split('/')[2]||j.DccUID||'SMCV4'),csq=num(j.DccRssi),dv=num(j.DccVbat),out=[];
+  for(const row of j.Values){const f=String(row).split(',').map(x=>x.trim());if(f.length<6||!/^\d{8}$/.test(f[1])||!/^\d{1,2}:\d{2}$/.test(f[2]))continue;
+   const ts=Date.parse(`${f[1].slice(0,4)}-${f[1].slice(4,6)}-${f[1].slice(6,8)}T${f[2].padStart(5,'0')}:00+07:00`);if(!isFinite(ts))continue;
+   const tot=num(f[3]),fl=num(f[4]),vb=num(f[5]),noread=!vb&&!tot,al={};if(noread)al.noread=true;else if(vb!=null&&vb/1000<BAT_LOW)al.lowBattery=true;
+   out.push({meterId:id,ts:ts/1000,total:tot,forward:num(f[7]),reverse:num(f[8]),flow:noread||fl==null?null:fl/1000,battery:noread||vb==null?null:vb/1000,code:num(f[6]),
+    rssi:csq==null?null:(csq>=0&&csq<=31?2*csq-113:csq),dccpct:dv!=null&&dv<=100?dv:null,dcc:j.DccUID,_noread:noread?1:undefined,alarm:al,_drago:1,src:'d'});}
+  return out;}
+ return [unwrap(topic?{topic,payload:j}:j)];}
 function ingest(msgs,src){const meters={};let bad=0;const u=src==='paste'||src==='live'?S.unit:1;
- msgs=msgs.flatMap(x=>x&&Array.isArray(x.messages)?x.messages.filter(y=>!y.out):[x]).map(unwrap);
+ msgs=msgs.flatMap(x=>x&&Array.isArray(x.messages)?x.messages.filter(y=>!y.out):[x]).flatMap(unwrapAll);
  for(const m of msgs){if(!m||typeof m!=='object'){bad++;continue}const t=parseTs(field(m,'ts')),tot=Number(field(m,'total'));if(!isFinite(t)||!isFinite(tot)){bad++;continue}
-  const id=String(field(m,'id')??'มิเตอร์');(meters[id]=meters[id]||[]).push({t,total:tot*u,reverse:num(field(m,'reverse'))*u,event:num(m.event),dccbat:num(m.dccbat),flow:num(field(m,'flow')),battery:num(field(m,'battery')),rssi:num(field(m,'rssi')),temp:num(field(m,'temp')),alarms:alarmsOf(field(m,'alarm')).map(s=>s.toLowerCase()),raw:m});}
+  const id=String(field(m,'id')??'มิเตอร์');(meters[id]=meters[id]||[]).push({t,total:tot*u,reverse:num(field(m,'reverse'))*u,event:num(m.event),code:num(m.code),dccbat:num(m.dccbat),dccpct:num(m.dccpct),dcc:m.dcc,flow:num(field(m,'flow')),battery:num(field(m,'battery')),rssi:num(field(m,'rssi')),temp:num(field(m,'temp')),alarms:alarmsOf(field(m,'alarm')).map(s=>s.toLowerCase()),raw:m});}
  for(const id in meters){const a=meters[id].sort((a,b)=>a.t-b.t),keep=[];let last=null;
   for(const r of a){if(r.raw&&r.raw._noread){if(last==null){continue}r.total=last;r.reverse=null;}else last=r.total;keep.push(r);}meters[id]=keep;if(!keep.length)delete meters[id];}
  return {meters,bad};}
@@ -314,8 +479,8 @@ function demo(){const now=Math.floor(Date.now()/Q)*Q,start=now-70*D,msgs=[];let 
 function series(id){return id==='ALL'?null:S.meters[id]}
 function intervals(id,from){ // liters per 15-min slot [{t,l}]
  const ids=id==='ALL'?Object.keys(S.meters):[id],out=[];
- for(const k of ids){const a=S.meters[k];for(let i=1;i<a.length;i++){if(a[i].t<from)continue;const dl=(a[i].total-a[i-1].total)*1000,dt=a[i].t-a[i-1].t;if(dl<0||dt<=0||dt>6*H||dl/(dt/H)>6250)continue;
-  const n=Math.max(1,Math.round(dt/Q));for(let j=0;j<n;j++)out.push({t:a[i].t-(n-1-j)*Q,l:dl/n,id:k});}}
+ for(const k of ids){const a=S.meters[k];for(let i=1;i<a.length;i++){if(a[i].t<from)continue;const dl=(a[i].total-a[i-1].total)*1000,dt=a[i].t-a[i-1].t;if(dl<0||dt<=0||dl/(dt/H)>6250)continue;
+  const n=dt>12*H?1:Math.max(1,Math.round(dt/Q)); /* ช่องว่าง ≤12 ชม. เฉลี่ยลงทุก 15 นาที · นานกว่านั้นนับรวมที่รอบถัดไป (ไม่ทิ้ง) */for(let j=0;j<n;j++)out.push({t:a[i].t-(n-1-j)*Q,l:dl/n,id:k});}}
  return out;}
 function daily(id,from,to){const m=new Map();for(let t=from;t<to;t+=D)m.set(dkey(t),0);for(const s of intervals(id,from-D))if(m.has(dkey(s.t-1)))m.set(dkey(s.t-1),m.get(dkey(s.t-1))+s.l);return m;}
 function compute(){const now=Date.now(),last=Math.max(0,...Object.values(S.meters).flatMap(a=>a.length?[a[a.length-1].t]:[]))||now;
@@ -335,10 +500,10 @@ function compute(){const now=Date.now(),last=Math.max(0,...Object.values(S.meter
  for(const k in nightBy)if(night.has(k))night.set(k,Math.min(...nightBy[k]));
  return {end,today0:+today0,from,dm,todayL,yest,avg,mThis,pSame,hour,heat,todayQ,avgQ,share,night,sl};}
 function meterStatus(id){const a=S.meters[id];if(!a||!a.length)return null;const L=a[a.length-1],now=Math.max(Date.now(),...Object.values(S.meters).map(x=>x[x.length-1].t));
- const online=now-L.t<45*60e3,act=L.alarms.filter(x=>x!=='lowbattery'||true);return {L,online,alarms:act};}
+ const online=now-L.t<ONLINE_MS,act=L.alarms.filter(x=>x!=='lowbattery'||true);return {L,online,alarms:act};}
 function events(){const ev=[];for(const id in S.meters){const a=S.meters[id];let open={};
  for(let i=0;i<a.length;i++){const r=a[i],set=new Set(r.alarms);
-  if(i&&r.t-a[i-1].t>75*60e3)ev.push({id,k:'offline',t0:a[i-1].t+Q,t1:r.t});
+  if(i&&r.t-a[i-1].t>GAP_MS)ev.push({id,k:'offline',t0:a[i-1].t+Q,t1:r.t});
   for(const k of set)if(!open[k])open[k]={id,k,t0:r.t,t1:null};
   for(const k in open)if(!set.has(k)){open[k].t1=r.t;ev.push(open[k]);delete open[k];}}
  for(const k in open)ev.push(open[k]);}
@@ -352,19 +517,36 @@ const base=(y)=>({responsive:true,maintainAspectRatio:false,animation:{duration:
 const MCOL=['#1f6fb2','#b8892b','#2f8a5b','#7a4fb0','#c0563c','#3b8c96'];
 function render(){
  const ids=Object.keys(S.meters);if(!ids.length){$('kpis').innerHTML='<div class="empty card" style="grid-column:1/-1">ยังไม่มีข้อมูลจริง · ระบบเก็บข้อมูลจาก MQTT อัปเดตทุกชั่วโมง หรือไปที่ <a href="#data">แหล่งข้อมูล</a> เพื่อเชื่อมสดหรือวางข้อความจาก MQTTX</div>';
-  $('demoBanner').style.display='none';$('subtitle').textContent='';$('srcBox').innerHTML='<span class="dot" style="background:#e7a093"></span><b>ยังไม่มีข้อมูลจริง</b>';return;}
+  $('demoBanner').style.display='none';$('subtitle').textContent='';$('hero').innerHTML='';$('liveChip').innerHTML='';$('srcBox').innerHTML='<span class="dot" style="background:#e7a093"></span><b>ยังไม่มีข้อมูลจริง</b>';return;}
  const sel=$('meterSel');sel.innerHTML=(ids.length>1?'<option value="ALL">ทุกมิเตอร์ ('+ids.length+')</option>':'')+ids.map(i=>`<option value="${esc(i)}">มิเตอร์ ${esc(i)}</option>`).join('');
  if(S.meter!=='ALL'&&!S.meters[S.meter])S.meter=ids.length>1?'ALL':ids[0];if(ids.length===1)S.meter=ids[0];sel.value=S.meter;
  const C=compute(),m3=l=>l/1000,chg=C.pSame>0?(C.mThis-C.pSame)/C.pSame*100:null;
  const st=ids.map(meterStatus),on=st.filter(s=>s&&s.online).length,alarmsOpen=st.reduce((a,s)=>a+(s?s.alarms.length:0),0)+(ids.length-on);
- $('subtitle').textContent=(S.meter==='ALL'?'ทุกมิเตอร์':'มิเตอร์ '+S.meter)+' · ข้อมูลล่าสุด '+tlab(Math.max(...st.map(s=>s?s.L.t:0)))+' · รายงานทุก 15 นาที';
+ $('subtitle').textContent=(S.meter==='ALL'?'ทุกมิเตอร์':'มิเตอร์ '+S.meter)+' · ข้อมูลล่าสุด '+tlab(Math.max(...st.map(s=>s?s.L.t:0)))+' · ค่าละเอียดทุก 15 นาที';
+ const dIn=new Date(C.end),dim=new Date(dIn.getFullYear(),dIn.getMonth()+1,0).getDate(),elapsed=Math.max(1/24,(C.end-new Date(dIn.getFullYear(),dIn.getMonth(),1))/D),fc=m3(C.mThis)/elapsed*dim;
+ const diff=C.yest?(C.todayL-C.yest)/C.yest*100:null,lastT=Math.max(...st.map(s=>s?s.L.t:0));
+ const say=C.yest?(C.todayL<=C.yest?`<b>น้อยกว่า</b>เมื่อวาน ณ เวลาเดียวกัน ${fmt(Math.abs(diff),0)}% (${fmt(Math.abs(C.todayL-C.yest),0)} ลิตร)`:`<b>มากกว่า</b>เมื่อวาน ณ เวลาเดียวกัน ${fmt(Math.abs(diff),0)}% (${fmt(Math.abs(C.todayL-C.yest),0)} ลิตร)`):'ยังไม่มีข้อมูลเมื่อวานให้เทียบ';
+ const nAl=alarmsOpen,stTag=nAl?`<span class="tag bad">⚠ ${nAl} รายการต้องตรวจสอบ</span>`:'<span class="tag good">✓ ทุกมิเตอร์ทำงานปกติ</span>';
+ const mlist=ids.map((id,i)=>{const s0=st[i],cls=!s0.online?'#a3abba':s0.alarms.some(a=>SEV[a]==='bad')?'#ff7b72':s0.alarms.length?'#f0b45a':'#5fd39a';return `<a href="#meters" data-id="${esc(id)}"><i style="background:${cls}"></i><span>มิเตอร์ ${esc(id)}</span><em>${ago(s0.L.t)}</em></a>`;}).join('');
+ $('hero').innerHTML=`<div><div class="eyebrow">สรุปภาพรวม · ${new Date(C.end).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+  <div class="big">${fmt(m3(C.todayL),2)}<small>ม³ ใช้น้ำวันนี้</small></div><div class="say">${say}</div>${stTag}</div>
+  <div class="st"><h3>สถานะมิเตอร์<span>ออนไลน์ ${on}/${ids.length}</span></h3><div class="ml">${mlist}</div></div>`;
+ $('hero').querySelectorAll('.ml a').forEach(a=>a.onclick=e=>{e.preventDefault();S.meter=a.dataset.id;render();});
+ const I={drop:'<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>',baht:'<path d="M8 4v16M8 4h5a3.5 3.5 0 010 7H8h6a3.5 3.5 0 010 7H8M11 2v2M11 20v2"/>',avg:'<path d="M4 19h16M6 15l4-5 3 3 5-7"/>',fc:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>'};
  $('kpis').innerHTML=[
-  ['ใช้น้ำวันนี้',fmt(m3(C.todayL),2)+' ม³',`<em class="${C.todayL>C.yest?'up':'down'}">${C.yest?(C.todayL>=C.yest?'▲ ':'▼ ')+fmt(Math.abs(C.todayL-C.yest),0)+' ลิตร เทียบเมื่อวานเวลาเดียวกัน':'—'}</em>`],
-  ['ใช้น้ำเดือนนี้',fmt(m3(C.mThis),1)+' ม³',chg==null?'<em class="mu">ยังไม่มีเดือนก่อนให้เทียบ</em>':`<em class="${chg>0?'up':'down'}">${chg>0?'▲':'▼'} ${fmt(Math.abs(chg),0)}% เทียบช่วงเดียวกันเดือนก่อน</em>`],
-  ['ค่าน้ำโดยประมาณ (เดือนนี้)','฿'+fmt(m3(C.mThis)*S.price,0),`<em class="mu">${fmt(S.price,2)} บาท/ลบ.ม.</em>`],
-  ['เฉลี่ยต่อวัน',fmt(m3(C.avg),2)+' ม³',`<em class="mu">${S.days} วันล่าสุด ไม่นับวันนี้</em>`],
-  ['มิเตอร์ออนไลน์',on+' / '+ids.length,alarmsOpen?`<em class="up">⚠ ${alarmsOpen} รายการต้องตรวจสอบ</em>`:'<em class="down">ปกติทุกเครื่อง</em>']
- ].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b>${k[2]}</div>`).join('');
+  ['k1',I.drop,'ใช้น้ำเดือนนี้',fmt(m3(C.mThis),1)+' ม³',chg==null?'<em class="mu">ยังไม่มีเดือนก่อนให้เทียบ</em>':`<em class="${chg>0?'up':'down'}">${chg>0?'▲':'▼'} ${fmt(Math.abs(chg),0)}% เทียบช่วงเดียวกันเดือนก่อน</em>`],
+  ['k2',I.baht,'ค่าน้ำโดยประมาณ (เดือนนี้)','฿'+fmt(m3(C.mThis)*S.price,0),`<em class="mu">${fmt(S.price,2)} บาท/ลบ.ม.</em>`],
+  ['k3',I.avg,'เฉลี่ยต่อวัน',fmt(m3(C.avg),2)+' ม³',`<em class="mu">${S.days} วันล่าสุด ไม่นับวันนี้</em>`],
+  ['k4',I.fc,'ประมาณการทั้งเดือน',fmt(fc,1)+' ม³',`<em class="mu">≈ ฿${fmt(fc*S.price,0)} ถ้าใช้ในอัตราเดิม</em>`]
+ ].map(k=>`<div class="kpi ${k[0]}"><div class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${k[1]}</svg></div><span>${k[2]}</span><b>${k[3]}</b>${k[4]}</div>`).join('');
+ // nav captions + badges
+ const evOpen=events().filter(e=>!e.t1).length,pkH=C.hour.indexOf(Math.max(...C.hour));
+ const cap=(k,t)=>{const e=$('cap-'+k);if(e)e.textContent=t;},bd=(k,t,c)=>{const e=$('bd-'+k);if(!e)return;e.textContent=t||'';e.className='bd'+(t?' show '+c:'');};
+ cap('overview','วันนี้ '+fmt(m3(C.todayL),2)+' ม³');cap('usage',C.sl.length?'ช่วงพีค '+String(pkH).padStart(2,'0')+':00 น.':'วัน · ชั่วโมง · กลางคืน');
+ cap('meters','ออนไลน์ '+on+'/'+ids.length+' เครื่อง');bd('meters',String(ids.length),'gold');
+ cap('events',evOpen?evOpen+' รายการยังไม่หาย':'ไม่มีรายการค้าง');bd('events',evOpen?String(evOpen):'','red');
+ const fresh=Date.now()-(CLOUD.updated||lastT)<2*H;$('liveChip').className='chip'+(fresh?'':' stale');
+ $('liveChip').innerHTML=`<i></i>${S.src==='demo'?'ข้อมูลตัวอย่าง':'ข้อมูลจริง'} · อัปเดต ${ago(CLOUD.updated||lastT)}`;
  // daily bars (stacked per meter when ALL)
  const labels=[...C.dm.keys()].map(k=>dlab(Date.parse(k+'T12:00:00')));
  const showIds=S.meter==='ALL'?ids:[S.meter];
@@ -394,14 +576,23 @@ function render(){
  chart('cHour',{type:'bar',data:{labels:Array.from({length:24},(_,h)=>String(h).padStart(2,'0')),datasets:[{data:C.hour.map(v=>+(v/1000).toFixed(3)),backgroundColor:C.hour.map((v,h)=>h===pk?'#b8892b':'#1f6fb2'),borderRadius:3}]},options:base('ลบ.ม.')});
  const nk=[...C.night.keys()];
  chart('cNight',{type:'line',data:{labels:nk.map(k=>dlab(Date.parse(k+'T12:00'))),datasets:[{data:[...C.night.values()].map(v=>v==null?null:+v.toFixed(1)),borderColor:'#13233f',pointBackgroundColor:[...C.night.values()].map(v=>v>S.leakTh?'#b83a3a':'#2f8a5b'),pointRadius:4,spanGaps:true},{data:nk.map(()=>S.leakTh),borderColor:'#b83a3a',borderDash:[5,4],pointRadius:0,borderWidth:1.5}]},options:base('ลิตร/ชม. (ต่ำสุด)')});
- // meters table
- $('meterTable').innerHTML='<thead><tr><th>มิเตอร์</th><th>สถานะ</th><th class="n">ค่าสะสม (ม³)</th><th class="n">วันนี้ (ลิตร)</th><th>14 วัน</th><th class="n">แบตเตอรี่</th><th class="n">สัญญาณ</th><th>รายงานล่าสุด</th></tr></thead><tbody>'+ids.map((id,i)=>{const s=st[i],dm=daily(id,C.today0-13*D,C.today0+D),v=[...dm.values()],mxv=Math.max(1,...v);
-  const pill=!s.online?'<span class="pill off">ขาดการรายงาน</span>':s.alarms.length?s.alarms.map(a=>`<span class="pill ${SEV[a]||'warn'}">${esc(AL[a]||a)}</span>`).join(' '):'<span class="pill ok">ปกติ</span>';
-  const sp=v.map((x,j)=>`${(j/(v.length-1)*110).toFixed(1)},${(26-x/mxv*24).toFixed(1)}`).join(' ');
-  return `<tr class="click" data-id="${esc(id)}"><td data-l="มิเตอร์"><b>${esc(id)}</b></td><td data-l="สถานะ">${pill}</td><td class="n" data-l="ค่าสะสม">${fmt(s.L.total,3)}</td><td class="n" data-l="วันนี้">${fmt(v[v.length-1],0)}</td><td data-l="14 วัน"><svg class="spark" viewBox="0 0 110 28"><polyline points="${sp}" fill="none" stroke="${MCOL[i%6]}" stroke-width="2"/></svg></td><td class="n" data-l="แบตเตอรี่">${s.L.battery==null?'—':fmt(s.L.battery,2)+' V'}</td><td class="n" data-l="สัญญาณ">${s.L.rssi==null?'—':s.L.rssi+' dBm'}</td><td data-l="ล่าสุด">${tlab(s.L.t)}</td></tr>`;}).join('')+'</tbody>';
- document.querySelectorAll('#meterTable tr.click').forEach(r=>r.onclick=()=>{S.meter=r.dataset.id;location.hash='overview';render();});
+ // meter cards
+ $('meterGrid').innerHTML=ids.map((id,i)=>{const s0=st[i],L=s0.L,dm=daily(id,C.today0-13*D,C.today0+D),v=[...dm.values()],mxv=Math.max(1,...v);
+  const cls=!s0.online?'off':s0.alarms.some(a=>SEV[a]==='bad')?'bad':s0.alarms.length?'warn':'';
+  const pill=!s0.online?'<span class="pill off">ขาดการรายงาน</span>':s0.alarms.length?s0.alarms.map(a=>`<span class="pill ${SEV[a]||'warn'}">${esc(AL[a]||a)}</span>`).join(' '):'<span class="pill ok">ปกติ</span>';
+  const pts=v.map((x,j)=>`${(j/(v.length-1)*240).toFixed(1)},${(34-x/mxv*30).toFixed(1)}`).join(' ');
+  const bp=L.battery==null?null:Math.max(.08,Math.min(1,(L.battery-2.7)/(3.1-2.7))),bars=L.rssi==null?0:L.rssi>-70?4:L.rssi>-85?3:L.rssi>-100?2:1;
+  return `<div class="mc ${cls}" data-id="${esc(id)}" tabindex="0"><div class="mh"><b>${esc(id)}</b>${pill}</div>
+   <div><div class="mv">${fmt(L.total,3)} <small>ม³</small></div><div class="lbl">ค่าสะสมล่าสุด</div></div>
+   <div class="two"><div><span class="lbl">วันนี้</span><b>${fmt(v[v.length-1],0)} ลิตร</b></div><div><span class="lbl">14 วัน</span><b>${fmt(v.reduce((a,b)=>a+b,0)/1000,2)} ม³</b></div></div>
+   <svg class="spark" viewBox="0 0 240 36" preserveAspectRatio="none"><polyline points="0,36 ${pts} 240,36" fill="${MCOL[i%6]}22" stroke="none"/><polyline points="${pts}" fill="none" stroke="${MCOL[i%6]}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+   <div class="meta"><span title="แบตเตอรี่มิเตอร์"><span class="batt"><i style="width:${bp==null?0:Math.round(bp*22)}px;background:${L.battery!=null&&L.battery<BAT_LOW?'var(--bad)':'var(--ok)'}"></i></span>${L.battery==null?'—':fmt(L.battery,2)+' V'}</span>
+    <span title="สัญญาณ"><span class="bars">${[1,2,3,4].map(k=>`<i class="${k<=bars?'on':''}" style="height:${k*3}px"></i>`).join('')}</span>${L.rssi==null?'—':L.rssi+' dBm'}</span></div>
+   <div class="foot">รายงานล่าสุด ${ago(L.t)} · ${tlab(L.t)}${L.dcc?' · DCC …'+esc(String(L.dcc).slice(-6)):''}</div></div>`;}).join('');
+ $('meterGrid').querySelectorAll('.mc').forEach(c=>{const go=()=>{S.meter=c.dataset.id;location.hash='overview';render();};c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go();};});
  // events
- const ev=events();
+ const ev=events(),cnt={};for(const e of ev)cnt[e.k]=(cnt[e.k]||0)+1;
+ $('evChips').innerHTML=[['ทั้งหมด',ev.length,'#13233f'],['ยังไม่หาย',ev.filter(e=>!e.t1).length,'#b83a3a'],...Object.entries(cnt).map(([k,n])=>[k==='offline'?'ขาดการรายงาน':AL[k]||k,n,{bad:'#b83a3a',warn:'#c27c12',off:'#8b93a5'}[SEV[k]]||'#c27c12'])].map(c=>`<span><i style="background:${c[2]}"></i>${c[0]}<b>${c[1]}</b></span>`).join('');
  $('eventTable').innerHTML=ev.length?'<thead><tr><th>เหตุการณ์</th><th>มิเตอร์</th><th>เริ่ม</th><th>สิ้นสุด</th><th class="n">นาน</th></tr></thead><tbody>'+ev.slice(0,200).map(e=>{const dur=((e.t1||C.end)-e.t0)/H;return `<tr><td data-l="เหตุการณ์"><span class="pill ${SEV[e.k]||'warn'}">${esc(e.k==='offline'?'ขาดการรายงาน':AL[e.k]||e.k)}</span>${e.t1?'':' <b style="color:var(--bad)">ยังไม่หาย</b>'}</td><td data-l="มิเตอร์">${esc(e.id)}</td><td data-l="เริ่ม">${tlab(e.t0)}</td><td data-l="สิ้นสุด">${e.t1?tlab(e.t1):'—'}</td><td class="n" data-l="นาน">${dur<1?fmt(dur*60,0)+' นาที':fmt(dur,1)+' ชม.'}</td></tr>`}).join('')+'</tbody>':'<tbody><tr><td class="empty">ไม่มีเหตุการณ์ผิดปกติ</td></tr></tbody>';
  const rows=(S.meter==='ALL'?ids:[S.meter]).flatMap(id=>S.meters[id].slice(-40)).sort((a,b)=>b.t-a.t).slice(0,24);
  $('rawTable').innerHTML='<thead><tr><th>เวลา</th><th>มิเตอร์</th><th class="n">ค่าสะสม (ม³)</th><th class="n">ไหล (ม³/ชม.)</th><th class="n">แบต</th><th class="n">สัญญาณ</th><th class="n">อุณหภูมิ</th><th class="n">Event</th><th>สถานะ</th></tr></thead><tbody>'+rows.map(r=>`<tr><td data-l="เวลา">${tlab(r.t)}</td><td data-l="มิเตอร์">${esc(field(r.raw,'id')??'')}</td><td class="n" data-l="ค่าสะสม">${fmt(r.total,3)}</td><td class="n" data-l="ไหล">${fmt(r.flow,3)}</td><td class="n" data-l="แบต">${r.battery==null?'—':fmt(r.battery,2)}</td><td class="n" data-l="สัญญาณ">${r.rssi??'—'}</td><td class="n" data-l="อุณหภูมิ">${r.temp==null?'—':fmt(r.temp,1)+'°'}</td><td class="n" data-l="Event">${r.event??'—'}</td><td data-l="สถานะ">${r.alarms.length?r.alarms.map(a=>`<span class="pill ${SEV[a]||'warn'}">${esc(AL[a]||a)}</span>`).join(' '):'<span class="pill ok">ปกติ</span>'}</td></tr>`).join('')+'</tbody>';
@@ -427,7 +618,7 @@ function parseText(txt){txt=txt.trim();if(!txt)return[];try{const j=JSON.parse(t
   if(c==='"'&&d>0)q=true;else if(c==='{'){if(d++===0)st=i}else if(c==='}'&&d>0&&--d===0){try{out.push(JSON.parse(txt.slice(st,i+1)))}catch(e){}}}
  return out;}
 function load(msgs,src){const r=ingest(msgs,src);if(!Object.keys(r.meters).length)return r;S.raw=msgs;S.meters=r.meters;S.src=src;S.meter=Object.keys(r.meters).length>1?'ALL':Object.keys(r.meters)[0];render();return r;}
-$('pasteGo').onclick=()=>{const m=parseText($('paste').value),dr=m.flatMap(x=>x&&Array.isArray(x.messages)?x.messages.filter(y=>!y.out):[x]).map(unwrap).filter(x=>x&&x._drago);if(dr.length){liveAdd(dr);const r=load(realMsgs(),'live');$('pasteMsg').textContent=`เพิ่ม ${dr.length} ข้อความ Drago · รวมในเครื่อง ${LV.msgs.length} ข้อความ · ${Object.keys(r.meters).length} มิเตอร์`;location.hash='overview';return;}const r=load(m,'paste');$('pasteMsg').textContent=Object.keys(r.meters).length?`อ่านได้ ${m.length-r.bad} ข้อความ · ${Object.keys(r.meters).length} มิเตอร์${r.bad?' · ข้าม '+r.bad:''}`:'อ่านไม่ได้: ไม่พบฟิลด์เวลาหรือค่าสะสม ลองกำหนดชื่อฟิลด์ด้านล่าง';};
+$('pasteGo').onclick=()=>{const m=parseText($('paste').value),dr=m.flatMap(x=>x&&Array.isArray(x.messages)?x.messages.filter(y=>!y.out):[x]).flatMap(unwrapAll).filter(x=>x&&x._drago);if(dr.length){liveAdd(dr);const r=load(realMsgs(),'live');$('pasteMsg').textContent=`เพิ่ม ${dr.length} ข้อความ Drago · รวมในเครื่อง ${LV.msgs.length} ข้อความ · ${Object.keys(r.meters).length} มิเตอร์`;location.hash='overview';return;}const r=load(m,'paste');$('pasteMsg').textContent=Object.keys(r.meters).length?`อ่านได้ ${m.length-r.bad} ข้อความ · ${Object.keys(r.meters).length} มิเตอร์${r.bad?' · ข้าม '+r.bad:''}`:'อ่านไม่ได้: ไม่พบฟิลด์เวลาหรือค่าสะสม ลองกำหนดชื่อฟิลด์ด้านล่าง';};
 $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('paste').value=(await f.text()).slice(0,2e6);$('pasteGo').click();};
 $('demoGo').onclick=()=>{load(demo(),'demo');location.hash='overview';};
 $('gwUrl').value=store.get('gwUrl','');$('gwMeters').value=store.get('gwMeters','69090013,69090014');
@@ -449,15 +640,15 @@ function liveAdd(list){const seen=new Set(LV.msgs.map(m=>m.meterId+'|'+m.ts));le
 function lvMsg(t){$('lvMsg').innerHTML=t;}
 function lvIds(){return [...new Set(LV.msgs.map(m=>m.meterId))];}
 function loadMqttLib(){return window.mqtt?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mqtt@5.16.1/dist/mqtt.min.js';s.onload=ok;s.onerror=()=>no(new Error('โหลดไลบรารี MQTT ไม่ได้'));document.head.appendChild(s);});}
-async function liveConnect(){const url=$('lvUrl').value.trim(),topic=$('lvTopic').value.trim()||'drago/dcc/+/shadow/update',user=$('lvUser').value.trim(),pass=$('lvPass').value;
+async function liveConnect(){const url=$('lvUrl').value.trim(),topic=$('lvTopic').value.trim()||'drago/dcc/+/shadow/update,drago/dcc/+/data',user=$('lvUser').value.trim(),pass=$('lvPass').value;
  store.set('lv',{url,topic,user,remember:$('lvRemember').checked});if($('lvRemember').checked)store.set('lvp',pass);else store.set('lvp','');
  if(location.protocol==='https:'&&/^ws:/i.test(url)){lvMsg('หน้านี้เป็น https ต้องใช้ <b>wss://</b> (WebSocket แบบเข้ารหัส) เท่านั้น');return;}
  liveStop();lvMsg('กำลังเชื่อมต่อ…');try{await loadMqttLib();}catch(e){lvMsg(e.message);return;}
  const c=LV.client=mqtt.connect(url,{username:user,password:pass,clientId:'coredash-web-'+Math.random().toString(16).slice(2,8),reconnectPeriod:5000,connectTimeout:8000,protocolVersion:4});
- c.on('connect',()=>{LV.state='ออนไลน์';c.subscribe(topic,{qos:0},(err,g)=>{if(err||(g&&g[0]&&g[0].qos===128)){lvMsg('เชื่อมต่อได้ แต่ broker ไม่ให้ subscribe <code>'+esc(topic)+'</code>');return;}
+ c.on('connect',()=>{LV.state='ออนไลน์';c.subscribe(topic.split(',').map(x=>x.trim()).filter(Boolean),{qos:0},(err,g)=>{if(err||(g||[]).some(x=>x.qos===128)){lvMsg('เชื่อมต่อได้ แต่ broker ไม่ให้ subscribe <code>'+esc(topic)+'</code>');return;}
   lvMsg(`<b style="color:#2e7d4f">● ออนไลน์</b> · รอข้อความ <code>${esc(topic)}</code> (ทุก 15 นาที) · ในเครื่อง ${LV.msgs.length} ข้อความ · มิเตอร์ ${esc(lvIds().join(', ')||'—')}`);});if(S.src==='live')render();});
- c.on('message',(tp,pl)=>{let j;try{j=JSON.parse(pl.toString())}catch(e){return}const m=unwrap({topic:tp,payload:j});if(!m||!m._drago)return;
-  if(liveAdd([m])){lvMsg(`<b style="color:#2e7d4f">● ออนไลน์</b> · ล่าสุด มิเตอร์ ${esc(m.meterId)} เมื่อ ${tlab(parseTs(m.ts))} · ในเครื่อง ${LV.msgs.length} ข้อความ · มิเตอร์ ${esc(lvIds().join(', '))}`);
+ c.on('message',(tp,pl)=>{let j;try{j=JSON.parse(pl.toString())}catch(e){return}const ms=unwrapAll({topic:tp,payload:j}).filter(x=>x&&x._drago);if(!ms.length)return;const m=ms[ms.length-1];
+  if(liveAdd(ms)){lvMsg(`<b style="color:#2e7d4f">● ออนไลน์</b> · ล่าสุด มิเตอร์ ${esc(m.meterId)} เมื่อ ${tlab(parseTs(m.ts))} · ในเครื่อง ${LV.msgs.length} ข้อความ · มิเตอร์ ${esc(lvIds().join(', '))}`);
    clearTimeout(LV.t);LV.t=setTimeout(()=>{if(S.src!=='gateway'&&S.src!=='paste')load(realMsgs(),'live');},300);}});
  c.on('error',e=>{LV.state='ผิดพลาด';lvMsg('เชื่อมต่อไม่ได้: '+esc(e.message||e)+' · ตรวจที่อยู่ WebSocket (port/path) และรหัสผ่าน');});
  c.on('offline',()=>{LV.state='ออฟไลน์';if(!/ผิดพลาด|ไม่ได้/.test($('lvMsg').textContent))lvMsg('ขาดการเชื่อมต่อ · กำลังลองใหม่ทุก 5 วินาที (ถ้าไม่หาย broker อาจไม่เปิด WebSocket ที่ที่อยู่นี้)');});}
@@ -467,11 +658,30 @@ $('lvPass').value=store.get('lvp','')||'';
 $('lvGo').onclick=liveConnect;$('lvStop').onclick=()=>{liveStop();lvMsg('หยุดแล้ว');render();};
 $('lvClear').onclick=()=>{LV.msgs=[];store.set('live',[]);lvMsg('ล้างข้อมูลในเครื่องแล้ว');const all=realMsgs();if(all.length)load(all,'live');else showNone();};
 /* ---------- real data: water/data/latest.json (เก็บโดย GitHub Actions ทุกชั่วโมง) + ข้อมูลสดในเครื่อง ---------- */
-const CLOUD={msgs:[],updated:null};
+const CLOUD={msgs:[],updated:null,enc:false};
 function realMsgs(){const m=new Map();for(const x of CLOUD.msgs.concat(LV.msgs))m.set(x.meterId+'|'+parseTs(x.ts),x);return [...m.values()];}
-async function loadCloud(first){try{const r=await fetch('data/latest.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);const j=await r.json();CLOUD.updated=Date.parse(j.updated)||null;
-  CLOUD.msgs=(j.records||[]).map(x=>Object.assign({},x,{_drago:1,alarm:{noread:!!x._noread,lowBattery:!x._noread&&x.battery!=null&&x.battery<BAT_LOW,reverse:x.flow!=null&&x.flow<0}}));}catch(e){}
+/* ไฟล์ข้อมูลถูกเข้ารหัส (latest.enc.json · AES-256-GCM + PBKDF2-SHA256) ต้องใส่รหัสก่อนดู */
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function decryptBlob(e,pass){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(e.salt),iterations:e.iter||600000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv)},key,b64(e.ct))));}
+const KEYSTORE={get(){try{return sessionStorage.getItem('cdw.k')||store.get('k','')}catch(e){return store.get('k','')}},set(v,rem){try{sessionStorage.setItem('cdw.k',v)}catch(e){}store.set('k',rem?v:'');},clear(){try{sessionStorage.removeItem('cdw.k')}catch(e){}store.set('k','');}};
+async function getJSON(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json();}
+async function loadCloud(first){let j=null;
+ try{const e=await getJSON('data/latest.enc.json');CLOUD.enc=true;const k=KEYSTORE.get();if(!k){showLock();return;}
+  try{j=await decryptBlob(e,k);hideLock();}catch(err){KEYSTORE.clear();showLock('รหัสผ่านไม่ถูกต้อง หรือรหัสถูกเปลี่ยนแล้ว');return;}}
+ catch(e){CLOUD.enc=false;try{j=await getJSON('data/latest.json');}catch(e2){}}
+ $('logoutBtn').style.display=CLOUD.enc?'':'none';
+ if(j){CLOUD.updated=Date.parse(j.updated)||null;
+  CLOUD.msgs=(j.records||[]).map(x=>Object.assign({},x,{_drago:1,alarm:{noread:!!x._noread,lowBattery:!x._noread&&x.battery!=null&&x.battery<BAT_LOW,reverse:x.flow!=null&&x.flow<0}}));}
  if(first||S.src==='live'||S.src==='none'){const all=realMsgs();if(all.length)load(all,'live');else showNone();}}
+function showLock(msg){document.body.classList.add('locked');$('lockErr').textContent=msg?tr(msg):'';setTimeout(()=>$('lockPass').focus(),50);}
+function hideLock(){document.body.classList.remove('locked');}
+$('lockForm').onsubmit=async e=>{e.preventDefault();const v=$('lockPass').value;if(!v)return;$('lockBtn').disabled=true;$('lockErr').textContent=tr('กำลังตรวจสอบ…');
+ try{const enc=await getJSON('data/latest.enc.json');await decryptBlob(enc,v);KEYSTORE.set(v,$('lockRem').checked);$('lockPass').value='';await loadCloud(true);}
+ catch(err){$('lockErr').textContent=tr('รหัสผ่านไม่ถูกต้อง');}finally{$('lockBtn').disabled=false;}};
+(()=>{let a=null;try{a=new URLSearchParams(location.search).get('admin')}catch(e){}if(a==='1')store.set('admin',true);if(a==='0')store.set('admin',false);document.body.classList.toggle('admin',!!store.get('admin',false));})();
+$('logoutBtn').onclick=()=>{KEYSTORE.clear();location.reload();};
 function showNone(){S.src='none';S.meters={};S.raw=[];render();}
 $('realGo').onclick=()=>{S.src='none';loadCloud(true);location.hash='overview';};
 route();loadCloud(true);setInterval(()=>loadCloud(false),5*60e3);

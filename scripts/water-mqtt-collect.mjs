@@ -1,70 +1,138 @@
 #!/usr/bin/env node
-// CoreDash Water · เก็บข้อความ SMCV4 + Clamp-on DCC จาก Drago MQTT ลง water/data/latest.json
+// CoreDash Water · เก็บข้อความ SMCV4 + Clamp-on DCC จาก Drago MQTT ลง water/data/
 // ให้หน้า water/ (GitHub Pages) อ่านข้อมูลจริงได้โดยไม่ต้องมีเซิร์ฟเวอร์
 //
-// ใช้:  DRAGO_MQTT_PASSWORD=... node scripts/water-mqtt-collect.mjs
+// รับ 2 topic:
+//   drago/dcc/<id>/shadow/update  สถานะล่าสุด 1 ค่า (V4TotalVolume, V4Vbat, MODEM …)
+//   drago/dcc/<id>/data           ค่าย้อนหลังทุก 15 นาที  "Values":["seq,YYYYMMDD,HH:MM,total,flow,vbat,code,forward,reverse", …]
+//
+// ถ้าตั้ง WATER_DATA_KEY จะเข้ารหัสไฟล์เป็น water/data/latest.enc.json (AES-256-GCM, PBKDF2-SHA256 600k)
+// และลบ latest.json แบบไม่เข้ารหัสทิ้ง · หน้า water/ จะขอรหัสผ่านก่อนแสดงข้อมูล
+//
+// ใช้:  DRAGO_MQTT_PASSWORD=... WATER_DATA_KEY=... node scripts/water-mqtt-collect.mjs
 //       node scripts/water-mqtt-collect.mjs --import messages.txt   (นำเข้าข้อความที่คัดลอกจาก MQTTX)
-// env:  DRAGO_MQTT_URL (mqtt://mqtt-broker.dragodssplus.com:1883) DRAGO_MQTT_USER (drago)
-//       WATER_TOPIC (drago/dcc/+/shadow/update) LISTEN_MIN (55) KEEP_DAYS (62) WATER_OUT (water/data/latest.json)
-// เก็บเฉพาะค่ามิเตอร์ ไม่เก็บ IMEI / ICCID / IP ของโมเด็ม เพราะไฟล์นี้อยู่ใน repo สาธารณะ
+// env:  DRAGO_MQTT_URL DRAGO_MQTT_USER WATER_TOPICS LISTEN_MIN (55) KEEP_DAYS (62) WATER_DIR (water/data)
+// ไม่เก็บ IMEI / ICCID / IP ของโมเด็ม
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
-const OUT = process.env.WATER_OUT || 'water/data/latest.json';
+const DIR = process.env.WATER_DIR || 'water/data';
+const PLAIN = path.join(DIR, 'latest.json');
+const ENC = path.join(DIR, 'latest.enc.json');
+const KEY = process.env.WATER_DATA_KEY || '';
 const KEEP_DAYS = Number(process.env.KEEP_DAYS || 62);
+const ITER = 600000;
 const num = (v) => (v === null || v === undefined || v === '' || !isFinite(Number(v)) ? null : Number(v));
+const tz = '+07:00';
 
-export function normalize(topic, j) {
+function clean(o) { for (const k of Object.keys(o)) if (o[k] === null || o[k] === undefined) delete o[k]; return o; }
+const idFrom = (topic) => String(topic || '').split('/')[2] || null;
+const csqToDbm = (c) => (c == null ? null : c >= 0 && c <= 31 ? 2 * c - 113 : c);
+
+// shadow/update → 1 record
+function fromShadow(topic, j) {
   const r = j && j.state && j.state.reported ? j.state.reported : j;
-  if (!r || !('V4TotalVolume' in r || 'V4MID' in r)) return null;
+  if (!r || !('V4TotalVolume' in r || 'V4MID' in r) || Array.isArray(r.Values)) return [];
   const M = r.MODEM || {};
-  const csq = num(M.RSSI), bat = num(r.V4Vbat), fl = num(r.V4Flowrate);
+  const bat = num(r.V4Vbat), fl = num(r.V4Flowrate);
   const noread = !num(r.V4Vbat) && !num(r.V4TotalVolume) && !num(r.V4ForwardVolume);
   let ts = num(r.V4Epoch);
   if (!ts && r.V4Timestamp) ts = Math.round(Date.parse(r.V4Timestamp) / 1000);
-  if (!ts) return null;
-  const o = {
-    meterId: String(r.V4MID || String(topic || '').split('/')[2] || r.DccUID),
-    ts,
+  if (!ts) return [];
+  const dv = num(r.DccVbat);
+  return [clean({
+    meterId: String(r.V4MID || idFrom(topic) || r.DccUID), ts,
     total: num(r.V4TotalVolume), forward: num(r.V4ForwardVolume), reverse: num(r.V4ReverseVolume),
-    flow: noread || fl == null ? null : fl / 1000,
-    battery: noread || bat == null ? null : bat / 1000,
-    dccbat: num(r.DccVbat) == null ? null : num(r.DccVbat) / 1000,
-    rssi: csq == null ? null : csq >= 0 && csq <= 31 ? 2 * csq - 113 : csq,
-    temp: num(r.DccTemp), event: num(r.V4Event), online: M.ONLINE === undefined ? null : !!M.ONLINE,
-    dcc: r.DccUID || null
-  };
-  if (noread) o._noread = 1;
-  for (const k of Object.keys(o)) if (o[k] === null) delete o[k];
-  return o;
+    flow: noread || fl == null ? null : fl / 1000, battery: noread || bat == null ? null : bat / 1000,
+    dccbat: dv == null ? null : dv > 100 ? dv / 1000 : null, dccpct: dv != null && dv <= 100 ? dv : null,
+    rssi: csqToDbm(num(M.RSSI)), temp: num(r.DccTemp), event: num(r.V4Event),
+    online: M.ONLINE === undefined ? null : !!M.ONLINE, dcc: r.DccUID || null,
+    _noread: noread ? 1 : null, src: 's'
+  })];
+}
+
+// data → 1 record per Values row (15-min)
+function fromData(topic, j) {
+  if (!j || !Array.isArray(j.Values)) return [];
+  const id = String(j.V4MID || idFrom(topic) || j.DccUID);
+  const dv = num(j.DccVbat), rssi = csqToDbm(num(j.DccRssi));
+  const out = [];
+  for (const row of j.Values) {
+    const f = String(row).split(',').map((s) => s.trim());
+    if (f.length < 6 || !/^\d{8}$/.test(f[1]) || !/^\d{1,2}:\d{2}$/.test(f[2])) continue;
+    const iso = `${f[1].slice(0, 4)}-${f[1].slice(4, 6)}-${f[1].slice(6, 8)}T${f[2].padStart(5, '0')}:00${tz}`;
+    const ts = Math.round(Date.parse(iso) / 1000);
+    if (!ts) continue;
+    const total = num(f[3]), flow = num(f[4]), vbat = num(f[5]);
+    const noread = !vbat && !total;
+    out.push(clean({
+      meterId: id, ts, total, forward: num(f[7]), reverse: num(f[8]),
+      flow: noread || flow == null ? null : flow / 1000, battery: noread || vbat == null ? null : vbat / 1000,
+      code: num(f[6]), dccpct: dv != null && dv <= 100 ? dv : null, dccbat: dv != null && dv > 100 ? dv / 1000 : null,
+      rssi, dcc: j.DccUID || null, _noread: noread ? 1 : null, src: 'd'
+    }));
+  }
+  return out;
+}
+
+export function normalize(topic, j) { return fromData(topic, j).concat(fromShadow(topic, j)); }
+
+// ---------- encryption (compatible with WebCrypto AES-GCM: ciphertext||tag) ----------
+export function encrypt(obj, pass) {
+  const salt = crypto.randomBytes(16), iv = crypto.randomBytes(12);
+  const key = crypto.pbkdf2Sync(pass, salt, ITER, 32, 'sha256');
+  const c = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const ct = Buffer.concat([c.update(JSON.stringify(obj), 'utf8'), c.final(), c.getAuthTag()]);
+  return { v: 1, alg: 'AES-256-GCM', kdf: 'PBKDF2-SHA256', iter: ITER, salt: salt.toString('base64'), iv: iv.toString('base64'), ct: ct.toString('base64'), updated: obj.updated };
+}
+export function decrypt(e, pass) {
+  const key = crypto.pbkdf2Sync(pass, Buffer.from(e.salt, 'base64'), e.iter || ITER, 32, 'sha256');
+  const buf = Buffer.from(e.ct, 'base64');
+  const d = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(e.iv, 'base64'));
+  d.setAuthTag(buf.subarray(buf.length - 16));
+  return JSON.parse(Buffer.concat([d.update(buf.subarray(0, buf.length - 16)), d.final()]).toString('utf8'));
 }
 
 function load() {
-  try { const d = JSON.parse(fs.readFileSync(OUT, 'utf8')); return Array.isArray(d.records) ? d.records : []; } catch (_) { return []; }
+  if (KEY && fs.existsSync(ENC)) {
+    try { return decrypt(JSON.parse(fs.readFileSync(ENC, 'utf8')), KEY).records || []; }
+    catch (e) { console.log('::warning::cannot decrypt existing ' + ENC + ' (key changed?) — starting fresh: ' + e.message); }
+  }
+  try { const d = JSON.parse(fs.readFileSync(PLAIN, 'utf8')); return Array.isArray(d.records) ? d.records : []; } catch (_) { return []; }
 }
 
-export function save(records, extra = {}) {
+export function save(records) {
   const seen = new Map();
-  for (const r of records) seen.set(r.meterId + '|' + r.ts, r);
+  for (const r of records) {
+    const k = r.meterId + '|' + r.ts, prev = seen.get(k);
+    // ถ้าเวลาเดียวกัน ใช้ค่าจาก /data (ทุก 15 นาที) แต่เติมสัญญาณ/อุณหภูมิจาก shadow
+    seen.set(k, prev ? (r.src === 'd' ? { ...prev, ...r } : { ...r, ...prev }) : r);
+  }
   const cut = Date.now() / 1000 - KEEP_DAYS * 86400;
   const all = [...seen.values()].filter((r) => r.ts >= cut).sort((a, b) => a.ts - b.ts);
   const meters = {};
   for (const r of all) meters[r.meterId] = { last: r.ts, dcc: r.dcc || (meters[r.meterId] || {}).dcc };
-  fs.mkdirSync(path.dirname(OUT), { recursive: true });
-  const body = { updated: new Date().toISOString(), source: 'drago/dcc/+/shadow/update', keepDays: KEEP_DAYS, meters, records: all, ...extra };
-  fs.writeFileSync(OUT, JSON.stringify(body).replace(/\},\{"meterId"/g, '},\n{"meterId"') + '\n');
+  const body = { updated: new Date().toISOString(), source: 'drago/dcc/+/{shadow/update,data}', keepDays: KEEP_DAYS, meters, records: all };
+  fs.mkdirSync(DIR, { recursive: true });
+  if (KEY) {
+    fs.writeFileSync(ENC, JSON.stringify(encrypt(body, KEY)) + '\n');
+    if (fs.existsSync(PLAIN)) fs.unlinkSync(PLAIN);
+  } else {
+    fs.writeFileSync(PLAIN, JSON.stringify(body).replace(/\},\{"meterId"/g, '},\n{"meterId"') + '\n');
+  }
   return all.length;
 }
 
-// top-level {…} blocks from pasted MQTTX text
 function blocks(txt) {
-  const out = []; let d = 0, st = -1, q = false, esc = false;
+  const out = []; let d = 0, st = -1, q = false, esc = false, topic = '';
   for (let i = 0; i < txt.length; i++) {
     const c = txt[i];
     if (q) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') q = false; continue; }
+    if (d === 0) { const m = /^Topic:\s*(\S+)/.exec(txt.slice(i, i + 200)); if (m && (i === 0 || txt[i - 1] === '\n')) topic = m[1]; }
     if (c === '"' && d > 0) q = true;
     else if (c === '{') { if (d++ === 0) st = i; }
-    else if (c === '}' && d > 0 && --d === 0) { try { out.push(JSON.parse(txt.slice(st, i + 1))); } catch (_) {} }
+    else if (c === '}' && d > 0 && --d === 0) { try { out.push([topic, JSON.parse(txt.slice(st, i + 1))]); } catch (_) {} }
   }
   return out;
 }
@@ -74,46 +142,47 @@ async function main() {
   const before = records.length;
   const imp = process.argv.indexOf('--import');
   if (imp > 0) {
-    const add = blocks(fs.readFileSync(process.argv[imp + 1], 'utf8')).map((j) => normalize('', j)).filter(Boolean);
+    const add = blocks(fs.readFileSync(process.argv[imp + 1], 'utf8')).flatMap(([t, j]) => normalize(t, j));
     const n = save(records.concat(add));
-    console.log(`imported ${add.length} → ${n} records in ${OUT}`);
+    console.log(`imported ${add.length} → ${n} records (${KEY ? 'encrypted ' + ENC : PLAIN})`);
     return;
   }
   const pass = process.env.DRAGO_MQTT_PASSWORD;
-  if (!pass) { console.error('DRAGO_MQTT_PASSWORD is not set'); process.exit(2); }
+  if (!pass) { console.error('::error::DRAGO_MQTT_PASSWORD is not set'); process.exit(2); }
+  if (!KEY) console.log('::warning::WATER_DATA_KEY is not set — data file is NOT encrypted');
   const { default: mqtt } = await import('mqtt');
   const url = process.env.DRAGO_MQTT_URL || 'mqtt://mqtt-broker.dragodssplus.com:1883';
-  const topic = process.env.WATER_TOPIC || 'drago/dcc/+/shadow/update';
+  const topics = (process.env.WATER_TOPICS || 'drago/dcc/+/shadow/update,drago/dcc/+/data').split(',').map((s) => s.trim()).filter(Boolean);
   const listenMs = Number(process.env.LISTEN_MIN || 55) * 60e3;
-  let got = 0, connected = false, lastErr = '', subOk = null;
+  let got = 0, msgs = 0, connected = false, lastErr = '', subOk = null;
   const c = mqtt.connect(url, {
     username: process.env.DRAGO_MQTT_USER || 'drago', password: pass,
     clientId: 'coredash-water-collect-' + Math.random().toString(16).slice(2, 8),
     protocolVersion: 4, reconnectPeriod: 5000, connectTimeout: 15000, clean: true
   });
   c.on('connect', () => {
-    connected = true; console.log('connected, subscribing', topic);
-    c.subscribe(topic, { qos: 0 }, (err, granted) => {
-      subOk = !err && !(granted && granted[0] && granted[0].qos === 128);
-      console.log(subOk ? 'subscribed OK' : '::error::broker refused subscription to ' + topic);
+    connected = true; console.log('connected, subscribing', topics.join(' + '));
+    c.subscribe(topics, { qos: 0 }, (err, granted) => {
+      subOk = !err && !(granted || []).some((g) => g.qos === 128);
+      console.log(subOk ? 'subscribed OK' : '::error::broker refused subscription');
     });
   });
   c.on('close', () => { if (!connected) console.log('connection closed before CONNACK'); });
   c.on('error', (e) => { lastErr = e.message; console.error('::warning::mqtt error: ' + e.message); });
   c.on('message', (tp, pl) => {
     let j; try { j = JSON.parse(pl.toString()); } catch (_) { return; }
-    const r = normalize(tp, j); if (!r) return;
-    records.push(r); got++;
-    console.log(new Date(r.ts * 1000).toISOString(), r.meterId, r.total ?? '-', r._noread ? '(no read)' : '');
+    const rs = normalize(tp, j); if (!rs.length) return;
+    msgs++; got += rs.length; records.push(...rs);
+    console.log(tp, '→', rs.length, 'rows', rs.map((r) => new Date(r.ts * 1000).toISOString().slice(5, 16) + ' ' + (r.total ?? '-')).join(' | '));
     save(records);
   });
   const finish = () => {
     c.end(true);
-    // ไม่เขียนไฟล์ถ้าไม่มีข้อความใหม่ (กัน commit ว่างทุกชั่วโมง)
-    const n = got ? save(records) : records.length;
-    if (!connected) console.log(`::error::could not connect to ${url} as ${process.env.DRAGO_MQTT_USER || 'drago'}: ${lastErr || 'no CONNACK (blocked port/firewall?)'}`);
-    else if (!got) console.log(`::warning::connected (subscribe ${subOk === false ? 'REFUSED' : 'ok'}) but no messages on ${topic} in ${listenMs / 60e3} min`);
-    console.log(`received ${got} messages, ${n} records stored (was ${before})`);
+    // มีข้อมูลใหม่ หรือเพิ่งตั้ง WATER_DATA_KEY (ต้องเข้ารหัสไฟล์เดิม) จึงเขียนไฟล์
+    const n = got || (KEY && fs.existsSync(PLAIN)) ? save(records) : records.length;
+    if (!connected) console.log(`::error::could not connect to ${url}: ${lastErr || 'no CONNACK'}`);
+    else if (!got) console.log(`::notice::connected (subscribe ${subOk === false ? 'REFUSED' : 'ok'}) but no meter messages in ${listenMs / 60e3} min`);
+    console.log(`received ${msgs} messages / ${got} rows, ${n} records stored (was ${before})`);
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `added=${got}\nrecords=${n}\n`);
     process.exit(connected ? 0 : 1);
   };
