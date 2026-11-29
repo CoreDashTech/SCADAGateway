@@ -1,10 +1,13 @@
 name: CoreDash Water · เก็บข้อมูลมิเตอร์ SMCV4 จาก Drago MQTT
 
-# ทุกชั่วโมง ฟังข้อความ drago/dcc/+/shadow/update 55 นาที แล้วบันทึกลง water/data/latest.json
-# ต้องตั้ง Settings → Secrets and variables → Actions → New repository secret: DRAGO_MQTT_PASSWORD
+# แต่ละรอบฟังข้อความ drago/dcc/+/shadow/update และ drago/dcc/+/data 55 นาที แล้วบันทึกลง water/data/ (เข้ารหัส)
+# จบรอบแล้วสั่งรอบถัดไปเอง (ต่อเนื่องไม่ขาด) · cron เป็นตัวสำรองเผื่อสายต่อหลุด เพราะ GitHub มักข้ามรอบตามเวลา
+# ต้องตั้ง Settings → Secrets and variables → Actions → New repository secret:
+#   DRAGO_MQTT_PASSWORD  รหัส broker
+#   WATER_DATA_KEY       รหัสเข้ารหัสไฟล์ข้อมูล (ใช้เป็นรหัสเข้าหน้า water/ ด้วย)
 on:
   schedule:
-    - cron: '2 * * * *'
+    - cron: '23 */2 * * *'
   workflow_dispatch:
     inputs:
       minutes:
@@ -13,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: water-mqtt
@@ -35,6 +39,7 @@ jobs:
         id: collect
         env:
           DRAGO_MQTT_PASSWORD: ${{ secrets.DRAGO_MQTT_PASSWORD }}
+          WATER_DATA_KEY: ${{ secrets.WATER_DATA_KEY }}
           LISTEN_MIN: ${{ github.event.inputs.minutes || '55' }}
         run: node scripts/water-mqtt-collect.mjs
       - name: บันทึกเข้า repo
@@ -42,7 +47,7 @@ jobs:
         run: |
           git config user.name "coredash-water-bot"
           git config user.email "water-bot@users.noreply.github.com"
-          git add water/data/latest.json
+          git add -A water/data
           if git diff --cached --quiet; then echo "ไม่มีข้อมูลใหม่"; exit 0; fi
           git commit -m "water: SMCV4 data +${{ steps.collect.outputs.added || 0 }} messages"
           for i in 1 2 3 4 5; do
@@ -50,3 +55,8 @@ jobs:
             sleep $((i*7))
           done
           exit 1
+      - name: สั่งรอบถัดไป
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run water-mqtt.yml --ref "${{ github.ref_name }}" -f minutes=55
