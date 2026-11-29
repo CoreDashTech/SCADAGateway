@@ -117,8 +117,8 @@ pre .k{color:#e7cf93}pre .c{color:#7f93b5}pre .s{color:#9fe0bf}
 .do{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .do>div{border-radius:12px;padding:12px 14px}.do .y{background:#e9f5ee;border:1px solid #bfe0cc}.do .x{background:#fdeeee;border:1px solid #f0c9c6}
 .do h3{font-size:14.5px;margin-bottom:4px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;transition:transform .25s;z-index:20;box-shadow:var(--shadow)}
-.toast.show{transform:translateX(-50%) translateY(0)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;transition:transform .25s,opacity .25s;z-index:20;box-shadow:var(--shadow);opacity:0;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 @media(max-width:1100px){.g2,.guide{grid-template-columns:1fr}.toc{position:static;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
 @media(max-width:760px){.app{grid-template-columns:1fr}.side{position:sticky;height:auto;z-index:5;padding:10px;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center}
  .logo{font-size:16px}.logo i{width:32px;height:32px}.tools{margin-left:auto}.nav{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;width:100%}.nav a{grid-template-columns:28px auto auto;min-height:44px;padding:6px 8px}.nav .ic{width:28px;height:28px}.nav .tx small{display:none}.sfoot{display:none}
@@ -130,6 +130,72 @@ pre .k{color:#e7cf93}pre .c{color:#7f93b5}pre .s{color:#9fe0bf}
 .tools .lang{display:inline-flex;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:2px;gap:2px}
 .tools .lang a{border:0;min-height:30px;padding:4px 10px;font-size:12.5px;font-weight:700;border-radius:6px}
 .tools .lang a.on{background:#e7cf93;color:#13233f}
+
+/* ===== model factory ===== */
+.bd.gold{background:linear-gradient(145deg,#f3dfa9,#c99a3b);color:#13233f;font-size:10.5px}
+.fxhero{background:linear-gradient(135deg,#fffdf8 0%,#fbf4e2 100%);border-color:#e6d6ad}
+.fxsize{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.fxsize button{border:1px solid #e2d8c0;background:#fff;border-radius:12px;padding:10px 14px;text-align:left;cursor:pointer;display:grid;line-height:1.25;min-height:64px}
+.fxsize button small{font-size:11.5px;color:var(--mu);font-weight:600}.fxsize button b{font:700 18px 'Noto Serif Thai',serif;color:var(--navy)}.fxsize button span{font-size:12.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fxsize button.on{background:linear-gradient(160deg,#13233f,#1c3157);border-color:#c99a3b;box-shadow:0 8px 20px -12px rgba(19,35,63,.6)}
+.fxsize button.on b{color:#f3dfa9}.fxsize button.on small,.fxsize button.on span{color:#c8d2e6}
+.fxhead{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;color:#7a5a12;background:#f6e7bf;border:1px solid #e7cf93;border-radius:99px;padding:3px 10px;margin-bottom:6px}
+.fxname{font-size:28px}
+.fxfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;flex:0 1 520px}
+.fxfacts div{background:#fff;border:1px solid #ece3cd;border-radius:10px;padding:8px 10px}.fxfacts span{display:block;font-size:11.5px;color:var(--mu);font-weight:600}.fxfacts b{font-size:14.5px;color:var(--navy)}
+.fxk{margin-top:16px}.stat.alarm{background:#fdeeee;border-color:#f0c9c6}.stat.alarm b{color:var(--bad)}.stat.gold{background:linear-gradient(160deg,#13233f,#1c3157);border-color:#13233f}.stat.gold span{color:#c8d2e6}.stat.gold b{color:#f3dfa9}
+.fxgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.fxmap{width:100%;min-width:640px;height:auto;display:block}
+.fxmap .mk{cursor:pointer}.fxmap .mk:hover>circle:not(.pulse),.fxmap .mk:focus>circle:not(.pulse){stroke:#e7cf93;stroke-width:4}.fxmap .mk.on>circle:not(.pulse){stroke:#b8892b;stroke-width:5}
+.fxmap .fl{fill:none;stroke-width:1.6;opacity:.32;stroke-dasharray:5 6;animation:fxflow 1.4s linear infinite}
+.fxmap .fl.mqtt{stroke-dasharray:2 6}
+@keyframes fxflow{to{stroke-dashoffset:-22}}
+.fxmap .pulse{fill:#b83a3a;opacity:.35;animation:fxp 1.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes fxp{from{transform:scale(.8);opacity:.5}to{transform:scale(1.6);opacity:0}}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(47,138,91,.18);animation:fxblink 2s infinite}@keyframes fxblink{50%{opacity:.4}}
+.fxchain{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:13px;margin:10px 0;color:var(--navy)}
+.fxchain span{display:inline-flex;align-items:center;gap:6px}.fxchain i{width:12px;height:4px;border-radius:2px}.fxchain .ar2{color:var(--gold);font-weight:700}
+.fxchain b{background:#13233f;color:#f3dfa9;border-radius:8px;padding:3px 9px;font-size:12.5px}
+.card.inset{box-shadow:none;background:#fff;padding:14px}
+.di.sm{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:none}.di.sm svg{width:20px;height:20px}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.lv div{background:#fbf8f0;border:1px solid #eee5d0;border-radius:10px;padding:8px 10px}.lv span{display:block;font-size:12px;color:var(--mu)}.lv b{font:700 20px 'Noto Serif Thai',serif;color:var(--navy)}.lv small{font:600 12px Sarabun;color:var(--mu)}
+.phone{position:relative;width:286px;margin:0 auto;border-radius:38px;background:#0b1629;padding:12px;box-shadow:0 24px 50px -24px rgba(19,35,63,.7),inset 0 0 0 2px #2a3d61}
+.ph-notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:96px;height:22px;border-radius:0 0 14px 14px;background:#0b1629;z-index:3}
+.ph-scr{background:var(--paper);border-radius:28px;padding:34px 14px 14px;min-height:520px;display:flex;flex-direction:column;gap:10px}
+.ph-top small{display:block;font-size:11px;color:var(--gold);font-weight:700}.ph-top b{font:700 17px 'Noto Serif Thai',serif;color:var(--navy)}
+.ph-kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ph-kpi div{background:#fff;border:1px solid #eee5d0;border-radius:12px;padding:8px 10px}.ph-kpi span{display:block;font-size:11px;color:var(--mu)}.ph-kpi b{font:700 17px 'Noto Serif Thai',serif;color:var(--navy)}.ph-kpi small{font:600 11px Sarabun;color:var(--mu)}
+.ph-sp{width:100%;height:50px;background:#fff;border:1px solid #eee5d0;border-radius:12px;padding:2px}
+.ph-row{display:flex;justify-content:space-between;background:#fff;border:1px solid #eee5d0;border-radius:12px;padding:8px 10px;font-size:13px}.okc{color:var(--ok)}
+.ph-al{display:flex;gap:8px;align-items:center;background:#e9f5ee;border:1px solid #bfe0cc;border-radius:12px;padding:10px;font-size:12.5px}.ph-al b{display:block;color:var(--ok)}.ph-al span{color:#3f5d4c}
+.ph-al.bad{background:#fdeeee;border-color:#f0c9c6}.ph-al.bad b{color:var(--bad)}.ph-al.bad span{color:#7d2a25}
+.ph-tabs{margin-top:auto;display:flex;justify-content:space-around;border-top:1px solid #e4dfd2;padding-top:10px;font-size:11.5px;color:var(--mu)}.ph-tabs .on{color:var(--navy);font-weight:700}
+.ph-push{position:absolute;left:20px;right:20px;top:40px;z-index:4;background:rgba(255,255,255,.97);border-radius:16px;padding:10px 12px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);font-size:12px;animation:fxdrop .5s ease-out}
+.ph-push b{display:block;font-size:12px;color:var(--navy)}.ph-push span{color:#7d2a25}
+@keyframes fxdrop{from{transform:translateY(-20px);opacity:0}}
+.ph-push.still{animation:none}
+.ph-al .btn{white-space:nowrap;flex:none}
+.ph-list{background:#fff;border:1px solid #eee5d0;border-radius:12px;padding:8px 10px;display:grid;gap:6px}.ph-list>small{font-size:11px;color:var(--mu);font-weight:700}
+.ph-list div{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}.ph-list div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ph-list div b{white-space:nowrap;color:var(--navy)}.ph-list div small{color:var(--mu);font-weight:600}.ph-list div.bad span,.ph-list div.bad b{color:var(--bad)}
+#p-factory .rt .tag{white-space:nowrap}
+.roi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px}
+.form.f2{grid-template-columns:1fr 1fr}
+.stats.r4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.roic{width:100%;height:auto;background:#fff;border:1px solid #eee5d0;border-radius:12px;margin-bottom:10px}
+.bars{display:grid;gap:6px}.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:13px}
+.bars i{height:10px;background:#f1ece0;border-radius:5px;overflow:hidden}.bars em{display:block;height:100%;border-radius:5px}.bars b{text-align:right;color:var(--navy)}
+.bars .minus{color:var(--bad)}.bars .minus i{background:none}.bars .minus b{color:var(--bad)}
+.pc{display:grid;gap:8px;margin-top:10px}.pc div{border-radius:10px;padding:10px 12px;display:grid;gap:2px}.pc b{color:var(--navy)}.pc span{font-size:13.5px;color:var(--mu)}
+.pc .y{background:#f1f8f4;border-left:4px solid var(--ok)}.pc .x{background:#fdf6e8;border-left:4px solid var(--warn)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.roles div{background:#fff;border:1px solid #eee5d0;border-top:3px solid var(--gold);border-radius:12px;padding:12px;display:grid;gap:4px}.roles b{font-family:'Noto Serif Thai',serif;color:var(--navy)}.roles span{font-size:13.5px}.roles em{font-style:normal;font-size:12px;color:var(--mu)}
+.obj{display:grid;gap:6px;margin-top:8px}.obj details{border:1px solid #eee5d0;border-radius:10px;background:#fff;padding:8px 12px}.obj summary{cursor:pointer;font-weight:700;color:var(--navy)}.obj p{margin:6px 0 2px;font-size:14px}
+tr.clk{cursor:pointer}tr.clk:hover td{background:#fbf5e6}
+body.present .side{display:none}body.present .app{grid-template-columns:1fr}body.present .sales{display:none}body.present main{max-width:1500px;margin:0 auto}
+@media(max-width:1100px){.fxgrid{grid-template-columns:minmax(0,1fr)}.roi{grid-template-columns:minmax(0,1fr)}}
+#p-factory .card,.fxgrid>*{min-width:0}
+@media(max-width:760px){.fxsize{gap:6px}.fxsize button{padding:8px}.fxsize button b{font-size:15px}.fxsize button span{display:none}.form.f2{grid-template-columns:1fr}.bars div{grid-template-columns:110px minmax(0,1fr) 80px;font-size:12px}.fxname{font-size:23px}}
 </style>
 </head>
 <body>
@@ -138,6 +204,7 @@ pre .k{color:#e7cf93}pre .c{color:#7f93b5}pre .s{color:#9fe0bf}
   <div class="logo"><i>C</i><div>CoreDash Connect<small>Modbus RTU · TCP</small></div></div>
   <div class="tools"><a href="../" id="homeLink" class="home"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span data-en="Home">หน้าหลัก</span></a><a href="../water/" id="waterLink"><span data-en="Water">มิเตอร์น้ำ</span></a><span class="lang" id="langSw" role="group" aria-label="Language"><a data-l="th" href="?lang=th">TH</a><a data-l="en" href="?lang=en">EN</a></span></div>
   <nav class="nav" id="nav">
+   <a href="#factory" data-p="factory" class="fxnav"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M4 20V10l5 3V10l5 3V6h6v14"/><path d="M17 9h1M17 12h1M17 15h1"/></svg></span><span class="tx"><span data-en="Model factory">โรงงานตัวอย่าง</span><small data-en="For sales · S / M / L plants">สำหรับนำเสนอ · เล็ก กลาง ใหญ่</small></span><em class="bd show gold" data-en="DEMO">เดโม</em></a>
    <a href="#devices" data-p="devices"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="tx"><span data-en="Example devices">อุปกรณ์ตัวอย่าง</span><small id="cap-devices" data-en="10 models with register maps">10 รุ่นพร้อมผังรีจิสเตอร์</small></span><em class="bd" id="bd-devices"></em></a>
    <a href="#project" data-p="project"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><span class="tx"><span data-en="Project · bus">โครงการ · สายสื่อสาร</span><small id="cap-project">ยังไม่มีอุปกรณ์</small></span><em class="bd" id="bd-project"></em></a>
    <a href="#live" data-p="live"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span class="tx"><span data-en="Live test">ทดสอบสด</span><small>USB-RS485 · Gateway</small></span><em class="bd" id="bd-live"></em></a>
@@ -147,6 +214,9 @@ pre .k{color:#e7cf93}pre .c{color:#7f93b5}pre .s{color:#9fe0bf}
  </aside>
  <main>
   <div class="top"><div><h1 id="title"></h1><p id="subtitle"></p></div><div class="chipx" id="chip"><i></i><span></span></div></div>
+
+  <!-- ============ MODEL FACTORY ============ -->
+  <section class="page" id="p-factory"><div id="fx"></div></section>
 
   <!-- ============ DEVICES ============ -->
   <section class="page" id="p-devices">
@@ -599,6 +669,257 @@ function applyStatic(){document.documentElement.lang=LANG;
  document.querySelectorAll('[data-en-label]').forEach(e=>e.setAttribute('aria-label',e.dataset.enLabel));
  document.title='CoreDash Connect · Modbus device integration';}
 
+/* ===== โรงงานตัวอย่าง (ชื่อสมมติ) · หน้าสำหรับเซลล์นำเสนอ ===== */
+const FX=(()=>{
+const t=a=>Array.isArray(a)?(LANG==='en'?a[1]:a[0]):a;
+const fmt=(n,d=0)=>Number(n).toLocaleString(LOC,{maximumFractionDigits:d,minimumFractionDigits:d});
+const baht=n=>(n<0?'−':'')+'฿'+fmt(Math.abs(Math.round(n)));
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PROTO={rtu:['Modbus RTU · RS-485','Modbus RTU · RS-485','#1f6fb2'],tcp:['Modbus TCP · LAN','Modbus TCP · LAN','#6a4ea6'],mqtt:['MQTT · NB-IoT','MQTT · NB-IoT','#1f8a8a']};
+/* อุปกรณ์แต่ละชนิด: ราคาเครื่องใหม่ / ค่าติดตั้งต่อจุด (บาท · ประมาณการ แก้ได้ในเครื่องคิดเลข) */
+const TY={
+ em:{lib:'pm5300',p:'rtu',ic:'bolt',hw:28000,inst:12000,n:['มิเตอร์ไฟหลัก','Main power meter'],why:['เห็นกำลังไฟรวม ค่าพีค และค่าไฟรายวัน','Total load, peak demand and daily cost']},
+ sub:{lib:'sdm630',p:'rtu',ic:'bolt',hw:6500,inst:4500,n:['มิเตอร์ไฟย่อย','Sub-meter'],why:['รู้ว่าไฟหายไปที่เครื่องไหน ไลน์ไหน','See which machine or line uses the power']},
+ th:{lib:'xymd02',p:'rtu',ic:'therm',hw:2500,inst:2500,n:['เซนเซอร์อุณหภูมิ-ความชื้น','Temp-humidity sensor'],why:['บันทึกอุณหภูมิอัตโนมัติ แจ้งเตือนก่อนของเสีย','Automatic temperature log, alert before goods spoil']},
+ tc:{lib:'tk4',p:'rtu',ic:'therm',hw:0,inst:3000,n:['ตัวควบคุมอุณหภูมิ','Temperature controller'],why:['คุมคุณภาพ: อุณหภูมิหลุดค่าตั้งเห็นทันที','Quality: see drift from setpoint at once']},
+ vfd:{lib:'deltavfd',p:'rtu',ic:'fan',hw:0,inst:3500,n:['อินเวอร์เตอร์ปั๊ม/สายพาน','Pump / conveyor VFD'],why:['ดูรอบ กระแส ชั่วโมงเดิน วางแผนซ่อมล่วงหน้า','Speed, current and run hours for planned maintenance']},
+ atv:{lib:'atv320',p:'rtu',ic:'fan',hw:0,inst:3500,n:['อินเวอร์เตอร์ปั๊มลม','Air-compressor VFD'],why:['ปั๊มลมกินไฟสูง เห็นการเดินตัวเปล่าและลมรั่ว','Compressors are big users — spot idling and leaks']},
+ plc:{lib:'s71200',p:'tcp',ic:'chip',hw:0,inst:8000,n:['PLC ไลน์ผลิต','Line PLC'],why:['ยอดผลิต ความเร็วไลน์ เวลาหยุด (OEE)','Output, line speed and stoppages (OEE)']},
+ fx:{lib:'fx5u',p:'tcp',ic:'chip',hw:0,inst:8000,n:['PLC เซลล์อัตโนมัติ','Automation-cell PLC'],why:['รอบการทำงานและเหตุหยุดของเครื่อง','Cycle count and stop reasons']},
+ flow:{lib:'tuf2000',p:'rtu',ic:'drop',hw:14000,inst:8000,n:['มิเตอร์อัตราไหล','Flow meter'],why:['น้ำเย็น/น้ำกระบวนการ ไหลผิดปกติรู้ทันที','Chilled / process water, abnormal flow flagged']},
+ pt:{lib:'ptx',p:'rtu',ic:'gauge',hw:3500,inst:3500,n:['เครื่องวัดความดัน','Pressure transmitter'],why:['ความดันตก = รั่ว หรือปั๊มมีปัญหา','Pressure drop = leak or pump problem']},
+ wm:{lib:null,p:'mqtt',ic:'drop',hw:9500,inst:2500,n:['มิเตอร์น้ำ SMCV4','SMCV4 water meter'],model:'CoreDash SMCV4 + Clamp-on DCC',why:['อ่านมิเตอร์น้ำอัตโนมัติผ่าน NB-IoT ไม่ต้องเดินสาย','Automatic water reading over NB-IoT — no cabling']}};
+const ICO={bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',therm:'<path d="M14 14V4a2 2 0 00-4 0v10a4 4 0 104 0z"/>',fan:'<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 4-7s2 5-2 7M14 12c4 0 7 1 7 4s-5 2-7-2M12 14c0 4-1 7-4 7s-2-5 2-7M10 12c-4 0-7-1-7-4s5-2 7 2"/>',chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',drop:'<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>',gauge:'<path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-6"/>'};
+
+/* ===== โรงงานตัวอย่าง 3 ขนาด (ชื่อสมมติทั้งหมด) ===== */
+const F=[
+{k:'s',size:['เล็ก','Small'],name:['ไหมทอง ฟู้ดแพ็ค','Maithong Food Pack'],kind:['แปรรูปและบรรจุอาหาร','Food processing & packing'],
+ facts:[['พนักงาน','Staff','45'],['พื้นที่','Floor area','1,800 m²'],['หม้อแปลง','Transformer','250 kVA'],['กะทำงาน','Shifts','1–2']],
+ story:['โรงงานครอบครัวที่โตเร็ว เจ้าของยังเดินจดมิเตอร์เอง ห้องเย็นเคยเสียช่วงกลางคืนแล้วของเสียทั้งห้องโดยไม่มีใครรู้','A fast-growing family plant. The owner still reads meters by hand, and a cold room once failed overnight — a whole room of stock lost before anyone noticed'],
+ zones:[{id:'mdb',n:['ห้องไฟ MDB','Switch room'],x:20,y:20,w:180,h:150},{id:'prod',n:['ไลน์แปรรูป-บรรจุ','Processing & packing'],x:215,y:20,w:400,h:230},{id:'cold',n:['ห้องเย็น','Cold rooms'],x:630,y:20,w:250,h:230},{id:'util',n:['ปั๊มน้ำ · ถังพักน้ำ','Water pumps · tank'],x:20,y:185,w:180,h:215},{id:'wh',n:['คลัง · ส่งของ','Store · dispatch'],x:215,y:265,w:665,h:135}],
+ gw:{x:745,y:300},
+ devs:[{t:'em',z:'mdb',q:1,nw:1},{t:'sub',z:'prod',q:2,nw:1,b:22},{t:'tc',z:'prod',q:2,b:165,n:['เครื่องซีลถุง','Bag sealers']},{t:'vfd',z:'prod',q:1,b:6,n:['สายพานลำเลียง','Conveyor drive']},{t:'sub',z:'cold',q:1,nw:1,b:31,n:['มิเตอร์ไฟห้องเย็น','Cold-room power']},{t:'th',z:'cold',q:2,nw:1,b:2.5,n:['อุณหภูมิห้องเย็น','Cold-room temperature']},{t:'wm',z:'util',q:1,nw:1,b:2.4},{t:'pt',z:'util',q:1,nw:1,b:3.2,n:['ความดันน้ำประปา','Water-supply pressure']}],
+ alarm:{d:5,v:6.8,lim:4,msg:['ห้องเย็น 1 อุณหภูมิ 6.8 °C เกินเกณฑ์ 4 °C (ประตูเปิดค้าง?)','Cold room 1 at 6.8 °C, above the 4 °C limit (door left open?)']},
+ eco:{elec:180000,water:12000,downH:6,downC:8000,manH:24,wage:150,loss:25000,gw:35000,eng:45000,sub:2900},
+ lossN:['มูลค่าของเสียจากห้องเย็น (ความเสี่ยง/เดือน)','Cold-chain spoilage risk per month']},
+{k:'m',size:['กลาง','Medium'],name:['ศิลา พลาสติก อินดัสทรี','Sila Plastic Industry'],kind:['ฉีดขึ้นรูปพลาสติก','Plastic injection moulding'],
+ facts:[['พนักงาน','Staff','180'],['พื้นที่','Floor area','8,500 m²'],['เครื่องฉีด','Injection machines','12'],['กะทำงาน','Shifts',['3 (24 ชม.)','3 (24 h)']]],
+ story:['ค่าไฟคือต้นทุนอันดับ 2 รองจากเม็ดพลาสติก ปั๊มลมเดินตัวเปล่าทั้งคืน และเครื่องฉีดหยุดบ่อยโดยไม่มีบันทึกสาเหตุ','Power is the second-largest cost after resin. Compressors idle all night, and machines stop often with no record of why'],
+ zones:[{id:'mdb',n:['ห้องไฟ MDB','Switch room'],x:20,y:20,w:160,h:130},{id:'inj',n:['โถงเครื่องฉีด 12 เครื่อง','Injection hall · 12 machines'],x:195,y:20,w:470,h:250},{id:'chill',n:['ชิลเลอร์ · คูลลิ่งทาวเวอร์','Chillers · cooling tower'],x:680,y:20,w:200,h:160},{id:'air',n:['ห้องปั๊มลม','Compressor room'],x:20,y:165,w:160,h:235},{id:'util',n:['ระบบน้ำ','Water'],x:680,y:195,w:200,h:75},{id:'wh',n:['คลังสินค้า','Warehouse'],x:195,y:285,w:470,h:115}],
+ gw:{x:780,y:330},
+ devs:[{t:'em',z:'mdb',q:1,nw:1},{t:'sub',z:'inj',q:8,nw:1,b:38,n:['มิเตอร์ไฟเครื่องฉีด','Injection-machine meters']},{t:'plc',z:'inj',q:2,b:48,n:['PLC ไลน์ประกอบ','Assembly-line PLCs']},{t:'fx',z:'inj',q:2,b:22,n:['PLC หุ่นยนต์หยิบชิ้นงาน','Pick-robot PLCs']},{t:'tc',z:'inj',q:4,b:60,n:['คุมอุณหภูมิแม่พิมพ์','Mould-temperature controllers']},{t:'vfd',z:'chill',q:2,b:24,n:['ปั๊มคูลลิ่งทาวเวอร์','Cooling-tower pumps']},{t:'flow',z:'chill',q:1,nw:1,b:42,n:['อัตราไหลน้ำเย็น','Chilled-water flow']},{t:'atv',z:'air',q:1,b:58},{t:'pt',z:'air',q:2,nw:1,b:6.8,n:['ความดันลมอัด','Compressed-air pressure']},{t:'th',z:'wh',q:2,nw:1,b:31},{t:'wm',z:'util',q:1,nw:1,b:6.5}],
+ alarm:{d:8,v:5.2,lim:6,msg:['ความดันลมอัดตกเหลือ 5.2 bar (ต่ำกว่า 6.0) สงสัยลมรั่วที่โถงเครื่องฉีด','Compressed air down to 5.2 bar (below 6.0) — suspected leak in the injection hall']},
+ eco:{elec:1600000,water:60000,downH:18,downC:15000,manH:60,wage:180,loss:80000,gw:120000,eng:250000,sub:9900},
+ lossN:['มูลค่าชิ้นงานเสีย (scrap) ต่อเดือน','Scrap value per month']},
+{k:'l',size:['ใหญ่','Large'],name:['มหานที เมทัลเวิร์กส์','Mahanathee Metal Works'],kind:['ปั๊มขึ้นรูปและประกอบโลหะ','Metal stamping & fabrication'],
+ facts:[['พนักงาน','Staff','650'],['พื้นที่','Floor area',['42,000 m² · 3 อาคาร','42,000 m² · 3 buildings']],['ไฟฟ้า','Power',['สถานีย่อย 22 kV','22 kV substation']],['สถานะ','Status',['โรงงานควบคุม (พ.ร.บ.พลังงาน)','Designated factory (Energy Act)']]],
+ story:['3 อาคาร 2 สถานีไฟ ข้อมูลกระจายอยู่หลายระบบ ทีมพลังงานใช้เวลาหลายวันทำรายงานโรงงานควบคุม และเคยโดนค่าความต้องการพลังไฟฟ้า (พีค) สูงเกินจำเป็น','Three buildings and two substations with data spread over many systems. The energy team spends days on regulatory reports, and peak-demand charges have run higher than needed'],
+ zones:[{id:'sub',n:['สถานีไฟฟ้าย่อย · MDB 1-2','Substation · MDB 1-2'],x:20,y:20,w:170,h:120},{id:'pa',n:['อาคาร A · เครื่องปั๊มขึ้นรูป','Building A · press shop'],x:205,y:20,w:330,h:180},{id:'pb',n:['อาคาร B · เชื่อม-ประกอบ','Building B · welding & assembly'],x:550,y:20,w:330,h:180},{id:'paint',n:['อาคาร C · ไลน์พ่นสี-อบ','Building C · paint & oven'],x:205,y:215,w:330,h:185},{id:'util',n:['ยูทิลิตี้ · ปั๊มลม ชิลเลอร์','Utilities · air, chillers'],x:20,y:155,w:170,h:245},{id:'ww',n:['บำบัดน้ำเสีย · น้ำดิบ','Water & wastewater'],x:550,y:215,w:150,h:185},{id:'wh',n:['คลัง · ส่งของ','Warehouse'],x:715,y:215,w:165,h:85}],
+ gw:{x:800,y:355},
+ devs:[{t:'em',z:'sub',q:2,nw:1},{t:'sub',z:'pa',q:10,nw:1,b:85,n:['มิเตอร์ไฟเครื่องปั๊ม','Press meters']},{t:'plc',z:'pa',q:6,b:30,n:['PLC ไลน์ปั๊มขึ้นรูป','Press-line PLCs']},{t:'sub',z:'pb',q:8,nw:1,b:55,n:['มิเตอร์ไฟเซลล์เชื่อม','Welding-cell meters']},{t:'fx',z:'pb',q:4,b:16,n:['PLC หุ่นยนต์เชื่อม','Welding-robot PLCs']},{t:'sub',z:'paint',q:6,nw:1,b:70,n:['มิเตอร์ไฟไลน์สี','Paint-line meters']},{t:'tc',z:'paint',q:6,b:200,n:['อุณหภูมิเตาอบ','Oven zone temperatures']},{t:'atv',z:'util',q:3,b:95},{t:'vfd',z:'util',q:4,b:30,n:['ปั๊มน้ำเย็น/คูลลิ่ง','Chilled / cooling pumps']},{t:'pt',z:'util',q:4,nw:1,b:7.0,n:['ความดันลมอัด','Compressed-air pressure']},{t:'flow',z:'util',q:2,nw:1,b:120,n:['อัตราไหลน้ำเย็น','Chilled-water flow']},{t:'wm',z:'ww',q:3,nw:1,b:14,n:['มิเตอร์น้ำดิบ/น้ำทิ้ง','Raw / waste water meters']},{t:'th',z:'wh',q:4,nw:1,b:33}],
+ alarm:{d:0,v:1.0,lim:0.95,peak:1,msg:['ความต้องการไฟฟ้าใกล้ค่าพีคสูงสุดของเดือน (98%) แนะนำเลื่อนเตาอบโซน 3 ออก 15 นาที','Demand at 98% of this month\'s peak — suggest delaying oven zone 3 by 15 minutes']},
+ eco:{elec:9000000,water:350000,downH:30,downC:60000,manH:220,wage:200,loss:300000,gw:380000,eng:900000,sub:39000},
+ lossN:['มูลค่าของเสีย/งานซ่อมสี ต่อเดือน','Scrap / paint rework per month']}];
+const SC={lo:{n:['ระมัดระวัง','Conservative'],e:1.5,d:0,w:3,l:0,m:60,d2:['นับเฉพาะเงินที่เห็นในบิล: ไฟ น้ำ ค่าแรงจดมิเตอร์','Only savings visible on bills: power, water, meter-reading labour']},
+ mid:{n:['ปกติ','Typical'],e:3,d:10,w:8,l:10,m:80,d2:['ใช้ข้อมูลจริงทุกวันและแก้ตามแจ้งเตือน','Data reviewed daily and alerts acted on']},
+ hi:{n:['เต็มที่','Strong'],e:6,d:20,w:12,l:25,m:90,d2:['มีผู้รับผิดชอบพลังงานและทีมซ่อมบำรุงใช้ระบบเต็มที่','Dedicated energy owner and maintenance team fully using it']}};
+const RATE=4.2; /* บาท/หน่วย รวม Ft และ VAT โดยประมาณ */
+
+let st={f:store('fx.f','m'),sc:store('fx.sc','mid'),sel:null,alarm:false,ack:false,alAt:0,pushed:false,mapKey:'',eco:{},kwh:0,wat:0,tick:null,hist:[]};
+function store(k,d){try{const v=localStorage.getItem('cdmb.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function keep(k,v){try{localStorage.setItem('cdmb.'+k,JSON.stringify(v))}catch(e){}}
+const fac=()=>F.find(f=>f.k===st.f);
+const eco=()=>st.eco[st.f]||(st.eco[st.f]=Object.assign({},fac().eco));
+const devName=d=>t(d.n||TY[d.t].n);
+const model=d=>{const T0=TY[d.t];if(T0.model)return T0.model;const L=LIB.find(l=>l.id===T0.lib);return L?L.model:'';};
+const counts=f=>{const pts=f.devs.reduce((s,d)=>s+d.q,0),by={};f.devs.forEach(d=>{const p=TY[d.t].p;by[p]=(by[p]||0)+d.q;});return {pts,by};};
+
+/* ---------- live simulation ---------- */
+const avgKW=f=>eco().elec/RATE/720*1.35;
+function vals(d,i){const f=fac(),T0=TY[d.t],n=()=>1+(Math.random()-.5)*.06,al=st.alarm&&f.alarm.d===i&&!f.alarm.peak;
+ const b=d.b;switch(d.t){
+  case 'em':{const kw=avgKW(f)/d.q*n()*(st.alarm&&f.alarm.peak?1.18:1);return [[['กำลังไฟ','Power'],fmt(kw),'kW'],[['ตัวประกอบกำลัง','Power factor'],fmt(.93+Math.random()*.03,2),''],[['พีคเดือนนี้','Month peak'],fmt(avgKW(f)/d.q*1.22),'kW']];}
+  case 'sub':return [[['กำลังไฟ','Power'],fmt(b*n(),1),'kW'],[['แรงดัน','Voltage'],fmt(229+Math.random()*3,1),'V']];
+  case 'th':return [[['อุณหภูมิ','Temperature'],fmt(al?f.alarm.v:b+(Math.random()-.5)*.6,1),'°C'],[['ความชื้น','Humidity'],fmt(b<10?86+Math.random()*4:62+Math.random()*5,0),'%']];
+  case 'tc':return [[['อุณหภูมิจริง (PV)','Present value'],fmt(b+(Math.random()-.5)*2,0),'°C'],[['ค่าตั้ง (SV)','Setpoint'],fmt(b),'°C']];
+  case 'vfd':case 'atv':return [[['ความถี่','Frequency'],fmt(44+Math.random()*4,1),'Hz'],[['กระแส','Current'],fmt(b*n(),1),'A']];
+  case 'plc':case 'fx':{const c=Math.round(b*60*(new Date().getHours()+new Date().getMinutes()/60)*.85);return [[['ยอดผลิตวันนี้','Output today'],fmt(c),t(['ชิ้น','pcs'])],[['ความเร็ว','Speed'],fmt(b*n(),1),t(['ชิ้น/นาที','pcs/min'])]];}
+  case 'flow':return [[['อัตราไหล','Flow'],fmt(b*n(),1),'m³/h'],[['อุณหภูมิน้ำเย็น','Supply temp'],fmt(7+Math.random()*.6,1),'°C']];
+  case 'pt':return [[['ความดัน','Pressure'],fmt(al?f.alarm.v:b+(Math.random()-.5)*.15,2),'bar']];
+  case 'wm':return [[['อัตราไหล','Flow'],fmt(b*n(),2),'m³/h'],[['สัญญาณ NB-IoT','NB-IoT signal'],fmt(-88+Math.random()*6),'dBm'],[['ส่งข้อมูลทุก','Reports every'],'15',t(['นาที','min'])]];}
+ return [];}
+
+/* ---------- plant map ---------- */
+function mapSvg(){const f=fac(),pos=[];
+ const zones=f.zones.map(z=>`<g><rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="12" fill="#fbf8f0" stroke="#d8cfb8"/><text x="${z.x+12}" y="${z.y+22}" font-size="13" font-weight="700" fill="#5d6577">${E(t(z.n))}</text></g>`).join('');
+ /* place markers in a grid inside each zone */
+ const byZ={};f.devs.forEach((d,i)=>{(byZ[d.z]=byZ[d.z]||[]).push(i);});
+ for(const z of f.zones){const list=byZ[z.id]||[],cols=Math.max(1,Math.floor((z.w-20)/78)),rows=Math.ceil(list.length/cols);
+  list.forEach((i,k)=>{const c=k%cols,r=Math.floor(k/cols),cw=(z.w-20)/Math.min(cols,list.length),rh=(z.h-40)/Math.max(rows,1);pos[i]={x:z.x+10+cw*(c+.5),y:z.y+34+rh*(r+.5)};});}
+ const g=f.gw;
+ const links=f.devs.map((d,i)=>{const p=pos[i],c=PROTO[TY[d.t].p][2],mx=(p.x+g.x)/2;return `<path class="fl ${TY[d.t].p}" d="M${p.x},${p.y} C${mx},${p.y} ${mx},${g.y} ${g.x},${g.y}" stroke="${c}"/>`;}).join('');
+ const marks=f.devs.map((d,i)=>{const p=pos[i],T0=TY[d.t],c=PROTO[T0.p][2],al=st.alarm&&!st.ack&&f.alarm.d===i,on=st.sel===i;
+  return `<g class="mk${on?' on':''}${al?' al':''}" data-i="${i}" tabindex="0" role="button" aria-label="${E(devName(d))}" transform="translate(${p.x},${p.y})">
+  ${al?'<circle r="26" class="pulse"/>':''}<circle r="19" fill="${al?'#b83a3a':c}" stroke="#fff" stroke-width="3"/><g transform="translate(-9,-9) scale(.75)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICO[T0.ic]}</g>
+  ${d.q>1?`<g transform="translate(13,-15)"><rect x="-2" y="-9" width="${String(d.q).length*7+12}" height="16" rx="8" fill="#13233f"/><text x="${String(d.q).length*3.5+4}" y="3" text-anchor="middle" font-size="11" font-weight="700" fill="#e7cf93">×${d.q}</text></g>`:''}</g>`;}).join('');
+ return `<svg class="fxmap" viewBox="0 0 900 420" role="img" aria-label="${E(t(['ผังโรงงานและอุปกรณ์ที่เชื่อมต่อ','Plant layout and connected devices']))}">
+  <rect x="2" y="2" width="896" height="416" rx="16" fill="#fff" stroke="#e4dfd2"/>${zones}<g class="links">${links}</g>
+  <g transform="translate(${g.x},${g.y})"><rect x="-62" y="-30" width="124" height="60" rx="12" fill="#13233f" stroke="#e7cf93"/><text y="-6" text-anchor="middle" fill="#e7cf93" font-size="13" font-weight="700">CoreDash</text><text y="13" text-anchor="middle" fill="#c8d2e6" font-size="12">Gateway</text></g>${marks}</svg>`;}
+
+function devPanel(){const f=fac(),i=st.sel;if(i==null)return `<div class="sub" style="margin:0">${t(['แตะจุดบนผังเพื่อดูค่าสดของอุปกรณ์','Tap a point on the map to see live values'])}</div>`;
+ const d=f.devs[i],T0=TY[d.t],P=PROTO[T0.p],al=st.alarm&&!st.ack&&f.alarm.d===i;
+ return `<div class="row" style="gap:10px;align-items:flex-start"><span class="di sm" style="background:${al?'#b83a3a':P[2]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[T0.ic]}</svg></span>
+  <div style="flex:1;min-width:0"><h3>${E(devName(d))}${d.q>1?` <span class="tag">×${d.q}</span>`:''}</h3><div class="sub" style="margin:0">${E(model(d))} · <span class="tag" style="background:${P[2]}1a;color:${P[2]}">${t(P)}</span> · ${E(t(f.zones.find(z=>z.id===d.z).n))}</div></div></div>
+  <div class="lv">${vals(d,i).map(v=>`<div><span>${E(t(v[0]))}</span><b>${v[1]}<small> ${E(v[2])}</small></b></div>`).join('')}</div>
+  ${al?`<div class="warnbox" style="margin-top:8px">⚠ ${E(t(f.alarm.msg))}</div>`:''}
+  <p class="note" style="margin:10px 0 0">${E(t(T0.why))} · ${d.nw?t(['ติดตั้งใหม่','new device']):t(['ใช้เครื่องเดิมที่มี Modbus อยู่แล้ว','existing device, already has Modbus'])}</p>`;}
+
+/* ---------- phone ---------- */
+function phone(){const f=fac(),kw=avgKW(f)*(st.alarm&&f.alarm.peak?1.18:1)*(1+(Math.random()-.5)*.04),c=counts(f),on=st.alarm&&!st.ack;
+ const sp=st.hist.slice(-24),mx=Math.max(...sp,1),mn=Math.min(...sp,mx*.8);
+ const pts=sp.map((v,k)=>`${(k/(Math.max(sp.length-1,1)))*228},${46-(v-mn)/((mx-mn)||1)*40}`).join(' ');
+ return `<div class="phone" aria-label="${E(t(['ตัวอย่างหน้าจอมือถือ','Mobile app preview']))}"><div class="ph-notch"></div>
+  ${on&&Date.now()-st.alAt<7000?`<div class="ph-push${st.pushed?' still':''}"><b>CoreDash · ${E(t(f.name))}</b><span>${E(t(f.alarm.msg))}</span></div>`:''}
+  <div class="ph-scr"><div class="ph-top"><small>${t(['โรงงานตัวอย่าง','Model factory'])}</small><b>${E(t(f.name))}</b></div>
+  <div class="ph-kpi"><div><span>${t(['กำลังไฟตอนนี้','Power now'])}</span><b>${fmt(kw)}<small> kW</small></b></div><div><span>${t(['ค่าไฟวันนี้','Cost today'])}</span><b>${baht(st.kwh*RATE)}</b></div></div>
+  <svg class="ph-sp" viewBox="0 0 228 50" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#b8892b" stroke-width="2"/></svg>
+  <div class="ph-row"><span>${t(['อุปกรณ์ออนไลน์','Devices online'])}</span><b class="okc">${c.pts}/${c.pts}</b></div>
+  <div class="ph-list"><small>${t(['จุดสำคัญ','Key points'])}</small>${keyPts().map(([d,i])=>{const v=vals(d,i)[0],bad=st.alarm&&!st.ack&&f.alarm.d===i;return `<div class="${bad?'bad':''}"><span>${E(devName(d))}</span><b>${v[1]} <small>${E(v[2])}</small></b></div>`;}).join('')}</div>
+  <div class="ph-al ${on?'bad':''}"><div><b>${on?t(['แจ้งเตือน 1 รายการ','1 active alert']):t(['ไม่มีแจ้งเตือน','No active alerts'])}</b><span>${on?E(t(f.alarm.msg)):st.ack?t(['รับทราบแล้ว · บันทึกผู้รับทราบใน audit log','Acknowledged · recorded in the audit log']):t(['ทุกค่าอยู่ในเกณฑ์','All values within limits'])}</span></div>${on?`<button class="btn sm gold" id="phAck">${t(['รับทราบ','Acknowledge'])}</button>`:''}</div>
+  <div class="ph-tabs"><span class="on">${t(['ภาพรวม','Overview'])}</span><span>${t(['อุปกรณ์','Devices'])}</span><span>${t(['แจ้งเตือน','Alerts'])}</span><span>${t(['รายงาน','Reports'])}</span></div></div></div>`;}
+
+function keyPts(){const f=fac(),pick=[];const pref=['th','pt','flow','tc','atv','plc','vfd','sub','wm'];if(f.alarm.peak)pick.push(0);else pick.push(f.alarm.d);
+ for(const ty of pref){if(pick.length>=3)break;const i=f.devs.findIndex((d,k)=>d.t===ty&&!pick.includes(k));if(i>=0)pick.push(i);}return pick.map(i=>[f.devs[i],i]);}
+/* ---------- ROI ---------- */
+function invest(){const f=fac(),e=eco();const dev=f.devs.reduce((s,d)=>s+d.q*((d.nw?TY[d.t].hw:0)+TY[d.t].inst),0);return {dev,gw:+e.gw,eng:+e.eng,total:dev+ +e.gw+ +e.eng};}
+function savings(){const e=eco(),s=SC[st.sc];const r={energy:e.elec*s.e/100,down:e.downH*e.downC*s.d/100,water:e.water*s.w/100,labour:e.manH*e.wage*s.m/100,loss:e.loss*s.l/100};r.sum=r.energy+r.down+r.water+r.labour+r.loss;r.net=r.sum-e.sub;return r;}
+function roiChart(inv,net){const W=560,H=200,m=36,vals=[];for(let k=0;k<=m;k++)vals.push(-inv+net*k);const mx=Math.max(...vals,0),mn=Math.min(...vals,0),sx=k=>40+k/m*(W-56),sy=v=>28+(mx-v)/((mx-mn)||1)*(H-54);
+ const pb=net>0?inv/net:null;
+ return `<svg viewBox="0 0 ${W} ${H}" class="roic" role="img" aria-label="${E(t(['เงินสะสม 36 เดือน','Cumulative cash over 36 months']))}">
+ <line x1="40" x2="${W-16}" y1="${sy(0)}" y2="${sy(0)}" stroke="#13233f" stroke-width="1.2"/>
+ ${[0,12,24,36].map(k=>`<line x1="${sx(k)}" x2="${sx(k)}" y1="10" y2="${H-26}" stroke="#eee6d4"/><text x="${sx(k)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#6b7385">${k===0?t(['เริ่ม','start']):k+' '+t(['ด.','mo'])}</text>`).join('')}
+ <path d="M${vals.map((v,k)=>sx(k)+','+sy(v)).join(' L')}" fill="none" stroke="${net>0?'#2f8a5b':'#b83a3a'}" stroke-width="3"/>
+ <text x="48" y="${sy(-inv)-8}" font-size="11" fill="#b83a3a">${t(['ลงทุน','invest'])} ${baht(inv)}</text>
+ ${pb&&pb<=36?`<circle cx="${sx(pb)}" cy="${sy(0)}" r="6" fill="#b8892b" stroke="#fff" stroke-width="2"/><text x="${sx(pb)}" y="${sy(0)-12}" text-anchor="middle" font-size="12" font-weight="700" fill="#13233f">${t(['คืนทุน','payback'])} ${fmt(pb,1)} ${t(['ด.','mo'])}</text>`:''}
+ <text x="${W-18}" y="${sy(vals[m])+(vals[m]>0?-8:16)}" text-anchor="end" font-size="12" font-weight="700" fill="${vals[m]>0?'#2f8a5b':'#b83a3a'}">${baht(vals[m])}</text></svg>`;}
+function roiHtml(){const f=fac(),e=eco(),I=invest(),S2=savings(),pb=S2.net>0?I.total/S2.net:null,n3=S2.net*36-I.total;
+ const inp=(k,lbl,step)=>`<label class="field">${lbl}<input type="number" min="0" step="${step||1}" data-e="${k}" value="${e[k]}"></label>`;
+ const bars=[['energy',['ค่าไฟลดลง','Lower power bill'],'#b8892b'],['down',['เครื่องหยุดน้อยลง','Less downtime'],'#1f6fb2'],['loss',['ของเสียลดลง','Less scrap / spoilage'],'#6a4ea6'],['water',['น้ำรั่ว/สูญเสียลดลง','Less water loss'],'#1f8a8a'],['labour',['ไม่ต้องเดินจดมิเตอร์','No manual readings'],'#2f8a5b']];
+ const mxb=Math.max(...bars.map(b=>S2[b[0]]),1);
+ const verdict=pb==null?['bad',t(['ยังไม่คุ้ม: เงินที่ประหยัดได้ไม่พอจ่ายค่าบริการรายเดือน แนะนำเริ่มเฉพาะมิเตอร์หลักและจุดที่กินไฟมากก่อน','Not worth it yet: savings do not cover the monthly fee. Start with the main meter and the largest loads only'])]
+  :pb<=12?['ok',t([`คุ้มชัดเจน: คืนทุนใน ${fmt(pb,1)} เดือน`,`Clearly worth it: payback in ${fmt(pb,1)} months`])]
+  :pb<=36?['warn',t([`คุ้มระยะกลาง: คืนทุน ${fmt(pb,1)} เดือน ลองเริ่มเป็นเฟสเพื่อลดเงินลงทุนแรก`,`Medium-term: payback ${fmt(pb,1)} months — consider a phased start to cut upfront cost`])]
+  :['bad',t([`คืนทุนช้า (${fmt(pb,1)} เดือน) ลดขอบเขตเฟสแรกให้เหลือจุดที่ให้ผลมากที่สุด`,`Slow payback (${fmt(pb,1)} months) — trim phase 1 to the highest-value points`])];
+ /* break-even: energy % needed on its own */
+ const need=Math.max(0,(I.total/24+ +e.sub)/e.elec*100);
+ return `<div class="seg" role="tablist" id="scSeg">${Object.entries(SC).map(([k,v])=>`<button role="tab" aria-selected="${st.sc===k}" class="${st.sc===k?'on':''}" data-sc="${k}">${t(v.n)}</button>`).join('')}</div>
+ <p class="sub" style="margin-top:-6px">${t(SC[st.sc].d2)} · ${t(['สมมติฐาน','assumptions'])}: ${t(['ไฟ','power'])} −${SC[st.sc].e}% · ${t(['เวลาหยุด','downtime'])} −${SC[st.sc].d}% · ${t(['น้ำ','water'])} −${SC[st.sc].w}% · ${t(['ของเสีย','scrap'])} −${SC[st.sc].l}%</p>
+ <div class="roi">
+  <div><h3>${t(['ข้อมูลโรงงาน (แก้ได้)','Plant data (editable)'])}</h3><div class="form f2">
+   ${inp('elec',t(['ค่าไฟต่อเดือน (บาท)','Power bill / month (฿)']),1000)}${inp('water',t(['ค่าน้ำต่อเดือน (บาท)','Water bill / month (฿)']),500)}
+   ${inp('downH',t(['เครื่องหยุดไม่ได้วางแผน (ชม./เดือน)','Unplanned stops (h / month)']))}${inp('downC',t(['ความเสียหายต่อชั่วโมงที่หยุด (บาท)','Loss per stopped hour (฿)']),1000)}
+   ${inp('loss',t(f.lossN),1000)}${inp('manH',t(['เวลาเดินจดมิเตอร์/ทำรายงาน (ชม./เดือน)','Manual readings & reports (h / month)']))}</div>
+   <h3 style="margin-top:14px">${t(['เงินลงทุน (ประมาณการ แก้ตามใบเสนอราคา)','Investment (estimate — use the real quote)'])}</h3><div class="form f2">
+   ${inp('gw',t(['Gateway · สวิตช์ · ตัวแปลง (บาท)','Gateway · switch · converters (฿)']),1000)}${inp('eng',t(['ออกแบบ · ตั้งค่า · อบรม (บาท)','Design · commissioning · training (฿)']),1000)}
+   ${inp('sub',t(['ค่าบริการ CoreDash ต่อเดือน (บาท)','CoreDash subscription / month (฿)']),100)}<label class="field">${t(['อุปกรณ์ + ติดตั้งหน้างาน','Devices + field install'])}<input value="${baht(I.dev)}" disabled></label></div></div>
+  <div><div class="stats r4">
+   <div class="stat"><span>${t(['เงินลงทุนรวม','Total investment'])}</span><b>${baht(I.total)}</b></div>
+   <div class="stat"><span>${t(['ประหยัดสุทธิ/เดือน','Net saving / month'])}</span><b style="color:${S2.net>0?'var(--ok)':'var(--bad)'}">${baht(S2.net)}</b></div>
+   <div class="stat gold"><span>${t(['คืนทุน','Payback'])}</span><b>${pb==null?'—':fmt(pb,1)+' '+t(['เดือน','months'])}</b></div>
+   <div class="stat"><span>${t(['กำไรสุทธิ 3 ปี','3-year net'])}</span><b style="color:${n3>0?'var(--ok)':'var(--bad)'}">${baht(n3)}</b></div></div>
+   <div class="${verdict[0]==='ok'?'okbox':verdict[0]==='warn'?'note':'warnbox'}" style="margin-bottom:10px">${verdict[1]}</div>
+   ${roiChart(I.total,S2.net)}
+   <div class="bars">${bars.map(b=>`<div><span>${t(b[1])}</span><i><em style="width:${S2[b[0]]/mxb*100}%;background:${b[2]}"></em></i><b>${baht(S2[b[0]])}</b></div>`).join('')}<div class="minus"><span>${t(['หัก ค่าบริการรายเดือน','Less monthly subscription'])}</span><i></i><b>−${baht(+e.sub).slice(1)}</b></div></div>
+   <p class="note" style="margin-top:10px">${t([`จุดตัดสินใจง่าย ๆ: ถ้านับแค่ค่าไฟอย่างเดียว ต้องประหยัดได้ ${fmt(need,1)}% เพื่อคืนทุนใน 2 ปี`,`Simple test: counting power alone, a ${fmt(need,1)}% saving pays back within 2 years`])}</p></div></div>
+ <p class="sub" style="margin-top:10px">${t(['ตัวเลขทั้งหมดเป็นสมมติฐานเพื่อการนำเสนอ ไม่ใช่การรับประกันผล ค่าไฟเฉลี่ยที่ใช้คำนวณกำลังไฟ ≈ 4.2 บาท/หน่วย (อัตราเฉลี่ย กกพ. งวด ก.ย.–ธ.ค. 2569 ≈ 3.86 บาท ไม่รวม VAT) ควรใส่ตัวเลขจริงของลูกค้าทุกครั้ง','All figures are presentation assumptions, not a guarantee. Load is estimated at ≈ ฿4.2/kWh (Thai regulator average for Sep–Dec 2026 ≈ ฿3.86 excl. VAT). Always enter the customer\'s real numbers'])}</p>`;}
+
+/* ---------- static sections ---------- */
+const PROS=[[['เห็นทั้งโรงงานบนจอเดียว ทั้งเว็บและมือถือ','The whole plant on one screen, web and mobile'],['ไม่ต้องเดินดูหน้าเครื่อง ผู้บริหารเห็นตัวเลขเดียวกับหน้างาน','No walking the floor; management sees the same numbers as the floor']],
+ [['ค่าไฟลดลงจากข้อมูลจริง','Lower power bills from real data'],['เห็นเครื่องเดินตัวเปล่า ลมรั่ว ค่าพีค และไฟฟ้าต่อชิ้นงาน','Spot idling, air leaks, peak demand and energy per part']],
+ [['แจ้งเตือนก่อนเสียหาย','Alerts before damage'],['อุณหภูมิ ความดัน กระแสผิดปกติ เด้งเข้ามือถือทันที','Abnormal temperature, pressure or current pushed to phones']],
+ [['ซ่อมบำรุงตามสภาพจริง','Condition-based maintenance'],['ชั่วโมงเดินและแนวโน้มกระแส บอกว่าควรซ่อมเมื่อไร','Run hours and current trends tell you when to service']],
+ [['รายงานอัตโนมัติ','Automatic reports'],['รายงานพลังงาน ISO 50001 และรายงานโรงงานควบคุม ใช้ข้อมูลที่เก็บไว้แล้ว','Energy, ISO 50001 and designated-factory reports from stored data']],
+ [['ใช้ของเดิมได้','Reuses existing equipment'],['อินเวอร์เตอร์ PLC ตัวคุมอุณหภูมิที่มี Modbus อยู่แล้ว ต่อได้โดยไม่ซื้อใหม่','Inverters, PLCs and controllers with Modbus connect without replacement']]];
+const CONS=[[['มีเงินลงทุนแรก','Upfront investment'],['เริ่มเป็นเฟส: มิเตอร์หลัก + จุดกินไฟมากก่อน แล้วขยายด้วยเงินที่ประหยัดได้','Phase it: main meter + biggest loads first, expand from the savings']],
+ [['เครื่องเก่าบางรุ่นไม่มีพอร์ตสื่อสาร','Some old machines have no comms port'],['ติดมิเตอร์ไฟหรือเซนเซอร์เสริมแทน ไม่ต้องแก้เครื่อง','Add a power meter or sensor instead — no change to the machine']],
+ [['ต้องตรวจผังรีจิสเตอร์ทีละรุ่น','Register maps must be checked per model'],['ใช้คลังตัวอย่างและหน้า “ทดสอบสด” ยืนยันค่าก่อนส่งมอบ','Use the library and “Live test” to verify before hand-over']],
+ [['ความปลอดภัยไซเบอร์','Cyber-security'],['แยกวง OT ไม่เปิดพอร์ต 502 ออกเน็ต เข้าระบบด้วยสิทธิ์ตามบทบาทและ audit log','Separate OT network, no port 502 to the internet, role-based access and audit log']],
+ [['ได้ผลก็ต่อเมื่อมีคนใช้ข้อมูล','Value only comes if someone acts'],['กำหนดเจ้าของตัวเลข ประชุม 15 นาทีต่อสัปดาห์ดูรายงาน','Name an owner for the numbers; a 15-minute weekly review']],
+ [['พึ่งพาอินเทอร์เน็ต','Depends on internet'],['Gateway เก็บข้อมูลในโรงงานต่อได้ เมื่อเน็ตกลับมาค่อยส่งขึ้นเว็บ','The Gateway keeps logging on site and syncs when the link returns']]];
+const ROLES=[['owner',['เจ้าของ / ผู้บริหาร','Owner / MD'],['ต้นทุนต่อเดือน คืนทุน ภาพรวมทุกโรงงานบนมือถือ','Monthly cost, payback, every site on the phone'],['ค่าไฟต่อชิ้น · กำไร','Energy per unit · margin']],
+ ['plant',['ผู้จัดการโรงงาน','Plant manager'],['ยอดผลิต เวลาหยุด สาเหตุหยุด ต่อกะ','Output, downtime and stop reasons per shift'],['OEE · ยอดผลิต','OEE · output']],
+ ['mnt',['ฝ่ายซ่อมบำรุง','Maintenance'],['แจ้งเตือนก่อนเสีย ชั่วโมงเดินเครื่อง ประวัติซ่อม','Alerts before failure, run hours, history'],['MTBF · เวลาซ่อม','MTBF · repair time']],
+ ['energy',['ผู้รับผิดชอบด้านพลังงาน','Energy manager'],['รายงานอัตโนมัติ ค่าพีค ไฟต่อพื้นที่','Automatic reports, peak demand, load by area'],['kWh · kW พีค','kWh · peak kW']],
+ ['qa',['QA / QC','QA / QC'],['บันทึกอุณหภูมิอัตโนมัติสำหรับ GMP/HACCP ตรวจย้อนหลังได้','Automatic temperature records for GMP/HACCP audits'],['ค่าหลุดเกณฑ์ · ล็อตผลิต','Excursions · batches']],
+ ['acc',['บัญชี / จัดซื้อ','Finance / purchasing'],['ปันส่วนค่าไฟต่อแผนก ตรวจบิลการไฟฟ้า','Allocate power by department, verify utility bills'],['ต้นทุนต่อแผนก','Cost per department']],
+ ['op',['พนักงานหน้างาน','Operators'],['ไม่ต้องเดินจดมิเตอร์ เห็นค่าบนแท็บเล็ต','No more meter rounds; values on a tablet'],['เวลาที่ได้คืน','Time saved']]];
+const OBJ=[[['“แพงไป”','“Too expensive”'],['เปิดเครื่องคิดเลขด้านบนกับตัวเลขจริงของลูกค้า แล้วเสนอเฟส 1 เฉพาะจุดที่คืนทุนเร็วที่สุด','Run the calculator above with their real numbers, then propose a phase 1 with the fastest-payback points']],
+ [['“เครื่องเราเก่า ต่อไม่ได้”','“Our machines are too old”'],['ไม่ต้องต่อที่ตัวเครื่อง ติดมิเตอร์ไฟที่ตู้ไฟของเครื่องนั้นก็เห็นการเดิน/หยุดและพลังงานแล้ว','No need to touch the machine — a meter in its panel already shows run/stop and energy']],
+ [['“กลัวโดนแฮก”','“We worry about hacking”'],['ระบบอ่านอย่างเดียวเป็นค่าเริ่มต้น แยกวง OT ใช้ HTTPS + API key สิทธิ์ตามบทบาท และบันทึกทุกคำสั่ง','Read-only by default, separate OT network, HTTPS + API keys, role-based rights and every command logged']],
+ [['“ไม่มีคนไอทีดูแล”','“We have no IT staff”'],['Gateway ตั้งค่าจากหน้าเว็บนี้ ไฟล์เดียว เราดูแลระยะไกลและอบรมให้','The Gateway is configured from this web page with one file; we support remotely and train your team']],
+ [['“มี SCADA อยู่แล้ว”','“We already have SCADA”'],['ต่อร่วมได้ CoreDash อ่าน Modbus TCP ขนานกับ SCADA เดิม เพิ่มมือถือและรายงานผู้บริหาร','It runs alongside — CoreDash reads Modbus TCP in parallel and adds mobile and management reports']],
+ [['“ขอดูผลจริงก่อน”','“Show me results first”'],['เสนอนำร่อง 30 วัน: มิเตอร์หลัก 1 จุด + จุดกินไฟมาก 2–3 จุด แล้วสรุปตัวเลขร่วมกัน','Offer a 30-day pilot: main meter + 2–3 big loads, then review the numbers together']]];
+const PITCH=[['เล่าปัญหา','Tell the story'],['ใช้เรื่องของโรงงานตัวอย่างที่ขนาดใกล้ลูกค้าที่สุด','Use the model factory closest to the customer’s size'],
+ ['โชว์ผังสด','Show the live map'],['แตะอุปกรณ์ที่ลูกค้ามีอยู่จริง ชี้ว่าต่อได้ทั้งของเดิมและของใหม่','Tap devices the customer actually has — old and new both connect'],
+ ['จำลองเหตุผิดปกติ','Trigger an alert'],['กดปุ่มจำลอง ให้ดูแจ้งเตือนเด้งเข้ามือถือ แล้วกด “รับทราบ”','Press simulate, watch the phone alert, then acknowledge it'],
+ ['คิดตัวเลขกับลูกค้า','Do the numbers together'],['ใส่ค่าไฟและชั่วโมงหยุดจริงของลูกค้า เริ่มจากกรณีระมัดระวัง','Enter their real bill and downtime; start with the conservative case'],
+ ['ปิดด้วยนำร่อง','Close with a pilot'],['เสนอเฟส 1 หรือนำร่อง 30 วัน และกด “สร้างโครงการจากโรงงานนี้” เพื่อทำใบเสนอราคา','Offer phase 1 or a 30-day pilot, and use “Build project from this plant” for the quote']];
+
+/* ---------- render ---------- */
+let api=null,root=null;
+function render(a){api=a||api;root=document.getElementById('fx');const f=fac(),c=counts(f);
+ if(!st.hist.length)for(let k=0;k<24;k++)st.hist.push(avgKW(f)*(1+(Math.random()-.5)*.08));
+ if(!st.kwh){const h=new Date().getHours()+new Date().getMinutes()/60;st.kwh=avgKW(f)*h*.9;st.wat=f.devs.filter(d=>d.t==='wm').reduce((s,d)=>s+d.b*d.q,0)*h*.7;}
+ st.mapKey='';root.innerHTML=`
+ <div class="card fxhero">
+  <div class="fxsize" role="tablist" aria-label="${E(t(['ขนาดโรงงาน','Plant size']))}">${F.map(x=>`<button role="tab" aria-selected="${x.k===st.f}" class="${x.k===st.f?'on':''}" data-f="${x.k}"><small>${t(['โรงงานขนาด','Size'])}</small><b>${t(x.size)}</b><span>${E(t(x.name))}</span></button>`).join('')}</div>
+  <div class="fxhead"><div style="flex:1;min-width:260px"><span class="badge">${t(['โรงงานตัวอย่าง · ชื่อสมมติ','Model factory · fictional name'])}</span>
+   <h2 class="fxname">${E(t(f.name))}</h2><div class="sub" style="margin:2px 0 8px">${E(t(f.kind))}</div><p style="margin:0;max-width:720px">${E(t(f.story))}</p></div>
+   <div class="fxfacts">${f.facts.map(x=>`<div><span>${E(t(x))}</span><b>${E(t(x[2]))}</b></div>`).join('')}<div><span>${t(['จุดเชื่อมต่อ','Connected points'])}</span><b>${c.pts}</b></div></div></div>
+  <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap">${Object.entries(c.by).map(([p,n])=>`<span class="tag" style="background:${PROTO[p][2]}1a;color:${PROTO[p][2]}">${t(PROTO[p])} · ${n}</span>`).join('')}
+   <div style="flex:1"></div><button class="btn" id="fxPresent">${t(['โหมดนำเสนอ','Presentation mode'])}</button><button class="btn ${st.alarm?'':'danger'}" id="fxAlarm">${st.alarm?t(['ล้างเหตุจำลอง','Clear simulation']):t(['จำลองเหตุผิดปกติ','Simulate an alert'])}</button><button class="btn gold" id="fxBuild">${t(['สร้างโครงการจากโรงงานนี้','Build project from this plant'])}</button></div></div>
+ <div class="stats fxk" id="fxKpi"></div>
+ <div class="fxgrid"><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2>${t(['ผังโรงงาน · อุปกรณ์ที่เชื่อมต่อ','Plant map · connected devices'])}</h2><span class="sub" style="margin:0"><span class="live"></span> ${t(['ค่าจำลองอัปเดตทุก 2 วินาที','Simulated values update every 2 s'])}</span></div>
+   <div class="scroll"><div id="fxMap"></div></div>
+   <div class="fxchain">${['rtu','tcp','mqtt'].filter(p=>c.by[p]).map(p=>`<span><i style="background:${PROTO[p][2]}"></i>${t(PROTO[p])}</span>`).join('')}<span class="ar2">→</span><b>CoreDash Gateway</b><span class="ar2">→</span><b>${t(['คลาวด์ · HTTPS','Cloud · HTTPS'])}</b><span class="ar2">→</span><b>${t(['เว็บ + มือถือ','Web + mobile'])}</b></div>
+   <div class="card inset" id="fxDev"></div></div>
+  <div class="fxphone"><div id="fxPhone"></div><p class="sub" style="text-align:center;margin-top:8px">${t(['ดู แจ้งเตือน รับทราบ และสั่งงาน (ต้องยืนยัน + สิทธิ์ผู้ควบคุม) ได้จากมือถือ','View, get alerts, acknowledge and command (confirmation + operator role) from the phone'])}</p></div></div>
+ <div class="card" style="margin-top:16px"><h2>${t(['อุปกรณ์ที่เชื่อมต่อในโรงงานนี้','Devices connected in this plant'])}</h2><div class="sub">${t(['ชนิดอุปกรณ์หลากหลาย ต่อผ่าน 3 ช่องทาง: Modbus RTU (สาย RS-485), Modbus TCP (สาย LAN) และ MQTT ผ่าน NB-IoT (ไม่ต้องเดินสาย)','A wide mix of devices over three links: Modbus RTU (RS-485), Modbus TCP (LAN) and MQTT over NB-IoT (no cabling)'])}</div>
+  <div class="scroll"><table class="rt"><thead><tr><th>${t(['พื้นที่','Area'])}</th><th>${t(['อุปกรณ์','Device'])}</th><th>${t(['รุ่นตัวอย่าง','Example model'])}</th><th>${t(['การเชื่อมต่อ','Link'])}</th><th class="n">${t(['จำนวน','Qty'])}</th><th>${t(['ของใหม่/ของเดิม','New / existing'])}</th><th>${t(['ได้อะไร','What it gives you'])}</th></tr></thead><tbody>
+  ${f.devs.map((d,i)=>{const P=PROTO[TY[d.t].p];return `<tr class="clk" data-i="${i}"><td>${E(t(f.zones.find(z=>z.id===d.z).n))}</td><td><b>${E(devName(d))}</b></td><td>${E(model(d))}</td><td><span class="tag" style="background:${P[2]}1a;color:${P[2]}">${t(P)}</span></td><td class="n">${d.q}</td><td>${d.nw?`<span class="pill warn">${t(['ติดตั้งใหม่','new'])}</span>`:`<span class="pill ok">${t(['ใช้ของเดิม','existing'])}</span>`}</td><td>${E(t(TY[d.t].why))}</td></tr>`;}).join('')}</tbody></table></div></div>
+ <div class="card" style="margin-top:16px"><h2>${t(['จุดคุ้มทุน · คุ้มไหม?','Payback · is it worth it?'])}</h2><div class="sub">${t(['ตัวเลขตั้งต้นของ','Starting figures for'])} ${E(t(f.name))} · ${t(['แก้ทุกช่องให้เป็นตัวเลขของลูกค้าได้ระหว่างนำเสนอ','edit any field with the customer’s numbers during the meeting'])}</div><div id="fxRoi"></div></div>
+ <div class="g2" style="margin-top:16px"><div class="card"><h2>✓ ${t(['ข้อดี','Benefits'])}</h2><div class="pc">${PROS.map(p=>`<div class="y"><b>${E(t(p[0]))}</b><span>${E(t(p[1]))}</span></div>`).join('')}</div></div>
+  <div class="card"><h2>! ${t(['ข้อจำกัด และวิธีรับมือ','Limitations and how we handle them'])}</h2><div class="pc">${CONS.map(p=>`<div class="x"><b>${E(t(p[0]))}</b><span>${E(t(p[1]))}</span></div>`).join('')}</div></div></div>
+ <div class="card" style="margin-top:16px"><h2>${t(['ใครได้ประโยชน์','Who benefits'])}</h2><div class="roles">${ROLES.map(r=>`<div><b>${E(t(r[1]))}</b><span>${E(t(r[2]))}</span><em>${t(['ตัวเลขที่ดู','Watches'])}: ${E(t(r[3]))}</em></div>`).join('')}</div></div>
+ <div class="g2 sales" style="margin-top:16px"><div class="card"><h2>${t(['ลำดับนำเสนอ 10 นาที','10-minute pitch'])} <span class="tag">${t(['สำหรับเซลล์','for sales'])}</span></h2><ol class="steps">${[0,2,4,6,8].map(k=>`<li><span><b>${E(t(PITCH[k]))}</b> — ${E(t(PITCH[k+1]))}</span></li>`).join('')}</ol></div>
+  <div class="card"><h2>${t(['เมื่อลูกค้าแย้ง','Handling objections'])} <span class="tag">${t(['สำหรับเซลล์','for sales'])}</span></h2><div class="obj">${OBJ.map(o=>`<details><summary>${E(t(o[0]))}</summary><p>${E(t(o[1]))}</p></details>`).join('')}</div></div></div>`;
+ root.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{st.f=b.dataset.f;keep('fx.f',st.f);st.sel=null;st.alarm=false;st.ack=false;st.hist=[];st.kwh=0;render();});
+ document.getElementById('fxAlarm').onclick=()=>{st.alarm=!st.alarm;st.ack=false;st.alAt=Date.now();st.pushed=false;if(st.alarm){st.sel=fac().alarm.d;api.toast(t(fac().alarm.msg));}render();};
+ document.getElementById('fxPresent').onclick=()=>{document.body.classList.toggle('present');document.getElementById('fxPresent').textContent=document.body.classList.contains('present')?t(['ออกจากโหมดนำเสนอ','Exit presentation']):t(['โหมดนำเสนอ','Presentation mode']);};
+ if(document.body.classList.contains('present'))document.getElementById('fxPresent').textContent=t(['ออกจากโหมดนำเสนอ','Exit presentation']);
+ document.getElementById('fxBuild').onclick=build;
+ root.querySelectorAll('tr.clk').forEach(tr=>tr.onclick=()=>{st.sel=+tr.dataset.i;live();document.getElementById('fxMap').scrollIntoView({behavior:'smooth',block:'center'});});
+ renderRoi();live();clearInterval(st.tick);st.tick=setInterval(live,2000);}
+function renderRoi(){const el=document.getElementById('fxRoi');el.innerHTML=roiHtml();
+ el.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{st.sc=b.dataset.sc;keep('fx.sc',st.sc);renderRoi();});
+ el.querySelectorAll('[data-e]').forEach(i=>i.onchange=()=>{eco()[i.dataset.e]=Math.max(0,+i.value||0);renderRoi();});}
+function live(){if(!root||!document.getElementById('fxMap'))return;const f=fac(),c=counts(f),kw=avgKW(f)*(st.alarm&&f.alarm.peak?1.18:1)*(1+(Math.random()-.5)*.04);
+ st.hist.push(kw);if(st.hist.length>60)st.hist.shift();st.kwh+=kw*2/3600;st.wat+=f.devs.filter(d=>d.t==='wm').reduce((s,d)=>s+d.b*d.q,0)*2/3600;
+ const on=st.alarm&&!st.ack;
+ document.getElementById('fxKpi').innerHTML=[[t(['กำลังไฟตอนนี้','Power now']),fmt(kw)+' kW'],[t(['ไฟวันนี้','Energy today']),fmt(st.kwh)+' kWh'],[t(['ค่าไฟวันนี้','Cost today']),baht(st.kwh*RATE)],[t(['น้ำวันนี้','Water today']),fmt(st.wat,1)+' m³'],[t(['อุปกรณ์ออนไลน์','Devices online']),c.pts+' / '+c.pts],[t(['แจ้งเตือน','Alerts']),on?'1':'0']].map((s,k)=>`<div class="stat${k===5&&on?' alarm':''}"><span>${s[0]}</span><b>${s[1]}</b></div>`).join('');
+ const mk=[st.f,st.sel,st.alarm,st.ack,LANG].join('|'),fm=document.getElementById('fxMap');if(mk!==st.mapKey||!fm.firstChild){st.mapKey=mk;fm.innerHTML=mapSvg();bindMap();}
+ document.getElementById('fxDev').innerHTML=devPanel();document.getElementById('fxPhone').innerHTML=phone();if(st.alarm)st.pushed=true;
+ const ack=document.getElementById('phAck');if(ack)ack.onclick=()=>{st.ack=true;api.toast(t(['รับทราบแล้ว · บันทึกใน audit log','Acknowledged · logged in the audit trail']));live();};}
+function bindMap(){document.querySelectorAll('#fxMap .mk').forEach(m=>{const go=()=>{st.sel=+m.dataset.i;live();};m.onclick=go;m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});
+}
+function build(){const f=fac();if(api.S.proj.length&&!confirm(t(['แทนที่โครงการปัจจุบันด้วยอุปกรณ์ของโรงงานนี้?','Replace the current project with this plant’s devices?'])))return;
+ api.S.proj.length=0;let skipped=0;
+ for(const d of f.devs){const T0=TY[d.t];if(!T0.lib){skipped+=d.q;continue;}const L=LIB.find(l=>l.id===T0.lib);const n=Math.min(d.q,10);
+  for(let k=0;k<n;k++){const x=api.fromLib(L);x.name=devName(d)+(d.q>1?' '+(k+1):'')+' · '+L.model;if(x.driver==='modbus-rtu')x.path=d.z==='mdb'||d.z==='sub'?'/dev/ttyUSB0':'/dev/ttyUSB'+(1+f.zones.findIndex(z=>z.id===d.z)%3);api.addToProject(x,true);}}
+ api.align();api.save();api.toast(t([`สร้างโครงการ ${api.S.proj.length} อุปกรณ์แล้ว`,`Project built with ${api.S.proj.length} devices`])+(skipped?t([` · มิเตอร์น้ำ ${skipped} จุดต่อผ่าน MQTT แยก`,` · ${skipped} water meters connect separately over MQTT`]):''));location.hash='#project';}
+function stop(){clearInterval(st.tick);st.tick=null;}
+return {render,stop};})();
+
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -824,6 +1145,8 @@ function renderProject(){const P=S.proj,tags=P.reduce((s,d)=>s+d.regs.filter(r=>
  const y=fullYaml(P);$('yamlAll').innerHTML=hl(y);$('fname').textContent='coredash-modbus.yaml';}
 ['siteId','siteName','gwPort','cors'].forEach((id,i)=>$(id).onchange=()=>{S.site[['id','name','port','cors'][i]]=$(id).value;save();renderProject();});
 $('copyAll').onclick=()=>copy(fullYaml(S.proj));$('dlAll').onclick=()=>{if(issues().some(i=>i[0]==='bad')&&!confirm(T('ยังมีปัญหาที่ต้องแก้ (สีแดง) ดาวน์โหลดต่อหรือไม่?','There are problems to fix (red). Download anyway?')))return;download('coredash-modbus.yaml',fullYaml(S.proj));};
+function alignBuses(){for(const [k,l] of buses())if(k!=='TCP'){const f=l[0];l.forEach((d,i)=>{d.baudRate=f.baudRate;d.parity=f.parity;d.stopBits=f.stopBits;d.unitId=i+1;});}}
+const FXAPI={S,fromLib,addToProject:(d,q)=>addToProject(d,q),save:()=>save(),toast:x=>toast(x),align:alignBuses};
 $('addAll').onclick=()=>{let tcpN=0;for(const L of LIB){const d=fromLib(L);if(L.proto==='rtu'){d.path=['power'].includes(L.cat)?'/dev/ttyUSB0':L.cat==='drive'?'/dev/ttyUSB1':'/dev/ttyUSB2';}addToProject(d,true);}
  /* align serial settings per port for the demo */for(const [k,l] of buses())if(k!=='TCP'){const f=l[0];l.forEach((d,i)=>{d.baudRate=f.baudRate;d.parity=f.parity;d.stopBits=f.stopBits;d.unitId=i+1;});}save();renderProject();renderNav();renderStrip();toast(T('เพิ่มตัวอย่าง 10 รุ่นแล้ว · จัดเลขสเลฟและความเร็วต่อสายให้แล้ว','Added all 10 examples · slave IDs and baud per bus aligned'));};
 $('clearP').onclick=()=>{if(confirm(T('ล้างอุปกรณ์ทั้งหมดในโครงการ?','Remove every device from the project?'))){S.proj=[];save();renderProject();renderNav();renderStrip();}};
@@ -904,14 +1227,14 @@ function setupLang(){$('homeLink').href=LANG==='en'?'../en.html':'../';$('homeLi
   a.onclick=e=>{e.preventDefault();if(!on)location.href='?lang='+a.dataset.l+location.hash;};});}
 
 /* ---------- nav / route ---------- */
-const TITLES=LANG==='en'?{devices:['Example devices','Pick a model from the strip below (scroll left-right), adjust it, then add it to the project'],project:['Project · bus','Collect every device, validate the setup and build the Gateway config'],live:['Live test','Read real values from devices, before and after installing the Gateway'],guide:['Wiring guide','Wiring, setup, installation and troubleshooting for Modbus RTU / TCP']}:{devices:['อุปกรณ์ตัวอย่าง','เลือกรุ่นจากแถบด้านล่าง (เลื่อนซ้าย-ขวาได้) ปรับค่าแล้วเพิ่มเข้าโครงการ'],project:['โครงการ · สายสื่อสาร','รวมอุปกรณ์ทุกตัว ตรวจความถูกต้อง และสร้างไฟล์ตั้งค่า Gateway'],live:['ทดสอบสด','อ่านค่าจริงจากอุปกรณ์ ก่อนและหลังติดตั้ง Gateway'],guide:['คู่มือต่อพ่วง','ต่อสาย ตั้งค่า ติดตั้ง และแก้ปัญหา Modbus RTU / TCP']};
+const TITLES=LANG==='en'?{factory:['Model factory','A fictional demo plant for sales presentations: live devices, mobile view and payback'],devices:['Example devices','Pick a model from the strip below (scroll left-right), adjust it, then add it to the project'],project:['Project · bus','Collect every device, validate the setup and build the Gateway config'],live:['Live test','Read real values from devices, before and after installing the Gateway'],guide:['Wiring guide','Wiring, setup, installation and troubleshooting for Modbus RTU / TCP']}:{factory:['โรงงานตัวอย่าง','โรงงานจำลอง (ชื่อสมมติ) สำหรับนำเสนอลูกค้า: อุปกรณ์สด มือถือ และจุดคุ้มทุน'],devices:['อุปกรณ์ตัวอย่าง','เลือกรุ่นจากแถบด้านล่าง (เลื่อนซ้าย-ขวาได้) ปรับค่าแล้วเพิ่มเข้าโครงการ'],project:['โครงการ · สายสื่อสาร','รวมอุปกรณ์ทุกตัว ตรวจความถูกต้อง และสร้างไฟล์ตั้งค่า Gateway'],live:['ทดสอบสด','อ่านค่าจริงจากอุปกรณ์ ก่อนและหลังติดตั้ง Gateway'],guide:['คู่มือต่อพ่วง','ต่อสาย ตั้งค่า ติดตั้ง และแก้ปัญหา Modbus RTU / TCP']};
 function renderNav(){const P=S.proj,iss=P.length?issues().filter(i=>i[0]==='bad').length:0;
  $('cap-project').textContent=P.length?`${P.length} ${T('อุปกรณ์','devices')} · ${P.reduce((s,d)=>s+d.regs.filter(r=>r.on).length,0)} ${T('ค่า','values')}`:T('ยังไม่มีอุปกรณ์','No devices yet');
  const b=$('bd-project');b.textContent=iss?String(iss):P.length?String(P.length):'';b.className='bd'+(iss?' show red':P.length?' show':'');
  $('chip').querySelector('span').textContent=P.length?T(`โครงการ ${P.length} อุปกรณ์${iss?' · ต้องแก้ '+iss:' · พร้อมใช้'}`,`Project ${P.length} devices${iss?' · '+iss+' to fix':' · ready'}`):T('คลัง 10 รุ่น · พร้อมใช้','10-model library · ready');}
-function route(){let p=(location.hash||'#devices').slice(1);if(/^g\d+$/.test(p)){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-guide'));setNav('guide');return;}if(!TITLES[p])p='devices';
+function route(){let p=(location.hash||'#factory').slice(1);if(/^g\d+$/.test(p)){FX.stop();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-guide'));setNav('guide');return;}if(!TITLES[p])p='factory';
  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));setNav(p);window.scrollTo(0,0);
- if(p==='project')renderProject();if(p==='devices'){renderStrip();renderDetail();}}
+ if(p==='factory')FX.render(FXAPI);else FX.stop();if(p==='project')renderProject();if(p==='devices'){renderStrip();renderDetail();}}
 function setNav(p){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));$('title').textContent=TITLES[p][0];$('subtitle').textContent=TITLES[p][1];}
 addEventListener('hashchange',route);
 applyStatic();setupLang();renderFilters();renderNav();route();
