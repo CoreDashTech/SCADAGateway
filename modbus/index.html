@@ -196,6 +196,32 @@ body.present .side{display:none}body.present .app{grid-template-columns:1fr}body
 @media(max-width:1100px){.fxgrid{grid-template-columns:minmax(0,1fr)}.roi{grid-template-columns:minmax(0,1fr)}}
 #p-factory .card,.fxgrid>*{min-width:0}
 @media(max-width:760px){.fxsize{gap:6px}.fxsize button{padding:8px}.fxsize button b{font-size:15px}.fxsize button span{display:none}.form.f2{grid-template-columns:1fr}.bars div{grid-template-columns:110px minmax(0,1fr) 80px;font-size:12px}.fxname{font-size:23px}}
+
+/* ===== wireless IoT sites ===== */
+.isites{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.isites button{border:1px solid #e2d8c0;background:#fff;border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:8px;align-items:center;min-height:66px}
+.isites .ie{grid-row:span 2;font-size:24px;width:34px;height:34px;display:grid;place-items:center;background:#f6efdc;border-radius:10px}
+.isites b{font:700 15px 'Noto Serif Thai',serif;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.isites small{font-size:11.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.isites button.on{background:linear-gradient(160deg,#13233f,#1c3157);border-color:#c99a3b}.isites button.on b{color:#f3dfa9}.isites button.on small{color:#c8d2e6}.isites button.on .ie{background:rgba(243,223,169,.15)}
+.ihero{display:flex;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,#fffdf8,#f4f1e6);margin-bottom:16px}
+.iuse{display:grid;gap:6px;flex:0 1 420px;align-content:start}.iuse div{background:#fff;border:1px solid #e6efe9;border-left:4px solid var(--ok);border-radius:10px;padding:7px 10px;font-size:13.5px}
+.igrid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.i3d{position:relative;height:500px;border-radius:12px;overflow:hidden;background:#f3efe6;border:1px solid #e8e2d3;touch-action:none}
+.i3d canvas{display:block;width:100%!important;height:100%!important}
+.iload{position:absolute;inset:0;display:grid;place-items:center;color:var(--mu);font-weight:600;padding:20px;text-align:center}
+.ilegend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font-size:13px}.ilegend span{display:inline-flex;gap:6px;align-items:center}.ilegend i,.ihow i{width:12px;height:12px;border-radius:50%}
+.btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.iempty{display:grid;gap:6px;color:var(--mu)}.iempty b{color:var(--navy);font-family:'Noto Serif Thai',serif;font-size:17px}.ihow{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px;font-size:13px;color:var(--ink)}.ihow span{display:inline-flex;gap:6px;align-items:center}
+.inum{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}.inum.sm{width:24px;height:24px;font-size:12px}
+.ipath{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin:10px 0;font-size:12.5px}.ipath span{background:#f3efe4;border-radius:8px;padding:2px 8px;color:var(--navy);font-weight:600}.ipath em{font-style:normal;font-weight:700;font-size:12px}
+.ifacts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ifacts div{background:#fbf8f0;border:1px solid #eee5d0;border-radius:10px;padding:6px 9px}.ifacts span{display:block;font-size:11.5px;color:var(--mu)}.ifacts b{font-size:13.5px;color:var(--navy)}
+#iDev .lv div{display:grid;gap:4px}#iDev .lv .btn{justify-self:start}
+.itopic{margin-top:8px;font-size:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.itopic span{font-weight:700;color:var(--mu)}.itopic code{background:#13233f;color:#e7cf93;padding:3px 8px;border-radius:6px;word-break:break-all}
+pre.code{max-height:460px;overflow:auto;background:#0f1d35;color:#dbe3f2;border-radius:12px;padding:14px;font:12.5px/1.55 var(--mono);white-space:pre}
+tr.sel td{background:#fbf3df}
+@media(max-width:1200px){.isites{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.igrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.isites{grid-template-columns:repeat(2,minmax(0,1fr))}.i3d{height:380px}.ifacts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -205,6 +231,7 @@ body.present .side{display:none}body.present .app{grid-template-columns:1fr}body
   <div class="tools"><a href="../" id="homeLink" class="home"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span data-en="Home">หน้าหลัก</span></a><a href="../water/" id="waterLink"><span data-en="Water">มิเตอร์น้ำ</span></a><span class="lang" id="langSw" role="group" aria-label="Language"><a data-l="th" href="?lang=th">TH</a><a data-l="en" href="?lang=en">EN</a></span></div>
   <nav class="nav" id="nav">
    <a href="#factory" data-p="factory" class="fxnav"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M4 20V10l5 3V10l5 3V6h6v14"/><path d="M17 9h1M17 12h1M17 15h1"/></svg></span><span class="tx"><span data-en="Model factory">โรงงานตัวอย่าง</span><small data-en="For sales · S / M / L plants">สำหรับนำเสนอ · เล็ก กลาง ใหญ่</small></span><em class="bd show gold" data-en="DEMO">เดโม</em></a>
+   <a href="#iot" data-p="iot" class="fxnav"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0114 0"/><path d="M8.5 15.5a5 5 0 017 0"/><circle cx="12" cy="19" r="1.2"/><path d="M2 9a14.5 14.5 0 0120 0"/></svg></span><span class="tx"><span data-en="Wireless IoT sites">ไซต์ IoT ไร้สาย</span><small data-en="Home · dorm · greenhouse · farm · 3D">บ้าน หอพัก โรงเรือน ฟาร์ม · 3D</small></span><em class="bd show gold" data-en="3D">3D</em></a>
    <a href="#devices" data-p="devices"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="tx"><span data-en="Example devices">อุปกรณ์ตัวอย่าง</span><small id="cap-devices" data-en="10 models with register maps">10 รุ่นพร้อมผังรีจิสเตอร์</small></span><em class="bd" id="bd-devices"></em></a>
    <a href="#project" data-p="project"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><span class="tx"><span data-en="Project · bus">โครงการ · สายสื่อสาร</span><small id="cap-project">ยังไม่มีอุปกรณ์</small></span><em class="bd" id="bd-project"></em></a>
    <a href="#live" data-p="live"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span class="tx"><span data-en="Live test">ทดสอบสด</span><small>USB-RS485 · Gateway</small></span><em class="bd" id="bd-live"></em></a>
@@ -217,6 +244,9 @@ body.present .side{display:none}body.present .app{grid-template-columns:1fr}body
 
   <!-- ============ MODEL FACTORY ============ -->
   <section class="page" id="p-factory"><div id="fx"></div></section>
+
+  <!-- ============ WIRELESS IoT ============ -->
+  <section class="page" id="p-iot"><div id="iot"></div></section>
 
   <!-- ============ DEVICES ============ -->
   <section class="page" id="p-devices">
@@ -920,6 +950,521 @@ function build(){const f=fac();if(api.S.proj.length&&!confirm(t(['แทนท�
 function stop(){clearInterval(st.tick);st.tick=null;}
 return {render,stop};})();
 
+/* ===== ไซต์ IoT ไร้สาย · Wi-Fi · 4G · NB-IoT · LoRa (3D + MQTT สด + เฟิร์มแวร์ + ไฟล์ Gateway) ===== */
+const IOT=(()=>{
+const t=a=>Array.isArray(a)?(LANG==='en'?a[1]:a[0]):a;
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=0)=>Number(n).toLocaleString(LOC,{maximumFractionDigits:d,minimumFractionDigits:d});
+const NET={wifi:{n:['Wi-Fi','Wi-Fi'],c:'#1f6fb2'},lte:{n:['4G LTE','4G LTE'],c:'#c27c12'},nb:{n:['NB-IoT','NB-IoT'],c:'#1f8a8a'},lora:{n:['LoRa','LoRa'],c:'#6a4ea6'},lan:{n:['สาย LAN / ไฟเบอร์','LAN / fibre'],c:'#13233f'}};
+const PW={ac:['ไฟบ้าน 220 V','Mains 220 V'],bat:['แบตเตอรี่ (ปี+)','Battery (years)'],sol:['โซลาร์เซลล์ + แบต','Solar + battery'],dc:['ไฟ DC จากตู้','DC from panel']};
+/* fields: [key, name, unit, base, noise, decimals, kind]  kind: n=number b=bool */
+const SITES=[
+{k:'home',ic:'🏠',n:['บ้านอัจฉริยะ','Smart home'],sub:['บ้าน 2 ชั้น · เน็ตไฟเบอร์','2-storey house · fibre internet'],
+ story:['เจ้าของบ้านอยากรู้ว่าค่าไฟเดือนละ 4,000 บาทหายไปที่ไหน โซลาร์ผลิตได้จริงเท่าไร และอยากได้แจ้งเตือนเมื่อน้ำรั่วหรือประตูเปิดตอนไม่อยู่บ้าน','The owners want to know where a ฿4,000 monthly power bill goes, what the solar really produces, and get alerts for leaks or an open door while away'],
+ scene:'home',hubs:[{id:'router',n:['เราเตอร์ Wi-Fi บ้าน','Home Wi-Fi router'],p:[2,3.6,-1],kind:'router',net:'lan'},{id:'tower',n:['เสาสัญญาณมือถือ (NB-IoT)','Cell tower (NB-IoT)'],p:[24,0,-18],kind:'tower',net:'lte'}],
+ devs:[
+ {id:'pwr',n:['มิเตอร์ไฟหลัก','Main power meter'],hw:'ESP32 + PZEM-004T v3 (CT 100 A)',net:'wifi',to:'router',pw:'ac',ev:10,price:900,p:[-5.8,1.4,4.6],f:[['p',['กำลังไฟ','Power'],'W',1450,.25,0],['v',['แรงดัน','Voltage'],'V',229,.01,1],['e',['พลังงานสะสม','Energy'],'kWh',8421,0,1]],
+  tip:['ติดในตู้ไฟหลัก คล้อง CT ที่สายเฟสหลังเบรกเกอร์เมน (ให้ช่างไฟฟ้าติดตั้ง)','Inside the main panel, CT on the phase after the main breaker (electrician install)']},
+ {id:'solar',n:['อินเวอร์เตอร์โซลาร์','Solar inverter'],hw:'ESP32 + MAX3485 (Modbus RS-485 ของอินเวอร์เตอร์)',net:'wifi',to:'router',pw:'dc',ev:30,price:700,p:[6.1,1.6,1.5],f:[['pv',['กำลังผลิต','PV power'],'W',2300,.2,0],['today',['ผลิตวันนี้','Today'],'kWh',11.4,0,1]],
+  tip:['ต่อพอร์ต RS-485 ของอินเวอร์เตอร์ (ดูผังรีจิสเตอร์ของยี่ห้อ) ติดข้างอินเวอร์เตอร์ในร่ม','Wire to the inverter RS-485 port (use its register map), mounted beside it in the shade']},
+ {id:'ac',n:['แอร์ห้องนอน','Bedroom AC'],hw:'ESP32 + IR LED + SHT31',net:'wifi',to:'router',pw:'ac',ev:30,rx:1,price:450,p:[3,4.6,-1.5],f:[['t',['อุณหภูมิห้อง','Room temp'],'°C',26.5,.02,1],['h',['ความชื้น','Humidity'],'%',58,.04,0],['on',['เปิดแอร์','AC on'],'',1,0,0,'b']],
+  tip:['ติดผนังตรงข้ามแอร์ สูง 1.5 ม. หันหลอด IR เข้าหาตัวแอร์ ห่างแดดและลมแอร์ตรง','Wall opposite the AC at 1.5 m, IR LED facing the unit, away from sun and direct airflow']},
+ {id:'pump',n:['ปั๊มน้ำ','Water pump'],hw:'ESP32 + รีเลย์ 30 A + SCT-013',net:'wifi',to:'router',pw:'ac',ev:15,rx:1,price:650,p:[-8.5,0.8,-4],f:[['on',['ปั๊มทำงาน','Pump running'],'',0,0,0,'b'],['a',['กระแส','Current'],'A',3.8,.05,1]],
+  tip:['ติดในกล่องกันน้ำ IP65 ข้างปั๊ม รีเลย์ต่อขนานสวิตช์แรงดันเดิม (ไม่ตัดระบบเดิม)','IP65 box beside the pump; relay in parallel with the existing pressure switch']},
+ {id:'tank',n:['ระดับน้ำถังเก็บ','Storage-tank level'],hw:'ESP32 + JSN-SR04T (อัลตราโซนิกกันน้ำ)',net:'wifi',to:'router',pw:'ac',ev:60,price:500,p:[-8.5,3.6,-6.5],f:[['lv',['ระดับน้ำ','Level'],'%',72,.02,0]],
+  tip:['ยึดหัววัดที่ฝาถังด้านใน หันลงตรง ห่างท่อน้ำเข้า ≥ 20 ซม.','Sensor under the tank lid pointing straight down, ≥ 20 cm from the inlet']},
+ {id:'leak',n:['เซนเซอร์น้ำรั่ว','Leak sensor'],hw:'ESP32-C3 (deep sleep) + แผ่นตรวจน้ำ',net:'wifi',to:'router',pw:'bat',ev:21600,price:300,p:[-2.5,0.3,-2.5],f:[['leak',['พบน้ำรั่ว','Leak'],'',0,0,0,'b'],['bat',['แบตเตอรี่','Battery'],'V',3.9,.01,2]],
+  tip:['วางพื้นใต้ซิงก์/เครื่องทำน้ำอุ่น ส่งทันทีเมื่อเปียก และรายงานตัวทุก 6 ชม.','On the floor under the sink/heater; sends at once when wet, check-in every 6 h']},
+ {id:'door',n:['ประตูหน้าบ้าน','Front door'],hw:'ESP32-C3 + สวิตช์แม่เหล็ก (reed)',net:'wifi',to:'router',pw:'bat',ev:21600,price:250,p:[0.5,1.2,4.6],f:[['open',['ประตูเปิด','Door open'],'',0,0,0,'b'],['bat',['แบตเตอรี่','Battery'],'V',3.95,.01,2]],
+  tip:['ตัวแม่เหล็กติดบานประตู ตัวสวิตช์ติดวงกบ ช่องห่าง ≤ 1 ซม.','Magnet on the door leaf, switch on the frame, gap ≤ 1 cm']},
+ {id:'wm',n:['มิเตอร์น้ำประปา SMCV4','SMCV4 water meter'],hw:'CoreDash SMCV4 + Clamp-on DCC',net:'nb',to:'tower',pw:'bat',ev:900,price:9500,drago:1,p:[0,0.4,10.5],f:[['tot',['น้ำสะสม','Total'],'m³',412.6,0,2],['flow',['อัตราไหล','Flow'],'m³/h',0.35,.3,2]],
+  tip:['ครอบที่มิเตอร์ประปาหน้าบ้าน ไม่ต้องตัดท่อ ไม่ต้องเดินสาย ส่งผ่าน NB-IoT ทุก 15 นาที','Clamps onto the existing meter at the gate; no pipe cutting or cabling; NB-IoT every 15 min']}],
+ use:[['เห็นค่าไฟแยกตามเครื่อง และโซลาร์ช่วยได้จริงกี่บาท','Power by appliance and how many baht the solar really saves'],['ปิดแอร์/ปั๊มจากมือถือ ตั้งเวลาได้','Switch the AC/pump from the phone, with schedules'],['แจ้งเตือนน้ำรั่ว ประตูเปิด ถังน้ำใกล้หมด','Alerts for leaks, open doors, low tank']]},
+{k:'dorm',ic:'🏢',n:['หอพัก 18 ห้อง','Dormitory · 18 rooms'],sub:['3 ชั้น · 4G แยกจาก Wi-Fi ผู้เช่า','3 floors · 4G separate from tenant Wi-Fi'],
+ story:['เจ้าของหอเดินจดมิเตอร์น้ำไฟ 18 ห้องทุกสิ้นเดือน ใช้เวลาครึ่งวันและจดผิดบ่อย ผู้เช่าโต้แย้งบิล ปั๊มน้ำเสียตอนกลางคืนแล้วทั้งตึกไม่มีน้ำใช้','The owner reads 18 rooms’ meters by hand every month — half a day, frequent mistakes and disputed bills. The pump once failed overnight and the building ran dry'],
+ scene:'dorm',hubs:[{id:'router',n:['เราเตอร์ 4G (เฉพาะระบบมิเตอร์)','4G router (metering only)'],p:[-9.5,1.6,3],kind:'lte',net:'lte'},{id:'tower',n:['เสาสัญญาณมือถือ','Cell tower'],p:[26,0,-16],kind:'tower',net:'lte'}],
+ devs:[
+ {id:'f1',n:['ชุดมิเตอร์ชั้น 1 (6 ห้อง)','Floor 1 meter hub (6 rooms)'],hw:'ESP32 + PZEM-004T ×6 + นับพัลส์มิเตอร์น้ำ ×6',net:'wifi',to:'router',pw:'ac',ev:60,price:4200,rooms:[101,102,103,104,105,106],p:[-9.5,1.8,4.6],f:[['p',['กำลังไฟรวมชั้น','Floor power'],'W',2600,.2,0]],
+  tip:['ติดในตู้ไฟชั้น ต่อ PZEM ทุกตัวบนสาย UART เดียว (ตั้ง address 1–6) มิเตอร์น้ำห้องต้องเป็นแบบมีเอาต์พุตพัลส์','In the floor panel; all PZEMs on one UART (addresses 1–6); room water meters must have pulse output']},
+ {id:'f2',n:['ชุดมิเตอร์ชั้น 2 (6 ห้อง)','Floor 2 meter hub (6 rooms)'],hw:'ESP32 + PZEM-004T ×6 + นับพัลส์มิเตอร์น้ำ ×6',net:'wifi',to:'router',pw:'ac',ev:60,price:4200,rooms:[201,202,203,204,205,206],p:[-9.5,5.1,4.6],f:[['p',['กำลังไฟรวมชั้น','Floor power'],'W',2900,.2,0]],tip:['เหมือนชั้น 1','Same as floor 1']},
+ {id:'f3',n:['ชุดมิเตอร์ชั้น 3 (6 ห้อง)','Floor 3 meter hub (6 rooms)'],hw:'ESP32 + PZEM-004T ×6 + นับพัลส์มิเตอร์น้ำ ×6',net:'wifi',to:'router',pw:'ac',ev:60,price:4200,rooms:[301,302,303,304,305,306],p:[-9.5,8.4,4.6],f:[['p',['กำลังไฟรวมชั้น','Floor power'],'W',2400,.2,0]],tip:['เหมือนชั้น 1 ถ้า Wi-Fi ไม่ถึงชั้นบน ใช้ตัวขยายสัญญาณหรือเดินสาย LAN','Same as floor 1; add a repeater or LAN if Wi-Fi does not reach']},
+ {id:'pump',n:['ปั๊มน้ำ + ความดันท่อ','Pump + line pressure'],hw:'ESP32 + รีเลย์ + เซนเซอร์ความดัน 0–10 bar',net:'wifi',to:'router',pw:'ac',ev:15,rx:1,price:1200,p:[12.5,0.8,2.5],f:[['on',['ปั๊มทำงาน','Pump running'],'',1,0,0,'b'],['bar',['ความดันท่อ','Line pressure'],'bar',2.4,.03,2]],
+  tip:['เซนเซอร์ความดันที่ท่อจ่ายหลังปั๊ม แจ้งเตือนเมื่อ < 1 bar นานเกิน 2 นาที','Pressure sensor on the discharge pipe; alert if < 1 bar for over 2 minutes']},
+ {id:'tank',n:['ถังน้ำบนดาดฟ้า','Rooftop tank'],hw:'ESP32 + JSN-SR04T',net:'wifi',to:'router',pw:'ac',ev:60,price:500,p:[6,11.4,0],f:[['lv',['ระดับน้ำ','Level'],'%',64,.02,0]],tip:['หัววัดใต้ฝาถัง ระวังไอน้ำเกาะ ใช้รุ่นกันน้ำ','Sensor under the lid; use the waterproof model']},
+ {id:'fire',n:['สัญญาณเตือนไฟไหม้ส่วนกลาง','Common-area fire alarm'],hw:'ESP32 + หน้าสัมผัสแห้งจากตู้แจ้งเหตุ + แบตสำรอง',net:'wifi',to:'router',pw:'ac',ev:300,price:600,p:[2,3,4.6],f:[['alarm',['แจ้งเหตุ','Alarm'],'',0,0,0,'b']],tip:['ต่อหน้าสัมผัสแห้งของตู้แจ้งเหตุเพลิงไหม้ ไม่แทนระบบเดิม แค่ส่งแจ้งเตือนเข้ามือถือ','Dry contact from the fire panel — does not replace it, only forwards the alarm to phones']},
+ {id:'wm',n:['มิเตอร์น้ำรวม SMCV4','Main water meter SMCV4'],hw:'CoreDash SMCV4 + Clamp-on DCC',net:'nb',to:'tower',pw:'bat',ev:900,price:9500,drago:1,p:[-15,0.4,9],f:[['tot',['น้ำสะสม','Total'],'m³',3820,0,1],['flow',['อัตราไหล','Flow'],'m³/h',1.2,.3,2]],tip:['ครอบมิเตอร์การประปาหน้าหอ เทียบยอดรวมกับผลรวมทุกห้อง เจอท่อรั่วได้','On the utility meter at the gate; compare with the sum of rooms to find leaks']}],
+ use:[['ออกบิลค่าน้ำค่าไฟทุกห้องอัตโนมัติ ส่งให้ผู้เช่าดูผ่านมือถือได้','Automatic water/power bills per room, viewable by tenants'],['ยอดน้ำรวมไม่ตรงผลรวมห้อง = มีท่อรั่ว','Main ≠ sum of rooms = a leak'],['ปั๊มเสีย/ถังใกล้หมด แจ้งเตือนก่อนทั้งตึกไม่มีน้ำ','Pump fault / low tank alert before the building runs dry']]},
+{k:'green',ic:'🌱',n:['โรงเรือนเมล่อน','Melon greenhouse'],sub:['6×30 ม. · ระบบน้ำหยด · 4G','6×30 m · drip irrigation · 4G'],
+ story:['โรงเรือนอยู่ห่างบ้าน 3 กม. ไม่มีเน็ต ต้องขับรถไปเปิดน้ำวันละ 2 รอบ วันที่ร้อนจัดเกิน 40 °C ต้นเหี่ยวเสียหายทั้งรุ่นเพราะไม่มีคนอยู่','The greenhouse is 3 km from home with no internet. Irrigation means driving out twice a day, and one 40 °C day wilted a whole crop with nobody there'],
+ scene:'green',hubs:[{id:'router',n:['เราเตอร์ 4G บนเสา + เสาอากาศ','4G router on a pole'],p:[-19,4,5],kind:'lte',net:'lte'},{id:'tower',n:['เสาสัญญาณมือถือ','Cell tower'],p:[28,0,-20],kind:'tower',net:'lte'}],
+ devs:[
+ {id:'climate',n:['สภาพอากาศในโรงเรือน','Indoor climate'],hw:'ESP32 + SHT31 + BH1750 + SCD41 (CO₂)',net:'wifi',to:'router',pw:'ac',ev:60,price:1900,p:[0,2,0],f:[['t',['อุณหภูมิ','Temperature'],'°C',31.5,.03,1],['h',['ความชื้น','Humidity'],'%',68,.04,0],['lux',['แสง','Light'],'lux',42000,.1,0],['co2',['CO₂','CO₂'],'ppm',460,.05,0]],
+  tip:['แขวงกลางโรงเรือน สูงระดับยอดต้น ~1.8 ม. ใส่กล่องบังแดด (radiation shield) กันค่าเพี้ยน','Hang mid-house at canopy height (~1.8 m) inside a radiation shield']},
+ {id:'soil1',n:['ความชื้นดิน แปลง 1','Soil moisture · bed 1'],hw:'ESP32-C3 + Capacitive soil v2.0 + DS18B20',net:'wifi',to:'router',pw:'bat',ev:600,price:350,p:[-9,0.3,-1.8],f:[['sm',['ความชื้นดิน','Soil moisture'],'%',41,.04,0],['st',['อุณหภูมิดิน','Soil temp'],'°C',28.4,.02,1]],tip:['ปักลึก 10–15 ซม. ใกล้หัวน้ำหยด 10 ซม. ส่งทุก 10 นาที แบต 18650 ใช้ได้หลายเดือน','10–15 cm deep, 10 cm from a dripper; every 10 min, an 18650 lasts months']},
+ {id:'soil2',n:['ความชื้นดิน แปลง 2','Soil moisture · bed 2'],hw:'ESP32-C3 + Capacitive soil v2.0 + DS18B20',net:'wifi',to:'router',pw:'bat',ev:600,price:350,p:[0,0.3,1.8],f:[['sm',['ความชื้นดิน','Soil moisture'],'%',38,.04,0],['st',['อุณหภูมิดิน','Soil temp'],'°C',28.9,.02,1]],tip:['เหมือนแปลง 1','Same as bed 1']},
+ {id:'soil3',n:['ความชื้นดิน แปลง 3','Soil moisture · bed 3'],hw:'ESP32-C3 + Capacitive soil v2.0 + DS18B20',net:'wifi',to:'router',pw:'bat',ev:600,price:350,p:[9,0.3,-1.8],f:[['sm',['ความชื้นดิน','Soil moisture'],'%',44,.04,0],['st',['อุณหภูมิดิน','Soil temp'],'°C',28.1,.02,1]],tip:['เหมือนแปลง 1','Same as bed 1']},
+ {id:'fert',n:['ถังปุ๋ย EC / pH','Nutrient tank EC / pH'],hw:'ESP32 + MAX3485 + หัววัด EC/pH RS-485',net:'wifi',to:'router',pw:'ac',ev:120,price:5200,p:[-17.5,1,-4],f:[['ec',['ค่า EC','EC'],'mS/cm',2.1,.02,2],['ph',['ค่า pH','pH'],'',6.1,.01,2],['wt',['อุณหภูมิน้ำ','Water temp'],'°C',29.5,.01,1]],tip:['หัววัดจุ่มในถังผสมปุ๋ย สอบเทียบ pH ทุก 2 สัปดาห์','Probes in the mixing tank; calibrate pH every 2 weeks']},
+ {id:'valve',n:['วาล์วน้ำหยด 4 โซน','Drip valves · 4 zones'],hw:'ESP32 + รีเลย์ 4 ช่อง + โซลินอยด์ 24 VAC + YF-S201',net:'wifi',to:'router',pw:'ac',ev:30,rx:1,price:1600,p:[-15,1,-0.5],f:[['z1',['โซน 1','Zone 1'],'',0,0,0,'b'],['z2',['โซน 2','Zone 2'],'',0,0,0,'b'],['z3',['โซน 3','Zone 3'],'',0,0,0,'b'],['z4',['โซน 4','Zone 4'],'',0,0,0,'b'],['lpm',['อัตราไหล','Flow'],'L/min',0,0,1]],tip:['ติดที่หัวท่อแยกโซน มีโหมดตั้งเวลาในตัว ถ้าเน็ตหลุดยังรดน้ำตามเวลาเดิม','At the zone manifold; has a local schedule so watering continues offline']},
+ {id:'cool',n:['ปั๊มแผงรังผึ้ง + พัดลม','Cooling pad pump + fans'],hw:'ESP32 + รีเลย์ 2 ช่อง (ผ่านคอนแทคเตอร์)',net:'wifi',to:'router',pw:'ac',ev:30,rx:1,price:900,p:[15,1.2,0],f:[['pad',['ปั๊มแผงรังผึ้ง','Pad pump'],'',1,0,0,'b'],['fan',['พัดลมดูดอากาศ','Exhaust fans'],'',1,0,0,'b']],tip:['สั่งผ่านคอนแทคเตอร์ในตู้เดิม ตั้งให้เปิดอัตโนมัติเมื่อ > 33 °C','Drive the existing contactors; auto-on above 33 °C']}],
+ use:[['รดน้ำและเปิดระบบทำความเย็นจากมือถือ ไม่ต้องขับรถไป','Irrigate and cool from the phone — no drive out'],['เปิดน้ำตามความชื้นดินจริง ประหยัดน้ำและปุ๋ย','Water by actual soil moisture, saving water and fertiliser'],['แจ้งเตือนร้อนจัด/EC ผิดปกติ ก่อนต้นเสียหาย','Heat and EC alerts before plants suffer']]},
+{k:'poultry',ic:'🐔',n:['ฟาร์มไก่ระบบปิด','Closed poultry house'],sub:['ไก่เนื้อ 20,000 ตัว · 4G + NB-IoT สำรอง','20,000 broilers · 4G + NB-IoT backup'],
+ story:['ไฟดับตอนตี 2 พัดลมหยุด ไก่ในโรงเรือนระบบปิดเครียดความร้อนได้ภายใน 20–30 นาที ฟาร์มต้องรู้ทันทีแม้เราเตอร์จะดับไปพร้อมไฟ','A 2 a.m. power cut stops the fans; birds in a closed house can suffer heat stress within 20–30 minutes. The farm must know at once — even when the router dies with the power'],
+ scene:'poultry',hubs:[{id:'router',n:['เราเตอร์ 4G ห้องควบคุม','4G router in the control room'],p:[-25,2,-4],kind:'lte',net:'lte'},{id:'tower',n:['เสาสัญญาณมือถือ','Cell tower'],p:[30,0,-22],kind:'tower',net:'lte'}],
+ devs:[
+ {id:'t1',n:['อุณหภูมิ ช่วงหน้า','Temp · front'],hw:'ESP32 + SHT31 (กล่องกันฝุ่น)',net:'wifi',to:'router',pw:'ac',ev:60,price:450,p:[-15,0.6,0],f:[['t',['อุณหภูมิ','Temperature'],'°C',28.2,.02,1],['h',['ความชื้น','Humidity'],'%',66,.03,0]],tip:['แขวนระดับตัวไก่ 30–50 ซม. ปรับความสูงตามอายุไก่','Hang at bird height, 30–50 cm, raised as birds grow']},
+ {id:'t2',n:['อุณหภูมิ ช่วงกลาง','Temp · middle'],hw:'ESP32 + SHT31',net:'wifi',to:'router',pw:'ac',ev:60,price:450,p:[0,0.6,2],f:[['t',['อุณหภูมิ','Temperature'],'°C',28.9,.02,1],['h',['ความชื้น','Humidity'],'%',68,.03,0]],tip:['เหมือนช่วงหน้า','Same as front']},
+ {id:'t3',n:['อุณหภูมิ ช่วงท้าย','Temp · back'],hw:'ESP32 + SHT31',net:'wifi',to:'router',pw:'ac',ev:60,price:450,p:[15,0.6,0],f:[['t',['อุณหภูมิ','Temperature'],'°C',29.6,.02,1],['h',['ความชื้น','Humidity'],'%',70,.03,0]],tip:['ช่วงท้ายใกล้พัดลมร้อนที่สุด ใช้ตัดสินใจเปิดพัดลมเพิ่ม','The back, near the fans, runs hottest — use it to stage fans']},
+ {id:'nh3',n:['แอมโมเนีย (NH₃)','Ammonia (NH₃)'],hw:'ESP32 + MAX3485 + เซนเซอร์ NH₃ RS-485',net:'wifi',to:'router',pw:'ac',ev:120,price:6900,p:[5,0.8,-3],f:[['ppm',['แอมโมเนีย','Ammonia'],'ppm',9,.08,1]],tip:['ระดับหัวไก่ กลางโรงเรือน แจ้งเตือนเมื่อ > 20 ppm','At bird-head height mid-house; alert above 20 ppm']},
+ {id:'fans',n:['ชุดพัดลมอุโมงค์ 10 ตัว','Tunnel fans · 10'],hw:'ESP32 + CT SCT-013 ×3 (อ่านอย่างเดียว)',net:'wifi',to:'router',pw:'ac',ev:30,price:900,p:[20,1.5,0],f:[['run',['พัดลมที่ทำงาน','Fans running'],'',6,0,0],['a',['กระแสรวม','Total current'],'A',41,.04,1]],tip:['คล้อง CT ที่สายกลุ่มพัดลมในตู้ควบคุมเดิม ไม่ยุ่งกับตัวควบคุมฟาร์ม','CTs on fan group cables in the existing panel — the farm controller is untouched']},
+ {id:'water',n:['มิเตอร์น้ำดื่มไก่','Drinking-water meter'],hw:'ESP32 + มิเตอร์น้ำพัลส์ 1 L/พัลส์',net:'wifi',to:'router',pw:'ac',ev:300,price:1400,p:[-19,1,3],f:[['lph',['อัตราดื่ม','Intake'],'L/h',310,.08,0],['today',['ดื่มวันนี้','Today'],'L',4100,0,0]],tip:['ปริมาณน้ำที่ไก่ดื่มลดลงกะทันหัน = สัญญาณแรกของปัญหาสุขภาพ','A sudden drop in water intake is the first sign of a health problem']},
+ {id:'silo',n:['ไซโลอาหาร','Feed silo'],hw:'ESP32 + Load cell ×4 + HX711',net:'wifi',to:'router',pw:'ac',ev:600,price:2600,p:[-23,3,9],f:[['kg',['อาหารคงเหลือ','Feed left'],'kg',6200,.005,0]],tip:['โหลดเซลล์ใต้ขาไซโลทั้ง 4 ขา สั่งอาหารล่วงหน้าเมื่อเหลือ < 2 วัน','Load cells under all 4 legs; reorder when < 2 days remain']},
+ {id:'ac',n:['แจ้งเตือนไฟดับ (สำรอง)','Power-fail alarm (backup)'],hw:'SIM7080G NB-IoT + ESP32 + แบต 18650 ×2',net:'nb',to:'tower',pw:'bat',ev:3600,price:1600,p:[-25,1.2,-6.5],f:[['ac',['ไฟฟ้าปกติ','Mains OK'],'',1,0,0,'b'],['bat',['แบตเตอรี่','Battery'],'V',4.05,.005,2]],tip:['ทำงานด้วยแบตของตัวเอง ส่งผ่าน NB-IoT ตรงถึงเสาสัญญาณ จึงแจ้งได้แม้เราเตอร์ดับพร้อมไฟ','Runs on its own battery over NB-IoT straight to the tower — alerts even when the router is down']}],
+ use:[['ไฟดับ/พัดลมหยุด แจ้งเตือนภายในไม่กี่วินาที แม้เราเตอร์ดับ','Power cut / fan stop alert within seconds, even with the router down'],['ดูอุณหภูมิ แอมโมเนีย น้ำดื่ม เทียบกับอายุไก่ทุกวัน','Temperature, ammonia and water intake against bird age, daily'],['รู้อาหารคงเหลือ สั่งล่วงหน้าไม่ขาด','Know feed left and reorder in time']]},
+{k:'pond',ic:'🦐',n:['บ่อกุ้งขาว','Shrimp ponds'],sub:['2 บ่อ · LoRa + โซลาร์ · NB-IoT สำรอง','2 ponds · LoRa + solar · NB-IoT backup'],
+ story:['ออกซิเจนในน้ำ (DO) ตกต่ำสุดช่วงตี 3–ตี 5 ถ้าใบพัดตีน้ำหยุดโดยไม่มีใครรู้ กุ้งทั้งบ่อตายได้ในคืนเดียว บ่ออยู่ห่างบ้าน 600 ม. ไม่มีไฟเลี้ยงที่ทุ่นกลางบ่อ','Dissolved oxygen (DO) bottoms out at 3–5 a.m. If an aerator stops unnoticed a pond can be lost in one night. Ponds are 600 m from the house with no power on the buoys'],
+ scene:'pond',hubs:[{id:'lgw',n:['เกตเวย์ LoRa ที่บ้าน','LoRa gateway at the house'],p:[-27,4.6,0],kind:'lora',to:'router',net:'wifi'},{id:'router',n:['เราเตอร์บ้าน (4G)','House router (4G)'],p:[-27,1.4,3],kind:'lte',net:'lte'},{id:'tower',n:['เสาสัญญาณมือถือ','Cell tower'],p:[30,0,-24],kind:'tower',net:'lte'}],
+ devs:[
+ {id:'do1',n:['ทุ่นวัด DO บ่อ 1','DO buoy · pond 1'],hw:'ESP32 + SX1276 LoRa + หัววัด DO แสง RS-485 + pH + แผงโซลาร์ 10 W',net:'lora',to:'lgw',pw:'sol',ev:300,price:14500,p:[-8,0.6,-1],f:[['do',['ออกซิเจนละลายน้ำ','Dissolved O₂'],'mg/L',5.6,.04,2],['ph',['ค่า pH','pH'],'',7.9,.005,2],['wt',['อุณหภูมิน้ำ','Water temp'],'°C',29.1,.01,1]],tip:['ทุ่นลอยห่างใบพัด ≥ 5 ม. หัววัดลึก 50–80 ซม. ทำความสะอาดหัววัดทุกสัปดาห์','Buoy ≥ 5 m from aerators, probe at 50–80 cm; clean weekly']},
+ {id:'do2',n:['ทุ่นวัด DO บ่อ 2','DO buoy · pond 2'],hw:'ESP32 + SX1276 LoRa + หัววัด DO แสง RS-485 + pH + แผงโซลาร์ 10 W',net:'lora',to:'lgw',pw:'sol',ev:300,price:14500,p:[12,0.6,1],f:[['do',['ออกซิเจนละลายน้ำ','Dissolved O₂'],'mg/L',5.1,.04,2],['ph',['ค่า pH','pH'],'',7.8,.005,2],['wt',['อุณหภูมิน้ำ','Water temp'],'°C',29.3,.01,1]],tip:['เหมือนบ่อ 1','Same as pond 1']},
+ {id:'aer1',n:['ใบพัดตีน้ำ บ่อ 1','Aerators · pond 1'],hw:'ESP32 + SX1276 + คอนแทคเตอร์ + CT',net:'lora',to:'lgw',pw:'ac',ev:60,rx:1,price:2400,p:[-14,1.2,-8],f:[['on',['ใบพัดทำงาน','Aerators on'],'',1,0,0,'b'],['a',['กระแส','Current'],'A',18,.05,1]],tip:['ในตู้ไฟริมบ่อ ตั้งให้เปิดเองเมื่อ DO < 4 mg/L และสั่งจากมือถือได้','In the pond-side panel; auto-on when DO < 4 mg/L, phone control too']},
+ {id:'aer2',n:['ใบพัดตีน้ำ บ่อ 2','Aerators · pond 2'],hw:'ESP32 + SX1276 + คอนแทคเตอร์ + CT',net:'lora',to:'lgw',pw:'ac',ev:60,rx:1,price:2400,p:[6,1.2,-8],f:[['on',['ใบพัดทำงาน','Aerators on'],'',1,0,0,'b'],['a',['กระแส','Current'],'A',17,.05,1]],tip:['เหมือนบ่อ 1','Same as pond 1']},
+ {id:'lvl',n:['ระดับน้ำประตูน้ำ','Sluice water level'],hw:'ESP32 + SX1276 + JSN-SR04T + โซลาร์',net:'lora',to:'lgw',pw:'sol',ev:600,price:1500,p:[1,1.4,10],f:[['cm',['ระดับน้ำ','Level'],'cm',142,.01,0]],tip:['ยึดบนเสาเหนือคลองส่งน้ำ ใช้ตัดสินใจเปิด-ปิดประตูน้ำ','On a post above the canal to time the sluice']},
+ {id:'ac',n:['แจ้งเตือนไฟดับที่บ่อ','Pond power-fail alarm'],hw:'SIM7080G NB-IoT + แบตสำรอง',net:'nb',to:'tower',pw:'bat',ev:3600,price:1600,p:[-2,1.2,-9.5],f:[['ac',['ไฟฟ้าปกติ','Mains OK'],'',1,0,0,'b'],['bat',['แบตเตอรี่','Battery'],'V',4.02,.005,2]],tip:['ส่งตรงถึงเสาสัญญาณ ไม่ผ่าน LoRa/เราเตอร์ จึงแจ้งได้เมื่อไฟดับทั้งพื้นที่','Direct to the tower, bypassing LoRa/router, so it still alerts in a full outage']}],
+ use:[['เห็น DO ทุก 5 นาที แจ้งเตือนก่อนกุ้งน็อก','DO every 5 minutes — alert before shrimp suffer'],['เปิดใบพัดอัตโนมัติ/จากมือถือ ประหยัดไฟช่วงกลางวัน','Aerators auto or from the phone; save power by day'],['ไฟดับที่บ่อแจ้งทันที แม้ระบบหลักล่ม','Instant pond power-fail alert even if the main system is down']]}];
+
+const HWEN={"(Modbus RS-485 ของอินเวอร์เตอร์)": "(inverter Modbus RS-485)", "รีเลย์ 2 ช่อง (ผ่านคอนแทคเตอร์)": "2-channel relay (via contactors)", "หน้าสัมผัสแห้งจากตู้แจ้งเหตุ": "fire-panel dry contact", "มิเตอร์น้ำพัลส์ 1 L/พัลส์": "pulse water meter 1 L/pulse", "เซนเซอร์ความดัน 0–10 bar": "0–10 bar pressure sensor", "นับพัลส์มิเตอร์น้ำ ×6": "water-meter pulse inputs ×6", "สวิตช์แม่เหล็ก (reed)": "magnetic reed switch", "หัววัด DO แสง RS-485": "optical DO probe RS-485", "(อัลตราโซนิกกันน้ำ)": "(waterproof ultrasonic)", "หัววัด EC/pH RS-485": "EC/pH probes RS-485", "เซนเซอร์ NH₃ RS-485": "NH₃ sensor RS-485", "(อ่านอย่างเดียว)": "(read-only)", "โซลินอยด์ 24 VAC": "24 VAC solenoids", "(กล่องกันฝุ่น)": "(dust-proof box)", "แผงโซลาร์ 10 W": "10 W solar panel", "รีเลย์ 4 ช่อง": "4-channel relay", "แบต 18650 ×2": "2 × 18650 battery", "คอนแทคเตอร์": "contactor", "รีเลย์ 30 A": "30 A relay", "แผ่นตรวจน้ำ": "water-sense pad", "แบตสำรอง": "backup battery", "โซลาร์": "solar", "รีเลย์": "relay"};
+const hwT=h=>{if(LANG!=='en')return h;for(const k in HWEN)h=h.split(k).join(HWEN[k]);return h;};
+/* ---------- state ---------- */
+const ls=(k,d)=>{try{const v=localStorage.getItem('cdmb.iot.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const ss=(k,v)=>{try{localStorage.setItem('cdmb.iot.'+k,JSON.stringify(v))}catch(e){}};
+const rnd=()=>Math.random().toString(36).slice(2,8);
+const st={site:ls('site','home'),sel:null,prefix:ls('prefix','coredash/demo-'+rnd()),url:ls('url','wss://broker.hivemq.com:8884/mqtt'),user:ls('user',''),mode:'sim',cli:null,live:{},seen:{},tab:'live',fwDev:null,fwNet:null,ssid:ls('ssid',''),apn:ls('apn','internet'),rate:ls('rate',8),wrate:ls('wrate',18),timer:null};
+ss('prefix',st.prefix);
+const site=()=>SITES.find(s=>s.k===st.site);
+const dev=id=>site().devs.find(d=>d.id===id);
+const topic=(d,x='state')=>`${st.prefix}/${st.site}-${d.id}/${x}`;
+const devTag=d=>(st.site+'-'+d.id).toUpperCase();
+
+/* ---------- simulation ---------- */
+function simVal(d){const o={};for(const f of d.f){const [k,,u,b,nz,dc,kind]=f;const prev=st.live[d.id]&&st.live[d.id][k];
+  if(kind==='b'){o[k]=prev!=null?prev:!!b;continue;}
+  if(nz===0){o[k]=prev!=null?prev:b;if(k==='e'||k==='tot'||k==='today')o[k]=+(o[k]+(k==='tot'?.002:.01)).toFixed(dc);continue;}
+  const v=(prev!=null?prev:b)*.7+b*.3+b*nz*(Math.random()-.5);o[k]=+v.toFixed(dc);}
+ if(d.rooms){o.rooms={};d.rooms.forEach((r,i)=>{const p=st.live[d.id]&&st.live[d.id].rooms&&st.live[d.id].rooms[r];o.rooms[r]={kwh:p?+(p.kwh+.003).toFixed(2):+(80+((r*37)%60)+i*3).toFixed(2),m3:p?+(p.m3+.0005).toFixed(3):+(4+((r*13)%5)).toFixed(3),w:Math.round(120+Math.random()*450)};});}
+ if(d.id==='valve'){const on=['z1','z2','z3','z4'].filter(z=>o[z]).length;o.lpm=+(on*6.5*(1+(Math.random()-.5)*.1)).toFixed(1);}
+ if(d.id==='pump'&&d.f.some(f=>f[0]==='a')&&!o.on)o.a=0;
+ if((d.id==='aer1'||d.id==='aer2')&&!o.on)o.a=0;
+ return o;}
+function ingest(id,obj,src){st.live[id]=Object.assign(st.live[id]||{},obj);st.seen[id]={ts:Date.now(),src};if(G.ready)G.ping(id);paint();}
+
+/* ---------- MQTT (mqtt.js over WebSocket) ---------- */
+let mqttLib=null;
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load '+src));document.head.appendChild(s);});}
+async function connect(){if(st.cli)disconnect();setMsg('…',T('กำลังเชื่อมต่อ broker','Connecting to the broker'));
+ try{if(!window.mqtt)await loadScript('https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js');}catch(e){setMsg('bad',T('โหลดตัวเชื่อม MQTT ไม่ได้ (ไม่มีอินเทอร์เน็ต?)','Could not load the MQTT library (offline?)'));return;}
+ const opt={clientId:'cdweb-'+rnd(),reconnectPeriod:4000,connectTimeout:8000,clean:true};if(st.user){opt.username=st.user;opt.password=(document.getElementById('iPass')||{}).value||'';}
+ const c=window.mqtt.connect(st.url,opt);st.cli=c;
+ c.on('connect',()=>{st.mode='live';c.subscribe([st.prefix+'/+/state',st.prefix+'/+/status'],{qos:0});setMsg('ok',T('เชื่อมต่อแล้ว · รอข้อมูลจากอุปกรณ์ที่ topic ','Connected · waiting for devices on ')+st.prefix+'/…');paintConn();});
+ c.on('message',(tp,pl)=>{const m=tp.slice(st.prefix.length+1).split('/'),id=(m[0]||'').replace(st.site+'-',''),kind=m[1];if(!dev(id))return;
+  if(kind==='status'){st.seen[id]={ts:Date.now(),src:'mqtt',status:pl.toString()};paint();return;}
+  try{ingest(id,JSON.parse(pl.toString()),'mqtt');}catch(e){}});
+ c.on('error',e=>setMsg('bad',e.message));c.on('close',()=>{if(st.mode==='live')setMsg('warn',T('การเชื่อมต่อหลุด กำลังต่อใหม่…','Connection lost, retrying…'));});}
+function disconnect(){if(st.cli){try{st.cli.end(true);}catch(e){}}st.cli=null;st.mode='sim';setMsg('off',T('โหมดจำลอง (ไม่ได้ต่อ broker)','Simulation mode (no broker)'));paintConn();}
+function publishTest(){if(!st.cli||!st.cli.connected){api.toast(T('เชื่อมต่อ broker ก่อน','Connect to the broker first'));return;}
+ for(const d of site().devs){if(d.drago)continue;st.cli.publish(topic(d),JSON.stringify(simVal(d)));st.cli.publish(topic(d,'status'),'online',{retain:false});}
+ api.toast(T('ส่งข้อมูลทดสอบทุกจุดแล้ว · หมุดบน 3D จะกระพริบเมื่อข้อความกลับมา','Test data published · pins flash as the messages arrive'));}
+function command(d,k,v){const o={[k]:v};if(st.cli&&st.cli.connected){st.cli.publish(topic(d,'set'),JSON.stringify(o));api.toast(T('ส่งคำสั่งแล้ว: ','Command sent: ')+topic(d,'set')+' '+JSON.stringify(o));}
+ else{ingest(d.id,o,'sim');api.toast(T('จำลองคำสั่ง (ยังไม่ได้ต่อ broker): ','Simulated command (no broker): ')+JSON.stringify(o));}}
+function setMsg(c,txt){st.msg=[c,txt];const e=document.getElementById('iMsg');if(e)e.innerHTML=`<span class="pill ${c==='…'?'warn':c}">${c==='ok'?T('ออนไลน์','online'):c==='bad'?T('ผิดพลาด','error'):c==='warn'?T('รอ','wait'):c==='…'?'…':T('จำลอง','sim')}</span> ${E(txt)}`;}
+
+/* ---------- 3D (three.js r128) ---------- */
+const G={ready:false,pins:{},packets:[],curves:{}};
+async function load3d(){if(window.THREE&&THREE.OrbitControls)return;
+ if(!window.THREE)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
+ if(!THREE.OrbitControls)await loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');}
+function mat(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:.05},o||{}));}
+function box(g,w,h,d,c,x,y,z,o){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o));m.position.set(x,y+h/2,z);m.castShadow=m.receiveShadow=true;g.add(m);return m;}
+function cyl(g,r1,r2,h,c,x,y,z,o,seg){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg||24),mat(c,o));m.position.set(x,y+h/2,z);m.castShadow=true;g.add(m);return m;}
+function roof(g,w,d,h,c,x,y,z){const s=new THREE.Shape();s.moveTo(-w/2-.4,0);s.lineTo(w/2+.4,0);s.lineTo(0,h);s.lineTo(-w/2-.4,0);
+ const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:d+.8,bevelEnabled:false}),mat(c));m.position.set(x,y,z-d/2-.4);m.castShadow=true;g.add(m);return m;}
+function tree(g,x,z,s){s=s||1;cyl(g,.25*s,.3*s,1.6*s,'#7a5a3a',x,0,z);const m=new THREE.Mesh(new THREE.SphereGeometry(1.4*s,14,10),mat('#4f8a4a'));m.position.set(x,2.6*s,z);m.castShadow=true;g.add(m);}
+function label(txt,col,big){const s=2,c=document.createElement('canvas'),x0=c.getContext('2d');x0.font='700 28px Sarabun, sans-serif';const tw=Math.ceil(x0.measureText(txt).width)+30;
+ c.width=tw*s;c.height=64*s;const x=c.getContext('2d');x.scale(s,s);x.font='700 28px Sarabun, sans-serif';
+ x.fillStyle='rgba(19,35,63,.92)';const r=14;x.beginPath();x.moveTo(r,8);x.arcTo(tw,8,tw,56,r);x.arcTo(tw,56,0,56,r);x.arcTo(0,56,0,8,r);x.arcTo(0,8,tw,8,r);x.fill();
+ x.fillStyle=col||'#f3dfa9';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,tw/2,33);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));const h=1.5*(big?1.3:1);sp.scale.set(h*tw/64,h,1);sp.renderOrder=10;return sp;}
+function tower(g,x,z){const h=20;for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]]){const m=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,h,6),mat('#9aa3b5',{metalness:.6}));m.position.set(x+a*.8*.5,h/2,z+b*.8*.5);m.rotation.z=a*.03;m.rotation.x=-b*.03;g.add(m);}
+ for(let k=1;k<6;k++){box(g,1.1-k*.08,.08,1.1-k*.08,'#9aa3b5',x,k*3.3,z);}box(g,.5,1.4,.2,'#d8dde6',x+.5,h-2,z);box(g,.2,1.4,.5,'#d8dde6',x,h-2,z+.5);
+ const l=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),new THREE.MeshBasicMaterial({color:'#e74c3c'}));l.position.set(x,h+.3,z);g.add(l);}
+const SCN={
+ home(g){box(g,30,.1,26,'#cfe3c0',0,-.1,1);box(g,3,.06,10,'#c9c3b5',0,0,7.5);box(g,12,3.2,9,'#f4efe4',0,0,0,{transparent:true,opacity:.55});box(g,12.2,.2,9.2,'#d9d2c2',0,3.1,0);box(g,12,3.1,9,'#f7f2e8',0,3.3,0,{transparent:true,opacity:.5});roof(g,12,9,2.6,'#8b4a3a',0,6.4,0);
+  for(let i=0;i<4;i++)box(g,1.6,.1,2.4,'#1d3557',-3.6+i*1.8,8,-1.6,{metalness:.5,roughness:.3});box(g,1.2,1.6,.4,'#ffffff',6.15,.8,1.5);
+  box(g,1.6,.2,1.6,'#9aa3b5',-8.5,2.6,-6.5);cyl(g,.9,.9,1.8,'#2f5fa8',-8.5,2.8,-6.5);for(const [a,b] of [[-.6,-.6],[.6,-.6],[.6,.6],[-.6,.6]])cyl(g,.06,.06,2.6,'#777',-8.5+a,0,-6.5+b);
+  box(g,1,.8,.8,'#4a6fa5',-8.5,0,-4);box(g,1.4,2.2,.1,'#7a5a3a',.5,0,4.55);box(g,30,1.2,.15,'#b9b1a1',0,0,13);box(g,.6,.5,.4,'#3b82c4',0,0,10.5);
+  tree(g,-11,8);tree(g,11,9,1.2);tree(g,11,-8,.9);tree(g,-12,-9,1.1);},
+ dorm(g){box(g,36,.1,26,'#d8d2c4',0,-.1,1);box(g,22,9.9,9,'#efe7d6',0,0,0,{transparent:true,opacity:.6});for(let f=0;f<3;f++){box(g,22.2,.2,9.2,'#cdbfa5',0,3.3*(f+1)-.2,0);for(let r=0;r<6;r++){box(g,2.2,1.4,.12,'#6f93b8',-7.5+r*3.2,3.3*f+1.2,4.55,{metalness:.3,roughness:.4});box(g,.1,3.1,9,'#d6ccb6',-9.1+r*3.2,3.3*f,0);}}
+  box(g,22.4,.4,9.4,'#b8a888',0,9.9,0);cyl(g,1.1,1.1,1.6,'#2f5fa8',6,10.3,0);box(g,3,2.4,3,'#c9c0ae',12.5,0,2.5);box(g,3.2,.2,3.2,'#8f8572',12.5,2.4,2.5);box(g,2,2.6,.2,'#7a5a3a',-9.5,0,4.6);
+  box(g,36,1,.15,'#b9b1a1',0,0,13);box(g,.6,.5,.4,'#3b82c4',-15,0,9);tree(g,-15,-8,1.1);tree(g,15,-9);tree(g,16,9,1.2);},
+ green(g){box(g,48,.1,26,'#d8c9a6',0,-.1,0);const tun=new THREE.Mesh(new THREE.CylinderGeometry(4,4,30,32,1,true,0,Math.PI),new THREE.MeshStandardMaterial({color:'#e8f4ff',transparent:true,opacity:.28,side:THREE.DoubleSide,roughness:.1,depthWrite:false}));tun.rotation.z=Math.PI/2;g.add(tun);
+  for(let i=-15;i<=15;i+=3){const r=new THREE.Mesh(new THREE.TorusGeometry(4,.05,6,24,Math.PI),mat('#c8ccd4',{metalness:.6}));r.position.set(i,0,0);r.rotation.y=Math.PI/2;g.add(r);}
+  for(const z of [-1.8,0,1.8]){box(g,28,.3,.8,'#7a5a3a',0,0,z);for(let x=-13;x<=13;x+=1.3){const p=new THREE.Mesh(new THREE.SphereGeometry(.45,8,6),mat('#5f9e4f'));p.position.set(x,.75,z);g.add(p);if(Math.abs(x)%2.6<.2){const m=new THREE.Mesh(new THREE.SphereGeometry(.2,8,6),mat('#d8e3a0'));m.position.set(x+.2,.5,z+.3);g.add(m);}}}
+  box(g,.3,3.4,7.6,'#8fb3c9',-15.1,0,0,{transparent:true,opacity:.7});for(const z of [-2,0,2])cyl(g,.7,.7,.25,'#5d6577',15.1,1.6,z).rotation.z=Math.PI/2;
+  cyl(g,1.2,1.2,1.6,'#3b6ea5',-17.5,0,-4);box(g,1.2,1,.6,'#e8e2d2',-15,.4,-.5);cyl(g,.08,.08,4,'#777',-19,0,5);tree(g,-21,-9,1.1);tree(g,20,9,1.2);tree(g,21,-9);},
+ poultry(g){box(g,62,.1,30,'#d9cfb5',0,-.1,0);box(g,42,3.2,10,'#f1ece2',0,0,0,{transparent:true,opacity:.42});const rf=roof(g,10,42,1.6,'#9aa3b5',0,3.2,0);rf.rotation.y=Math.PI/2;rf.position.set(-21.4,3.2,0);
+  for(let x=-19;x<=19;x+=.9)for(const z of [-3,-1,1,3]){if(Math.random()<.55){const b=new THREE.Mesh(new THREE.SphereGeometry(.18,6,5),mat('#fbf6ea'));b.position.set(x+Math.random()*.4,.18,z+Math.random()*.6);g.add(b);}}
+  for(const z of [-3.3,-1.1,1.1,3.3])for(const y of [.9,2.3]){const f=cyl(g,.55,.55,.2,'#4b5563',21.05,y,z);f.rotation.z=Math.PI/2;}box(g,.25,2.6,9.6,'#8fb3c9',-21.1,.2,0,{transparent:true,opacity:.8});
+  cyl(g,1.3,1.3,5,'#c8ccd4',-23,0,9,{metalness:.6,roughness:.3});const cn=new THREE.Mesh(new THREE.ConeGeometry(1.3,1.4,24),mat('#c8ccd4',{metalness:.6}));cn.position.set(-23,5.7,9);g.add(cn);
+  box(g,4,2.6,4,'#e3dccb',-25,0,-5);box(g,4.2,.2,4.2,'#8f8572',-25,2.6,-5);tree(g,-28,10);tree(g,26,10,1.2);tree(g,27,-11);},
+ pond(g){box(g,70,.1,34,'#cdbf9a',0,-.15,0);const water=c=>new THREE.MeshStandardMaterial({color:c,roughness:.15,metalness:.1,transparent:true,opacity:.9});
+  for(const [x,c] of [[-8,'#3f7f8f'],[12,'#467f86']]){const dike=box(g,19,.6,15,'#b9a678',x,-.1,0);const w=new THREE.Mesh(new THREE.BoxGeometry(17,.2,13),water(c));w.position.set(x,.45,0);g.add(w);}
+  for(const [x,z] of [[-14,-4],[-2,4],[6,-4],[18,4]]){box(g,1.6,.3,.5,'#d8a23a',x,.45,z);const wh=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,1.4,10),mat('#5b6b7a'));wh.rotation.x=Math.PI/2;wh.position.set(x,.7,z+.6);g.add(wh);}
+  for(const [x,z] of [[-8,-1],[12,1]]){cyl(g,.5,.6,.35,'#f0c419',x,.45,z);box(g,.9,.04,.6,'#1d3557',x,1.05,z,{metalness:.5});}
+  box(g,2.4,1.4,2,'#b8b0a0',-2,0,-9.5);box(g,2.6,.15,2.2,'#7d7464',-2,1.4,-9.5);box(g,2,1.6,1.6,'#c9c0ae',-14,0,-9);box(g,2,1.6,1.6,'#c9c0ae',6,0,-9);
+  box(g,70,.4,2,'#5f8f9f',0,-.1,12.5);cyl(g,.08,.08,1.8,'#777',1,0,10);
+  box(g,7,3,6,'#efe6d3',-27,0,1.5);roof(g,7,6,2,'#8b4a3a',-27,3,1.5);cyl(g,.06,.06,1.8,'#777',-27,4.6,0);tree(g,-31,-8,1.2);tree(g,-22,-10);tree(g,28,10,1.3);}};
+function build3d(host){const s=site();if(G.renderer){cancelAnimationFrame(G.raf);G.renderer.dispose();G.ctl&&G.ctl.dispose();}
+ const W=host.clientWidth||800,H=host.clientHeight||460;const sc=new THREE.Scene();sc.background=new THREE.Color('#f3efe6');sc.fog=new THREE.Fog('#f3efe6',70,140);
+ const CZ={home:[19,15,22],dorm:[24,18,27],green:[27,18,27],poultry:[27,19,29],pond:[30,22,32]}[s.scene].map(v=>v*(W/H<1?1.7:1));const cam=new THREE.PerspectiveCamera(42,W/H,.1,400);cam.position.set(...CZ);
+ const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;host.innerHTML='';host.appendChild(r.domElement);
+ sc.add(new THREE.HemisphereLight('#ffffff','#b9a98a',.75));const sun=new THREE.DirectionalLight('#fff4dc',.85);sun.position.set(25,40,18);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40});sc.add(sun);
+ const g=new THREE.Group();sc.add(g);SCN[s.scene](g);
+ const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.46;ctl.minDistance=12;ctl.maxDistance=110;ctl.target.set(0,2,0);ctl.autoRotate=st.spin!==false;ctl.autoRotateSpeed=.6;
+ ctl.addEventListener('start',()=>{ctl.autoRotate=false;st.spin=false;const b=document.getElementById('iSpin');if(b)b.classList.remove('on');});
+ /* hubs + cloud */
+ const cloud=new THREE.Vector3(0,30,-6);const cl=label('☁ CoreDash Cloud','#f3dfa9',1);cl.position.copy(cloud);sc.add(cl);
+ const hubPos={};for(const h of s.hubs){const v=new THREE.Vector3(...h.p);hubPos[h.id]=v;
+  if(h.kind==='tower')tower(g,h.p[0],h.p[2]),v.y=20;
+  else{const m=new THREE.Mesh(new THREE.BoxGeometry(.9,.5,.6),mat(h.kind==='lora'?'#6a4ea6':'#13233f'));m.position.copy(v);g.add(m);const a=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.9,6),mat('#222'));a.position.set(v.x+.3,v.y+.6,v.z);g.add(a);}
+  const lb=label(t(h.n),'#ffffff');lb.position.set(v.x,v.y+(h.kind==='tower'?2.2:1.8),v.z);sc.add(lb);}
+ const curve=(a,b,lift)=>{const m=a.clone().add(b).multiplyScalar(.5);m.y=Math.max(a.y,b.y)+(lift||4);return new THREE.QuadraticBezierCurve3(a.clone(),m,b.clone());};
+ G.curves={};G.pins={};G.packets=[];
+ const addLine=(cv,col,op)=>{const pts=cv.getPoints(40);const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:col,dashSize:.6,gapSize:.5,transparent:true,opacity:op||.75}));ln.computeLineDistances();sc.add(ln);};
+ for(const h of s.hubs){const to=h.to?hubPos[h.to]:cloud;const cv=curve(hubPos[h.id],to,h.to?3:6);G.curves['hub:'+h.id]=[cv,NET[h.net].c];addLine(cv,NET[h.net].c,.55);}
+ /* device pins */
+ const picks=[];
+ s.devs.forEach((d,i)=>{const p=new THREE.Vector3(...d.p),col=NET[d.net].c;const head=p.clone();head.y+=2.4;
+  const st0=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2.4,6),new THREE.MeshBasicMaterial({color:col,depthTest:false,transparent:true,opacity:.8}));st0.position.set(p.x,p.y+1.2,p.z);st0.renderOrder=8;sc.add(st0);
+  const dot=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),new THREE.MeshBasicMaterial({color:col}));dot.position.copy(p);sc.add(dot);
+  const ball=new THREE.Mesh(new THREE.SphereGeometry(.62,20,16),new THREE.MeshBasicMaterial({color:col,depthTest:false,transparent:true}));ball.position.copy(head);ball.renderOrder=9;ball.userData.id=d.id;sc.add(ball);picks.push(ball);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.8,1,32),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0,depthTest:false,side:THREE.DoubleSide}));ring.position.copy(head);ring.renderOrder=9;sc.add(ring);
+  const lb=label(String(i+1)+' · '+(t(d.n).length>22?t(d.n).slice(0,21)+'…':t(d.n)),'#ffffff');lb.position.set(head.x,head.y+1.2,head.z);sc.add(lb);
+  G.pins[d.id]={ball,ring,lb,col,head,flash:0};
+  const cv=curve(head,hubPos[d.to],d.net==='lora'?6:d.net==='nb'?8:2.5);G.curves[d.id]=[cv,col];addLine(cv,col,.45);});
+ /* packets */
+ const pkGeo=new THREE.SphereGeometry(.28,10,8);
+ G.send=(key,after)=>{const c=G.curves[key];if(!c)return;const m=new THREE.Mesh(pkGeo,new THREE.MeshBasicMaterial({color:c[1],depthTest:false}));m.renderOrder=11;sc.add(m);G.packets.push({m,c:c[0],t:0,after});};
+ G.ping=id=>{const d=dev(id);if(!d)return;const P=G.pins[id];if(P)P.flash=1;G.send(id,()=>{let h=s.hubs.find(x=>x.id===d.to);const hop=hh=>{G.send('hub:'+hh.id,()=>{if(hh.to){const n=s.hubs.find(x=>x.id===hh.to);if(n)hop(n);}});};if(h)hop(h);});};
+ /* picking */
+ const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=null;
+ r.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+ r.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const b=r.domElement.getBoundingClientRect();mouse.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(mouse,cam);const hit=ray.intersectObjects(picks)[0];if(hit){select(hit.object.userData.id);}});
+ r.domElement.addEventListener('pointermove',e=>{const b=r.domElement.getBoundingClientRect();mouse.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(mouse,cam);r.domElement.style.cursor=ray.intersectObjects(picks).length?'pointer':'grab';});
+ const clock=new THREE.Clock();
+ const loop=()=>{G.raf=requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta());ctl.update();
+  for(const k in G.pins){const P=G.pins[k],sel=st.sel===k;P.ball.scale.setScalar(sel?1.35:1);P.flash=Math.max(0,P.flash-dt*1.2);P.ring.material.opacity=Math.max(P.flash,sel?.5:0);P.ring.scale.setScalar(1+(1-P.flash)*.8);P.ring.lookAt(cam.position);
+   P.ball.material.color.set(alarmOf(k)?'#b83a3a':P.col);}
+  for(let i=G.packets.length-1;i>=0;i--){const q=G.packets[i];q.t+=dt*.7;if(q.t>=1){sc.remove(q.m);G.packets.splice(i,1);q.after&&q.after();continue;}q.m.position.copy(q.c.getPoint(q.t));}
+  r.render(sc,cam);};
+ loop();Object.assign(G,{renderer:r,cam,ctl,scene:sc,ready:true,host});
+ G.resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;cam.aspect=w/h;cam.updateProjectionMatrix();r.setSize(w,h);};
+ G.view=v=>{ctl.autoRotate=false;st.spin=false;const k=Math.hypot(...CZ)/45;const P={top:[0,62*k,1],side:[0,8*k,46*k],iso:CZ}[v];cam.position.set(...P);ctl.target.set(0,2,0);};}
+function alarmOf(id){const d=dev(id),v=st.live[id]||{};if(!d)return false;return v.leak===true||v.alarm===true||v.ac===false||(v.do!=null&&v.do<4)||(v.ppm!=null&&v.ppm>20)||(v.t!=null&&d.id.match(/^t\d/)&&v.t>33)||(v.bar!=null&&v.bar<1)||(v.lv!=null&&v.lv<20);}
+
+/* ---------- firmware generator (ESP32 · Arduino) ---------- */
+function firmware(d,net){const fields=d.f.filter(f=>!d.rooms||f[0]==='p');const rx=!!d.rx,stT=topic(d),setT=topic(d,'set'),stat=topic(d,'status');
+ const host=(st.url.match(/^wss?:\/\/([^:/]+)/)||[])[1]||'broker.hivemq.com';
+ const lines=[];const P=s=>lines.push(s);
+ P(`/* CoreDash IoT node · ${t(site().n)} · ${t(d.n)}`);P(` * ${T('ฮาร์ดแวร์','Hardware')}: ${hwT(d.hw)}`);P(` * ${T('เครือข่าย','Network')}: ${t(NET[net].n)} · ${T('ส่งทุก','every')} ${d.ev} s${rx?' · '+T('รับคำสั่ง','accepts commands'):''}`);
+ P(` * ${T('ไลบรารี','Libraries')}: ${net==='lora'?'ArduinoJson 7, LoRa (Sandeep Mistry)':`PubSubClient (Nick O'Leary), ArduinoJson 7${net==='lte'||net==='nb'?', TinyGSM':''}`}`);
+ P(` * ${T('บอร์ด','Board')}: ${net==='lte'?'LilyGO T-SIM7600 / T-A7670 (ESP32)':net==='nb'?'ESP32 + SIM7080G (NB-IoT/Cat-M)':net==='lora'?'ESP32 + SX1276 (433/923 MHz ' + T('ตามกฎ กสทช.','per NBTC rules')+')':'ESP32 / ESP32-C3'} · Arduino-ESP32 3.x`);
+ P(` * DEMO_VALUES 1 = ${T('ส่งค่าจำลองก่อน เพื่อทดสอบการเชื่อมต่อ เปลี่ยนเป็น 0 เมื่อต่อเซนเซอร์จริง','send simulated values first to prove the link; set 0 once sensors are wired')} */`);
+ P('#define DEMO_VALUES 1');
+ if(net==='lora'){return loraNode(d,lines);}
+ if(net==='lte')P('#define TINY_GSM_MODEM_SIM7600');if(net==='nb')P('#define TINY_GSM_MODEM_SIM7080');
+ if(net==='wifi')P('#include <WiFi.h>');else{P('#include <TinyGsmClient.h>');}
+ P('#include <PubSubClient.h>\n#include <ArduinoJson.h>\n');
+ if(net==='wifi'){P(`const char* WIFI_SSID = "${st.ssid||'YOUR_WIFI'}";`);P('const char* WIFI_PASS = "YOUR_PASSWORD";');}
+ else{P(`const char* APN = "${net==='nb'?'YOUR_NBIOT_APN':st.apn||'internet'}";   // ${T('ขอ APN จากผู้ให้บริการซิม','ask your SIM provider for the APN')}`);P('#define MODEM_RX 26\n#define MODEM_TX 27\n#define MODEM_PWR 4   // '+T('ตรวจขาตามบอร์ดที่ใช้','check pins for your board'));}
+ P(`const char* MQTT_HOST = "${host}";`);P('const uint16_t MQTT_PORT = 1883;      // '+T('ใช้ 8883 + TLS ในงานจริง','use 8883 + TLS in production'));P('const char* MQTT_USER = "";\nconst char* MQTT_PASS = "";');
+ P(`const char* TOPIC_STATE  = "${stT}";`);P(`const char* TOPIC_STATUS = "${stat}";`);if(rx)P(`const char* TOPIC_SET    = "${setT}";`);
+ P(`const uint32_t INTERVAL_MS = ${d.ev*1000}UL;\n`);
+ if(net==='wifi')P('WiFiClient net;');else P('TinyGsm modem(Serial1);\nTinyGsmClient net(modem);');
+ P('PubSubClient mqtt(net);\nuint32_t lastSend = 0;');
+ const bools=d.f.filter(f=>f[6]==='b');
+ if(rx){bools.forEach((f,i)=>P(`const int PIN_${f[0].toUpperCase()} = ${[25,26,32,33][i]||25};   // ${T('รีเลย์','relay')}: ${t(f[1])}`));bools.forEach(f=>P(`bool ${f[0]}State = ${f[3]?'true':'false'};`));}
+ P('');
+ P('/* '+T('อ่านเซนเซอร์: แทนค่าจำลองด้วยไดรเวอร์จริงของอุปกรณ์','Sensor reads: replace the simulated values with the real driver')+' */');
+ for(const f of fields){const [k,nm,u,b,nz,dc,kind]=f;if(rx&&kind==='b')continue;
+  P(`${kind==='b'?'bool':'float'} read_${k}() {  // ${t(nm)}${u?' ('+u+')':''}`);
+  P(`#if DEMO_VALUES\n  return ${kind==='b'?(b?'true':'false'):`${b} + ${b}*${nz||0.01}*((float)random(-100,101)/200.0)`};\n#else\n  // TODO: ${hint(d,k)}\n  return ${kind==='b'?'false':'NAN'};\n#endif\n}`);}
+ P('');
+ P('void publishState() {\n  JsonDocument doc;');
+ for(const f of fields){const k=f[0];P(rx&&f[6]==='b'?`  doc["${k}"] = ${k}State;`:`  doc["${k}"] = read_${k}();`);}
+ if(d.rooms)P(`  JsonObject rooms = doc["rooms"].to<JsonObject>();\n  // ${T('ตัวอย่างห้อง: ใส่ค่าจาก PZEM แต่ละ address และตัวนับพัลส์น้ำ','per room: values from each PZEM address and water pulse counter')}\n${d.rooms.map(r=>`  { JsonObject o = rooms["${r}"].to<JsonObject>(); o["kwh"] = 0.0; o["m3"] = 0.0; o["w"] = 0; }`).join('\n')}`);
+ P('  char buf[512];\n  size_t n = serializeJson(doc, buf, sizeof(buf));\n  mqtt.publish(TOPIC_STATE, (const uint8_t*)buf, n, false);\n}\n');
+ if(rx){P('void onMessage(char* topic, byte* payload, unsigned int len) {\n  JsonDocument doc;\n  if (deserializeJson(doc, payload, len)) return;');
+  bools.forEach(f=>P(`  if (doc["${f[0]}"].is<bool>()) { ${f[0]}State = doc["${f[0]}"]; digitalWrite(PIN_${f[0].toUpperCase()}, ${f[0]}State ? HIGH : LOW); }`));
+  P('  publishState();   // '+T('ยืนยันสถานะใหม่ทันที','confirm the new state immediately')+'\n}\n');}
+ P('void connectNetwork() {');
+ if(net==='wifi')P('  WiFi.mode(WIFI_STA);\n  WiFi.begin(WIFI_SSID, WIFI_PASS);\n  while (WiFi.status() != WL_CONNECTED) { delay(500); Serial.print("."); }\n  Serial.println(WiFi.localIP());');
+ else P('  pinMode(MODEM_PWR, OUTPUT);\n  digitalWrite(MODEM_PWR, HIGH); delay(300); digitalWrite(MODEM_PWR, LOW);\n  Serial1.begin(115200, SERIAL_8N1, MODEM_RX, MODEM_TX);\n  delay(3000);\n  modem.restart();\n  while (!modem.waitForNetwork(60000L)) Serial.println("no network");\n  while (!modem.gprsConnect(APN, "", "")) { Serial.println("APN fail"); delay(5000); }\n  Serial.println(modem.getSignalQuality());');
+ P('}\n');
+ P('void connectMqtt() {\n  while (!mqtt.connected()) {\n    String id = "cd-" + String((uint32_t)ESP.getEfuseMac(), HEX);\n    if (mqtt.connect(id.c_str(), MQTT_USER, MQTT_PASS, TOPIC_STATUS, 1, true, "offline")) {\n      mqtt.publish(TOPIC_STATUS, "online", true);');
+ if(rx)P('      mqtt.subscribe(TOPIC_SET);');
+ P('    } else { delay(3000); }\n  }\n}\n');
+ P('void setup() {\n  Serial.begin(115200);');
+ if(rx)bools.forEach(f=>P(`  pinMode(PIN_${f[0].toUpperCase()}, OUTPUT); digitalWrite(PIN_${f[0].toUpperCase()}, ${f[0]}State ? HIGH : LOW);`));
+ P('  connectNetwork();\n  mqtt.setServer(MQTT_HOST, MQTT_PORT);\n  mqtt.setBufferSize(1024);');if(rx)P('  mqtt.setCallback(onMessage);');
+ P('}\n');
+ P('void loop() {');
+ if(net==='wifi')P('  if (WiFi.status() != WL_CONNECTED) connectNetwork();');else P('  if (!modem.isGprsConnected()) connectNetwork();');
+ P('  if (!mqtt.connected()) connectMqtt();\n  mqtt.loop();');
+ const ev=d.f.filter(f=>f[6]==='b'&&!rx);if(ev.length){P('  // '+T('จุดแจ้งเหตุ: ส่งทันทีเมื่อสถานะเปลี่ยน ไม่ต้องรอรอบ','event point: publish at once on change, no waiting'));ev.forEach(f=>P(`  static bool last_${f[0]} = read_${f[0]}();\n  if (read_${f[0]}() != last_${f[0]}) { last_${f[0]} = !last_${f[0]}; publishState(); }`));}
+ P('  if (millis() - lastSend >= INTERVAL_MS || lastSend == 0) { lastSend = millis(); publishState(); }\n}');
+ return lines.join('\n');}
+function hint(d,k){const H={p:'return pzem.power();          // PZEM004Tv30 pzem(Serial2, 16, 17);',v:'return pzem.voltage();',e:'return pzem.energy();',t:'return sht.readTemperature();  // Adafruit_SHT31 sht;',h:'return sht.readHumidity();',
+ lv:'return levelPercentFromUltrasonic();  // JSN-SR04T: pulseIn(ECHO) * 0.0343 / 2',leak:'return digitalRead(PIN_LEAK) == LOW;',open:'return digitalRead(PIN_REED) == HIGH;',bat:'return analogReadMilliVolts(PIN_VBAT) * 2 / 1000.0;',
+ sm:'return map(analogRead(PIN_SOIL), DRY_RAW, WET_RAW, 0, 100);',st:'ds.requestTemperatures(); return ds.getTempCByIndex(0);',lux:'return lightMeter.readLightLevel();   // BH1750',co2:'return scd4xLastCo2;   // SensirionI2cScd4x',
+ kg:'return scale.get_units(5);   // HX711',a:'return irmsFromCT();   // EmonLib calcIrms(1480)',ac:'return digitalRead(PIN_AC_SENSE) == HIGH;',lph:'return pulsesLastHour * LITRES_PER_PULSE;',today:'return litresToday;',ppm:'return readRs485Float(SLAVE_ID, REG_PPM);',
+ ec:'return readRs485Float(1, REG_EC);',ph:'return readRs485Float(1, REG_PH);',wt:'return readRs485Float(1, REG_TEMP);',do:'return readRs485Float(1, REG_DO);',cm:'return distanceToWaterCm();',bar:'return (analogReadMilliVolts(PIN_P) - 500) / 4000.0 * 10.0;   // 0.5–4.5 V = 0–10 bar',
+ run:'return fansRunningFromCT();',pv:'return readInverterReg(REG_PV_W);',lpm:'return flowPulses * 60 / 450.0;   // YF-S201',tot:'return 0;',flow:'return 0;'};
+ return H[k]||'return NAN;   // '+T('ใส่ไดรเวอร์ของเซนเซอร์','add the sensor driver');}
+function loraNode(d,lines){const P=s=>lines.push(s);
+ P('#include <SPI.h>\n#include <LoRa.h>\n#include <ArduinoJson.h>\n');
+ P('#define LORA_FREQ 923E6   // '+T('ประเทศไทยใช้ 920–925 MHz (AS923) ตรวจข้อกำหนด กสทช.','Thailand: 920–925 MHz (AS923), check NBTC rules'));
+ P('#define PIN_SS 18\n#define PIN_RST 14\n#define PIN_DIO0 26');
+ P(`const char* NODE_ID = "${st.site}-${d.id}";   // ${T('เกตเวย์จะส่งต่อเป็น MQTT topic','the gateway forwards to MQTT topic')} ${topic(d)}`);
+ P(`const uint32_t INTERVAL_MS = ${d.ev*1000}UL;\nuint32_t lastSend = 0;`);
+ const bools=d.f.filter(f=>f[6]==='b');if(d.rx)bools.forEach((f,i)=>P(`const int PIN_${f[0].toUpperCase()} = ${[25,32][i]||25};\nbool ${f[0]}State = ${f[3]?'true':'false'};`));
+ for(const f of d.f){if(d.rx&&f[6]==='b')continue;const [k,nm,u,b,nz]=f;P(`float read_${k}() {  // ${t(nm)} ${u}\n#if DEMO_VALUES\n  return ${b} + ${b}*${nz||0.01}*((float)random(-100,101)/200.0);\n#else\n  // TODO: ${hint(d,k)}\n  return NAN;\n#endif\n}`);}
+ P('\nvoid sendState() {\n  JsonDocument doc;\n  doc["id"] = NODE_ID;');
+ for(const f of d.f)P(d.rx&&f[6]==='b'?`  doc["${f[0]}"] = ${f[0]}State;`:`  doc["${f[0]}"] = read_${f[0]}();`);
+ P('  char buf[200];\n  size_t n = serializeJson(doc, buf, sizeof(buf));\n  LoRa.beginPacket(); LoRa.write((const uint8_t*)buf, n); LoRa.endPacket();\n  LoRa.receive();\n}\n');
+ P('void setup() {\n  Serial.begin(115200);');if(d.rx)bools.forEach(f=>P(`  pinMode(PIN_${f[0].toUpperCase()}, OUTPUT);`));
+ P('  LoRa.setPins(PIN_SS, PIN_RST, PIN_DIO0);\n  while (!LoRa.begin(LORA_FREQ)) delay(1000);\n  LoRa.setSpreadingFactor(10);   // '+T('ระยะไกลขึ้น ส่งช้าลง','longer range, slower')+'\n  LoRa.enableCrc();\n  LoRa.receive();\n}\n');
+ P('void loop() {');
+ if(d.rx){P('  int sz = LoRa.parsePacket();\n  if (sz) {\n    JsonDocument doc;\n    if (!deserializeJson(doc, LoRa) && doc["id"] == NODE_ID) {');bools.forEach(f=>P(`      if (doc["${f[0]}"].is<bool>()) { ${f[0]}State = doc["${f[0]}"]; digitalWrite(PIN_${f[0].toUpperCase()}, ${f[0]}State ? HIGH : LOW); }`));P('      sendState();\n    }\n  }');}
+ P('  if (millis() - lastSend >= INTERVAL_MS || lastSend == 0) { lastSend = millis(); sendState(); }\n}');
+ return lines.join('\n');}
+function loraGateway(){const host=(st.url.match(/^wss?:\/\/([^:/]+)/)||[])[1]||'broker.hivemq.com';
+ return `/* CoreDash LoRa → MQTT gateway · ESP32 + SX1276 · ${t(site().n)}
+ * ${T('รับแพ็กเก็ต JSON จากโหนด LoRa แล้วส่งต่อเป็น MQTT','Receives JSON packets from LoRa nodes and republishes them over MQTT')}: ${st.prefix}/<id>/state
+ * ${T('คำสั่งจาก','Commands from')} ${st.prefix}/<id>/set ${T('จะถูกส่งกลับลง LoRa','are sent back over LoRa')} */
+#include <WiFi.h>
+#include <SPI.h>
+#include <LoRa.h>
+#include <PubSubClient.h>
+#include <ArduinoJson.h>
+
+const char* WIFI_SSID = "${st.ssid||'YOUR_WIFI'}";
+const char* WIFI_PASS = "YOUR_PASSWORD";
+const char* MQTT_HOST = "${host}";
+const char* PREFIX = "${st.prefix}";
+#define LORA_FREQ 923E6
+#define PIN_SS 18
+#define PIN_RST 14
+#define PIN_DIO0 26
+
+WiFiClient net;
+PubSubClient mqtt(net);
+
+void onMqtt(char* topic, byte* payload, unsigned int len) {
+  // topic = PREFIX/<id>/set  →  {"id":"<id>", ...payload}
+  String tp(topic);
+  int a = strlen(PREFIX) + 1, b = tp.indexOf('/', a);
+  JsonDocument doc;
+  if (deserializeJson(doc, payload, len)) return;
+  doc["id"] = tp.substring(a, b);
+  char buf[200];
+  size_t n = serializeJson(doc, buf, sizeof(buf));
+  LoRa.beginPacket(); LoRa.write((const uint8_t*)buf, n); LoRa.endPacket();
+  LoRa.receive();
+}
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+  while (WiFi.status() != WL_CONNECTED) delay(500);
+  LoRa.setPins(PIN_SS, PIN_RST, PIN_DIO0);
+  while (!LoRa.begin(LORA_FREQ)) delay(1000);
+  LoRa.setSpreadingFactor(10);
+  LoRa.enableCrc();
+  LoRa.receive();
+  mqtt.setServer(MQTT_HOST, 1883);
+  mqtt.setBufferSize(1024);
+  mqtt.setCallback(onMqtt);
+}
+
+void loop() {
+  if (WiFi.status() != WL_CONNECTED) { WiFi.reconnect(); delay(2000); return; }
+  if (!mqtt.connected()) {
+    if (mqtt.connect(("cd-lgw-" + String((uint32_t)ESP.getEfuseMac(), HEX)).c_str())) mqtt.subscribe((String(PREFIX) + "/+/set").c_str());
+    else { delay(3000); return; }
+  }
+  mqtt.loop();
+  int sz = LoRa.parsePacket();
+  if (!sz) return;
+  JsonDocument doc;
+  if (deserializeJson(doc, LoRa)) return;
+  String id = doc["id"] | "";
+  if (!id.length()) return;
+  doc.remove("id");
+  doc["rssi"] = LoRa.packetRssi();
+  char buf[300];
+  size_t n = serializeJson(doc, buf, sizeof(buf));
+  mqtt.publish((String(PREFIX) + "/" + id + "/state").c_str(), (const uint8_t*)buf, n, false);
+}
+`;}
+
+/* ---------- Gateway YAML ---------- */
+function yaml(){const s=site(),q=JSON.stringify,host=(st.url.match(/^wss?:\/\/([^:/]+)/)||[])[1]||'broker.hivemq.com';
+ const tags=[];for(const d of s.devs){if(d.drago)continue;const tp=topic(d);
+  for(const f of d.f){const [k,nm,u,,,,kind]=f;const p=[`id: ${devTag(d)}.${k}`,'device: MQTT-'+st.site.toUpperCase(),`topic: ${q(tp)}`,`jsonPath: ${k}`,`dataType: ${kind==='b'?'bool':'float32'}`];if(u)p.push(`unit: ${q(u)}`);
+   if(d.rx&&kind==='b')p.push('writable: true',`commandTopic: ${q(topic(d,'set'))}`,`commandKey: ${k}`);
+   p.push(`name: { th: ${q(nm[0])}, en: ${q(nm[1])} }`);tags.push('  - { '+p.join(', ')+' }');}
+  if(d.rooms)for(const r of d.rooms){tags.push(`  - { id: ${devTag(d)}.R${r}.kwh, device: MQTT-${st.site.toUpperCase()}, topic: ${q(tp)}, jsonPath: rooms.${r}.kwh, dataType: float32, unit: "kWh", name: { th: "ไฟห้อง ${r}", en: "Room ${r} energy" } }`);
+   tags.push(`  - { id: ${devTag(d)}.R${r}.m3, device: MQTT-${st.site.toUpperCase()}, topic: ${q(tp)}, jsonPath: rooms.${r}.m3, dataType: float32, unit: "m³", name: { th: "น้ำห้อง ${r}", en: "Room ${r} water" } }`);}}
+ const drago=s.devs.filter(d=>d.drago);
+ return `# CoreDash Nexus Gateway — ${t(s.n)} (${T('ไซต์ IoT ไร้สาย','wireless IoT site')})
+# ${T('สร้างจาก coredashtech.com/modbus/#iot','generated by coredashtech.com/modbus/#iot')} · ${new Date().toLocaleString(LOC)}
+# ${T('topic รูปแบบ','topic scheme')}: ${st.prefix}/<${T('อุปกรณ์','device')}>/state | /status | /set
+# ${T('ตั้ง environment ก่อนรัน','set environment before running')}: MQTT_PASSWORD${drago.length?', DRAGO_MQTT_PASSWORD':''}, API_KEY_IOT
+# ${T('broker ทดสอบสาธารณะเห็นข้อมูลได้ทุกคน งานจริงใช้ broker ของตัวเอง + TLS (mqtts://…:8883)','a public test broker is visible to anyone — use your own broker + TLS (mqtts://…:8883) in production')}
+site:
+  id: ${st.site.toUpperCase()}-IOT
+  name: { th: ${q(s.n[0])}, en: ${q(s.n[1])} }
+  timezone: Asia/Bangkok
+
+server:
+  port: 8080
+  cors: "https://www.coredashtech.com"
+  commandTtlSec: 30
+
+historian:
+  dir: ./data/history
+  sampleSec: 30
+  memoryPoints: 20000
+
+audit:
+  file: ./data/audit.jsonl
+
+devices:
+  - id: MQTT-${st.site.toUpperCase()}
+    name: { th: "MQTT broker", en: "MQTT broker" }
+    driver: mqtt
+    url: mqtt://${host}:1883
+    username: ""
+    passwordEnv: MQTT_PASSWORD
+    clientId: coredash-${st.site}-gw
+${drago.length?`  - id: DRAGO-MQTT
+    name: { th: "Drago MQTT broker (SMCV4)", en: "Drago MQTT broker (SMCV4)" }
+    driver: mqtt
+    url: mqtt://mqtt-broker.dragodssplus.com:1883
+    username: drago
+    passwordEnv: DRAGO_MQTT_PASSWORD
+    clientId: coredash-${st.site}-water
+`:''}
+tags:
+${tags.join('\n')}
+${drago.map(d=>`  # ${t(d.n)} — ${T('แทน <V4MID> ด้วยเลขมิเตอร์จริง','replace <V4MID> with the real meter ID')}
+  - { id: ${devTag(d)}.tot, device: DRAGO-MQTT, topic: "drago/dcc/<V4MID>/shadow/update", jsonPath: state.reported.V4TotalVolume, dataType: float32, ignoreZero: true, scale: 0.001, unit: "m³", name: { th: "น้ำสะสม", en: "Water total" } }
+  - { id: ${devTag(d)}.flow, device: DRAGO-MQTT, topic: "drago/dcc/<V4MID>/shadow/update", jsonPath: state.reported.V4Flowrate, dataType: float32, scale: 0.001, unit: "m³/h", name: { th: "อัตราไหล", en: "Flow" } }`).join('\n')}
+
+api:
+  rateLimitPerMin: 600
+  keys:
+    - { id: iot-web, name: "CoreDash IoT page", keyEnv: API_KEY_IOT, role: operator, scopes: [read:latest, read:history, read:status, read:alarms, control] }
+`;}
+
+/* ---------- UI ---------- */
+let api=null,root=null;
+function devCard(){const s=site(),d=st.sel&&dev(st.sel);
+ if(!d)return `<div class="iempty"><b>${T('แตะหมุดบนภาพ 3D หรือแถวในตาราง','Tap a pin in the 3D view or a table row')}</b><span>${T('เพื่อดูว่าจุดนั้นติดอุปกรณ์อะไร ส่ง-รับข้อมูลทางไหน และติดตั้งอย่างไร','to see what is installed there, how it sends/receives and how to install it')}</span>
+  <div class="ihow">${['wifi','lte','nb','lora'].filter(n=>s.devs.some(d=>d.net===n)||s.hubs.some(h=>h.net===n)).map(n=>`<span><i style="background:${NET[n].c}"></i>${t(NET[n].n)}</span>`).join('')}</div></div>`;
+ const v=st.live[d.id]||{},seen=st.seen[d.id],h=s.hubs.find(x=>x.id===d.to),path=[t(d.n),t(h.n)];let hh=h;while(hh&&hh.to){hh=s.hubs.find(x=>x.id===hh.to);if(hh)path.push(t(hh.n));}path.push('CoreDash Cloud',T('เว็บ/มือถือ','web/mobile'));
+ return `<div class="row" style="gap:10px;align-items:flex-start;flex-wrap:nowrap"><span class="inum" style="background:${NET[d.net].c}">${s.devs.indexOf(d)+1}</span><div style="min-width:0"><h3>${E(t(d.n))}</h3><div class="sub" style="margin:0">${E(hwT(d.hw))}</div></div></div>
+ <div class="ipath">${path.map((p,i)=>`<span>${E(p)}</span>${i<path.length-1?`<em style="color:${i===0?NET[d.net].c:'var(--gold)'}">${i===0?t(NET[d.net].n)+' →':'→'}</em>`:''}`).join('')}</div>
+ <div class="ifacts"><div><span>${T('ทิศทาง','Direction')}</span><b>${d.rx?T('ส่งค่า + รับคำสั่ง','Sends + receives commands'):T('ส่งค่าอย่างเดียว','Sends only')}</b></div><div><span>${T('ส่งทุก','Reports every')}</span><b>${d.ev>=3600?fmt(d.ev/3600)+' '+T('ชม.','h'):d.ev>=60?fmt(d.ev/60)+' '+T('นาที','min'):d.ev+' '+T('วินาที','s')}${d.pw==='bat'&&!d.drago?' '+T('+ ทันทีเมื่อมีเหตุ','+ at once on events'):''}</b></div><div><span>${T('ไฟเลี้ยง','Power')}</span><b>${t(PW[d.pw])}</b></div><div><span>${T('ราคาอุปกรณ์ ~','Hardware ~')}</span><b>฿${fmt(d.price)}</b></div></div>
+ <div class="lv">${d.f.map(f=>{const x=v[f[0]];return `<div><span>${E(t(f[1]))}</span><b>${x==null?'—':f[6]==='b'?(x?T('ใช่ / เปิด','yes / on'):T('ไม่ / ปิด','no / off')):fmt(x,f[5])}<small> ${E(f[2])}</small></b>${d.rx&&f[6]==='b'?`<button class="btn sm ${x?'':'gold'}" data-cmd="${f[0]}" data-v="${x?0:1}">${x?T('สั่งปิด','Turn off'):T('สั่งเปิด','Turn on')}</button>`:''}</div>`;}).join('')}</div>
+ ${alarmOf(d.id)?`<div class="warnbox" style="margin-top:8px">⚠ ${T('ค่าผิดปกติ — ระบบจะแจ้งเตือนเข้ามือถือ','Abnormal value — a phone alert is sent')}</div>`:''}
+ <div class="sub" style="margin:8px 0 4px">${seen?`<span class="pill ${seen.src==='mqtt'?'ok':'off'}">${seen.src==='mqtt'?T('ข้อมูลจริงจาก MQTT','real MQTT data'):T('ค่าจำลอง','simulated')}</span> ${new Date(seen.ts).toLocaleTimeString(LOC)}${seen.status?' · '+E(seen.status):''}`:''}</div>
+ <p class="note" style="margin:6px 0 0"><b>${T('ติดตั้ง','Install')}:</b> ${E(t(d.tip))}</p>
+ <div class="itopic"><span>topic</span><code>${E(d.drago?'drago/dcc/<V4MID>/shadow/update':topic(d))}</code></div>
+ <div class="row" style="margin-top:8px"><button class="btn sm" id="iFw">${T('เฟิร์มแวร์ของจุดนี้','Firmware for this point')}</button></div>`;}
+function table(){const s=site();return `<table class="rt"><thead><tr><th>#</th><th>${T('จุดติดตั้ง / อุปกรณ์','Point / device')}</th><th>${T('ฮาร์ดแวร์','Hardware')}</th><th>${T('เครือข่าย','Network')}</th><th>${T('ส่ง/รับ','Tx / Rx')}</th><th>${T('ไฟเลี้ยง','Power')}</th><th class="n">${T('ราคา ~','Price ~')}</th></tr></thead><tbody>
+ ${s.devs.map((d,i)=>`<tr class="clk${st.sel===d.id?' sel':''}" data-id="${d.id}"><td><span class="inum sm" style="background:${NET[d.net].c}">${i+1}</span></td><td><b>${E(t(d.n))}</b></td><td>${E(hwT(d.hw))}</td><td><span class="tag" style="background:${NET[d.net].c}1a;color:${NET[d.net].c}">${t(NET[d.net].n)}</span></td><td>${d.rx?T('ส่ง + รับคำสั่ง','Tx + Rx'):T('ส่ง','Tx')}</td><td>${t(PW[d.pw])}</td><td class="n">฿${fmt(d.price)}</td></tr>`).join('')}
+ <tr><td></td><td colspan="5"><b>${T('รวมอุปกรณ์โดยประมาณ (ไม่รวมค่าแรง กล่อง สายไฟ และค่าซิมรายเดือน)','Hardware estimate (excl. labour, enclosures, cabling and SIM fees)')}</b></td><td class="n"><b>฿${fmt(s.devs.reduce((a,d)=>a+d.price,0))}</b></td></tr></tbody></table>`;}
+function bill(){const s=site();if(s.k!=='dorm')return '';const rows=[];for(const d of s.devs)if(d.rooms){const v=(st.live[d.id]||{}).rooms||{};for(const r of d.rooms){const x=v[r];if(!x)continue;const ek=Math.max(0,x.kwh-(60+((r*37)%60))),wm=Math.max(0,x.m3-(1+((r*13)%5)));rows.push([r,ek,wm]);}}
+ return `<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2>${T('ตัวอย่างบิลค่าน้ำ-ค่าไฟรายห้อง (เดือนนี้)','Example room bills (this month)')}</h2><div class="row"><label class="field" style="max-width:150px">${T('ค่าไฟ บาท/หน่วย','Power ฿/kWh')}<input type="number" step="0.1" id="iRate" value="${st.rate}"></label><label class="field" style="max-width:150px">${T('ค่าน้ำ บาท/ลบ.ม.','Water ฿/m³')}<input type="number" step="0.5" id="iWRate" value="${st.wrate}"></label></div></div>
+ <div class="sub">${T('คำนวณจากเลขมิเตอร์ที่ส่งเข้ามาอัตโนมัติ (ค่าจำลอง) · ตรวจข้อกำหนดเรื่องอัตราค่าน้ำค่าไฟของที่พักให้เช่าก่อนตั้งราคา','Computed from automatically reported meter readings (simulated) · check the rules on utility rates for rented rooms before setting prices')}</div>
+ <div class="scroll"><table class="rt"><thead><tr><th>${T('ห้อง','Room')}</th><th class="n">${T('ไฟ (หน่วย)','Power (kWh)')}</th><th class="n">${T('น้ำ (ลบ.ม.)','Water (m³)')}</th><th class="n">${T('รวม (บาท)','Total (฿)')}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${fmt(r[1],1)}</td><td class="n">${fmt(r[2],2)}</td><td class="n"><b>${fmt(r[1]*st.rate+r[2]*st.wrate)}</b></td></tr>`).join('')}</tbody></table></div></div>`;}
+const NETCMP=[['wifi',['30–50 ม. ในอาคาร','30–50 m indoors'],['สูง (ต้องเสียบไฟ หรือ deep sleep)','High (mains, or deep sleep)'],['ไม่มี','None'],['ในบ้าน หอพัก โรงเรือนที่มีเน็ต','Homes, dorms, greenhouses with internet']],
+ ['lte',['ทุกที่ที่มีสัญญาณมือถือ','Anywhere with mobile coverage'],['สูง (ต้องเสียบไฟ)','High (mains)'],['ค่าซิมรายเดือน','Monthly SIM'],['ไซต์ไม่มีเน็ต ใช้เป็นเกตเวย์ออกอินเทอร์เน็ต','Sites without internet; as the uplink']],
+ ['nb',['ลึกในอาคาร ใต้ดิน ทะลุกำแพงดี','Deep indoor / underground'],['ต่ำมาก (แบตอยู่หลายปี)','Very low (years on battery)'],['ค่าซิมต่ำ','Low SIM fee'],['มิเตอร์ แจ้งเตือนไฟดับ จุดที่ไม่มีไฟเลี้ยง','Meters, power-fail alarms, unpowered spots']],
+ ['lora',['1–5 กม.+ ในที่โล่ง','1–5 km+ line of sight'],['ต่ำมาก (โซลาร์เล็กพอ)','Very low (small solar is enough)'],['ไม่มี (ตั้งเกตเวย์เอง)','None (own gateway)'],['ฟาร์ม บ่อ ไร่ ระยะไกล ไม่มีเน็ต','Farms, ponds, fields far from internet']]];
+function render(a){api=a||api;root=document.getElementById('iot');const s=site();
+ root.innerHTML=`<div class="isites" role="tablist">${SITES.map(x=>`<button role="tab" aria-selected="${x.k===st.site}" class="${x.k===st.site?'on':''}" data-site="${x.k}"><span class="ie">${x.ic}</span><b>${E(t(x.n))}</b><small>${E(t(x.sub))}</small></button>`).join('')}</div>
+ <div class="card ihero"><div style="flex:1;min-width:260px"><span class="badge">${T('ไซต์ตัวอย่าง · อุปกรณ์ไร้สาย','Example site · wireless devices')}</span><h2 class="fxname">${s.ic} ${E(t(s.n))}</h2><p style="margin:6px 0 0">${E(t(s.story))}</p></div>
+  <div class="iuse">${s.use.map(u=>`<div>✓ ${E(t(u))}</div>`).join('')}</div></div>
+ <div class="igrid"><div class="card i3dc"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2>${T('ภาพ 3D จุดติดตั้ง','3D installation view')}</h2>
+   <div class="row" style="gap:6px"><button class="btn sm${st.spin!==false?' on':''}" id="iSpin">${T('หมุนอัตโนมัติ','Auto-rotate')}</button><button class="btn sm" data-view="iso">${T('มุมเฉียง','Angle')}</button><button class="btn sm" data-view="top">${T('มุมบน','Top')}</button><button class="btn sm" data-view="side">${T('มุมข้าง','Side')}</button></div></div>
+   <div class="i3d" id="i3d"><div class="iload">${T('กำลังโหลดภาพ 3D…','Loading 3D…')}</div></div>
+   <div class="ilegend">${Object.keys(NET).filter(n=>s.devs.some(d=>d.net===n)||s.hubs.some(h=>h.net===n)).map(n=>`<span><i style="background:${NET[n].c}"></i>${t(NET[n].n)}</span>`).join('')}<span class="sub" style="margin:0">${T('ลากเพื่อหมุน · ล้อเมาส์/สองนิ้วเพื่อซูม · ลูกกลมวิ่ง = ข้อมูลกำลังส่ง','Drag to rotate · wheel/pinch to zoom · moving dots = data in transit')}</span></div></div>
+  <div class="card" id="iDev"></div></div>
+ <div class="card" style="margin-top:16px"><h2>${T('อุปกรณ์ทุกจุดในไซต์นี้','Every point on this site')}</h2><div class="scroll" id="iTable"></div></div>
+ <div id="iBill"></div>
+ <div class="card" style="margin-top:16px"><h2>${T('ใช้งานจริง: ต่ออุปกรณ์ → MQTT → CoreDash','Go live: device → MQTT → CoreDash')}</h2>
+  <div class="seg" id="iTabs">${[['live',T('1 · ทดสอบสดผ่าน MQTT','1 · Live MQTT test')],['fw',T('2 · เฟิร์มแวร์ ESP32','2 · ESP32 firmware')],['gw',T('3 · ไฟล์ตั้งค่า Gateway','3 · Gateway config')]].map(([k,v])=>`<button data-tab="${k}" class="${st.tab===k?'on':''}">${v}</button>`).join('')}</div><div id="iTabBody"></div></div>
+ <div class="card" style="margin-top:16px"><h2>${T('เลือกเครือข่ายไร้สายแบบไหนดี','Which wireless network?')}</h2><div class="scroll"><table class="rt"><thead><tr><th>${T('เครือข่าย','Network')}</th><th>${T('ระยะ / ความครอบคลุม','Range / coverage')}</th><th>${T('การกินไฟ','Power use')}</th><th>${T('ค่าใช้จ่ายรายเดือน','Monthly cost')}</th><th>${T('เหมาะกับ','Best for')}</th></tr></thead><tbody>${NETCMP.map(r=>`<tr><td><span class="tag" style="background:${NET[r[0]].c}1a;color:${NET[r[0]].c}">${t(NET[r[0]].n)}</span></td><td>${t(r[1])}</td><td>${t(r[2])}</td><td>${t(r[3])}</td><td>${t(r[4])}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note" style="margin-top:10px">${T('หลักง่าย ๆ: มีไฟและอยู่ในระยะ Wi-Fi → Wi-Fi · ไม่มีเน็ตแต่มีไฟ → 4G เป็นเกตเวย์ · ไม่มีไฟ/ต้องแจ้งตอนไฟดับ → NB-IoT · ไกลเป็นกิโล ไม่มีไฟ → LoRa + โซลาร์','Rule of thumb: powered and within Wi-Fi → Wi-Fi · no internet but powered → 4G gateway · no power / must alert in outages → NB-IoT · kilometres away, no power → LoRa + solar')}</p></div>`;
+ root.querySelectorAll('[data-site]').forEach(b=>b.onclick=()=>{st.site=b.dataset.site;ss('site',st.site);st.sel=null;st.live={};st.seen={};st.fwDev=null;render();});
+ root.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>G.view&&G.view(b.dataset.view));
+ document.getElementById('iSpin').onclick=e=>{st.spin=st.spin===false;if(G.ctl)G.ctl.autoRotate=st.spin!==false;e.currentTarget.classList.toggle('on',st.spin!==false);};
+ root.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;root.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));tabBody();});
+ for(const d of s.devs)if(!st.live[d.id])st.live[d.id]=simVal(d);
+ paint();tabBody();
+ G.ready=false;load3d().then(()=>{build3d(document.getElementById('i3d'));}).catch(()=>{document.getElementById('i3d').innerHTML=`<div class="iload">${T('โหลดภาพ 3D ไม่ได้ (ไม่มีอินเทอร์เน็ตหรือเบราว์เซอร์ไม่รองรับ WebGL) · ใช้ตารางด้านล่างแทน','3D could not load (offline or no WebGL) · use the table below')}</div>`;});
+ clearInterval(st.timer);st.timer=setInterval(tick,3000);
+ if(!G.ro){G.ro=new ResizeObserver(()=>G.resize&&G.resize());}G.ro.disconnect();G.ro.observe(document.getElementById('i3d'));}
+function tick(){if(st.mode!=='sim')return;const s=site();const d=s.devs[Math.floor(Math.random()*s.devs.length)];const o=simVal(d);for(const f of d.f)if(f[6]==='b')delete o[f[0]];ingest(d.id,o,'sim');}
+function paint(){const el=document.getElementById('iDev');if(!el)return;el.innerHTML=devCard();
+ el.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>command(dev(st.sel),b.dataset.cmd,b.dataset.v==='1'));
+ const fw=document.getElementById('iFw');if(fw)fw.onclick=()=>{st.tab='fw';st.fwDev=st.sel;root.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x.dataset.tab==='fw'));tabBody();document.getElementById('iTabs').scrollIntoView({behavior:'smooth',block:'start'});};
+ document.getElementById('iTable').innerHTML=table();document.querySelectorAll('#iTable tr.clk').forEach(tr=>tr.onclick=()=>select(tr.dataset.id));
+ document.getElementById('iBill').innerHTML=bill();const r1=document.getElementById('iRate'),r2=document.getElementById('iWRate');if(r1){r1.onchange=()=>{st.rate=+r1.value||0;ss('rate',st.rate);paint();};r2.onchange=()=>{st.wrate=+r2.value||0;ss('wrate',st.wrate);paint();};}}
+function select(id){st.sel=id;paint();if(window.innerWidth<1100)document.getElementById('iDev').scrollIntoView({behavior:'smooth',block:'nearest'});}
+function paintConn(){if(st.tab==='live')tabBody();}
+function tabBody(){const el=document.getElementById('iTabBody'),s=site();if(!el)return;
+ if(st.tab==='live'){el.innerHTML=`<ol class="steps">
+  <li><span>${T('ใส่ที่อยู่ broker แบบ WebSocket (wss) · ค่าเริ่มต้นเป็น broker ทดสอบสาธารณะของ HiveMQ ใช้ทดลองเท่านั้น ข้อมูลเห็นได้ทุกคน','Enter a WebSocket (wss) broker address · the default is HiveMQ’s public test broker — for trials only, anyone can see the data')}</span></li>
+  <li><span>${T('กด “เชื่อมต่อ” แล้วกด “ส่งข้อมูลทดสอบ” หมุดบน 3D จะกระพริบเมื่อข้อความวนกลับมาจาก broker จริง','Press “Connect”, then “Publish test data” — pins flash when the messages come back from the real broker')}</span></li>
+  <li><span>${T('แฟลชเฟิร์มแวร์ (แท็บ 2) ลง ESP32 · ค่าจากบอร์ดจริงจะขึ้นที่หมุดนั้นทันที (ป้าย “ข้อมูลจริงจาก MQTT”)','Flash the firmware (tab 2) to an ESP32 · real readings appear on that pin at once (“real MQTT data” badge)')}</span></li></ol>
+  <div class="form" style="margin-top:10px"><label class="field wide">Broker (wss://)<input id="iUrl" value="${E(st.url)}"></label><label class="field">${T('ชื่อผู้ใช้ (ถ้ามี)','Username (optional)')}<input id="iUser" value="${E(st.user)}" autocomplete="off"></label><label class="field">${T('รหัสผ่าน (ไม่บันทึก)','Password (not saved)')}<input id="iPass" type="password" autocomplete="off"></label><label class="field wide">${T('topic นำหน้า (สุ่มให้ไม่ชนกับคนอื่น)','Topic prefix (random to avoid clashes)')}<input id="iPre" value="${E(st.prefix)}"></label></div>
+  <div class="row" style="margin-top:10px"><button class="btn pri" id="iConn">${st.cli?T('เชื่อมต่อใหม่','Reconnect'):T('เชื่อมต่อ','Connect')}</button><button class="btn" id="iPub">${T('ส่งข้อมูลทดสอบ','Publish test data')}</button><button class="btn" id="iDisc"${st.cli?'':' disabled'}>${T('ตัดการเชื่อมต่อ','Disconnect')}</button></div>
+  <div class="sub" id="iMsg" style="margin-top:8px"></div>
+  <p class="note" style="margin-top:8px">${T('รูปแบบข้อความ: อุปกรณ์ส่ง JSON ไปที่','Message format: devices publish JSON to')} <code>${E(st.prefix)}/&lt;${T('ไซต์','site')}-${T('อุปกรณ์','device')}&gt;/state</code> · ${T('สถานะออนไลน์ที่','online status on')} <code>/status</code> (retain + LWT “offline”) · ${T('คำสั่งที่','commands on')} <code>/set</code> ${T('เช่น','e.g.')} <code>{"on":true}</code></p>`;
+  setMsg(...(st.msg||['off',T('โหมดจำลอง (ไม่ได้ต่อ broker)','Simulation mode (no broker)')]));
+  const sv=()=>{st.url=document.getElementById('iUrl').value.trim();st.user=document.getElementById('iUser').value.trim();st.prefix=document.getElementById('iPre').value.trim().replace(/\/+$/,'')||st.prefix;ss('url',st.url);ss('user',st.user);ss('prefix',st.prefix);};
+  document.getElementById('iConn').onclick=()=>{sv();connect();};document.getElementById('iPub').onclick=publishTest;document.getElementById('iDisc').onclick=disconnect;
+  ['iUrl','iUser','iPre'].forEach(i=>document.getElementById(i).onchange=sv);return;}
+ if(st.tab==='fw'){const id=st.fwDev&&dev(st.fwDev)?st.fwDev:(s.devs.find(d=>!d.drago)||s.devs[0]).id,d=dev(id);
+  const code=d.drago?null:firmware(d,d.net);const lg=s.hubs.some(h=>h.kind==='lora');
+  el.innerHTML=`<div class="form"><label class="field wide">${T('อุปกรณ์','Device')}<select id="iFwDev">${s.devs.map((x,i)=>`<option value="${x.id}" ${x.id===id?'selected':''}>${i+1} · ${E(t(x.n))} (${t(NET[x.net].n)})</option>`).join('')}</select></label>${d.net==='wifi'||lg?`<label class="field">Wi-Fi SSID<input id="iSsid" value="${E(st.ssid)}"></label>`:''}${d.net==='lte'?`<label class="field">APN<input id="iApn" value="${E(st.apn)}"></label>`:''}</div>
+  ${d.drago?`<div class="note" style="margin-top:10px">${T('มิเตอร์ SMCV4 + Clamp-on DCC มีเฟิร์มแวร์ในตัว ส่ง NB-IoT ไปที่ Drago broker อยู่แล้ว ไม่ต้องเขียนโค้ด ใช้ไฟล์ตั้งค่า Gateway (แท็บ 3) ดึงข้อมูลเข้า CoreDash','The SMCV4 + Clamp-on DCC ships with firmware and already reports over NB-IoT to the Drago broker — no code needed. Use the Gateway config (tab 3) to bring it into CoreDash')}</div>`:
+  `<div class="row" style="justify-content:space-between;margin:10px 0 6px"><span class="sub" style="margin:0">${T('Arduino IDE / PlatformIO · บอร์ด ESP32 · ไลบรารีที่ต้องติดตั้งอยู่หัวไฟล์','Arduino IDE / PlatformIO · ESP32 board · required libraries listed at the top')}</span><div class="row"><button class="btn sm" id="iFwCopy">${T('คัดลอก','Copy')}</button><button class="btn sm gold" id="iFwDl">${T('ดาวน์โหลด .ino','Download .ino')}</button>${d.net==='lora'?`<button class="btn sm" id="iLgw">${T('+ เฟิร์มแวร์เกตเวย์ LoRa','+ LoRa gateway firmware')}</button>`:''}</div></div><pre class="code">${E(code)}</pre>`}`;
+  document.getElementById('iFwDev').onchange=e=>{st.fwDev=e.target.value;tabBody();};
+  const ssid=document.getElementById('iSsid');if(ssid)ssid.onchange=()=>{st.ssid=ssid.value;ss('ssid',st.ssid);tabBody();};
+  const apn=document.getElementById('iApn');if(apn)apn.onchange=()=>{st.apn=apn.value;ss('apn',st.apn);tabBody();};
+  if(code){document.getElementById('iFwCopy').onclick=()=>navigator.clipboard.writeText(code).then(()=>api.toast(T('คัดลอกแล้ว','Copied')));document.getElementById('iFwDl').onclick=()=>dl(`coredash_${st.site}_${d.id}.ino`,code);
+   const lgb=document.getElementById('iLgw');if(lgb)lgb.onclick=()=>dl(`coredash_${st.site}_lora_gateway.ino`,loraGateway());}
+  return;}
+ const y=yaml();el.innerHTML=`<ol class="steps"><li><span>${T('ดาวน์โหลดไฟล์ วางใน','Download and place in')} <code>config/</code> ${T('ของ CoreDash Nexus Gateway','of CoreDash Nexus Gateway')}</span></li><li><span>${T('ตั้ง environment:','Set environment:')} <code>MQTT_PASSWORD</code>${s.devs.some(d=>d.drago)?', <code>DRAGO_MQTT_PASSWORD</code>':''}, <code>API_KEY_IOT</code> ${T('(สุ่มยาว ≥ 32 ตัว)','(random, ≥ 32 characters)')}</span></li><li><span><code>node src/index.js config/coredash-${st.site}-iot.yaml</code> · ${T('Gateway จะรับทุก topic ของไซต์นี้ เก็บประวัติ ตั้งอลาร์ม และสั่งงานจุดที่ “รับคำสั่ง” ผ่าน /set','the Gateway subscribes to every topic of this site, keeps history, raises alarms and commands the “Rx” points via /set')}</span></li></ol>
+  <div class="row" style="justify-content:flex-end;margin:8px 0"><button class="btn sm" id="iYCopy">${T('คัดลอก','Copy')}</button><button class="btn sm gold" id="iYDl">${T('ดาวน์โหลด .yaml','Download .yaml')}</button></div><pre class="code">${E(y)}</pre>`;
+ document.getElementById('iYCopy').onclick=()=>navigator.clipboard.writeText(y).then(()=>api.toast(T('คัดลอกแล้ว','Copied')));document.getElementById('iYDl').onclick=()=>dl(`coredash-${st.site}-iot.yaml`,y);}
+function dl(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function stop(){clearInterval(st.timer);if(G.raf)cancelAnimationFrame(G.raf);G.raf=null;G.ready=false;}
+return {render,stop,_yaml:yaml,_fw:(id)=>{const d=dev(id);return firmware(d,d.net);},_lgw:loraGateway,_st:st,SITES};})();
+
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1227,14 +1772,14 @@ function setupLang(){$('homeLink').href=LANG==='en'?'../en.html':'../';$('homeLi
   a.onclick=e=>{e.preventDefault();if(!on)location.href='?lang='+a.dataset.l+location.hash;};});}
 
 /* ---------- nav / route ---------- */
-const TITLES=LANG==='en'?{factory:['Model factory','A fictional demo plant for sales presentations: live devices, mobile view and payback'],devices:['Example devices','Pick a model from the strip below (scroll left-right), adjust it, then add it to the project'],project:['Project · bus','Collect every device, validate the setup and build the Gateway config'],live:['Live test','Read real values from devices, before and after installing the Gateway'],guide:['Wiring guide','Wiring, setup, installation and troubleshooting for Modbus RTU / TCP']}:{factory:['โรงงานตัวอย่าง','โรงงานจำลอง (ชื่อสมมติ) สำหรับนำเสนอลูกค้า: อุปกรณ์สด มือถือ และจุดคุ้มทุน'],devices:['อุปกรณ์ตัวอย่าง','เลือกรุ่นจากแถบด้านล่าง (เลื่อนซ้าย-ขวาได้) ปรับค่าแล้วเพิ่มเข้าโครงการ'],project:['โครงการ · สายสื่อสาร','รวมอุปกรณ์ทุกตัว ตรวจความถูกต้อง และสร้างไฟล์ตั้งค่า Gateway'],live:['ทดสอบสด','อ่านค่าจริงจากอุปกรณ์ ก่อนและหลังติดตั้ง Gateway'],guide:['คู่มือต่อพ่วง','ต่อสาย ตั้งค่า ติดตั้ง และแก้ปัญหา Modbus RTU / TCP']};
+const TITLES=LANG==='en'?{iot:['Wireless IoT sites','Wi-Fi · 4G · NB-IoT · LoRa for homes, dorms, greenhouses and farms — 3D installation view and live MQTT'],factory:['Model factory','A fictional demo plant for sales presentations: live devices, mobile view and payback'],devices:['Example devices','Pick a model from the strip below (scroll left-right), adjust it, then add it to the project'],project:['Project · bus','Collect every device, validate the setup and build the Gateway config'],live:['Live test','Read real values from devices, before and after installing the Gateway'],guide:['Wiring guide','Wiring, setup, installation and troubleshooting for Modbus RTU / TCP']}:{iot:['ไซต์ IoT ไร้สาย','Wi-Fi · 4G · NB-IoT · LoRa สำหรับบ้าน หอพัก โรงเรือน ฟาร์ม · ภาพ 3D จุดติดตั้ง และ MQTT สด'],factory:['โรงงานตัวอย่าง','โรงงานจำลอง (ชื่อสมมติ) สำหรับนำเสนอลูกค้า: อุปกรณ์สด มือถือ และจุดคุ้มทุน'],devices:['อุปกรณ์ตัวอย่าง','เลือกรุ่นจากแถบด้านล่าง (เลื่อนซ้าย-ขวาได้) ปรับค่าแล้วเพิ่มเข้าโครงการ'],project:['โครงการ · สายสื่อสาร','รวมอุปกรณ์ทุกตัว ตรวจความถูกต้อง และสร้างไฟล์ตั้งค่า Gateway'],live:['ทดสอบสด','อ่านค่าจริงจากอุปกรณ์ ก่อนและหลังติดตั้ง Gateway'],guide:['คู่มือต่อพ่วง','ต่อสาย ตั้งค่า ติดตั้ง และแก้ปัญหา Modbus RTU / TCP']};
 function renderNav(){const P=S.proj,iss=P.length?issues().filter(i=>i[0]==='bad').length:0;
  $('cap-project').textContent=P.length?`${P.length} ${T('อุปกรณ์','devices')} · ${P.reduce((s,d)=>s+d.regs.filter(r=>r.on).length,0)} ${T('ค่า','values')}`:T('ยังไม่มีอุปกรณ์','No devices yet');
  const b=$('bd-project');b.textContent=iss?String(iss):P.length?String(P.length):'';b.className='bd'+(iss?' show red':P.length?' show':'');
  $('chip').querySelector('span').textContent=P.length?T(`โครงการ ${P.length} อุปกรณ์${iss?' · ต้องแก้ '+iss:' · พร้อมใช้'}`,`Project ${P.length} devices${iss?' · '+iss+' to fix':' · ready'}`):T('คลัง 10 รุ่น · พร้อมใช้','10-model library · ready');}
-function route(){let p=(location.hash||'#factory').slice(1);if(/^g\d+$/.test(p)){FX.stop();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-guide'));setNav('guide');return;}if(!TITLES[p])p='factory';
+function route(){let p=(location.hash||'#factory').slice(1);if(/^g\d+$/.test(p)){FX.stop();IOT.stop();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-guide'));setNav('guide');return;}if(!TITLES[p])p='factory';
  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));setNav(p);window.scrollTo(0,0);
- if(p==='factory')FX.render(FXAPI);else FX.stop();if(p==='project')renderProject();if(p==='devices'){renderStrip();renderDetail();}}
+ if(p==='factory')FX.render(FXAPI);else FX.stop();if(p==='iot')IOT.render(FXAPI);else IOT.stop();if(p==='project')renderProject();if(p==='devices'){renderStrip();renderDetail();}}
 function setNav(p){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));$('title').textContent=TITLES[p][0];$('subtitle').textContent=TITLES[p][1];}
 addEventListener('hashchange',route);
 applyStatic();setupLang();renderFilters();renderNav();route();
