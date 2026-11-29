@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreDash Connect · เชื่อมต่ออุปกรณ์ Modbus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;700&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* CoreDash Connect · ชุดเครื่องมือต่อพ่วง Modbus สไตล์เดียวกับ CoreDash Water (กรมท่า · งาช้าง · ทอง) */
+:root{--navy:#13233f;--navy2:#1c3157;--paper:#f6f3ec;--card:#fffdf8;--ink:#1d2433;--mu:#6b7385;--line:#e4dfd2;--gold:#b8892b;--gold2:#e7cf93;--blue:#1f6fb2;--ok:#2f8a5b;--warn:#c27c12;--bad:#b83a3a;
+ --shadow:0 1px 2px rgba(19,35,63,.05),0 10px 28px -16px rgba(19,35,63,.22);--r:14px;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.6 Sarabun,system-ui,sans-serif;color:var(--ink);background:radial-gradient(1200px 500px at 90% -10%,#efe7d3 0,transparent 60%),var(--paper)}
+h1,h2,h3{font-family:'Noto Serif Thai',serif;color:var(--navy);margin:0;line-height:1.3}
+h1{font-size:28px}h2{font-size:19px}h3{font-size:16px}
+a{color:var(--blue)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+/* sidebar */
+.side{background:linear-gradient(180deg,#152846 0%,#0f1d35 55%,#0b1629 100%);color:#dbe3f2;padding:22px 14px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:10px;align-items:center;font-family:'Noto Serif Thai',serif;font-size:18px;color:#fff;padding:0 6px}
+.logo i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:linear-gradient(145deg,#f3dfa9,#c99a3b);color:var(--navy);font-weight:700}
+.logo small{display:block;font:600 12px Sarabun;color:var(--gold2)}
+.tools{display:flex;gap:8px}.tools a{display:inline-flex;align-items:center;gap:4px;color:#c8d2e6;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.14);min-height:36px}.tools a:hover{color:#fff;border-color:var(--gold2)}
+.nav{display:grid;gap:6px}
+.nav a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:11px;align-items:center;padding:8px 10px;border-radius:12px;min-height:54px;color:#dbe3f2;text-decoration:none}
+.nav .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.nav svg{width:18px;height:18px}
+.nav .tx{display:grid;line-height:1.25;font-weight:700}.nav .tx small{font-weight:500;font-size:11.5px;color:#8fa0c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav a:hover .ic{background:rgba(231,207,147,.16)}
+.nav a.on{background:linear-gradient(90deg,rgba(231,207,147,.20),rgba(231,207,147,.03));box-shadow:inset 3px 0 0 var(--gold)}
+.nav a.on .ic{background:linear-gradient(145deg,#f3dfa9,#c99a3b);color:var(--navy);border-color:transparent}
+.nav a.on .tx small{color:var(--gold2)}
+.bd{font-style:normal;font-size:11.5px;font-weight:700;min-width:22px;height:22px;padding:0 7px;border-radius:99px;display:none;place-items:center;background:rgba(231,207,147,.18);color:var(--gold2)}.bd.show{display:grid}.bd.red{background:#d9534f;color:#fff}
+.sfoot{margin-top:auto;font-size:12.5px;color:#9fb0cf;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
+/* main */
+main{padding:26px 30px 60px;min-width:0}
+.top{display:flex;align-items:center;gap:16px;padding-bottom:16px;margin-bottom:20px;position:relative;flex-wrap:wrap}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--navy),var(--gold) 55%,transparent)}
+.top p{margin:2px 0 0;color:var(--mu)}
+.chipx{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #e6dfcd;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--navy);box-shadow:var(--shadow)}
+.chipx i{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.page{display:none}.page.on{display:block}
+.card{background:var(--card);border:1px solid #e8e2d3;border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.sub{color:var(--mu);font-size:13.5px;margin:2px 0 12px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #d9d1bd;background:#fff;color:var(--navy);border-radius:10px;padding:8px 14px;min-height:40px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--gold)}.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}.btn.pri:hover{background:var(--navy2)}
+.btn.gold{background:linear-gradient(145deg,#f3dfa9,#c99a3b);border-color:#c99a3b;color:var(--navy)}
+.btn.sm{min-height:32px;padding:4px 10px;font-size:13px}.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* filters + strip */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{border:1px solid #e0d8c4;background:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:13.5px;cursor:pointer;min-height:36px;color:var(--navy)}
+.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stripw{position:relative;margin-bottom:18px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 30px;padding:6px 30px 14px;scrollbar-width:thin;scrollbar-color:var(--gold2) transparent}
+.strip::-webkit-scrollbar{height:8px}.strip::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:8px}
+.dc{flex:0 0 214px;scroll-snap-align:start;text-align:left;background:var(--card);border:1px solid #e6dfcd;border-radius:14px;padding:14px;cursor:pointer;display:grid;gap:8px;box-shadow:var(--shadow);position:relative;transition:transform .15s,box-shadow .15s}
+.dc:hover{transform:translateY(-2px)}
+.dc.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold2),var(--shadow)}
+.dc .di{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff}.dc .di svg{width:22px;height:22px}
+.dc b{font-family:'Noto Serif Thai';color:var(--navy);font-size:15px;line-height:1.3}
+.dc small{color:var(--mu);font-size:12.5px;line-height:1.35}
+.dc .tg{display:flex;gap:6px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f1ece0;color:var(--navy)}
+.tag.rtu{background:#e8f0fb;color:var(--blue)}.tag.tcp{background:#efeaf7;color:#6a4ea6}.tag.in{background:#e8f4ee;color:var(--ok)}
+.arrow{position:absolute;top:50%;transform:translateY(-60%);width:40px;height:40px;border-radius:50%;border:1px solid #e0d8c4;background:#fff;box-shadow:var(--shadow);cursor:pointer;display:grid;place-items:center;color:var(--navy);z-index:2}
+.arrow.l{left:-14px}.arrow.r{right:-14px}
+/* detail */
+.dhead{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.dhead .di{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff}.dhead .di svg{width:28px;height:28px}
+.seg{display:flex;gap:4px;background:#f1ece0;border-radius:12px;padding:4px;margin-bottom:16px;overflow-x:auto}
+.seg button{flex:1 0 auto;border:0;background:none;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer;color:var(--mu);min-height:38px;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg button em{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:11.5px;margin-right:6px}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px}
+.field{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mu)}
+.field input,.field select{border:1px solid #d9d1bd;border-radius:9px;padding:7px 10px;background:#fff;min-height:38px;width:100%;color:var(--ink);font-weight:500}
+.field.wide{grid-column:span 2}
+.steps{counter-reset:s;display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--gold2);color:var(--navy);font-weight:700;display:grid;place-items:center;font-size:13px}
+.note{background:#fbf5e6;border:1px solid #efdfb6;border-radius:10px;padding:10px 12px;font-size:13.5px;color:#5c4a1e}
+.warnbox{background:#fdeeee;border:1px solid #f0c9c6;color:#7d2a25;border-radius:10px;padding:10px 12px;font-size:13.5px}
+.okbox{background:#e9f5ee;border:1px solid #bfe0cc;color:#1f5e3d;border-radius:10px;padding:10px 12px;font-size:13.5px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-size:12px;color:var(--mu);font-weight:700;padding:8px;border-bottom:1px solid var(--line);background:#faf7ef;white-space:nowrap;position:sticky;top:0}
+td{padding:6px 8px;border-bottom:1px solid #efeadf;vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.rt input,.rt select{border:1px solid transparent;background:transparent;border-radius:6px;padding:4px 6px;width:100%;min-height:32px}
+.rt input:hover,.rt select:hover,.rt input:focus,.rt select:focus{border-color:#d9d1bd;background:#fff}
+.rt tr.off td{opacity:.45}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+pre{background:#0f1d35;color:#e6ecf7;border-radius:12px;padding:14px;overflow:auto;max-height:460px;margin:0;line-height:1.55}
+pre .k{color:#e7cf93}pre .c{color:#7f93b5}pre .s{color:#9fe0bf}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}.kv span{color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid #e8e2d3;border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px}
+.stat span{font-size:12.5px;color:var(--mu);font-weight:600}.stat b{display:block;font-family:'Noto Serif Thai';font-size:24px;color:var(--navy)}
+.issues{display:grid;gap:8px;margin-bottom:16px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px}
+.pill.ok{background:#e3f2ea;color:var(--ok)}.pill.bad{background:#f8e3e1;color:var(--bad)}.pill.warn{background:#fbf0dc;color:var(--warn)}.pill.off{background:#eceef2;color:#6b7385}
+.log{background:#0b1629;color:#cfe0ff;border-radius:12px;padding:10px 12px;height:220px;overflow:auto;font-family:var(--mono);font-size:12px;line-height:1.6}
+.log .tx{color:#e7cf93}.log .rx{color:#9fe0bf}.log .er{color:#ff9b93}
+.diag{width:100%;height:auto;display:block;background:#fbf8f1;border:1px solid var(--line);border-radius:12px}
+/* guide */
+.guide{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}
+.toc{position:sticky;top:20px;display:grid;gap:2px;font-size:14px}
+.toc a{text-decoration:none;color:var(--navy);padding:6px 10px;border-radius:8px}.toc a:hover{background:#f1ece0}
+.art section{margin-bottom:22px}.art h2{margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.art h2 .num{width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-size:15px;flex:none}
+.art p,.art li{max-width:78ch}.art ul{padding-left:20px}.art li{margin:3px 0}
+.do{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.do>div{border-radius:12px;padding:12px 14px}.do .y{background:#e9f5ee;border:1px solid #bfe0cc}.do .x{background:#fdeeee;border:1px solid #f0c9c6}
+.do h3{font-size:14.5px;margin-bottom:4px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;transition:transform .25s;z-index:20;box-shadow:var(--shadow)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:1100px){.g2,.guide{grid-template-columns:1fr}.toc{position:static;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{position:sticky;height:auto;z-index:5;padding:10px;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center}
+ .logo{font-size:16px}.logo i{width:32px;height:32px}.tools{margin-left:auto}.nav{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;width:100%}.nav a{grid-template-columns:28px auto auto;min-height:44px;padding:6px 8px}.nav .ic{width:28px;height:28px}.nav .tx small{display:none}.sfoot{display:none}
+ main{padding:16px}.do{grid-template-columns:1fr}.arrow{display:none}h1{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.tools{align-items:center;flex-wrap:wrap}
+.tools a.home{color:#13233f;background:linear-gradient(180deg,#f3dfa6,#d9b45a);border-color:#e7cf93;font-weight:700}
+.tools a.home:hover{color:#13233f;filter:brightness(1.06)}
+.tools .lang{display:inline-flex;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:2px;gap:2px}
+.tools .lang a{border:0;min-height:30px;padding:4px 10px;font-size:12.5px;font-weight:700;border-radius:6px}
+.tools .lang a.on{background:#e7cf93;color:#13233f}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="side">
+  <div class="logo"><i>C</i><div>CoreDash Connect<small>Modbus RTU · TCP</small></div></div>
+  <div class="tools"><a href="../" id="homeLink" class="home"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span data-en="Home">หน้าหลัก</span></a><a href="../water/" id="waterLink"><span data-en="Water">มิเตอร์น้ำ</span></a><span class="lang" id="langSw" role="group" aria-label="Language"><a data-l="th" href="?lang=th">TH</a><a data-l="en" href="?lang=en">EN</a></span></div>
+  <nav class="nav" id="nav">
+   <a href="#devices" data-p="devices"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="tx"><span data-en="Example devices">อุปกรณ์ตัวอย่าง</span><small id="cap-devices" data-en="10 models with register maps">10 รุ่นพร้อมผังรีจิสเตอร์</small></span><em class="bd" id="bd-devices"></em></a>
+   <a href="#project" data-p="project"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><span class="tx"><span data-en="Project · bus">โครงการ · สายสื่อสาร</span><small id="cap-project">ยังไม่มีอุปกรณ์</small></span><em class="bd" id="bd-project"></em></a>
+   <a href="#live" data-p="live"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span class="tx"><span data-en="Live test">ทดสอบสด</span><small>USB-RS485 · Gateway</small></span><em class="bd" id="bd-live"></em></a>
+   <a href="#guide" data-p="guide"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h10a4 4 0 014 4v12H8a4 4 0 01-4-4z"/><path d="M8 8h6M8 12h6"/></svg></span><span class="tx"><span data-en="Wiring guide">คู่มือต่อพ่วง</span><small data-en="Wiring · setup · fixes">ต่อสาย · ตั้งค่า · แก้ปัญหา</small></span></a>
+  </nav>
+  <div class="sfoot" data-en="Works with CoreDash Nexus Gateway<br>Generated files drop straight into <code>config/</code>">ใช้คู่กับ CoreDash Nexus Gateway<br>ไฟล์ที่สร้างนำไปวางใน <code>config/</code> ได้ทันที</div>
+ </aside>
+ <main>
+  <div class="top"><div><h1 id="title"></h1><p id="subtitle"></p></div><div class="chipx" id="chip"><i></i><span></span></div></div>
+
+  <!-- ============ DEVICES ============ -->
+  <section class="page" id="p-devices">
+   <div class="filters" id="filters" role="tablist" aria-label="หมวดอุปกรณ์" data-en-label="Device categories"></div>
+   <div class="stripw"><button class="arrow l" id="sl" aria-label="เลื่อนซ้าย" data-en-label="Scroll left">‹</button><div class="strip" id="strip" role="listbox" aria-label="รายการอุปกรณ์ เลื่อนเพื่อเลือก" data-en-label="Device list, scroll to choose"></div><button class="arrow r" id="sr" aria-label="เลื่อนขวา" data-en-label="Scroll right">›</button></div>
+   <div class="card" id="detail"></div>
+  </section>
+
+  <!-- ============ PROJECT ============ -->
+  <section class="page" id="p-project">
+   <div class="stats" id="pstats"></div>
+   <div class="issues" id="issues"></div>
+   <div class="card" style="margin-bottom:16px"><h2><span data-en="Bus diagram">ผังสายสื่อสาร</span></h2><div class="sub"><span data-en="Drawn from the project devices, per RS-485 port and TCP network · 120 Ω terminators go at both ends of the cable only">วาดจากอุปกรณ์ในโครงการ แยกตามพอร์ต RS-485 และเครือข่าย TCP · ตัวต้านทาน 120 Ω ใส่ที่ปลายสายสองด้านเท่านั้น</span></div><div id="busd"></div></div>
+   <div class="card" style="margin-bottom:16px"><h2><span data-en="Devices in the project">อุปกรณ์ในโครงการ</span></h2><div class="sub"><span data-en="Edit ID, slave, port or IP in the table · use the up/down buttons to reorder (table order = order on the cable)">แก้ชื่อ เลขสเลฟ พอร์ต หรือ IP ได้ในตาราง · ลากลำดับไม่ได้ ใช้ปุ่มขึ้น/ลง (ลำดับในตาราง = ลำดับบนสาย)</span></div><div class="scroll"><table class="rt" id="ptable"></table></div>
+    <div class="row" style="margin-top:12px"><a class="btn" href="#devices"><span data-en="+ Add a device from the library">+ เพิ่มอุปกรณ์จากคลังตัวอย่าง</span></a><button class="btn" id="addAll"><span data-en="Add all 10 examples (demo)">เพิ่มตัวอย่างทั้ง 10 รุ่น (ลองดู)</span></button><button class="btn danger" id="clearP"><span data-en="Clear project">ล้างโครงการ</span></button></div></div>
+   <div class="g2">
+    <div class="card"><h2><span data-en="Site settings">ตั้งค่าไซต์</span></h2><div class="sub"><span data-en="Header of the Gateway config file">ส่วนหัวของไฟล์ตั้งค่า Gateway</span></div>
+     <div class="form"><label class="field"><span data-en="Site ID">รหัสไซต์</span><input id="siteId"></label><label class="field"><span data-en="Site name">ชื่อไซต์</span><input id="siteName"></label><label class="field"><span data-en="Gateway port">พอร์ต Gateway</span><input id="gwPort" type="number"></label><label class="field"><span data-en="Allowed origin (CORS)">เว็บที่อนุญาต (CORS)</span><input id="cors"></label></div>
+     <h3 style="margin:16px 0 8px"><span data-en="Deploy to the Gateway">นำไปใช้กับ Gateway</span></h3>
+     <ol class="steps">
+      <li><span data-en="Download <b id=&quot;fname&quot;>coredash-modbus.yaml</b> and put it in the <code>config/</code> folder of CoreDash Nexus Gateway">ดาวน์โหลดไฟล์ <b id="fname">coredash-modbus.yaml</b> แล้ววางในโฟลเดอร์ <code>config/</code> ของ CoreDash Nexus Gateway</span></li>
+      <li><span data-en="Set the web key: <code>API_KEY_MODBUS=…</code> (random, ≥ 32 characters) in the Gateway environment">ตั้งคีย์สำหรับหน้าเว็บ: <code>API_KEY_MODBUS=…</code> (สุ่มยาว ≥ 32 ตัว) ใน environment ของเครื่อง Gateway</span></li>
+      <li><span data-en="Linux: grant serial access <code>sudo usermod -aG dialout $USER</code> · Windows: find the COM number in Device Manager and set <code>path</code>">Linux: ให้สิทธิ์พอร์ตอนุกรม <code>sudo usermod -aG dialout $USER</code> · Windows: ดูเลข COM ใน Device Manager แล้วแก้ <code>path</code></span></li>
+      <li><span data-en="Run <code>node src/index.js config/coredash-modbus.yaml</code> or Docker (map <code>/dev/ttyUSB0</code>)">รัน <code>node src/index.js config/coredash-modbus.yaml</code> หรือใช้ Docker (map <code>/dev/ttyUSB0</code>)</span></li>
+      <li><span data-en="Open <a href=&quot;#live&quot;>Live test</a>, enter the Gateway address and key, and check every device shows “online”">เปิดหน้า <a href="#live">ทดสอบสด</a> ใส่ที่อยู่ Gateway กับคีย์ ดูว่าทุกอุปกรณ์ขึ้น “ออนไลน์”</span></li>
+     </ol></div>
+    <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2><span data-en="Project config file">ไฟล์ตั้งค่าทั้งโครงการ</span></h2><div class="row"><button class="btn sm" id="copyAll"><span data-en="Copy">คัดลอก</span></button><button class="btn sm gold" id="dlAll"><span data-en="Download .yaml">ดาวน์โหลด .yaml</span></button></div></div><pre id="yamlAll"></pre></div>
+   </div>
+  </section>
+
+  <!-- ============ LIVE ============ -->
+  <section class="page" id="p-live">
+   <div class="g2" style="margin-bottom:16px">
+    <div class="card"><h2><span data-en="1 · Test with a USB-RS485 adapter on a computer">1 · ทดสอบผ่าน USB-RS485 บนคอมพิวเตอร์</span></h2><div class="sub"><span data-en="Read real values from Modbus RTU devices in Chrome / Edge on a computer (Web Serial), no software to install. Use it on site to confirm settings before connecting the Gateway">อ่านค่าจริงจากอุปกรณ์ Modbus RTU ผ่านเบราว์เซอร์ Chrome / Edge บนคอมพิวเตอร์ (Web Serial) ไม่ต้องติดตั้งโปรแกรม ใช้ตอนต่อสายหน้างานเพื่อยืนยันว่าตั้งค่าถูกก่อนต่อเข้า Gateway</span></div>
+     <div id="wsNo" class="warnbox" style="display:none;margin-bottom:10px" data-en="This browser does not support Web Serial. Use Chrome or Edge on Windows / macOS / Linux (not mobile) over https">เบราว์เซอร์นี้ไม่รองรับ Web Serial ใช้ Chrome หรือ Edge บน Windows / macOS / Linux (มือถือใช้ไม่ได้) และเปิดหน้าเว็บผ่าน https</div>
+     <div class="form">
+      <label class="field"><span data-en="Baud rate">ความเร็ว (baud)</span><select id="sBaud"><option>2400</option><option>4800</option><option selected>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select></label>
+      <label class="field"><span data-en="Parity">พาริตี</span><select id="sPar"><option value="none">None</option><option value="even">Even</option><option value="odd">Odd</option></select></label>
+      <label class="field">Stop bits<select id="sStop"><option>1</option><option>2</option></select></label>
+      <label class="field"><span data-en="Timeout (ms)">รอคำตอบ (ms)</span><input id="sTo" type="number" value="500"></label>
+     </div>
+     <div class="row" style="margin:12px 0"><button class="btn pri" id="sConn"><span data-en="Connect port">เชื่อมต่อพอร์ต</span></button><button class="btn" id="sDisc" disabled><span data-en="Disconnect">ตัดการเชื่อมต่อ</span></button><span class="pill off" id="sState"><span data-en="Not connected">ยังไม่เชื่อมต่อ</span></span></div>
+     <div class="form">
+      <label class="field"><span data-en="Slave ID">เลขสเลฟ</span><input id="qId" type="number" value="1" min="1" max="247"></label>
+      <label class="field"><span data-en="Function">ฟังก์ชัน</span><select id="qFc"><option value="3">03 Holding</option><option value="4">04 Input</option><option value="1">01 Coil</option><option value="2">02 Discrete</option></select></label>
+      <label class="field"><span data-en="Address (from 0)">ตำแหน่ง (เริ่ม 0)</span><input id="qAddr" type="number" value="0" min="0" max="65535"></label>
+      <label class="field"><span data-en="Quantity">จำนวน</span><input id="qQty" type="number" value="2" min="1" max="125"></label>
+      <label class="field"><span data-en="Data type">ชนิดข้อมูล</span><select id="qType"><option>uint16</option><option>int16</option><option>uint32</option><option>int32</option><option selected>float32</option><option>bool</option></select></label>
+      <label class="field"><span data-en="Word swap">สลับคำ</span><select id="qSw"><option value="0"><span data-en="No swap (high word first)">ไม่สลับ (คำสูงก่อน)</span></option><option value="1"><span data-en="Swap (low word first)">สลับ (คำต่ำก่อน)</span></option></select></label>
+     </div>
+     <div class="row" style="margin-top:12px"><button class="btn pri" id="qRead"><span data-en="Read">อ่าน</span></button><button class="btn" id="qPoll"><span data-en="Read every 1 s">อ่านต่อเนื่องทุก 1 วินาที</span></button><button class="btn" id="qDev"><span data-en="Read all values of selected device">อ่านทุกค่าของอุปกรณ์ที่เลือก</span></button><button class="btn" id="qScan"><span data-en="Scan slave IDs 1–32">ค้นหาเลขสเลฟ 1–32</span></button></div>
+     <div class="row" style="margin-top:10px"><label class="field" style="max-width:160px"><span data-en="Write value (function 06/05)">เขียนค่า (ฟังก์ชัน 06/05)</span><input id="wVal" type="number" value="0"></label><button class="btn danger" id="qWrite"><span data-en="Write to this address…">เขียนลงตำแหน่งนี้…</span></button></div>
+    </div>
+    <div class="card"><h2><span data-en="Result">ผลการอ่าน</span></h2><div class="sub" id="qInfo"><span data-en="Connect the port, then press “Read”">เชื่อมต่อพอร์ตแล้วกด “อ่าน”</span></div><div class="scroll" style="max-height:260px;margin-bottom:12px"><table id="qRes"></table></div>
+     <div class="row" style="justify-content:space-between"><h3><span data-en="Frames sent/received (hex)">เฟรมที่ส่ง/รับ (hex)</span></h3><button class="btn sm" id="logClr"><span data-en="Clear">ล้าง</span></button></div><div class="log" id="log" aria-live="polite"></div></div>
+   </div>
+   <div class="card"><h2><span data-en="2 · Live values through CoreDash Gateway">2 · ดูค่าสดผ่าน CoreDash Gateway</span></h2><div class="sub" data-en="Once the config is installed, this page reads values from the Gateway via <code>/api/v1</code> every 2 seconds. The browser does not talk Modbus itself — these are the same values the historian stores">หลังติดตั้งไฟล์ตั้งค่าแล้ว หน้านี้อ่านค่าจาก Gateway ผ่าน <code>/api/v1</code> ทุก 2 วินาที เบราว์เซอร์ไม่ได้ต่อ Modbus เอง ค่าเดียวกับที่ระบบเก็บประวัติ</div>
+    <div class="form"><label class="field wide"><span data-en="Gateway address">ที่อยู่ Gateway</span><input id="gUrl" placeholder="https://gw.coredashtech.com"></label><label class="field">API Key<input id="gKey" type="password" autocomplete="off"></label><label class="field">&nbsp;<span class="row"><button class="btn pri" id="gGo"><span data-en="Connect">เชื่อมต่อ</span></button><button class="btn" id="gStop"><span data-en="Stop">หยุด</span></button></span></label></div>
+    <div class="sub" id="gMsg" style="margin-top:8px"><span data-en="The key is stored on this computer only">คีย์เก็บไว้ในเครื่องนี้เท่านั้น</span></div>
+    <div class="g2"><div class="scroll"><table id="gDev"></table></div><div class="scroll" style="max-height:420px"><table id="gVal"></table></div></div></div>
+  </section>
+
+  <!-- ============ GUIDE ============ -->
+  <section class="page" id="p-guide">
+   <div class="guide">
+    <nav class="toc card" data-en='<a href="#g1">1 · System overview</a><a href="#g2">2 · What you need</a><a href="#g3">3 · RS-485 wiring</a><a href="#g4">4 · Modbus TCP</a><a href="#g5">5 · Register numbers</a><a href="#g6">6 · Data types · word order</a><a href="#g7">7 · Polling speed</a><a href="#g8">8 · 10-step installation</a><a href="#g9">9 · Command safety</a><a href="#g10">10 · Troubleshooting</a>' aria-label="สารบัญคู่มือ" data-en-label="Guide contents">
+     <a href="#g1">1 · ภาพรวมระบบ</a><a href="#g2">2 · อุปกรณ์ที่ต้องเตรียม</a><a href="#g3">3 · ต่อสาย RS-485</a><a href="#g4">4 · ต่อ Modbus TCP</a><a href="#g5">5 · เลขรีจิสเตอร์</a><a href="#g6">6 · ชนิดข้อมูล · ลำดับคำ</a><a href="#g7">7 · ความเร็วการอ่าน</a><a href="#g8">8 · ขั้นตอนติดตั้ง 10 ขั้น</a><a href="#g9">9 · ความปลอดภัยการสั่งงาน</a><a href="#g10">10 · แก้ปัญหา</a>
+    </nav>
+    <article class="art" data-lang="th">
+     <section class="card" id="g1"><h2><span class="num">1</span>ภาพรวมระบบ</h2>
+      <p>อุปกรณ์ในโรงงานคุยกันด้วย Modbus สองแบบ: <b>Modbus RTU</b> ผ่านสาย RS-485 (คู่สายบิดเกลียว ต่อพ่วงได้หลายเครื่องบนสายเดียว) และ <b>Modbus TCP</b> ผ่านสาย LAN CoreDash Nexus Gateway เป็นตัว “ถาม” (master) วนอ่านทุกเครื่องตามรอบเวลา เก็บประวัติ ตรวจอลาร์ม แล้วส่งให้หน้าเว็บผ่าน <code>/api/v1</code> อุปกรณ์ทุกตัวเป็นตัว “ตอบ” (slave) มีเลขประจำตัวไม่ซ้ำกันบนสายเดียวกัน</p>
+      <svg class="diag" viewBox="0 0 860 300" role="img" aria-label="ภาพรวม: อุปกรณ์ RS-485 และ TCP ต่อเข้า Gateway แล้วส่งขึ้นเว็บ">
+       <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#13233f"/></marker></defs>
+       <g font-family="Sarabun" font-size="13">
+       <rect x="20" y="30" width="120" height="52" rx="10" fill="#fff" stroke="#b8892b"/><text x="80" y="53" text-anchor="middle" font-weight="700" fill="#13233f">มิเตอร์ไฟ</text><text x="80" y="71" text-anchor="middle" fill="#6b7385">ID 1</text>
+       <rect x="20" y="100" width="120" height="52" rx="10" fill="#fff" stroke="#b8892b"/><text x="80" y="123" text-anchor="middle" font-weight="700" fill="#13233f">อินเวอร์เตอร์</text><text x="80" y="141" text-anchor="middle" fill="#6b7385">ID 2</text>
+       <rect x="20" y="170" width="120" height="52" rx="10" fill="#fff" stroke="#b8892b"/><text x="80" y="193" text-anchor="middle" font-weight="700" fill="#13233f">เซนเซอร์</text><text x="80" y="211" text-anchor="middle" fill="#6b7385">ID 3</text>
+       <path d="M140,56 H175 V196 H140 M140,126 H175" fill="none" stroke="#1f6fb2" stroke-width="3"/><text x="182" y="248" fill="#1f6fb2" font-weight="700">RS-485 (สายเดียว ต่อพ่วง)</text>
+       <path d="M175,126 H250" stroke="#1f6fb2" stroke-width="3" marker-end="url(#ar)"/>
+       <rect x="255" y="96" width="150" height="60" rx="10" fill="#e8f0fb" stroke="#1f6fb2"/><text x="330" y="121" text-anchor="middle" font-weight="700" fill="#13233f">USB-RS485</text><text x="330" y="140" text-anchor="middle" fill="#6b7385">แบบมีฉนวนแยก</text>
+       <path d="M405,126 H470" stroke="#13233f" stroke-width="2.5" marker-end="url(#ar)"/>
+       <rect x="475" y="80" width="170" height="92" rx="12" fill="#13233f"/><text x="560" y="112" text-anchor="middle" font-weight="700" fill="#e7cf93" font-family="Noto Serif Thai">CoreDash Gateway</text><text x="560" y="134" text-anchor="middle" fill="#c8d2e6">อ่านทุกเครื่อง · เก็บประวัติ</text><text x="560" y="154" text-anchor="middle" fill="#c8d2e6">อลาร์ม · /api/v1</text>
+       <rect x="475" y="222" width="80" height="48" rx="10" fill="#fff" stroke="#6a4ea6"/><text x="515" y="250" text-anchor="middle" font-weight="700" fill="#13233f">PLC</text>
+       <rect x="565" y="222" width="80" height="48" rx="10" fill="#fff" stroke="#6a4ea6"/><text x="605" y="250" text-anchor="middle" font-weight="700" fill="#13233f">HMI/อื่นๆ</text>
+       <path d="M515,222 V200 H605 V222 M560,200 V172" fill="none" stroke="#6a4ea6" stroke-width="2.5"/><text x="660" y="214" fill="#6a4ea6" font-weight="700">Modbus TCP (LAN · พอร์ต 502)</text>
+       <path d="M645,126 H720" stroke="#13233f" stroke-width="2.5" marker-end="url(#ar)"/>
+       <rect x="725" y="88" width="120" height="76" rx="12" fill="#fff" stroke="#b8892b"/><text x="785" y="118" text-anchor="middle" font-weight="700" fill="#13233f">หน้าเว็บ</text><text x="785" y="138" text-anchor="middle" fill="#6b7385">coredashtech.com</text><text x="785" y="155" text-anchor="middle" fill="#6b7385">HTTPS + API key</text>
+       </g></svg></section>
+
+     <section class="card" id="g2"><h2><span class="num">2</span>อุปกรณ์ที่ต้องเตรียม</h2>
+      <table><thead><tr><th>รายการ</th><th>สเปกที่แนะนำ</th><th>หมายเหตุ</th></tr></thead><tbody>
+       <tr><td><b>เครื่อง Gateway</b></td><td>PC อุตสาหกรรม / Mini PC / Raspberry Pi 4 ขึ้นไป · Node.js 20 หรือ Docker</td><td>เปิดตลอด 24 ชม. ติดตั้งในตู้ที่อุณหภูมิไม่เกินสเปก</td></tr>
+       <tr><td><b>ตัวแปลง USB-RS485</b></td><td>แบบมี <b>ฉนวนแยกไฟ (isolated)</b> · ชิป FTDI/CH340 · มีขั้ว A, B, GND</td><td>หนึ่งตัวต่อหนึ่งสาย (หนึ่ง bus) ตัวไม่มีฉนวนเสียง่ายเมื่อกราวด์ต่างศักย์</td></tr>
+       <tr><td><b>สายสัญญาณ</b></td><td>คู่สายบิดเกลียวมีชีลด์ อิมพีแดนซ์ 120 Ω (เช่น สาย RS-485 1 คู่ + ชีลด์) · ใช้คู่สายใน CAT5e/6 ได้ในระยะสั้น</td><td>ห้ามใช้สายไฟธรรมดาไม่บิดเกลียว</td></tr>
+       <tr><td><b>ตัวต้านทานปลายสาย</b></td><td>120 Ω ¼ W จำนวน 2 ตัวต่อหนึ่งสาย</td><td>หลายรุ่นมีสวิตช์ terminator ในตัว ใช้แทนได้</td></tr>
+       <tr><td><b>เทอร์มินัล · รางปีกนก</b></td><td>เทอร์มินัล DIN สำหรับพักสาย A/B/GND/ชีลด์</td><td>ช่วยให้ต่อพ่วงเป็นระเบียบและวัดได้ง่าย</td></tr>
+       <tr><td><b>สวิตช์ LAN</b></td><td>สวิตช์อุตสาหกรรมสำหรับอุปกรณ์ Modbus TCP</td><td>แยกวง OT ออกจากเครือข่ายสำนักงาน</td></tr>
+       <tr><td><b>เครื่องมือ</b></td><td>มัลติมิเตอร์ · คอมที่มี Chrome/Edge (ใช้หน้า “ทดสอบสด”)</td><td>วัดความต้านทานระหว่าง A–B ตอนปิดไฟ ควรได้ราว 60 Ω (มี terminator ครบ 2 ตัว)</td></tr>
+      </tbody></table></section>
+
+     <section class="card" id="g3"><h2><span class="num">3</span>ต่อสาย RS-485 ให้ถูกตั้งแต่ครั้งแรก</h2>
+      <p>RS-485 คือ <b>สายเส้นเดียวที่ลากผ่านทุกเครื่องต่อกันเป็นทอด (daisy chain)</b> ปลายสายสองด้านมีตัวต้านทาน 120 Ω คร่อม A–B</p>
+      <svg class="diag" viewBox="0 0 860 250" role="img" aria-label="การต่อพ่วง RS-485 แบบ daisy chain พร้อมตัวต้านทานปลายสาย">
+       <g font-family="Sarabun" font-size="13">
+       <rect x="20" y="70" width="130" height="110" rx="12" fill="#13233f"/><text x="85" y="100" text-anchor="middle" fill="#e7cf93" font-weight="700">Gateway</text><text x="85" y="120" text-anchor="middle" fill="#c8d2e6">USB-RS485</text>
+       <text x="140" y="146" fill="#fff" text-anchor="end">A</text><text x="140" y="166" fill="#fff" text-anchor="end">B</text>
+       <rect x="160" y="135" width="14" height="40" rx="3" fill="#b8892b"/><text x="167" y="200" text-anchor="middle" fill="#b8892b" font-weight="700">120 Ω</text>
+       <path d="M150,142 H820" stroke="#c0392b" stroke-width="3"/><path d="M150,162 H820" stroke="#1f6fb2" stroke-width="3"/><path d="M150,188 H760" stroke="#6b7385" stroke-width="2" stroke-dasharray="6 4"/>
+       <text x="430" y="226" text-anchor="middle" fill="#6b7385">เส้นประ = สาย GND/0V (Common) ต่อทุกเครื่อง · ชีลด์ลงกราวด์ด้านเดียว (ฝั่ง Gateway)</text>
+       <g><rect x="260" y="40" width="120" height="70" rx="10" fill="#fff" stroke="#b8892b"/><text x="320" y="68" text-anchor="middle" font-weight="700" fill="#13233f">อุปกรณ์ ID 1</text><text x="320" y="88" text-anchor="middle" fill="#6b7385">A · B · GND</text><path d="M300,110 V142 M320,110 V162 M340,110 V188" stroke="#13233f" stroke-width="1.6"/></g>
+       <g><rect x="450" y="40" width="120" height="70" rx="10" fill="#fff" stroke="#b8892b"/><text x="510" y="68" text-anchor="middle" font-weight="700" fill="#13233f">อุปกรณ์ ID 2</text><text x="510" y="88" text-anchor="middle" fill="#6b7385">A · B · GND</text><path d="M490,110 V142 M510,110 V162 M530,110 V188" stroke="#13233f" stroke-width="1.6"/></g>
+       <g><rect x="640" y="40" width="120" height="70" rx="10" fill="#fff" stroke="#b8892b"/><text x="700" y="68" text-anchor="middle" font-weight="700" fill="#13233f">อุปกรณ์ ID 3</text><text x="700" y="88" text-anchor="middle" fill="#6b7385">ปลายสาย</text><path d="M680,110 V142 M700,110 V162 M720,110 V188" stroke="#13233f" stroke-width="1.6"/></g>
+       <rect x="806" y="135" width="14" height="40" rx="3" fill="#b8892b"/><text x="813" y="200" text-anchor="middle" fill="#b8892b" font-weight="700">120 Ω</text>
+       <text x="430" y="24" text-anchor="middle" fill="#13233f" font-weight="700">ลากสายเข้า-ออกที่ขั้วของแต่ละเครื่อง ห้ามแยกกิ่ง</text>
+       </g></svg>
+      <div class="do" style="margin-top:12px">
+       <div class="y"><h3>✓ ทำ</h3><ul><li>ต่อ A กับ A, B กับ B ทุกเครื่อง (บางยี่ห้อเรียก D+/D−, 485+/485−, SG+/SG−)</li><li>ตัวต้านทาน 120 Ω ที่ <b>ปลายสุดสองด้านเท่านั้น</b> (Gateway กับเครื่องสุดท้าย)</li><li>เดินสาย GND/0V ร่วมทุกเครื่อง ลดปัญหาไฟต่างศักย์</li><li>ชีลด์ลงกราวด์ <b>จุดเดียว</b> ที่ฝั่ง Gateway ระหว่างเครื่องให้ต่อชีลด์ถึงกันด้วยเทอร์มินัล</li><li>แยกสายสัญญาณห่างสายกำลัง/สายมอเตอร์อินเวอร์เตอร์ ≥ 30 ซม. ถ้าต้องตัดผ่านให้ตัดฉาก 90°</li><li>ทุกเครื่องบนสายเดียวกันตั้ง <b>ความเร็ว พาริตี stop bit เหมือนกัน</b> และเลขสเลฟไม่ซ้ำ</li></ul></div>
+       <div class="x"><h3>✗ ห้าม</h3><ul><li>ต่อแบบดาว (แยกกิ่งจากจุดกลาง) หรือสายกิ่ง (stub) ยาวเกิน 30 ซม.</li><li>ใส่ 120 Ω ทุกเครื่อง (สัญญาณจะอ่อนจนอ่านไม่ได้)</li><li>ลงกราวด์ชีลด์ทั้งสองด้าน (เกิดกระแสวนกราวด์)</li><li>ใช้สายไฟ 2 เส้นไม่บิดเกลียว หรือพาดรางเดียวกับสายมอเตอร์</li><li>ต่อ 2 Gateway (2 master) บนสายเดียวกัน</li></ul></div>
+      </div>
+      <h3 style="margin:14px 0 6px">ระยะสายกับความเร็ว</h3>
+      <table><thead><tr><th>ความเร็ว</th><th>ระยะสายรวมโดยประมาณ</th><th>ใช้กับ</th></tr></thead><tbody>
+       <tr><td>9600 bps</td><td>ถึง ~1,200 ม.</td><td>มิเตอร์ เซนเซอร์ ค่าเริ่มต้นส่วนใหญ่ แนะนำเริ่มที่นี่</td></tr>
+       <tr><td>19200 bps</td><td>ถึง ~1,000 ม.</td><td>มิเตอร์วิเคราะห์ไฟฟ้า อินเวอร์เตอร์</td></tr>
+       <tr><td>38400–115200 bps</td><td>สั้นลงตามความเร็ว (หลักร้อยเมตร)</td><td>เมื่อมีหลายเครื่องและต้องการรอบอ่านเร็ว</td></tr>
+      </tbody></table>
+      <p class="note" style="margin-top:10px">หนึ่งสายมาตรฐานรองรับ 32 “โหลด” (ชิปรุ่นใหม่ ¼–⅛ โหลด ต่อได้มากกว่า) แต่ยิ่งมากเครื่อง รอบการอ่านยิ่งช้า ใช้ไม่เกินราว 15–20 เครื่องต่อสายถ้าต้องการอ่านทุก 1 วินาที</p></section>
+
+     <section class="card" id="g4"><h2><span class="num">4</span>ต่อ Modbus TCP</h2>
+      <ul><li>ตั้ง <b>IP คงที่</b> ให้ทุกอุปกรณ์ในวงเดียวกับ Gateway เช่น 192.168.10.x / 255.255.255.0 จดในตารางทรัพย์สิน</li><li>พอร์ตมาตรฐาน <b>502</b> · Unit ID ส่วนใหญ่ใช้ 1 (ถ้าเป็นเกตเวย์ TCP→RTU ให้ใส่เลขสเลฟของเครื่องปลายทาง)</li><li>แยกวง OT (VLAN/สวิตช์แยก) จากเครือข่ายสำนักงาน <b>ห้ามเปิดพอร์ต 502 ออกอินเทอร์เน็ต</b> Modbus ไม่มีรหัสผ่าน</li><li>ทดสอบ <code>ping</code> จากเครื่อง Gateway ก่อน แล้วค่อยเปิดหน้า “ทดสอบสด” ดูผ่าน Gateway</li><li>PLC บางรุ่นต้องเปิดฟังก์ชัน Modbus TCP server เอง (เช่น S7-1200 ใช้บล็อก MB_SERVER · FX5U เปิดใน Module Parameter)</li></ul></section>
+
+     <section class="card" id="g5"><h2><span class="num">5</span>เลขรีจิสเตอร์: อ่านคู่มือยังไงไม่ให้คลาด 1</h2>
+      <p>คู่มือแต่ละยี่ห้อเขียนเลขต่างกัน แต่ในสายส่งจริงคือ <b>ฟังก์ชัน + ตำแหน่งเริ่มที่ 0</b> เสมอ Gateway และหน้านี้ใช้ “ตำแหน่งเริ่ม 0”</p>
+      <table><thead><tr><th>ในคู่มือเขียน</th><th>ชนิด</th><th>ฟังก์ชันอ่าน/เขียน</th><th>ตำแหน่งที่ใส่ (address)</th></tr></thead><tbody>
+       <tr><td>00001–09999</td><td>Coil (บิต อ่าน/เขียน)</td><td>01 / 05, 15</td><td>เลข − 1 → 00001 = 0</td></tr>
+       <tr><td>10001–19999</td><td>Discrete input (บิต อ่านอย่างเดียว)</td><td>02</td><td>เลข − 10001</td></tr>
+       <tr><td>30001–39999</td><td>Input register (16 บิต อ่านอย่างเดียว)</td><td>04</td><td>เลข − 30001 → 30053 = 52</td></tr>
+       <tr><td>40001–49999</td><td>Holding register (16 บิต อ่าน/เขียน)</td><td>03 / 06, 16</td><td>เลข − 40001 → 40005 = 4</td></tr>
+       <tr><td>เลขฐานสิบหก เช่น 2103H</td><td>ตามที่คู่มือระบุ</td><td>ตามคู่มือ</td><td>แปลงตรงๆ 2103H = 8451 (ไม่ต้องลบ 1)</td></tr>
+       <tr><td>เลขเริ่ม 1 ไม่มีคำนำหน้า เช่น 3000</td><td>ตามคู่มือ</td><td>ตามคู่มือ</td><td>ส่วนใหญ่ลบ 1 → 2999 (เช่น Schneider PM5xxx)</td></tr>
+      </tbody></table>
+      <p class="note" style="margin-top:10px">ถ้าอ่านได้ค่าแปลก ๆ หรือค่าเลื่อนไปช่องข้าง ๆ ให้ลอง ±1 ที่หน้า “ทดสอบสด” ก่อนแก้ไฟล์</p></section>
+
+     <section class="card" id="g6"><h2><span class="num">6</span>ชนิดข้อมูลและลำดับคำ</h2>
+      <ul><li><b>int16 / uint16</b> ใช้ 1 รีจิสเตอร์ ส่วนใหญ่มีตัวคูณ เช่น 2304 × 0.1 = 230.4 V → ใส่ scale 0.1</li><li><b>int32 / uint32 / float32</b> ใช้ 2 รีจิสเตอร์ติดกัน ต้องรู้ว่าคำไหนมาก่อน</li><li>ตัวอย่าง 230.5 V แบบ float32 = ไบต์ <code>43 66 80 00</code> → ปกติส่งเป็นคำ <code>4366</code> แล้ว <code>8000</code> ถ้าอุปกรณ์ส่ง <code>8000</code> ก่อน (เช่น TUF-2000M) ต้องเปิด “สลับคำ” ไม่งั้นได้ค่าเพี้ยนมาก</li><li>วิธีเช็กเร็ว: ที่หน้า “ทดสอบสด” อ่านเป็น float32 ทั้งแบบสลับและไม่สลับ แบบที่ได้ค่าสมเหตุผล (ตรงกับหน้าจออุปกรณ์) คือแบบที่ถูก</li></ul></section>
+
+     <section class="card" id="g7"><h2><span class="num">7</span>ความเร็วการอ่าน</h2>
+      <p>เวลาต่อคำขอ ≈ (ไบต์ที่ส่ง + ไบต์ที่ตอบ) × 11 บิต ÷ ความเร็ว + เวลาที่อุปกรณ์คิด (10–50 ms) Gateway รวบตำแหน่งที่อยู่ติดกันเป็นก้อนเดียวให้อัตโนมัติ (ช่องว่างไม่เกิน 10 รีจิสเตอร์) ตัวอย่าง: อ่าน 20 รีจิสเตอร์ที่ 9600 bps ≈ 53 ไบต์ ≈ 60 ms + เวลาอุปกรณ์ หน้า “โครงการ” คำนวณรอบเวลาของแต่ละสายให้ ถ้าเกิน pollMs ให้ลดจำนวนค่า เพิ่มความเร็ว หรือแยกสาย</p></section>
+
+     <section class="card" id="g8"><h2><span class="num">8</span>ขั้นตอนติดตั้ง 10 ขั้น</h2>
+      <ol class="steps">
+       <li><span><b>สำรวจ</b> จดรุ่น เลขซีเรียล ตำแหน่งตู้ ระยะสาย ของทุกเครื่อง เลือกเครื่องจากคลังตัวอย่างหรือสร้างจากคู่มือ</span></li>
+       <li><span><b>วางแผนสาย</b> จัดเครื่องที่ความเร็ว/พาริตีเดียวกันไว้สายเดียวกัน กำหนดเลขสเลฟไม่ซ้ำ (หน้า “โครงการ” ตรวจให้)</span></li>
+       <li><span><b>ตั้งค่าที่ตัวอุปกรณ์</b> ตามแท็บ “การสื่อสาร” ของแต่ละรุ่น (เลขสเลฟ ความเร็ว พาริตี โหมด RTU)</span></li>
+       <li><span><b>ทดสอบทีละเครื่อง</b> ต่อ USB-RS485 ตรงกับเครื่องนั้น เปิดหน้า “ทดสอบสด” อ่านค่าให้ได้ก่อน</span></li>
+       <li><span><b>เดินสายรวม</b> ตามข้อ 3 ใส่ 120 Ω ที่ปลายสองด้าน ปิดไฟแล้ววัด A–B ≈ 60 Ω</span></li>
+       <li><span><b>ค้นหาเลขสเลฟบนสายรวม</b> ใช้ปุ่ม “ค้นหาเลขสเลฟ” ต้องเจอครบทุกเครื่อง</span></li>
+       <li><span><b>สร้างไฟล์ตั้งค่า</b> ที่หน้า “โครงการ” ดาวน์โหลด .yaml วางใน <code>config/</code></span></li>
+       <li><span><b>รัน Gateway</b> ดู log ว่าไม่มี “poll failed” แล้วเปิด “ทดสอบสด → ผ่าน Gateway”</span></li>
+       <li><span><b>เทียบค่า</b> ค่าบนเว็บต้องตรงกับหน้าจออุปกรณ์ (หน่วย ทศนิยม เครื่องหมาย) แก้ scale/สลับคำถ้าไม่ตรง</span></li>
+       <li><span><b>ส่งมอบ</b> ติดป้ายเลขสเลฟที่ตัวเครื่อง เก็บไฟล์ .yaml และผังสายไว้กับเอกสารตู้</span></li>
+      </ol></section>
+
+     <section class="card" id="g9"><h2><span class="num">9</span>ความปลอดภัยเมื่อสั่งงานผ่าน Modbus</h2>
+      <ul><li>เปิด “เขียนได้” เฉพาะค่าที่ต้องสั่งจริง ที่เหลือให้อ่านอย่างเดียว</li><li>อินเวอร์เตอร์: ตั้ง <b>เวลาตัดเมื่อขาดการสื่อสาร</b> (Delta 09-03 · ATV320 tto) ให้มอเตอร์หยุดเมื่อสายขาด</li><li>ใส่ค่าต่ำสุด/สูงสุดของค่าที่เขียนได้ (min/max) Gateway จะไม่ยอมเขียนเกิน</li><li>ปุ่มหยุดฉุกเฉินต้องเป็นสายแข็ง (hard-wired) เสมอ ห้ามพึ่ง Modbus</li><li>Gateway ขอการยืนยันทุกคำสั่ง บันทึกผู้สั่งไว้ใน audit log ใช้สิทธิ์ operator ขึ้นไปเท่านั้น</li></ul></section>
+
+     <section class="card" id="g10"><h2><span class="num">10</span>แก้ปัญหา</h2>
+      <div class="scroll"><table><thead><tr><th>อาการ</th><th>สาเหตุที่พบบ่อย</th><th>วิธีแก้</th></tr></thead><tbody>
+       <tr><td>ไม่ตอบเลย (timeout) ทุกเครื่อง</td><td>สลับ A/B · ความเร็ว/พาริตีไม่ตรง · ผิดพอร์ต COM · อุปกรณ์ยังเป็นโหมด ASCII</td><td>สลับ A/B ลองใหม่ · เทียบค่าที่ตั้ง · ดูเลข COM · ตั้งโหมด RTU</td></tr>
+       <tr><td>ไม่ตอบบางเครื่อง</td><td>เลขสเลฟผิด/ซ้ำ · ขั้วหลวม · เครื่องนั้นต่างความเร็ว</td><td>“ค้นหาเลขสเลฟ” · ขันขั้ว · แยกเครื่องมาทดสอบเดี่ยว</td></tr>
+       <tr><td>ตอบบ้างไม่ตอบบ้าง / CRC ผิด</td><td>ไม่มีหรือมี 120 Ω เกิน · สายพาดคู่สายมอเตอร์ · ไม่มีสาย GND ร่วม · ชีลด์ลงกราวด์สองด้าน</td><td>วัด A–B ≈ 60 Ω · ย้ายรางสาย · เดิน GND ร่วม · ชีลด์ลงจุดเดียว · ลดความเร็ว</td></tr>
+       <tr><td>ค่าเพี้ยนมาก (เช่น 1.2e-38)</td><td>ลำดับคำ float32 ผิด · อ่านคลาด 1 ตำแหน่ง</td><td>สลับคำ · ลอง address ±1</td></tr>
+       <tr><td>ค่าห่างจากจริง 10 / 100 เท่า</td><td>ตัวคูณ (scale) ไม่ตรง</td><td>ตั้ง scale ตามคู่มือ เช่น 0.1 หรือ 0.01</td></tr>
+       <tr><td>ติดลบแปลก ๆ เช่น 65535</td><td>ค่าติดลบแต่ใช้ uint16</td><td>เปลี่ยนเป็น int16</td></tr>
+       <tr><td>เขียนไม่ได้</td><td>อุปกรณ์ล็อกการเขียนผ่านสื่อสาร · แหล่งคำสั่งไม่ใช่ RS-485</td><td>เปิดสิทธิ์เขียน (เช่น TK4 COMW) · ตั้งแหล่งคำสั่ง (Delta 00-20/00-21)</td></tr>
+      </tbody></table></div>
+      <h3 style="margin:14px 0 6px">รหัสตอบกลับผิดพลาด (exception)</h3>
+      <table><thead><tr><th>รหัส</th><th>ความหมาย</th><th>มักแก้โดย</th></tr></thead><tbody>
+       <tr><td>01</td><td>ไม่รองรับฟังก์ชันนี้</td><td>เปลี่ยน 03 ↔ 04 ตามคู่มือ</td></tr>
+       <tr><td>02</td><td>ไม่มีตำแหน่งนี้</td><td>ตรวจ address (คลาด 1? นับจาก 0?) · อ่านทีละน้อยลง</td></tr>
+       <tr><td>03</td><td>ค่าที่ส่งไม่ถูกต้อง</td><td>จำนวนรีจิสเตอร์เกินที่อนุญาต · ค่าเขียนเกินช่วง</td></tr>
+       <tr><td>04</td><td>อุปกรณ์ทำงานผิดพลาด</td><td>ดูหน้าจออุปกรณ์ · รีเซ็ต</td></tr>
+       <tr><td>06</td><td>อุปกรณ์ไม่ว่าง</td><td>เพิ่มเวลารอบ (pollMs) · ลองใหม่</td></tr>
+      </tbody></table></section>
+    </article>
+    <article class="art" data-lang="en">
+     <section class="card" id="g1"><h2><span class="num">1</span>System overview</h2>
+      <p>Factory devices speak Modbus in two ways: <b>Modbus RTU</b> over RS-485 (one twisted pair, many devices daisy-chained on a single cable) and <b>Modbus TCP</b> over LAN. CoreDash Nexus Gateway is the “master”: it polls every device on a schedule, stores history, checks alarms and serves the web page through <code>/api/v1</code>. Every device is a “slave” with its own ID, unique on its cable.</p>
+      <svg class="diag" viewBox="0 0 860 300" role="img" aria-label="Overview: RS-485 and TCP devices into the Gateway, then to the web">
+       <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#13233f"/></marker></defs>
+       <g font-family="Sarabun" font-size="13">
+       <rect x="20" y="30" width="120" height="52" rx="10" fill="#fff" stroke="#b8892b"/><text x="80" y="53" text-anchor="middle" font-weight="700" fill="#13233f">Energy meter</text><text x="80" y="71" text-anchor="middle" fill="#6b7385">ID 1</text>
+       <rect x="20" y="100" width="120" height="52" rx="10" fill="#fff" stroke="#b8892b"/><text x="80" y="123" text-anchor="middle" font-weight="700" fill="#13233f">Inverter</text><text x="80" y="141" text-anchor="middle" fill="#6b7385">ID 2</text>
+       <rect x="20" y="170" width="120" height="52" rx="10" fill="#fff" stroke="#b8892b"/><text x="80" y="193" text-anchor="middle" font-weight="700" fill="#13233f">Sensor</text><text x="80" y="211" text-anchor="middle" fill="#6b7385">ID 3</text>
+       <path d="M140,56 H175 V196 H140 M140,126 H175" fill="none" stroke="#1f6fb2" stroke-width="3"/><text x="182" y="248" fill="#1f6fb2" font-weight="700">RS-485 (one daisy-chained cable)</text>
+       <path d="M175,126 H250" stroke="#1f6fb2" stroke-width="3" marker-end="url(#ar)"/>
+       <rect x="255" y="96" width="150" height="60" rx="10" fill="#e8f0fb" stroke="#1f6fb2"/><text x="330" y="121" text-anchor="middle" font-weight="700" fill="#13233f">USB-RS485</text><text x="330" y="140" text-anchor="middle" fill="#6b7385">isolated</text>
+       <path d="M405,126 H470" stroke="#13233f" stroke-width="2.5" marker-end="url(#ar)"/>
+       <rect x="475" y="80" width="170" height="92" rx="12" fill="#13233f"/><text x="560" y="112" text-anchor="middle" font-weight="700" fill="#e7cf93" font-family="Noto Serif Thai">CoreDash Gateway</text><text x="560" y="134" text-anchor="middle" fill="#c8d2e6">polls all · history</text><text x="560" y="154" text-anchor="middle" fill="#c8d2e6">alarms · /api/v1</text>
+       <rect x="475" y="222" width="80" height="48" rx="10" fill="#fff" stroke="#6a4ea6"/><text x="515" y="250" text-anchor="middle" font-weight="700" fill="#13233f">PLC</text>
+       <rect x="565" y="222" width="80" height="48" rx="10" fill="#fff" stroke="#6a4ea6"/><text x="605" y="250" text-anchor="middle" font-weight="700" fill="#13233f">HMI/other</text>
+       <path d="M515,222 V200 H605 V222 M560,200 V172" fill="none" stroke="#6a4ea6" stroke-width="2.5"/><text x="660" y="214" fill="#6a4ea6" font-weight="700">Modbus TCP (LAN · port 502)</text>
+       <path d="M645,126 H720" stroke="#13233f" stroke-width="2.5" marker-end="url(#ar)"/>
+       <rect x="725" y="88" width="120" height="76" rx="12" fill="#fff" stroke="#b8892b"/><text x="785" y="118" text-anchor="middle" font-weight="700" fill="#13233f">Web page</text><text x="785" y="138" text-anchor="middle" fill="#6b7385">coredashtech.com</text><text x="785" y="155" text-anchor="middle" fill="#6b7385">HTTPS + API key</text>
+       </g></svg></section>
+
+     <section class="card" id="g2"><h2><span class="num">2</span>What you need</h2>
+      <table><thead><tr><th>Item</th><th>Recommended spec</th><th>Notes</th></tr></thead><tbody>
+       <tr><td><b>Gateway computer</b></td><td>Industrial PC / mini PC / Raspberry Pi 4 or newer · Node.js 20 or Docker</td><td>Runs 24/7; mount it in a panel within its temperature rating</td></tr>
+       <tr><td><b>USB-RS485 adapter</b></td><td><b>Isolated</b> type · FTDI/CH340 chip · A, B, GND terminals</td><td>One adapter per cable (bus). Non-isolated adapters fail easily when grounds differ</td></tr>
+       <tr><td><b>Signal cable</b></td><td>Shielded twisted pair, 120 Ω impedance (e.g. 1-pair RS-485 cable + shield) · a CAT5e/6 pair is fine for short runs</td><td>Never use plain, untwisted wire</td></tr>
+       <tr><td><b>Terminating resistors</b></td><td>120 Ω ¼ W, two per cable</td><td>Many devices have a built-in terminator switch instead</td></tr>
+       <tr><td><b>Terminals · DIN rail</b></td><td>DIN terminals to land A/B/GND/shield</td><td>Keeps the daisy chain tidy and easy to measure</td></tr>
+       <tr><td><b>LAN switch</b></td><td>Industrial switch for Modbus TCP devices</td><td>Keep the OT network separate from the office network</td></tr>
+       <tr><td><b>Tools</b></td><td>Multimeter · a computer with Chrome/Edge (for “Live test”)</td><td>With power off, A–B should measure about 60 Ω (both terminators fitted)</td></tr>
+      </tbody></table></section>
+
+     <section class="card" id="g3"><h2><span class="num">3</span>Wire RS-485 right the first time</h2>
+      <p>RS-485 is <b>one cable that runs through every device in turn (daisy chain)</b>, with a 120 Ω resistor across A–B at each of the two ends.</p>
+      <svg class="diag" viewBox="0 0 860 250" role="img" aria-label="RS-485 daisy chain with terminating resistors">
+       <g font-family="Sarabun" font-size="13">
+       <rect x="20" y="70" width="130" height="110" rx="12" fill="#13233f"/><text x="85" y="100" text-anchor="middle" fill="#e7cf93" font-weight="700">Gateway</text><text x="85" y="120" text-anchor="middle" fill="#c8d2e6">USB-RS485</text>
+       <text x="140" y="146" fill="#fff" text-anchor="end">A</text><text x="140" y="166" fill="#fff" text-anchor="end">B</text>
+       <rect x="160" y="135" width="14" height="40" rx="3" fill="#b8892b"/><text x="167" y="200" text-anchor="middle" fill="#b8892b" font-weight="700">120 Ω</text>
+       <path d="M150,142 H820" stroke="#c0392b" stroke-width="3"/><path d="M150,162 H820" stroke="#1f6fb2" stroke-width="3"/><path d="M150,188 H760" stroke="#6b7385" stroke-width="2" stroke-dasharray="6 4"/>
+       <text x="430" y="226" text-anchor="middle" fill="#6b7385">Dashed = GND/0V (common) to every device · shield grounded at one end only (Gateway side)</text>
+       <g><rect x="260" y="40" width="120" height="70" rx="10" fill="#fff" stroke="#b8892b"/><text x="320" y="68" text-anchor="middle" font-weight="700" fill="#13233f">Device ID 1</text><text x="320" y="88" text-anchor="middle" fill="#6b7385">A · B · GND</text><path d="M300,110 V142 M320,110 V162 M340,110 V188" stroke="#13233f" stroke-width="1.6"/></g>
+       <g><rect x="450" y="40" width="120" height="70" rx="10" fill="#fff" stroke="#b8892b"/><text x="510" y="68" text-anchor="middle" font-weight="700" fill="#13233f">Device ID 2</text><text x="510" y="88" text-anchor="middle" fill="#6b7385">A · B · GND</text><path d="M490,110 V142 M510,110 V162 M530,110 V188" stroke="#13233f" stroke-width="1.6"/></g>
+       <g><rect x="640" y="40" width="120" height="70" rx="10" fill="#fff" stroke="#b8892b"/><text x="700" y="68" text-anchor="middle" font-weight="700" fill="#13233f">Device ID 3</text><text x="700" y="88" text-anchor="middle" fill="#6b7385">end of line</text><path d="M680,110 V142 M700,110 V162 M720,110 V188" stroke="#13233f" stroke-width="1.6"/></g>
+       <rect x="806" y="135" width="14" height="40" rx="3" fill="#b8892b"/><text x="813" y="200" text-anchor="middle" fill="#b8892b" font-weight="700">120 Ω</text>
+       <text x="430" y="24" text-anchor="middle" fill="#13233f" font-weight="700">Run the cable in and out at each device's terminals — no branches</text>
+       </g></svg>
+      <div class="do" style="margin-top:12px">
+       <div class="y"><h3>✓ Do</h3><ul><li>Connect A to A and B to B on every device (some brands say D+/D−, 485+/485−, SG+/SG−)</li><li>Fit 120 Ω <b>at the two far ends only</b> (Gateway and last device)</li><li>Run a common GND/0V to every device to avoid ground-potential problems</li><li>Ground the shield at <b>one point</b>, the Gateway end; join shields between devices with a terminal</li><li>Keep signal cable ≥ 30 cm from power and inverter motor cables; cross them at 90° if you must</li><li>Every device on one cable uses the <b>same baud, parity and stop bits</b>, and a unique slave ID</li></ul></div>
+       <div class="x"><h3>✗ Don't</h3><ul><li>Wire in a star (branches from a central point) or leave stubs longer than 30 cm</li><li>Fit 120 Ω on every device (the signal becomes too weak to read)</li><li>Ground the shield at both ends (ground loops)</li><li>Use two untwisted wires, or share a tray with motor cables</li><li>Put two Gateways (two masters) on one cable</li></ul></div>
+      </div>
+      <h3 style="margin:14px 0 6px">Cable length vs. baud rate</h3>
+      <table><thead><tr><th>Baud</th><th>Approx. total length</th><th>Typical use</th></tr></thead><tbody>
+       <tr><td>9600 bps</td><td>up to ~1,200 m</td><td>Meters and sensors; most defaults. Start here</td></tr>
+       <tr><td>19200 bps</td><td>up to ~1,000 m</td><td>Power analysers, inverters</td></tr>
+       <tr><td>38400–115200 bps</td><td>shorter as speed rises (hundreds of metres)</td><td>Many devices needing a fast poll cycle</td></tr>
+      </tbody></table>
+      <p class="note" style="margin-top:10px">A standard cable supports 32 “unit loads” (newer ¼–⅛ load chips allow more), but more devices mean a slower poll cycle. Keep to about 15–20 devices per cable if you want every value each second.</p></section>
+
+     <section class="card" id="g4"><h2><span class="num">4</span>Connect Modbus TCP</h2>
+      <ul><li>Give every device a <b>static IP</b> in the Gateway's subnet, e.g. 192.168.10.x / 255.255.255.0, and record it in the asset list</li><li>Standard port <b>502</b> · Unit ID is usually 1 (behind a TCP→RTU gateway, use the slave ID of the target device)</li><li>Separate the OT network (VLAN/own switch) from the office network. <b>Never expose port 502 to the internet</b> — Modbus has no password</li><li>Test <code>ping</code> from the Gateway first, then use “Live test” through the Gateway</li><li>Some PLCs need the Modbus TCP server enabled (S7-1200 uses the MB_SERVER block · FX5U enables it in Module Parameter)</li></ul></section>
+
+     <section class="card" id="g5"><h2><span class="num">5</span>Register numbers: reading the manual without an off-by-one</h2>
+      <p>Every brand writes numbers differently, but on the wire it is always <b>function code + address starting at 0</b>. The Gateway and this page use the “from 0” address.</p>
+      <table><thead><tr><th>Manual says</th><th>Type</th><th>Read/write function</th><th>Address to enter</th></tr></thead><tbody>
+       <tr><td>00001–09999</td><td>Coil (bit, read/write)</td><td>01 / 05, 15</td><td>number − 1 → 00001 = 0</td></tr>
+       <tr><td>10001–19999</td><td>Discrete input (bit, read-only)</td><td>02</td><td>number − 10001</td></tr>
+       <tr><td>30001–39999</td><td>Input register (16-bit, read-only)</td><td>04</td><td>number − 30001 → 30053 = 52</td></tr>
+       <tr><td>40001–49999</td><td>Holding register (16-bit, read/write)</td><td>03 / 06, 16</td><td>number − 40001 → 40005 = 4</td></tr>
+       <tr><td>Hex, e.g. 2103H</td><td>As the manual states</td><td>As the manual states</td><td>Convert directly: 2103H = 8451 (no −1)</td></tr>
+       <tr><td>Starts at 1 with no prefix, e.g. 3000</td><td>As the manual states</td><td>As the manual states</td><td>Usually subtract 1 → 2999 (e.g. Schneider PM5xxx)</td></tr>
+      </tbody></table>
+      <p class="note" style="margin-top:10px">If values look odd or appear shifted into the neighbouring register, try ±1 on the “Live test” page before editing the file.</p></section>
+
+     <section class="card" id="g6"><h2><span class="num">6</span>Data types and word order</h2>
+      <ul><li><b>int16 / uint16</b> use 1 register, often with a multiplier, e.g. 2304 × 0.1 = 230.4 V → set scale 0.1</li><li><b>int32 / uint32 / float32</b> use 2 consecutive registers; you need to know which word comes first</li><li>Example: 230.5 V as float32 = bytes <code>43 66 80 00</code> → normally sent as word <code>4366</code> then <code>8000</code>. If the device sends <code>8000</code> first (e.g. TUF-2000M), turn on “word swap” or the value will be wildly wrong</li><li>Quick check: on “Live test”, read as float32 with and without swap — the one that gives a sensible value (matching the device display) is correct</li></ul></section>
+
+     <section class="card" id="g7"><h2><span class="num">7</span>Polling speed</h2>
+      <p>Time per request ≈ (bytes sent + bytes received) × 11 bits ÷ baud + device processing time (10–50 ms). The Gateway merges nearby addresses into one block automatically (gaps up to 10 registers). Example: 20 registers at 9600 bps ≈ 53 bytes ≈ 60 ms + device time. The “Project” page estimates the cycle time of each cable; if it exceeds pollMs, read fewer values, raise the baud rate or split the cable.</p></section>
+
+     <section class="card" id="g8"><h2><span class="num">8</span>10-step installation</h2>
+      <ol class="steps">
+       <li><span><b>Survey</b> — record model, serial number, panel location and cable distance for every device. Pick each one from the library or build it from its manual</span></li>
+       <li><span><b>Plan the cables</b> — group devices with the same baud/parity on one cable and assign unique slave IDs (the “Project” page checks this)</span></li>
+       <li><span><b>Configure each device</b> per its “Comms” tab (slave ID, baud, parity, RTU mode)</span></li>
+       <li><span><b>Test one at a time</b> — connect the USB-RS485 directly to that device and get a reading on “Live test” first</span></li>
+       <li><span><b>Run the shared cable</b> per section 3, 120 Ω at both ends; with power off, A–B ≈ 60 Ω</span></li>
+       <li><span><b>Scan the shared cable</b> with “Scan slave IDs” — every device must be found</span></li>
+       <li><span><b>Build the config</b> on the “Project” page, download the .yaml and place it in <code>config/</code></span></li>
+       <li><span><b>Run the Gateway</b> — check the log has no “poll failed”, then open “Live test → via Gateway”</span></li>
+       <li><span><b>Compare values</b> — the web must match the device display (units, decimals, sign); fix scale/word swap if not</span></li>
+       <li><span><b>Hand over</b> — label each device with its slave ID; keep the .yaml and bus diagram with the panel documents</span></li>
+      </ol></section>
+
+     <section class="card" id="g9"><h2><span class="num">9</span>Safety when commanding over Modbus</h2>
+      <ul><li>Enable “write” only for values you really need to command; keep everything else read-only</li><li>Inverters: set a <b>comm-loss timeout</b> (Delta 09-03 · ATV320 tto) so the motor stops if the cable breaks</li><li>Set min/max for writable values — the Gateway refuses writes outside the range</li><li>Emergency stops must always be hard-wired; never rely on Modbus</li><li>The Gateway asks for confirmation on every command and records who sent it in the audit log; operator role or higher only</li></ul></section>
+
+     <section class="card" id="g10"><h2><span class="num">10</span>Troubleshooting</h2>
+      <div class="scroll"><table><thead><tr><th>Symptom</th><th>Common causes</th><th>Fix</th></tr></thead><tbody>
+       <tr><td>No device replies (timeout)</td><td>A/B swapped · baud/parity mismatch · wrong COM port · device still in ASCII mode</td><td>Swap A/B and retry · compare settings · check the COM number · set RTU mode</td></tr>
+       <tr><td>Some devices don't reply</td><td>Wrong/duplicate slave ID · loose terminal · that device uses a different baud</td><td>“Scan slave IDs” · tighten terminals · test that device on its own</td></tr>
+       <tr><td>Intermittent replies / CRC errors</td><td>Missing or extra 120 Ω · cable alongside motor cables · no common GND · shield grounded at both ends</td><td>Measure A–B ≈ 60 Ω · re-route · add common GND · ground the shield at one point · lower the baud</td></tr>
+       <tr><td>Wildly wrong values (e.g. 1.2e-38)</td><td>Wrong float32 word order · read off by one</td><td>Toggle word swap · try address ±1</td></tr>
+       <tr><td>Off by 10× / 100×</td><td>Wrong scale</td><td>Set scale per the manual, e.g. 0.1 or 0.01</td></tr>
+       <tr><td>Strange negatives such as 65535</td><td>Negative value read as uint16</td><td>Change to int16</td></tr>
+       <tr><td>Writes fail</td><td>Device blocks writes over comms · command source is not RS-485</td><td>Enable comm writes (e.g. TK4 COMW) · set the command source (Delta 00-20/00-21)</td></tr>
+      </tbody></table></div>
+      <h3 style="margin:14px 0 6px">Exception codes</h3>
+      <table><thead><tr><th>Code</th><th>Meaning</th><th>Usually fixed by</th></tr></thead><tbody>
+       <tr><td>01</td><td>Illegal function</td><td>Switch 03 ↔ 04 per the manual</td></tr>
+       <tr><td>02</td><td>Illegal data address</td><td>Check the address (off by one? from 0?) · read fewer at a time</td></tr>
+       <tr><td>03</td><td>Illegal data value</td><td>Too many registers requested · write value out of range</td></tr>
+       <tr><td>04</td><td>Device failure</td><td>Check the device display · reset</td></tr>
+       <tr><td>06</td><td>Device busy</td><td>Increase pollMs · retry</td></tr>
+      </tbody></table></section>
+    </article>
+   </div>
+  </section>
+ </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ===== คลังอุปกรณ์ตัวอย่าง 10 รุ่น · ค่าจากคู่มือผู้ผลิตของรุ่นนั้น ตรวจกับคู่มือรุ่น/เฟิร์มแวร์ที่ใช้จริงก่อนต่อเสมอ =====
+   address = เลข "PDU" นับจาก 0 ที่ส่งในเฟรม Modbus (Gateway ใช้ค่านี้) · ref = เลขอ้างอิงในคู่มือ (4xxxx/3xxxx/hex) เพื่อเทียบ
+   t: coil | discrete | input | holding · d: bool | int16 | uint16 | int32 | uint32 | float32 · sw = wordSwap (คำต่ำมาก่อน) */
+const LIB=[
+{id:'sdm630',cat:'power',icon:'bolt',name:'มิเตอร์ไฟฟ้า 3 เฟส',model:'Eastron SDM630 Modbus V2',prefix:'PM',
+ proto:'rtu',comm:{baudRate:9600,parity:'none',dataBits:8,stopBits:1,unitId:1,pollMs:1000,timeoutMs:800},
+ term:[['A','RS485 A (+)'],['B','RS485 B (−)']],
+ devSet:['ปุ่ม SET ค้าง 3 วินาที (รหัสผ่านเริ่มต้น 1000)','Addr → ตั้งเลขสเลฟ 1–247 ไม่ซ้ำกับตัวอื่นในสาย','bAud → 9.6 (ตรงกับ Gateway) · PArI → nonE / StoP 1'],
+ note:'ค่าเป็น float32 เรียงคำปกติ (คำสูงก่อน) อ่านด้วยฟังก์ชัน 04 (Input Register)',
+ regs:[['V_L1','แรงดัน L1-N','input',0,'30001','float32',0,1,'V'],['V_L2','แรงดัน L2-N','input',2,'30003','float32',0,1,'V'],['V_L3','แรงดัน L3-N','input',4,'30005','float32',0,1,'V'],
+  ['I_L1','กระแส L1','input',6,'30007','float32',0,1,'A'],['I_L2','กระแส L2','input',8,'30009','float32',0,1,'A'],['I_L3','กระแส L3','input',10,'30011','float32',0,1,'A'],
+  ['KW','กำลังไฟรวม','input',52,'30053','float32',0,0.001,'kW'],['PF','ตัวประกอบกำลังรวม','input',62,'30063','float32',0,1,''],['HZ','ความถี่','input',70,'30071','float32',0,1,'Hz'],
+  ['KWH_IMP','พลังงานนำเข้า','input',72,'30073','float32',0,1,'kWh'],['KWH','พลังงานรวม','input',342,'30343','float32',0,1,'kWh']]},
+{id:'pm5300',cat:'power',icon:'bolt',name:'มิเตอร์วิเคราะห์ไฟฟ้า',model:'Schneider PowerLogic PM5300 / PM5110',prefix:'MDB',
+ proto:'rtu',comm:{baudRate:19200,parity:'even',dataBits:8,stopBits:1,unitId:1,pollMs:1000,timeoutMs:800},
+ term:[['D1 (+)','RS485 D1 / +'],['D0 (−)','RS485 D0 / −'],['0V','Common / Shield']],
+ devSet:['Maint → Setup → Comm: Address, Baud 19200, Parity Even (ค่าเริ่มต้นจากโรงงาน)','ตั้งเลขสเลฟไม่ซ้ำ ถ้ามีหลายเครื่องในตู้เดียวกัน'],
+ note:'เลขในคู่มือนับจาก 1 (เช่น 3000) ส่งจริงเป็น 2999 · float32 คำสูงก่อน · ฟังก์ชัน 03 · บางรุ่นพลังงานเป็น Wh ตรวจหน่วยในคู่มือ',
+ regs:[['I_A','กระแส A','holding',2999,'3000','float32',0,1,'A'],['I_B','กระแส B','holding',3001,'3002','float32',0,1,'A'],['I_C','กระแส C','holding',3003,'3004','float32',0,1,'A'],
+  ['V_LL','แรงดันสาย (เฉลี่ย)','holding',3025,'3026','float32',0,1,'V'],['V_LN','แรงดันเฟส (เฉลี่ย)','holding',3035,'3036','float32',0,1,'V'],
+  ['KW','กำลังไฟรวม','holding',3059,'3060','float32',0,1,'kW'],['KVAR','กำลังรีแอกทีฟรวม','holding',3067,'3068','float32',0,1,'kvar'],['KVA','กำลังปรากฏรวม','holding',3075,'3076','float32',0,1,'kVA'],
+  ['HZ','ความถี่','holding',3109,'3110','float32',0,1,'Hz'],['KWH','พลังงานที่จ่ายเข้าโหลด','holding',2699,'2700','float32',0,1,'kWh']]},
+{id:'xymd02',cat:'env',icon:'therm',name:'เซนเซอร์อุณหภูมิ-ความชื้น',model:'XY-MD02 (SHT20) RS485',prefix:'TH',
+ proto:'rtu',comm:{baudRate:9600,parity:'none',dataBits:8,stopBits:1,unitId:1,pollMs:2000,timeoutMs:600},
+ term:[['A+','RS485 A+'],['B−','RS485 B−'],['VCC','ไฟเลี้ยง 5–30 VDC'],['GND','กราวด์ไฟเลี้ยง']],
+ devSet:['ค่าเริ่มต้น ID 1 · 9600 8N1','เปลี่ยน ID: เขียน Holding 0x0101 (257) = เลขใหม่ ทีละตัว ก่อนต่อเข้าสายรวม','เปลี่ยนความเร็ว: Holding 0x0102 (258) = 9600 / 14400 / 19200'],
+ note:'ค่าเป็นจำนวนเต็ม ×0.1 · อุณหภูมิติดลบได้ (int16) · ฟังก์ชัน 04',
+ regs:[['TEMP','อุณหภูมิ','input',1,'0x0001','int16',0,0.1,'°C'],['RH','ความชื้นสัมพัทธ์','input',2,'0x0002','uint16',0,0.1,'%']]},
+{id:'deltavfd',cat:'drive',icon:'fan',name:'อินเวอร์เตอร์ (VFD)',model:'Delta MS300 / C2000 / VFD-E',prefix:'VFD',
+ proto:'rtu',comm:{baudRate:9600,parity:'none',dataBits:8,stopBits:2,unitId:1,pollMs:500,timeoutMs:600},
+ term:[['SG+','RS485 SG+ (RJ45 ขา 5)'],['SG−','RS485 SG− (RJ45 ขา 4)'],['GND','SGND (RJ45 ขา 3/7)']],
+ devSet:['09-00 เลขสเลฟ (1–254)','09-01 ความเร็ว 9.6 kbps','09-04 เลือกโหมด RTU 8,N,2 (ค่าเริ่มต้นเป็น ASCII ต้องเปลี่ยน — ดูรหัสในคู่มือรุ่น)','00-20 แหล่งคำสั่งความถี่ = RS-485 · 00-21 แหล่งคำสั่งเดิน = RS-485 (ถ้าจะสั่งงานจาก Gateway)','09-03 ตั้งเวลาตัดเมื่อขาดการสื่อสาร เช่น 3.0 วินาที (ความปลอดภัย)'],
+ note:'สั่งเดิน/หยุดที่ 2000H: 1 = หยุด · 2 = เดิน (บิต 0–1) · ความถี่ ×0.01 Hz · กระแส ×0.01 A (รุ่นใหญ่บางรุ่นเป็น ×0.1)',
+ regs:[['STATUS','สถานะการทำงาน','holding',8449,'2101H','uint16',0,1,''],['ERR','รหัสความผิดพลาด','holding',8448,'2100H','uint16',0,1,''],
+  ['F_OUT','ความถี่เอาต์พุต','holding',8451,'2103H','uint16',0,0.01,'Hz'],['I_OUT','กระแสเอาต์พุต','holding',8452,'2104H','uint16',0,0.01,'A'],
+  ['V_DC','แรงดัน DC-BUS','holding',8453,'2105H','uint16',0,0.1,'V'],['V_OUT','แรงดันเอาต์พุต','holding',8454,'2106H','uint16',0,0.1,'V'],
+  ['F_CMD','คำสั่งความถี่','holding',8193,'2001H','uint16',0,0.01,'Hz',1,0,60],['RUN_CMD','คำสั่งเดิน (1=หยุด 2=เดิน)','holding',8192,'2000H','uint16',0,1,'',1,1,2]]},
+{id:'atv320',cat:'drive',icon:'fan',name:'อินเวอร์เตอร์ (VFD)',model:'Schneider Altivar ATV320',prefix:'ATV',
+ proto:'rtu',comm:{baudRate:19200,parity:'even',dataBits:8,stopBits:1,unitId:1,pollMs:500,timeoutMs:600},
+ term:[['D1','RJ45 ขา 4 (D1)'],['D0','RJ45 ขา 5 (D0)'],['0V','RJ45 ขา 8 (Common)']],
+ devSet:['COM- → Modbus: Add = เลขสเลฟ (ค่าเริ่มต้น OFF ต้องตั้ง) · tbr = 19.2 · tFO = 8E1','CtL- → Fr1 = Modbus (คำสั่งความเร็ว) · Cd1 = Modbus ถ้าจะสั่งเดินจาก Gateway','ตั้ง tto (timeout) เพื่อหยุดเมื่อสายขาด'],
+ note:'สั่งเดินแบบ DRIVECOM: เขียน CMD 6 → 7 → 15 = เดิน · 7 = หยุด · 128 = รีเซ็ตฟอลต์ · ความถี่ ×0.1 Hz',
+ regs:[['ETA','สถานะ (ETA)','holding',3201,'3201','uint16',0,1,''],['F_OUT','ความถี่เอาต์พุต (RFR)','holding',3202,'3202','int16',0,0.1,'Hz'],
+  ['I_MOT','กระแสมอเตอร์ (LCR)','holding',3204,'3204','uint16',0,0.1,'A'],['V_MAIN','แรงดันไฟเข้า (ULN)','holding',3207,'3207','uint16',0,0.1,'V'],
+  ['THERM','ความร้อนไดรฟ์ (THD)','holding',3209,'3209','uint16',0,1,'%'],['F_REF','คำสั่งความเร็ว (LFR)','holding',8502,'8502','int16',0,0.1,'Hz',1,0,50],['CMD','คำสั่งควบคุม (CMD)','holding',8501,'8501','uint16',0,1,'',1,0,128]]},
+{id:'s71200',cat:'plc',icon:'chip',name:'PLC (Modbus TCP)',model:'Siemens S7-1200 · MB_SERVER',prefix:'PLC',
+ proto:'tcp',comm:{host:'192.168.10.10',port:502,unitId:1,pollMs:1000,timeoutMs:1500},
+ term:[['ETH','พอร์ต PROFINET (LAN) เข้าสวิตช์เดียวกับ Gateway']],
+ devSet:['TIA Portal: วางบล็อก MB_SERVER ใน OB1 · port 502 · MB_HOLD_REG = DB "MB_HR" (Array of Word)','Holding ตำแหน่ง 0 = คำแรกของ DB นั้น · Coil 0 = %Q0.0 · Discrete 0 = %I0.0 · Input register 0 = %IW0','ปิด Optimized block access ของ DB ที่ใช้เป็น MB_HOLD_REG'],
+ note:'ค่าทั้งหมดกำหนดเองในโปรแกรม PLC — ตารางนี้เป็นตัวอย่างการจัดวาง S7 เรียงไบต์แบบ Big-endian (ไม่ต้องสลับคำ)',
+ regs:[['COUNT','ยอดผลิต','holding',0,'40001','uint32',0,1,'ชิ้น'],['SPEED','ความเร็วสายพาน','holding',2,'40003','float32',0,1,'m/min'],
+  ['RECIPE','สูตรการผลิต','holding',4,'40005','int16',0,1,'',1,1,20],['MOTOR','มอเตอร์ M1 (%Q0.0)','coil',0,'00001','bool',0,1,'',1],
+  ['ESTOP','ปุ่มหยุดฉุกเฉิน (%I0.0)','discrete',0,'10001','bool',0,1,''],['AI0','อนาล็อก AI0 (%IW64)','input',64,'30065','int16',0,1,'raw']]},
+{id:'fx5u',cat:'plc',icon:'chip',name:'PLC (Modbus TCP)',model:'Mitsubishi MELSEC iQ-F FX5U',prefix:'FX',
+ proto:'tcp',comm:{host:'192.168.10.20',port:502,unitId:1,pollMs:1000,timeoutMs:1500},
+ term:[['ETH','พอร์ต Ethernet ในตัว เข้าสวิตช์เดียวกับ Gateway']],
+ devSet:['GX Works3: Module Parameter → Ethernet Port → เปิด Modbus/TCP (ใช้การจัดสรรอุปกรณ์ค่าเริ่มต้น)','ค่าเริ่มต้น: Coil = Y · Discrete = X · Holding = D (D0 = ตำแหน่ง 0)','Y/X เป็นเลขฐานแปด: Y10 = coil 8'],
+ note:'ถ้าแก้การจัดสรรอุปกรณ์ (Device assignment) ใน GX Works3 ต้องแก้ตำแหน่งตามนั้น',
+ regs:[['D0','ตัวนับ D0','holding',0,'D0','int16',0,1,''],['D2','อุณหภูมิ D2-D3 (float)','holding',2,'D2','float32',1,1,'°C'],['D10','ค่าตั้ง D10','holding',10,'D10','int16',0,1,'',1,0,1000],
+  ['Y0','เอาต์พุต Y0','coil',0,'Y0','bool',0,1,'',1],['X0','อินพุต X0','discrete',0,'X0','bool',0,1,'']]},
+{id:'tuf2000',cat:'water',icon:'drop',name:'มิเตอร์วัดอัตราไหล อัลตราโซนิก',model:'TUF-2000M / TUF-2000F',prefix:'FT',
+ proto:'rtu',comm:{baudRate:9600,parity:'none',dataBits:8,stopBits:1,unitId:1,pollMs:2000,timeoutMs:800},
+ term:[['485+','RS485 A / +'],['485−','RS485 B / −']],
+ devSet:['M46 ตั้งเลขสเลฟ · M47 = MODBUS · M62 = 9600, None','M30–M32 เลือกหน่วย (ตารางนี้ใช้ m³)'],
+ note:'float32 แบบคำต่ำมาก่อน (ต้องเปิดสลับคำ) · ยอดสะสมใช้ 0137-0138 แบบ float (ง่ายกว่า LONG+เศษ)',
+ regs:[['FLOW','อัตราการไหล','holding',0,'0001','float32',1,1,'m³/h'],['VEL','ความเร็วการไหล','holding',4,'0005','float32',1,1,'m/s'],
+  ['QUALITY','คุณภาพสัญญาณ (ไบต์ต่ำ 0–99)','holding',91,'0092','uint16',0,1,''],['ERR','บิตสถานะ/ความผิดพลาด','holding',71,'0072','uint16',0,1,'']]},
+{id:'tk4',cat:'env',icon:'therm',name:'ตัวควบคุมอุณหภูมิ PID',model:'Autonics TK4 (TK4S/M/H/L)',prefix:'TC',
+ proto:'rtu',comm:{baudRate:9600,parity:'none',dataBits:8,stopBits:2,unitId:1,pollMs:1000,timeoutMs:600},
+ term:[['B (+)','RS485 B (+) ตามฉลากข้างตัว'],['A (−)','RS485 A (−)']],
+ devSet:['PAR4: Adrs เลขสเลฟ · bPS 96 · Prty nonE · StP 2 · rSWt (เวลาตอบ)','COMW = EnA (อนุญาตเขียนผ่านสื่อสาร) ถ้าจะตั้งค่า SV จาก Gateway'],
+ note:'ระวัง: ขั้ว A/B ของ Autonics ใช้ชื่อกลับกับบางยี่ห้อ ถ้าไม่ตอบให้ลองสลับ · PV มีตำแหน่งทศนิยมตามชนิดเซนเซอร์',
+ regs:[['PV','อุณหภูมิปัจจุบัน (PV)','input',1000,'301001','int16',0,1,'°C'],['DOT','ตำแหน่งทศนิยม','input',1001,'301002','uint16',0,1,''],
+  ['SV','ค่าตั้ง (SV)','holding',0,'400001','int16',0,1,'°C',1,0,400]]},
+{id:'ptx',cat:'water',icon:'gauge',name:'เครื่องส่งสัญญาณความดัน',model:'Pressure transmitter RS485 (ทั่วไป)',prefix:'PT',
+ proto:'rtu',comm:{baudRate:9600,parity:'none',dataBits:8,stopBits:1,unitId:1,pollMs:1000,timeoutMs:600},
+ term:[['A','RS485 A (สายเหลือง/เขียว ตามผู้ผลิต)'],['B','RS485 B'],['V+','ไฟเลี้ยง 12–30 VDC'],['V−','0 V']],
+ devSet:['ค่าเริ่มต้นส่วนใหญ่ ID 1 · 9600 8N1','Holding 0 = เลขสเลฟ · 1 = ความเร็ว · 2 = หน่วย · 3 = จำนวนทศนิยม · 4 = ค่าที่วัด (ตามผังทั่วไป)','ตั้ง scale ให้ตรงกับจำนวนทศนิยม เช่น 3 ตำแหน่ง → 0.001'],
+ note:'ผังรีจิสเตอร์ต่างกันตามผู้ผลิต ตัวอย่างนี้เป็นผังที่พบบ่อยในเครื่องส่งสัญญาณราคาประหยัด',
+ regs:[['UNIT','รหัสหน่วย','holding',2,'40003','uint16',0,1,''],['DEC','จำนวนทศนิยม','holding',3,'40004','uint16',0,1,''],['P','ความดัน','holding',4,'40005','int16',0,0.001,'MPa']]}
+];
+const CATS={all:'ทั้งหมด',power:'มิเตอร์ไฟฟ้า',drive:'อินเวอร์เตอร์',plc:'PLC',water:'น้ำ · ความดัน',env:'อุณหภูมิ · ความชื้น'};
+
+/* ===== language: ?lang=th|en > saved choice > browser ===== */
+const LANG=(()=>{let l=new URLSearchParams(location.search).get('lang');try{if(l)localStorage.setItem('cdmb.lang',JSON.stringify(l));else l=JSON.parse(localStorage.getItem('cdmb.lang')||'null');}catch(e){}
+ if(l!=='th'&&l!=='en')l=(navigator.language||'th').toLowerCase().startsWith('th')?'th':'en';return l;})();
+const T=(th,en)=>LANG==='en'?en:th;
+const LOC=LANG==='en'?'en-GB':'th-TH';
+/* English text for the device library (Thai stays in lib.js) */
+const LIB_EN={
+ sdm630:{name:'3-phase energy meter',term:['RS485 A (+)','RS485 B (−)'],
+  devSet:['Hold SET for 3 s (default password 1000)','Addr → set slave ID 1–247, unique on the bus','bAud → 9.6 (same as the Gateway) · PArI → nonE / StoP 1'],
+  note:'Values are float32, normal word order (high word first), read with function 04 (input registers)',
+  regs:{V_L1:'Voltage L1-N',V_L2:'Voltage L2-N',V_L3:'Voltage L3-N',I_L1:'Current L1',I_L2:'Current L2',I_L3:'Current L3',KW:'Total active power',PF:'Total power factor',HZ:'Frequency',KWH_IMP:'Import energy',KWH:'Total energy'}},
+ pm5300:{name:'Power analyser meter',term:['RS485 D1 / +','RS485 D0 / −','Common / Shield'],
+  devSet:['Maint → Setup → Comm: Address, Baud 19200, Parity Even (factory default)','Give each meter in the same panel a unique slave ID'],
+  note:'The manual counts from 1 (e.g. 3000); the wire address is 2999 · float32 high word first · function 03 · some models report energy in Wh, check the manual',
+  regs:{I_A:'Current A',I_B:'Current B',I_C:'Current C',V_LL:'Line voltage (avg)',V_LN:'Phase voltage (avg)',KW:'Total active power',KVAR:'Total reactive power',KVA:'Total apparent power',HZ:'Frequency',KWH:'Delivered energy'}},
+ xymd02:{name:'Temperature-humidity sensor',term:['RS485 A+','RS485 B−','Supply 5–30 VDC','Supply ground'],
+  devSet:['Default ID 1 · 9600 8N1','Change ID: write holding 0x0101 (257) = new ID, one unit at a time before joining the bus','Change baud: holding 0x0102 (258) = 9600 / 14400 / 19200'],
+  note:'Integers ×0.1 · temperature can be negative (int16) · function 04',
+  regs:{TEMP:'Temperature',RH:'Relative humidity'}},
+ deltavfd:{name:'Inverter (VFD)',term:['RS485 SG+ (RJ45 pin 5)','RS485 SG− (RJ45 pin 4)','SGND (RJ45 pin 3/7)'],
+  devSet:['09-00 slave ID (1–254)','09-01 baud 9.6 kbps','09-04 select RTU 8,N,2 (default is ASCII and must be changed — see the code in your model\'s manual)','00-20 frequency source = RS-485 · 00-21 run source = RS-485 (to command from the Gateway)','09-03 set the comm-loss timeout, e.g. 3.0 s (safety)'],
+  note:'Run/stop at 2000H: 1 = stop · 2 = run (bits 0–1) · frequency ×0.01 Hz · current ×0.01 A (×0.1 on some large frames)',
+  regs:{STATUS:'Drive status',ERR:'Error code',F_OUT:'Output frequency',I_OUT:'Output current',V_DC:'DC-bus voltage',V_OUT:'Output voltage',F_CMD:'Frequency command',RUN_CMD:'Run command (1=stop 2=run)'}},
+ atv320:{name:'Inverter (VFD)',term:['RJ45 pin 4 (D1)','RJ45 pin 5 (D0)','RJ45 pin 8 (Common)'],
+  devSet:['COM- → Modbus: Add = slave ID (default OFF, must be set) · tbr = 19.2 · tFO = 8E1','CtL- → Fr1 = Modbus (speed reference) · Cd1 = Modbus to run from the Gateway','Set tto (timeout) so the drive stops if the line breaks'],
+  note:'DRIVECOM start: write CMD 6 → 7 → 15 = run · 7 = stop · 128 = fault reset · frequency ×0.1 Hz',
+  regs:{ETA:'Status word (ETA)',F_OUT:'Output frequency (RFR)',I_MOT:'Motor current (LCR)',V_MAIN:'Mains voltage (ULN)',THERM:'Drive thermal state (THD)',F_REF:'Speed reference (LFR)',CMD:'Control word (CMD)'}},
+ s71200:{name:'PLC (Modbus TCP)',term:['PROFINET (LAN) port to the same switch as the Gateway'],
+  devSet:['TIA Portal: place MB_SERVER in OB1 · port 502 · MB_HOLD_REG = DB "MB_HR" (Array of Word)','Holding 0 = first word of that DB · Coil 0 = %Q0.0 · Discrete 0 = %I0.0 · Input register 0 = %IW0','Turn off Optimized block access on the DB used as MB_HOLD_REG'],
+  note:'Everything is defined in your PLC program — this table is an example layout. S7 is big-endian (no word swap)',
+  regs:{COUNT:'Production count',SPEED:'Conveyor speed',RECIPE:'Recipe number',MOTOR:'Motor M1 (%Q0.0)',ESTOP:'E-stop button (%I0.0)',AI0:'Analog AI0 (%IW64)'},units:{'ชิ้น':'pcs'}},
+ fx5u:{name:'PLC (Modbus TCP)',term:['Built-in Ethernet port to the same switch as the Gateway'],
+  devSet:['GX Works3: Module Parameter → Ethernet Port → enable Modbus/TCP (default device assignment)','Defaults: Coil = Y · Discrete = X · Holding = D (D0 = address 0)','Y/X are octal: Y10 = coil 8'],
+  note:'If you change the device assignment in GX Works3, change the addresses to match',
+  regs:{D0:'Counter D0',D2:'Temperature D2-D3 (float)',D10:'Setpoint D10',Y0:'Output Y0',X0:'Input X0'}},
+ tuf2000:{name:'Ultrasonic flow meter',term:['RS485 A / +','RS485 B / −'],
+  devSet:['M46 slave ID · M47 = MODBUS · M62 = 9600, None','M30–M32 select units (this table uses m³)'],
+  note:'float32 low word first (turn on word swap) · totaliser uses 0137-0138 as float (simpler than LONG + fraction)',
+  regs:{FLOW:'Flow rate',VEL:'Flow velocity',POS_TOT:'Forward total',QUALITY:'Signal quality (low byte 0–99)',ERR:'Status / error bits'}},
+ tk4:{name:'PID temperature controller',term:['RS485 B (+) per the side label','RS485 A (−)'],
+  devSet:['PAR4: Adrs slave ID · bPS 96 · Prty nonE · StP 2 · rSWt (response time)','COMW = EnA (allow writes over comms) to set SV from the Gateway'],
+  note:'Careful: Autonics names A/B the opposite way to some brands — swap if there is no reply · PV decimals depend on the sensor type',
+  regs:{PV:'Present value (PV)',DOT:'Decimal point',SV:'Setpoint (SV)'}},
+ ptx:{name:'Pressure transmitter',model:'Pressure transmitter RS485 (generic)',term:['RS485 A (yellow/green, per maker)','RS485 B','Supply 12–30 VDC','0 V'],
+  devSet:['Most default to ID 1 · 9600 8N1','Holding 0 = slave ID · 1 = baud · 2 = unit · 3 = decimals · 4 = measured value (common layout)','Set scale to match the decimals, e.g. 3 places → 0.001'],
+  note:'Register maps vary by manufacturer; this is the layout common on low-cost transmitters',
+  regs:{UNIT:'Unit code',DEC:'Decimal places',P:'Pressure'}}
+};
+/* keep Thai originals for bilingual YAML, then switch the library to English if needed */
+const LIB_TH={};for(const L of LIB){LIB_TH[L.id]={name:L.name,regs:Object.fromEntries(L.regs.map(r=>[r[0],r[1]]))};}
+if(LANG==='en'){for(const L of LIB){const E=LIB_EN[L.id];if(!E)continue;L.name=E.name;if(E.model)L.model=E.model;L.devSet=E.devSet;L.note=E.note;
+ L.term=L.term.map((t,i)=>[t[0],E.term[i]||t[1]]);L.regs=L.regs.map(r=>{const c=r.slice();c[1]=E.regs[r[0]]||r[1];if(E.units&&E.units[c[8]])c[8]=E.units[c[8]];return c;});}
+ Object.assign(CATS,{all:'All',power:'Energy meters',drive:'Inverters',plc:'PLC',water:'Water · pressure',env:'Temp · humidity'});}
+const regName=(libId,id,lang)=>lang==='en'?(LIB_EN[libId]&&LIB_EN[libId].regs[id]):(LIB_TH[libId]&&LIB_TH[libId].regs[id]);
+const devName=(libId,lang)=>lang==='en'?(LIB_EN[libId]&&LIB_EN[libId].name):(LIB_TH[libId]&&LIB_TH[libId].name);
+/* static page text: elements carry Thai in HTML and English in data-en; [data-en-ph] / [data-en-label] for attributes */
+function applyStatic(){document.documentElement.lang=LANG;
+ document.querySelectorAll('[data-lang]').forEach(e=>{if(e.dataset.lang!==LANG)e.remove();});
+ if(LANG!=='en')return;
+ document.querySelectorAll('[data-en]').forEach(e=>e.innerHTML=e.dataset.en);
+ document.querySelectorAll('[data-en-label]').forEach(e=>e.setAttribute('aria-label',e.dataset.enLabel));
+ document.title='CoreDash Connect · Modbus device integration';}
+
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('cdmb.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cdmb.'+k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200);};
+const CATC={power:'#b8892b',drive:'#1f6fb2',plc:'#6a4ea6',water:'#1f8a8a',env:'#2f8a5b'};
+const ICON={bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',therm:'<path d="M14 14V4a2 2 0 00-4 0v10a4 4 0 104 0z"/>',fan:'<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 4-7s2 5-2 7M14 12c4 0 7 1 7 4s-5 2-7-2M12 14c0 4-1 7-4 7s-2-5 2-7M10 12c-4 0-7-1-7-4s5-2 7 2"/>',chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',drop:'<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>',gauge:'<path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-6"/>'};
+const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]||ICON.chip}</svg>`;
+const TYPES=['coil','discrete','input','holding'],DTS=['bool','int16','uint16','int32','uint32','float32'],FCN={coil:'01',discrete:'02',input:'04',holding:'03'};
+const isTh=x=>/[\u0E00-\u0E7F]/.test(x||'');
+const nm=(cur,lb,model,lang)=>lang==='th'?(isTh(cur)?cur:(lb?lb+' · '+model:cur)):(!isTh(cur)?cur:(lb?lb+' · '+model:model||cur));
+const rn=(cur,lb,lang)=>lang==='th'?(isTh(cur)?cur:(lb||cur)):(!isTh(cur)?cur:(lb||cur));
+const words=d=>['int32','uint32','float32'].includes(d)?2:1;
+
+/* ---------- model ---------- */
+function fromLib(L){const tcp=L.proto==='tcp';
+ return {libId:L.id,devId:L.prefix+'-01',name:L.name+' · '+L.model,driver:tcp?'modbus-tcp':'modbus-rtu',path:'/dev/ttyUSB0',host:L.comm.host||'192.168.10.10',port:L.comm.port||502,
+  baudRate:L.comm.baudRate||9600,parity:L.comm.parity||'none',dataBits:L.comm.dataBits||8,stopBits:L.comm.stopBits||1,unitId:L.comm.unitId||1,pollMs:L.comm.pollMs||1000,timeoutMs:L.comm.timeoutMs||800,
+  regs:L.regs.map(r=>({on:true,id:r[0],n:r[1],t:r[2],a:r[3],ref:r[4],d:r[5],sw:!!r[6],scale:r[7],u:r[8]||'',w:!!r[9],min:r[10]??null,max:r[11]??null}))};}
+const S={cat:store.get('cat','all'),sel:store.get('sel','sdm630'),tab:store.get('tab','comm'),draft:store.get('draft.'+LANG,{}),proj:store.get('proj',[]),
+ site:store.get('site',{id:'factory-1',name:T('โรงงาน · ระบบ Modbus','Factory · Modbus system'),port:8080,cors:'https://www.coredashtech.com'})};
+const save=()=>{store.set('cat',S.cat);store.set('sel',S.sel);store.set('tab',S.tab);store.set('draft.'+LANG,S.draft);store.set('proj',S.proj);store.set('site',S.site);};
+const lib=id=>LIB.find(l=>l.id===id);
+const draft=id=>S.draft[id]||(S.draft[id]=fromLib(lib(id)));
+
+/* ---------- YAML ---------- */
+const q=v=>{const s=String(v);return /^[A-Za-z0-9_./:+-]+$/.test(s)&&!/^(true|false|null|yes|no|on|off)$/i.test(s)&&isNaN(+s)?s:JSON.stringify(s);};
+function devYaml(d){const L=lib(d.libId)||{model:''},o=[`  - id: ${q(d.devId)}`,`    name: { th: ${JSON.stringify(nm(d.name,devName(d.libId,'th'),L.model,'th'))}, en: ${JSON.stringify(nm(d.name,devName(d.libId,'en'),L.model,'en'))} }`,`    driver: ${d.driver}`];
+ if(d.driver==='modbus-rtu')o.push(`    path: ${q(d.path)}`,`    baudRate: ${d.baudRate}`,`    parity: ${d.parity}`,`    dataBits: ${d.dataBits}`,`    stopBits: ${d.stopBits}`);
+ else o.push(`    host: ${q(d.host)}`,`    port: ${d.port}`);
+ o.push(`    unitId: ${d.unitId}`,`    pollMs: ${d.pollMs}`,`    timeoutMs: ${d.timeoutMs}`);return o.join('\n');}
+function tagYaml(d){return d.regs.filter(r=>r.on).map(r=>{const p=[`id: ${q(d.devId+'.'+r.id)}`,`device: ${q(d.devId)}`,`type: ${r.t}`,`address: ${r.a}`,`dataType: ${r.d}`];
+ if(r.sw&&words(r.d)===2)p.push('wordSwap: true');if(+r.scale!==1)p.push(`scale: ${+r.scale}`);if(r.u)p.push(`unit: ${q(r.u)}`);
+ if(r.w){p.push('writable: true');if(r.min!=null&&r.min!=='')p.push(`min: ${+r.min}`);if(r.max!=null&&r.max!=='')p.push(`max: ${+r.max}`);}
+ p.push(`name: { th: ${JSON.stringify(rn(r.n,regName(d.libId,r.id,'th'),'th'))}, en: ${JSON.stringify(rn(r.n,regName(d.libId,r.id,'en')||r.id,'en'))} }`);return `  - { ${p.join(', ')} }   # ${FCN[r.t]} · ${r.ref}`;}).join('\n');}
+function fullYaml(list){const s=S.site;return `# CoreDash Nexus Gateway — ${s.name}
+# ${T('สร้างจาก coredashtech.com/modbus','generated by coredashtech.com/modbus')} · ${new Date().toLocaleString(LOC)}
+# ${T('ตรวจตำแหน่งรีจิสเตอร์กับคู่มือของรุ่น/เฟิร์มแวร์ที่ใช้จริงก่อนเปิดใช้งาน','check register addresses against the manual for your actual model/firmware before going live')}
+site:
+  id: ${q(s.id)}
+  name: { th: ${JSON.stringify(s.name)}, en: ${JSON.stringify(s.name)} }
+  timezone: Asia/Bangkok
+
+server:
+  port: ${+s.port||8080}
+  cors: ${JSON.stringify(s.cors||'*')}
+  commandTtlSec: 30
+
+historian:
+  dir: ./data/history
+  sampleSec: 5
+  memoryPoints: 720
+
+audit:
+  file: ./data/audit.jsonl
+
+devices:
+${list.map(devYaml).join('\n\n')||'  []'}
+
+tags:
+${list.map(tagYaml).filter(Boolean).join('\n\n')||'  []'}
+
+api:
+  rateLimitPerMin: 600
+  keys:
+    - { id: modbus-web, name: "${T('หน้า CoreDash Connect','CoreDash Connect page')}", keyEnv: API_KEY_MODBUS, role: viewer, scopes: [read:latest, read:history, read:status, read:alarms] }
+`;}
+const hl=y=>esc(y).replace(/^(\s*#.*)$/gm,'<span class="c">$1</span>').replace(/^(\s*-?\s*)([a-zA-Z]+):/gm,'$1<span class="k">$2</span>:').replace(/(&quot;[^&]*?&quot;)/g,'<span class="s">$1</span>');
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/yaml'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+const copy=t=>navigator.clipboard.writeText(t).then(()=>toast(T('คัดลอกแล้ว','Copied')),()=>toast(T('คัดลอกไม่ได้ ให้ลากเลือกข้อความแทน','Copy failed, select the text instead')));
+
+/* ---------- devices page ---------- */
+function renderFilters(){$('filters').innerHTML=Object.entries(CATS).map(([k,v])=>`<button role="tab" aria-selected="${S.cat===k}" class="${S.cat===k?'on':''}" data-c="${k}">${v} <span style="opacity:.6">${k==='all'?LIB.length:LIB.filter(l=>l.cat===k).length}</span></button>`).join('');
+ $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.cat=b.dataset.c;save();renderStrip();renderFilters();});}
+function renderStrip(){const list=LIB.filter(l=>S.cat==='all'||l.cat===S.cat);
+ $('strip').innerHTML=list.map(l=>{const n=S.proj.filter(p=>p.libId===l.id).length;return `<button class="dc ${l.id===S.sel?'on':''}" role="option" aria-selected="${l.id===S.sel}" data-id="${l.id}">
+  <span class="di" style="background:${CATC[l.cat]}">${svgI(l.icon)}</span><b>${esc(l.name)}</b><small>${esc(l.model)}</small>
+  <span class="tg"><span class="tag ${l.proto}">${l.proto==='tcp'?'Modbus TCP':'Modbus RTU'}</span><span class="tag">${l.regs.length} ${T('ค่า','values')}</span>${n?`<span class="tag in">${T('ในโครงการ','in project')} ×${n}</span>`:''}</span></button>`;}).join('');
+ $('strip').querySelectorAll('.dc').forEach(b=>b.onclick=()=>{S.sel=b.dataset.id;save();renderStrip();renderDetail();});
+ const on=$('strip').querySelector('.dc.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});}
+$('sl').onclick=()=>$('strip').scrollBy({left:-460,behavior:'smooth'});$('sr').onclick=()=>$('strip').scrollBy({left:460,behavior:'smooth'});
+$('strip').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const list=LIB.filter(l=>S.cat==='all'||l.cat===S.cat),i=list.findIndex(l=>l.id===S.sel);
+ const n=list[(i+(e.key==='ArrowRight'?1:-1)+list.length)%list.length];S.sel=n.id;save();renderStrip();renderDetail();$('strip').querySelector('.dc.on').focus();e.preventDefault();});
+
+const TABS=[['comm',T('การสื่อสาร','Comms')],['regs',T('รีจิสเตอร์','Registers')],['wire',T('ต่อสาย','Wiring')],['file',T('ไฟล์ตั้งค่า','Config file')]];
+function renderDetail(){const L=lib(S.sel),d=draft(S.sel);
+ const head=`<div class="dhead"><span class="di" style="background:${CATC[L.cat]}">${svgI(L.icon)}</span><div style="flex:1;min-width:220px"><h2>${esc(L.name)}</h2><div class="sub" style="margin:0">${esc(L.model)} · <span class="tag ${L.proto}">${L.proto==='tcp'?'Modbus TCP':'Modbus RTU'}</span></div></div>
+  <div class="row"><button class="btn" id="dReset">${T('คืนค่าตัวอย่าง','Reset to example')}</button><button class="btn gold" id="dAdd">${T('+ เพิ่มเข้าโครงการ','+ Add to project')}</button></div></div>
+  <div class="seg" role="tablist">${TABS.map(([k,v],i)=>`<button role="tab" aria-selected="${S.tab===k}" class="${S.tab===k?'on':''}" data-t="${k}"><em>${i+1}</em>${v}</button>`).join('')}</div><div id="tabBody"></div>`;
+ $('detail').innerHTML=head;
+ $('detail').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;save();renderDetail();});
+ $('dReset').onclick=()=>{S.draft[S.sel]=fromLib(L);save();renderDetail();toast(T('คืนค่าตัวอย่างแล้ว','Reset to example'));};
+ $('dAdd').onclick=()=>{addToProject(d);};
+ ({comm:tabComm,regs:tabRegs,wire:tabWire,file:tabFile})[S.tab](L,d);}
+
+function field(lbl,key,d,type='text',opts){const v=d[key];if(opts)return `<label class="field">${lbl}<select data-k="${key}">${opts.map(o=>`<option value="${o[0]}" ${String(o[0])===String(v)?'selected':''}>${o[1]}</option>`).join('')}</select></label>`;
+ return `<label class="field">${lbl}<input data-k="${key}" type="${type}" value="${esc(v)}"></label>`;}
+function bindFields(root,d,after){root.querySelectorAll('[data-k]').forEach(el=>el.onchange=()=>{const k=el.dataset.k;d[k]=el.type==='number'?+el.value:el.value;save();after&&after();});}
+function tabComm(L,d){const rtu=d.driver==='modbus-rtu';
+ $('tabBody').innerHTML=`<div class="g2"><div><h3>${T('ตั้งที่ Gateway','Gateway side')}</h3><div class="sub">${T('ค่าที่จะเขียนลงไฟล์ตั้งค่า','Values written to the config file')}</div><div class="form">
+  ${field(T('รหัสอุปกรณ์ (Tag นำหน้า)','Device ID (tag prefix)'),'devId',d)}${field(T('ชื่อที่แสดง','Display name'),'name',d)}
+  ${field(T('การเชื่อมต่อ','Connection'),'driver',d,'',[['modbus-rtu','RTU · RS-485'],['modbus-tcp','TCP · LAN']])}
+  ${rtu?field(T('พอร์ตอนุกรม (/dev/ttyUSB0 · COM3)','Serial port (/dev/ttyUSB0 · COM3)'),'path',d)+field(T('ความเร็ว (baud)','Baud rate'),'baudRate',d,'',[[2400,2400],[4800,4800],[9600,9600],[19200,19200],[38400,38400],[57600,57600],[115200,115200]])+field(T('พาริตี','Parity'),'parity',d,'',[['none','None'],['even','Even'],['odd','Odd']])+field('Data bits','dataBits',d,'',[[8,8],[7,7]])+field('Stop bits','stopBits',d,'',[[1,1],[2,2]])
+   :field(T('IP อุปกรณ์','Device IP'),'host',d)+field(T('พอร์ต TCP','TCP port'),'port',d,'number')}
+  ${field(T('เลขสเลฟ / Unit ID','Slave / Unit ID'),'unitId',d,'number')}${field(T('รอบอ่าน (ms)','Poll interval (ms)'),'pollMs',d,'number')}${field(T('รอคำตอบ (ms)','Timeout (ms)'),'timeoutMs',d,'number')}</div></div>
+  <div><h3>${T('ตั้งที่ตัวอุปกรณ์','Device side')}</h3><div class="sub">${T('ทำก่อนต่อเข้าสายรวม ค่าต้องตรงกับฝั่ง Gateway','Do this before joining the shared bus; values must match the Gateway')}</div><ol class="steps">${L.devSet.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>
+  <p class="note" style="margin-top:12px">${esc(L.note)}</p></div></div>`;
+ bindFields($('tabBody'),d,()=>renderDetail());}
+function tabRegs(L,d){const on=d.regs.filter(r=>r.on).length;
+ $('tabBody').innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><div class="sub" style="margin:0">${T('ติ๊กเลือกค่าที่จะอ่าน','Tick the values to read')} ${on}/${d.regs.length}${T(' · ตำแหน่งนับจาก 0 (ตามที่ส่งจริงในสาย) · คอลัมน์ “ในคู่มือ” ไว้เทียบกับเอกสาร',' · addresses count from 0 (as sent on the wire) · the “Manual” column is for checking against the documentation')}</div><button class="btn sm" id="rAdd">${T('+ เพิ่มรีจิสเตอร์','+ Add register')}</button></div>
+ <div class="scroll"><table class="rt"><thead><tr>${T('<th>ใช้</th><th>Tag</th><th>ชื่อ</th><th>ชนิด (ฟังก์ชัน)</th><th class="n">ตำแหน่ง</th><th>ในคู่มือ</th><th>ข้อมูล</th><th>สลับคำ</th><th class="n">ตัวคูณ</th><th>หน่วย</th><th>เขียนได้</th>','<th>Use</th><th>Tag</th><th>Name</th><th>Type (function)</th><th class="n">Address</th><th>Manual</th><th>Data</th><th>Swap</th><th class="n">Scale</th><th>Unit</th><th>Write</th>')}<th></th></tr></thead><tbody>
+ ${d.regs.map((r,i)=>`<tr class="${r.on?'':'off'}" data-i="${i}"><td><input type="checkbox" data-f="on" ${r.on?'checked':''} aria-label="${T('ใช้','Use')} ${esc(r.id)}"></td>
+  <td><input data-f="id" value="${esc(r.id)}" style="min-width:90px"></td><td><input data-f="n" value="${esc(r.n)}" style="min-width:150px"></td>
+  <td><select data-f="t">${TYPES.map(t=>`<option value="${t}" ${t===r.t?'selected':''}>${t} (${FCN[t]})</option>`).join('')}</select></td>
+  <td class="n"><input data-f="a" type="number" min="0" max="65535" value="${r.a}" style="width:84px;text-align:right"></td><td><input data-f="ref" value="${esc(r.ref)}" style="width:80px"></td>
+  <td><select data-f="d">${DTS.map(t=>`<option ${t===r.d?'selected':''}>${t}</option>`).join('')}</select></td>
+  <td style="text-align:center"><input type="checkbox" data-f="sw" ${r.sw?'checked':''} ${words(r.d)<2?'disabled':''}></td>
+  <td class="n"><input data-f="scale" type="number" step="any" value="${r.scale}" style="width:76px;text-align:right"></td><td><input data-f="u" value="${esc(r.u)}" style="width:66px"></td>
+  <td style="text-align:center"><input type="checkbox" data-f="w" ${r.w?'checked':''} ${['coil','holding'].includes(r.t)?'':'disabled'}></td><td><button class="btn sm danger" data-del="${i}" aria-label="${T('ลบ','Delete')}">✕</button></td></tr>`).join('')}</tbody></table></div>
+ <p class="note" style="margin-top:10px">${T('ค่า “เขียนได้” จะสั่งงานจริงผ่าน Gateway (ต้องยืนยันทุกครั้ง) เปิดเฉพาะที่จำเป็น · ขนาด 32 บิต (int32/uint32/float32) ใช้ 2 ตำแหน่งติดกัน','“Write” values really command the device through the Gateway (confirmed every time) — enable only what you need · 32-bit types (int32/uint32/float32) use 2 consecutive addresses')}</p>`;
+ $('tabBody').querySelectorAll('tr[data-i]').forEach(tr=>{const r=d.regs[+tr.dataset.i];tr.querySelectorAll('[data-f]').forEach(el=>el.onchange=()=>{const f=el.dataset.f;
+  r[f]=el.type==='checkbox'?el.checked:['a','scale'].includes(f)?+el.value:el.value;if(f==='t'&&!['coil','holding'].includes(r.t))r.w=false;if(f==='t'&&['coil','discrete'].includes(r.t))r.d='bool';save();if(['on','t','d'].includes(f))tabRegs(L,d);});});
+ $('tabBody').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{d.regs.splice(+b.dataset.del,1);save();tabRegs(L,d);});
+ $('rAdd').onclick=()=>{d.regs.push({on:true,id:'NEW'+(d.regs.length+1),n:T('ค่าใหม่','New value'),t:'holding',a:0,ref:'',d:'uint16',sw:false,scale:1,u:'',w:false,min:null,max:null});save();tabRegs(L,d);};}
+function wireSvg(L,d){const rtu=d.driver==='modbus-rtu';
+ if(!rtu)return `<svg class="diag" viewBox="0 0 760 200" role="img" aria-label="LAN wiring"><g font-family="Sarabun" font-size="13">
+  <rect x="20" y="60" width="170" height="80" rx="12" fill="#13233f"/><text x="105" y="94" text-anchor="middle" fill="#e7cf93" font-weight="700">CoreDash Gateway</text><text x="105" y="116" text-anchor="middle" fill="#c8d2e6">192.168.10.5</text>
+  <rect x="300" y="72" width="150" height="56" rx="10" fill="#efeaf7" stroke="#6a4ea6"/><text x="375" y="105" text-anchor="middle" font-weight="700" fill="#13233f">${T('สวิตช์ LAN (วง OT)','LAN switch (OT)')}</text>
+  <rect x="560" y="52" width="180" height="96" rx="12" fill="#fff" stroke="#b8892b"/><text x="650" y="84" text-anchor="middle" font-weight="700" fill="#13233f">${esc(L.model.split('·')[0])}</text><text x="650" y="106" text-anchor="middle" fill="#6b7385">${esc(d.host)} : ${d.port}</text><text x="650" y="126" text-anchor="middle" fill="#6b7385">Unit ID ${d.unitId}</text>
+  <path d="M190,100 H300 M450,100 H560" stroke="#6a4ea6" stroke-width="4"/><text x="245" y="90" text-anchor="middle" fill="#6a4ea6">LAN</text><text x="505" y="90" text-anchor="middle" fill="#6a4ea6">LAN</text></g></svg>`;
+ const t=L.term.slice(0,3);
+ return `<svg class="diag" viewBox="0 0 760 240" role="img" aria-label="RS-485 wiring to ${esc(L.model)}"><g font-family="Sarabun" font-size="13">
+  <rect x="20" y="40" width="190" height="160" rx="12" fill="#13233f"/><text x="115" y="70" text-anchor="middle" fill="#e7cf93" font-weight="700">USB-RS485</text><text x="115" y="90" text-anchor="middle" fill="#c8d2e6">${esc(d.path)} · ${d.baudRate} ${d.parity[0].toUpperCase()}${d.dataBits}${d.stopBits}</text>
+  ${['A (+)','B (−)','GND'].map((x,i)=>`<rect x="150" y="${112+i*28}" width="56" height="22" rx="4" fill="#24395f"/><text x="178" y="${128+i*28}" text-anchor="middle" fill="#fff" font-weight="700">${x}</text>`).join('')}
+  <rect x="520" y="40" width="220" height="160" rx="12" fill="#fff" stroke="#b8892b"/><text x="630" y="70" text-anchor="middle" fill="#13233f" font-weight="700">${esc(L.model.split('/')[0].slice(0,26))}</text><text x="630" y="90" text-anchor="middle" fill="#6b7385">${T('เลขสเลฟ','Slave ID')} ${d.unitId}</text>
+  ${t.map((x,i)=>`<rect x="524" y="${112+i*28}" width="${Math.max(56,x[0].length*9+16)}" height="22" rx="4" fill="#f1ece0"/><text x="532" y="${128+i*28}" fill="#13233f" font-weight="700">${esc(x[0])}</text><text x="${540+Math.max(56,x[0].length*9+16)}" y="${128+i*28}" fill="#6b7385" font-size="12">${esc(x[1])}</text>`).join('')}
+  <path d="M206,123 H524" stroke="#c0392b" stroke-width="3"/><path d="M206,151 H524" stroke="#1f6fb2" stroke-width="3"/>${t.length>2?'<path d="M206,179 H524" stroke="#6b7385" stroke-width="2" stroke-dasharray="6 4"/>':''}
+  <rect x="226" y="118" width="12" height="38" rx="3" fill="#b8892b"/><text x="232" y="112" text-anchor="middle" fill="#b8892b" font-weight="700" font-size="12">120Ω</text>
+  <rect x="490" y="118" width="12" height="38" rx="3" fill="#b8892b"/><text x="496" y="112" text-anchor="middle" fill="#b8892b" font-weight="700" font-size="12">120Ω</text>
+  <text x="365" y="226" text-anchor="middle" fill="#6b7385">${T('ถ้ามีหลายเครื่อง: ลากสายต่อไปเครื่องถัดไป ย้าย 120Ω ไปไว้ที่เครื่องสุดท้าย','With several devices: continue the cable to the next one and move the 120Ω to the last device')}</text></g></svg>`;}
+function tabWire(L,d){const rtu=d.driver==='modbus-rtu';
+ $('tabBody').innerHTML=wireSvg(L,d)+`<div class="g2" style="margin-top:14px"><div>${LANG==='en'?`<h3>Wiring steps</h3><ol class="steps">${rtu?`
+  <li><span><b>Power off</b> the device and panel before wiring</span></li>
+  <li><span>Connect <b>converter A → ${esc(L.term[0][0])}</b> and <b>B → ${esc(L.term[1][0])}</b> on the device (same twisted pair)</span></li>
+  <li><span>Connect <b>converter GND → ${esc((L.term.find(t=>/GND|0V|Common/i.test(t[0]+t[1]))||['Common terminal'])[0])}</b> if the device has one</span></li>
+  <li><span>Fit <b>120 Ω</b> across A–B at both ends of the cable (or switch on the built-in terminator)</span></li>
+  <li><span>Ground the shield at the Gateway end <b>only</b></span></li>
+  <li><span>Power on, open <a href="#live">Live test</a>, set ${d.baudRate} ${d.parity} ${d.dataBits}/${d.stopBits} slave ${d.unitId} and press “Read all values of selected device”</span></li>
+  <li><span>No reply: swap A/B and retry (some brands name them the other way)</span></li>`:`
+  <li><span>Connect the device LAN cable to the same switch/subnet as the Gateway</span></li>
+  <li><span>Set a static IP ${esc(d.host)} / 255.255.255.0 on the device (or in the PLC program)</span></li>
+  <li><span>Enable the Modbus TCP server on the device as shown in the “Comms” tab</span></li>
+  <li><span>On the Gateway: <code>ping ${esc(d.host)}</code> must reply</span></li>
+  <li><span>Install the config file, then check values in <a href="#live">Live test → via Gateway</a></span></li>`}</ol></div>
+  <div><h3>Terminals on this model</h3><table><tbody>${L.term.map(t=>`<tr><td><b>${esc(t[0])}</b></td><td>${esc(t[1])}</td></tr>`).join('')}</tbody></table>
+  `:`<h3>ขั้นตอนต่อสาย</h3><ol class="steps">${rtu?`
+  <li><span><b>ปิดไฟ</b> อุปกรณ์และตู้ก่อนต่อสาย</span></li>
+  <li><span>ต่อ <b>A ของตัวแปลง → ${esc(L.term[0][0])}</b> และ <b>B → ${esc(L.term[1][0])}</b> ของอุปกรณ์ (ใช้คู่สายบิดเกลียวคู่เดียวกัน)</span></li>
+  <li><span>ต่อ <b>GND ของตัวแปลง → ${esc((L.term.find(t=>/GND|0V|Common/i.test(t[0]+t[1]))||['ขั้ว Common'])[0])}</b> ถ้าอุปกรณ์มีขั้วนี้</span></li>
+  <li><span>ใส่ <b>120 Ω</b> คร่อม A–B ที่ปลายสายสองด้าน (หรือเปิดสวิตช์ terminator ในตัว)</span></li>
+  <li><span>ชีลด์ต่อกราวด์ที่ฝั่ง Gateway <b>ด้านเดียว</b></span></li>
+  <li><span>เปิดไฟ ไปหน้า <a href="#live">ทดสอบสด</a> ตั้ง ${d.baudRate} ${d.parity} ${d.dataBits}/${d.stopBits} เลขสเลฟ ${d.unitId} แล้วกด “อ่านทุกค่าของอุปกรณ์ที่เลือก”</span></li>
+  <li><span>ไม่ตอบ: สลับสาย A/B แล้วลองใหม่ (ชื่อขั้วบางยี่ห้อกลับกัน)</span></li>`:`
+  <li><span>ต่อสาย LAN จากอุปกรณ์เข้าสวิตช์วงเดียวกับ Gateway</span></li>
+  <li><span>ตั้ง IP คงที่ ${esc(d.host)} / 255.255.255.0 ที่ตัวอุปกรณ์ (หรือในโปรแกรม PLC)</span></li>
+  <li><span>เปิดฟังก์ชัน Modbus TCP server ที่อุปกรณ์ตามแท็บ “การสื่อสาร”</span></li>
+  <li><span>ที่เครื่อง Gateway: <code>ping ${esc(d.host)}</code> ต้องตอบ</span></li>
+  <li><span>ติดตั้งไฟล์ตั้งค่าแล้วดูค่าที่หน้า <a href="#live">ทดสอบสด → ผ่าน Gateway</a></span></li>`}</ol></div>
+  <div><h3>ขั้วต่อของรุ่นนี้</h3><table><tbody>${L.term.map(t=>`<tr><td><b>${esc(t[0])}</b></td><td>${esc(t[1])}</td></tr>`).join('')}</tbody></table>
+  `}<p class="note" style="margin-top:12px">${T('ดูรายละเอียดการเดินสายหลายเครื่อง ระยะสาย และการลงกราวด์ใน','Multi-device cabling, cable length and grounding are covered in')} <a href="#guide">${T('คู่มือต่อพ่วง ข้อ 3','Wiring guide, section 3')}</a></p></div></div>`;}
+function tabFile(L,d){const y=`devices:\n${devYaml(d)}\n\ntags:\n${tagYaml(d)}\n`;
+ $('tabBody').innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><div class="sub" style="margin:0">${T('ส่วนของอุปกรณ์นี้ในไฟล์ตั้งค่า Gateway · ถ้ามีหลายเครื่อง แนะนำใช้หน้า “โครงการ” สร้างไฟล์ทั้งชุด','This device\'s part of the Gateway config · for several devices use the “Project” page to build the whole file')}</div><div class="row"><button class="btn sm" id="fCopy">${T('คัดลอก','Copy')}</button><button class="btn sm gold" id="fDl">${T('ดาวน์โหลด','Download')}</button></div></div><pre>${hl(y)}</pre>`;
+ $('fCopy').onclick=()=>copy(y);$('fDl').onclick=()=>download(d.devId.toLowerCase()+'.yaml',y);}
+
+/* ---------- project ---------- */
+function uniqueId(prefix){let n=1,id;do{id=prefix+'-'+String(n).padStart(2,'0');n++;}while(S.proj.some(p=>p.devId===id));return id;}
+function addToProject(d,quiet){const L=lib(d.libId),c=JSON.parse(JSON.stringify(d));c.key=Date.now()+Math.random();
+ if(S.proj.some(p=>p.devId===c.devId))c.devId=uniqueId(L.prefix);
+ if(c.driver==='modbus-rtu'){const same=S.proj.filter(p=>p.driver==='modbus-rtu'&&p.path===c.path);if(same.some(p=>p.unitId===c.unitId))c.unitId=Math.max(...same.map(p=>+p.unitId))+1;}
+ else{const same=S.proj.filter(p=>p.driver==='modbus-tcp'&&p.host===c.host&&p.port===c.port);if(same.length){const parts=c.host.split('.');parts[3]=String(Math.min(254,+parts[3]+S.proj.filter(p=>p.driver==='modbus-tcp').length));c.host=parts.join('.');}}
+ S.proj.push(c);save();renderNav();renderStrip();if(!quiet)toast(T(`เพิ่ม ${c.devId} เข้าโครงการแล้ว`,`${c.devId} added to project`));}
+const charT=(d)=>11/(+d.baudRate||9600);
+function cycleMs(list){/* estimate per RTU bus: blocks per device */let t=0;for(const d of list){const by={};for(const r of d.regs.filter(r=>r.on))(by[r.t]=by[r.t]||[]).push(r);
+ for(const k in by){const rs=by[k].sort((a,b)=>a.a-b.a);let blocks=[];for(const r of rs){const e=r.a+words(r.d),l=blocks[blocks.length-1];if(l&&r.a-l.e<=10&&e-l.s<=120)l.e=Math.max(l.e,e);else blocks.push({s:r.a,e});}
+  for(const b of blocks){const n=b.e-b.s,bytes=8+5+(k==='coil'||k==='discrete'?Math.ceil(n/8):2*n);t+=bytes*charT(d)*1000+20;}}}return t;}
+function buses(){const m=new Map();for(const d of S.proj){const k=d.driver==='modbus-rtu'?'RTU '+d.path:'TCP';if(!m.has(k))m.set(k,[]);m.get(k).push(d);}return m;}
+function issues(){const out=[],ids=new Set(),tag=new Set();
+ for(const d of S.proj){if(ids.has(d.devId))out.push(['bad',T(`รหัสอุปกรณ์ซ้ำ: ${d.devId}`,`Duplicate device ID: ${d.devId}`)]);ids.add(d.devId);
+  if(!(d.unitId>=1&&d.unitId<=247)&&d.driver==='modbus-rtu')out.push(['bad',T(`${d.devId}: เลขสเลฟต้องอยู่ 1–247`,`${d.devId}: slave ID must be 1–247`)]);
+  for(const r of d.regs.filter(r=>r.on)){const id=d.devId+'.'+r.id;if(tag.has(id))out.push(['bad',T(`Tag ซ้ำ: ${id}`,`Duplicate tag: ${id}`)]);tag.add(id);if(r.a<0||r.a>65535)out.push(['bad',T(`${id}: ตำแหน่งต้องอยู่ 0–65535`,`${id}: address must be 0–65535`)]);}
+  if(!d.regs.some(r=>r.on))out.push(['warn',T(`${d.devId}: ยังไม่ได้เลือกค่าที่จะอ่าน`,`${d.devId}: no values selected`)]);}
+ for(const [k,list] of buses()){if(k==='TCP'){const seen=new Map();for(const d of list){const key=d.host+':'+d.port+'#'+d.unitId;if(seen.has(key))out.push(['bad',T(`${d.devId} กับ ${seen.get(key)}: IP/พอร์ต/Unit ID ซ้ำกัน`,`${d.devId} and ${seen.get(key)}: same IP/port/Unit ID`)]);seen.set(key,d.devId);}continue;}
+  const u=new Map();for(const d of list){if(u.has(d.unitId))out.push(['bad',T(`${k}: เลขสเลฟ ${d.unitId} ซ้ำ (${u.get(d.unitId)} กับ ${d.devId}) อุปกรณ์จะตอบชนกัน`,`${k}: slave ID ${d.unitId} used twice (${u.get(d.unitId)} and ${d.devId}) — replies will collide`)]);u.set(d.unitId,d.devId);}
+  const sig=d=>`${d.baudRate} ${d.parity} ${d.dataBits}/${d.stopBits}`,f=sig(list[0]);
+  if(list.some(d=>sig(d)!==f))out.push(['bad',T(`${k}: ตั้งค่าการสื่อสารไม่เหมือนกัน (${[...new Set(list.map(sig))].join(' · ')}) — ทุกเครื่องบนสายเดียวกันต้องตรงกัน หรือแยกพอร์ต`,`${k}: serial settings differ (${[...new Set(list.map(sig))].join(' · ')}) — every device on one bus must match, or use separate ports`)]);
+  if(list.length>20)out.push(['warn',T(`${k}: ${list.length} เครื่องบนสายเดียว รอบการอ่านจะช้า`,`${k}: ${list.length} devices on one bus — polling will be slow`)]);
+  const cy=cycleMs(list),minPoll=Math.min(...list.map(d=>+d.pollMs));if(cy>minPoll)out.push(['warn',T(`${k}: อ่านครบรอบใช้ ~${Math.round(cy)} ms มากกว่ารอบที่ตั้ง (${minPoll} ms) เพิ่ม pollMs / ความเร็ว หรือแยกสาย`,`${k}: a full cycle takes ~${Math.round(cy)} ms, longer than the poll interval (${minPoll} ms) — raise pollMs or baud, or split the bus`)]);}
+ return out;}
+function busDiagram(k,list){const rtu=k!=='TCP',w=Math.max(760,220+list.length*150),H=170;
+ const nodes=list.map((d,i)=>{const x=220+i*150,L=lib(d.libId)||{cat:'plc',icon:'chip'};return `<g><rect x="${x}" y="22" width="132" height="66" rx="10" fill="#fff" stroke="${CATC[L.cat]}"/><text x="${x+66}" y="46" text-anchor="middle" font-weight="700" fill="#13233f">${esc(d.devId)}</text><text x="${x+66}" y="64" text-anchor="middle" fill="#6b7385" font-size="12">${rtu?'ID '+d.unitId:esc(d.host)}</text><text x="${x+66}" y="80" text-anchor="middle" fill="#6b7385" font-size="11">${esc((L.model||'').slice(0,22))}</text><path d="M${x+66},88 V${rtu?118:122}" stroke="#13233f" stroke-width="1.6"/></g>`;}).join('');
+ const end=220+(list.length-1)*150+66;
+ return `<h3 style="margin:10px 0 6px">${rtu?T('สาย RS-485 · ','RS-485 bus · ')+esc(k.slice(4))+' · '+list[0].baudRate+' '+list[0].parity:T('เครือข่าย Modbus TCP','Modbus TCP network')} <span class="pill ${rtu?'ok':'off'}">${list.length} ${T('เครื่อง','devices')}</span></h3>
+ <div class="scroll"><svg class="diag" viewBox="0 0 ${w} ${H}" width="${w}" height="${H}" style="width:${w}px;max-width:none" role="img" aria-label="${T('ผังสาย','Bus diagram')} ${esc(k)}"><g font-family="Sarabun" font-size="13">
+ <rect x="16" y="30" width="160" height="96" rx="12" fill="#13233f"/><text x="96" y="66" text-anchor="middle" fill="#e7cf93" font-weight="700">Gateway</text><text x="96" y="88" text-anchor="middle" fill="#c8d2e6">${rtu?'USB-RS485':'LAN'}</text>
+ ${rtu?`<path d="M176,118 H${end}" stroke="#1f6fb2" stroke-width="4"/><rect x="184" y="104" width="10" height="28" rx="2" fill="#b8892b"/><rect x="${end+6}" y="104" width="10" height="28" rx="2" fill="#b8892b"/><text x="${end+11}" y="150" text-anchor="middle" fill="#b8892b" font-weight="700" font-size="12">120Ω</text><text x="189" y="150" text-anchor="middle" fill="#b8892b" font-weight="700" font-size="12">120Ω</text>`
+  :`<rect x="${(176+end)/2-60}" y="130" width="120" height="30" rx="8" fill="#efeaf7" stroke="#6a4ea6"/><text x="${(176+end)/2}" y="150" text-anchor="middle" fill="#13233f" font-weight="700">${T('สวิตช์','Switch')}</text><path d="M176,122 H${end}" stroke="#6a4ea6" stroke-width="3"/>`}
+ ${nodes}</g></svg></div>`;}
+function renderProject(){const P=S.proj,tags=P.reduce((s,d)=>s+d.regs.filter(r=>r.on).length,0),B=buses(),iss=issues();
+ const cyc=[...B].filter(([k])=>k!=='TCP').map(([k,l])=>cycleMs(l));
+ $('pstats').innerHTML=[[T('อุปกรณ์','Devices'),P.length],[T('ค่า (Tag)','Values (tags)'),tags],[T('สาย RS-485','RS-485 buses'),[...B.keys()].filter(k=>k!=='TCP').length],[T('อุปกรณ์ TCP','TCP devices'),(B.get('TCP')||[]).length],[T('รอบอ่านสายที่ช้าสุด','Slowest bus cycle'),cyc.length?Math.round(Math.max(...cyc))+' ms':'—']].map(s=>`<div class="stat"><span>${s[0]}</span><b>${s[1]}</b></div>`).join('');
+ $('issues').innerHTML=!P.length?'<div class="note">'+T('ยังไม่มีอุปกรณ์ ไปที่ “อุปกรณ์ตัวอย่าง” แล้วกด “+ เพิ่มเข้าโครงการ” หรือกด “เพิ่มตัวอย่างทั้ง 10 รุ่น” ด้านล่างเพื่อลองดู','No devices yet. Open “Example devices” and press “+ Add to project”, or press “Add all 10 examples” below to try it out')+'</div>'
+  :iss.length?iss.map(i=>`<div class="${i[0]==='bad'?'warnbox':'note'}">${i[0]==='bad'?'✕':'!'} ${esc(i[1])}</div>`).join(''):'<div class="okbox">✓ '+T('ตรวจแล้วไม่พบปัญหา: เลขสเลฟไม่ซ้ำ ค่าการสื่อสารในแต่ละสายตรงกัน รอบการอ่านทัน','No problems found: slave IDs are unique, serial settings match on each bus, polling keeps up')+'</div>';
+ $('busd').innerHTML=P.length?[...B].map(([k,l])=>busDiagram(k,l)).join(''):'<div class="sub">'+T('ยังไม่มีอุปกรณ์','No devices yet')+'</div>';
+ $('ptable').innerHTML=`<thead><tr>${T('<th>#</th><th>รหัส</th><th>รุ่น</th><th>เชื่อมต่อ</th><th>พอร์ต / IP</th><th class="n">เลขสเลฟ</th><th>ความเร็ว</th><th class="n">ค่า</th>','<th>#</th><th>ID</th><th>Model</th><th>Link</th><th>Port / IP</th><th class="n">Slave</th><th>Baud</th><th class="n">Values</th>')}<th></th></tr></thead><tbody>${P.map((d,i)=>{const L=lib(d.libId)||{model:''},rtu=d.driver==='modbus-rtu';return `<tr data-i="${i}"><td>${i+1}</td>
+  <td><input data-k="devId" value="${esc(d.devId)}" style="width:96px"></td><td>${esc(L.model)}</td><td><span class="tag ${rtu?'rtu':'tcp'}">${rtu?'RTU':'TCP'}</span></td>
+  <td><input data-k="${rtu?'path':'host'}" value="${esc(rtu?d.path:d.host)}" style="width:140px"></td><td class="n"><input data-k="unitId" type="number" value="${d.unitId}" style="width:64px;text-align:right"></td>
+  <td>${rtu?`<select data-k="baudRate">${[2400,4800,9600,19200,38400,57600,115200].map(b=>`<option ${+b===+d.baudRate?'selected':''}>${b}</option>`).join('')}</select>`:'—'}</td>
+  <td class="n">${d.regs.filter(r=>r.on).length}</td><td class="row" style="flex-wrap:nowrap"><button class="btn sm" data-up="${i}" aria-label="${T('ขึ้น','Up')}">↑</button><button class="btn sm" data-dn="${i}" aria-label="${T('ลง','Down')}">↓</button><button class="btn sm danger" data-rm="${i}" aria-label="${T('ลบ','Delete')}">✕</button></td></tr>`;}).join('')}</tbody>`;
+ $('ptable').querySelectorAll('tr[data-i]').forEach(tr=>{const d=P[+tr.dataset.i];tr.querySelectorAll('[data-k]').forEach(el=>el.onchange=()=>{d[el.dataset.k]=el.type==='number'||el.dataset.k==='baudRate'?+el.value:el.value;save();renderProject();renderNav();});});
+ $('ptable').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{P.splice(+b.dataset.rm,1);save();renderProject();renderNav();renderStrip();});
+ $('ptable').querySelectorAll('[data-up],[data-dn]').forEach(b=>b.onclick=()=>{const i=+(b.dataset.up??b.dataset.dn),j=i+(b.dataset.up!=null?-1:1);if(j<0||j>=P.length)return;[P[i],P[j]]=[P[j],P[i]];save();renderProject();});
+ $('siteId').value=S.site.id;$('siteName').value=S.site.name;$('gwPort').value=S.site.port;$('cors').value=S.site.cors;
+ const y=fullYaml(P);$('yamlAll').innerHTML=hl(y);$('fname').textContent='coredash-modbus.yaml';}
+['siteId','siteName','gwPort','cors'].forEach((id,i)=>$(id).onchange=()=>{S.site[['id','name','port','cors'][i]]=$(id).value;save();renderProject();});
+$('copyAll').onclick=()=>copy(fullYaml(S.proj));$('dlAll').onclick=()=>{if(issues().some(i=>i[0]==='bad')&&!confirm(T('ยังมีปัญหาที่ต้องแก้ (สีแดง) ดาวน์โหลดต่อหรือไม่?','There are problems to fix (red). Download anyway?')))return;download('coredash-modbus.yaml',fullYaml(S.proj));};
+$('addAll').onclick=()=>{let tcpN=0;for(const L of LIB){const d=fromLib(L);if(L.proto==='rtu'){d.path=['power'].includes(L.cat)?'/dev/ttyUSB0':L.cat==='drive'?'/dev/ttyUSB1':'/dev/ttyUSB2';}addToProject(d,true);}
+ /* align serial settings per port for the demo */for(const [k,l] of buses())if(k!=='TCP'){const f=l[0];l.forEach((d,i)=>{d.baudRate=f.baudRate;d.parity=f.parity;d.stopBits=f.stopBits;d.unitId=i+1;});}save();renderProject();renderNav();renderStrip();toast(T('เพิ่มตัวอย่าง 10 รุ่นแล้ว · จัดเลขสเลฟและความเร็วต่อสายให้แล้ว','Added all 10 examples · slave IDs and baud per bus aligned'));};
+$('clearP').onclick=()=>{if(confirm(T('ล้างอุปกรณ์ทั้งหมดในโครงการ?','Remove every device from the project?'))){S.proj=[];save();renderProject();renderNav();renderStrip();}};
+
+/* ---------- Web Serial · Modbus RTU ---------- */
+const crc16=b=>{let c=0xFFFF;for(const x of b){c^=x;for(let i=0;i<8;i++)c=c&1?(c>>1)^0xA001:c>>1;}return c;};
+const withCrc=a=>{const c=crc16(a);return Uint8Array.from([...a,c&255,c>>8]);};
+const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0').toUpperCase()).join(' ');
+const EXC=LANG==='en'?{1:'illegal function',2:'illegal data address',3:'illegal data value',4:'device failure',6:'device busy',11:'gateway target no response'}:{1:'ไม่รองรับฟังก์ชัน',2:'ไม่มีตำแหน่งนี้',3:'ค่าที่ส่งไม่ถูกต้อง',4:'อุปกรณ์ผิดพลาด',6:'อุปกรณ์ไม่ว่าง',11:'เกตเวย์ไม่ได้คำตอบ'};
+const SP={port:null,reader:null,writer:null,buf:[],wait:null,poll:null,busy:Promise.resolve()};
+function log(cls,t){const e=$('log'),d=document.createElement('div');d.className=cls;d.textContent=new Date().toLocaleTimeString(LOC)+'  '+t;e.appendChild(d);while(e.childNodes.length>300)e.removeChild(e.firstChild);e.scrollTop=e.scrollHeight;}
+const hasSerial='serial' in navigator;if(!hasSerial)$('wsNo').style.display='block';
+function setState(t,c){$('sState').textContent=t;$('sState').className='pill '+c;$('bd-live').textContent=c==='ok'?'●':'';$('bd-live').className='bd'+(c==='ok'?' show':'');}
+async function readLoop(){try{while(SP.reader){const {value,done}=await SP.reader.read();if(done)break;if(value){SP.buf.push(...value);if(SP.wait)SP.wait();}}}catch(e){log('er',T('อ่านพอร์ตผิดพลาด: ','Port read error: ')+e.message);}}
+$('sConn').onclick=async()=>{if(!hasSerial)return;try{SP.port=await navigator.serial.requestPort();
+ await SP.port.open({baudRate:+$('sBaud').value,parity:$('sPar').value,stopBits:+$('sStop').value,dataBits:8,bufferSize:1024});
+ SP.reader=SP.port.readable.getReader();SP.writer=SP.port.writable.getWriter();readLoop();setState(`${T('เชื่อมต่อแล้ว','Connected')} ${$('sBaud').value} ${$('sPar').value}`,'ok');$('sConn').disabled=true;$('sDisc').disabled=false;log('rx',T('เปิดพอร์ตแล้ว','Port opened'));}
+ catch(e){setState(T('เชื่อมต่อไม่ได้','Cannot connect'),'bad');log('er',e.message);}};
+async function disconnect(){clearInterval(SP.poll);SP.poll=null;$('qPoll').textContent=T('อ่านต่อเนื่องทุก 1 วินาที','Read every 1 s');try{if(SP.reader){await SP.reader.cancel();SP.reader.releaseLock();}if(SP.writer){SP.writer.releaseLock();}if(SP.port)await SP.port.close();}catch(e){}SP.reader=SP.writer=SP.port=null;setState(T('ยังไม่เชื่อมต่อ','Not connected'),'off');$('sConn').disabled=false;$('sDisc').disabled=true;}
+$('sDisc').onclick=disconnect;
+function expectLen(fc,qty){if(fc===1||fc===2)return 5+Math.ceil(qty/8);if(fc===3||fc===4)return 5+2*qty;return 8;}
+function transact(pdu,qty,quiet){const run=SP.busy.then(async()=>{if(!SP.writer)throw new Error(T('ยังไม่ได้เชื่อมต่อพอร์ต','Port not connected'));
+  const f=withCrc(pdu);SP.buf=[];if(!quiet)log('tx','TX '+hex(f));await SP.writer.write(f);
+  const to=+$('sTo').value||500,fc=pdu[1],need=expectLen(fc,qty),t0=performance.now();
+  while(true){const b=SP.buf;if(b.length>=5&&b[1]===(fc|0x80)){const r=Uint8Array.from(b.slice(0,5));if(!quiet)log('er','RX '+hex(r));const e=new Error(`${T('อุปกรณ์ตอบรหัสผิดพลาด','Device exception')} ${String(r[2]).padStart(2,'0')} · ${EXC[r[2]]||''}`);e.exc=r[2];throw e;}
+   if(b.length>=need){const r=Uint8Array.from(b.slice(0,need)),c=crc16(r.slice(0,need-2));if(!quiet)log('rx','RX '+hex(r));if((c&255)!==r[need-2]||(c>>8)!==r[need-1])throw new Error(T('CRC ไม่ตรง (สัญญาณรบกวน/ความเร็วไม่ตรง/ไม่มี 120 Ω)','CRC mismatch (noise / wrong baud / missing 120 Ω)'));if(r[0]!==pdu[0])throw new Error(T('เลขสเลฟในคำตอบไม่ตรง','Reply from a different slave ID'));return r;}
+   const left=to-(performance.now()-t0);if(left<=0){if(b.length&&!quiet)log('er',T('RX (ไม่ครบ) ','RX (incomplete) ')+hex(b));const e=new Error(b.length?T('ได้คำตอบไม่ครบ/ผิดรูปแบบ','Incomplete / malformed reply'):T('ไม่ตอบ (timeout) — ตรวจ A/B เลขสเลฟ ความเร็ว','No reply (timeout) — check A/B, slave ID, baud'));e.timeout=!b.length;throw e;}
+   await new Promise(res=>{SP.wait=res;setTimeout(res,Math.min(left,40));});SP.wait=null;}
+ }).finally(()=>new Promise(r=>setTimeout(r,8)));SP.busy=run.catch(()=>{});return run;}
+const readReq=(id,fc,a,n)=>transact(Uint8Array.from([id,fc,a>>8,a&255,n>>8,n&255]),n);
+function decodeRegs(w,dt,sw,scale){const out=[];const b=new DataView(new ArrayBuffer(4));
+ for(let i=0;i<w.length;){if(['int32','uint32','float32'].includes(dt)){if(i+1>=w.length)break;const [hi,lo]=sw?[w[i+1],w[i]]:[w[i],w[i+1]];b.setUint16(0,hi);b.setUint16(2,lo);
+   out.push({i,raw:hex([hi>>8,hi&255,lo>>8,lo&255]),v:(dt==='float32'?b.getFloat32(0):dt==='int32'?b.getInt32(0):b.getUint32(0))*scale});i+=2;}
+  else{b.setUint16(0,w[i]);out.push({i,raw:hex([w[i]>>8,w[i]&255]),v:(dt==='int16'?b.getInt16(0):w[i])*scale});i+=1;}}return out;}
+const fmtv=v=>typeof v==='boolean'?(v?'1 (ON)':'0 (OFF)'):Math.abs(v)>=1e7||(Math.abs(v)<1e-3&&v!==0)?v.toExponential(4):(+v.toFixed(4)).toLocaleString(LOC,{maximumFractionDigits:4});
+async function doRead(){const id=+$('qId').value,fc=+$('qFc').value,a=+$('qAddr').value,n=+$('qQty').value,dt=$('qType').value,sw=$('qSw').value==='1';
+ try{const r=await readReq(id,fc,a,n);let rows;
+  if(fc<=2){rows=[];for(let i=0;i<n;i++)rows.push(`<tr><td class="n">${a+i}</td><td class="mono">bit</td><td class="n">${fmtv(!!(r[3+(i>>3)]>>(i&7)&1))}</td></tr>`);}
+  else{const w=[];for(let i=0;i<n;i++)w.push(r[3+2*i]<<8|r[4+2*i]);rows=decodeRegs(w,dt==='bool'?'uint16':dt,sw,1).map(x=>`<tr><td class="n">${a+x.i}</td><td class="mono">${x.raw}</td><td class="n"><b>${fmtv(x.v)}</b></td></tr>`);}
+  $('qRes').innerHTML=`<thead><tr><th class="n">${T('ตำแหน่ง','Address')}</th><th>${T('ข้อมูลดิบ','Raw')}</th><th class="n">${T('ค่า','Value')} (${fc<=2?T('บิต','bit'):dt+(sw?T(' สลับคำ',' swapped'):'')})</th></tr></thead><tbody>${rows.join('')}</tbody>`;
+  $('qInfo').innerHTML=`<span class="pill ok">${T('ตอบแล้ว','Replied')}</span> ${T('สเลฟ','slave')} ${id} · ${T('ฟังก์ชัน','function')} ${String(fc).padStart(2,'0')} · ${new Date().toLocaleTimeString(LOC)}`;}
+ catch(e){$('qInfo').innerHTML=`<span class="pill bad">${T('ผิดพลาด','Error')}</span> ${esc(e.message)}`;}}
+$('qRead').onclick=doRead;
+$('qPoll').onclick=()=>{if(SP.poll){clearInterval(SP.poll);SP.poll=null;$('qPoll').textContent=T('อ่านต่อเนื่องทุก 1 วินาที','Read every 1 s');return;}SP.poll=setInterval(doRead,1000);$('qPoll').textContent=T('หยุดอ่านต่อเนื่อง','Stop reading');doRead();};
+$('qDev').onclick=async()=>{const d=draft(S.sel),L=lib(S.sel);if(d.driver!=='modbus-rtu'){toast(T('อุปกรณ์ที่เลือกเป็น Modbus TCP ทดสอบผ่าน Gateway (กล่องที่ 2)','The selected device is Modbus TCP — test it through the Gateway (box 2)'));return;}
+ $('qId').value=d.unitId;const rows=[];$('qInfo').textContent=`${T('กำลังอ่าน','Reading')} ${L.model} …`;
+ for(const r of d.regs.filter(r=>r.on)){const fc=+FCN[r.t],n=r.t==='coil'||r.t==='discrete'?1:words(r.d);
+  try{const x=await readReq(+d.unitId,fc,r.a,n);let v;if(fc<=2)v=!!(x[3]&1);else{const w=[];for(let i=0;i<n;i++)w.push(x[3+2*i]<<8|x[4+2*i]);v=decodeRegs(w,r.d==='bool'?'uint16':r.d,r.sw,+r.scale)[0].v;}
+   rows.push(`<tr><td>${esc(r.n)}<div class="sub" style="margin:0">${esc(r.id)} · ${FCN[r.t]} · ${r.a}</div></td><td class="n"><b>${fmtv(v)}</b> ${esc(r.u)}</td><td><span class="pill ok">OK</span></td></tr>`);}
+  catch(e){rows.push(`<tr><td>${esc(r.n)}<div class="sub" style="margin:0">${esc(r.id)} · ${FCN[r.t]} · ${r.a}</div></td><td class="n">—</td><td><span class="pill bad" title="${esc(e.message)}">${e.exc?T('รหัส ','code ')+e.exc:e.timeout?T('ไม่ตอบ','no reply'):T('ผิดพลาด','error')}</span></td></tr>`);if(e.timeout)break;}}
+ $('qRes').innerHTML=`<thead><tr>${T('<th>ค่า</th><th class="n">อ่านได้</th><th>ผล</th>','<th>Value</th><th class="n">Reading</th><th>Result</th>')}</tr></thead><tbody>${rows.join('')}</tbody>`;$('qInfo').textContent=`${L.model} · ${T('สเลฟ','slave')} ${d.unitId} · ${new Date().toLocaleTimeString(LOC)}`;};
+$('qScan').onclick=async()=>{if(!SP.writer){toast(T('เชื่อมต่อพอร์ตก่อน','Connect the port first'));return;}const found=[];$('qInfo').textContent=T('กำลังค้นหาเลขสเลฟ 1–32 …','Scanning slave IDs 1–32 …');const keep=$('sTo').value;$('sTo').value=150;
+ for(let id=1;id<=32;id++){try{await readReq(id,3,0,1);found.push(id+T(' (ตอบปกติ)',' (ok)'));}catch(e){if(e.exc)found.push(id+T(' (ตอบรหัส ',' (exception ')+e.exc+')');}$('qInfo').textContent=`${T('ค้นหา…','Scanning…')} ${id}/32 · ${T('พบ','found')} ${found.length}`;}
+ $('sTo').value=keep;log('rx',T('พบสเลฟ: ','Slaves found: ')+(found.join(', ')||T('ไม่พบ','none')));$('qInfo').innerHTML=found.length?`<span class="pill ok">${T('พบ','Found')} ${found.length} ${T('เครื่อง','devices')}</span> ${esc(found.join(' · '))}`:'<span class="pill bad">'+T('ไม่พบ','None')+'</span> '+T('ตรวจสาย A/B ความเร็ว พาริตี','check A/B wiring, baud, parity');};
+$('qWrite').onclick=async()=>{const id=+$('qId').value,fc=+$('qFc').value,a=+$('qAddr').value,v=+$('wVal').value;if(fc!==1&&fc!==3){toast(T('เขียนได้เฉพาะ Coil (01) และ Holding (03)','Only coils (01) and holding registers (03) can be written'));return;}
+ if(!confirm(T(`เขียนค่า ${v} ลง${fc===1?' Coil':' Holding'} ตำแหน่ง ${a} ของสเลฟ ${id}?\n\nการเขียนสั่งงานอุปกรณ์จริง (เช่น เดินมอเตอร์) ตรวจให้แน่ใจว่าปลอดภัย`,`Write ${v} to ${fc===1?'coil':'holding register'} ${a} on slave ${id}?\n\nWriting really commands the device (e.g. starts a motor). Make sure it is safe.`)))return;
+ try{const pdu=fc===1?[id,5,a>>8,a&255,v?0xFF:0,0]:[id,6,a>>8,a&255,(v>>8)&255,v&255];await transact(Uint8Array.from(pdu),1);toast(T('เขียนสำเร็จ','Written'));doRead();}catch(e){$('qInfo').innerHTML=`<span class="pill bad">${T('เขียนไม่ได้','Write failed')}</span> ${esc(e.message)}`;}};
+$('logClr').onclick=()=>$('log').innerHTML='';
+['sBaud','sPar','sStop'].forEach(id=>$(id).onchange=async()=>{if(SP.port){await disconnect();toast(T('เปลี่ยนค่าแล้ว กด “เชื่อมต่อพอร์ต” ใหม่','Settings changed — press “Connect port” again'));}});
+
+/* ---------- Gateway live ---------- */
+const G={t:null};$('gUrl').value=store.get('gUrl','');$('gKey').value=store.get('gKey','');
+async function gTick(){const url=$('gUrl').value.replace(/\/$/,''),key=$('gKey').value,h={'X-API-Key':key};
+ try{const st=await fetch(url+'/api/v1/devices/status',{headers:h}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});
+  $('gDev').innerHTML=`<thead><tr>${T('<th>อุปกรณ์</th><th>โปรโตคอล</th><th>สถานะ</th><th class="n">ตอบใน</th>','<th>Device</th><th>Protocol</th><th>Status</th><th class="n">Latency</th>')}</tr></thead><tbody>${(st.devices||[]).map(d=>`<tr><td><b>${esc(d.id)}</b><div class="sub" style="margin:0">${esc(d.name||'')}</div></td><td>${esc(d.protocol)}</td><td><span class="pill ${d.online?'ok':'bad'}">${d.online?T('ออนไลน์','online'):esc(d.status||T('ออฟไลน์','offline'))}</span></td><td class="n">${d.latency_ms==null?'—':d.latency_ms+' ms'}</td></tr>`).join('')}</tbody>`;
+  let ids=S.proj.flatMap(d=>d.regs.filter(r=>r.on).map(r=>d.devId+'.'+r.id));
+  if(!ids.length){const pts=await fetch(url+'/api/v1/points',{headers:h}).then(r=>r.json());ids=(pts.data||[]).map(p=>p.point).slice(0,80);}
+  const lt=await fetch(url+'/api/v1/latest?points='+encodeURIComponent(ids.join(',')),{headers:h}).then(r=>r.json());
+  $('gVal').innerHTML=`<thead><tr>${T('<th>ค่า</th><th class="n">ค่าล่าสุด</th><th>คุณภาพ</th><th>เวลา</th>','<th>Value</th><th class="n">Latest</th><th>Quality</th><th>Time</th>')}</tr></thead><tbody>${(lt.data||[]).map(p=>`<tr><td>${esc(p.name||p.point)}<div class="sub" style="margin:0">${esc(p.point)}</div></td><td class="n"><b>${p.value==null?'—':fmtv(p.value)}</b> ${esc(p.unit||'')}</td><td><span class="pill ${p.quality==='good'?'ok':'bad'}">${esc(p.quality||'')}</span></td><td>${p.ts?new Date(p.ts).toLocaleTimeString(LOC):'—'}</td></tr>`).join('')}</tbody>`;
+  $('gMsg').innerHTML=`<span class="pill ok">${T('เชื่อมต่อแล้ว','Connected')}</span> ${T('อัปเดต','updated')} ${new Date().toLocaleTimeString(LOC)}${lt.missing&&lt.missing.length?T(` · ไม่พบใน Gateway ${lt.missing.length} ค่า (ไฟล์ตั้งค่าบน Gateway ยังไม่ตรงกับโครงการนี้)`,` · ${lt.missing.length} values not on the Gateway (its config does not match this project yet)`):''}`;}
+ catch(e){$('gMsg').innerHTML=`<span class="pill bad">${T('เชื่อมต่อไม่ได้','Cannot connect')}</span> ${esc(e.message)} · ${T('ตรวจที่อยู่ คีย์ และ cors ในไฟล์ตั้งค่า','check the address, key and cors in the config')}`;}}
+$('gGo').onclick=()=>{store.set('gUrl',$('gUrl').value);store.set('gKey',$('gKey').value);clearInterval(G.t);gTick();G.t=setInterval(gTick,2000);};
+$('gStop').onclick=()=>{clearInterval(G.t);$('gMsg').textContent=T('หยุดแล้ว','Stopped');};
+
+/* ---------- language ---------- */
+function setupLang(){$('homeLink').href=LANG==='en'?'../en.html':'../';$('homeLink').title=T('กลับหน้าแรก CoreDash','Back to the CoreDash home page');$('waterLink').href='../water/?lang='+LANG;
+ document.querySelectorAll('#langSw a').forEach(a=>{const on=a.dataset.l===LANG;a.classList.toggle('on',on);a.setAttribute('aria-current',on?'true':'false');
+  a.onclick=e=>{e.preventDefault();if(!on)location.href='?lang='+a.dataset.l+location.hash;};});}
+
+/* ---------- nav / route ---------- */
+const TITLES=LANG==='en'?{devices:['Example devices','Pick a model from the strip below (scroll left-right), adjust it, then add it to the project'],project:['Project · bus','Collect every device, validate the setup and build the Gateway config'],live:['Live test','Read real values from devices, before and after installing the Gateway'],guide:['Wiring guide','Wiring, setup, installation and troubleshooting for Modbus RTU / TCP']}:{devices:['อุปกรณ์ตัวอย่าง','เลือกรุ่นจากแถบด้านล่าง (เลื่อนซ้าย-ขวาได้) ปรับค่าแล้วเพิ่มเข้าโครงการ'],project:['โครงการ · สายสื่อสาร','รวมอุปกรณ์ทุกตัว ตรวจความถูกต้อง และสร้างไฟล์ตั้งค่า Gateway'],live:['ทดสอบสด','อ่านค่าจริงจากอุปกรณ์ ก่อนและหลังติดตั้ง Gateway'],guide:['คู่มือต่อพ่วง','ต่อสาย ตั้งค่า ติดตั้ง และแก้ปัญหา Modbus RTU / TCP']};
+function renderNav(){const P=S.proj,iss=P.length?issues().filter(i=>i[0]==='bad').length:0;
+ $('cap-project').textContent=P.length?`${P.length} ${T('อุปกรณ์','devices')} · ${P.reduce((s,d)=>s+d.regs.filter(r=>r.on).length,0)} ${T('ค่า','values')}`:T('ยังไม่มีอุปกรณ์','No devices yet');
+ const b=$('bd-project');b.textContent=iss?String(iss):P.length?String(P.length):'';b.className='bd'+(iss?' show red':P.length?' show':'');
+ $('chip').querySelector('span').textContent=P.length?T(`โครงการ ${P.length} อุปกรณ์${iss?' · ต้องแก้ '+iss:' · พร้อมใช้'}`,`Project ${P.length} devices${iss?' · '+iss+' to fix':' · ready'}`):T('คลัง 10 รุ่น · พร้อมใช้','10-model library · ready');}
+function route(){let p=(location.hash||'#devices').slice(1);if(/^g\d+$/.test(p)){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-guide'));setNav('guide');return;}if(!TITLES[p])p='devices';
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));setNav(p);window.scrollTo(0,0);
+ if(p==='project')renderProject();if(p==='devices'){renderStrip();renderDetail();}}
+function setNav(p){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));$('title').textContent=TITLES[p][0];$('subtitle').textContent=TITLES[p][1];}
+addEventListener('hashchange',route);
+applyStatic();setupLang();renderFilters();renderNav();route();
+window.__mb={fullYaml:()=>fullYaml(S.proj),crc16,withCrc,decodeRegs,S,LIB};
+}
+</script>
+</body>
+</html>

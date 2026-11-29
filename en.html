@@ -145,19 +145,47 @@ html,body{overflow-x:clip}
 @media(max-width:600px){.cd-astro,.cd-astro.quiet{width:70px!important;top:6px!important;right:10px!important;left:auto!important}.cd-astro .bub,.cd-astro.quiet .bub{display:none}}
 @media(prefers-reduced-motion:reduce){.cd-astro .fl{animation:none}}
 </style>
+<style id="cdt-css">
+.cdt-util{max-width:1240px;margin:0 auto;padding:7px 24px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:22px;font-size:13.5px;color:#3A4256}
+.cdt-util a.news{color:#B45309;text-decoration:none;font-weight:600;margin-right:auto;display:inline-flex;align-items:center;gap:8px}
+.cdt-util a.news i{width:7px;height:7px;border-radius:50%;background:#D97706;box-shadow:0 0 0 3px rgba(217,119,6,.18)}
+.cdt-bar{background:linear-gradient(180deg,#F7F8FB,#EEF1F7);border-top:1px solid #E3E7EF}
+.cdt-in{max-width:1240px;margin:0 auto;padding:10px 24px 0;display:flex;align-items:flex-end;gap:12px}
+.cdt-lbl{flex:none;font:700 12px/1.2 'Sarabun','Space Grotesk',system-ui,sans-serif;letter-spacing:.04em;color:#8A93A8;padding:0 4px 20px;border-right:1px solid #D9DEE8;padding-right:14px;margin-right:2px}
+.cdt-wrap{position:relative;flex:1;min-width:0}
+.cdt-tabs{display:flex;gap:4px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x proximity;scrollbar-width:none;padding:0 2px}
+.cdt-tabs::-webkit-scrollbar{display:none}
+.cdt-tab{--c:#1F5FFF;position:relative;flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:10px;padding:9px 14px 11px 10px;border:1px solid transparent;border-bottom:0;border-radius:12px 12px 0 0;text-decoration:none;color:#0B1430;transition:background .15s,border-color .15s,transform .15s}
+.cdt-tab::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--c);opacity:0;transform:scaleX(.4);transition:.2s}
+.cdt-tab:hover,.cdt-tab:focus-visible{background:#FFFFFF;border-color:#E3E7EF;outline:none;opacity:1;color:#0B1430;transform:translateY(-1px)}
+.cdt-tab:hover .cdt-tx b{color:#0B1430}.cdt-tab:hover .cdt-tx small{color:#6B7385}
+.cdt-tab:hover::after,.cdt-tab:focus-visible::after{opacity:1;transform:none}
+.cdt-ic{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--g,var(--c));color:#fff;box-shadow:0 2px 6px rgba(11,20,48,.14)}
+.cdt-ic svg{width:18px;height:18px}
+.cdt-tx{display:flex;flex-direction:column;line-height:1.2;white-space:nowrap}
+.cdt-tx b{font:700 14px/1.25 'Sarabun','Space Grotesk',system-ui,sans-serif;display:flex;align-items:center;gap:6px}
+.cdt-tx small{font-size:12px;color:#6B7385;margin-top:2px}
+.cdt-new{font:800 10px/1 'Space Grotesk',sans-serif;letter-spacing:.06em;color:#0B1F3A;background:linear-gradient(180deg,#F3DFA6,#D9B45A);border-radius:4px;padding:3px 5px}
+.cdt-tab.feat{background:linear-gradient(180deg,#13233F,#0B1F3A);border-color:#C9A24A}
+.cdt-tab.feat .cdt-tx b{color:#F7E7B4}.cdt-tab.feat .cdt-tx small{color:#C8D2E6}
+.cdt-tab.feat::after{opacity:1;transform:none;background:#C9A24A}
+.cdt-tab.feat:hover .cdt-tx b{color:#F7E7B4}.cdt-tab.feat:hover .cdt-tx small{color:#C8D2E6}
+.cdt-tab.feat:hover{background:linear-gradient(180deg,#1B3054,#0F2747);border-color:#E7CF93}
+.cdt-arr{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:1px solid #D9DEE8;background:#fff;color:#0B1430;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(11,20,48,.12);z-index:2;display:none}
+.cdt-arr.l{left:-6px}.cdt-arr.r{right:-6px}
+.cdt-wrap.can-l .cdt-arr.l,.cdt-wrap.can-r .cdt-arr.r{display:block}
+.cdt-wrap.can-r::after,.cdt-wrap.can-l::before{content:"";position:absolute;top:0;bottom:0;width:48px;pointer-events:none;z-index:1}
+.cdt-wrap.can-r::after{right:0;background:linear-gradient(90deg,rgba(238,241,247,0),#EEF1F7 80%)}
+.cdt-wrap.can-l::before{left:0;background:linear-gradient(270deg,rgba(238,241,247,0),#EEF1F7 80%)}
+@media(max-width:760px){.cdt-lbl{display:none}.cdt-util{gap:14px;justify-content:flex-start}.cdt-util a.news{flex-basis:100%}.cdt-in{padding:8px 12px 0}.cdt-arr{display:none!important}.cdt-tx small{display:none}.cdt-tab{padding:8px 12px 10px 8px}.cdt-ic{width:30px;height:30px}}
+</style>
 </head>
 <body>
 <div lang="en" style="font-family: 'Sarabun', 'Space Grotesk', system-ui, sans-serif; color: #E7ECF7; background: #060B1A; min-width: 0">
 
 <header style="background: #FFFFFF; border-bottom: 1px solid #E3E7EF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 24px; font-size: 14px; color: #3A4256">
-<a href="hydrolink/" style="color: #0E7490; text-decoration: none; font-weight: 700">New: CoreDash HydroLink · pump-station SCADA →</a>
-<a href="watch/" style="color: #04122e; background: linear-gradient(90deg,#22D3EE,#34D399); text-decoration: none; font-weight: 800; padding: 4px 12px; border-radius: 999px">⚡ New: CoreDash Watch · power, pump, leakage &amp; freezer alerts →</a>
-<a href="demo/" style="color: #FFFFFF; background: linear-gradient(90deg,#1F5FFF,#7C3AED); text-decoration: none; font-weight: 700; padding: 4px 12px; border-radius: 999px">✨ New demos →</a>
-<a href="demo/live/index.html" style="color: #FFFFFF; background: linear-gradient(90deg,#0f766e,#0284c7); text-decoration: none; font-weight: 700; padding: 4px 12px; border-radius: 999px">🛰️ Live Earth from satellites →</a>
-<a href="demo/pwa/index.html" style="color: #FFFFFF; background: linear-gradient(90deg,#0891b2,#14b8a6); text-decoration: none; font-weight: 700; padding: 4px 12px; border-radius: 999px">💧 AquaGrid · smart water meters 🔒 →</a>
-<a href="water/?lang=en" style="color: #F7E7B4; background: linear-gradient(90deg,#0B1F3A,#1E3A5F); border: 1px solid #C9A24A; text-decoration: none; font-weight: 700; padding: 4px 12px; border-radius: 999px">🚰 SMCV4 water meters →</a>
-<a href="#cta" style="color: #C2410C; text-decoration: none; font-weight: 600">CoreDash Nexus 1.0 is now available</a>
+<div class="cdt-util">
+<a href="#cta" class="news"><i></i>CoreDash Nexus 1.0 is now available</a>
 <span>For integrators</span>
 <span>Community</span>
 <span role="group" aria-label="Language" style="display: flex; gap: 2px; border: 1px solid #C9D1E0; border-radius: 6px; padding: 2px">
@@ -165,7 +193,21 @@ html,body{overflow-x:clip}
 </span>
 <span>Sign in</span>
 </div>
+<div class="cdt-bar"><div class="cdt-in"><span class="cdt-lbl">Explore</span><div class="cdt-wrap" id="cdtWrap"><button class="cdt-arr l" type="button" aria-label="Scroll left">‹</button><nav class="cdt-tabs" id="cdtTabs" aria-label="Explore">
+<a class="cdt-tab feat" href="modbus/?lang=en" style="--c:#C9A24A;--g:linear-gradient(135deg,#C9A24A,#8A6A1F)"><span class="cdt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 01-12 0z"/><path d="M12 18v4"/></svg></span><span class="cdt-tx"><b>Modbus connect <em class="cdt-new">NEW</em></b><small>10 factory devices · wiring guide</small></span></a>
+<a class="cdt-tab" href="water/?lang=en" style="--c:#C9A24A;--g:linear-gradient(135deg,#0B1F3A,#1E3A5F)"><span class="cdt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3.5-3.5"/><path d="M9 3h6"/><path d="M8 17h8"/></svg></span><span class="cdt-tx"><b>SMCV4 water meters</b><small>Live meter dashboard</small></span></a>
+<a class="cdt-tab" href="hydrolink/" style="--c:#0E7490;--g:linear-gradient(135deg,#0E7490,#22B8CF)"><span class="cdt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c2 0 2-1.5 4.5-1.5S10 17 12 17s2.5-1.5 4.5-1.5S19 17 21 17"/><path d="M3 21c2 0 2-1.5 4.5-1.5S10 21 12 21s2.5-1.5 4.5-1.5S19 21 21 21"/><path d="M6 13V7l6-4 6 4v6"/><path d="M10 13V9h4v4"/></svg></span><span class="cdt-tx"><b>CoreDash HydroLink</b><small>Pump-station SCADA</small></span></a>
+<a class="cdt-tab" href="watch/" style="--c:#10B981;--g:linear-gradient(135deg,#0EA5A4,#34D399)"><span class="cdt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></span><span class="cdt-tx"><b>CoreDash Watch <em class="cdt-new">NEW</em></b><small>Power, pump, leak & freezer alerts</small></span></a>
+<a class="cdt-tab" href="learn/" style="--c:#2E6BFF;--g:linear-gradient(135deg,#2E6BFF,#22D3EE)"><span class="cdt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 013 3v13a2 2 0 00-2-2H2z"/><path d="M22 4h-7a3 3 0 00-3 3v13a2 2 0 012-2h8z"/></svg></span><span class="cdt-tx"><b>Knowledge hub</b><small>Real use cases in 3D (Thai)</small></span></a>
+<a class="cdt-tab" href="demo/" style="--c:#7C3AED;--g:linear-gradient(135deg,#1F5FFF,#7C3AED)"><span class="cdt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="cdt-tx"><b>New demos</b><small>Try the platform</small></span></a>
+<a class="cdt-tab" href="demo/live/index.html" style="--c:#0284C7;--g:linear-gradient(135deg,#0F766E,#0284C7)"><span class="cdt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7L9 3 5 7l4 4"/><path d="M17 11l4 4-4 4-4-4"/><path d="M8 12l4 4 6-6-4-4z"/><path d="M16 8l3-3"/><path d="M9 21a6 6 0 00-6-6"/></svg></span><span class="cdt-tx"><b>Live from satellites</b><small>Live Earth data</small></span></a>
+<a class="cdt-tab" href="demo/pwa/index.html" style="--c:#14B8A6;--g:linear-gradient(135deg,#0891B2,#14B8A6)"><span class="cdt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/><path d="M9 15a3 3 0 003 3"/></svg></span><span class="cdt-tx"><b>AquaGrid 🔒</b><small>Smart water meters</small></span></a>
+</nav><button class="cdt-arr r" type="button" aria-label="Scroll right">›</button></div></div></div>
 </header>
+<script>(function(){var w=document.getElementById('cdtWrap'),s=document.getElementById('cdtTabs');if(!w||!s)return;
+function u(){w.classList.toggle('can-l',s.scrollLeft>4);w.classList.toggle('can-r',s.scrollLeft+s.clientWidth<s.scrollWidth-4);}
+w.querySelector('.l').onclick=function(){s.scrollBy({left:-Math.max(240,s.clientWidth*.7)})};w.querySelector('.r').onclick=function(){s.scrollBy({left:Math.max(240,s.clientWidth*.7)})};
+s.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();</script>
 
 <nav style="background: #FFFFFF; border-bottom: 1px solid #E3E7EF">
 <div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">

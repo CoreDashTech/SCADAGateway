@@ -1,0 +1,210 @@
+# CoreDash Nexus Gateway — โรงงาน · ระบบ Modbus
+# สร้างจาก coredashtech.com/modbus (ตัวอย่าง 10 รุ่น) · แก้ path / host / unitId ให้ตรงหน้างานก่อนใช้
+# ตรวจตำแหน่งรีจิสเตอร์กับคู่มือของรุ่น/เฟิร์มแวร์ที่ใช้จริงก่อนเปิดใช้งาน
+site:
+  id: factory-1
+  name: { th: "โรงงาน · ระบบ Modbus", en: "โรงงาน · ระบบ Modbus" }
+  timezone: Asia/Bangkok
+
+server:
+  port: 8080
+  cors: "https://www.coredashtech.com"
+  commandTtlSec: 30
+
+historian:
+  dir: ./data/history
+  sampleSec: 5
+  memoryPoints: 720
+
+audit:
+  file: ./data/audit.jsonl
+
+devices:
+  - id: PM-01
+    name: { th: "มิเตอร์ไฟฟ้า 3 เฟส · Eastron SDM630 Modbus V2", en: "Eastron SDM630 Modbus V2" }
+    driver: modbus-rtu
+    path: /dev/ttyUSB0
+    baudRate: 9600
+    parity: none
+    dataBits: 8
+    stopBits: 1
+    unitId: 1
+    pollMs: 1000
+    timeoutMs: 800
+
+  - id: MDB-01
+    name: { th: "มิเตอร์วิเคราะห์ไฟฟ้า · Schneider PowerLogic PM5300 / PM5110", en: "Schneider PowerLogic PM5300 / PM5110" }
+    driver: modbus-rtu
+    path: /dev/ttyUSB0
+    baudRate: 9600
+    parity: none
+    dataBits: 8
+    stopBits: 1
+    unitId: 2
+    pollMs: 1000
+    timeoutMs: 800
+
+  - id: TH-01
+    name: { th: "เซนเซอร์อุณหภูมิ-ความชื้น · XY-MD02 (SHT20) RS485", en: "XY-MD02 (SHT20) RS485" }
+    driver: modbus-rtu
+    path: /dev/ttyUSB2
+    baudRate: 9600
+    parity: none
+    dataBits: 8
+    stopBits: 1
+    unitId: 1
+    pollMs: 2000
+    timeoutMs: 600
+
+  - id: VFD-01
+    name: { th: "อินเวอร์เตอร์ (VFD) · Delta MS300 / C2000 / VFD-E", en: "Delta MS300 / C2000 / VFD-E" }
+    driver: modbus-rtu
+    path: /dev/ttyUSB1
+    baudRate: 9600
+    parity: none
+    dataBits: 8
+    stopBits: 2
+    unitId: 1
+    pollMs: 500
+    timeoutMs: 600
+
+  - id: ATV-01
+    name: { th: "อินเวอร์เตอร์ (VFD) · Schneider Altivar ATV320", en: "Schneider Altivar ATV320" }
+    driver: modbus-rtu
+    path: /dev/ttyUSB1
+    baudRate: 9600
+    parity: none
+    dataBits: 8
+    stopBits: 2
+    unitId: 2
+    pollMs: 500
+    timeoutMs: 600
+
+  - id: PLC-01
+    name: { th: "PLC (Modbus TCP) · Siemens S7-1200 · MB_SERVER", en: "Siemens S7-1200 · MB_SERVER" }
+    driver: modbus-tcp
+    host: 192.168.10.10
+    port: 502
+    unitId: 1
+    pollMs: 1000
+    timeoutMs: 1500
+
+  - id: FX-01
+    name: { th: "PLC (Modbus TCP) · Mitsubishi MELSEC iQ-F FX5U", en: "Mitsubishi MELSEC iQ-F FX5U" }
+    driver: modbus-tcp
+    host: 192.168.10.20
+    port: 502
+    unitId: 1
+    pollMs: 1000
+    timeoutMs: 1500
+
+  - id: FT-01
+    name: { th: "มิเตอร์วัดอัตราไหล อัลตราโซนิก · TUF-2000M / TUF-2000F", en: "TUF-2000M / TUF-2000F" }
+    driver: modbus-rtu
+    path: /dev/ttyUSB2
+    baudRate: 9600
+    parity: none
+    dataBits: 8
+    stopBits: 1
+    unitId: 2
+    pollMs: 2000
+    timeoutMs: 800
+
+  - id: TC-01
+    name: { th: "ตัวควบคุมอุณหภูมิ PID · Autonics TK4 (TK4S/M/H/L)", en: "Autonics TK4 (TK4S/M/H/L)" }
+    driver: modbus-rtu
+    path: /dev/ttyUSB2
+    baudRate: 9600
+    parity: none
+    dataBits: 8
+    stopBits: 1
+    unitId: 3
+    pollMs: 1000
+    timeoutMs: 600
+
+  - id: PT-01
+    name: { th: "เครื่องส่งสัญญาณความดัน · Pressure transmitter RS485 (ทั่วไป)", en: "Pressure transmitter RS485 (ทั่วไป)" }
+    driver: modbus-rtu
+    path: /dev/ttyUSB2
+    baudRate: 9600
+    parity: none
+    dataBits: 8
+    stopBits: 1
+    unitId: 4
+    pollMs: 1000
+    timeoutMs: 600
+
+tags:
+  - { id: PM-01.V_L1, device: PM-01, type: input, address: 0, dataType: float32, unit: V, name: { th: "แรงดัน L1-N", en: "V_L1" } }   # 04 · 30001
+  - { id: PM-01.V_L2, device: PM-01, type: input, address: 2, dataType: float32, unit: V, name: { th: "แรงดัน L2-N", en: "V_L2" } }   # 04 · 30003
+  - { id: PM-01.V_L3, device: PM-01, type: input, address: 4, dataType: float32, unit: V, name: { th: "แรงดัน L3-N", en: "V_L3" } }   # 04 · 30005
+  - { id: PM-01.I_L1, device: PM-01, type: input, address: 6, dataType: float32, unit: A, name: { th: "กระแส L1", en: "I_L1" } }   # 04 · 30007
+  - { id: PM-01.I_L2, device: PM-01, type: input, address: 8, dataType: float32, unit: A, name: { th: "กระแส L2", en: "I_L2" } }   # 04 · 30009
+  - { id: PM-01.I_L3, device: PM-01, type: input, address: 10, dataType: float32, unit: A, name: { th: "กระแส L3", en: "I_L3" } }   # 04 · 30011
+  - { id: PM-01.KW, device: PM-01, type: input, address: 52, dataType: float32, scale: 0.001, unit: kW, name: { th: "กำลังไฟรวม", en: "KW" } }   # 04 · 30053
+  - { id: PM-01.PF, device: PM-01, type: input, address: 62, dataType: float32, name: { th: "ตัวประกอบกำลังรวม", en: "PF" } }   # 04 · 30063
+  - { id: PM-01.HZ, device: PM-01, type: input, address: 70, dataType: float32, unit: Hz, name: { th: "ความถี่", en: "HZ" } }   # 04 · 30071
+  - { id: PM-01.KWH_IMP, device: PM-01, type: input, address: 72, dataType: float32, unit: kWh, name: { th: "พลังงานนำเข้า", en: "KWH_IMP" } }   # 04 · 30073
+  - { id: PM-01.KWH, device: PM-01, type: input, address: 342, dataType: float32, unit: kWh, name: { th: "พลังงานรวม", en: "KWH" } }   # 04 · 30343
+
+  - { id: MDB-01.I_A, device: MDB-01, type: holding, address: 2999, dataType: float32, unit: A, name: { th: "กระแส A", en: "I_A" } }   # 03 · 3000
+  - { id: MDB-01.I_B, device: MDB-01, type: holding, address: 3001, dataType: float32, unit: A, name: { th: "กระแส B", en: "I_B" } }   # 03 · 3002
+  - { id: MDB-01.I_C, device: MDB-01, type: holding, address: 3003, dataType: float32, unit: A, name: { th: "กระแส C", en: "I_C" } }   # 03 · 3004
+  - { id: MDB-01.V_LL, device: MDB-01, type: holding, address: 3025, dataType: float32, unit: V, name: { th: "แรงดันสาย (เฉลี่ย)", en: "V_LL" } }   # 03 · 3026
+  - { id: MDB-01.V_LN, device: MDB-01, type: holding, address: 3035, dataType: float32, unit: V, name: { th: "แรงดันเฟส (เฉลี่ย)", en: "V_LN" } }   # 03 · 3036
+  - { id: MDB-01.KW, device: MDB-01, type: holding, address: 3059, dataType: float32, unit: kW, name: { th: "กำลังไฟรวม", en: "KW" } }   # 03 · 3060
+  - { id: MDB-01.KVAR, device: MDB-01, type: holding, address: 3067, dataType: float32, unit: kvar, name: { th: "กำลังรีแอกทีฟรวม", en: "KVAR" } }   # 03 · 3068
+  - { id: MDB-01.KVA, device: MDB-01, type: holding, address: 3075, dataType: float32, unit: kVA, name: { th: "กำลังปรากฏรวม", en: "KVA" } }   # 03 · 3076
+  - { id: MDB-01.HZ, device: MDB-01, type: holding, address: 3109, dataType: float32, unit: Hz, name: { th: "ความถี่", en: "HZ" } }   # 03 · 3110
+  - { id: MDB-01.KWH, device: MDB-01, type: holding, address: 2699, dataType: float32, unit: kWh, name: { th: "พลังงานที่จ่ายเข้าโหลด", en: "KWH" } }   # 03 · 2700
+
+  - { id: TH-01.TEMP, device: TH-01, type: input, address: 1, dataType: int16, scale: 0.1, unit: "°C", name: { th: "อุณหภูมิ", en: "TEMP" } }   # 04 · 0x0001
+  - { id: TH-01.RH, device: TH-01, type: input, address: 2, dataType: uint16, scale: 0.1, unit: "%", name: { th: "ความชื้นสัมพัทธ์", en: "RH" } }   # 04 · 0x0002
+
+  - { id: VFD-01.STATUS, device: VFD-01, type: holding, address: 8449, dataType: uint16, name: { th: "สถานะการทำงาน", en: "STATUS" } }   # 03 · 2101H
+  - { id: VFD-01.ERR, device: VFD-01, type: holding, address: 8448, dataType: uint16, name: { th: "รหัสความผิดพลาด", en: "ERR" } }   # 03 · 2100H
+  - { id: VFD-01.F_OUT, device: VFD-01, type: holding, address: 8451, dataType: uint16, scale: 0.01, unit: Hz, name: { th: "ความถี่เอาต์พุต", en: "F_OUT" } }   # 03 · 2103H
+  - { id: VFD-01.I_OUT, device: VFD-01, type: holding, address: 8452, dataType: uint16, scale: 0.01, unit: A, name: { th: "กระแสเอาต์พุต", en: "I_OUT" } }   # 03 · 2104H
+  - { id: VFD-01.V_DC, device: VFD-01, type: holding, address: 8453, dataType: uint16, scale: 0.1, unit: V, name: { th: "แรงดัน DC-BUS", en: "V_DC" } }   # 03 · 2105H
+  - { id: VFD-01.V_OUT, device: VFD-01, type: holding, address: 8454, dataType: uint16, scale: 0.1, unit: V, name: { th: "แรงดันเอาต์พุต", en: "V_OUT" } }   # 03 · 2106H
+  - { id: VFD-01.F_CMD, device: VFD-01, type: holding, address: 8193, dataType: uint16, scale: 0.01, unit: Hz, writable: true, min: 0, max: 60, name: { th: "คำสั่งความถี่", en: "F_CMD" } }   # 03 · 2001H
+  - { id: VFD-01.RUN_CMD, device: VFD-01, type: holding, address: 8192, dataType: uint16, writable: true, min: 1, max: 2, name: { th: "คำสั่งเดิน (1=หยุด 2=เดิน)", en: "RUN_CMD" } }   # 03 · 2000H
+
+  - { id: ATV-01.ETA, device: ATV-01, type: holding, address: 3201, dataType: uint16, name: { th: "สถานะ (ETA)", en: "ETA" } }   # 03 · 3201
+  - { id: ATV-01.F_OUT, device: ATV-01, type: holding, address: 3202, dataType: int16, scale: 0.1, unit: Hz, name: { th: "ความถี่เอาต์พุต (RFR)", en: "F_OUT" } }   # 03 · 3202
+  - { id: ATV-01.I_MOT, device: ATV-01, type: holding, address: 3204, dataType: uint16, scale: 0.1, unit: A, name: { th: "กระแสมอเตอร์ (LCR)", en: "I_MOT" } }   # 03 · 3204
+  - { id: ATV-01.V_MAIN, device: ATV-01, type: holding, address: 3207, dataType: uint16, scale: 0.1, unit: V, name: { th: "แรงดันไฟเข้า (ULN)", en: "V_MAIN" } }   # 03 · 3207
+  - { id: ATV-01.THERM, device: ATV-01, type: holding, address: 3209, dataType: uint16, unit: "%", name: { th: "ความร้อนไดรฟ์ (THD)", en: "THERM" } }   # 03 · 3209
+  - { id: ATV-01.F_REF, device: ATV-01, type: holding, address: 8502, dataType: int16, scale: 0.1, unit: Hz, writable: true, min: 0, max: 50, name: { th: "คำสั่งความเร็ว (LFR)", en: "F_REF" } }   # 03 · 8502
+  - { id: ATV-01.CMD, device: ATV-01, type: holding, address: 8501, dataType: uint16, writable: true, min: 0, max: 128, name: { th: "คำสั่งควบคุม (CMD)", en: "CMD" } }   # 03 · 8501
+
+  - { id: PLC-01.COUNT, device: PLC-01, type: holding, address: 0, dataType: uint32, unit: "ชิ้น", name: { th: "ยอดผลิต", en: "COUNT" } }   # 03 · 40001
+  - { id: PLC-01.SPEED, device: PLC-01, type: holding, address: 2, dataType: float32, unit: m/min, name: { th: "ความเร็วสายพาน", en: "SPEED" } }   # 03 · 40003
+  - { id: PLC-01.RECIPE, device: PLC-01, type: holding, address: 4, dataType: int16, writable: true, min: 1, max: 20, name: { th: "สูตรการผลิต", en: "RECIPE" } }   # 03 · 40005
+  - { id: PLC-01.MOTOR, device: PLC-01, type: coil, address: 0, dataType: bool, writable: true, name: { th: "มอเตอร์ M1 (%Q0.0)", en: "MOTOR" } }   # 01 · 00001
+  - { id: PLC-01.ESTOP, device: PLC-01, type: discrete, address: 0, dataType: bool, name: { th: "ปุ่มหยุดฉุกเฉิน (%I0.0)", en: "ESTOP" } }   # 02 · 10001
+  - { id: PLC-01.AI0, device: PLC-01, type: input, address: 64, dataType: int16, unit: raw, name: { th: "อนาล็อก AI0 (%IW64)", en: "AI0" } }   # 04 · 30065
+
+  - { id: FX-01.D0, device: FX-01, type: holding, address: 0, dataType: int16, name: { th: "ตัวนับ D0", en: "D0" } }   # 03 · D0
+  - { id: FX-01.D2, device: FX-01, type: holding, address: 2, dataType: float32, wordSwap: true, unit: "°C", name: { th: "อุณหภูมิ D2-D3 (float)", en: "D2" } }   # 03 · D2
+  - { id: FX-01.D10, device: FX-01, type: holding, address: 10, dataType: int16, writable: true, min: 0, max: 1000, name: { th: "ค่าตั้ง D10", en: "D10" } }   # 03 · D10
+  - { id: FX-01.Y0, device: FX-01, type: coil, address: 0, dataType: bool, writable: true, name: { th: "เอาต์พุต Y0", en: "Y0" } }   # 01 · Y0
+  - { id: FX-01.X0, device: FX-01, type: discrete, address: 0, dataType: bool, name: { th: "อินพุต X0", en: "X0" } }   # 02 · X0
+
+  - { id: FT-01.FLOW, device: FT-01, type: holding, address: 0, dataType: float32, wordSwap: true, unit: "m³/h", name: { th: "อัตราการไหล", en: "FLOW" } }   # 03 · 0001
+  - { id: FT-01.VEL, device: FT-01, type: holding, address: 4, dataType: float32, wordSwap: true, unit: m/s, name: { th: "ความเร็วการไหล", en: "VEL" } }   # 03 · 0005
+  - { id: FT-01.QUALITY, device: FT-01, type: holding, address: 91, dataType: uint16, name: { th: "คุณภาพสัญญาณ (ไบต์ต่ำ 0–99)", en: "QUALITY" } }   # 03 · 0092
+  - { id: FT-01.ERR, device: FT-01, type: holding, address: 71, dataType: uint16, name: { th: "บิตสถานะ/ความผิดพลาด", en: "ERR" } }   # 03 · 0072
+
+  - { id: TC-01.PV, device: TC-01, type: input, address: 1000, dataType: int16, unit: "°C", name: { th: "อุณหภูมิปัจจุบัน (PV)", en: "PV" } }   # 04 · 301001
+  - { id: TC-01.DOT, device: TC-01, type: input, address: 1001, dataType: uint16, name: { th: "ตำแหน่งทศนิยม", en: "DOT" } }   # 04 · 301002
+  - { id: TC-01.SV, device: TC-01, type: holding, address: 0, dataType: int16, unit: "°C", writable: true, min: 0, max: 400, name: { th: "ค่าตั้ง (SV)", en: "SV" } }   # 03 · 400001
+
+  - { id: PT-01.UNIT, device: PT-01, type: holding, address: 2, dataType: uint16, name: { th: "รหัสหน่วย", en: "UNIT" } }   # 03 · 40003
+  - { id: PT-01.DEC, device: PT-01, type: holding, address: 3, dataType: uint16, name: { th: "จำนวนทศนิยม", en: "DEC" } }   # 03 · 40004
+  - { id: PT-01.P, device: PT-01, type: holding, address: 4, dataType: int16, scale: 0.001, unit: MPa, name: { th: "ความดัน", en: "P" } }   # 03 · 40005
+
+api:
+  rateLimitPerMin: 600
+  keys:
+    - { id: modbus-web, name: "หน้า CoreDash Connect", keyEnv: API_KEY_MODBUS, role: viewer, scopes: [read:latest, read:history, read:status, read:alarms] }
