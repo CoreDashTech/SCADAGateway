@@ -1,1 +1,169 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CoreDash – แดชบอร์ดหัวใจ</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.3.4/dist/mqtt.min.js"></script>
+<style>
+:root{--bg:#f4ecd8;--card:#fbf6e9;--ink:#2b2118;--mute:#7a6a55;--gold:#9c6b1f;--red:#a3322a;--line:#d9c9a5;--ok:#3b6b3a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16120d;--card:#211b14;--ink:#efe3c8;--mute:#a8987c;--gold:#d9a441;--red:#e0584b;--line:#3a3022;--ok:#7bb56f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16120d;--card:#211b14;--ink:#efe3c8;--mute:#a8987c;--gold:#d9a441;--red:#e0584b;--line:#3a3022;--ok:#7bb56f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Sarabun,"Noto Sans Thai",sans-serif;line-height:1.55}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:3px double var(--gold)}
+h1{font-size:2rem;letter-spacing:.04em}h1 span{color:var(--red)}.sub{color:var(--mute);font-size:.9rem}
+main{max-width:1100px;margin:auto;padding:20px 4vw 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:0 2px 0 var(--line);margin-bottom:22px}
+h2{font-size:1.35rem;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+button,input{font:inherit;color:var(--ink)}
+button{background:var(--card);border:1px solid var(--gold);border-radius:6px;padding:7px 13px;cursor:pointer}
+button:hover,button.on{background:var(--gold);color:var(--card)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px;width:70px}
+.grid{display:grid;grid-template-columns:230px 1fr;gap:18px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.ring{--p:0%;width:190px;height:190px;border-radius:50%;background:conic-gradient(var(--gold) var(--p),var(--line) 0);display:grid;place-items:center;margin:auto}
+.ring>div{width:158px;height:158px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+.bpm{font:800 3rem "Playfair Display",serif;line-height:1}.heart{display:inline-block;color:var(--red);animation:beat .85s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(1)}}
+canvas.w{width:100%;height:150px;background:var(--bg);border:1px solid var(--line);border-radius:8px;display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0}
+.st{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}.st b{display:block;font:600 1.3rem "Playfair Display",serif;color:var(--gold)}.st small{color:var(--mute)}
+.ana{border-left:4px solid var(--gold);background:var(--bg);padding:10px 14px;border-radius:0 8px 8px 0}
+.kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:16px}
+.k{border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer;background:var(--bg)}.k:hover,.k.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.k b{font-family:"Playfair Display",serif}.tag{font-size:.72rem;border:1px solid var(--gold);color:var(--gold);border-radius:20px;padding:0 8px}
+.view{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.view{grid-template-columns:1fr}}
+#v3{width:100%;height:320px;display:block;background:radial-gradient(circle,var(--card),var(--bg));border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:grab}
+ul{padding-left:20px;margin:6px 0}
+.ann{display:flex;justify-content:space-between;gap:10px;padding:8px 5vw;font-size:.85rem;border-bottom:1px solid var(--line);background:var(--card)}.ann b{color:var(--gold)}.ann a{color:var(--mute);margin-left:14px;text-decoration:none}
+.svc{display:flex;gap:10px;overflow-x:auto;padding:10px 5vw;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.chip{flex:none;display:flex;gap:10px;align-items:center;padding:8px 14px;border-radius:12px;border:1px solid transparent;color:var(--ink);text-decoration:none}.chip:hover{background:var(--card);border-color:var(--line)}.chip.cur{background:var(--card);border-color:var(--gold);box-shadow:0 2px 0 var(--gold)}
+.chip i{font-style:normal;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:1.1rem}.chip b{display:block;font-size:.92rem;line-height:1.2}.chip small{color:var(--mute)}.new{background:var(--gold);color:var(--card);border-radius:5px;padding:0 6px;font-size:.65rem;margin-left:4px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 5vw;background:var(--card);border-bottom:3px double var(--gold)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.logo i{font-style:normal;width:40px;height:40px;border-radius:10px;background:#1f5fe0;color:#fff;display:grid;place-items:center;font-size:1.3rem}
+.links{display:flex;gap:22px;align-items:center}.links a{color:var(--ink);text-decoration:none;font-weight:600}.links a:hover{color:var(--gold)}
+.cta{background:#1f5fe0;color:#fff!important;padding:9px 18px;border-radius:8px}.burger{display:none}
+@media(max-width:760px){.links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;padding:14px 5vw;background:var(--card);border-bottom:1px solid var(--line);z-index:20}.links.open{display:flex}.burger{display:block}.nav{position:relative}.ann a{display:none}}footer{text-align:center;color:var(--mute);font-size:.8rem;padding:10px 5vw 30px}
+</style></head><body>
+<div class="ann"><span>● <b>CoreDash Pulse</b> พร้อมทดลองใช้แล้ว</span><span><a href="../">สำหรับผู้รับเหมา/SI</a><a href="../learn/">ชุมชนผู้ใช้</a><button id="th">☀︎ / ☾</button></span></div>
+<nav class="svc"><a class="chip cur" href="#live"><i style="background:#a3322a">🫀</i><span><b>CoreDash Pulse <em class="new" style="font-style:normal">ใหม่</em></b><small>ชีพจร • ออกกำลังกาย • นอน</small></span></a>
+<a class="chip" href="../"><i style="background:#d97706">🔌</i><span><b>เชื่อมต่อ Modbus</b><small>10 อุปกรณ์โรงงาน</small></span></a>
+<a class="chip" href="../hydrolink/"><i style="background:#0d9488">💧</i><span><b>CoreDash HydroLink</b><small>SCADA สถานีสูบน้ำ</small></span></a>
+<a class="chip" href="../watch/"><i style="background:#16a34a">⌚</i><span><b>CoreDash Watch</b><small>เฝ้าไฟ ปั๊ม ไฟรั่ว</small></span></a>
+<a class="chip" href="../learn/"><i style="background:#2563eb">📚</i><span><b>คลังความรู้</b><small>ตัวอย่างใช้งานจริง</small></span></a>
+<a class="chip" href="../app/"><i style="background:#6d4aff">✦</i><span><b>ดูเดโมใหม่</b><small>ลองใช้งานระบบ</small></span></a></nav>
+<header class="nav"><a class="logo" href="#live"><i>♥</i><h1 style="font-size:1.5rem">Core<span>Dash</span> Pulse</h1></a>
+<button class="burger" id="bg" aria-label="เมนู">☰</button>
+<div class="links" id="lk"><a href="#live">มอนิเตอร์สด</a><a href="#kitsec">ชุดอุปกรณ์ 10 แบบ</a><a href="../hydrolink/">HydroLink</a><a href="../">CoreDash Nexus</a><a class="cta" href="#live">ทดลองใช้ฟรี</a></div></header>
+<main>
+<section class="card" id="live"><h2>♥ มอนิเตอร์สด</h2>
+<div class="row" id="modes"><button data-m="sit" class="on">🪑 นั่งพัก</button><button data-m="ex">🏃 ออกกำลังกาย</button><button data-m="sl">🌙 นอนหลับ</button>
+<span>อายุ <input id="age" type="number" value="30" min="5" max="100"></span></div>
+<div class="row"><button id="bBle">🔵 เชื่อมต่อ Bluetooth</button><button id="bSer">🔌 เชื่อมต่อ USB</button><button id="bSim">▶ โหมดจำลอง</button><span class="sub" id="src">แหล่งข้อมูล: จำลอง</span></div>
+<div class="grid"><div><div class="ring" id="ring"><div><div><span class="heart" id="hrt">♥</span><div class="bpm" id="bpm">--</div><small>ครั้ง/นาที</small></div></div></div><p class="sub" style="text-align:center" id="zone"></p></div>
+<div><canvas class="w" id="ecg"></canvas><canvas class="w" id="trend" style="height:70px;margin-top:8px"></canvas></div></div>
+<div class="stats"><div class="st"><b id="sAvg">--</b><small>เฉลี่ย</small></div><div class="st"><b id="sMin">--</b><small>ต่ำสุด</small></div><div class="st"><b id="sMax">--</b><small>สูงสุด</small></div><div class="st"><b id="sHrv">--</b><small>HRV (RMSSD ms)</small></div><div class="st"><b id="sPct">--</b><small>% ของ HR สูงสุด</small></div></div>
+<div class="ana" id="ana"></div></section>
 
+<section class="card" id="gw"><h2>🔗 ส่งค่าเข้า CoreDash Gateway (MQTT)</h2>
+<div class="row"><input id="gUrl" style="width:min(330px,100%)" value="wss://gateway.plant-a.local/mqtt" aria-label="Broker URL"><input id="gTop" style="width:min(210px,100%)" value="coredash/pulse/hr" aria-label="Topic"><input id="gUser" placeholder="user" style="width:105px"><input id="gPass" type="password" placeholder="password" style="width:105px"></div>
+<div class="row"><button id="gCon">เชื่อมต่อ Gateway</button><span class="sub" id="gSt">ยังไม่เชื่อมต่อ</span></div>
+<p class="sub">ส่ง JSON ทุกครั้งที่ได้ค่าใหม่ (~1 วินาที): <code>{bpm, hrv, pct, mode_id, kit, ts}</code> • mode_id: 0=นั่ง 1=ออกกำลังกาย 2=นอน • ต้องใช้ wss:// เมื่อเปิดหน้านี้ผ่าน HTTPS • ไม่เก็บรหัสผ่านไว้ในเครื่อง</p></section>
+
+<section class="card" id="kitsec"><h2>⚙ ชุดอุปกรณ์ 10 แบบ (คลิกเพื่อดูโมเดล 3D)</h2>
+<div class="view"><div><canvas id="v3"></canvas><p class="sub">ลากเพื่อหมุนดูโมเดล • โมเดลเป็นภาพจำลองเชิงแนวคิด</p></div><div id="det"></div></div>
+<div class="kits" id="kits"></div></section>
+</main>
+<footer>CoreDash เป็นเครื่องมือเพื่อสุขภาพทั่วไป ไม่ใช่อุปกรณ์การแพทย์ ราคาเป็นค่าประมาณในไทย หากมีอาการผิดปกติให้ปรึกษาแพทย์<br>Bluetooth/USB ใช้ได้บน Chrome หรือ Edge</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KITS=[
+{n:'CoreBand Classic',e:'⌚',t:'ซื้อสำเร็จ',p:'฿900–1,800',m:'band',s:'PPG ข้อมือ',u:'นั่ง • นอน • เดินเบา',a:'★★★',k:'ble',parts:['สมาร์ทแบนด์ที่มีโหมดแชร์ชีพจร (HR broadcast) เช่น Xiaomi / Amazfit บางรุ่น'],note:'ข้อมือแม่นลดลงเมื่อแขนแกว่งแรง'},
+{n:'CoreStrap Chest',e:'🫀',t:'ซื้อสำเร็จ',p:'฿1,200–3,500',m:'strap',s:'ECG สายรัดอก',u:'ออกกำลังกายหนัก',a:'★★★★★',k:'ble',parts:['สายรัดอก BLE เช่น Coospo H808S, Polar H10','แบตเหรียญ CR2032','ทาเจลหรือเปียกน้ำที่แผ่นสัมผัส'],note:'แม่นที่สุด ส่งค่า RR ให้คำนวณ HRV ได้'},
+{n:'CoreClip Finger',e:'👆',t:'ซื้อสำเร็จ',p:'฿300–800',m:'clip',s:'PPG ปลายนิ้ว + SpO₂',u:'นั่งพัก • วัดจุดเดียว',a:'★★★★',k:'ble',parts:['Pulse oximeter แบบหนีบนิ้ว (เลือกรุ่นที่มี Bluetooth)'],note:'รุ่นไม่มี Bluetooth ใช้อ่านค่าแล้วกรอกเองได้'},
+{n:'CoreDIY ESP32',e:'🧩',t:'ทำเอง',p:'฿250–450',m:'esp',s:'MAX30102',u:'นั่ง • นอน',a:'★★★½',k:'ble',parts:['ESP32 DevKit ~฿180','MAX30102 ~฿60–120','สายจัมเปอร์ ~฿20','สายรัดตีนตุ๊กแก ~฿20'],note:'เขียนเฟิร์มแวร์ให้ ESP32 ประกาศ Heart Rate Service (0x180D)'},
+{n:'CoreNano Beat',e:'🔧',t:'ทำเอง',p:'฿150–300',m:'nano',s:'Pulse Sensor (อนาล็อก)',u:'นั่ง • ทดลอง',a:'★★★',k:'serial',parts:['Arduino Nano ~฿90–150','Pulse Sensor ~฿60–120','สาย USB'],note:'ให้บอร์ดพิมพ์ค่า BPM ทีละบรรทัดที่ 115200 baud'},
+{n:'CoreEar Lobe',e:'👂',t:'ทำเอง',p:'฿250–400',m:'ear',s:'PPG ติ่งหู',u:'วิ่ง • ปั่นจักรยาน',a:'★★★★',k:'serial',parts:['ESP32 / Nano','เซ็นเซอร์ชีพจร PPG','คลิปหนีบหูหรือหูฟังเก่า','ปลอกหุ้มกันเหงื่อ'],note:'ติ่งหูนิ่งกว่าข้อมือ สัญญาณสะอาดตอนเคลื่อนไหว'},
+{n:'CoreArm Band',e:'💪',t:'ซื้อสำเร็จ',p:'฿1,300–2,800',m:'arm',s:'PPG ต้นแขน',u:'ออกกำลังกายทุกชนิด',a:'★★★★½',k:'ble',parts:['สายรัดแขน BLE เช่น Polar Verity Sense, Coospo HW807'],note:'สบายกว่าสายรัดอก แม่นกว่าข้อมือ'},
+{n:'CoreRing Sleep',e:'💍',t:'ซื้อสำเร็จ',p:'฿1,000–2,000',m:'ring',s:'แหวน PPG',u:'นอนหลับ',a:'★★★',k:'ble',parts:['แหวนสมาร์ทราคาประหยัด'],note:'หลายรุ่นไม่ใช้ BLE มาตรฐาน ตรวจสเปกก่อนซื้อ หรือส่งออกข้อมูลมาดู'},
+{n:'CoreBed Pad',e:'🛏',t:'ทำเอง',p:'฿200–400',m:'bed',s:'Piezo (BCG) ใต้ที่นอน',u:'นอนหลับ ไม่ต้องสวมใส่',a:'★★★',k:'serial',parts:['ESP32 ~฿180','จาน piezo 35 มม. x2 ~฿20','ตัวต้านทาน 1 MΩ','แผ่นโฟมรอง'],note:'ตรวจจับแรงสั่นจากหัวใจ ต้องปรับจูนตามที่นอน'},
+{n:'CoreWatch Link',e:'⌚',t:'ซื้อสำเร็จ',p:'฿2,000–6,000',m:'watch',s:'PPG นาฬิกาอัจฉริยะ',u:'ทุกโหมด',a:'★★★★',k:'ble',parts:['สมาร์ทวอทช์ที่รองรับโหมดบรอดแคสต์ชีพจร (Garmin / Amazfit / Huawei ฯลฯ)'],note:'ถ้าไม่รองรับ ใช้แอปบริดจ์ช่วยส่งต่อ'}];
+
+let curKit='',mq=null,mode='sit',bpm=0,hist=[],rr=[],hasRR=true,live=false,t=0,phase=0,buf=[];
+const age=()=>+$('age').value||30;
+function setBpm(v,r){bpm=v;hist.push(v);if(hist.length>180)hist.shift();if(r&&r.length){r.forEach(x=>rr.push(x));hasRR=true}else if(live){hasRR=false}if(rr.length>60)rr.splice(0,rr.length-60);render();pub()}
+function sim(){if(live)return;t++;let g;
+if(mode=='sit'){g=68+5*Math.sin(t/20);var sd=40}else if(mode=='ex'){g=95+60*(1-Math.exp(-t/70))+8*Math.sin(t/12);sd=12}else{g=54+3*Math.sin(t/30);sd=60}
+const v=Math.round(g+(Math.random()-.5)*3);hasRR=true;setBpm(v,[60000/v+(Math.random()-.5)*2*sd])}
+setInterval(sim,1000);
+function rmssd(){const a=rr.slice(-30);if(a.length<5)return null;let s=0;for(let i=1;i<a.length;i++)s+=(a[i]-a[i-1])**2;return Math.sqrt(s/(a.length-1))}
+function zoneOf(p){return p<50?'ต่ำกว่าโซนออกกำลัง':p<60?'โซน 1 อบอุ่นร่างกาย':p<70?'โซน 2 เผาผลาญไขมัน':p<80?'โซน 3 แอโรบิก':p<90?'โซน 4 ความทนทานสูง':'โซน 5 สูงสุด'}
+function render(){
+const mx=220-age(),pct=Math.round(bpm/mx*100),h=hist.slice(-120);
+$('bpm').textContent=bpm||'--';$('hrt').style.animationDuration=(bpm?60/bpm:.85)+'s';
+$('ring').style.setProperty('--p',Math.min(100,pct)+'%');$('zone').textContent=zoneOf(pct);
+$('sAvg').textContent=Math.round(h.reduce((a,b)=>a+b,0)/h.length);$('sMin').textContent=Math.min(...h);$('sMax').textContent=Math.max(...h);
+const r=rmssd();$('sHrv').textContent=hasRR&&r?Math.round(r):'—';$('sPct').textContent=pct+'%';
+let m='';
+if(mode=='sit')m=bpm<50?'ชีพจรต่ำกว่าปกติขณะพัก หากมีอาการเวียนศีรษะหรือหน้ามืด ควรปรึกษาแพทย์':bpm<=100?'ชีพจรขณะพักอยู่ในเกณฑ์ปกติ (60–100 ครั้ง/นาที)':'ชีพจรสูงกว่าปกติขณะนั่ง ลองหายใจลึกช้า ๆ งดคาเฟอีน และวัดซ้ำ หากสูงต่อเนื่องควรพบแพทย์';
+else if(mode=='sl')m=bpm<40?'ชีพจรต่ำมากขณะหลับ ควรตรวจสอบเซ็นเซอร์ หากเกิดซ้ำควรปรึกษาแพทย์':bpm<=60?'ชีพจรขณะหลับอยู่ในเกณฑ์ดี ร่างกายพักได้เต็มที่':bpm<=70?'ชีพจรขณะหลับค่อนข้างปกติ':'ชีพจรสูงขณะหลับ อาจมาจากความเครียด คาเฟอีน หรืออาหารมื้อดึก';
+else m=pct>=95?'⚠ ใกล้ค่าสูงสุดของร่างกาย ควรชะลอความหนักและพักหายใจ':'อยู่ใน'+zoneOf(pct)+' (HR สูงสุดประมาณ '+mx+' ครั้ง/นาที)';
+if(hasRR&&r)m+=' • HRV '+Math.round(r)+' ms '+(r>50?'(ฟื้นตัวดี)':r>20?'(ปานกลาง)':'(ต่ำ อาจเหนื่อยล้าหรือเครียด)');
+$('ana').textContent=m;
+const c=$('trend'),x=c.getContext('2d');c.width=c.clientWidth;c.height=c.clientHeight;x.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--gold');x.lineWidth=2;x.beginPath();
+const lo=Math.min(...h)-3,hi=Math.max(...h)+3;h.forEach((v,i)=>{const px=i/(h.length-1||1)*c.width,py=c.height-(v-lo)/(hi-lo)*c.height;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
+const g=(x,m,s,a)=>a*Math.exp(-((x-m)**2)/(2*s*s));
+const wave=p=>{p%=1;return g(p,.15,.025,.12)+g(p,.27,.008,-.12)+g(p,.3,.01,1)+g(p,.33,.01,-.25)+g(p,.55,.05,.25)};
+let last=performance.now();
+function ecg(now){const dt=Math.min(.05,(now-last)/1000);last=now;const c=$('ecg'),x=c.getContext('2d');c.width=c.clientWidth;c.height=c.clientHeight;
+phase+=dt*(bpm||60)/60;buf.push(wave(phase));while(buf.length>c.width/2)buf.shift();
+x.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--line');x.lineWidth=1;for(let i=0;i<c.width;i+=25){x.beginPath();x.moveTo(i,0);x.lineTo(i,c.height);x.stroke()}
+x.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--red');x.lineWidth=2;x.beginPath();buf.forEach((v,i)=>{const px=i*2,py=c.height*.8-v*c.height*.6;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();requestAnimationFrame(ecg)}
+requestAnimationFrame(ecg);
+
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;t=0;hist=[];rr=[];[...$('modes').querySelectorAll('button')].forEach(x=>x.classList.toggle('on',x==b));sim();});
+$('age').oninput=render;
+$('th').onclick=()=>{const d=document.documentElement;const dark=getComputedStyle(d).colorScheme.includes('dark');d.dataset.theme=dark?'light':'dark';render()};
+$('bg').onclick=()=>$('lk').classList.toggle('open');$('lk').onclick=()=>$('lk').classList.remove('open');
+$('bSim').onclick=()=>{live=false;$('src').textContent='แหล่งข้อมูล: จำลอง'};
+$('bBle').onclick=async()=>{try{const d=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}]});const s=await(await d.gatt.connect()).getPrimaryService('heart_rate');const ch=await s.getCharacteristic('heart_rate_measurement');await ch.startNotifications();live=true;hist=[];rr=[];$('src').textContent='แหล่งข้อมูล: Bluetooth – '+(d.name||'อุปกรณ์');
+ch.addEventListener('characteristicvaluechanged',e=>{const v=e.target.value,f=v.getUint8(0),w=f&1;let o=w?3:2;const b=w?v.getUint16(1,true):v.getUint8(1);const r=[];if(f&8)o+=2;if(f&16)for(;o+1<v.byteLength;o+=2)r.push(v.getUint16(o,true)/1024*1000);setBpm(b,r)})}catch(e){$('src').textContent='เชื่อมต่อไม่ได้: '+(navigator.bluetooth?'ยกเลิกหรืออุปกรณ์ไม่รองรับ':'เบราว์เซอร์นี้ไม่รองรับ Bluetooth')}};
+$('bSer').onclick=async()=>{try{const p=await navigator.serial.requestPort();await p.open({baudRate:115200});live=true;hist=[];rr=[];$('src').textContent='แหล่งข้อมูล: USB Serial';const rd=p.readable.getReader(),dec=new TextDecoder();let s='';
+(async()=>{for(;;){const{value,done}=await rd.read();if(done)break;s+=dec.decode(value);const L=s.split('\n');s=L.pop();L.forEach(l=>{const m=l.match(/\d{2,3}/);if(m&&+m[0]>30&&+m[0]<220)setBpm(+m[0])})}})()}catch(e){$('src').textContent='เชื่อมต่อไม่ได้: '+(navigator.serial?'ยกเลิกหรือพอร์ตไม่พร้อม':'เบราว์เซอร์นี้ไม่รองรับ USB Serial')}};
+
+try{const o=JSON.parse(localStorage.getItem('cdgw')||'{}');if(o.u)$('gUrl').value=o.u;if(o.t)$('gTop').value=o.t;if(o.n)$('gUser').value=o.n}catch(e){}
+$('gCon').onclick=()=>{if(mq){const c=mq;mq=null;c.end();$('gSt').textContent='ตัดการเชื่อมต่อแล้ว';$('gCon').textContent='เชื่อมต่อ Gateway';return}
+if(!window.mqtt){$('gSt').textContent='โหลดไลบรารี MQTT ไม่ได้';return}
+const o={reconnectPeriod:3000,clientId:'pulse-'+Math.random().toString(16).slice(2,8)};if($('gUser').value){o.username=$('gUser').value;o.password=$('gPass').value}
+try{localStorage.setItem('cdgw',JSON.stringify({u:$('gUrl').value,t:$('gTop').value,n:$('gUser').value}))}catch(e){}
+try{const c=mq=mqtt.connect($('gUrl').value,o);c.on('connect',()=>{$('gSt').textContent='เชื่อมต่อ Gateway แล้ว ✓';$('gCon').textContent='ตัดการเชื่อมต่อ'});c.on('error',e=>{$('gSt').textContent='ผิดพลาด: '+e.message});c.on('close',()=>{if(mq)$('gSt').textContent='กำลังเชื่อมใหม่…'})}catch(e){mq=null;$('gSt').textContent='URL ไม่ถูกต้อง'}};
+function pub(){if(!mq||!mq.connected)return;const r=rmssd();mq.publish($('gTop').value,JSON.stringify({bpm:bpm,hrv:hasRR&&r?Math.round(r):0,pct:Math.round(bpm/(220-age())*100),mode_id:{sit:0,ex:1,sl:2}[mode],kit:curKit,ts:Date.now()}),{qos:0})}
+/* 3D */
+let R,S,Cam,G,drag=false,px=0,py=0,ok=true;
+const M=(geo,c,p=[0,0,0],r=[0,0,0],o=1)=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:c,metalness:.35,roughness:.45,side:THREE.DoubleSide,transparent:o<1,opacity:o}));m.position.set(...p);m.rotation.set(...r);return m};
+const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),C=(r,h,o=false,tl=Math.PI*2,ts=0)=>new THREE.CylinderGeometry(r,r,h,48,1,o,ts,tl),T=(r,t,a=Math.PI*2)=>new THREE.TorusGeometry(r,t,16,64,a);
+const H=Math.PI/2;
+function build(k){const a=[];
+switch(k){
+case'band':a.push(M(C(1.3,.9,true),'#2b2b2b'),M(B(1.1,1,.3),'#111',[0,0,1.4]),M(B(.9,.8,.02),'#d9a441',[0,0,1.56]));break;
+case'watch':a.push(M(C(1.3,.8,true),'#5a3b1a'),M(C(.75,.3),'#222',[0,0,1.45],[H,0,0]),M(C(.62,.04),'#d9a441',[0,0,1.62],[H,0,0]));break;
+case'strap':a.push(M(C(1.7,.5,true,5.1,.6),'#2b2b2b'),M(B(1.1,.7,.3),'#a3322a',[0,0,1.8]),M(C(.15,.05),'#ddd',[-.8,0,1.78],[H,0,0]),M(C(.15,.05),'#ddd',[.8,0,1.78],[H,0,0]));break;
+case'clip':a.push(M(B(2.6,.5,1.3),'#e8e8e8',[0,-.5,0]),M(B(2.6,.5,1.3),'#dcdcdc',[0,.5,0],[0,0,.06]),M(B(1.2,.05,.6),'#d9a441',[0,.78,0]),M(C(.38,1.8),'#e8b9a0',[0,0,0],[0,0,H]),M(C(.12,.05),'#f33',[0,-.24,0]));break;
+case'esp':a.push(M(B(2.6,.12,1.3),'#1f6b3a'),M(B(.9,.14,.8),'#111',[-.5,.13,0]),M(B(.7,.06,1),'#c9a227',[.9,.1,0]),M(B(.8,.1,.8),'#1e3a8a',[0,0,1.8]),M(C(.15,.05),'#f33',[0,.08,1.8]),M(C(.03,1.2),'#ddd',[0,0,1.1],[H,0,0]));for(let i=0;i<8;i++)a.push(M(C(.04,.4),'#ccb',[-1+i*.28,-.2,-.5]));break;
+case'nano':a.push(M(B(3.2,.1,1.1),'#1b4f9c'),M(B(.5,.25,.5),'#bbb',[-1.7,.15,0]),M(B(1.1,.12,.5),'#111',[.3,.11,0]),M(C(.45,.1),'#a3322a',[2.4,0,1.3]),M(C(.03,1.6),'#ddd',[1.6,0,.7],[0,0,H]));break;
+case'ear':a.push(M(T(.95,.09,4),'#555',[0,0,0],[0,0,.6]),M(B(.5,.6,.3),'#222',[-.8,-.4,0]),M(C(.15,.3),'#f33',[-.8,-.05,.2],[H,0,0]),M(B(.4,.5,.3),'#222',[.7,.85,0]));break;
+case'arm':a.push(M(C(1.5,1.6,true),'#333'),M(B(1.3,.7,.3),'#9c6b1f',[0,0,1.55]),M(C(.18,.04),'#f33',[0,0,1.72],[H,0,0]));break;
+case'ring':a.push(M(T(1.1,.28),'#c9a227'),M(B(.6,.35,.4),'#111',[0,1.15,0]),M(C(.1,.05),'#2f2',[0,1.35,0]));break;
+case'bed':a.push(M(B(4.2,.3,2.6),'#6b7a99',[0,0,0],[0,0,0],.55),M(C(.4,.06),'#d9a441',[-.9,-.25,0]),M(C(.4,.06),'#d9a441',[.9,-.25,0]),M(B(.8,.4,.6),'#222',[2.7,-.2,0]),M(C(.03,1),'#ddd',[2.2,-.25,0],[0,0,H]));break}
+return a}
+function init3(){try{R=new THREE.WebGLRenderer({canvas:$('v3'),antialias:true,alpha:true});S=new THREE.Scene();Cam=new THREE.PerspectiveCamera(40,1,.1,100);Cam.position.z=8;G=new THREE.Group();S.add(G);S.add(new THREE.AmbientLight(0xffffff,.75));const d=new THREE.DirectionalLight(0xffffff,1);d.position.set(3,5,4);S.add(d);
+const cv=$('v3');cv.onpointerdown=e=>{drag=true;px=e.clientX;py=e.clientY};addEventListener('pointerup',()=>drag=false);addEventListener('pointermove',e=>{if(!drag)return;G.rotation.y+=(e.clientX-px)*.01;G.rotation.x+=(e.clientY-py)*.01;px=e.clientX;py=e.clientY});
+const rs=()=>{const w=cv.clientWidth||400;R.setSize(w,320,false);Cam.aspect=w/320;Cam.updateProjectionMatrix()};rs();addEventListener('resize',rs);
+(function l(){if(!drag)G.rotation.y+=.008;R.render(S,Cam);requestAnimationFrame(l)})()}catch(e){ok=false;$('v3').outerHTML='<div class="ana">อุปกรณ์นี้แสดง 3D ไม่ได้</div>'}}
+function pick(i){const k=KITS[i];curKit=k.n;[...$('kits').children].forEach((c,j)=>c.classList.toggle('on',i==j));
+if(ok){G.clear();G.rotation.set(.35,-.6,0);build(k.m).forEach(m=>G.add(m))}
+const how=k.k=='ble'?'กด “เชื่อมต่อ Bluetooth” แล้วเลือกอุปกรณ์':'เสียบ USB กด “เชื่อมต่อ USB” ให้บอร์ดพิมพ์ค่า BPM ทีละบรรทัด (115200 baud)';
+$('det').innerHTML=`<h3>${k.e} ${k.n}</h3><p><span class="tag">${k.t}</span> <b>${k.p}</b> • ความแม่น ${k.a}</p><p>🔬 เซ็นเซอร์: ${k.s}<br>🎯 เหมาะกับ: ${k.u}</p><b>ชิ้นส่วน / ที่ต้องมี</b><ul>${k.parts.map(x=>'<li>'+x+'</li>').join('')}</ul><p>🔗 <b>เชื่อมต่อ CoreDash:</b> ${how}</p><p class="sub">💡 ${k.note}</p><button onclick="scrollTo({top:0,behavior:'smooth'});$('src').textContent='เลือกชุด: ${k.n} (กดเชื่อมต่อเพื่อใช้งานจริง)'">ใช้ชุดนี้ในแดชบอร์ด</button>`}
+$('kits').innerHTML=KITS.map((k,i)=>`<div class="k" onclick="pick(${i})"><b>${k.e} ${k.n}</b><br><span class="tag">${k.t}</span><br><small>${k.p}</small></div>`).join('');
+init3();pick(1);sim();
+</script></body></html>
