@@ -247,6 +247,14 @@ body.locked .lock{display:grid}body.locked .app{filter:blur(6px);pointer-events:
 .dk em{font-style:normal;font-size:12px;color:var(--mu);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.dk.warn em{color:var(--warn);font-weight:600}.dk.bad b{color:var(--bad)}
 .dana{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:8px 18px}.dana .ar{min-height:0;font-size:14px}
 @media(max-width:1100px){.dhero{grid-template-columns:1fr}.dban{grid-template-columns:1fr}}
+.bgrid{display:grid;grid-template-columns:130px minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:center}
+.bring-s{width:130px;height:130px;display:block}
+.bfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.bfacts>div{background:#faf7ef;border-radius:12px;padding:9px 12px;display:grid;gap:1px}.bfacts span{font-size:12px;color:var(--mu);font-weight:600}.bfacts b{font-family:'Noto Serif Thai';font-size:18px;color:var(--navy);line-height:1.2}.bfacts em{font-style:normal;font-size:12px;color:var(--mu)}
+.bchart h4{font-size:13px;font-family:Sarabun;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;gap:8px;margin-bottom:2px}.bchart h4 small{font-size:11.5px;color:var(--mu);font-weight:500}
+.bset{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.bset summary{cursor:pointer;font-weight:700;color:var(--water);min-height:36px;display:flex;align-items:center}
+.bform{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0}.bset .note{font-size:12.5px;color:var(--mu)}
+@media(max-width:1000px){.bgrid{grid-template-columns:1fr}.bring{justify-self:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -398,6 +406,8 @@ const EN_RX=[
  [/^วันที่ใช้มากสุด (.+) ([\d.,]+) ม³ \(([\d.,]+)× ค่าเฉลี่ย\)$/g,'Busiest day $1 $2 m³ ($3× the average)'],
  [/^มิเตอร์ ([\d\w]+) · รายงานล่าสุด (.+)$/g,'Meter $1 · last report $2'],[/^เฉลี่ย ([\d.,]+) ลิตร\/วัน$/g,'avg $1 L/day'],[/^คาดทั้งเดือน ([\d.,]+) ม³ · ฿([\d.,]+)$/g,'Forecast month $1 m³ · ฿$2'],[/^เกินเกณฑ์ ([\d.,]+) ติดกัน (\d+) คืน$/g,'Above $1 for $2 nights in a row'],[/^ลดลง ([\d.,]+) mV\/สัปดาห์$/g,'Falling $1 mV/week'],[/^ข้อมูลเริ่ม (.+)$/g,'Data since $1'],[/^(\d+) ม³ ของการใช้$/g,'$1% of use'],[/^([\d.,]+)% ของการใช้$/g,'$1% of usage'],
  [/^มากกว่า$|^น้อยกว่า$/g,m=>m==='มากกว่า'?'more':'less'],[/เมื่อวาน ณ เวลาเดียวกัน ([\d.,]+)% \(([\d.,]+) ลิตร\)/g,' than yesterday at the same time: $1% ($2 L)'],
+ [/^([\d.,]+) ปี$/g,'$1 yr'],[/^([\d.,]+) เดือน$/g,'$1 months'],[/^คาดใช้ได้อีก ~(.+)$/g,'est. ~$1 left'],[/^~([\d.,]+) ปี$/g,'~$1 yr'],[/^~([\d.,]+) เดือน$/g,'~$1 months'],[/^ใช้ไปแล้ว ([\d.,]+) (ปี|เดือน)$/g,(m,n,u)=>'Used '+n+(u==='ปี'?' yr':' months')],[/^ช่วง ([\d.,]+)–([\d.,]+) ปี \(กระแส ([\d.,]+)–([\d.,]+) µA\)$/g,'Range $1–$2 yr (current $3–$4 µA)'],[/^([\d.,]+)% ของอายุรวม$/g,'$1% of total life'],[/^เมื่อเหลือ 20% · หมดราว (.+)$/g,'at 20% left · ends around $1'],[/^\+([\d.,]+) ปี$/g,'+$1 yr'],[/^ติดตั้ง$/g,'Installed'],[/^ตอนนี้$/g,'Now'],[/^ช่วงวางแผนเปลี่ยน$/g,'Plan replacement'],
+ [/^แบตเตอรี่คาดใช้ได้อีก ~(.+) \(ถึงราว (.+)\)$/g,'Battery expected to last ~$1 more (until about $2)'],
  [/วันในสัปดาห์ที่ใช้มากสุดคือวัน(อาทิตย์|จันทร์|อังคาร|พุธ|พฤหัสบดี|ศุกร์|เสาร์)/g,(m,d)=>'busiest weekday: '+WDF[d]],
  [/ใน (\d+) คืนล่าสุดมีน้ำไหลช่วงตี 2–4 เกิน ([\d.,]+) ลิตร\/ชม\. ควรตรวจก๊อกและท่อ/g,'of the last $1 nights had flow at 02:00–04:00 above $2 L/h. Check taps and pipes'],
  [/ช่วงตี 2–4 น้ำไหลต่ำกว่า ([\d.,]+) ลิตร\/ชม\. เกือบทุกคืน/g,'Flow at 02:00–04:00 stayed below $1 L/h on almost every night'],
@@ -413,6 +423,8 @@ const EN_RX=[
  [/^(\d+) วัน$/g,'$1 days'],[/(\d+) วัน\b/g,'$1 days']
 ];
 const EN_TX={
+ 'ติดตั้ง · ตอนนี้':'Installed · now','อายุแบตเตอรี่ (ประมาณการ)':'Battery life (estimate)','คำนวณจากความจุแบตเตอรี่และกระแสเฉลี่ยของบอร์ด · แรงดันของแบตลิเธียมแทบไม่ตกจนใกล้หมด จึงใช้แรงดันเป็นตัวตรวจสอบเสริมเท่านั้น':'Calculated from battery capacity and average board current · lithium voltage barely drops until nearly empty, so voltage is only a secondary check','อายุการทำงานรวม':'Total service life','เริ่มนับจากข้อมูลแรก':'Counted from first data','วันที่ติดตั้ง':'Installed','คงเหลือ':'Remaining','ควรวางแผนเปลี่ยนราว':'Plan replacement around','แบตเตอรี่คงเหลือตามเวลา':'Battery remaining over time','เส้นประทอง = ตอนนี้':'gold dashed = now','ปรับสมมติฐานการคำนวณ':'Adjust assumptions','ความจุแบตเตอรี่ (mAh)':'Battery capacity (mAh)','กระแสเฉลี่ยของบอร์ด (µA)':'Average board current (µA)','ความจุที่ใช้ได้จริง (%)':'Usable capacity (%)','Self-discharge (%/ปี)':'Self-discharge (%/year)','วันที่ติดตั้งมิเตอร์เครื่องนี้':'Installation date of this meter','แบตหมดเร็วสุด':'Earliest battery end',
+ 'สูตร: อายุ = (ความจุ × ใช้ได้จริง%) ÷ (กระแสเฉลี่ย + self-discharge) · ค่าเริ่มต้น FDK CR17500EP 3,000 mAh กระแสเฉลี่ย 28–30 µA self-discharge 0.5%/ปี ตามสเปก FDK อายุใช้งานตามปฏิทินของแบตคือ 15–20 ปี · ยังไม่รวมกระแสพิเศษ เช่น อ่าน NFC บ่อย หรืออุณหภูมิสุดขั้ว · ถ้าไม่ระบุวันติดตั้ง จะเริ่มนับจากวันที่ระบบได้ข้อมูลแรก':'Formula: life = (capacity × usable%) ÷ (average current + self-discharge) · defaults: FDK CR17500EP 3,000 mAh, 28–30 µA average, 0.5%/year self-discharge per FDK spec; battery calendar life 15–20 years · excludes extra current such as frequent NFC reads or extreme temperatures · without an installation date, counting starts from the first data received',
  '<b>ใกล้เคียง</b>เมื่อวาน ณ เวลาเดียวกัน':'<b>about the same</b> as yesterday at the same time','← มิเตอร์ทั้งหมด':'← All meters','เครื่องก่อนหน้า':'Previous meter','เครื่องถัดไป':'Next meter','รายละเอียดมิเตอร์':'Meter details','คลิกเพื่อดูรายละเอียดมิเตอร์นี้':'Click for this meter\'s details',
  '7 วันล่าสุด':'Last 7 days','ลิตร/วัน':'L/day','เดือนนี้':'This month','ช่วงใช้น้ำมากสุด':'Peak usage hour','อัตราไหลล่าสุด':'Latest flow rate','ลิตร/ชม.':'L/h','ไหลต่ำสุดตี 2–4':'Night minimum 02–04','อยู่ในเกณฑ์ปกติ':'Within normal range','แบตเตอรี่มิเตอร์':'Meter battery','คงที่':'Stable','ต่ำกว่าเกณฑ์':'Below threshold','สัญญาณ DCC':'DCC signal','อ่อนมาก':'Very weak','อ่อน':'Weak','ปานกลาง':'Fair','ดีมาก':'Excellent','ดี':'Good','อุณหภูมิ':'Temperature','จาก DCC':'from DCC','ค่าสะสมรวม':'Totalizer','ความครบของข้อมูล':'Data completeness','ใน 24 ชั่วโมงล่าสุด':'in the last 24 hours',
  'เร่งด่วน — ต้องตรวจสอบ':'Urgent — needs inspection','มีคำเตือน — ควรตรวจสอบ':'Warnings — please inspect','ขาดการรายงาน':'No report','ทำงานปกติ':'Operating normally','ยังไม่มีรายงานจากมิเตอร์นี้ในวันนี้':'No report from this meter yet today','ยังไม่มีข้อมูลเมื่อวานให้เทียบ':'No data for yesterday to compare',
@@ -701,6 +713,7 @@ function meterInsights(id,s0,C,x){const out=[],end=C.end,L=s0.L,v=x.v,nd=v.filte
  if(s0.online&&cov<70)P.push([2,'📡','warn',`รายงานได้เพียง ${cov}% ใน 24 ชม. — สัญญาณ DCC ไม่เสถียร`]);
  if(avg>0&&x.ys>0&&today>x.ys*1.8&&today>avg*1.5)P.push([3,'⚡','warn',`วันนี้ใช้สูงกว่าปกติ: ${fmt(today,0)} ลิตร (${fmt(today/Math.max(1,avg),1)}× ของค่าเฉลี่ย)`]);
  if(tot>0)P.push([4,'⏰','info',`ใช้น้ำมากสุดช่วง ${String(pk).padStart(2,'0')}:00–${String(pk+1).padStart(2,'0')}:00 (${fmt(hr[pk]/tot*100,0)}% ของการใช้)`]);
+ {const B=batLife(id);P.push([4.5,'🔋',B.pct<.2?'warn':'info',`แบตเตอรี่คาดใช้ได้อีก ~${yrs(B.rem)} (ถึงราว ${mon(B.end)})`]);if(L.battery!=null&&L.battery<BAT_LOW&&B.pct>.5)P.push([2.5,'⚠','warn',`แรงดันแบต ${fmt(L.battery,2)} V ต่ำกว่าที่คำนวณไว้ (ควรเหลือ ${fmt(B.pct*100,0)}%) — ตรวจกระแสรั่วหรืออุณหภูมิ`]);}
  if(mt>0&&nd>=2)P.push([5,'🧾','info',`คาดทั้งเดือนนี้ ≈ ${fmt(fc,1)} ม³ (฿${fmt(fc*S.price,0)})`]);
  if(nl.of>=1&&!(nl.of>=2&&nl.n>=Math.min(3,nl.of)))P.push([6,'✅','ok',nl.min>0?`กลางคืน 02–04 น. ไหลต่ำสุด ${fmt(nl.min,0)} ลิตร/ชม. — ยังไม่เข้าเกณฑ์รั่ว`:'กลางคืน 02–04 น. ไม่มีน้ำไหล — ไม่พบสัญญาณน้ำรั่ว']);
  if(avg>0){const mx=Math.max(...full),ix=v.indexOf(mx);if(mx>avg*1.5)P.push([7,'📈','info',`วันที่ใช้มากสุด ${WD[new Date(x.keys[ix]+'T12:00').getDay()]} ${dlab(Date.parse(x.keys[ix]+'T12:00'))} ${fmt(mx/1000,2)} ม³ (${fmt(mx/avg,1)}× ค่าเฉลี่ย)`]);}
@@ -732,8 +745,28 @@ function meterSummary(ids,st,C){const on=st.filter(s=>s.online).length,al=ids.ma
  const today=ids.reduce((a,id)=>a+(daily(id,C.today0,C.today0+D).get(dkey(C.today0))||0),0),bats=st.map(s=>s.L.battery).filter(x=>x!=null),minB=bats.length?Math.min(...bats):null;
  const T=[['📶','ออนไลน์',on+' / '+ids.length,on===ids.length?'ok':'warn'],['⚠','คำเตือนที่ยังไม่หาย',String(open),open?(bad?'bad':'warn'):'ok'],['💧','ใช้น้ำวันนี้ (รวม)',fmt(today/1000,2)+' ม³','ok']];
  if(minB!=null)T.push(['🔋','แบตต่ำสุด',fmt(minB,2)+' V',minB<BAT_LOW?'warn':'ok']);
+ {const rem=ids.map(i=>batLife(i).rem),mr=Math.min(...rem);T.push(['⏳','แบตหมดเร็วสุด','~'+yrs(mr),mr<1?'warn':'ok']);}
  return T.map(t=>`<div class="ms ${t[3]}"><i>${t[0]}</i><span>${t[1]}</span><b>${t[2]}</b></div>`).join('');}
 
+/* ---------- อายุแบตเตอรี่ (ประมาณการจากความจุ + กระแสเฉลี่ยของบอร์ด) ---------- */
+const BATD={cap:3000,uA:29,use:90,sd:.5}; /* FDK CR17500EP 3000 mAh (จริง ~3050 @5mA) · กระแสเฉลี่ย 28–30 µA · ใช้ได้จริง 90% · self-discharge 0.5%/ปี (สเปก FDK, จริง ~0.3%) */
+function batCfg(){return Object.assign({},BATD,store.get('bat',{}));}
+function batLife(id){const b=batCfg(),recs=S.meters[id],inst0=store.get('inst',{})[id],inst=inst0?+inst0:recs[0].t,
+ calc=uA=>{const eff=uA/1000+b.sd/100*b.cap/8760;return b.cap*b.use/100/eff/8760;};
+ const T=calc(b.uA),lo=calc(b.uA+1),hi=calc(Math.max(1,b.uA-1)),el=Math.max(0,(Date.now()-inst)/(365.25*D)),rem=Math.max(0,T-el);
+ return {T,lo,hi,el,rem,pct:T>0?Math.min(1,rem/T):0,inst,end:inst+T*365.25*D,custom:!!inst0,b};}
+const mon=t=>new Date(t).toLocaleDateString(LOC,{month:'long',year:'numeric'});
+const yrs=y=>y>=1?fmt(y,1)+' ปี':fmt(y*12,0)+' เดือน';
+function batRingSVG(B){const r=40,C=2*Math.PI*r,col=B.pct>.5?'#2f8a5b':B.pct>.2?'#c27c12':'#b83a3a';
+ return `<svg viewBox="0 0 110 110" class="bring-s"><circle cx="55" cy="55" r="${r}" fill="none" stroke="#e8e2d3" stroke-width="11"/><circle cx="55" cy="55" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${f2(C*B.pct)} ${f2(C)}" transform="rotate(-90 55 55)"/>
+ <text x="55" y="52" text-anchor="middle" font-family="Noto Serif Thai,serif" font-size="22" font-weight="700" fill="#13233f">${fmt(B.pct*100,0)}%</text><text x="55" y="70" text-anchor="middle" font-size="10.5" fill="#6b7385" font-family="Sarabun,sans-serif">คงเหลือ</text></svg>`;}
+function batCurveSVG(B,gid){const W=320,Hh=104,pl=8,pr=8,pt=12,pb=22,X=y=>pl+(W-pl-pr)*Math.min(1,y/B.T),Y=p=>pt+(Hh-pt-pb)*(1-p),now=X(B.el),
+ line=`M${f2(X(0))} ${f2(Y(1))}L${f2(X(B.T))} ${f2(Y(0))}`,area=line+`L${f2(X(0))} ${f2(Y(0))}Z`,zx=X(B.T*.8);
+ return `<svg class="mini" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6fb2" stop-opacity=".35"/><stop offset="1" stop-color="#1f6fb2" stop-opacity=".03"/></linearGradient></defs>
+ <rect x="${f2(zx)}" y="${pt}" width="${f2(X(B.T)-zx)}" height="${Hh-pt-pb}" fill="#b83a3a" opacity=".09"/><path d="${area}" fill="url(#${gid})"/><path d="${line}" stroke="#1f6fb2" stroke-width="2" fill="none"/>
+ <line x1="${f2(now)}" x2="${f2(now)}" y1="${pt}" y2="${Hh-pb}" stroke="#b8892b" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="${f2(now)}" cy="${f2(Y(B.pct))}" r="4.5" fill="#b8892b" stroke="#fff" stroke-width="1.5"/>
+ ${now>60?`<text x="${pl}" y="${Hh-6}" font-size="9.5" fill="#8b93a5">ติดตั้ง</text>`:''}<text x="${f2(now>60?Math.min(W-40,now):pl)}" y="${Hh-6}" text-anchor="${now>60?'middle':'start'}" font-size="9.5" font-weight="700" fill="#9a6f10">${now>60?'ตอนนี้':'ติดตั้ง · ตอนนี้'}</text><text x="${W-pr}" y="${Hh-6}" text-anchor="end" font-size="9.5" fill="#8b93a5">+${fmt(B.T,1)} ปี</text>
+ <text x="${W-pr}" y="${pt+9}" text-anchor="end" font-size="9" fill="#b83a3a">ช่วงวางแผนเปลี่ยน</text></svg>`;}
 /* ---------- หน้ารายละเอียดมิเตอร์ (เปิดจากการ์ดในหน้า "มิเตอร์" · #m/<เลขมิเตอร์>) ---------- */
 function renderDetail(ids,st,Cg){const id=S.detail,i=ids.indexOf(id);if(i<0){location.hash='meters';return;}
  const s0=st[i],L=s0.L,sv=S.meter;S.meter=id;let C;try{C=compute();}finally{S.meter=sv;}
@@ -751,7 +784,7 @@ function renderDetail(ids,st,Cg){const id=S.detail,i=ids.indexOf(id);if(i<0){loc
  kp('⏰','ช่วงใช้น้ำมากสุด',C.sl.length?String(pkH).padStart(2,'0')+':00–'+String(pkH+1).padStart(2,'0')+':00':'—',C.sl.length?fmt(C.hour[pkH]/(C.hour.reduce((a,b)=>a+b,0)||1)*100,0)+'% ของการใช้':'');
  if(L.flow!=null)kp('🚿','อัตราไหลล่าสุด',fmt(L.flow*1000,L.flow*1000>=100?0:1)+' <small>ลิตร/ชม.</small>',tlab(L.t),L.flow<0?'bad':'');
  if(nightMin!=null)kp('🌙','ไหลต่ำสุดตี 2–4',fmt(nightMin,0)+' <small>ลิตร/ชม.</small>',nl.n>=Math.min(3,nl.of)&&nl.of>=2?'เกินเกณฑ์ '+fmt(S.leakTh,0)+' ติดกัน '+nl.n+' คืน':'อยู่ในเกณฑ์ปกติ',nl.n>=Math.min(3,nl.of)&&nl.of>=2?'warn':'');
- if(L.battery!=null)kp('🔋','แบตเตอรี่มิเตอร์',fmt(L.battery,2)+' <small>V</small>',`<span class="batt"><i style="width:${Math.round(bp*22)}px;background:${L.battery<BAT_LOW?'var(--bad)':'var(--ok)'}"></i></span> ${bdelta!=null?(bdelta<-.005?'ลดลง '+fmt(Math.abs(bdelta)*1000,0)+' mV/สัปดาห์':'คงที่'):L.battery<BAT_LOW?'ต่ำกว่าเกณฑ์':'ปกติ'}`,L.battery<BAT_LOW?'warn':'');
+ if(L.battery!=null){const B=batLife(id);kp('🔋','แบตเตอรี่มิเตอร์',fmt(L.battery,2)+' <small>V</small>',`<span class="batt"><i style="width:${Math.round(bp*22)}px;background:${L.battery<BAT_LOW?'var(--bad)':'var(--ok)'}"></i></span> คาดใช้ได้อีก ~${yrs(B.rem)}`+(bdelta!=null&&(bats[bats.length-1].t-bats[0].t)>=30*D?(bdelta<-.005?' · ลดลง '+fmt(Math.abs(bdelta)*1000,0)+' mV/สัปดาห์':' · แรงดันคงที่'):''),L.battery<BAT_LOW||B.pct<.2?'warn':'');}
  if(L.rssi!=null)kp('📶','สัญญาณ DCC',L.rssi+' <small>dBm</small>',`<span class="bars">${[1,2,3,4].map(k=>`<i class="${k<=bars?'on':''}" style="height:${k*3}px"></i>`).join('')}</span> ${['อ่อนมาก','อ่อน','ปานกลาง','ดี','ดีมาก'][bars]}`);
  if(L.temp!=null)kp('🌡','อุณหภูมิ',fmt(L.temp,0)+' <small>°C</small>','จาก DCC');
  if(L.reverse!=null&&L.reverse>0)kp('↩','ไหลย้อนสะสม',fmt(L.reverse,3)+' <small>ม³</small>','');
@@ -759,7 +792,7 @@ function renderDetail(ids,st,Cg){const id=S.detail,i=ids.indexOf(id);if(i<0){loc
  const cnt24=recs.filter(r=>r.t>end-D).length,cov=Math.min(100,Math.round(cnt24/96*100));kp('📡','ความครบของข้อมูล',cov+'<small>%</small>','ใน 24 ชั่วโมงล่าสุด',cov<70?'warn':'');
  const sev=worst==='bad'?['bad','เร่งด่วน — ต้องตรวจสอบ']:worst==='warn'?['warn','มีคำเตือน — ควรตรวจสอบ']:worst==='off'?['off','ขาดการรายงาน']:['ok','ทำงานปกติ'];
  const idx=ids.indexOf(id),prev=ids[(idx-1+ids.length)%ids.length],next=ids[(idx+1)%ids.length];
- const evs=events().filter(e=>e.id===id);
+ const evs=events().filter(e=>e.id===id),BL=batLife(id);
  $('detail').innerHTML=`
  <div class="dhead"><a class="btn" href="#meters">← มิเตอร์ทั้งหมด</a><div class="dnav"><a class="btn" href="#m/${esc(prev)}" title="เครื่องก่อนหน้า">◀ ${esc(prev)}</a><a class="btn" href="#m/${esc(next)}" title="เครื่องถัดไป">${esc(next)} ▶</a></div></div>
  <div class="dhero">
@@ -770,6 +803,20 @@ function renderDetail(ids,st,Cg){const id=S.detail,i=ids.indexOf(id);if(i<0){loc
     <div class="say">${noToday?'ยังไม่มีรายงานจากมิเตอร์นี้ในวันนี้':dt==null?'ยังไม่มีข้อมูลเมื่อวานให้เทียบ':Math.abs(dt)<1?'<b>ใกล้เคียง</b>เมื่อวาน ณ เวลาเดียวกัน':`<b>${dt>0?'มากกว่า':'น้อยกว่า'}</b>เมื่อวาน ณ เวลาเดียวกัน ${fmt(Math.abs(dt),0)}% (${fmt(Math.abs(today-yest),0)} ลิตร)`}</div><span class="tag ${sev[0]}">${sev[1]}</span></div>
     <div class="dsp">${areaSVG(h24.a,h24.t0,'#9ed0ff','dsp'+i,S.leakTh)}<small>24 ชั่วโมงล่าสุด (ลิตร/ชม.)</small></div></div>
    <div class="dks">${K.join('')}</div></div></div>
+ <div class="card batc" style="margin-bottom:14px"><h2>อายุแบตเตอรี่ (ประมาณการ)</h2><div class="sub">คำนวณจากความจุแบตเตอรี่และกระแสเฉลี่ยของบอร์ด · แรงดันของแบตลิเธียมแทบไม่ตกจนใกล้หมด จึงใช้แรงดันเป็นตัวตรวจสอบเสริมเท่านั้น</div>
+  <div class="bgrid"><div class="bring">${batRingSVG(BL)}</div>
+   <div class="bfacts"><div><span>อายุการทำงานรวม</span><b>${yrs(BL.T)}</b><em>ช่วง ${fmt(BL.lo,1)}–${fmt(BL.hi,1)} ปี (กระแส ${fmt(BL.b.uA+1,0)}–${fmt(Math.max(1,BL.b.uA-1),0)} µA)</em></div>
+    <div><span>${BL.custom?'วันที่ติดตั้ง':'เริ่มนับจากข้อมูลแรก'}</span><b>${new Date(BL.inst).toLocaleDateString(LOC,{day:'numeric',month:'short',year:'numeric'})}</b><em>ใช้ไปแล้ว ${yrs(BL.el)}</em></div>
+    <div><span>คงเหลือ</span><b>${yrs(BL.rem)}</b><em>${fmt(BL.pct*100,0)}% ของอายุรวม</em></div>
+    <div><span>ควรวางแผนเปลี่ยนราว</span><b>${mon(BL.inst+BL.T*.8*365.25*D)}</b><em>เมื่อเหลือ 20% · หมดราว ${mon(BL.end)}</em></div></div>
+   <div class="bchart"><h4>แบตเตอรี่คงเหลือตามเวลา <small>เส้นประทอง = ตอนนี้</small></h4>${batCurveSVG(BL,'bc'+i)}</div></div>
+  <details class="bset" id="bset"><summary>ปรับสมมติฐานการคำนวณ</summary>
+   <div class="bform"><label class="field">ความจุแบตเตอรี่ (mAh)<input type="number" id="bCap" min="100" step="100" value="${BL.b.cap}"></label>
+    <label class="field">กระแสเฉลี่ยของบอร์ด (µA)<input type="number" id="bUa" min="1" step="1" value="${BL.b.uA}"></label>
+    <label class="field">ความจุที่ใช้ได้จริง (%)<input type="number" id="bUse" min="30" max="100" step="5" value="${BL.b.use}"></label>
+    <label class="field">Self-discharge (%/ปี)<input type="number" id="bSd" min="0" max="10" step="0.1" value="${BL.b.sd}"></label>
+    <label class="field">วันที่ติดตั้งมิเตอร์เครื่องนี้<input type="date" id="bInst" value="${BL.custom?new Date(BL.inst).toISOString().slice(0,10):''}"></label></div>
+   <div class="note">สูตร: อายุ = (ความจุ × ใช้ได้จริง%) ÷ (กระแสเฉลี่ย + self-discharge) · ค่าเริ่มต้น FDK CR17500EP 3,000 mAh กระแสเฉลี่ย 28–30 µA self-discharge 0.5%/ปี ตามสเปก FDK อายุใช้งานตามปฏิทินของแบตคือ 15–20 ปี · ยังไม่รวมกระแสพิเศษ เช่น อ่าน NFC บ่อย หรืออุณหภูมิสุดขั้ว · ถ้าไม่ระบุวันติดตั้ง จะเริ่มนับจากวันที่ระบบได้ข้อมูลแรก</div></details></div>
  <div class="card" style="margin-bottom:14px"><h2>วิเคราะห์และข้อสังเกต</h2><div class="sub">สรุปอัตโนมัติจากข้อมูลของมิเตอร์นี้ · เรียงตามความสำคัญ</div><div class="dana">${ana.filter(a=>a.t!=='—').map(a=>`<div class="ar ${a.tone}"><i>${a.ic}</i><span>${esc(a.t)}</span></div>`).join('')}</div></div>
  <div class="g2"><div class="card"><h2>ปริมาณน้ำรายวัน</h2><div class="sub" id="ddSub"></div><div class="fig"><canvas id="cDDaily"></canvas></div></div>
   <div class="card"><h2>รูปแบบการใช้ 24 ชั่วโมง</h2><div class="sub">วันนี้เทียบกับค่าเฉลี่ย (ลิตรต่อ 15 นาที)</div><div class="fig"><canvas id="cDDay"></canvas></div></div></div>
@@ -779,6 +826,9 @@ function renderDetail(ids,st,Cg){const id=S.detail,i=ids.indexOf(id);if(i<0){loc
   <div class="card"><h2>การไหลช่วงกลางคืน 02:00–04:00</h2><div class="sub">ต่ำสุดของแต่ละคืน (ลิตร/ชม.) · ถ้าเกินเส้นแดงต่อเนื่องหลายคืน มักเป็นน้ำรั่ว</div><div class="fig"><canvas id="cDNight"></canvas></div></div></div>
  ${recs.some(r=>r.rssi!=null)?`<div class="card" style="margin-bottom:14px"><h2>คุณภาพสัญญาณ DCC</h2><div class="sub">dBm ยิ่งใกล้ 0 ยิ่งดี · ต่ำกว่า −100 มักส่งข้อมูลไม่ครบ</div><div class="fig sm"><canvas id="cDSig"></canvas></div></div>`:''}
  <div class="card"><h2>เหตุการณ์ของมิเตอร์นี้</h2><div class="sub">แจ้งเตือนและช่วงที่ขาดการรายงาน</div><div class="scroll"><table class="stack"><thead><tr><th>เหตุการณ์</th><th>เริ่ม</th><th>สิ้นสุด</th><th class="n">นาน</th></tr></thead><tbody>${evs.length?evs.slice(0,50).map(e=>{const dur=((e.t1||end)-e.t0)/H;return `<tr><td data-l="เหตุการณ์"><span class="pill ${SEV[e.k]||'warn'}">${esc(e.k==='offline'?'ขาดการรายงาน':AL[e.k]||e.k)}</span>${e.t1?'':' <b style="color:var(--bad)">ยังไม่หาย</b>'}</td><td data-l="เริ่ม">${tlab(e.t0)}</td><td data-l="สิ้นสุด">${e.t1?tlab(e.t1):'—'}</td><td class="n" data-l="นาน">${dur<1?fmt(dur*60,0)+' นาที':fmt(dur,1)+' ชม.'}</td></tr>`}).join(''):'<tr><td class="empty" colspan="4">ไม่มีเหตุการณ์ผิดปกติ</td></tr>'}</tbody></table></div></div>`;
+ const bs=$('bset');if(bs){bs.open=!!S.batOpen;bs.ontoggle=()=>{S.batOpen=bs.open;};
+  const sv=()=>{store.set('bat',{cap:Math.max(100,+$('bCap').value||BATD.cap),uA:Math.max(1,+$('bUa').value||BATD.uA),use:Math.min(100,Math.max(30,+$('bUse').value||BATD.use)),sd:Math.max(0,+$('bSd').value||0)});const m=store.get('inst',{}),v=$('bInst').value;if(v)m[id]=new Date(v+'T00:00:00').getTime();else delete m[id];store.set('inst',m);render();};
+  ['bCap','bUa','bUse','bSd','bInst'].forEach(k=>$(k).onchange=sv);}
  // charts
  const labels=[...C.dm.keys()].map(k=>dlab(Date.parse(k+'T12:00:00'))),dv=[...C.dm.values()].map(y=>y/1000),ma=dv.map((_,j)=>{const w=dv.slice(Math.max(0,j-6),j+1);return +(w.reduce((a,b)=>a+b,0)/w.length).toFixed(3);}),fullD=dv.slice(0,-1),avgD=fullD.length?fullD.reduce((a,b)=>a+b,0)/fullD.length:0;
  const fk=[...C.dm.keys()].map(k=>Date.parse(k+'T23:59:59')<first);
