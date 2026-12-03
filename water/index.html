@@ -214,6 +214,39 @@ body.locked .lock{display:grid}body.locked .app{filter:blur(6px);pointer-events:
 .mc2 .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 14px;font-size:12.5px;color:var(--mu);align-items:center}
 .mc2 .meta span{display:inline-flex;align-items:center;gap:6px}
 .mc2 .foot{font-size:12px;color:var(--mu);border-top:1px dashed var(--line);padding-top:8px}
+.mgrid2{align-items:stretch}.mc2{display:flex;flex-direction:column}
+.mc2 .foot{margin-top:auto}
+.al.ok{background:#e9f6ef;border-color:#c5e6d3;color:#1f6b45}
+.alist{min-height:58px}
+.ana{background:#f7f9fc;border:1px solid #e3e9f2;border-radius:12px;padding:8px 10px;display:grid;gap:5px}
+.ana h4{font-size:12.5px;font-family:Sarabun;font-weight:700;color:var(--navy);margin-bottom:1px;letter-spacing:.02em}
+.ar{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;align-items:start;font-size:12.5px;line-height:1.4;min-height:35px}
+.ar i{font-style:normal;text-align:center}.ar span{color:#34405a}
+.ar.warn span{color:#8a5a0a;font-weight:600}.ar.ok span{color:#1f6b45}
+
+/* ---- รายละเอียดมิเตอร์ ---- */
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.dhead .btn{text-decoration:none;display:inline-flex;align-items:center}.dnav{display:flex;gap:8px}
+.dhero{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);gap:16px;margin-bottom:16px;align-items:start}
+.dleft{display:grid;gap:12px}.dialwrap.big{padding:14px}.dialwrap.big .dial{max-width:420px}
+.dright{display:grid;gap:14px}
+.dban{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center;border-radius:20px;padding:22px 24px;color:#fff;background:radial-gradient(800px 300px at 90% -20%,rgba(231,207,147,.22),transparent 60%),linear-gradient(135deg,#13233f,#1c3f78 70%,#1f6fb2);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.dban.warn{background:radial-gradient(800px 300px at 90% -20%,rgba(255,200,120,.25),transparent 60%),linear-gradient(135deg,#3b2a12,#7a5316 70%,#c27c12)}
+.dban.bad{background:radial-gradient(800px 300px at 90% -20%,rgba(255,150,140,.25),transparent 60%),linear-gradient(135deg,#3a1414,#7a2323 70%,#b83a3a)}
+.dban.off{background:linear-gradient(135deg,#2b3242,#4a5468 70%,#6b7385)}
+.dban .eyebrow{font-size:13px;color:#d5def0;letter-spacing:.02em}
+.dban .bigv{font-family:'Noto Serif Thai',serif;font-size:clamp(38px,5vw,60px);line-height:1.05;margin:6px 0 4px}.dban .bigv small{font-family:Sarabun;font-size:.3em;color:#c7d3ea;margin-left:8px;font-weight:600}
+.dban .say{font-size:15px;color:#e3e9f5}.dban .say b{color:#fff}
+.dban .tag{display:inline-flex;margin-top:12px;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.14)}
+.dban .tag.ok{background:rgba(95,211,154,.18);color:#9ff0c4}.dban .tag.bad,.dban .tag.warn{background:rgba(255,255,255,.18);color:#fff}
+.dsp small{display:block;text-align:right;font-size:11.5px;color:#c7d3ea;margin-top:2px}.dsp .mini{aspect-ratio:320/100;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}.dsp text{fill:#c7d3ea!important}
+.dks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.dk{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;align-content:start}
+.dk>i{grid-row:span 3;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:17px;background:#eef4fb}
+.dk.warn>i{background:#fbefd9}.dk.bad>i{background:#f7e1e1}
+.dk span{font-size:12.5px;color:var(--mu);font-weight:600}.dk b{font-family:'Noto Serif Thai';font-size:20px;color:var(--navy);line-height:1.2}.dk b small{font-family:Sarabun;font-size:12px;color:var(--mu);font-weight:600}
+.dk em{font-style:normal;font-size:12px;color:var(--mu);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.dk.warn em{color:var(--warn);font-weight:600}.dk.bad b{color:var(--bad)}
+.dana{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:8px 18px}.dana .ar{min-height:0;font-size:14px}
+@media(max-width:1100px){.dhero{grid-template-columns:1fr}.dban{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -269,6 +302,8 @@ body.locked .lock{display:grid}body.locked .app{filter:blur(6px);pointer-events:
    <div class="msum" id="mSum"></div>
    <div class="mgrid mgrid2" id="meterGrid"></div>
   </section>
+
+  <section class="page" id="p-detail"><div id="detail"></div></section>
 
   <section class="page" id="p-events">
    <div class="chips" id="evChips"></div>
@@ -351,6 +386,18 @@ const EN_RX=[
  [/^ขาดการรายงาน (\d+) (ชม\.|วัน)$/g,(m,n,u)=>'No report for '+n+(u==='วัน'?' days':' h')],[/^แบตเตอรี่มิเตอร์ต่ำ ([\d.,]+) V$/g,'Meter battery low $1 V'],[/^ต่ำกว่า ([\d.,]+) V ควรวางแผนเปลี่ยนแบตเตอรี่\/มิเตอร์$/g,'Below $1 V — plan to replace the battery/meter'],
  [/^แบตเตอรี่ DCC เหลือ (\d+)%$/g,'DCC battery at $1%'],[/ตี 2–4 มีน้ำไหลอย่างน้อย ([\d.,]+) ลิตร\/ชม\. ติดต่อกัน (\d+) คืน \(เกณฑ์ ([\d.,]+)\) ตรวจก๊อกและท่อ/g,'At least $1 L/h flowing at 02:00–04:00 for $2 nights (threshold $3). Check taps and pipes'],
  [/^(\d+) คำเตือน$/g,'$1 alerts'],[/^ตรวจสอบ$/g,'Check'],[/^ลิตร$/g,'L'],[/^ม³$/g,'m³'],[/เฉลี่ย ([\d.,]+) ลิตร\/วัน/g,'avg $1 L/day'],[/^ลิตร\/วัน$/g,'L/day'],
+ [/^ไหลไม่หยุด 24 ชม\. เฉลี่ย ([\d.,]+) ลิตร\/ชม\. — ตรวจว่าเป็นการใช้งานต่อเนื่องหรือน้ำรั่ว$/g,'Flowing non-stop for 24 h, avg $1 L/h — check for continuous use or a leak'],
+ [/^รายงานได้เพียง (\d+)% ใน 24 ชม\. — สัญญาณ DCC ไม่เสถียร$/g,'Only $1% of reports received in 24 h — unstable DCC signal'],
+ [/^วันนี้ใช้สูงกว่าปกติ: ([\d.,]+) ลิตร \(([\d.,]+)× ของค่าเฉลี่ย\)$/g,'Higher than usual today: $1 L ($2× the average)'],
+ [/^ใช้น้ำมากสุดช่วง (\d\d:\d\d)–(\d\d:\d\d) \(([\d.,]+)% ของการใช้\)$/g,'Peak use $1–$2 ($3% of usage)'],
+ [/^คาดทั้งเดือนนี้ ≈ ([\d.,]+) ม³ \(฿([\d.,]+)\)$/g,'Forecast this month ≈ $1 m³ (฿$2)'],
+ [/^กลางคืน 02–04 น\. ไหลต่ำสุด ([\d.,]+) ลิตร\/ชม\. — ยังไม่เข้าเกณฑ์รั่ว$/g,'Night 02–04: minimum flow $1 L/h — below the leak threshold'],
+ [/^กลางคืน 02–04 น\. ไม่มีน้ำไหล — ไม่พบสัญญาณน้ำรั่ว$/g,'Night 02–04: no flow — no sign of a leak'],
+ [/^รายงานครบ (\d+)% ใน 24 ชม\.$/g,'$1% of reports received in 24 h'],
+ [/^มีข้อมูลเพียง (\d+) วัน — แนวโน้มจะแม่นยำขึ้นเมื่อข้อมูลครบ 7 วัน$/g,'Only $1 days of data — trends become reliable after 7 days'],
+ [/^วันที่ใช้มากสุด (.+) ([\d.,]+) ม³ \(([\d.,]+)× ค่าเฉลี่ย\)$/g,'Busiest day $1 $2 m³ ($3× the average)'],
+ [/^มิเตอร์ ([\d\w]+) · รายงานล่าสุด (.+)$/g,'Meter $1 · last report $2'],[/^เฉลี่ย ([\d.,]+) ลิตร\/วัน$/g,'avg $1 L/day'],[/^คาดทั้งเดือน ([\d.,]+) ม³ · ฿([\d.,]+)$/g,'Forecast month $1 m³ · ฿$2'],[/^เกินเกณฑ์ ([\d.,]+) ติดกัน (\d+) คืน$/g,'Above $1 for $2 nights in a row'],[/^ลดลง ([\d.,]+) mV\/สัปดาห์$/g,'Falling $1 mV/week'],[/^ข้อมูลเริ่ม (.+)$/g,'Data since $1'],[/^(\d+) ม³ ของการใช้$/g,'$1% of use'],[/^([\d.,]+)% ของการใช้$/g,'$1% of usage'],
+ [/^มากกว่า$|^น้อยกว่า$/g,m=>m==='มากกว่า'?'more':'less'],[/เมื่อวาน ณ เวลาเดียวกัน ([\d.,]+)% \(([\d.,]+) ลิตร\)/g,' than yesterday at the same time: $1% ($2 L)'],
  [/วันในสัปดาห์ที่ใช้มากสุดคือวัน(อาทิตย์|จันทร์|อังคาร|พุธ|พฤหัสบดี|ศุกร์|เสาร์)/g,(m,d)=>'busiest weekday: '+WDF[d]],
  [/ใน (\d+) คืนล่าสุดมีน้ำไหลช่วงตี 2–4 เกิน ([\d.,]+) ลิตร\/ชม\. ควรตรวจก๊อกและท่อ/g,'of the last $1 nights had flow at 02:00–04:00 above $2 L/h. Check taps and pipes'],
  [/ช่วงตี 2–4 น้ำไหลต่ำกว่า ([\d.,]+) ลิตร\/ชม\. เกือบทุกคืน/g,'Flow at 02:00–04:00 stayed below $1 L/h on almost every night'],
@@ -366,6 +413,13 @@ const EN_RX=[
  [/^(\d+) วัน$/g,'$1 days'],[/(\d+) วัน\b/g,'$1 days']
 ];
 const EN_TX={
+ '<b>ใกล้เคียง</b>เมื่อวาน ณ เวลาเดียวกัน':'<b>about the same</b> as yesterday at the same time','← มิเตอร์ทั้งหมด':'← All meters','เครื่องก่อนหน้า':'Previous meter','เครื่องถัดไป':'Next meter','รายละเอียดมิเตอร์':'Meter details','คลิกเพื่อดูรายละเอียดมิเตอร์นี้':'Click for this meter\'s details',
+ '7 วันล่าสุด':'Last 7 days','ลิตร/วัน':'L/day','เดือนนี้':'This month','ช่วงใช้น้ำมากสุด':'Peak usage hour','อัตราไหลล่าสุด':'Latest flow rate','ลิตร/ชม.':'L/h','ไหลต่ำสุดตี 2–4':'Night minimum 02–04','อยู่ในเกณฑ์ปกติ':'Within normal range','แบตเตอรี่มิเตอร์':'Meter battery','คงที่':'Stable','ต่ำกว่าเกณฑ์':'Below threshold','สัญญาณ DCC':'DCC signal','อ่อนมาก':'Very weak','อ่อน':'Weak','ปานกลาง':'Fair','ดีมาก':'Excellent','ดี':'Good','อุณหภูมิ':'Temperature','จาก DCC':'from DCC','ค่าสะสมรวม':'Totalizer','ความครบของข้อมูล':'Data completeness','ใน 24 ชั่วโมงล่าสุด':'in the last 24 hours',
+ 'เร่งด่วน — ต้องตรวจสอบ':'Urgent — needs inspection','มีคำเตือน — ควรตรวจสอบ':'Warnings — please inspect','ขาดการรายงาน':'No report','ทำงานปกติ':'Operating normally','ยังไม่มีรายงานจากมิเตอร์นี้ในวันนี้':'No report from this meter yet today','ยังไม่มีข้อมูลเมื่อวานให้เทียบ':'No data for yesterday to compare',
+ 'ลิตร ใช้น้ำวันนี้':'L used today','24 ชั่วโมงล่าสุด (ลิตร/ชม.)':'Last 24 hours (L/h)','วิเคราะห์และข้อสังเกต':'Analysis & observations','สรุปอัตโนมัติจากข้อมูลของมิเตอร์นี้ · เรียงตามความสำคัญ':'Generated automatically from this meter\'s data · sorted by importance',
+ 'รายวัน (ม³)':'Daily (m³)','เฉลี่ยเคลื่อนที่ 7 วัน':'7-day moving average','ค่าเฉลี่ย':'Average','ใช้น้ำวันไหน เวลาไหน':'When water is used','ค่าเฉลี่ยลิตรต่อชั่วโมง ยิ่งเข้มยิ่งใช้มาก':'Average litres per hour — darker means more use','ค่าสะสมและแบตเตอรี่':'Totalizer & battery','เส้นน้ำเงิน = ค่าสะสม (ม³) · เส้นส้ม = แรงดันแบตเตอรี่ (V)':'Coloured line = totalizer (m³) · orange = battery voltage (V)','ค่าสะสม (ม³)':'Totalizer (m³)','แบตเตอรี่ (V)':'Battery (V)',
+ 'ต่ำสุดของแต่ละคืน (ลิตร/ชม.) · ถ้าเกินเส้นแดงต่อเนื่องหลายคืน มักเป็นน้ำรั่ว':'Nightly minimum (L/h) · staying above the red line for several nights usually means a leak','คุณภาพสัญญาณ DCC':'DCC signal quality','dBm ยิ่งใกล้ 0 ยิ่งดี · ต่ำกว่า −100 มักส่งข้อมูลไม่ครบ':'dBm closer to 0 is better · below −100 often means incomplete reports','เกณฑ์อ่อน −100':'Weak threshold −100','เหตุการณ์ของมิเตอร์นี้':'Events for this meter','แจ้งเตือนและช่วงที่ขาดการรายงาน':'Alerts and periods without reports',
+ 'ทำงานปกติ':'Operating normally','ยังไม่มีรายงานวันนี้':'No report yet today','ทุกค่าอยู่ในเกณฑ์ ไม่พบคำเตือน':'All values within limits, no alerts','วิเคราะห์':'Insights','ยังไม่มีข้อมูล':'No data yet',
  'คำเตือนที่ยังไม่หาย':'Open alerts','ใช้น้ำวันนี้ (รวม)':'Used today (total)','แบตต่ำสุด':'Lowest battery','14 วันล่าสุด':'Last 14 days','วันนี้ = แท่งสีทอง':'today = gold bar','24 ชั่วโมงล่าสุด':'Last 24 hours','ลิตรต่อชั่วโมง · แถบเทา = ตี 2–4':'litres per hour · grey band = 02:00–04:00','vs เมื่อวานเวลาเดียวกัน':'vs yesterday (same time)','รายงานล่าสุด':'Last report',
  'DCC ไม่ส่งข้อมูลเกิน 3 ชั่วโมง ตรวจสัญญาณ ซิม และแบตเตอรี่ของ DCC':'DCC has not reported for over 3 hours. Check signal, SIM and DCC battery','ตรวจก๊อกและท่อ':'check taps and pipes','ควรวางแผนเปลี่ยนแบตเตอรี่/มิเตอร์':'plan to replace the battery/meter','น้ำไหลย้อน':'Reverse flow','ตรวจวาล์วกันกลับและทิศทางการติดตั้งมิเตอร์':'Check the check-valve and meter orientation','อ่านค่ามิเตอร์ไม่ได้':'Cannot read meter','DCC อ่านค่าจากมิเตอร์ไม่สำเร็จ ตรวจสายและตำแหน่งการติดตั้ง':'DCC failed to read the meter. Check the cable and installation',
  'ตรวจพบแม่เหล็ก':'Magnet detected','มีสนามแม่เหล็กรบกวนมิเตอร์ ตรวจสอบรอบตัวมิเตอร์และอาจมีการเจตนาแทรกแซง':'A magnetic field is disturbing the meter. Inspect around the meter for tampering','ถูกงัดแงะ':'Tamper detected','ตรวจสอบสภาพมิเตอร์และซีลที่หน้างาน':'Inspect the meter and its seal on site','สงสัยท่อแตก':'Suspected burst pipe','น้ำไหลต่อเนื่องผิดปกติ ปิดวาล์วและตรวจท่อทันที':'Abnormal continuous flow. Close the valve and inspect the pipe now','ไม่มีน้ำในท่อ':'Pipe empty','ตรวจวาล์วและแรงดันน้ำที่ต้นทาง':'Check the valve and upstream pressure','ไหลเกินพิกัด':'Over-range flow','อัตราไหลสูงกว่าที่มิเตอร์รองรับ ตรวจขนาดมิเตอร์และระบบท่อ':'Flow exceeds the meter range. Check meter size and piping','ตรวจสอบมิเตอร์':'Inspect the meter',
@@ -602,9 +656,10 @@ function dialSVG(o){const cx=150,cy=150,u=144,id='d'+o.uid,rr=u*.885,rw=u*.135,C
  ${o.battery==null?'':tx('BAT '+fmt(o.battery,2)+' V',cx,cy+u*.915,u*.062,low?'#ffd0a0':'#fff',1)}
  </svg>`;}
 /* กราฟแท่ง 14 วัน: วันนี้สีทอง · เส้นประ = ค่าเฉลี่ย · ชี้แท่งเพื่อดูค่า */
-function barsSVG(vals,keys,col,gid){const W=320,Hh=104,pl=6,pr=6,pt=18,pb=20,n=vals.length,mx=Math.max(1,...vals),bw=(W-pl-pr)/n,g=bw*.2,full=vals.slice(0,-1),avg=full.length?full.reduce((a,b)=>a+b,0)/full.length:0,pk=full.length?full.indexOf(Math.max(...full)):-1;
+function barsSVG(vals,keys,col,gid){const W=320,Hh=104,pl=6,pr=6,pt=18,pb=20,n=vals.length,mx=Math.max(1,...vals.map(y=>y||0)),bw=(W-pl-pr)/n,g=bw*.2,full=vals.slice(0,-1).filter(y=>y!=null),avg=full.length?full.reduce((a,b)=>a+b,0)/full.length:0,pk=full.length?vals.indexOf(Math.max(...full)):-1;
  const Y=v=>pt+(Hh-pt-pb)*(1-v/mx);let b='';
- vals.forEach((v,i)=>{const x=pl+i*bw+g/2,h=Math.max(v>0?2:0,(Hh-pt-pb)*v/mx),last=i===n-1,k=keys[i],dt=new Date(k+'T12:00');
+ vals.forEach((v,i)=>{const k=keys[i],dt=new Date(k+'T12:00');if(v==null){b+=`<g class="bar"><rect x="${f2(pl+i*bw+g/2)}" y="${Hh-pb-3}" width="${f2(bw-g)}" height="3" rx="1.5" fill="#d9dde5"/><rect x="${f2(pl+i*bw)}" y="0" width="${f2(bw)}" height="${Hh}" fill="transparent"><title>${dt.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})} · ยังไม่มีข้อมูล</title></rect>`+(i%2===(n-1)%2?`<text x="${f2(pl+i*bw+bw/2)}" y="${Hh-5}" text-anchor="middle" font-size="9.5" fill="#b7bdca">${WD[dt.getDay()]}</text>`:'')+'</g>';return;}
+  const x=pl+i*bw+g/2,h=Math.max(v>0?2:0,(Hh-pt-pb)*v/mx),last=i===n-1;
   b+=`<g class="bar"><rect x="${f2(x)}" y="${f2(Hh-pb-h)}" width="${f2(bw-g)}" height="${f2(h)}" rx="3" fill="${last?'#e0b24a':`url(#${gid})`}"/><rect x="${f2(pl+i*bw)}" y="0" width="${f2(bw)}" height="${Hh}" fill="transparent"><title>${dt.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})} · ${fmt(v,0)} ลิตร${last?' (วันนี้ ยังไม่ครบวัน)':''}</title></rect>`;
   if(i%2===(n-1)%2||n<8)b+=`<text x="${f2(pl+i*bw+bw/2)}" y="${Hh-5}" text-anchor="middle" font-size="9.5" fill="${last?'#9a6f10':'#8b93a5'}" font-weight="${last?700:500}">${WD[dt.getDay()]}</text>`;b+='</g>';});
  if(pk>=0&&vals[pk]>0)b+=`<text x="${f2(pl+pk*bw+bw/2)}" y="${f2(Y(vals[pk])-4)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${col}">${fmt(vals[pk]/1000,2)}</text>`;
@@ -634,21 +689,41 @@ function meterAlerts(id,s0,end){const L=s0.L,out=[],ALS={magnet:['🧲','ตร�
  if(L.flow!=null&&L.flow<0||s0.alarms.includes('reverse'))out.push({sev:'warn',ic:'↩',t:'น้ำไหลย้อน',m:'ตรวจวาล์วกันกลับและทิศทางการติดตั้งมิเตอร์'});
  const nl=nightLeak(id,end);if(nl.of>=2&&nl.n>=Math.min(3,nl.of))out.push({sev:'warn',ic:'💧',t:'สงสัยน้ำรั่ว',m:`ตี 2–4 มีน้ำไหลอย่างน้อย ${fmt(nl.min,0)} ลิตร/ชม. ติดต่อกัน ${nl.n} คืน (เกณฑ์ ${fmt(S.leakTh,0)}) ตรวจก๊อกและท่อ`});
  const rank={bad:0,warn:1,off:2};return out.sort((a,b)=>rank[a.sev]-rank[b.sev]);}
-function meterCard(id,i,s0,C){const L=s0.L,end=C.end,col=MCOL[i%6],dm=daily(id,C.today0-13*D,C.today0+D),keys=[...dm.keys()],v=[...dm.values()],al=meterAlerts(id,s0,end),h24=hoursLast24(id,end);
+/* วิเคราะห์สั้น ๆ 3 บรรทัดต่อมิเตอร์ (เลือกเรื่องที่ควรแจ้งก่อน) → [{ic,tone,t}] */
+function meterInsights(id,s0,C,x){const out=[],end=C.end,L=s0.L,v=x.v,nd=v.filter(y=>y!=null).length,full=v.slice(0,-1).filter(y=>y!=null),avg=full.length?full.reduce((a,b)=>a+b,0)/full.length:0;
+ const hr=Array(24).fill(0);for(const q of intervals(id,C.today0-13*D))hr[new Date(q.t-1).getHours()]+=q.l;const tot=hr.reduce((a,b)=>a+b,0),pk=hr.indexOf(Math.max(...hr));
+ const a24=x.h24.a,nz=a24.filter(y=>y>0).length,hrs=a24.reduce((a,b)=>a+b,0)/24;
+ const n24=(s0.cnt24=(S.meters[id]||[]).filter(r=>r.t>end-D).length),cov=Math.min(100,Math.round(n24/96*100));
+ const m0=new Date(end);m0.setDate(1);m0.setHours(0,0,0,0);const mt=intervals(id,+m0).reduce((a,q)=>a+q.l,0),el=Math.max(1/24,(end-m0)/D),dim=new Date(m0.getFullYear(),m0.getMonth()+1,0).getDate(),fc=mt/el*dim/1000;
+ const nl=x.nl,today=v[v.length-1];
+ const P=[];
+ if(a24.length&&nz===24&&hrs>0)P.push([1,'🚰','warn',`ไหลไม่หยุด 24 ชม. เฉลี่ย ${fmt(hrs,0)} ลิตร/ชม. — ตรวจว่าเป็นการใช้งานต่อเนื่องหรือน้ำรั่ว`]);
+ if(s0.online&&cov<70)P.push([2,'📡','warn',`รายงานได้เพียง ${cov}% ใน 24 ชม. — สัญญาณ DCC ไม่เสถียร`]);
+ if(avg>0&&x.ys>0&&today>x.ys*1.8&&today>avg*1.5)P.push([3,'⚡','warn',`วันนี้ใช้สูงกว่าปกติ: ${fmt(today,0)} ลิตร (${fmt(today/Math.max(1,avg),1)}× ของค่าเฉลี่ย)`]);
+ if(tot>0)P.push([4,'⏰','info',`ใช้น้ำมากสุดช่วง ${String(pk).padStart(2,'0')}:00–${String(pk+1).padStart(2,'0')}:00 (${fmt(hr[pk]/tot*100,0)}% ของการใช้)`]);
+ if(mt>0&&nd>=2)P.push([5,'🧾','info',`คาดทั้งเดือนนี้ ≈ ${fmt(fc,1)} ม³ (฿${fmt(fc*S.price,0)})`]);
+ if(nl.of>=1&&!(nl.of>=2&&nl.n>=Math.min(3,nl.of)))P.push([6,'✅','ok',nl.min>0?`กลางคืน 02–04 น. ไหลต่ำสุด ${fmt(nl.min,0)} ลิตร/ชม. — ยังไม่เข้าเกณฑ์รั่ว`:'กลางคืน 02–04 น. ไม่มีน้ำไหล — ไม่พบสัญญาณน้ำรั่ว']);
+ if(avg>0){const mx=Math.max(...full),ix=v.indexOf(mx);if(mx>avg*1.5)P.push([7,'📈','info',`วันที่ใช้มากสุด ${WD[new Date(x.keys[ix]+'T12:00').getDay()]} ${dlab(Date.parse(x.keys[ix]+'T12:00'))} ${fmt(mx/1000,2)} ม³ (${fmt(mx/avg,1)}× ค่าเฉลี่ย)`]);}
+ if(s0.online&&cov>=70)P.push([8,'📶','ok',`รายงานครบ ${cov}% ใน 24 ชม.`]);
+ if(nd<7)P.push([9,'🗓','info',`มีข้อมูลเพียง ${nd} วัน — แนวโน้มจะแม่นยำขึ้นเมื่อข้อมูลครบ 7 วัน`]);
+ P.sort((a,b)=>a[0]-b[0]);const lim=x.lim||3;P.slice(0,lim).forEach(r=>out.push({ic:r[1],tone:r[2],t:r[3]}));
+ if(!x.lim)while(out.length<3)out.push({ic:'·',tone:'info',t:'—'});return out;}
+function meterCard(id,i,s0,C){const L=s0.L,end=C.end,col=MCOL[i%6],dm=daily(id,C.today0-13*D,C.today0+D),keys=[...dm.keys()],first=S.meters[id][0].t,v=[...dm.entries()].map(([k,y])=>Date.parse(k+'T23:59:59')<first?null:y),al=meterAlerts(id,s0,end),h24=hoursLast24(id,end);
  const worst=al.length?al[0].sev:'ok',cls=!s0.online?'off':worst==='bad'?'bad':worst==='warn'?'warn':'';
  const pill=al.length?`<span class="pill ${worst}">${worst==='off'?'ขาดการรายงาน':worst==='bad'?'เร่งด่วน':al.length>1?al.length+' คำเตือน':'ตรวจสอบ'}</span>`:'<span class="pill ok">ปกติ</span>';
- const yest=intervals(id,C.today0-D).filter(x=>x.t-1>=C.today0-D&&x.t<=end-D).reduce((a,x)=>a+x.l,0),today=v[v.length-1],tr14=v.reduce((a,b)=>a+b,0),avg=v.slice(0,-1).reduce((a,b)=>a+b,0)/Math.max(1,v.length-1),dt=yest?(today-yest)/yest*100:null;
+ const yest=intervals(id,C.today0-D).filter(x=>x.t-1>=C.today0-D&&x.t<=end-D).reduce((a,x)=>a+x.l,0),today=v[v.length-1],tr14=v.reduce((a,b)=>a+(b||0),0),fv=v.slice(0,-1).filter(y=>y!=null),avg=fv.length?fv.reduce((a,b)=>a+b,0)/fv.length:0,dt=yest?(today-yest)/yest*100:null,nlk=nightLeak(id,end),ana=meterInsights(id,s0,C,{v,keys,h24,ys:yest,nl:nlk});
  const bars=L.rssi==null?0:L.rssi>-70?4:L.rssi>-85?3:L.rssi>-100?2:1,bp=L.battery==null?null:Math.max(.06,Math.min(1,(L.battery-2.7)/(3.1-2.7)));
  const meta=[];if(L.rssi!=null)meta.push(`<span title="สัญญาณ"><span class="bars">${[1,2,3,4].map(k=>`<i class="${k<=bars?'on':''}" style="height:${k*3}px"></i>`).join('')}</span>${L.rssi} dBm</span>`);
  if(L.battery!=null)meta.push(`<span title="แบตเตอรี่มิเตอร์"><span class="batt"><i style="width:${Math.round(bp*22)}px;background:${L.battery<BAT_LOW?'var(--bad)':'var(--ok)'}"></i></span>${fmt(L.battery,2)} V</span>`);
  if(L.temp!=null)meta.push(`<span title="อุณหภูมิ">🌡 ${fmt(L.temp,0)}°C</span>`);
  const rev=L.reverse!=null&&L.reverse>0?`<div><span class="lbl">ไหลย้อนสะสม</span><b>${fmt(L.reverse,3)} ม³</b></div>`:'';
- return `<div class="mc2 ${cls}" data-id="${esc(id)}" tabindex="0" title="คลิกเพื่อดูในหน้าภาพรวม">
+ return `<div class="mc2 ${cls}" data-id="${esc(id)}" tabindex="0" title="คลิกเพื่อดูรายละเอียดมิเตอร์นี้">
   <div class="mh"><div><b>${esc(id)}</b><span class="when">${s0.online?'<i class="live"></i>':''}${ago(L.t)}</span></div>${pill}</div>
-  ${al.length?`<div class="alist">${al.map(a=>`<div class="al ${a.sev}"><i>${a.ic}</i><div><b>${esc(a.t)}</b><span>${esc(a.m)}</span></div></div>`).join('')}</div>`:''}
+  <div class="alist">${al.length?al.map(a=>`<div class="al ${a.sev}"><i>${a.ic}</i><div><b>${esc(a.t)}</b><span>${esc(a.m)}</span></div></div>`).join(''):`<div class="al ok"><i>✅</i><div><b>ทำงานปกติ</b><span>ทุกค่าอยู่ในเกณฑ์ ไม่พบคำเตือน</span></div></div>`}</div>
   <div class="dialwrap">${dialSVG({uid:i,id,total:L.total,flow:L.flow==null?null:L.flow*1000,battery:L.battery,t:L.t,tone:s0.online?'on':'off'})}</div>
-  <div class="tiles"><div><span class="lbl">วันนี้</span><b>${fmt(today,0)} <small>ลิตร</small></b>${dt==null?'':`<em class="${dt>0?'up':'down'}">${dt>0?'▲':'▼'} ${fmt(Math.abs(dt),0)}% vs เมื่อวานเวลาเดียวกัน</em>`}</div>
+  <div class="tiles"><div><span class="lbl">วันนี้</span>${L.t<C.today0?`<b>—</b><em class="mu">ยังไม่มีรายงานวันนี้</em>`:`<b>${fmt(today,0)} <small>ลิตร</small></b>`}${dt==null||L.t<C.today0?'':`<em class="${dt>0?'up':'down'}">${dt>0?'▲':'▼'} ${fmt(Math.abs(dt),0)}% vs เมื่อวานเวลาเดียวกัน</em>`}</div>
    <div><span class="lbl">14 วัน</span><b>${fmt(tr14/1000,2)} <small>ม³</small></b><em class="mu">เฉลี่ย ${fmt(avg,0)} ลิตร/วัน</em></div>${rev}</div>
+  <div class="ana"><h4>วิเคราะห์</h4>${ana.map(a=>`<div class="ar ${a.tone}"><i>${a.ic}</i><span>${esc(a.t)}</span></div>`).join('')}</div>
   <div class="cht"><h4>14 วันล่าสุด <small>วันนี้ = แท่งสีทอง</small></h4>${barsSVG(v,keys,col,'gb'+i)}</div>
   <div class="cht"><h4>24 ชั่วโมงล่าสุด <small>ลิตรต่อชั่วโมง · แถบเทา = ตี 2–4</small></h4>${areaSVG(h24.a,h24.t0,col,'ga'+i,S.leakTh)}</div>
   ${meta.length?`<div class="meta">${meta.join('')}</div>`:''}
@@ -659,6 +734,75 @@ function meterSummary(ids,st,C){const on=st.filter(s=>s.online).length,al=ids.ma
  if(minB!=null)T.push(['🔋','แบตต่ำสุด',fmt(minB,2)+' V',minB<BAT_LOW?'warn':'ok']);
  return T.map(t=>`<div class="ms ${t[3]}"><i>${t[0]}</i><span>${t[1]}</span><b>${t[2]}</b></div>`).join('');}
 
+/* ---------- หน้ารายละเอียดมิเตอร์ (เปิดจากการ์ดในหน้า "มิเตอร์" · #m/<เลขมิเตอร์>) ---------- */
+function renderDetail(ids,st,Cg){const id=S.detail,i=ids.indexOf(id);if(i<0){location.hash='meters';return;}
+ const s0=st[i],L=s0.L,sv=S.meter;S.meter=id;let C;try{C=compute();}finally{S.meter=sv;}
+ const col=MCOL[i%6],end=Cg.end,al=meterAlerts(id,s0,end),h24=hoursLast24(id,end),worst=al.length?al[0].sev:'ok',nl=nightLeak(id,end);
+ const dm=daily(id,C.today0-13*D,C.today0+D),keys=[...dm.keys()],first=S.meters[id][0].t,v=[...dm.entries()].map(([k,y])=>Date.parse(k+'T23:59:59')<first?null:y);
+ const yest=intervals(id,C.today0-D).filter(x=>x.t-1>=C.today0-D&&x.t<=end-D).reduce((a,x)=>a+x.l,0),today=C.todayL,dt=yest?(today-yest)/yest*100:null,noToday=L.t<C.today0;
+ const ana=meterInsights(id,s0,Cg,{v,keys,h24,ys:yest,nl,lim:9});
+ const recs=S.meters[id],lastN=n=>{const t0=C.today0-(n-1)*D;return intervals(id,t0).reduce((a,x)=>a+x.l,0);};
+ const d7=lastN(7),mt=C.mThis,dim=new Date(new Date(end).getFullYear(),new Date(end).getMonth()+1,0).getDate(),fc=C.mThis/Math.max(1/24,(end-new Date(new Date(end).getFullYear(),new Date(end).getMonth(),1))/D)*dim/1000;
+ const pkH=C.hour.indexOf(Math.max(...C.hour)),nightMin=nl.min,bats=recs.filter(r=>r.battery!=null),bdelta=bats.length>2&&(bats[bats.length-1].t-bats[0].t)>3*D?(bats[bats.length-1].battery-bats[0].battery)/((bats[bats.length-1].t-bats[0].t)/D)*7:null;
+ const bars=L.rssi==null?0:L.rssi>-70?4:L.rssi>-85?3:L.rssi>-100?2:1,bp=L.battery==null?null:Math.max(.06,Math.min(1,(L.battery-2.7)/(3.1-2.7)));
+ const K=[];const kp=(ic,t,val,sub,tone)=>K.push(`<div class="dk ${tone||''}"><i>${ic}</i><span>${t}</span><b>${val}</b>${sub?`<em>${sub}</em>`:''}</div>`);
+ kp('📅','7 วันล่าสุด',fmt(d7/1000,2)+' <small>ม³</small>','เฉลี่ย '+fmt(d7/7,0)+' ลิตร/วัน');
+ kp('🧾','เดือนนี้',fmt(mt/1000,1)+' <small>ม³</small>',`คาดทั้งเดือน ${fmt(fc,1)} ม³ · ฿${fmt(fc*S.price,0)}`);
+ kp('⏰','ช่วงใช้น้ำมากสุด',C.sl.length?String(pkH).padStart(2,'0')+':00–'+String(pkH+1).padStart(2,'0')+':00':'—',C.sl.length?fmt(C.hour[pkH]/(C.hour.reduce((a,b)=>a+b,0)||1)*100,0)+'% ของการใช้':'');
+ if(L.flow!=null)kp('🚿','อัตราไหลล่าสุด',fmt(L.flow*1000,L.flow*1000>=100?0:1)+' <small>ลิตร/ชม.</small>',tlab(L.t),L.flow<0?'bad':'');
+ if(nightMin!=null)kp('🌙','ไหลต่ำสุดตี 2–4',fmt(nightMin,0)+' <small>ลิตร/ชม.</small>',nl.n>=Math.min(3,nl.of)&&nl.of>=2?'เกินเกณฑ์ '+fmt(S.leakTh,0)+' ติดกัน '+nl.n+' คืน':'อยู่ในเกณฑ์ปกติ',nl.n>=Math.min(3,nl.of)&&nl.of>=2?'warn':'');
+ if(L.battery!=null)kp('🔋','แบตเตอรี่มิเตอร์',fmt(L.battery,2)+' <small>V</small>',`<span class="batt"><i style="width:${Math.round(bp*22)}px;background:${L.battery<BAT_LOW?'var(--bad)':'var(--ok)'}"></i></span> ${bdelta!=null?(bdelta<-.005?'ลดลง '+fmt(Math.abs(bdelta)*1000,0)+' mV/สัปดาห์':'คงที่'):L.battery<BAT_LOW?'ต่ำกว่าเกณฑ์':'ปกติ'}`,L.battery<BAT_LOW?'warn':'');
+ if(L.rssi!=null)kp('📶','สัญญาณ DCC',L.rssi+' <small>dBm</small>',`<span class="bars">${[1,2,3,4].map(k=>`<i class="${k<=bars?'on':''}" style="height:${k*3}px"></i>`).join('')}</span> ${['อ่อนมาก','อ่อน','ปานกลาง','ดี','ดีมาก'][bars]}`);
+ if(L.temp!=null)kp('🌡','อุณหภูมิ',fmt(L.temp,0)+' <small>°C</small>','จาก DCC');
+ if(L.reverse!=null&&L.reverse>0)kp('↩','ไหลย้อนสะสม',fmt(L.reverse,3)+' <small>ม³</small>','');
+ kp('🧮','ค่าสะสมรวม',fmt(L.total,3)+' <small>ม³</small>','ข้อมูลเริ่ม '+dlab(first));
+ const cnt24=recs.filter(r=>r.t>end-D).length,cov=Math.min(100,Math.round(cnt24/96*100));kp('📡','ความครบของข้อมูล',cov+'<small>%</small>','ใน 24 ชั่วโมงล่าสุด',cov<70?'warn':'');
+ const sev=worst==='bad'?['bad','เร่งด่วน — ต้องตรวจสอบ']:worst==='warn'?['warn','มีคำเตือน — ควรตรวจสอบ']:worst==='off'?['off','ขาดการรายงาน']:['ok','ทำงานปกติ'];
+ const idx=ids.indexOf(id),prev=ids[(idx-1+ids.length)%ids.length],next=ids[(idx+1)%ids.length];
+ const evs=events().filter(e=>e.id===id);
+ $('detail').innerHTML=`
+ <div class="dhead"><a class="btn" href="#meters">← มิเตอร์ทั้งหมด</a><div class="dnav"><a class="btn" href="#m/${esc(prev)}" title="เครื่องก่อนหน้า">◀ ${esc(prev)}</a><a class="btn" href="#m/${esc(next)}" title="เครื่องถัดไป">${esc(next)} ▶</a></div></div>
+ <div class="dhero">
+  <div class="dleft"><div class="dialwrap big">${dialSVG({uid:'x'+i,id,total:L.total,flow:L.flow==null?null:L.flow*1000,battery:L.battery,t:L.t,tone:s0.online?'on':'off'})}</div>
+   <div class="alist">${al.length?al.map(a=>`<div class="al ${a.sev}"><i>${a.ic}</i><div><b>${esc(a.t)}</b><span>${esc(a.m)}</span></div></div>`).join(''):`<div class="al ok"><i>✅</i><div><b>ทำงานปกติ</b><span>ทุกค่าอยู่ในเกณฑ์ ไม่พบคำเตือน</span></div></div>`}</div></div>
+  <div class="dright">
+   <div class="dban ${sev[0]}"><div class="dbt"><span class="eyebrow">มิเตอร์ ${esc(id)} · รายงานล่าสุด ${ago(L.t)}</span><div class="bigv">${noToday?'—':fmt(today,0)}<small>ลิตร ใช้น้ำวันนี้</small></div>
+    <div class="say">${noToday?'ยังไม่มีรายงานจากมิเตอร์นี้ในวันนี้':dt==null?'ยังไม่มีข้อมูลเมื่อวานให้เทียบ':Math.abs(dt)<1?'<b>ใกล้เคียง</b>เมื่อวาน ณ เวลาเดียวกัน':`<b>${dt>0?'มากกว่า':'น้อยกว่า'}</b>เมื่อวาน ณ เวลาเดียวกัน ${fmt(Math.abs(dt),0)}% (${fmt(Math.abs(today-yest),0)} ลิตร)`}</div><span class="tag ${sev[0]}">${sev[1]}</span></div>
+    <div class="dsp">${areaSVG(h24.a,h24.t0,'#9ed0ff','dsp'+i,S.leakTh)}<small>24 ชั่วโมงล่าสุด (ลิตร/ชม.)</small></div></div>
+   <div class="dks">${K.join('')}</div></div></div>
+ <div class="card" style="margin-bottom:14px"><h2>วิเคราะห์และข้อสังเกต</h2><div class="sub">สรุปอัตโนมัติจากข้อมูลของมิเตอร์นี้ · เรียงตามความสำคัญ</div><div class="dana">${ana.filter(a=>a.t!=='—').map(a=>`<div class="ar ${a.tone}"><i>${a.ic}</i><span>${esc(a.t)}</span></div>`).join('')}</div></div>
+ <div class="g2"><div class="card"><h2>ปริมาณน้ำรายวัน</h2><div class="sub" id="ddSub"></div><div class="fig"><canvas id="cDDaily"></canvas></div></div>
+  <div class="card"><h2>รูปแบบการใช้ 24 ชั่วโมง</h2><div class="sub">วันนี้เทียบกับค่าเฉลี่ย (ลิตรต่อ 15 นาที)</div><div class="fig"><canvas id="cDDay"></canvas></div></div></div>
+ <div class="g2e"><div class="card"><h2>ใช้น้ำวันไหน เวลาไหน</h2><div class="sub">ค่าเฉลี่ยลิตรต่อชั่วโมง ยิ่งเข้มยิ่งใช้มาก</div><div class="heat" id="dHeat"></div><div class="scale">น้อย<i></i>มาก<span id="dHeatMax"></span></div></div>
+  <div class="card"><h2>สัดส่วนตามช่วงเวลา</h2><div class="sub">เช้า 05–09 · กลางวัน 09–17 · เย็น 17–22 · กลางคืน 22–05</div><div class="fig sm"><canvas id="cDShare"></canvas></div></div></div>
+ <div class="g2e"><div class="card"><h2>ค่าสะสมและแบตเตอรี่</h2><div class="sub">เส้นน้ำเงิน = ค่าสะสม (ม³) · เส้นส้ม = แรงดันแบตเตอรี่ (V)</div><div class="fig"><canvas id="cDTot"></canvas></div></div>
+  <div class="card"><h2>การไหลช่วงกลางคืน 02:00–04:00</h2><div class="sub">ต่ำสุดของแต่ละคืน (ลิตร/ชม.) · ถ้าเกินเส้นแดงต่อเนื่องหลายคืน มักเป็นน้ำรั่ว</div><div class="fig"><canvas id="cDNight"></canvas></div></div></div>
+ ${recs.some(r=>r.rssi!=null)?`<div class="card" style="margin-bottom:14px"><h2>คุณภาพสัญญาณ DCC</h2><div class="sub">dBm ยิ่งใกล้ 0 ยิ่งดี · ต่ำกว่า −100 มักส่งข้อมูลไม่ครบ</div><div class="fig sm"><canvas id="cDSig"></canvas></div></div>`:''}
+ <div class="card"><h2>เหตุการณ์ของมิเตอร์นี้</h2><div class="sub">แจ้งเตือนและช่วงที่ขาดการรายงาน</div><div class="scroll"><table class="stack"><thead><tr><th>เหตุการณ์</th><th>เริ่ม</th><th>สิ้นสุด</th><th class="n">นาน</th></tr></thead><tbody>${evs.length?evs.slice(0,50).map(e=>{const dur=((e.t1||end)-e.t0)/H;return `<tr><td data-l="เหตุการณ์"><span class="pill ${SEV[e.k]||'warn'}">${esc(e.k==='offline'?'ขาดการรายงาน':AL[e.k]||e.k)}</span>${e.t1?'':' <b style="color:var(--bad)">ยังไม่หาย</b>'}</td><td data-l="เริ่ม">${tlab(e.t0)}</td><td data-l="สิ้นสุด">${e.t1?tlab(e.t1):'—'}</td><td class="n" data-l="นาน">${dur<1?fmt(dur*60,0)+' นาที':fmt(dur,1)+' ชม.'}</td></tr>`}).join(''):'<tr><td class="empty" colspan="4">ไม่มีเหตุการณ์ผิดปกติ</td></tr>'}</tbody></table></div></div>`;
+ // charts
+ const labels=[...C.dm.keys()].map(k=>dlab(Date.parse(k+'T12:00:00'))),dv=[...C.dm.values()].map(y=>y/1000),ma=dv.map((_,j)=>{const w=dv.slice(Math.max(0,j-6),j+1);return +(w.reduce((a,b)=>a+b,0)/w.length).toFixed(3);}),fullD=dv.slice(0,-1),avgD=fullD.length?fullD.reduce((a,b)=>a+b,0)/fullD.length:0;
+ const fk=[...C.dm.keys()].map(k=>Date.parse(k+'T23:59:59')<first);
+ chart('cDDaily',{type:'bar',data:{labels,datasets:[{type:'bar',label:'รายวัน (ม³)',data:dv.map((y,j)=>fk[j]?null:+y.toFixed(3)),backgroundColor:dv.map((_,j,a)=>j===a.length-1?'#b8892b':col),borderRadius:5,maxBarThickness:30,order:2},{type:'line',label:'เฉลี่ยเคลื่อนที่ 7 วัน',data:ma.map((y,j)=>fk[j]?null:y),borderColor:'#13233f',borderWidth:2,pointRadius:0,tension:.35,order:1},{type:'line',label:'ค่าเฉลี่ย',data:dv.map(()=>+avgD.toFixed(3)),borderColor:'#b83a3a',borderDash:[5,4],borderWidth:1.5,pointRadius:0,order:0}]},
+  options:Object.assign(base('ลบ.ม.'),{plugins:{legend:{display:true,position:'bottom'},tooltip:base().plugins.tooltip},interaction:{mode:'index',intersect:false}})});
+ $('ddSub').textContent=`${S.days} วันล่าสุด · แท่งสีทอง = วันนี้ (ยังไม่ครบวัน) · รวม ${fmt([...C.dm.values()].reduce((a,b)=>a+b,0)/1000,1)} ลบ.ม.`;
+ const ql=Array.from({length:96},(_,j)=>String(Math.floor(j/4)).padStart(2,'0')+':'+String(j%4*15).padStart(2,'0'));
+ chart('cDDay',{type:'line',data:{labels:ql,datasets:[{label:'วันนี้',data:C.todayQ.map(y=>y==null?null:+y.toFixed(1)),borderColor:'#b8892b',backgroundColor:'rgba(184,137,43,.18)',fill:true,tension:.3,pointRadius:0,borderWidth:2},{label:'เฉลี่ย',data:C.avgQ.map(y=>+y.toFixed(1)),borderColor:col,borderDash:[5,4],pointRadius:0,borderWidth:2,tension:.3}]},
+  options:Object.assign(base('ลิตร'),{plugins:{legend:{display:true,position:'bottom'},tooltip:base().plugins.tooltip},interaction:{mode:'index',intersect:false},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:9,maxRotation:0}},y:{beginAtZero:true,grid:{color:'#efeadf'}}}})});
+ const shT=C.share.reduce((a,b)=>a+b,0)||1;
+ chart('cDShare',{type:'doughnut',data:{labels:['เช้า','กลางวัน','เย็น','กลางคืน'],datasets:[{data:C.share.map(y=>+(y/1000).toFixed(2)),backgroundColor:['#e7cf93','#7fb6e0','#1f6fb2','#13233f'],borderWidth:2,borderColor:'#fffdf8'}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'right',labels:{generateLabels:c=>c.data.labels.map((l,j)=>({text:`${l}  ${fmt(C.share[j]/shT*100,0)}%`,fillStyle:c.data.datasets[0].backgroundColor[j],strokeStyle:'transparent',index:j}))}},tooltip:{callbacks:{label:x=>` ${x.label}: ${x.raw} ลบ.ม.`}}}}});
+ const hmax=Math.max(1,...C.heat.flat()),hc=y=>{const t=Math.min(1,y/hmax),sg=[[238,244,250],[127,182,224],[31,111,178],[19,35,63]],q=t*3,k=Math.min(2,Math.floor(q)),f=q-k;return `rgb(${sg[k].map((c,j)=>Math.round(c+(sg[k+1][j]-c)*f)).join(',')})`;};
+ $('dHeat').innerHTML='<span></span>'+Array.from({length:24},(_,h)=>`<span>${h%3?'':String(h).padStart(2,'0')}</span>`).join('')+[1,2,3,4,5,6,0].map(w=>`<span class="r">${WD[w]}</span>`+C.heat[w].map((y,h)=>`<div class="c" style="background:${hc(y)}" title="${WD[w]} ${String(h).padStart(2,'0')}:00 · ${fmt(y,1)} ลิตร"></div>`).join('')).join('');
+ $('dHeatMax').textContent=' · สูงสุด '+fmt(hmax,0)+' ลิตร/ชม.';
+ const pts=recs.filter(r=>r.t>=C.from),step=Math.max(1,Math.ceil(pts.length/700)),sp=pts.filter((_,j)=>j%step===0||j===pts.length-1),hasB=sp.some(r=>r.battery!=null);
+ chart('cDTot',{type:'line',data:{labels:sp.map(r=>tlab(r.t)),datasets:[{label:'ค่าสะสม (ม³)',data:sp.map(r=>+r.total.toFixed(3)),borderColor:col,backgroundColor:col+'22',fill:true,pointRadius:0,borderWidth:2,tension:.2,yAxisID:'y'}].concat(hasB?[{label:'แบตเตอรี่ (V)',data:sp.map(r=>r.battery),borderColor:'#c27c12',borderWidth:2,pointRadius:0,tension:.2,yAxisID:'y2',spanGaps:true}]:[])},
+  options:{responsive:true,maintainAspectRatio:false,animation:{duration:400},interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,position:'bottom'},tooltip:base().plugins.tooltip},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:6,maxRotation:0,autoSkipPadding:24,callback:function(v){const r=sp[v];return r?dlab(r.t):''}}},y:{title:{display:true,text:'ม³'},grid:{color:'#efeadf'}},y2:{display:hasB,position:'right',title:{display:true,text:'V'},grid:{display:false},suggestedMin:2.6,suggestedMax:3.4}}}});
+ const nk=[...C.night.keys()];
+ chart('cDNight',{type:'line',data:{labels:nk.map(k=>dlab(Date.parse(k+'T12:00'))),datasets:[{data:[...C.night.values()].map(y=>y==null?null:+y.toFixed(1)),borderColor:'#13233f',pointBackgroundColor:[...C.night.values()].map(y=>y>S.leakTh?'#b83a3a':'#2f8a5b'),pointRadius:4,spanGaps:true},{data:nk.map(()=>S.leakTh),borderColor:'#b83a3a',borderDash:[5,4],pointRadius:0,borderWidth:1.5}]},options:base('ลิตร/ชม. (ต่ำสุด)')});
+ if($('cDSig')){const ss=pts.filter(r=>r.rssi!=null),st2=Math.max(1,Math.ceil(ss.length/500)),sq=ss.filter((_,j)=>j%st2===0);
+  chart('cDSig',{type:'line',data:{labels:sq.map(r=>tlab(r.t)),datasets:[{label:'dBm',data:sq.map(r=>r.rssi),borderColor:'#3b8c96',backgroundColor:'rgba(59,140,150,.15)',fill:true,pointRadius:0,borderWidth:2,stepped:true},{label:'เกณฑ์อ่อน −100',data:sq.map(()=>-100),borderColor:'#b83a3a',borderDash:[5,4],pointRadius:0,borderWidth:1.2}]},
+   options:Object.assign(base('dBm'),{scales:{x:{grid:{display:false},ticks:{maxTicksLimit:7,maxRotation:0,autoSkipPadding:24,callback:function(v){const r=sq[v];return r?dlab(r.t):''}}},y:{suggestedMin:-115,suggestedMax:-50,grid:{color:'#efeadf'}}}})});}
+}
 /* ---------- render ---------- */
 Chart.defaults.font.family='Sarabun, system-ui, sans-serif';Chart.defaults.font.size=12.5;Chart.defaults.color='#6b7385';Chart.defaults.borderColor='#ece7da';
 const charts={};
@@ -729,7 +873,8 @@ function render(){
  // meter cards
  $('mSum').innerHTML=meterSummary(ids,st,C);
  $('meterGrid').innerHTML=ids.map((id,i)=>meterCard(id,i,st[i],C)).join('');
- $('meterGrid').querySelectorAll('.mc2').forEach(c=>{const go=()=>{S.meter=c.dataset.id;location.hash='overview';render();};c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go();};});
+ $('meterGrid').querySelectorAll('.mc2').forEach(c=>{const go=()=>{location.hash='m/'+c.dataset.id;};c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go();};});
+ if(S.detail&&/^#m\//.test(location.hash))renderDetail(ids,st,C);
  // events
  const ev=events(),cnt={};for(const e of ev)cnt[e.k]=(cnt[e.k]||0)+1;
  $('evChips').innerHTML=[['ทั้งหมด',ev.length,'#13233f'],['ยังไม่หาย',ev.filter(e=>!e.t1).length,'#b83a3a'],...Object.entries(cnt).map(([k,n])=>[k==='offline'?'ขาดการรายงาน':AL[k]||k,n,{bad:'#b83a3a',warn:'#c27c12',off:'#8b93a5'}[SEV[k]]||'#c27c12'])].map(c=>`<span><i style="background:${c[2]}"></i>${c[0]}<b>${c[1]}</b></span>`).join('');
@@ -743,9 +888,9 @@ function render(){
 
 /* ---------- pages / controls ---------- */
 const TT0={overview:'ภาพรวมการใช้น้ำ',usage:'ช่วงเวลาที่ใช้น้ำ',meters:'มิเตอร์',events:'เหตุการณ์และแจ้งเตือน',data:'แหล่งข้อมูลและการตั้งค่า'};const TT=Object.fromEntries(Object.entries(TT0).map(([k,v])=>[k,tr(v)]));
-function route(){const p=(location.hash.slice(1)||'overview');const pg=TT[p]?p:'overview';document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+pg));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===pg));$('title').textContent=TT[pg];requestAnimationFrame(render);}
+function route(){const raw=(location.hash.slice(1)||'overview');let p=raw;if(raw.indexOf('m/')===0){S.detail=decodeURIComponent(raw.slice(2));p='detail';}const pg=p==='detail'||TT[p]?p:'overview';document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+pg));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===(pg==='detail'?'meters':pg)));$('title').textContent=pg==='detail'?tr('มิเตอร์ ')+S.detail:TT[pg];window.scrollTo(0,0);requestAnimationFrame(render);}
 addEventListener('hashchange',route);
-$('meterSel').onchange=e=>{S.meter=e.target.value;render();};
+$('meterSel').onchange=e=>{S.meter=e.target.value;if(/^#m\//.test(location.hash)&&e.target.value!=='ALL'){location.hash='m/'+e.target.value;return;}render();};
 document.querySelectorAll('#rangeSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#rangeSeg button').forEach(x=>x.classList.toggle('on',x===b));S.days=+b.dataset.d;render();});
 $('mapForm').innerHTML=Object.keys(FN).map(f=>`<label class="field">${FN[f]}<input type="text" data-f="${f}" placeholder="อัตโนมัติ" value="${esc(S.map[f]||'')}"></label>`).join('');
 $('mapForm').querySelectorAll('input').forEach(i=>i.onchange=()=>{const v=i.value.trim();if(v)S.map[i.dataset.f]=v;else delete S.map[i.dataset.f];store.set('map',S.map);if(S.raw.length)load(S.raw,S.src);});
