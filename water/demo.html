@@ -410,6 +410,7 @@ body.locked .lock{display:grid}body.locked .app{filter:blur(6px);pointer-events:
 .tsck{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;font-weight:600}.tsck input{width:22px;height:22px;margin-top:2px}
 .tsul{padding-left:20px;display:grid;gap:6px}.tsrow{cursor:pointer}.tsrow:hover td{background:#faf6ea}.tsdet{background:#faf7ee;padding:12px 16px}
 .tsc .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.tsl select{width:auto;min-width:110px}.tsc svg text{font-size:13px}
+.dbadge{cursor:pointer;transition:filter .15s,transform .15s;user-select:none}.dbadge:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.35)}.side{overflow-y:auto}
 </style>
 </head>
 <body>
@@ -1830,7 +1831,7 @@ function demoBoot(){
  CLOUD.status={};CLOUD.msgs=[];DEMO_FEAT.forEach(id=>{const a=S.meters[id];if(!a||!a.length)return;const L=a[a.length-1],m=DM[id];CLOUD.status[id]={ts:new Date(L.t).toISOString(),rssi:m.rs,temp:L.temp,online:true,battery:L.battery,total:L.total,dcc:m.dcc};a.slice(-96).forEach(x=>CLOUD.msgs.push({meterId:id,ts:new Date(x.t).toISOString(),total:x.total,flow:x.flow,dcc:m.dcc,src:'d'}));});
  document.querySelectorAll('#langSeg a').forEach(a=>a.href='?lang='+a.dataset.l);
  $('demoRibbon').style.display='';$('demoRibbon').innerHTML='<b>DEMO</b><span>'+TX('นี่คือระบบ <u>ตัวอย่าง</u> — ข้อมูลทั้งหมด (ไซต์ ลูกค้า มิเตอร์ ค่าน้ำ พิกัด) <u>เป็นการจำลอง</u> ไม่ใช่ข้อมูลจริงของมิเตอร์หรือลูกค้าใด ๆ','This is a <u>sample</u> system — all data (sites, customers, meters, readings, locations) is <u>simulated</u> and not real data of any meter or customer')+'</span><a href="'+'./'+'">'+TX('ออกจาก Demo','Exit demo')+'</a>';
- $('dBadge').style.display='block';$('dBadge').textContent=TX('DEMO · ข้อมูลจำลอง','DEMO · SIMULATED DATA');
+ $('dBadge').style.display='block';$('dBadge').textContent=TX('DEMO · ข้อมูลจำลอง · คลิกเพื่อกลับระบบจริง','DEMO · SIMULATED · click for live');$('dBadge').title=TX('คลิกเพื่อกลับระบบจริง','Click to go back to the live system');
  const bn=$('demoBanner');bn.innerHTML=TX('<b>โหมด Demo</b> · ข้อมูลจำลองทั้งหมด: 5 ไซต์ทั่วไทย รวม '+DSITES.reduce((a,s)=>a+s.n,0).toLocaleString(LOC)+' มิเตอร์ · มิเตอร์ 8 เครื่องแรกของแต่ละไซต์มีกราฟ 15 นาทีครบ (ปกติ/รั่ว/แบตต่ำ/แม่เหล็ก/ไหลย้อน/ท่อแตก/ขาดช่วง) · เครื่องอื่นกดเปิดแล้วระบบสร้างกราฟให้ทันที · การแก้ไข/เพิ่ม/ลบ ไม่ถูกบันทึก · <a href="'+'./'+'">ออกจากโหมด Demo</a>',
   '<b>Demo mode</b> · all data is simulated: 5 sites across Thailand, '+DSITES.reduce((a,s)=>a+s.n,0).toLocaleString(LOC)+' meters in total · the first 8 meters of each site have full 15-min charts (normal / leak / low battery / magnet / reverse / burst / outage) · open any other meter and its charts are generated instantly · edits / additions / deletions are not saved · <a href="'+'./'+'">Exit demo</a>');
  if(!location.hash||location.hash==='#overview')history.replaceState(null,'','#portfolio');
@@ -2171,6 +2172,7 @@ function tsWatch(){const s=TS.sess;if(!s||!S.meters[s.id])return;const B=tsAnaly
   if(fresh.length){store.set('talog',TS.alog.slice(-200));if(TS.notif){tsBeep();if(window.Notification&&Notification.permission==='granted')try{new Notification('CoreDash · '+s.id,{body:fresh.map(f=>TX(f.th,f.en)).join(' · ')});}catch(e){}}const nb=$('bd-test');if(nb)nb.textContent=fresh.length;}}
 function tsBeep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.12;o.connect(g);g.connect(c.destination);o.start();setTimeout(()=>{o.stop();c.close();},350);}catch(e){}}
 
+document.addEventListener('click',e=>{const b=e.target.closest('#dBadge');if(!b)return;const q=location.search;location.href=DEMO?('./'+q):('demo.html'+q);});
 if(DEMO){demoBoot();}else{route();loadCloud(true);setInterval(()=>loadCloud(false),60e3);
 if(lvs&&lvs.remember&&$('lvPass').value)liveConnect();}
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,200);});
