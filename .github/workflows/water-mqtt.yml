@@ -40,6 +40,7 @@ jobs:
         env:
           DRAGO_MQTT_PASSWORD: ${{ secrets.DRAGO_MQTT_PASSWORD }}
           WATER_DATA_KEY: ${{ secrets.WATER_DATA_KEY }}
+          GH_TOKEN: ${{ github.token }}
           LISTEN_MIN: ${{ github.event.inputs.minutes || '55' }}
         run: node scripts/water-mqtt-collect.mjs
       - name: บันทึกเข้า repo
