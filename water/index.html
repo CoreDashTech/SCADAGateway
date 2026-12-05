@@ -317,6 +317,7 @@ body.locked .lock{display:grid}body.locked .app{filter:blur(6px);pointer-events:
    <div class="chips" id="evChips"></div>
    <div class="card" style="margin-bottom:14px"><h2>เหตุการณ์และแจ้งเตือน</h2><div class="sub">แม่เหล็ก · น้ำรั่ว · ท่อแตก · ไหลย้อน · แบตเตอรี่ต่ำ · ขาดการรายงานเกิน 3 ชั่วโมง</div>
     <div class="scroll"><table class="stack" id="eventTable"></table></div></div>
+   <div class="card" style="margin-bottom:14px"><h2>ตรวจสอบข้อมูลที่รับเข้ามา</h2><div class="sub">ค่าสะสม/อัตราไหล/แบตเตอรี่ใช้จากข้อความ <code>drago/dcc/+/data</code> (ทุก 15 นาที) เท่านั้น · <code>shadow/update</code> ใช้แสดงสัญญาณ อุณหภูมิ และสถานะออนไลน์ · เครื่องที่ไม่ใช่ของเรากด "ซ่อน" ได้ (มีผลเฉพาะเครื่องนี้)</div><div class="scroll" id="auditBox"></div></div>
    <div class="card"><h2>ข้อความล่าสุด</h2><div class="sub">ค่าที่อ่านได้ทุก 15 นาที (จาก topic data) และสถานะล่าสุด (shadow)</div><div class="scroll"><table class="stack" id="rawTable"></table></div></div>
   </section>
 
@@ -554,7 +555,7 @@ function unwrap(m){if(!m||typeof m!=='object')return m;let topic=m.topic;
  const noread=!num(r.V4Vbat)&&!num(r.V4TotalVolume)&&!num(r.V4ForwardVolume);if(noread)al.noread=true;else if(bat!=null&&bat/1000<BAT_LOW)al.lowBattery=true;if(num(r.V4Flowrate)<0)al.reverse=true;
  return {meterId:String(r.V4MID||(topic||'').split('/')[2]||r.DccUID||'SMCV4'),ts:r.V4Epoch??r.V4Timestamp,total:r.V4TotalVolume,reverse:r.V4ReverseVolume,
   flow:noread||fl==null?null:fl/1000,battery:noread||bat==null?null:bat/1000,_noread:noread?1:undefined,dcc:r.DccUID,rssi:csq==null?null:(csq>=0&&csq<=31?2*csq-113:csq),temp:r.DccTemp,event:r.V4Event,
-  dccbat:num(r.DccVbat)==null?null:r.DccVbat/1000,online:M.ONLINE,isp:M.ISP,alarm:al,_drago:1};}
+  dccbat:num(r.DccVbat)==null?null:r.DccVbat/1000,online:M.ONLINE,isp:M.ISP,alarm:al,_drago:1,src:'s'};}
 const BAT_LOW=3.0;
 /* drago/dcc/<id>/data: {"V4MID":"…","DccRssi":31,"DccVbat":100,"Values":["seq,YYYYMMDD,HH:MM,total,flow,vbat,code,forward,reverse",…]} → 1 แถวต่อ 15 นาที */
 function unwrapAll(m){if(!m||typeof m!=='object')return [m];let topic=m.topic,j=m;
@@ -564,7 +565,7 @@ function unwrapAll(m){if(!m||typeof m!=='object')return [m];let topic=m.topic,j=
    const ts=Date.parse(`${f[1].slice(0,4)}-${f[1].slice(4,6)}-${f[1].slice(6,8)}T${f[2].padStart(5,'0')}:00+07:00`);if(!isFinite(ts))continue;
    const tot=num(f[3]),fl=num(f[4]),vb=num(f[5]),noread=!vb&&!tot,al={};if(noread)al.noread=true;else if(vb!=null&&vb/1000<BAT_LOW)al.lowBattery=true;
    out.push({meterId:id,ts:ts/1000,total:tot,forward:num(f[7]),reverse:num(f[8]),flow:noread||fl==null?null:fl/1000,battery:noread||vb==null?null:vb/1000,code:num(f[6]),
-    rssi:csq==null?null:(csq>=0&&csq<=31?2*csq-113:csq),dccpct:dv!=null&&dv<=100?dv:null,dcc:j.DccUID,_noread:noread?1:undefined,alarm:al,_drago:1,src:'d'});}
+    dccpct:dv!=null&&dv<=100?dv:null,dcc:j.DccUID,_noread:noread?1:undefined,alarm:al,_drago:1,src:'d'});}
   return out;}
  return [unwrap(topic?{topic,payload:j}:j)];}
 function ingest(msgs,src){const meters={};let bad=0;const u=src==='paste'||src==='live'?S.unit:1;
@@ -933,6 +934,7 @@ function render(){
  const rows=(S.meter==='ALL'?ids:[S.meter]).flatMap(id=>S.meters[id].slice(-40)).sort((a,b)=>b.t-a.t).slice(0,24);
  {const hv=k=>rows.some(r=>r[k]!=null),cols=[['flow','ไหล (ม³/ชม.)',r=>fmt(r.flow,3)],['battery','แบต',r=>fmt(r.battery,2)],['rssi','สัญญาณ',r=>r.rssi],['temp','อุณหภูมิ',r=>fmt(r.temp,1)+'°'],['event','Event',r=>r.event]].filter(c=>hv(c[0]));
  $('rawTable').innerHTML='<thead><tr><th>เวลา</th><th>มิเตอร์</th><th class="n">ค่าสะสม (ม³)</th>'+cols.map(c=>`<th class="n">${c[1]}</th>`).join('')+'<th>สถานะ</th></tr></thead><tbody>'+rows.map(r=>`<tr><td data-l="เวลา">${tlab(r.t)}</td><td data-l="มิเตอร์">${esc(field(r.raw,'id')??'')}</td><td class="n" data-l="ค่าสะสม">${fmt(r.total,3)}</td>${cols.map(c=>`<td class="n" data-l="${c[1]}">${r[c[0]]==null?'—':c[2](r)}</td>`).join('')}<td data-l="สถานะ">${r.alarms.length?r.alarms.map(a=>`<span class="pill ${SEV[a]||'warn'}">${esc(AL[a]||a)}</span>`).join(' '):'<span class="pill ok">ปกติ</span>'}</td></tr>`).join('')+'</tbody>';}
+ renderAudit();
  $('demoBanner').style.display=S.src==='demo'?'':'none';
  $('srcBox').innerHTML=`<span class="dot" style="background:${S.src==='demo'?'#e7cf93':S.src==='live'&&LV.state&&LV.state!=='ออนไลน์'?'#e7a093':'#5fd39a'}"></span><b>${S.src==='demo'?'ข้อมูลตัวอย่าง':S.src==='gateway'?'CoreDash Gateway':S.src==='live'?(LV.state?'MQTT สด · '+LV.state:CLOUD.updated?'ข้อมูลจริง · อัปเดต '+tlab(CLOUD.updated):'ข้อมูลจริง · เก็บในเครื่องนี้'):'JSON ที่นำเข้า'}</b><br>${ids.length} มิเตอร์ · ${Object.values(S.meters).reduce((a,b)=>a+b.length,0).toLocaleString('th-TH')} ข้อความ`;
 }
@@ -995,8 +997,46 @@ $('lvPass').value=store.get('lvp','')||'';
 $('lvGo').onclick=liveConnect;$('lvStop').onclick=()=>{liveStop();lvMsg('หยุดแล้ว');render();};
 $('lvClear').onclick=()=>{LV.msgs=[];store.set('live',[]);lvMsg('ล้างข้อมูลในเครื่องแล้ว');const all=realMsgs();if(all.length)load(all,'live');else showNone();};
 /* ---------- real data: water/data/latest.json (เก็บโดย GitHub Actions ทุกชั่วโมง) + ข้อมูลสดในเครื่อง ---------- */
-const CLOUD={msgs:[],updated:null,enc:false};
-function realMsgs(){const m=new Map();for(const x of CLOUD.msgs.concat(LV.msgs))m.set(x.meterId+'|'+parseTs(x.ts),x);return [...m.values()];}
+const CLOUD={msgs:[],updated:null,enc:false,status:{}};
+/* ใช้ /data เป็นค่าหลัก · shadow ใช้เป็นสถานะ (สัญญาณ/อุณหภูมิ/ออนไลน์) เท่านั้น · ซ่อนเครื่องที่ผู้ดูแลเลือกไว้ (เก็บในเครื่องนี้) */
+function hiddenIds(){const h=store.get('hid',[]);return Array.isArray(h)?h:[];}
+function realMsgs(){const m=new Map(),st={},hid=new Set(hiddenIds());
+ const upd=(id,o)=>{const p=st[id];if(!p||o.t>=p.t)st[id]=o;};
+ for(const id in CLOUD.status||{}){const x=CLOUD.status[id];upd(id,{t:parseTs(x.ts),rssi:x.rssi,temp:x.temp,online:x.online,battery:x.battery,total:x.total,dcc:x.dcc});}
+ for(const x of CLOUD.msgs.concat(LV.msgs)){
+  if(x.src==='s'){upd(x.meterId,{t:parseTs(x.ts),rssi:x.rssi,temp:x.temp,online:x.online,battery:x.battery,total:x.total,dcc:x.dcc});continue;}
+  m.set(x.meterId+'|'+parseTs(x.ts),x);}
+ S.status=st;
+ const arr=[...m.values()].filter(x=>!hid.has(String(x.meterId))),last={};
+ for(const x of arr){const t=parseTs(x.ts);if(!last[x.meterId]||t>last[x.meterId].t)last[x.meterId]={t,x};}
+ for(const id in last){const q=st[id];if(q){last[id].x.rssi=q.rssi==null?null:q.rssi;last[id].x.temp=q.temp==null?null:q.temp;}}
+ return arr;}
+/* ---------- แผงตรวจสอบข้อมูล: เทียบ /data กับ shadow ต่อเลขมิเตอร์ ---------- */
+function auditRows(){const by={},now=Date.now();
+ for(const x of CLOUD.msgs.concat(LV.msgs)){if(x.src==='s')continue;const t=parseTs(x.ts);if(!isFinite(t))continue;(by[x.meterId]=by[x.meterId]||[]).push({t,total:x.total,flow:x.flow,dcc:x.dcc,noread:!!x._noread});}
+ const ids=[...new Set(Object.keys(by).concat(Object.keys(S.status||{})))],hid=new Set(hiddenIds());
+ return ids.map(id=>{const a=(by[id]||[]).sort((p,q)=>p.t-q.t),st=(S.status||{})[id],w=a.filter(r=>r.t>=now-D),
+  uniq=new Set(w.map(r=>r.t)).size,off=a.filter(r=>Math.round(r.t/1000)%900!==0).length,
+  dec=a.filter((r,i)=>i&&!r.noread&&!a[i-1].noread&&r.total<a[i-1].total).length,nr=a.filter(r=>r.noread).length;
+  let gaps=0,maxGap=0;for(let i=1;i<a.length;i++){const g=a[i].t-a[i-1].t;if(g>GAP_MS){gaps++;maxGap=Math.max(maxGap,g);}}
+  const L=a[a.length-1],note=[];
+  if(!/^\d{8}$/.test(String(id)))note.push('เลขมิเตอร์ไม่ใช่ 8 หลัก');else if(/^0{4}/.test(id))note.push('ดูเหมือน ID เริ่มต้น/ยังไม่ได้ตั้งเลข');
+  if(!a.length)note.push('มีแต่ shadow ไม่มีข้อมูล /data');
+  if(off)note.push('มี '+off+' แถวเวลาไม่ตรงรอบ 15 นาที');
+  if(dec)note.push('ค่าสะสมลดลง '+dec+' ครั้ง');
+  if(L&&st&&st.total!=null&&L.total!=null&&Math.abs(st.total-L.total)>1&&Math.abs(st.t-L.t)<6*H)note.push('shadow กับ /data ต่างกัน '+fmt(st.total-L.total,0)+' L');
+  return {id,hidden:hid.has(String(id)),n:a.length,w:uniq,L,st,gaps,maxGap,nr,note,dcc:(L&&L.dcc)||(st&&st.dcc)||''};}).sort((p,q)=>(q.L?q.L.t:0)-(p.L?p.L.t:0));}
+function renderAudit(){const el=$('auditBox');if(!el)return;const rows=auditRows();
+ if(!rows.length){el.innerHTML='<div class="note">ยังไม่มีข้อมูล</div>';return;}
+ el.innerHTML='<table class="stack"><thead><tr><th>เลขมิเตอร์</th><th>DCC</th><th>/data ล่าสุด</th><th class="n">24 ชม. (จาก 96)</th><th class="n">ช่วงขาด &gt;3 ชม.</th><th>shadow ล่าสุด</th><th>ข้อสังเกต</th><th></th></tr></thead><tbody>'+rows.map(r=>{
+  const bad=r.note.length>0,cov=r.w;
+  return `<tr style="${r.hidden?'opacity:.5':''}"><td data-l="เลขมิเตอร์"><b>${esc(r.id)}</b>${r.hidden?' <span class="pill off">ซ่อน</span>':''}</td><td data-l="DCC">${esc(r.dcc||'—')}</td>
+  <td data-l="/data ล่าสุด">${r.L?tlab(r.L.t)+'<br><small>'+fmt(r.L.total,0)+' L · '+r.n+' แถว</small>':'—'}</td>
+  <td class="n" data-l="24 ชม.">${cov}${cov<80?' ⚠':''}</td><td class="n" data-l="ช่วงขาด">${r.gaps}${r.maxGap?'<br><small>นานสุด '+fmt(r.maxGap/H,1)+' ชม.</small>':''}</td>
+  <td data-l="shadow ล่าสุด">${r.st?tlab(r.st.t)+'<br><small>'+(r.st.rssi!=null?r.st.rssi+' dBm':'—')+(r.st.temp!=null?' · '+fmt(r.st.temp,0)+'°C':'')+(r.st.online===false?' · ออฟไลน์':'')+'</small>':'—'}</td>
+  <td data-l="ข้อสังเกต">${bad?r.note.map(n=>'<span class="pill warn" style="margin:1px 2px 1px 0">'+esc(n)+'</span>').join(''):'<span class="pill ok">ปกติ</span>'}${r.nr?'<br><small>อ่านมิเตอร์ไม่ได้ '+r.nr+' แถว</small>':''}</td>
+  <td><button class="btn" data-hid="${esc(r.id)}">${r.hidden?'แสดง':'ซ่อน'}</button></td></tr>`;}).join('')+'</tbody></table>';
+ el.querySelectorAll('[data-hid]').forEach(b=>b.onclick=()=>{const id=b.dataset.hid,h=new Set(hiddenIds());h.has(id)?h.delete(id):h.add(id);store.set('hid',[...h]);const all=realMsgs();if(all.length)load(all,S.src==='none'?'live':S.src);else showNone();});}
 /* ไฟล์ข้อมูลถูกเข้ารหัส (latest.enc.json · AES-256-GCM + PBKDF2-SHA256) ต้องใส่รหัสก่อนดู */
 const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 async function decryptBlob(e,pass){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
@@ -1009,7 +1049,7 @@ async function loadCloud(first){let j=null;
   try{j=await decryptBlob(e,k);hideLock();}catch(err){KEYSTORE.clear();showLock('รหัสผ่านไม่ถูกต้อง หรือรหัสถูกเปลี่ยนแล้ว');return;}}
  catch(e){CLOUD.enc=false;try{j=await getJSON('data/latest.json');}catch(e2){}}
  $('logoutBtn').style.display=CLOUD.enc?'':'none';
- if(j){CLOUD.updated=Date.parse(j.updated)||null;
+ if(j){CLOUD.updated=Date.parse(j.updated)||null;CLOUD.status=j.status||{};
   CLOUD.msgs=(j.records||[]).map(x=>Object.assign({},x,{_drago:1,alarm:{noread:!!x._noread,lowBattery:!x._noread&&x.battery!=null&&x.battery<BAT_LOW,reverse:x.flow!=null&&x.flow<0}}));}
  if(first||S.src==='live'||S.src==='none'){const all=realMsgs();if(all.length)load(all,'live');else showNone();}}
 function showLock(msg){document.body.classList.add('locked');$('lockErr').textContent=msg?tr(msg):'';setTimeout(()=>$('lockPass').focus(),50);}
