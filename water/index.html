@@ -387,6 +387,7 @@ body.locked .lock{display:grid}body.locked .app{filter:blur(6px);pointer-events:
 #billPrint{display:none}
 @media print{body.pbill .app,body.pbill .lock,body.pbill .dribbon{display:none!important}body.pbill #billPrint{display:block}#billPrint{page:bill}@page bill{size:A4 portrait;margin:10mm}.bdoc{box-shadow:none!important;width:auto!important;padding:0!important;break-after:page;page-break-after:always}.bdoc:last-child{break-after:auto;page-break-after:auto}}
 @media(max-width:760px){.bgrid2,.brd,.bcols{grid-template-columns:1fr}}
+.dbadge.real{display:block;background:#1f8a5b;color:#fff}
 </style>
 </head>
 <body>
@@ -406,7 +407,7 @@ body.locked .lock{display:grid}body.locked .app{filter:blur(6px);pointer-events:
    <a href="#report" data-p="report"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></span><span class="tx">รายงาน<small>ดู · PDF · Excel</small></span></a>
    <a href="#help" data-p="help"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></span><span class="tx">คู่มือ<small>ช่วยเหลือ · เริ่มใช้งาน</small></span></a>
    <a href="#data" data-p="data" class="adm"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg></span><span class="tx">ตั้งค่าแหล่งข้อมูล<small id="cap-data">สำหรับผู้ดูแลระบบ</small></span><em class="bd" id="bd-data"></em></a>
-  <a href="?demo=sites" id="navDemo" class="navdemo"><span class="ic">🧪</span><span class="tx"><span id="navDemoT">Demo</span><small id="cap-demo"></small></span><em class="bd show gold">DEMO</em></a>
+  <a href="demo.html" id="navDemo" class="navdemo"><span class="ic">🧪</span><span class="tx"><span id="navDemoT">Demo</span><small id="cap-demo"></small></span><em class="bd show gold">DEMO</em></a>
   </nav>
   <div class="src"><div id="srcBox"></div><button type="button" class="lo" id="logoutBtn">ออกจากระบบ</button></div>
  </aside>
@@ -509,7 +510,7 @@ body.locked .lock{display:grid}body.locked .app{filter:blur(6px);pointer-events:
      <label class="field">ค่าน้ำ (บาท/ลบ.ม.)<input type="number" id="price" step="0.25" min="0" value="10.5"></label>
      <label class="field">เกณฑ์สงสัยรั่วกลางคืน (ลิตร/ชม.)<input type="number" id="leakTh" step="1" min="0" value="5"></label>
     </div>
-    <button class="btn pri" id="realGo">ใช้ข้อมูลจริง</button> <button class="btn" id="demoGo">ดูข้อมูลตัวอย่าง (จำลอง)</button>
+    <button class="btn pri" id="realGo">ใช้ข้อมูลจริง</button> <button class="btn" id="demoGo">เปิดหน้า Demo (แยกต่างหาก)</button>
    </div>
   </section>
  </main>
@@ -526,7 +527,7 @@ body.locked .lock{display:grid}body.locked .app{filter:blur(6px);pointer-events:
   <button class="btn pri" id="lockBtn" type="submit">เข้าสู่ระบบ</button>
   <div class="lockerr" id="lockErr" aria-live="polite"></div>
   <p class="lockfoot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>ข้อมูลเข้ารหัส AES-256 · ผู้ที่ไม่มีรหัสเปิดอ่านไม่ได้ แม้จะเข้าถึงไฟล์ได้</p>
-  <a class="lockdemo" id="lockDemo" href="?demo=sites"></a>
+  <a class="lockdemo" id="lockDemo" href="demo.html"></a>
   <a class="lockhome" id="lockHome" href="../">‹ กลับหน้าหลัก</a>
  </form>
 </div>
@@ -552,7 +553,7 @@ const tlab=t=>new Date(t).toLocaleString(LOC,{day:'numeric',month:'short',hour:'
 /* ---------- language TH / EN ---------- */
 const LANG=(()=>{let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q==='en'||q==='th'){store.set('lang',q);return q}return store.get('lang','th')==='en'?'en':'th'})();
 const LOC=LANG==='en'?'en-GB':'th-TH';
-const DEMO=/[?&]demo=sites\b/.test(location.search);
+const DEMO=false;
 const WDF={'อาทิตย์':'Sunday','จันทร์':'Monday','อังคาร':'Tuesday','พุธ':'Wednesday','พฤหัสบดี':'Thursday','ศุกร์':'Friday','เสาร์':'Saturday'};
 const EN_RX=[
  [/^รายงาน$/,'Reports'],[/^ดู · PDF · Excel$/,'View · PDF · Excel'],[/^คู่มือ$/,'Guide'],[/^ช่วยเหลือ · เริ่มใช้งาน$/,'Help · Get started'],
@@ -697,7 +698,7 @@ const EN_TX={
  'รายการต้องตรวจสอบ':'items need attention',
  'วันนี้':'Today',
  'DCC':'DCC',
-'ข้อมูลยังไม่พอวิเคราะห์':'Not enough data yet','ต้องมีรายงานอย่างน้อย 2 รอบต่อมิเตอร์ (ห่างกัน 15 นาที) กราฟและสรุปจะเริ่มขึ้นเอง':'At least 2 reports per meter (15 minutes apart) are needed; charts and insights will appear automatically','ยังไม่มีข้อมูลจริง':'No real data yet','ระบบเก็บข้อมูลจาก MQTT อัปเดตทุกชั่วโมง หรือไปที่':'The MQTT collector updates every hour, or go to','เพื่อเชื่อมสดหรือวางข้อความจาก MQTTX':'to connect live or paste messages from MQTTX','ข้อมูลจริง · อัปเดต':'Real data · updated','ใช้ข้อมูลจริง':'Use real data','ดูข้อมูลตัวอย่าง (จำลอง)':'View sample data (simulated)',
+'ข้อมูลยังไม่พอวิเคราะห์':'Not enough data yet','ต้องมีรายงานอย่างน้อย 2 รอบต่อมิเตอร์ (ห่างกัน 15 นาที) กราฟและสรุปจะเริ่มขึ้นเอง':'At least 2 reports per meter (15 minutes apart) are needed; charts and insights will appear automatically','ยังไม่มีข้อมูลจริง':'No real data yet','ระบบเก็บข้อมูลจาก MQTT อัปเดตทุกชั่วโมง หรือไปที่':'The MQTT collector updates every hour, or go to','เพื่อเชื่อมสดหรือวางข้อความจาก MQTTX':'to connect live or paste messages from MQTTX','ข้อมูลจริง · อัปเดต':'Real data · updated','ใช้ข้อมูลจริง':'Use real data','เปิดหน้า Demo (แยกต่างหาก)':'View sample data (simulated)',
  'วางข้อความจาก MQTTX ได้ทั้งก้อน (topic drago/dcc/…/shadow/update) เช่น {"state":{"reported":{"V4MID":"69090014","V4Epoch":1795798140,"V4TotalVolume":10426,"V4Flowrate":0,"V4Vbat":3070,"DccTemp":30,"MODEM":{"RSSI":23}}}} · หรือไฟล์ Export จาก MQTTX (.json)':'Paste whole MQTTX messages (topic drago/dcc/…/shadow/update), e.g. {"state":{"reported":{"V4MID":"69090014","V4Epoch":1795798140,"V4TotalVolume":10426,"V4Flowrate":0,"V4Vbat":3070,"DccTemp":30,"MODEM":{"RSSI":23}}}} · or an MQTTX export file (.json)'
 ,
  'แผนที่และตำแหน่งมิเตอร์':'Map & meter locations',
@@ -1524,7 +1525,7 @@ function parseText(txt){txt=txt.trim();if(!txt)return[];try{const j=JSON.parse(t
 function load(msgs,src){const r=ingest(msgs,src);if(!Object.keys(r.meters).length)return r;S.raw=msgs;S.meters=r.meters;S.src=src;S.meter=Object.keys(r.meters).length>1?'ALL':Object.keys(r.meters)[0];render();return r;}
 $('pasteGo').onclick=()=>{const m=parseText($('paste').value),dr=m.flatMap(x=>x&&Array.isArray(x.messages)?x.messages.filter(y=>!y.out):[x]).flatMap(unwrapAll).filter(x=>x&&x._drago);if(dr.length){liveAdd(dr);const r=load(realMsgs(),'live');$('pasteMsg').textContent=`เพิ่ม ${dr.length} ข้อความ Drago · รวมในเครื่อง ${LV.msgs.length} ข้อความ · ${Object.keys(r.meters).length} มิเตอร์`;location.hash='overview';return;}const r=load(m,'paste');$('pasteMsg').textContent=Object.keys(r.meters).length?`อ่านได้ ${m.length-r.bad} ข้อความ · ${Object.keys(r.meters).length} มิเตอร์${r.bad?' · ข้าม '+r.bad:''}`:'อ่านไม่ได้: ไม่พบฟิลด์เวลาหรือค่าสะสม ลองกำหนดชื่อฟิลด์ด้านล่าง';};
 $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('paste').value=(await f.text()).slice(0,2e6);$('pasteGo').click();};
-$('demoGo').onclick=()=>{load(demo(),'demo');location.hash='overview';};
+$('demoGo').onclick=()=>{location.href='demo.html';};
 $('gwUrl').value=store.get('gwUrl','');$('gwMeters').value=store.get('gwMeters','69090013,69090014');
 $('gwGo').onclick=async()=>{const url=$('gwUrl').value.replace(/\/+$/,''),key=$('gwKey').value.trim(),ids=$('gwMeters').value.split(',').map(s=>s.trim()).filter(Boolean);
  store.set('gwUrl',url);store.set('gwMeters',ids.join(','));const msg=$('gwMsg');if(!url||!key||!ids.length){msg.textContent='ใส่ที่อยู่ API Key และเลขมิเตอร์';return;}
@@ -1976,6 +1977,7 @@ function billMiniCard(id){const n=new Date(),y=n.getMonth()?n.getFullYear():n.ge
   <div class="bvs"><div class="bv"><i>📅</i><span>${dMon(y,m)}</span><b>฿${baht(B.total)}</b><em>${fmt(B.use,2)} ${TX('ม³','m³')} · ${esc(B.cn)}</em></div><div class="bv ${st[1]}"><i>🏷</i><span>${TX('สถานะ','Status')}</span><b>${st[0]}</b><em>${TX('ครบกำหนด ','due ')}${dFull(inf.due)}</em></div><div class="bv"><i>⏳</i><span>${TX('เดือนนี้ (ถึงตอนนี้)','This month (so far)')}</span><b>฿${baht(C.total)}</b><em>${fmt(C.use,2)} ${TX('ม³','m³')}</em></div></div></div>`;}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bill]');if(!b)return;const n=new Date();BP.y=n.getMonth()?n.getFullYear():n.getFullYear()-1;BP.mo=n.getMonth()?n.getMonth()-1:11;BP.g='';BP.z='';BP.q='';BP.st='';BP.page=0;BP.view=b.dataset.bill;BP.q=b.dataset.bill;location.hash='billing';setTimeout(()=>{if(BP.view)bpShow(BP.view,true);},400);});
 
+if(!DEMO){const bb=$('dBadge');bb.style.display='block';bb.className='dbadge real';bb.textContent=TX('● ข้อมูลจริงจาก DCC (Drago MQTT)','● LIVE data from DCC (Drago MQTT)');}
 (()=>{const nd=$('navDemo');if(DEMO){nd.href=location.pathname;$('navDemoT').textContent=TX('ออกจาก Demo','Exit demo');$('cap-demo').textContent=TX('กลับระบบจริง','Back to live system');}else{$('navDemoT').textContent=TX('ดูตัวอย่าง Demo','View Demo');$('cap-demo').textContent=TX('5 ไซต์ · ข้อมูลจำลอง','5 sites · simulated data');}$('lockDemo').textContent='🧪 '+TX('ดูระบบตัวอย่าง (Demo — ข้อมูลจำลอง ไม่ต้องใช้รหัส)','View the sample system (Demo — simulated data, no password needed)');})();
 if(DEMO){demoBoot();}else{route();loadCloud(true);setInterval(()=>loadCloud(false),60e3);
 if(lvs&&lvs.remember&&$('lvPass').value)liveConnect();}
