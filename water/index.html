@@ -1044,8 +1044,11 @@ async function decryptBlob(e,pass){const km=await crypto.subtle.importKey('raw',
  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv)},key,b64(e.ct))));}
 const KEYSTORE={get(){try{return sessionStorage.getItem('cdw.k')||store.get('k','')}catch(e){return store.get('k','')}},set(v,rem){try{sessionStorage.setItem('cdw.k',v)}catch(e){}store.set('k',rem?v:'');},clear(){try{sessionStorage.removeItem('cdw.k')}catch(e){}store.set('k','');}};
 async function getJSON(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json();}
+/* ข้อมูลสดจาก branch water-live (ตัวเก็บดันทุก ~1 นาทีเมื่อมีข้อมูลใหม่) เทียบกับไฟล์ในเว็บ แล้วใช้อันที่ใหม่กว่า */
+const LIVE_URL='https://raw.githubusercontent.com/CoreDashTech/SCADAGateway/water-live/water/data/latest.enc.json';
+async function getEnc(){const rs=await Promise.allSettled([getJSON(LIVE_URL),getJSON('data/latest.enc.json')]);const ok=rs.filter(r=>r.status==='fulfilled'&&r.value&&r.value.ct).map(r=>r.value);if(!ok.length)throw new Error('no enc');ok.sort((a,b)=>(Date.parse(b.updated)||0)-(Date.parse(a.updated)||0));return ok[0];}
 async function loadCloud(first){let j=null;
- try{const e=await getJSON('data/latest.enc.json');CLOUD.enc=true;const k=KEYSTORE.get();if(!k){showLock();return;}
+ try{const e=await getEnc();CLOUD.enc=true;const k=KEYSTORE.get();if(!k){showLock();return;}
   try{j=await decryptBlob(e,k);hideLock();}catch(err){KEYSTORE.clear();showLock('รหัสผ่านไม่ถูกต้อง หรือรหัสถูกเปลี่ยนแล้ว');return;}}
  catch(e){CLOUD.enc=false;try{j=await getJSON('data/latest.json');}catch(e2){}}
  $('logoutBtn').style.display=CLOUD.enc?'':'none';
@@ -1061,7 +1064,7 @@ $('lockForm').onsubmit=async e=>{e.preventDefault();const v=$('lockPass').value;
 $('logoutBtn').onclick=()=>{KEYSTORE.clear();location.reload();};
 function showNone(){S.src='none';S.meters={};S.raw=[];render();}
 $('realGo').onclick=()=>{S.src='none';loadCloud(true);location.hash='overview';};
-route();loadCloud(true);setInterval(()=>loadCloud(false),5*60e3);
+route();loadCloud(true);setInterval(()=>loadCloud(false),60e3);
 if(lvs&&lvs.remember&&$('lvPass').value)liveConnect();
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,200);});
 }
