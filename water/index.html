@@ -575,7 +575,7 @@ const EN_RX=[
  [/^แบตเตอรี่ DCC เหลือ (\d+)%$/g,'DCC battery at $1%'],[/ตี 2–4 มีน้ำไหลอย่างน้อย ([\d.,]+) ลิตร\/ชม\. ติดต่อกัน (\d+) คืน \(เกณฑ์ ([\d.,]+)\) ตรวจก๊อกและท่อ/g,'At least $1 L/h flowing at 02:00–04:00 for $2 nights (threshold $3). Check taps and pipes'],
  [/^(\d+) คำเตือน$/g,'$1 alerts'],[/^ตรวจสอบ$/g,'Check'],[/^ลิตร$/g,'L'],[/^ม³$/g,'m³'],[/เฉลี่ย ([\d.,]+) ลิตร\/วัน/g,'avg $1 L/day'],[/^ลิตร\/วัน$/g,'L/day'],
  [/^ไหลไม่หยุด 24 ชม\. เฉลี่ย ([\d.,]+) ลิตร\/ชม\. — ตรวจว่าเป็นการใช้งานต่อเนื่องหรือน้ำรั่ว$/g,'Flowing non-stop for 24 h, avg $1 L/h — check for continuous use or a leak'],
- [/^รายงานได้เพียง (\d+)% ใน 24 ชม\. — สัญญาณ DCC ไม่เสถียร$/g,'Only $1% of reports received in 24 h — unstable DCC signal'],
+ [/^รายงานข้อมูลได้ (\d+)% ใน 24 ชม\.$/g,'Reports received: $1% in the last 24 h'],
  [/^วันนี้ใช้สูงกว่าปกติ: ([\d.,]+) ลิตร \(([\d.,]+)× ของค่าเฉลี่ย\)$/g,'Higher than usual today: $1 L ($2× the average)'],
  [/^ใช้น้ำมากสุดช่วง (\d\d:\d\d)–(\d\d:\d\d) \(([\d.,]+)% ของการใช้\)$/g,'Peak use $1–$2 ($3% of usage)'],
  [/^คาดทั้งเดือนนี้ ≈ ([\d.,]+) ม³ \(฿([\d.,]+)\)$/g,'Forecast this month ≈ $1 m³ (฿$2)'],
@@ -975,7 +975,7 @@ function meterInsights(id,s0,C,x){const out=[],end=C.end,L=s0.L,v=x.v,nd=v.filte
  const nl=x.nl,today=v[v.length-1];
  const P=[];
  if(a24.length&&nz===24&&hrs>0)P.push([1,'🚰','warn',`ไหลไม่หยุด 24 ชม. เฉลี่ย ${fmt(hrs,0)} ลิตร/ชม. — ตรวจว่าเป็นการใช้งานต่อเนื่องหรือน้ำรั่ว`]);
- if(s0.online&&cov<70)P.push([2,'📡','warn',`รายงานได้เพียง ${cov}% ใน 24 ชม. — สัญญาณ DCC ไม่เสถียร`]);
+ if(s0.online&&cov<70)P.push([2,'📡','warn',`รายงานข้อมูลได้ ${cov}% ใน 24 ชม.`]);
  if(avg>0&&x.ys>0&&today>x.ys*1.8&&today>avg*1.5)P.push([3,'⚡','warn',`วันนี้ใช้สูงกว่าปกติ: ${fmt(today,0)} ลิตร (${fmt(today/Math.max(1,avg),1)}× ของค่าเฉลี่ย)`]);
  if(tot>0)P.push([4,'⏰','info',`ใช้น้ำมากสุดช่วง ${String(pk).padStart(2,'0')}:00–${String(pk+1).padStart(2,'0')}:00 (${fmt(hr[pk]/tot*100,0)}% ของการใช้)`]);
  {const B=batLife(id);P.push([4.5,'🔋',B.pct<.2?'warn':'info',`แบตเตอรี่คาดใช้ได้อีก ~${yrs(B.rem)} (ถึงราว ${mon(B.end)})`]);if(L.battery!=null&&L.battery<BAT_LOW&&B.pct>.5)P.push([2.5,'⚠','warn',`แรงดันแบต ${fmt(L.battery,2)} V ต่ำกว่าที่คำนวณไว้ (ควรเหลือ ${fmt(B.pct*100,0)}%) — ตรวจกระแสรั่วหรืออุณหภูมิ`]);}
