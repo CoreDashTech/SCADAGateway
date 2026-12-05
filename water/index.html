@@ -330,6 +330,36 @@ body.locked .lock{display:grid}body.locked .app{filter:blur(6px);pointer-events:
 .hform{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}.hform label{display:grid;gap:4px;font-size:13px;color:#c9d5ea;font-weight:600}.hform input,.hform select,.hform textarea{border:1px solid #3a557f;background:#fff;border-radius:9px;padding:9px 10px;font:inherit;color:var(--ink);min-height:42px}.hform .w2{grid-column:1/-1}
 .hflow{width:100%;height:auto;margin:8px 0}
 .hcard p,.hcard li{overflow-wrap:anywhere}a.btn{text-decoration:none;display:inline-flex;align-items:center}a.btn.pri{color:#fff}.hcta a.btn.pri{background:#e7cf93;color:#13233f;border-color:#e7cf93}
+.pfk4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}
+.pfk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;align-items:center}
+.pfk i{grid-row:span 3;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#13233f,#1f3b6b);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px}
+.pfk span{font-size:12.5px;color:var(--mu)}.pfk b{font-family:'Noto Serif Thai';font-size:24px;color:var(--navy);line-height:1.15}.pfk em{font-style:normal;font-size:12.5px;color:var(--mu)}.pfk.warn b{color:var(--warn)}.pfk.ok b{color:var(--ok)}
+.pfgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+#pfMap{height:600px;border-radius:12px;overflow:hidden;margin-top:10px}
+.pfcards{display:grid;gap:10px;align-content:start;max-height:680px;overflow:auto;padding-right:2px}
+.pfs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pfh{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:8px}
+.pfh b{display:block;font-family:'Noto Serif Thai';color:var(--navy);font-size:15px;line-height:1.3}.pfh small{display:block;color:var(--mu);font-size:12.5px}
+.pfh strong{font-family:'Noto Serif Thai';font-size:22px;color:var(--navy);text-align:right;line-height:1}.pfh strong small{font-family:Sarabun,sans-serif;font-size:11px;font-weight:400}
+.pfd{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 4px rgba(0,0,0,.06)}
+.pfr{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin-bottom:6px}.pfr span{font-size:11.5px;color:var(--mu);display:block}.pfr b{display:block;font-size:14.5px;color:var(--navy)}
+.pfb{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pfch{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.pfch .fig{height:290px;position:relative}
+.pfbub{background:none;border:0}.pfbub .bub{border-radius:50%;background:radial-gradient(circle at 30% 30%,#2a4a7f,#13233f);border:4px solid var(--c);box-shadow:0 4px 12px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;color:#f3e6bf;font-family:'Noto Serif Thai';font-size:14px}
+.pfbub .bl{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;background:rgba(255,253,248,.94);color:#13233f;font-weight:700;font-size:12px;padding:1px 8px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.mcl{background:none;border:0}.mcl div{width:100%;height:100%;border-radius:50%;background:rgba(19,35,63,.93);color:#e7cf93;border:3px solid rgba(231,207,147,.6);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.mapq,.fq{min-height:42px;border:1px solid #cfc8b6;border-radius:9px;padding:0 12px;background:#fff;font:inherit;color:var(--navy);width:170px}
+.mmore{padding:10px 14px;font-size:13px;color:var(--mu);background:#faf6ea;border-bottom:1px dashed var(--line)}
+.dmc .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.pfgrid,.pfch{grid-template-columns:1fr}#pfMap{height:420px}}
+.bvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.bv{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;align-items:center;background:#faf6ea;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bv i{grid-row:span 3;font-style:normal;font-size:20px;width:34px;height:34px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center}.bv span{font-size:12px;color:var(--mu)}.bv b{font-family:'Noto Serif Thai';font-size:19px;color:var(--navy)}.bv em{font-style:normal;font-size:12px;color:var(--mu)}
+.bv.ok b{color:var(--ok)}.bv.warn b{color:var(--warn)}.bv.bad b{color:var(--bad)}
+.capbar{position:relative;height:30px;border-radius:15px;background:#e9e4d6;overflow:hidden;margin-bottom:12px}.capbar div{height:100%;border-radius:15px}.capbar span{position:absolute;left:14px;top:0;line-height:30px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+#p-detail .batc~.card .fig,.card .fig:has(#cDBat){height:260px}
+.evtl{margin:6px 0 12px;background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.evtl.ok{display:flex;gap:12px;align-items:center;background:#e9f5ee}.evtl.ok i{font-style:normal;font-size:22px}.evtl.ok b{display:block;color:var(--ok)}.evtl.ok span{font-size:13px;color:var(--mu)}
+.evl{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mu);padding:4px 4px 0}.evl i{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:5px;vertical-align:-2px}
 </style>
 </head>
 <body>
@@ -338,6 +368,7 @@ body.locked .lock{display:grid}body.locked .app{filter:blur(6px);pointer-events:
   <div class="logo"><i>C</i><div>CoreDash Water<small>SMCV4 · Clamp-on DCC</small></div></div>
   <div class="tools"><a class="home" id="homeBtn" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>หน้าหลัก</a><span class="lang" id="langSeg"><a href="?lang=th" data-l="th">TH</a><a href="?lang=en" data-l="en">EN</a></span></div>
   <nav class="nav" id="nav">
+   <a href="#portfolio" data-p="portfolio" id="navPf" style="display:none"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></span><span class="tx">ภาพรวมทุกไซต์<small id="cap-portfolio">5 ไซต์ทั่วไทย</small></span><em class="bd" id="bd-portfolio"></em></a>
    <a href="#overview" data-p="overview"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg></span><span class="tx">ภาพรวม<small id="cap-overview">สรุปภาพรวม</small></span><em class="bd" id="bd-overview"></em></a>
    <a href="#usage" data-p="usage"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span class="tx">ช่วงเวลาที่ใช้น้ำ<small id="cap-usage">วัน · ชั่วโมง · กลางคืน</small></span><em class="bd" id="bd-usage"></em></a>
    <a href="#meters" data-p="meters"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-3"/></svg></span><span class="tx">มิเตอร์<small id="cap-meters">สถานะรายเครื่อง</small></span><em class="bd" id="bd-meters"></em></a>
@@ -360,6 +391,8 @@ body.locked .lock{display:grid}body.locked .app{filter:blur(6px);pointer-events:
    </div>
   </div>
   <div class="banner" id="demoBanner">กำลังแสดง<b>ข้อมูลตัวอย่าง</b> (จำลองรูปแบบส่งทุก 15 นาที) · ไปที่ <a href="#data">แหล่งข้อมูล</a> เพื่อเชื่อม Gateway หรือวาง JSON จริงจาก MQTT</div>
+
+  <section class="page" id="p-portfolio"><div id="pfBox"></div></section>
 
   <section class="page" id="p-overview">
    <div class="hero" id="hero"></div>
@@ -390,7 +423,7 @@ body.locked .lock{display:grid}body.locked .app{filter:blur(6px);pointer-events:
   </section>
 
   <section class="page" id="p-map">
-   <div class="mapbar"><div class="chips" id="mapChips" style="margin:0"></div><div class="ctl"><select id="mapG"></select><select id="mapZ"></select><button class="btn pri" id="mapAdd" type="button">➕ เพิ่มมิเตอร์</button><button class="btn" id="mapWorld" type="button">🌍 มุมมองโลก</button><button class="btn" id="mapFit" type="button">⌖ ดูทั้งหมด</button></div></div>
+   <div class="mapbar"><div class="chips" id="mapChips" style="margin:0"></div><div class="ctl"><input id="mapQ" class="mapq" type="search" autocomplete="off"><select id="mapG"></select><select id="mapZ"></select><button class="btn pri" id="mapAdd" type="button">➕ เพิ่มมิเตอร์</button><button class="btn" id="mapWorld" type="button">🌍 มุมมองโลก</button><button class="btn" id="mapFit" type="button">⌖ ดูทั้งหมด</button></div></div>
    <div class="maplay"><aside class="card maplist" id="mapList"></aside><div class="mapwrap"><div id="mapDiv"></div><div class="globe" id="mapGlobe" title="ซูมออกดูทั้งโลก"><svg viewBox="0 0 24 24" fill="none" stroke="#e7cf93" stroke-width="1.4"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4 7h16M4 17h16"/></svg></div></div></div>
    <div class="card"><h2>ทะเบียนมิเตอร์</h2><div class="sub">กรอกกลุ่ม โซน สถานที่ และพิกัดของมิเตอร์แต่ละเครื่อง (กดปุ่ม ✎ ในรายการ) · ข้อมูลบันทึกในเครื่องนี้ · ต้องการให้ทุกเครื่องและทุกคนเห็นตรงกัน: กด "ส่งออกไฟล์ทะเบียน" แล้วอัปไฟล์ <code>registry.enc.json</code> ไปที่ <code>water/data/</code> บน GitHub (ไฟล์เข้ารหัสด้วยรหัสเดียวกับหน้านี้)</div>
     <div class="ctl"><button class="btn pri" id="regExp" type="button">⬇ ส่งออกไฟล์ทะเบียน (เข้ารหัส)</button><button class="btn" id="regCsv" type="button">⬇ ส่งออก CSV</button><button class="btn" id="regTpl" type="button">⬇ แม่แบบ CSV</button><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">⬆ นำเข้า CSV / ไฟล์ทะเบียน<input type="file" id="regImp" accept=".csv,.json" style="display:none"></label></div>
@@ -465,8 +498,10 @@ body.locked .lock{display:grid}body.locked .app{filter:blur(6px);pointer-events:
 </div>
 <div class="rmod" id="regModal"><div class="rbox" id="regBox"></div></div>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -482,6 +517,7 @@ const tlab=t=>new Date(t).toLocaleString(LOC,{day:'numeric',month:'short',hour:'
 /* ---------- language TH / EN ---------- */
 const LANG=(()=>{let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q==='en'||q==='th'){store.set('lang',q);return q}return store.get('lang','th')==='en'?'en':'th'})();
 const LOC=LANG==='en'?'en-GB':'th-TH';
+const DEMO=/[?&]demo=sites\b/.test(location.search);
 const WDF={'อาทิตย์':'Sunday','จันทร์':'Monday','อังคาร':'Tuesday','พุธ':'Wednesday','พฤหัสบดี':'Thursday','ศุกร์':'Friday','เสาร์':'Saturday'};
 const EN_RX=[
  [/^รายงาน$/,'Reports'],[/^ดู · PDF · Excel$/,'View · PDF · Excel'],[/^คู่มือ$/,'Guide'],[/^ช่วยเหลือ · เริ่มใช้งาน$/,'Help · Get started'],
@@ -493,7 +529,7 @@ const EN_RX=[
  [/^ค่าสะสม$/,'Total'],[/^รายงานล่าสุด$/,'Last report'],[/^แบตเตอรี่$/,'Battery'],[/^สัญญาณ$/,'Signal'],[/^รายละเอียด$/,'Details'],[/^ต้องตรวจสอบ$/,'Needs attention'],
  [/^โรงงาน$/,'Factory'],[/^เกษตร$/,'Agriculture'],[/^โรงเรียน$/,'School'],[/^โรงพยาบาล$/,'Hospital'],
  [/^ข้อมูลมิเตอร์ (\S+)$/,'Meter $1'],[/^เลขมิเตอร์ (\S+) · /,'Meter ID $1 · '],
- [/^(\d+) เครื่อง · ออนไลน์ (\d+) · ต้องตรวจสอบ (\d+)$/,'$1 meters · online $2 · need attention $3'],
+ [/^([\d,]+) เครื่อง · ออนไลน์ ([\d,]+) · ต้องตรวจสอบ ([\d,]+)$/,'$1 meters · online $2 · need attention $3'],
  [/^นานสุด ([\d.,]+) ชม\.$/,'longest $1 h'],[/(\d+) แถว$/,'$1 rows'],[/^อ่านมิเตอร์ไม่ได้ (\d+) แถว$/,'Meter unreadable on $1 rows'],
  [/^มี (\d+) แถวเวลาไม่ตรงรอบ 15 นาที$/,'$1 rows off the 15-min grid'],[/^ค่าสะสมลดลง (\d+) ครั้ง$/,'Total decreased $1 times'],[/^shadow กับ \/data ต่างกัน (-?[\d.,]+) L$/,'shadow differs from /data by $1 L'],
  [/^ใช้ตำแหน่งปัจจุบัน \(ความคลาดเคลื่อน ~(\d+) ม\.\)$/,'Using current location (accuracy ~$1 m)'],[/^นำเข้า (\d+) เครื่องแล้ว$/,'Imported $1 meters'],[/^ขอตำแหน่งไม่สำเร็จ: ไม่ได้อนุญาต$/,'Location request failed: permission denied'],
@@ -531,6 +567,7 @@ const EN_RX=[
  [/^(\d+) วัน$/g,'$1 days'],[/(\d+) วัน\b/g,'$1 days']
 ];
 const EN_TX={
+ 'ภาพรวมทุกไซต์':'All sites overview','5 ไซต์ทั่วไทย':'5 sites across Thailand','แผนที่สว่าง':'Light map','เกณฑ์แรงดันตอนติดตั้ง':'Install voltage limit',' · 45 วันล่าสุด':' · last 45 days',
  'ติดตั้ง · ตอนนี้':'Installed · now','อายุแบตเตอรี่ (ประมาณการ)':'Battery life (estimate)','คำนวณจากความจุแบตเตอรี่และกระแสเฉลี่ยของบอร์ด · แรงดันของแบตลิเธียมแทบไม่ตกจนใกล้หมด จึงใช้แรงดันเป็นตัวตรวจสอบเสริมเท่านั้น':'Calculated from battery capacity and average board current · lithium voltage barely drops until nearly empty, so voltage is only a secondary check','อายุการทำงานรวม':'Total service life','เริ่มนับจากข้อมูลแรก':'Counted from first data','วันที่ติดตั้ง':'Installed','คงเหลือ':'Remaining','ควรวางแผนเปลี่ยนราว':'Plan replacement around','แบตเตอรี่คงเหลือตามเวลา':'Battery remaining over time','เส้นประทอง = ตอนนี้':'gold dashed = now','ปรับสมมติฐานการคำนวณ':'Adjust assumptions','ความจุแบตเตอรี่ (mAh)':'Battery capacity (mAh)','กระแสเฉลี่ยของบอร์ด ต่ำสุด (µA)':'Average board current, min (µA)','กระแสเฉลี่ยของบอร์ด สูงสุด (µA)':'Average board current, max (µA)','ความจุที่ใช้ได้จริง (%)':'Usable capacity (%)','Self-discharge (%/ปี)':'Self-discharge (%/year)','วันที่ติดตั้งมิเตอร์เครื่องนี้':'Installation date of this meter','แบตหมดเร็วสุด':'Earliest battery end',
  'สูตร: อายุ = (ความจุ × ใช้ได้จริง%) ÷ (กระแสเฉลี่ย + self-discharge) · ค่าหลักใช้กระแสกึ่งกลางของช่วง · ค่าเริ่มต้น FDK CR17500EP 3,000 mAh กระแสเฉลี่ย 25–35 µA self-discharge 0.5%/ปี ตามสเปก FDK อายุใช้งานตามปฏิทินของแบตคือ 15–20 ปี · ยังไม่รวมกระแสพิเศษ เช่น อ่าน NFC บ่อย หรืออุณหภูมิสุดขั้ว · ถ้าไม่ระบุวันติดตั้ง จะเริ่มนับจากวันที่ระบบได้ข้อมูลแรก':'Formula: life = (capacity × usable%) ÷ (average current + self-discharge) · defaults: FDK CR17500EP 3,000 mAh, 25–35 µA average, 0.5%/year self-discharge per FDK spec; battery calendar life 15–20 years · excludes extra current such as frequent NFC reads or extreme temperatures · without an installation date, counting starts from the first data received',
  '<b>ใกล้เคียง</b>เมื่อวาน ณ เวลาเดียวกัน':'<b>about the same</b> as yesterday at the same time','← มิเตอร์ทั้งหมด':'← All meters','เครื่องก่อนหน้า':'Previous meter','เครื่องถัดไป':'Next meter','รายละเอียดมิเตอร์':'Meter details','คลิกเพื่อดูรายละเอียดมิเตอร์นี้':'Click for this meter\'s details',
@@ -803,7 +840,7 @@ function compute(){const now=Date.now(),last=Math.max(0,...Object.values(S.meter
  const slot={};for(const s of sl){const h=new Date(s.t-1).getHours();if(h>=2&&h<4)slot[s.t]=(slot[s.t]||0)+s.l;}const nightBy={};for(const t in slot){const k=dkey(+t-1);(nightBy[k]=nightBy[k]||[]).push(slot[t]*4);}
  for(const k in nightBy)if(night.has(k))night.set(k,Math.min(...nightBy[k]));
  return {end,today0:+today0,from,dm,todayL,yest,avg,mThis,pSame,hour,heat,todayQ,avgQ,share,night,sl};}
-function meterStatus(id){const a=S.meters[id];if(!a||!a.length)return null;const L=a[a.length-1],now=Math.max(Date.now(),...Object.values(S.meters).map(x=>x[x.length-1].t));
+function meterStatus(id){const a=S.meters[id];if(!a||!a.length)return DEMO?demoSt(id):null;const L=a[a.length-1],now=Math.max(Date.now(),...Object.values(S.meters).map(x=>x[x.length-1].t));
  const online=now-L.t<ONLINE_MS,act=L.alarms.filter(x=>x!=='lowbattery'||true);return {L,online,alarms:act};}
 function events(){const ev=[];for(const id in S.meters){const a=S.meters[id];let open={};
  for(let i=0;i<a.length;i++){const r=a[i],set=new Set(r.alarms);
@@ -998,6 +1035,7 @@ function renderDetail(ids,st,Cg){const id=S.detail,i=ids.indexOf(id);if(i<0){loc
   <div class="bgrid"><div class="bring">${batRingSVG(BL)}</div>
    <div class="bfacts"><div><span>อายุการทำงานรวม</span><b>${yrs(BL.T)}</b><em>ช่วง ${fmt(BL.lo,1)}–${fmt(BL.hi,1)} ปี (กระแส ${fmt(BL.b.uLo,0)}–${fmt(BL.b.uHi,0)} µA)</em></div>
     <div><span>${BL.custom?'วันที่ติดตั้ง':'เริ่มนับจากข้อมูลแรก'}</span><b>${new Date(BL.inst).toLocaleDateString(LOC,{day:'numeric',month:'short',year:'numeric'})}</b><em>ใช้ไปแล้ว ${yrs(BL.el)}</em></div>
+    <div><span>เกณฑ์แรงดันตอนติดตั้ง</span><b>≥ 3.07 V</b><em>${LANG==='en'?'Battery ':'แบต '}${BL.b.cap.toLocaleString(LOC)} mAh</em></div>
     <div><span>คงเหลือ</span><b>${yrs(BL.rem)}</b><em>${fmt(BL.pct*100,0)}% ของอายุรวม</em></div>
     <div><span>ควรวางแผนเปลี่ยนราว</span><b>${mon(BL.inst+BL.T*.8*365.25*D)}</b><em>เมื่อเหลือ 20% · หมดราว ${mon(BL.end)}</em></div></div>
    <div class="bchart"><h4>แบตเตอรี่คงเหลือตามเวลา <small>เส้นประทอง = ตอนนี้</small></h4>${batCurveSVG(BL,'bc'+i)}</div></div>
@@ -1017,7 +1055,7 @@ function renderDetail(ids,st,Cg){const id=S.detail,i=ids.indexOf(id);if(i<0){loc
  <div class="g2e"><div class="card"><h2>ค่าสะสมและแบตเตอรี่</h2><div class="sub">เส้นน้ำเงิน = ค่าสะสม (ม³) · เส้นส้ม = แรงดันแบตเตอรี่ (V)</div><div class="fig"><canvas id="cDTot"></canvas></div></div>
   <div class="card"><h2>การไหลช่วงกลางคืน 02:00–04:00</h2><div class="sub">ต่ำสุดของแต่ละคืน (ลิตร/ชม.) · ถ้าเกินเส้นแดงต่อเนื่องหลายคืน มักเป็นน้ำรั่ว</div><div class="fig"><canvas id="cDNight"></canvas></div></div></div>
  ${recs.some(r=>r.rssi!=null)?`<div class="card" style="margin-bottom:14px"><h2>คุณภาพสัญญาณ DCC</h2><div class="sub">dBm ยิ่งใกล้ 0 ยิ่งดี · ต่ำกว่า −100 มักส่งข้อมูลไม่ครบ</div><div class="fig sm"><canvas id="cDSig"></canvas></div></div>`:''}
- ${installCard(id)}<div class="card"><h2>เหตุการณ์ของมิเตอร์นี้</h2><div class="sub">แจ้งเตือนและช่วงที่ขาดการรายงาน</div><div class="scroll"><table class="stack"><thead><tr><th>เหตุการณ์</th><th>เริ่ม</th><th>สิ้นสุด</th><th class="n">นาน</th></tr></thead><tbody>${evs.length?evs.slice(0,50).map(e=>{const dur=((e.t1||end)-e.t0)/H;return `<tr><td data-l="เหตุการณ์"><span class="pill ${SEV[e.k]||'warn'}">${esc(e.k==='offline'?'ขาดการรายงาน':AL[e.k]||e.k)}</span>${e.t1?'':' <b style="color:var(--bad)">ยังไม่หาย</b>'}</td><td data-l="เริ่ม">${tlab(e.t0)}</td><td data-l="สิ้นสุด">${e.t1?tlab(e.t1):'—'}</td><td class="n" data-l="นาน">${dur<1?fmt(dur*60,0)+' นาที':fmt(dur,1)+' ชม.'}</td></tr>`}).join(''):'<tr><td class="empty" colspan="4">ไม่มีเหตุการณ์ผิดปกติ</td></tr>'}</tbody></table></div></div>`;
+ ${batVCard(id)}${installCard(id)}<div class="card"><h2>เหตุการณ์ของมิเตอร์นี้</h2><div class="sub">แจ้งเตือนและช่วงที่ขาดการรายงาน · 45 วันล่าสุด</div>${evTimeline(evs,end)}<div class="scroll"><table class="stack"><thead><tr><th>เหตุการณ์</th><th>เริ่ม</th><th>สิ้นสุด</th><th class="n">นาน</th></tr></thead><tbody>${evs.length?evs.slice(0,50).map(e=>{const dur=((e.t1||end)-e.t0)/H;return `<tr><td data-l="เหตุการณ์"><span class="pill ${SEV[e.k]||'warn'}">${esc(e.k==='offline'?'ขาดการรายงาน':AL[e.k]||e.k)}</span>${e.t1?'':' <b style="color:var(--bad)">ยังไม่หาย</b>'}</td><td data-l="เริ่ม">${tlab(e.t0)}</td><td data-l="สิ้นสุด">${e.t1?tlab(e.t1):'—'}</td><td class="n" data-l="นาน">${dur<1?fmt(dur*60,0)+' นาที':fmt(dur,1)+' ชม.'}</td></tr>`}).join(''):'<tr><td class="empty" colspan="4">ไม่มีเหตุการณ์ผิดปกติ</td></tr>'}</tbody></table></div></div>`;
  const bs=$('bset');if(bs){bs.open=!!S.batOpen;bs.ontoggle=()=>{S.batOpen=bs.open;};
   const sv=()=>{store.set('bat',{cap:Math.max(100,+$('bCap').value||BATD.cap),uLo:Math.max(1,Math.min(+$('bUlo').value||BATD.uLo,+$('bUhi').value||BATD.uHi)),uHi:Math.max(1,Math.max(+$('bUlo').value||BATD.uLo,+$('bUhi').value||BATD.uHi)),use:Math.min(100,Math.max(30,+$('bUse').value||BATD.use)),sd:Math.max(0,+$('bSd').value||0)});const m=store.get('inst',{}),v=$('bInst').value;if(v)m[id]=new Date(v+'T00:00:00').getTime();else delete m[id];store.set('inst',m);render();};
   ['bCap','bUlo','bUhi','bUse','bSd','bInst'].forEach(k=>$(k).onchange=sv);}
@@ -1113,15 +1151,17 @@ function render(){
  const nk=[...C.night.keys()];
  chart('cNight',{type:'line',data:{labels:nk.map(k=>dlab(Date.parse(k+'T12:00'))),datasets:[{data:[...C.night.values()].map(v=>v==null?null:+v.toFixed(1)),borderColor:'#13233f',pointBackgroundColor:[...C.night.values()].map(v=>v>S.leakTh?'#b83a3a':'#2f8a5b'),pointRadius:4,spanGaps:true},{data:nk.map(()=>S.leakTh),borderColor:'#b83a3a',borderDash:[5,4],pointRadius:0,borderWidth:1.5}]},options:base('ลิตร/ชม. (ต่ำสุด)')});
  // meter cards
- $('mSum').innerHTML=meterSummary(ids,st,C);
+ $('mSum').innerHTML=DEMO?demoSum(mFilter(allIds(ids))):meterSummary(ids,st,C);
  renderMFilt(allIds(ids));
  {const fids=mFilter(allIds(ids)),grp={};fids.forEach(id=>{const g=rg(id).group||NOGRP;(grp[g]=grp[g]||[]).push(id);});
-  const gk=Object.keys(grp).sort((a,b)=>(a===NOGRP)-(b===NOGRP)||a.localeCompare(b,'th')),hd=gk.length>1||(gk.length&&gk[0]!==NOGRP);
-  $('meterGrid').innerHTML=gk.map(g=>{const arr=grp[g].sort((a,b)=>(rg(a).zone||'').localeCompare(rg(b).zone||'','th')),on=arr.filter(id=>{const s0=st[ids.indexOf(id)];return s0&&s0.online;}).length,bad=arr.filter(id=>{const s0=st[ids.indexOf(id)];return s0&&(!s0.online||s0.alarms.length);}).length;
-   return (hd?`<div class="ghd"><span>🏢</span><b>${esc(g)}</b><em>${arr.length} เครื่อง · ออนไลน์ ${on} · ต้องตรวจสอบ ${bad}</em></div>`:'')+arr.map(id=>{const i=ids.indexOf(id);return i<0?pendCard(id):meterCard(id,i,st[i],C);}).join('');}).join('')||'<div class="empty card" style="grid-column:1/-1">ไม่พบมิเตอร์ในกลุ่ม/โซนที่เลือก</div>';}
+  const gk=Object.keys(grp).sort((a,b)=>(a===NOGRP)-(b===NOGRP)||CO(a,b)),hd=gk.length>1||(gk.length&&gk[0]!==NOGRP),lim=S.mlim||60;let left=lim,more=0;
+  $('meterGrid').innerHTML=gk.map(g=>{const arr=grp[g].sort((a,b)=>CO(rg(a).zone||'',rg(b).zone||'')||(a<b?-1:a>b?1:0)),sx=arr.map(meterStatus),on=sx.filter(s0=>s0&&s0.online).length,bad=sx.filter(s0=>s0&&(!s0.online||s0.alarms.length)).length,show=arr.slice(0,Math.max(0,left));left-=show.length;more+=arr.length-show.length;
+   return (hd?`<div class="ghd"><span>🏢</span><b>${esc(g)}</b><em>${arr.length.toLocaleString(LOC)} เครื่อง · ออนไลน์ ${on.toLocaleString(LOC)} · ต้องตรวจสอบ ${bad.toLocaleString(LOC)}</em></div>`:'')+show.map(id=>{const i=ids.indexOf(id);return i<0?(DEMO&&DM[id]?demoCard(id):pendCard(id)):meterCard(id,i,st[i],C);}).join('');}).join('')||'<div class="empty card" style="grid-column:1/-1">ไม่พบมิเตอร์ในกลุ่ม/โซนที่เลือก</div>';
+  if(more>0){$('meterGrid').insertAdjacentHTML('beforeend',`<div class="empty card" style="grid-column:1/-1"><button class="btn pri" type="button" id="mMore">${TX('แสดงเพิ่มอีก 60 เครื่อง','Show 60 more')} (${TX('เหลือ','remaining')} ${more.toLocaleString(LOC)})</button><div class="mu" style="margin-top:8px">${TX('หรือใช้ช่องค้นหา / เลือกกลุ่ม-โซน เพื่อกรองให้แคบลง','or use the search box / group-zone filters to narrow down')}</div></div>`);$('mMore').onclick=()=>{S.mlim=lim+60;render();};}}
  $('meterGrid').querySelectorAll('.mc2:not(.pend)').forEach(c=>{const go=()=>{location.hash='m/'+c.dataset.id;};c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go();};});
- if(S.detail&&/^#m\//.test(location.hash)){renderDetail(ids,st,C);drawMini(S.detail);bindDetail(S.detail);}
- renderMapPage(ids);renderReportPage(ids);renderHelp();
+ if(S.detail&&/^#m\//.test(location.hash)){renderDetail(ids,st,C);drawMini(S.detail);bindDetail(S.detail);drawBatV(S.detail);}
+ renderMapPage(ids);renderReportPage(ids);renderHelp();renderPortfolio();
+ if(DEMO){const sx=demoStat(Object.keys(DM));cap('meters',TX('ออนไลน์ ','Online ')+sx.on.toLocaleString(LOC)+'/'+sx.n.toLocaleString(LOC));bd('meters',sx.n.toLocaleString(LOC),'gold');const pf=$('cap-portfolio');if(pf)pf.textContent=TX('5 ไซต์ทั่วไทย','5 sites across Thailand');}
  // events
  const ev=events(),cnt={};for(const e of ev)cnt[e.k]=(cnt[e.k]||0)+1;
  $('evChips').innerHTML=[['ทั้งหมด',ev.length,'#13233f'],['ยังไม่หาย',ev.filter(e=>!e.t1).length,'#b83a3a'],...Object.entries(cnt).map(([k,n])=>[k==='offline'?'ขาดการรายงาน':AL[k]||k,n,{bad:'#b83a3a',warn:'#c27c12',off:'#8b93a5'}[SEV[k]]||'#c27c12'])].map(c=>`<span><i style="background:${c[2]}"></i>${c[0]}<b>${c[1]}</b></span>`).join('');
@@ -1173,21 +1213,25 @@ $('regImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
  regSave();regMsg('นำเข้า '+n+' เครื่องแล้ว');render();}catch(err){regMsg('นำเข้าไม่สำเร็จ: '+err.message,1);}};
 
 /* ---------- ตัวกรองกลุ่ม/โซน ---------- */
-function mFilter(ids){return ids.filter(id=>(!S.fg||(rg(id).group||NOGRP)===S.fg)&&(!S.fz||(rg(id).zone||'')===S.fz));}
+function mFilter(ids){const q=(S.fq||'').toLowerCase();return ids.filter(id=>(!S.fg||(rg(id).group||NOGRP)===S.fg)&&(!S.fz||(rg(id).zone||'')===S.fz)&&(!q||String(id).includes(q)||(rg(id).name||'').toLowerCase().includes(q)));}
 const uniq=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>String(x).localeCompare(String(y),'th'));
 function optHtml(vals,cur,all){return `<option value="">${all}</option>`+vals.map(v=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(v)}</option>`).join('');}
 const pendCard=id=>`<div class="mc2 pend" data-id="${esc(id)}"><div class="mh"><div><b>${esc(id)}</b>${mtag(id)?`<small class="mnm">${esc(mtag(id))}</small>`:''}</div><span class="pill off">${TX('รอข้อมูลแรก','Awaiting first data')}</span></div><div class="al warn"><i>⏳</i><div><b>${TX('ยังไม่พบข้อมูลของมิเตอร์นี้','No data from this meter yet')}</b><span>${TX('ตรวจว่า DCC ติดตั้งและเปิดใช้งานแล้ว และเลขมิเตอร์ตรงกับที่ DCC ส่งขึ้น MQTT (ข้อมูลเข้าทุก ~15 นาที ส่งเป็นชุดราวชั่วโมง)','Check that the DCC is installed and powered, and that the meter ID matches what the DCC publishes to MQTT (data arrives every ~15 min in hourly batches)')}</span></div></div>${rg(id).site?`<div class="mu" style="font-size:13px">📍 ${esc(rg(id).site)}</div>`:''}<div class="pbtn"><button class="btn" type="button" data-reg="${esc(id)}">✎ ${TX('แก้ไขข้อมูล','Edit details')}</button></div></div>`;
 function renderMFilt(ids){const el=$('mFilt');if(!el)return;const gs=uniq(ids.map(id=>rg(id).group||NOGRP)),zs=uniq(ids.filter(id=>!S.fg||(rg(id).group||NOGRP)===S.fg).map(id=>rg(id).zone));
  el.innerHTML=`<select id="fG">${optHtml(gs,S.fg,'ทุกกลุ่ม')}</select><select id="fZ">${optHtml(zs,S.fz,'ทุกโซน')}</select><a class="btn" href="#map" style="text-decoration:none;display:inline-flex;align-items:center">🗺 แผนที่ · จัดการกลุ่ม/ตำแหน่ง</a><button class="btn pri" type="button" id="fAdd">${TX('➕ เพิ่มมิเตอร์','➕ Add meter')}</button>`;
  $('fAdd').onclick=()=>openReg(null);
- $('fG').onchange=e=>{S.fg=e.target.value;S.fz='';render();};$('fZ').onchange=e=>{S.fz=e.target.value;render();};}
+ {const q=document.createElement('input');q.id='fQ';q.className='fq';q.type='search';q.autocomplete='off';q.placeholder=TX('ค้นหา รหัส / ชื่อ','Search ID / name');q.value=S.fq||'';el.insertBefore(q,el.firstChild);let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{S.fq=q.value.trim();S.mlim=60;render();const n=$('fQ');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}},300);};}
+ $('fG').onchange=e=>{S.fg=e.target.value;S.fz='';S.mlim=60;render();};$('fZ').onchange=e=>{S.fz=e.target.value;S.mlim=60;render();};}
 
 /* ---------- แผนที่ ---------- */
 const MAP={m:null,lay:null,fitKey:null};
 function stCol(id){const s0=meterStatus(id);if(!s0)return '#8b93a5';return !s0.online?'#8b93a5':s0.alarms.some(a=>SEV[a]==='bad')?'#b83a3a':s0.alarms.length?'#c27c12':'#2f8a5b';}
 const pinIcon=(col,live)=>LF.divIcon({className:'pinw',html:`<div class="pin" style="--c:${col}">${live?'<i class="pul"></i>':''}<b></b></div>`,iconSize:[34,44],iconAnchor:[17,42],popupAnchor:[0,-38]});
-function baseLayers(){const cv=LF.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'});
- return {'แผนที่':cv,'ดาวเทียม':LF.layerGroup([LF.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri · Maxar · Earthstar Geographics'}),LF.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd'})]),'โหมดมืด':LF.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'})};}
+function baseLayers(){const T=(u,o)=>LF.tileLayer(u,Object.assign({maxZoom:19},o||{})),ES='https://server.arcgisonline.com/ArcGIS/rest/services/';
+ return {'แผนที่':T('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}),
+ 'แผนที่สว่าง':T(ES+'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'Esri · HERE · Garmin · OSM'}),
+ 'ดาวเทียม':LF.layerGroup([T(ES+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri · Maxar · Earthstar Geographics'}),T(ES+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}')]),
+ 'โหมดมืด':LF.layerGroup([T(ES+'Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'Esri · HERE · Garmin · OSM'}),T(ES+'Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16})])};}
 function popHtml(id){const r=rge(id),s0=meterStatus(id),L=s0&&s0.L,pos=hasPos(r);
  return `<div class="pop"><h4>${esc(r.name||'มิเตอร์ '+id)}</h4><div class="ps">${r.name?'เลขมิเตอร์ '+esc(id)+' · ':''}${esc([r.group,r.zone].filter(Boolean).join(' › ')||'ยังไม่จัดกลุ่ม')}</div>
  ${r.site?`<div style="font-size:13px">📍 ${esc(r.site)}</div>`:''}${r.addr?`<div style="font-size:12.5px;color:var(--mu)">${esc(r.addr)}</div>`:''}
@@ -1197,22 +1241,34 @@ function renderMapPage(ids0){const pg=$('p-map');if(!pg||!pg.classList.contains(
  const gs=uniq(ids.map(id=>rg(id).group||NOGRP)),zs=uniq(ids.filter(id=>!S.mg||(rg(id).group||NOGRP)===S.mg).map(id=>rg(id).zone));
  $('mapG').innerHTML=optHtml(gs,S.mg,'ทุกกลุ่ม');$('mapZ').innerHTML=optHtml(zs,S.mz,'ทุกโซน');
  $('mapG').onchange=e=>{S.mg=e.target.value;S.mz='';render();};$('mapZ').onchange=e=>{S.mz=e.target.value;render();};
- const fids=ids.filter(id=>(!S.mg||(rg(id).group||NOGRP)===S.mg)&&(!S.mz||(rg(id).zone||'')===S.mz)),withPos=fids.filter(id=>hasPos(rge(id))),on=fids.filter(id=>{const s0=meterStatus(id);return s0&&s0.online;}).length;
- $('mapChips').innerHTML=[['ทั้งหมด',fids.length,'#13233f'],['ออนไลน์',on,'#2f8a5b'],['ออฟไลน์',fids.filter(id=>S.meters[id]).length-on,'#8b93a5'],['รอข้อมูลแรก',fids.filter(id=>!S.meters[id]).length,'#b8892b'],['ยังไม่ระบุพิกัด',fids.length-withPos.length,'#c27c12']].map(c=>`<span><i style="background:${c[2]}"></i>${c[0]}<b>${c[1]}</b></span>`).join('');
+ const mq=(S.mq||'').toLowerCase(),fids=ids.filter(id=>(!S.mg||(rg(id).group||NOGRP)===S.mg)&&(!S.mz||(rg(id).zone||'')===S.mz)&&(!mq||String(id).includes(mq)||(rg(id).name||'').toLowerCase().includes(mq))),withPos=fids.filter(id=>hasPos(rge(id))),on=fids.filter(id=>{const s0=meterStatus(id);return s0&&s0.online;}).length;
+ $('mapChips').innerHTML=[['ทั้งหมด',fids.length,'#13233f'],['ออนไลน์',on,'#2f8a5b'],['ออฟไลน์',fids.filter(known).length-on,'#8b93a5'],['รอข้อมูลแรก',fids.filter(id=>!known(id)).length,'#b8892b'],['ยังไม่ระบุพิกัด',fids.length-withPos.length,'#c27c12']].map(c=>`<span><i style="background:${c[2]}"></i>${c[0]}<b>${c[1].toLocaleString(LOC)}</b></span>`).join('');
  // รายการด้านซ้าย จัดตามกลุ่ม > โซน
  const grp={};fids.forEach(id=>{const g=rg(id).group||NOGRP;(grp[g]=grp[g]||[]).push(id);});
- const gk=Object.keys(grp).sort((a,b)=>(a===NOGRP)-(b===NOGRP)||a.localeCompare(b,'th'));
- $('mapList').innerHTML=gk.map(g=>{const arr=grp[g].sort((a,b)=>(rg(a).zone||'').localeCompare(rg(b).zone||'','th')||String(a).localeCompare(String(b)));let lz=null;
-  return `<div class="mg"><span>🏢 ${esc(g)}</span><span>${arr.length}</span></div>`+arr.map(id=>{const r=rge(id),s0=meterStatus(id),zh=(r.zone||'')!==lz?(lz=r.zone||'',lz?`<div class="mz">${esc(lz)}</div>`:''):'';
+ const gk=Object.keys(grp).sort((a,b)=>(a===NOGRP)-(b===NOGRP)||CO(a,b));
+ if(fids.length>150&&!S.mz){ // ย่อเป็นรายโซน เมื่อมีมิเตอร์จำนวนมาก
+  $('mapList').innerHTML=gk.map(g=>{const zz={};grp[g].forEach(id=>{const z=rg(id).zone||'—',s0=meterStatus(id);const o=zz[z]=zz[z]||{n:0,on:0,al:0};o.n++;if(s0&&s0.online){o.on++;if(s0.alarms.length)o.al++;}});
+   return `<div class="mg"><span>🏢 ${esc(g)}</span><span>${grp[g].length.toLocaleString(LOC)}</span></div>`+Object.keys(zz).sort(CO).map(z=>{const o=zz[z],h=o.on/o.n,col=h>=.96?'#2f8a5b':h>=.92?'#c27c12':'#b83a3a';
+    return `<div class="mrow zrow" data-g="${esc(g)}" data-z="${esc(z)}"><i style="background:${col}"></i><div><b>${esc(z)}</b><small>${o.n.toLocaleString(LOC)} ${TX('เครื่อง','meters')} · ${TX('ออนไลน์','online')} ${(h*100).toFixed(1)}% · ${TX('เตือน','alerts')} ${o.al}</small></div><button type="button" tabindex="-1">›</button></div>`;}).join('');}).join('')+`<div class="mmore">${TX('คลิกโซนเพื่อดูรายเครื่อง หรือพิมพ์ค้นหารหัส/ชื่อที่ช่องค้นหาด้านบน','Click a zone to list its meters, or type an ID / name in the search box above')}</div>`;
+ }else{const CAP=150;let left=CAP;
+ $('mapList').innerHTML=gk.map(g=>{const arr=grp[g].sort((a,b)=>CO(rg(a).zone||'',rg(b).zone||'')||(a<b?-1:a>b?1:0)).slice(0,Math.max(0,left));left-=arr.length;let lz=null;
+  return `<div class="mg"><span>🏢 ${esc(g)}</span><span>${grp[g].length.toLocaleString(LOC)}</span></div>`+arr.map(id=>{const r=rge(id),s0=meterStatus(id),zh=(r.zone||'')!==lz?(lz=r.zone||'',lz?`<div class="mz">${esc(lz)}</div>`:''):'';
    return zh+`<div class="mrow" data-id="${esc(id)}"><i style="background:${stCol(id)}"></i><div><b>${esc(r.name||'มิเตอร์ '+id)}</b><small>${r.name?esc(id)+' · ':''}${hasPos(r)?esc(r.site||(r._dcc?'ตำแหน่งจาก DCC':'ตำแหน่งตามพิกัด')):'<span class="nopos">📍 ยังไม่ระบุพิกัด</span>'}${s0?' · '+ago(s0.L.t):' · '+TX('รอข้อมูลแรก','awaiting first data')}</small></div><button type="button" data-reg="${esc(id)}" title="แก้ไขข้อมูล/พิกัด">✎</button></div>`;}).join('');}).join('')||'<div class="empty">ไม่พบมิเตอร์</div>';
+ if(fids.length>CAP)$('mapList').insertAdjacentHTML('beforeend',`<div class="mmore">${TX('แสดง '+CAP+' จาก '+fids.length.toLocaleString(LOC)+' เครื่อง — ใช้ช่องค้นหาเพื่อกรอง','Showing '+CAP+' of '+fids.length.toLocaleString(LOC)+' meters — use search to filter')}</div>`);}
  if(!LF){$('mapDiv').innerHTML='<div class="empty" style="color:#cbd6ec">โหลดแผนที่ไม่สำเร็จ (ต้องออนไลน์เพื่อโหลด Leaflet)</div>';return;}
- if(!MAP.m){MAP.m=LF.map('mapDiv',{minZoom:2,worldCopyJump:true,zoomSnap:.5}).setView([13.2,101.0],5);const b=baseLayers();b['แผนที่'].addTo(MAP.m);LF.control.layers(b,null,{position:'topright'}).addTo(MAP.m);LF.control.scale({imperial:false}).addTo(MAP.m);MAP.lay=LF.layerGroup().addTo(MAP.m);
+ if(!MAP.m){MAP.m=LF.map('mapDiv',{minZoom:2,worldCopyJump:true,zoomSnap:.5,preferCanvas:true}).setView([13.2,101.0],5);const b=baseLayers();b['แผนที่'].addTo(MAP.m);LF.control.layers(b,null,{position:'topright'}).addTo(MAP.m);LF.control.scale({imperial:false}).addTo(MAP.m);MAP.lay=LF.layerGroup().addTo(MAP.m);
   MAP.m.on('popupopen',e=>{const a=e.popup.getElement().querySelector('[data-reg]');if(a)a.onclick=ev=>{ev.preventDefault();openReg(a.dataset.reg);};});}
- setTimeout(()=>MAP.m.invalidateSize(),60);MAP.lay.clearLayers();MAP.mk={};
- withPos.forEach(id=>{const r=rge(id),s0=meterStatus(id),mk=LF.marker([+r.lat,+r.lng],{icon:pinIcon(stCol(id),s0&&s0.online),title:r.name||id}).bindPopup(()=>popHtml(id),{maxWidth:300});mk.addTo(MAP.lay);MAP.mk[id]=mk;});
+ setTimeout(()=>MAP.m.invalidateSize(),60);
+ const big=withPos.length>250&&!!LF.markerClusterGroup,sig=DEMO?(S.mg||'')+'|'+(S.mz||'')+'|'+mq+'|'+withPos.length:null;
+ if(!(DEMO&&MAP.sig===sig&&MAP.mk&&Object.keys(MAP.mk).length)){
+  MAP.m.removeLayer(MAP.lay);MAP.big=big;MAP.lay=big?LF.markerClusterGroup({chunkedLoading:true,maxClusterRadius:50,showCoverageOnHover:false,spiderfyOnMaxZoom:true,iconCreateFunction:c=>{const n=c.getChildCount(),sz=n<30?36:n<200?44:54;return LF.divIcon({html:`<div><span>${n>=1000?(n/1000).toFixed(1)+'k':n}</span></div>`,className:'mcl',iconSize:[sz,sz]});}}):LF.layerGroup();MAP.lay.addTo(MAP.m);MAP.mk={};MAP.sig=sig;
+  const arr=[];withPos.forEach(id=>{const r=rge(id),s0=meterStatus(id),mk=big?LF.circleMarker([+r.lat,+r.lng],{radius:6.5,weight:1.5,color:'#fff',fillColor:stCol(id),fillOpacity:.95}):LF.marker([+r.lat,+r.lng],{icon:pinIcon(stCol(id),s0&&s0.online),title:r.name||id});mk.bindPopup(()=>popHtml(id),{maxWidth:300});if(big)mk.bindTooltip(String(r.name||id),{direction:'top',offset:[0,-4]});arr.push(mk);MAP.mk[id]=mk;});
+  if(big)MAP.lay.addLayers(arr);else arr.forEach(m=>m.addTo(MAP.lay));}
  const key=(S.mg||'')+'|'+(S.mz||'')+'|'+withPos.join(',');
  if(MAP.fitKey!==key){MAP.fitKey=key;fitAll(withPos);}
- $('mapList').querySelectorAll('.mrow').forEach(row=>row.onclick=e=>{const id=row.dataset.id;if(e.target.closest('[data-reg]')){openReg(id);return;}const mk=MAP.mk[id];if(mk){MAP.m.flyTo(mk.getLatLng(),Math.max(MAP.m.getZoom(),15),{duration:.8});setTimeout(()=>mk.openPopup(),850);}else openReg(id);});}
+ $('mapList').querySelectorAll('.mrow').forEach(row=>row.onclick=e=>{const id=row.dataset.id;if(e.target.closest('[data-reg]')){openReg(id);return;}const mk=MAP.mk[id];if(mk){if(MAP.big&&MAP.lay.zoomToShowLayer)MAP.lay.zoomToShowLayer(mk,()=>mk.openPopup());else{MAP.m.flyTo(mk.getLatLng(),Math.max(MAP.m.getZoom(),15),{duration:.8});setTimeout(()=>mk.openPopup(),850);}}else openReg(id);});
+ $('mapList').querySelectorAll('.zrow').forEach(row=>row.onclick=()=>{S.mg=row.dataset.g;S.mz=row.dataset.z;MAP.fitKey=null;render();});
+ const q=$('mapQ');if(q&&!q.dataset.b){q.dataset.b=1;q.placeholder=TX('ค้นหา รหัส / ชื่อ','Search ID / name');let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{S.mq=q.value.trim();MAP.fitKey=null;render();},300);};}}
 function fitAll(withPos){if(!MAP.m)return;const ids=withPos||Object.keys(MAP.mk);if(!ids.length)return;const pts=ids.map(id=>[+rge(id).lat,+rge(id).lng]);if(pts.length===1)MAP.m.setView(pts[0],15);else MAP.m.fitBounds(pts,{padding:[50,50],maxZoom:16});}
 $('mapWorld').onclick=$('mapGlobe').onclick=()=>{if(MAP.m)MAP.m.flyTo([18,100],2,{duration:1.2});};
 $('mapFit').onclick=()=>fitAll();$('mapAdd').onclick=()=>openReg(null);
@@ -1240,7 +1296,7 @@ function bindDetail(id){const f=$('logForm');if(f)f.onsubmit=e=>{e.preventDefaul
  document.querySelectorAll('#detail [data-ld]').forEach(b=>b.onclick=()=>{if(!confirm(TX('ลบบันทึกนี้?','Delete this entry?')))return;const r=REG.m[String(id)]=Object.assign({},rg(id));r.log=(r.log||[]).filter((_,i)=>i!==+b.dataset.ld);regSave();render();});
  document.querySelectorAll('#detail [data-lb]').forEach(im=>im.onclick=()=>lightbox(rg(id).photos||[],+im.dataset.lb));}
 function drawMini(id){try{if(MINI){MINI.remove();}}catch(e){}MINI=null;const r=rge(id),el=$('miniMap');if(!el||!LF||!hasPos(r))return;
- MINI=LF.map(el,{scrollWheelZoom:false}).setView([+r.lat,+r.lng],16);LF.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OSM · © CARTO'}).addTo(MINI);LF.marker([+r.lat,+r.lng],{icon:pinIcon(stCol(id),true)}).addTo(MINI);}
+ MINI=LF.map(el,{scrollWheelZoom:false}).setView([+r.lat,+r.lng],16);LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(MINI);LF.marker([+r.lat,+r.lng],{icon:pinIcon(stCol(id),true)}).addTo(MINI);}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-reg]');if(b&&!b.closest('#mapList')&&!b.closest('.leaflet-popup')){e.preventDefault();openReg(b.dataset.reg);}});
 
 /* ---------- ฟอร์มแก้ไขข้อมูล/พิกัด ---------- */
@@ -1412,8 +1468,8 @@ function renderHelp(){const pg=$('p-help');if(!pg||!pg.classList.contains('on'))
   ['jnName','jnContact','jnCount','jnType','jnMsg'].forEach(k=>$(k).oninput=upd);upd();$('jnCopy').onclick=async()=>{try{await navigator.clipboard.writeText(msg());$('jnNote').textContent=TX('คัดลอกแล้ว — ส่งทาง LINE/อีเมลได้เลย','Copied — send it by LINE/email');}catch(e){$('jnNote').textContent=TX('คัดลอกไม่สำเร็จ','Copy failed');}};}}
 
 /* ---------- pages / controls ---------- */
-const TT0={overview:'ภาพรวมการใช้น้ำ',usage:'ช่วงเวลาที่ใช้น้ำ',meters:'มิเตอร์',map:'แผนที่และตำแหน่งมิเตอร์',report:'รายงานและส่งออกข้อมูล',help:'คู่มือและเริ่มใช้งาน',events:'เหตุการณ์และแจ้งเตือน',data:'แหล่งข้อมูลและการตั้งค่า'};const TT=Object.fromEntries(Object.entries(TT0).map(([k,v])=>[k,tr(v)]));
-function route(){const raw=(location.hash.slice(1)||'overview');let p=raw;if(raw.indexOf('m/')===0){S.detail=decodeURIComponent(raw.slice(2));p='detail';}const pg=p==='detail'||TT[p]?p:'overview';document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+pg));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===(pg==='detail'?'meters':pg)));$('title').textContent=pg==='detail'?tr('มิเตอร์ ')+S.detail+(mname(S.detail)?' · '+mname(S.detail):''):TT[pg];window.scrollTo(0,0);requestAnimationFrame(render);}
+const TT0={portfolio:'ภาพรวมทุกไซต์',overview:'ภาพรวมการใช้น้ำ',usage:'ช่วงเวลาที่ใช้น้ำ',meters:'มิเตอร์',map:'แผนที่และตำแหน่งมิเตอร์',report:'รายงานและส่งออกข้อมูล',help:'คู่มือและเริ่มใช้งาน',events:'เหตุการณ์และแจ้งเตือน',data:'แหล่งข้อมูลและการตั้งค่า'};const TT=Object.fromEntries(Object.entries(TT0).map(([k,v])=>[k,tr(v)]));
+function route(){const raw=(location.hash.slice(1)||'overview');let p=raw;if(raw.indexOf('m/')===0){S.detail=decodeURIComponent(raw.slice(2));p='detail';if(DEMO)demoAdd(S.detail);}if(p==='portfolio'&&!DEMO)p='overview';const pg=p==='detail'||TT[p]?p:'overview';document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+pg));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===(pg==='detail'?'meters':pg)));$('title').textContent=pg==='detail'?tr('มิเตอร์ ')+S.detail+(mname(S.detail)?' · '+mname(S.detail):''):TT[pg];window.scrollTo(0,0);requestAnimationFrame(render);}
 addEventListener('hashchange',route);
 $('meterSel').onchange=e=>{S.meter=e.target.value;if(/^#m\//.test(location.hash)&&e.target.value!=='ALL'){location.hash='m/'+e.target.value;return;}render();};
 document.querySelectorAll('#rangeSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#rangeSeg button').forEach(x=>x.classList.toggle('on',x===b));S.days=+b.dataset.d;render();});
@@ -1544,8 +1600,182 @@ $('lockForm').onsubmit=async e=>{e.preventDefault();const v=$('lockPass').value;
 $('logoutBtn').onclick=()=>{KEYSTORE.clear();location.reload();};
 function showNone(){S.src='none';S.meters={};S.raw=[];render();}
 $('realGo').onclick=()=>{S.src='none';loadCloud(true);location.hash='overview';};
-route();loadCloud(true);setInterval(()=>loadCloud(false),60e3);
-if(lvs&&lvs.remember&&$('lvPass').value)liveConnect();
+/* ================= DEMO: 5 ไซต์ทั่วไทย (?demo=sites) — ข้อมูลจำลองทั้งหมด ================= */
+const DM={};let DEMOH=[];const known=id=>!!(S.meters[id]||(DEMO&&DM[id]));
+const CO=new Intl.Collator('th').compare;
+const DTY={res:[TX('บ้านพักอาศัย','Residential'),.35,1.3],com:[TX('อาคารพาณิชย์','Commercial'),2,14],fac:[TX('โรงงานอุตสาหกรรม','Factory'),30,350],hos:[TX('โรงพยาบาล/คลินิก','Hospital / clinic'),60,260],hot:[TX('โรงแรม/รีสอร์ท','Hotel / resort'),25,160],sch:[TX('โรงเรียน/สถานศึกษา','School'),3,22],agr:[TX('เกษตรกรรม','Agriculture'),8,70],gov:[TX('สถานที่ราชการ','Government'),3,25]};
+const DPIPE={res:['DN15','DN20'],com:['DN25','DN32','DN40'],fac:['DN80','DN100','DN150','DN200'],hos:['DN50','DN65','DN80'],hot:['DN50','DN80','DN100'],sch:['DN25','DN32','DN40'],agr:['DN50','DN65','DN80'],gov:['DN32','DN40','DN50']};
+const DPROF={res:[0,0,0,0,.2,1.6,3.2,3,1.8,1,.9,1.2,1.5,1,.8,.9,1.2,2,2.8,3,2.4,1.6,.9,.3],com:[0,0,0,0,0,.3,.8,1.5,2,2.2,2.2,2.4,2.6,2.2,2.2,2.2,2.2,2,1.6,1.2,.8,.4,.1,0],
+ fac:[0,0,0,0,0,.4,1.6,2.4,2.5,2.4,2.4,2,2.4,2.5,2.4,2.4,2.2,1.4,.4,.1,0,0,0,0],hos:[0,0,0,0,.8,1.4,1.8,2,2.1,2,1.9,1.9,1.9,1.9,1.8,1.8,1.8,1.9,1.8,1.5,1.2,.8,.4,.1],
+ hot:[0,0,0,0,.2,1,2.6,3.2,2.4,1.4,1,1,1.3,1,.8,.9,1.2,2,2.6,2.8,2.2,1.4,.6,.1],sch:[0,0,0,0,0,0,.6,2.6,3,2.6,2.4,3.2,2.8,2.4,2,1.2,.4,0,0,0,0,0,0,0],
+ agr:[0,0,0,0,0,2.4,4,3.2,1,0,0,0,0,0,0,.4,2.2,4,3.4,1.2,0,0,0,0],gov:[0,0,0,0,0,0,.5,1.8,2.6,2.8,2.6,2.4,2,2.6,2.8,2.6,2,.8,.2,0,0,0,0,0]};
+const DWE={res:1.2,com:.85,fac:.8,hos:1,hot:1.2,sch:.12,agr:1,gov:.15};
+const DADJ=[['แสงทอง','Saengthong'],['บ้านสวน','Baansuan'],['ริมน้ำ','Riverside'],['ใหม่เจริญ','Mai Charoen'],['สุขใจ','Sukjai'],['พรทิพย์','Pornthip'],['ศรีสมบูรณ์','Srisomboon'],['ทองดี','Thongdee'],['มั่นคง','Munkhong'],['ชัยวัฒน์','Chaiwat'],['อรุณ','Arun'],['เจริญสุข','Charoensuk']];
+const DNM={com:[['ร้านอาหาร','Restaurant'],['ร้านสะดวกซื้อ','Mini-mart'],['ตลาดสด','Fresh market'],['ร้านซักอบรีด','Laundry'],['สถานีบริการน้ำมัน','Fuel station'],['ร้านกาแฟ','Coffee shop'],['คลินิกเสริมความงาม','Beauty clinic']],
+ hot:[['โรงแรม','Hotel'],['รีสอร์ท','Resort'],['เกสต์เฮาส์','Guest house'],['วิลล่า','Villa']],hos:[['โรงพยาบาล','Hospital'],['คลินิก','Clinic'],['ศูนย์อนามัย','Health center']],
+ fac:[['พลาสติก','Plastics'],['อาหารแปรรูป','Food processing'],['ชิ้นส่วนยานยนต์','Auto parts'],['เคมีภัณฑ์','Chemicals'],['สิ่งทอ','Textile'],['อิเล็กทรอนิกส์','Electronics'],['เหล็กและโลหะ','Steel & metal']],
+ sch:[['โรงเรียน','School'],['วิทยาลัย','College'],['อาคารเรียน','Teaching building']],agr:[['ฟาร์ม','Farm'],['โรงเรือน','Greenhouse'],['สถานีสูบน้ำ','Pump station'],['สวนผลไม้','Orchard']],
+ gov:[['เทศบาล','Municipality office'],['ที่ว่าการอำเภอ','District office'],['สถานีตำรวจ','Police station'],['ศาลาประชาคม','Community hall']]};
+const DSPOT=[['บ่อมิเตอร์หน้าบ้าน','Meter pit at the gate'],['หน้าอาคาร','Front of building'],['ห้องเครื่อง ชั้น 1','Plant room, 1F'],['ท่อประธาน','Main pipe'],['ริมรั้ว','Fence line'],['บ่อพักใต้ดิน','Underground chamber']];
+const DBY=[['ช่างสมชาย ใจดี','Somchai J.'],['ช่างวิชัย ทองดี','Wichai T.'],['ช่างอนุชา สายน้ำ','Anucha S.'],['ช่างมานี รักงาน','Manee R.'],['ช่างปิยะ ภูเก็ต','Piya P.']];
+const DCN=[['คุณสมศรี','Ms. Somsri'],['คุณประเสริฐ','Mr. Prasert'],['คุณวันเพ็ญ','Ms. Wanpen'],['คุณธนากร','Mr. Thanakorn'],['คุณกัลยา','Ms. Kanlaya'],['คุณอดิศักดิ์','Mr. Adisak']];
+const T2=(a,i)=>TX(a[i][0],a[i][1]);
+const DSITES=[
+ {k:'CM',c:11,n:420,reg:['ภาคเหนือ','North'],prov:['เชียงใหม่','Chiang Mai'],pc:'50000',nrw:21.4,grp:['ประปาล้านนา เชียงใหม่','Lanna Water · Chiang Mai'],ctr:[18.7883,98.9853],
+  w:{res:46,com:18,fac:6,hos:2,hot:12,sch:6,agr:6,gov:4},roads:[['นิมมานเหมินท์','Nimmanhaemin'],['ช้างคลาน','Chang Khlan'],['ห้วยแก้ว','Huay Kaew'],['เชียงใหม่-ลำปาง','Chiang Mai-Lampang'],['สุเทพ','Suthep'],['เจริญเมือง','Charoenmueang']],
+  z:[[['ช้างคลาน','Chang Khlan'],18.7790,98.9990,.012],[['นิมมานเหมินท์','Nimman'],18.8000,98.9680,.010],[['หางดง','Hang Dong'],18.6870,98.9180,.020],[['สันทราย','San Sai'],18.8650,99.0540,.022],[['สารภี','Saraphi'],18.7160,99.0420,.018],[['แม่ริม','Mae Rim'],18.9140,98.9440,.020],[['ดอยสะเก็ด','Doi Saket'],18.8650,99.1330,.020]]},
+ {k:'KK',c:21,n:1260,reg:['ภาคตะวันออกเฉียงเหนือ','Northeast (Isan)'],prov:['ขอนแก่น','Khon Kaen'],pc:'40000',nrw:18.2,grp:['ประปาอีสานเมือง ขอนแก่น','Isan Metro Water · Khon Kaen'],ctr:[16.4322,102.8236],
+  w:{res:52,com:16,fac:5,hos:3,hot:6,sch:8,agr:6,gov:4},roads:[['มิตรภาพ','Mittraphap'],['ศรีจันทร์','Si Chan'],['กลางเมือง','Klang Mueang'],['หน้าเมือง','Na Mueang'],['เลี่ยงเมือง','Liang Mueang'],['มะลิวัลย์','Maliwan']],
+  z:[[['ในเมือง','Downtown'],16.4322,102.8236,.010],[['ศรีจันทร์','Si Chan'],16.4400,102.8400,.012],[['มหาวิทยาลัย','University'],16.4730,102.8230,.012],[['บ้านเป็ด','Ban Pet'],16.4020,102.8000,.014],[['ท่าพระ','Tha Phra'],16.3550,102.8130,.016],[['ศิลา','Sila'],16.4780,102.8670,.016],[['หนองเรือ','Nong Ruea'],16.5300,102.6900,.022],[['น้ำพอง','Nam Phong'],16.6900,102.8500,.022]]},
+ {k:'NB',c:31,n:3000,reg:['ภาคกลาง','Central'],prov:['นนทบุรี','Nonthaburi'],pc:'11000',nrw:14.6,grp:['สมาร์ทซิตี้ นนทบุรี วอเตอร์','Nonthaburi Smart City Water'],ctr:[14.35,100.10],
+  w:{res:58,com:18,fac:5,hos:2,hot:3,sch:7,agr:1,gov:6},roads:[['รัตนาธิเบศร์','Rattanathibet'],['ติวานนท์','Tiwanon'],['แจ้งวัฒนะ','Chaeng Watthana'],['บางกรวย-ไทรน้อย','Bang Kruai-Sai Noi'],['นนทบุรี 1','Nonthaburi 1'],['พิบูลสงคราม','Phibun Songkhram']],
+  z:[[['เมืองนนทบุรี','Mueang Nonthaburi'],13.8620,100.5140,.012],[['ปากเกร็ด','Pak Kret'],13.9130,100.4980,.014],[['บางกรวย','Bang Kruai'],13.8030,100.4790,.014],[['บางบัวทอง','Bang Bua Thong'],13.9100,100.4220,.016],[['บางใหญ่','Bang Yai'],13.8640,100.4100,.014],[['ไทรน้อย','Sai Noi'],13.9760,100.3570,.018],[['ติวานนท์','Tiwanon'],13.8760,100.5290,.010],[['รัตนาธิเบศร์','Rattanathibet'],13.8570,100.5050,.010],[['ท่าทราย','Tha Sai'],13.9000,100.5360,.012]]},
+ {k:'EC',c:41,n:1850,reg:['ภาคตะวันออก','East'],prov:['ชลบุรี / ระยอง','Chonburi / Rayong'],pc:'20000',nrw:11.8,grp:['นิคมอุตสาหกรรมอีสเทิร์น วอเตอร์','Eastern Industrial Estate Water'],ctr:[12.55,101.85],
+  w:{res:20,com:14,fac:36,hos:2,hot:10,sch:3,agr:3,gov:2},roads:[['สุขุมวิท','Sukhumvit'],['เลี่ยงเมืองชลบุรี','Chonburi Bypass'],['มอเตอร์เวย์','Motorway'],['เศรษฐกิจ 1','Setthakit 1'],['พัทยาสาย 2','Pattaya 2nd Rd'],['ระยอง-บ้านค่าย','Rayong-Ban Khai']],
+  z:[[['ชลบุรี เมือง','Chonburi City'],13.3611,100.9847,.014],[['ศรีราชา','Si Racha'],13.1730,100.9310,.014],[['แหลมฉบัง','Laem Chabang'],13.0900,100.8890,.014],[['พัทยา','Pattaya'],12.9300,100.8800,.012],[['บ้านบึง','Ban Bueng'],13.3200,101.1100,.016],[['อมตะซิตี้','Amata City'],13.4150,101.0000,.014],[['ระยอง เมือง','Rayong City'],12.6814,101.2816,.014],[['มาบตาพุด','Map Ta Phut'],12.7150,101.1450,.016],[['ปลวกแดง','Pluak Daeng'],12.9650,101.1900,.016],[['บ้านค่าย','Ban Khai'],12.7300,101.2000,.014]]},
+ {k:'SM',c:51,n:130,reg:['ภาคใต้','South'],prov:['เกาะสมุย สุราษฎร์ธานี','Koh Samui, Surat Thani'],pc:'84320',nrw:27.9,grp:['สมุยไอส์แลนด์ วอเตอร์','Samui Island Water'],ctr:[9.5120,100.0136],
+  w:{res:30,com:16,fac:2,hos:2,hot:36,sch:3,agr:5,gov:6},roads:[['รอบเกาะสมุย 4169','Ring Road 4169'],['เฉวง-ละไม','Chaweng-Lamai'],['หน้าทอน','Na Thon'],['บ่อผุด','Bo Phut'],['ถนนคนเดินเฉวง','Chaweng Walk']],
+  z:[[['เฉวง','Chaweng'],9.5300,100.0600,.007],[['ละไม','Lamai'],9.4650,100.0500,.007],[['บ่อผุด','Bo Phut'],9.5600,100.0300,.007],[['แม่น้ำ','Mae Nam'],9.5650,99.9700,.006],[['หน้าทอน','Na Thon'],9.5250,99.9350,.006],[['ตลิ่งงาม','Taling Ngam'],9.4700,99.9500,.006]]}];
+const dh=s=>{let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0)/4294967296;};
+const dseed=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const dday=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function demoBuild(){
+ const now=Date.now(),FEAT=[];REG.m={};
+ DSITES.forEach((si,sx)=>{const R=dseed(si.c*7919+13),pick=a=>a[Math.floor(R()*a.length)],tk=Object.keys(si.w),tw=tk.reduce((a,k)=>a+si.w[k],0),grp=T2([si.grp],0),zones=si.z.map((z,i)=>TX('DMA '+si.k+'-'+String(i+1).padStart(2,'0')+' · '+z[0][0],'DMA '+si.k+'-'+String(i+1).padStart(2,'0')+' · '+z[0][1]));
+  si.zones=zones;si.gname=grp;si.ids=[];
+  for(let n=1;n<=si.n;n++){const id='69'+si.c+String(n).padStart(4,'0');let t,kind;
+   if(n<=8){t=['res',sx===4?'hot':'com',sx===3?'fac':sx===4?'hot':'hos','res','res','com',sx===3?'fac':'hot','res'][n-1];kind=['ok','ok','leak','low','mag','rev','burst','gap'][n-1];}
+   else{let x=R()*tw;t=tk[0];for(const k of tk){x-=si.w[k];if(x<=0){t=k;break;}}const q=R();kind=q<.043?'off':q<.07?'low':q<.083?'leak':q<.087?'mag':q<.091?'rev':q<.093?'burst':'ok';}
+   const zi=Math.min(si.z.length-1,Math.floor(Math.pow(R(),.85)*si.z.length)),z=si.z[zi],g=()=>(R()+R()+R()-1.5)/1.5,lat=+(z[1]+g()*z[3]).toFixed(6),lng=+(z[2]+g()*z[3]*1.1).toFixed(6),
+    ty=DTY[t],b=ty[1]+(ty[2]-ty[1])*Math.pow(R(),1.6),road=pick(si.roads),no=1+Math.floor(R()*480),adj=pick(DADJ),sp=pick(DSPOT),
+    instD=new Date(now-(kind==='off'&&0?0:(kind==='low'?3350+R()*50:n<=8?400+R()*500:30+R()*1000))*864e5),dt=d=>dkey(d),pipe=pick(DPIPE[t]),fac=t==='fac'||t==='hos'||t==='hot'||t==='agr',
+    cn=pick(DCN),by=pick(DBY);let name;
+   if(t==='res')name=TX('บ้านเลขที่ '+no+'/'+(1+Math.floor(R()*30)),'House '+no+'/'+(1+Math.floor(R()*30)));
+   else if(t==='fac'){const s=pick(DNM.fac);name=TX('บจก. '+adj[0]+s[0],adj[1]+' '+s[1]+' Co., Ltd.');}
+   else{const s=pick(DNM[t]);name=TX(s[0]+adj[0],s[1]+' '+adj[1]);}
+   const inst=new Date(instD),calib=new Date(+inst+(2*365-Math.floor(R()*60))*864e5),warr=new Date(+inst+3*365*864e5),bat=new Date(kind==='low'?+inst:Math.max(+inst,now-R()*400*864e5)),
+    st=kind==='off'&&R()<.3?STAT[2]:R()<.015?STAT[2]:R()<.03?STAT[1]:STAT[0],initR=+(R()*40).toFixed(1);
+   const rec={name,group:grp,zone:zones[zi],status:st,type:ty[0],site:TX('ถ.'+road[0]+' '+z[0][0],road[1]+' Rd., '+z[0][1]),floor:T2([sp],0),
+    addr:TX(no+' ถ.'+road[0]+' ต.'+z[0][0]+' จ.'+si.prov[0]+' '+si.pc,no+' '+road[1]+' Rd., '+z[0][1]+', '+si.prov[1]+' '+si.pc),
+    serial:'CD'+String(inst.getFullYear()).slice(2)+si.k+String(n).padStart(4,'0'),model:fac?'Clamp-on DCC + DCC-MQ':'SMCV4 + DCC-MQ',dccid:'DCC-'+Math.floor(R()*0xfffff+0x100000).toString(16).toUpperCase()+si.k,pipe,pipeMat:t==='fac'||t==='hos'?'DI':t==='res'?'PVC':pick(['PVC','HDPE','GI']),fw:'v1.'+(3+Math.floor(R()*6))+'.'+Math.floor(R()*9),init:initR,
+    inst:dt(inst),by:TX(by[0],by[1]),batt:dt(bat),calib:dt(calib),warr:dt(warr),contact:TX(cn[0],cn[1]),phone:'08'+Math.floor(R()*10)+'-555-'+String(Math.floor(R()*9000+1000)),email:'cust'+si.k.toLowerCase()+String(n).padStart(4,'0')+'@example.com',lat,lng};
+   if(kind==='leak')rec.note=TX('ตรวจพบน้ำไหลต่อเนื่องช่วงกลางคืน — แจ้งเจ้าหน้าที่ภาคสนามแล้ว','Continuous night flow detected — field crew notified');
+   else if(kind==='mag')rec.note=TX('ตรวจพบสนามแม่เหล็กรบกวน — นัดตรวจสอบหน้างาน','Magnetic interference detected — inspection scheduled');
+   else if(kind==='off')rec.note=TX('ไม่มีสัญญาณจาก DCC — ตรวจสอบแบตเตอรี่/เสาอากาศ','No DCC signal — check battery / antenna');
+   if(n<=8){const sc={ok:['ใช้น้ำปกติ — ตัวอย่างรูปแบบการใช้น้ำที่ดี','Normal usage — a healthy reference pattern'],leak:['น้ำรั่ว — มีน้ำไหลต่อเนื่องช่วงตี 2–4 (ดูกราฟการไหลกลางคืน)','Leak — continuous flow at 2–4 am (see the night-flow chart)'],low:['แบตเตอรี่ต่ำ — แรงดันลดลงต่ำกว่า 3.0 V (ดูกราฟแรงดันแบตเตอรี่)','Low battery — voltage fell below 3.0 V (see the battery voltage chart)'],mag:['ตรวจพบแม่เหล็ก — มีสนามแม่เหล็กรบกวนชั่วคราว','Magnet detected — temporary magnetic interference'],rev:['น้ำไหลย้อน — ค่าไหลย้อนสะสมเพิ่มขึ้นชั่วคราว','Reverse flow — cumulative reverse volume rose briefly'],burst:['ท่อแตก/ไหลสูงผิดปกติ — อัตราไหลพุ่งช่วงสั้น ๆ','Burst / abnormal high flow — a short flow surge'],gap:['ขาดการรายงานชั่วคราว — ข้อมูลหายราว 6 ชั่วโมง','Temporary outage — about 6 hours of data missing']}[kind];rec.note=TX(sc[0],sc[1]);rec.photos=[demoPhoto(id,0,t),demoPhoto(id,1,t),demoPhoto(id,2,t)];
+    rec.log=[{d:rec.inst,t:'ติดตั้ง',n:(vi=>TX('ติดตั้งมิเตอร์และ DCC · แรงดันแบตเตอรี่ตอนติดตั้ง '+vi+' V (เกณฑ์ ≥ 3.07 V ผ่าน) · แบต 3,000 mAh · ตรวจสัญญาณเรียบร้อย','Installed meter and DCC · battery at install '+vi+' V (limit ≥ 3.07 V, pass) · 3,000 mAh cell · signal verified'))((3.58+R()*.08).toFixed(2)),by:rec.by},
+     {d:dt(new Date(+inst+30*864e5)),t:'ตรวจสอบหน้างาน',n:TX('ตรวจสอบหลังติดตั้ง 30 วัน ค่าตรงกับมิเตอร์หน้างาน','30-day check: reading matches field meter'),by:rec.by},
+     {d:rec.batt,t:'เปลี่ยนแบตเตอรี่',n:TX('เปลี่ยนแบตเตอรี่ลิเธียม','Replaced lithium battery'),by:rec.by}];}
+   REG.m[id]=rec;
+   const tot=initR+b*Math.max(20,(now-inst)/864e5),off=kind==='off';
+   DM[id]={s:sx,t,b:+b.toFixed(3),k:kind,bt:+(kind==='low'?2.92+R()*.06:Math.max(3.2,3.64-(now-inst)/(365*864e5)*.035-R()*.06)).toFixed(2),rs:Math.round(-68-R()*38),ago:off?(300+Math.floor(R()*9000)):1+Math.floor(R()*14),tot:+tot.toFixed(1),z:zi,n};
+   si.ids.push(id);if(n<=8)FEAT.push(id);}
+ });
+ DEMO_FEAT=FEAT;}
+let DEMO_FEAT=[];
+function demoPhoto(id,v,t){const c=[['#1f6fb2','#cfe3f3'],['#2f8a5b','#dcebd8'],['#b8892b','#f1e6c8']][v],dig=String(id).slice(-6).split('').map((d,i)=>`<text x="${250+i*36}" y="262" font-size="34" font-family="monospace" fill="#13233f" font-weight="700">${d}</text>`).join('');
+ const body=v===0?`<rect x="0" y="300" width="720" height="180" fill="#8d8a80"/><rect x="30" y="290" width="660" height="44" rx="8" fill="#6f6b62"/><rect x="30" y="296" width="660" height="10" fill="#8a867c"/><circle cx="360" cy="210" r="112" fill="#13233f"/><circle cx="360" cy="210" r="96" fill="#fff"/><rect x="236" y="236" width="248" height="46" rx="6" fill="#eef2f6" stroke="#13233f" stroke-width="3"/>${dig}<path d="M360 210l44-52" stroke="${c[0]}" stroke-width="7" stroke-linecap="round"/><circle cx="360" cy="210" r="9" fill="${c[0]}"/>`
+  :v===1?`<rect x="0" y="360" width="720" height="120" fill="#a09c90"/><rect x="190" y="90" width="340" height="230" rx="18" fill="#26323f"/><rect x="214" y="114" width="292" height="182" rx="10" fill="#1a2430"/><rect x="262" y="150" width="196" height="64" rx="8" fill="${c[0]}"/><text x="360" y="194" font-size="34" font-family="sans-serif" font-weight="700" fill="#fff" text-anchor="middle">CoreDash</text><circle cx="262" cy="258" r="9" fill="#5fd39a"/><circle cx="298" cy="258" r="9" fill="#e7cf93"/><rect x="350" y="248" width="110" height="20" rx="4" fill="#38465a"/><rect x="520" y="30" width="14" height="110" rx="6" fill="#26323f"/><circle cx="527" cy="26" r="12" fill="${c[0]}"/>`
+  :`<rect x="0" y="330" width="720" height="150" fill="#8d8a80"/><rect x="0" y="236" width="720" height="70" fill="#9aa4ad"/><rect x="0" y="236" width="720" height="14" fill="#b9c2c9"/><rect x="250" y="190" width="220" height="42" rx="8" fill="#26323f"/><rect x="262" y="198" width="196" height="26" rx="4" fill="${c[0]}"/><rect x="330" y="150" width="60" height="42" fill="#38465a"/><path d="M360 150V100H500" stroke="#38465a" stroke-width="8" fill="none"/><rect x="498" y="76" width="120" height="50" rx="8" fill="#13233f"/><circle cx="520" cy="101" r="7" fill="#5fd39a"/>`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset="1" stop-color="#f4f1e8"/></linearGradient></defs><rect width="720" height="480" fill="url(#g)"/>${body}<rect x="16" y="438" width="260" height="30" rx="6" fill="rgba(19,35,63,.85)"/><text x="30" y="459" font-size="18" font-family="monospace" fill="#e7cf93">DEMO · ${id}</text></svg>`;
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
+function demoSt(id){const m=DM[id];if(!m)return null;const t=Date.now()-m.ago*6e4,al=m.k==='leak'?['leak']:m.k==='mag'?['magnet']:m.k==='rev'?['reverse']:m.k==='burst'?['burst']:m.k==='low'?['lowbattery']:[];
+ return {L:{t,total:m.tot,battery:m.bt,rssi:m.rs,flow:m.k==='off'?null:+(m.b/24*(.6+.8*dh(id))).toFixed(3),temp:null,reverse:m.k==='rev'?+(m.b*2).toFixed(1):0,alarms:al,raw:{}},online:m.k!=='off',alarms:m.k==='off'?[]:al};}
+function demoToday(id){const m=DM[id],d=new Date(),f=(d.getHours()+d.getMinutes()/60)/24;return m.k==='off'?0:m.b*f*(.85+.3*dh(id+'d'));}
+/* ชุดข้อมูล 15 นาที ของมิเตอร์ที่เปิดดู — รูปแบบเดียวกับข้อความ Drago */
+function demoGen(id,days){const m=DM[id],now=Math.floor(Date.now()/Q)*Q,start=now-days*D,prof=DPROF[m.t],mean=prof.reduce((a,b)=>a+b,0)/24,R=dseed(Math.floor(dh(id)*1e9)),msgs=[],we=DWE[m.t];
+ let tot=Math.max(0,m.tot-m.b*days),rv=0,bat=m.k==='low'?3.08:m.bt+.02;const dec=(bat-m.bt)/(days*96),lk=m.k==='leak'?Math.max(4,m.b*1000*.0005):0;
+ for(let t=start;t<=now;t+=Q){const d=new Date(t),h=d.getHours(),wk=d.getDay()%6===0,age=(now-t)/D;
+  if(m.k==='off'&&t>now-m.ago*6e4)continue;
+  if(m.k==='gap'&&t>now-D-8*H&&t<now-D-2*H)continue;
+  const leakOn=lk>0&&age<6,mg=m.k==='mag'&&t>now-9*D-3*H&&t<now-9*D,rvOn=m.k==='rev'&&t>now-4*D-2*H&&t<now-4*D,bu=m.k==='burst'&&t>now-2*D-3*H&&t<now-2*D-H;
+  let L=Math.max(0,m.b*1000/96*(prof[h]/mean)*(wk?we:1)*(.78+R()*.44)*(R()<.04?0:1))+(leakOn?lk*(1+R()*.2):0);if(bu)L=L*0+Math.max(60,m.b*1000/96*10)*(1+R()*.3);if(rvOn)rv+=.04+R()*.02;
+  tot+=L/1000;bat-=dec;if(bat<2.85)bat=2.85;
+  msgs.push({meterId:id,ts:new Date(t).toISOString(),total:+tot.toFixed(4),reverse:+rv.toFixed(3),flow:+(L*4/1000).toFixed(4),battery:+bat.toFixed(3),rssi:Math.round(m.rs-R()*4),temp:+(27+3*Math.sin((h-6)/24*6.28)+R()).toFixed(1),
+   alarm:{magnet:mg,leak:leakOn&&h>=2&&h<4,burst:bu,reverse:rvOn,lowBattery:bat<BAT_LOW}});}
+ return msgs;}
+function demoAdd(id){if(!DEMO||!DM[id]||S.meters[id])return;S.raw=S.raw.concat(demoGen(id,45));S.meters=ingest(S.raw,'demo').meters;DM[id].tot=S.meters[id]?S.meters[id][S.meters[id].length-1].total:DM[id].tot;}
+/* ----- สรุปทั้งเครือข่าย ----- */
+function demoStat(ids){let n=0,on=0,al=0,off=0,tod=0,avg=0;const ty={};ids.forEach(id=>{const m=DM[id];if(!m)return;n++;if(m.k==='off')off++;else{on++;if(m.k!=='ok')al++;}tod+=demoToday(id);avg+=m.b;ty[m.t]=(ty[m.t]||0)+1;});return {n,on,al,off,tod,avg,ty};}
+function demoSum(ids){const s=demoStat(ids),T=[['📶',TX('ออนไลน์','Online'),s.on.toLocaleString(LOC)+' / '+s.n.toLocaleString(LOC),s.off?'warn':'ok'],['⚠',TX('คำเตือนที่ยังไม่หาย','Open alerts'),String(s.al+s.off),s.al?'warn':'ok'],['📴',TX('ขาดการรายงาน','Offline'),String(s.off),s.off?'warn':'ok'],['💧',TX('ใช้น้ำวันนี้ (รวม)','Today (total)'),fmt(s.tod,0)+' '+TX('ม³','m³'),'ok'],['📊',TX('เฉลี่ยต่อวัน','Avg per day'),fmt(s.avg,0)+' '+TX('ม³','m³'),'ok']];
+ return T.map(t=>`<div class="ms ${t[3]}"><i>${t[0]}</i><span>${t[1]}</span><b>${t[2]}</b></div>`).join('');}
+function demoCard(id){const m=DM[id],r=rg(id),s0=demoSt(id),al=s0.alarms,bad=al.some(a=>SEV[a]==='bad'),cls=!s0.online?'off':bad?'bad':al.length?'warn':'',L=s0.L,bars=L.rssi>-70?4:L.rssi>-85?3:L.rssi>-100?2:1,bp=Math.max(.06,Math.min(1,(L.battery-2.7)/.4));
+ const pill=!s0.online?`<span class="pill off">${TX('ขาดการรายงาน','Offline')}</span>`:al.length?`<span class="pill ${bad?'bad':'warn'}">${esc(AL[al[0]]||al[0])}</span>`:`<span class="pill ok">${TX('ปกติ','Normal')}</span>`;
+ const msg=!s0.online?TX('ไม่มีรายงานจาก DCC เกิน 3 ชั่วโมง','No DCC report for over 3 hours'):al.length?({leak:TX('มีน้ำไหลต่อเนื่องช่วงกลางคืน','Continuous night flow'),magnet:TX('ตรวจพบสนามแม่เหล็ก','Magnet detected'),reverse:TX('น้ำไหลย้อน','Reverse flow'),lowbattery:TX('แบตเตอรี่ต่ำ','Battery low')})[al[0]]:TX('ทุกค่าอยู่ในเกณฑ์','All readings normal');
+ return `<div class="mc2 dmc ${cls}" data-id="${esc(id)}" tabindex="0"><div class="mh"><div><b>${esc(id)}</b><small class="mnm">${esc(r.name)}</small><span class="when">${s0.online?'<i class="live"></i>':''}${ago(L.t)}</span></div>${pill}</div>
+  <div class="al ${!s0.online?'off':bad?'bad':al.length?'warn':'ok'}"><i>${!s0.online?'📴':al.length?'⚠':'✅'}</i><div><b>${esc(msg)}</b><span>${esc(r.type)} · ${esc(r.zone)}</span></div></div>
+  <div class="tiles"><div><span class="lbl">${TX('วันนี้','Today')}</span><b>${fmt(demoToday(id)*1000,0)} <small>${TX('ลิตร','L')}</small></b></div><div><span class="lbl">${TX('เฉลี่ยต่อวัน','Avg / day')}</span><b>${fmt(m.b,2)} <small>${TX('ม³','m³')}</small></b></div><div><span class="lbl">${TX('ค่าสะสม','Total')}</span><b>${fmt(L.total,1)} <small>${TX('ม³','m³')}</small></b></div></div>
+  <div class="meta"><span><span class="bars">${[1,2,3,4].map(k=>`<i class="${k<=bars?'on':''}" style="height:${k*3}px"></i>`).join('')}</span>${L.rssi} dBm</span><span><span class="batt"><i style="width:${Math.round(bp*22)}px;background:${L.battery<BAT_LOW?'var(--bad)':'var(--ok)'}"></i></span>${fmt(L.battery,2)} V</span></div>
+  <div class="foot">${TX('ติดตั้ง ','Installed ')}${esc(r.inst)} · ${TX('คลิกเพื่อสร้างกราฟ 15 นาทีของมิเตอร์นี้','click to generate this meter\'s 15-min charts')}</div></div>`;}
+/* ----- หน้าภาพรวมทุกไซต์ ----- */
+const PF={m:null,lay:null};
+function pfData(){return DSITES.map((si,i)=>{const s=demoStat(si.ids);return Object.assign({i,si},s);});}
+function demoGo(si,page){S.mg=si.gname;S.mz='';S.mq='';S.fg=si.gname;S.fz='';S.fq='';MAP.fitKey=null;if($('mapQ'))$('mapQ').value='';location.hash=page;}
+function renderPortfolio(){const pg=$('p-portfolio');if(!DEMO||!pg||!pg.classList.contains('on'))return;
+ const P=pfData(),T=P.reduce((a,p)=>({n:a.n+p.n,on:a.on+p.on,al:a.al+p.al,off:a.off+p.off,tod:a.tod+p.tod,avg:a.avg+p.avg}),{n:0,on:0,al:0,off:0,tod:0,avg:0}),pc=v=>fmt(v,1)+'%',N=v=>v.toLocaleString(LOC);
+ const kp=(ic,l,v,sub,c)=>`<div class="pfk ${c||''}"><i>${ic}</i><span>${l}</span><b>${v}</b><em>${sub||''}</em></div>`;
+ const cards=P.map(p=>{const h=p.n?p.on/p.n*100:0,col=h>=96?'#2f8a5b':h>=92?'#c27c12':'#b83a3a';
+  return `<div class="pfs" data-i="${p.i}"><div class="pfh"><span class="pfd" style="background:${col}"></span><div><b>${esc(p.si.gname)}</b><small>${TX(p.si.reg[0],p.si.reg[1])} · ${TX(p.si.prov[0],p.si.prov[1])}</small></div><strong>${N(p.n)}<small>${TX('เครื่อง','meters')}</small></strong></div>
+   <div class="pfr"><span>${TX('ออนไลน์','Online')}<b>${pc(h)}</b></span><span>${TX('เตือน','Alerts')}<b>${N(p.al)}</b></span><span>${TX('ขาดการรายงาน','Offline')}<b>${N(p.off)}</b></span><span>${TX('น้ำสูญเสีย (NRW)','Water loss (NRW)')}<b>${pc(p.si.nrw)}</b></span></div>
+   <div class="pfr"><span>${TX('วันนี้','Today')}<b>${N(Math.round(p.tod))} ${TX('ม³','m³')}</b></span><span>${TX('เฉลี่ย/วัน','Avg / day')}<b>${N(Math.round(p.avg))} ${TX('ม³','m³')}</b></span><span>DMA<b>${p.si.z.length}</b></span></div>
+   <div class="pfb"><button class="btn pri" type="button" data-pm="${p.i}">🗺 ${TX('เปิดแผนที่ไซต์','Open site map')}</button><button class="btn" type="button" data-pl="${p.i}">${TX('รายการมิเตอร์','Meter list')}</button></div></div>`;}).join('');
+ const rows=P.map(p=>`<tr><td data-l="${TX('ไซต์','Site')}"><b>${esc(p.si.gname)}</b></td><td data-l="${TX('ภูมิภาค','Region')}">${TX(p.si.reg[0],p.si.reg[1])}</td><td class="n" data-l="${TX('มิเตอร์','Meters')}">${N(p.n)}</td><td class="n" data-l="${TX('ออนไลน์','Online')}">${pc(p.on/p.n*100)}</td><td class="n" data-l="${TX('เตือน','Alerts')}">${N(p.al)}</td><td class="n" data-l="${TX('ขาดการรายงาน','Offline')}">${N(p.off)}</td><td class="n" data-l="${TX('วันนี้ (ม³)','Today (m³)')}">${N(Math.round(p.tod))}</td><td class="n" data-l="${TX('เฉลี่ย/วัน (ม³)','Avg/day (m³)')}">${N(Math.round(p.avg))}</td><td class="n" data-l="DMA">${p.si.z.length}</td><td class="n" data-l="NRW">${pc(p.si.nrw)}</td></tr>`).join('');
+ $('pfBox').innerHTML=`<div class="pfk4">${kp('📍',TX('ไซต์ทั้งหมด','Sites'),'5',TX('ครบทุกภูมิภาคหลักของไทย','Across Thailand\'s main regions'))}${kp('💧',TX('มิเตอร์ทั้งหมด','Total meters'),N(T.n),TX('เฉลี่ย '+N(Math.round(T.n/5))+' เครื่อง/ไซต์','avg '+N(Math.round(T.n/5))+' per site'))}${kp('📶',TX('ออนไลน์','Online'),pc(T.on/T.n*100),N(T.on)+' / '+N(T.n),'ok')}${kp('⚠',TX('ต้องตรวจสอบ','Need attention'),N(T.al+T.off),TX('เตือน '+N(T.al)+' · ขาดการรายงาน '+N(T.off),N(T.al)+' alerts · '+N(T.off)+' offline'),(T.al+T.off)?'warn':'ok')}${kp('🚰',TX('ใช้น้ำวันนี้ (ทุกไซต์)','Today, all sites'),N(Math.round(T.tod))+' '+TX('ม³','m³'),TX('เฉลี่ยวันละ '+N(Math.round(T.avg))+' ม³','avg '+N(Math.round(T.avg))+' m³/day'))}</div>
+  <div class="pfgrid"><div class="card pfmapc"><h2>${TX('แผนที่ 5 ไซต์ทั่วไทย','Map of the 5 sites')}</h2><div class="sub">${TX('คลิกวงกลมเพื่อดูสรุปและเปิดแผนที่ของไซต์ · ขนาดวงกลม = จำนวนมิเตอร์','Click a bubble for a summary and to open the site map · bubble size = number of meters')}</div><div id="pfMap"></div></div><div class="pfcards">${cards}</div></div>
+  <div class="pfch"><div class="card"><h2>${TX('ใช้น้ำเฉลี่ยต่อวัน แยกไซต์','Average daily usage by site')}</h2><div class="sub">${TX('ลูกบาศก์เมตร/วัน (จำลอง)','m³/day (simulated)')}</div><div class="fig"><canvas id="cPfUse"></canvas></div></div><div class="card"><h2>${TX('สัดส่วนประเภทผู้ใช้น้ำ แยกไซต์','Customer types by site')}</h2><div class="sub">${TX('% ของจำนวนมิเตอร์','% of meters')}</div><div class="fig"><canvas id="cPfMix"></canvas></div></div></div>
+  <div class="card"><h2>${TX('ตารางสรุปรายไซต์','Site summary')}</h2><div class="sub">${TX('ข้อมูลจำลองทั้งหมดเพื่อสาธิตการใช้งาน — ไม่ใช่ข้อมูลลูกค้าจริง','All data is simulated for demonstration — not real customer data')}</div><div class="scroll"><table class="stack"><thead><tr><th>${TX('ไซต์','Site')}</th><th>${TX('ภูมิภาค','Region')}</th><th class="n">${TX('มิเตอร์','Meters')}</th><th class="n">${TX('ออนไลน์','Online')}</th><th class="n">${TX('เตือน','Alerts')}</th><th class="n">${TX('ขาดการรายงาน','Offline')}</th><th class="n">${TX('วันนี้ (ม³)','Today (m³)')}</th><th class="n">${TX('เฉลี่ย/วัน (ม³)','Avg/day (m³)')}</th><th class="n">DMA</th><th class="n">NRW</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+ $('pfBox').querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>demoGo(DSITES[+b.dataset.pm],'map'));$('pfBox').querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>demoGo(DSITES[+b.dataset.pl],'meters'));
+ const tcol=['#1f6fb2','#2f8a5b','#b8892b','#b83a3a','#7a4fb0','#3b8c96','#c0563c','#13233f'],tk=Object.keys(DTY);
+ try{chart('cPfUse',{type:'bar',data:{labels:P.map(p=>TX(p.si.prov[0],p.si.prov[1])),datasets:[{label:TX('ม³/วัน','m³/day'),data:P.map(p=>Math.round(p.avg)),backgroundColor:tcol.slice(0,5),borderRadius:6}]},options:Object.assign(base(TX('ม³/วัน','m³/day')),{plugins:{legend:{display:false},tooltip:base().plugins.tooltip}})});
+  chart('cPfMix',{type:'bar',data:{labels:P.map(p=>TX(p.si.prov[0],p.si.prov[1])),datasets:tk.map((k,j)=>({label:DTY[k][0],data:P.map(p=>+((p.ty[k]||0)/p.n*100).toFixed(1)),backgroundColor:tcol[j],borderWidth:0}))},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}},scales:{x:{stacked:true,max:100,grid:{color:'#efeadf'}},y:{stacked:true,grid:{display:false}}}}});}catch(e){}
+ if(!LF)return;
+ if(!PF.m){PF.m=LF.map('pfMap',{minZoom:4,zoomSnap:.5,scrollWheelZoom:false});const b=baseLayers();b['แผนที่'].addTo(PF.m);LF.control.layers(b,null,{position:'topright'}).addTo(PF.m);PF.lay=LF.layerGroup().addTo(PF.m);}
+ PF.lay.clearLayers();const pts=[];
+ P.forEach(p=>{const h=p.on/p.n*100,col=h>=96?'#2f8a5b':h>=92?'#c27c12':'#b83a3a',sz=Math.round(30+Math.sqrt(p.n)*.85),ll=p.si.ctr;pts.push(ll);
+  const mk=LF.marker(ll,{icon:LF.divIcon({className:'pfbub',iconSize:[sz,sz],html:`<div class="bub" style="width:${sz}px;height:${sz}px;--c:${col}"><b>${N(p.n)}</b></div><span class="bl">${esc(TX(p.si.prov[0],p.si.prov[1]))}</span>`})}).addTo(PF.lay);
+  mk.bindPopup(`<div class="pop"><h4>${esc(p.si.gname)}</h4><div class="ps">${TX(p.si.reg[0],p.si.reg[1])} · ${TX(p.si.prov[0],p.si.prov[1])}</div><div class="pk"><span>${TX('มิเตอร์','Meters')}</span><b>${N(p.n)}</b><span>${TX('ออนไลน์','Online')}</span><b>${pc(h)}</b><span>${TX('เตือน/ขาดการรายงาน','Alerts / offline')}</span><b>${N(p.al)} / ${N(p.off)}</b><span>${TX('ใช้น้ำวันนี้','Today')}</span><b>${N(Math.round(p.tod))} ${TX('ม³','m³')}</b></div><div class="pb"><a class="pri" href="#" data-pm="${p.i}">${TX('เปิดแผนที่ไซต์','Open site map')}</a></div></div>`);
+  mk.on('popupopen',e=>{const a=e.popup.getElement().querySelector('[data-pm]');if(a)a.onclick=ev=>{ev.preventDefault();demoGo(DSITES[p.i],'map');};});});
+ setTimeout(()=>{PF.m.invalidateSize();if(!PF.fit){PF.fit=1;PF.m.fitBounds(pts,{padding:[40,40],maxZoom:6});}},80);}
+function demoBoot(){
+ store.set=(k,v)=>{if(k==='hid')DEMOH=v;};hiddenIds=()=>Array.isArray(DEMOH)?DEMOH:[];regSave=()=>true;refreshData=()=>render();
+ demoBuild();
+ const msgs=[];DEMO_FEAT.forEach(id=>{msgs.push(...demoGen(id,45));});
+ const r=ingest(msgs,'demo');S.raw=msgs;S.meters=r.meters;S.src='demo';DEMO_FEAT.forEach(id=>{const a=S.meters[id];if(a&&a.length)DM[id].tot=a[a.length-1].total;});
+ S.meter=DEMO_FEAT[17]||DEMO_FEAT[0];
+ $('navPf').style.display='';
+ document.querySelectorAll('#langSeg a').forEach(a=>a.href='?demo=sites&lang='+a.dataset.l);
+ const bn=$('demoBanner');bn.innerHTML=TX('<b>โหมด Demo</b> · ข้อมูลจำลองทั้งหมด: 5 ไซต์ทั่วไทย รวม '+DSITES.reduce((a,s)=>a+s.n,0).toLocaleString(LOC)+' มิเตอร์ · มิเตอร์ 8 เครื่องแรกของแต่ละไซต์มีกราฟ 15 นาทีครบ (ปกติ/รั่ว/แบตต่ำ/แม่เหล็ก/ไหลย้อน/ท่อแตก/ขาดช่วง) · เครื่องอื่นกดเปิดแล้วระบบสร้างกราฟให้ทันที · การแก้ไข/เพิ่ม/ลบ ไม่ถูกบันทึก · <a href="'+location.pathname+'">ออกจากโหมด Demo</a>',
+  '<b>Demo mode</b> · all data is simulated: 5 sites across Thailand, '+DSITES.reduce((a,s)=>a+s.n,0).toLocaleString(LOC)+' meters in total · the first 8 meters of each site have full 15-min charts (normal / leak / low battery / magnet / reverse / burst / outage) · open any other meter and its charts are generated instantly · edits / additions / deletions are not saved · <a href="'+location.pathname+'">Exit demo</a>');
+ if(!location.hash||location.hash==='#overview')history.replaceState(null,'','#portfolio');
+ route();}
+
+/* ----- แรงดันแบตเตอรี่ + ไทม์ไลน์เหตุการณ์ (ใช้ได้ทั้งโหมดจริงและ Demo) ----- */
+const BAT_INST=3.07;
+const EVK={leak:['💧',TX('สงสัยน้ำรั่ว','Suspected leak'),'#c27c12'],magnet:['🧲',TX('ตรวจพบแม่เหล็ก','Magnet detected'),'#b83a3a'],tamper:['🔧',TX('ถูกงัดแงะ','Tamper'),'#b83a3a'],burst:['💥',TX('ท่อแตก / ไหลสูง','Burst / high flow'),'#b83a3a'],reverse:['↩',TX('น้ำไหลย้อน','Reverse flow'),'#c27c12'],lowbattery:['🔋',TX('แบตเตอรี่ต่ำ','Low battery'),'#c27c12'],offline:['📴',TX('ขาดการรายงาน','Offline'),'#8b93a5']};
+function evTimeline(evs,end){const from=end-45*D,ks=Object.keys(EVK).filter(k=>evs.some(e=>e.k===k||(k==='lowbattery'&&e.k==='lowbat')));
+ if(!ks.length)return `<div class="evtl ok"><i>✅</i><div><b>${TX('ไม่มีเหตุการณ์ใน 45 วันล่าสุด','No events in the last 45 days')}</b><span>${TX('ทุกค่าอยู่ในเกณฑ์ปกติ','All readings within normal range')}</span></div></div>`;
+ const W=720,lw=150,pw=W-lw-10,LH=30,H0=ks.length*LH+34,X=t=>lw+Math.max(0,Math.min(1,(t-from)/(end-from)))*pw;
+ let g='';for(let i=0;i<=6;i++){const t=from+(end-from)*i/6,x=X(t);g+=`<line x1="${x}" y1="6" x2="${x}" y2="${H0-24}" stroke="#e4dfd2" stroke-dasharray="3 3"/><text x="${x}" y="${H0-8}" font-size="11" text-anchor="middle" fill="#6b7385">${dlab(t)}</text>`;}
+ ks.forEach((k,r)=>{const y=10+r*LH,d=EVK[k];g+=`<rect x="0" y="${y-4}" width="${W}" height="${LH-4}" rx="6" fill="${r%2?'transparent':'#faf6ea'}"/><text x="8" y="${y+13}" font-size="13" fill="#13233f">${d[0]} ${esc(d[1])}</text>`;
+  evs.filter(e=>e.k===k||(k==='lowbattery'&&e.k==='lowbat')).forEach(e=>{const x0=X(e.t0),x1=X(e.t1||end),w=Math.max(6,x1-x0),open=!e.t1;g+=`<rect x="${x0.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="16" rx="8" fill="${d[2]}" opacity="${open?1:.78}"><title>${esc(d[1])} · ${tlab(e.t0)} → ${e.t1?tlab(e.t1):TX('ยังไม่หาย','ongoing')}</title></rect>${open?`<circle cx="${(x0+w).toFixed(1)}" cy="${y+8}" r="4" fill="#fff"/>`:''}`;});});
+ return `<div class="evtl"><svg viewBox="0 0 ${W} ${H0}" width="100%" role="img">${g}</svg><div class="evl"><span><i style="background:#b83a3a"></i>${TX('เร่งด่วน','Urgent')}</span><span><i style="background:#c27c12"></i>${TX('ควรตรวจสอบ','Check')}</span><span><i style="background:#8b93a5"></i>${TX('ขาดการรายงาน','Offline')}</span><span>● ${TX('จุดขาว = ยังไม่หาย','white dot = ongoing')}</span></div></div>`;}
+function batVCard(id){const a=(S.meters[id]||[]).filter(r=>r.battery!=null);if(a.length<2)return '';
+ const f=a[0],l=a[a.length-1],mn=Math.min(...a.map(r=>r.battery)),mx=Math.max(...a.map(r=>r.battery)),B=batLife(id),used=Math.min(B.b.cap,B.b.cap*B.b.use/100*(1-B.pct)),pctUsed=Math.round(used/B.b.cap*100),
+  st=l.battery<BAT_LOW?['bad',TX('ต่ำ — ควรเปลี่ยนแบตเตอรี่','Low — replace battery')]:l.battery<BAT_INST?['warn',TX('เฝ้าระวัง — ต่ำกว่าเกณฑ์ 3.07 V','Watch — below the 3.07 V limit')]:['ok',TX('ปกติ','Normal')],
+  ch=(ic,t,v,s,c)=>`<div class="bv ${c||''}"><i>${ic}</i><span>${t}</span><b>${v}</b><em>${s||''}</em></div>`;
+ return `<div class="card" style="margin-bottom:14px"><h2>🔋 ${TX('แรงดันแบตเตอรี่และกำลังที่เหลือ','Battery voltage & remaining capacity')}</h2><div class="sub">${TX('แบตลิเธียม 3,000 mAh · แรงดันตอนติดตั้งต้องไม่ต่ำกว่า 3.07 V · ต่ำกว่า 3.0 V ระบบแจ้งเตือนแบตต่ำ','3,000 mAh lithium cell · voltage at install must be at least 3.07 V · below 3.0 V raises a low-battery alert')}</div>
+  <div class="bvs">${ch('🔌',TX('ปัจจุบัน','Now'),fmt(l.battery,2)+' V',st[1],st[0])}${ch('🚦',TX('ค่าแรกในช่วงข้อมูล','First reading'),fmt(f.battery,2)+' V',f.battery>=BAT_INST?TX('ผ่านเกณฑ์ ≥ 3.07 V','Meets ≥ 3.07 V'):TX('ต่ำกว่าเกณฑ์ติดตั้ง','Below install limit'),f.battery>=BAT_INST?'ok':'warn')}${ch('📉',TX('ต่ำสุด / สูงสุด','Min / Max'),fmt(mn,2)+' / '+fmt(mx,2)+' V','')}${ch('⚡',TX('ความจุที่ใช้ไป (ประมาณ)','Capacity used (est.)'),Math.round(used).toLocaleString(LOC)+' mAh',TX('จาก '+B.b.cap.toLocaleString(LOC)+' mAh · '+pctUsed+'%','of '+B.b.cap.toLocaleString(LOC)+' mAh · '+pctUsed+'%'))}</div>
+  <div class="capbar"><div style="width:${Math.max(1,100-pctUsed)}%;background:${B.pct>.5?'#2f8a5b':B.pct>.2?'#c27c12':'#b83a3a'}"></div><span>${TX('คงเหลือ','Remaining')} ${100-pctUsed}% · ${TX('คาดใช้ได้อีก','about')} ${yrs(B.rem)}</span></div>
+  <div class="fig"><canvas id="cDBat"></canvas></div></div>`;}
+function drawBatV(id){const cv=$('cDBat');if(!cv)return;const a=(S.meters[id]||[]).filter(r=>r.battery!=null),by={};a.forEach(r=>{const k=dkey(r.t);(by[k]=by[k]||[]).push(r.battery);});
+ const ks=Object.keys(by).sort(),mean=ks.map(k=>+(by[k].reduce((x,y)=>x+y,0)/by[k].length).toFixed(3)),mins=ks.map(k=>Math.min(...by[k]));
+ const lo=Math.min(2.8,...mins)-.05,hi=Math.max(3.7,...mean)+.05;
+ chart('cDBat',{type:'line',data:{labels:ks.map(k=>dlab(Date.parse(k+'T12:00'))),datasets:[{label:TX('แรงดันเฉลี่ยรายวัน (V)','Daily mean voltage (V)'),data:mean,borderColor:'#1f6fb2',backgroundColor:'rgba(31,111,178,.12)',fill:true,tension:.3,pointRadius:0,borderWidth:2.5},
+  {label:TX('เกณฑ์ติดตั้ง 3.07 V','Install limit 3.07 V'),data:ks.map(()=>BAT_INST),borderColor:'#2f8a5b',borderDash:[6,5],pointRadius:0,borderWidth:1.5},{label:TX('แบตต่ำ 3.0 V','Low 3.0 V'),data:ks.map(()=>BAT_LOW),borderColor:'#b83a3a',borderDash:[6,5],pointRadius:0,borderWidth:1.5}]},
+  options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:8,maxRotation:0}},y:{min:+lo.toFixed(2),max:+hi.toFixed(2),title:{display:true,text:'V'},grid:{color:'#efeadf'}}}}});}
+
+if(DEMO){demoBoot();}else{route();loadCloud(true);setInterval(()=>loadCloud(false),60e3);
+if(lvs&&lvs.remember&&$('lvPass').value)liveConnect();}
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,200);});
 }
 </script>
