@@ -3,8 +3,9 @@
 // ให้หน้า water/ (GitHub Pages) อ่านข้อมูลจริงได้โดยไม่ต้องมีเซิร์ฟเวอร์
 //
 // รับ 2 topic:
-//   drago/dcc/<id>/shadow/update  สถานะล่าสุด 1 ค่า (V4TotalVolume, V4Vbat, MODEM …)
-//   drago/dcc/<id>/data           ค่าย้อนหลังทุก 15 นาที  "Values":["seq,YYYYMMDD,HH:MM,total,flow,vbat,code,forward,reverse", …]
+//   drago/dcc/<id>/data           ค่าหลัก ย้อนหลังทุก 15 นาที  "Values":["seq,YYYYMMDD,HH:MM,total,flow,vbat,code,forward,reverse", …]
+//                                 → เก็บเป็นแถวข้อมูล (records) เพียงแหล่งเดียว
+//   drago/dcc/<id>/shadow/update  ใช้เป็น "สถานะ" เท่านั้น (สัญญาณ อุณหภูมิ ออนไลน์ ค่าล่าสุด) เก็บใน status ไม่สร้างแถวข้อมูล
 //
 // ถ้าตั้ง WATER_DATA_KEY จะเข้ารหัสไฟล์เป็น water/data/latest.enc.json (AES-256-GCM, PBKDF2-SHA256 600k)
 // และลบ latest.json แบบไม่เข้ารหัสทิ้ง · หน้า water/ จะขอรหัสผ่านก่อนแสดงข้อมูล
@@ -30,33 +31,29 @@ function clean(o) { for (const k of Object.keys(o)) if (o[k] === null || o[k] ==
 const idFrom = (topic) => String(topic || '').split('/')[2] || null;
 const csqToDbm = (c) => (c == null ? null : c >= 0 && c <= 31 ? 2 * c - 113 : c);
 
-// shadow/update → 1 record
-function fromShadow(topic, j) {
+// shadow/update → สถานะล่าสุดของเครื่อง (ไม่ใช่แถวข้อมูล)
+function statusOf(topic, j) {
   const r = j && j.state && j.state.reported ? j.state.reported : j;
-  if (!r || !('V4TotalVolume' in r || 'V4MID' in r) || Array.isArray(r.Values)) return [];
+  if (!r || !('V4TotalVolume' in r || 'V4MID' in r) || Array.isArray(r.Values)) return null;
   const M = r.MODEM || {};
-  const bat = num(r.V4Vbat), fl = num(r.V4Flowrate);
-  const noread = !num(r.V4Vbat) && !num(r.V4TotalVolume) && !num(r.V4ForwardVolume);
   let ts = num(r.V4Epoch);
   if (!ts && r.V4Timestamp) ts = Math.round(Date.parse(r.V4Timestamp) / 1000);
-  if (!ts) return [];
-  const dv = num(r.DccVbat);
-  return [clean({
+  if (!ts) return null;
+  const dv = num(r.DccVbat), bat = num(r.V4Vbat), fl = num(r.V4Flowrate);
+  return clean({
     meterId: String(r.V4MID || idFrom(topic) || r.DccUID), ts,
-    total: num(r.V4TotalVolume), forward: num(r.V4ForwardVolume), reverse: num(r.V4ReverseVolume),
-    flow: noread || fl == null ? null : fl / 1000, battery: noread || bat == null ? null : bat / 1000,
+    total: num(r.V4TotalVolume), flow: fl == null ? null : fl / 1000, battery: bat ? bat / 1000 : null,
     dccbat: dv == null ? null : dv > 100 ? dv / 1000 : null, dccpct: dv != null && dv <= 100 ? dv : null,
     rssi: csqToDbm(num(M.RSSI)), temp: num(r.DccTemp), event: num(r.V4Event),
-    online: M.ONLINE === undefined ? null : !!M.ONLINE, dcc: r.DccUID || null,
-    _noread: noread ? 1 : null, src: 's'
-  })];
+    online: M.ONLINE === undefined ? null : !!M.ONLINE, dcc: r.DccUID || null
+  });
 }
 
 // data → 1 record per Values row (15-min)
 function fromData(topic, j) {
   if (!j || !Array.isArray(j.Values)) return [];
   const id = String(j.V4MID || idFrom(topic) || j.DccUID);
-  const dv = num(j.DccVbat), rssi = csqToDbm(num(j.DccRssi));
+  const dv = num(j.DccVbat);
   const out = [];
   for (const row of j.Values) {
     const f = String(row).split(',').map((s) => s.trim());
@@ -70,13 +67,14 @@ function fromData(topic, j) {
       meterId: id, ts, total, forward: num(f[7]), reverse: num(f[8]),
       flow: noread || flow == null ? null : flow / 1000, battery: noread || vbat == null ? null : vbat / 1000,
       code: num(f[6]), dccpct: dv != null && dv <= 100 ? dv : null, dccbat: dv != null && dv > 100 ? dv / 1000 : null,
-      rssi, dcc: j.DccUID || null, _noread: noread ? 1 : null, src: 'd'
+      dcc: j.DccUID || null, _noread: noread ? 1 : null, src: 'd'
     }));
   }
   return out;
 }
 
-export function normalize(topic, j) { return fromData(topic, j).concat(fromShadow(topic, j)); }
+export function normalize(topic, j) { return fromData(topic, j); }
+export { statusOf };
 
 // ---------- encryption (compatible with WebCrypto AES-GCM: ciphertext||tag) ----------
 export function encrypt(obj, pass) {
@@ -94,26 +92,29 @@ export function decrypt(e, pass) {
   return JSON.parse(Buffer.concat([d.update(buf.subarray(0, buf.length - 16)), d.final()]).toString('utf8'));
 }
 
+let status = {};
+function addStatus(st) { if (st && (!status[st.meterId] || st.ts >= status[st.meterId].ts)) status[st.meterId] = st; }
 function load() {
   if (KEY && fs.existsSync(ENC)) {
-    try { return decrypt(JSON.parse(fs.readFileSync(ENC, 'utf8')), KEY).records || []; }
+    try { const d = decrypt(JSON.parse(fs.readFileSync(ENC, 'utf8')), KEY); status = d.status || {}; return d.records || []; }
     catch (e) { console.log('::warning::cannot decrypt existing ' + ENC + ' (key changed?) — starting fresh: ' + e.message); }
   }
-  try { const d = JSON.parse(fs.readFileSync(PLAIN, 'utf8')); return Array.isArray(d.records) ? d.records : []; } catch (_) { return []; }
+  try { const d = JSON.parse(fs.readFileSync(PLAIN, 'utf8')); status = d.status || {}; return Array.isArray(d.records) ? d.records : []; } catch (_) { return []; }
 }
 
-export function save(records) {
+export function save(records, status = {}) {
   const seen = new Map();
   for (const r of records) {
-    const k = r.meterId + '|' + r.ts, prev = seen.get(k);
-    // ถ้าเวลาเดียวกัน ใช้ค่าจาก /data (ทุก 15 นาที) แต่เติมสัญญาณ/อุณหภูมิจาก shadow
-    seen.set(k, prev ? (r.src === 'd' ? { ...prev, ...r } : { ...r, ...prev }) : r);
+    if (r.src === 's') continue; // แถวจาก shadow เวอร์ชันเก่า: ไม่ใช้แล้ว (ใช้ /data อย่างเดียว)
+    const k = r.meterId + '|' + r.ts;
+    if (r.src === 'd') delete r.rssi; // DccRssi ใน /data เป็นค่าคงที่ ไม่ใช้
+    seen.set(k, r);
   }
   const cut = Date.now() / 1000 - KEEP_DAYS * 86400;
   const all = [...seen.values()].filter((r) => r.ts >= cut).sort((a, b) => a.ts - b.ts);
   const meters = {};
   for (const r of all) meters[r.meterId] = { last: r.ts, dcc: r.dcc || (meters[r.meterId] || {}).dcc };
-  const body = { updated: new Date().toISOString(), source: 'drago/dcc/+/{shadow/update,data}', keepDays: KEEP_DAYS, meters, records: all };
+  const body = { updated: new Date().toISOString(), source: 'drago/dcc/+/data (+ shadow เป็นสถานะ)', keepDays: KEEP_DAYS, meters, status, records: all };
   fs.mkdirSync(DIR, { recursive: true });
   if (KEY) {
     fs.writeFileSync(ENC, JSON.stringify(encrypt(body, KEY)) + '\n');
@@ -142,8 +143,10 @@ async function main() {
   const before = records.length;
   const imp = process.argv.indexOf('--import');
   if (imp > 0) {
-    const add = blocks(fs.readFileSync(process.argv[imp + 1], 'utf8')).flatMap(([t, j]) => normalize(t, j));
-    const n = save(records.concat(add));
+    const bl = blocks(fs.readFileSync(process.argv[imp + 1], 'utf8'));
+    bl.forEach(([t, j]) => addStatus(statusOf(t, j)));
+    const add = bl.flatMap(([t, j]) => normalize(t, j));
+    const n = save(records.concat(add), status);
     console.log(`imported ${add.length} → ${n} records (${KEY ? 'encrypted ' + ENC : PLAIN})`);
     return;
   }
@@ -154,7 +157,7 @@ async function main() {
   const url = process.env.DRAGO_MQTT_URL || 'mqtt://mqtt-broker.dragodssplus.com:1883';
   const topics = (process.env.WATER_TOPICS || 'drago/dcc/+/shadow/update,drago/dcc/+/data').split(',').map((s) => s.trim()).filter(Boolean);
   const listenMs = Number(process.env.LISTEN_MIN || 55) * 60e3;
-  let got = 0, msgs = 0, connected = false, lastErr = '', subOk = null;
+  let got = 0, msgs = 0, stOnly = 0, connected = false, lastErr = '', subOk = null;
   const c = mqtt.connect(url, {
     username: process.env.DRAGO_MQTT_USER || 'drago', password: pass,
     clientId: 'coredash-water-collect-' + Math.random().toString(16).slice(2, 8),
@@ -171,18 +174,20 @@ async function main() {
   c.on('error', (e) => { lastErr = e.message; console.error('::warning::mqtt error: ' + e.message); });
   c.on('message', (tp, pl) => {
     let j; try { j = JSON.parse(pl.toString()); } catch (_) { return; }
+    const st = statusOf(tp, j);
+    if (st) { addStatus(st); stOnly++; save(records, status); return; }
     const rs = normalize(tp, j); if (!rs.length) return;
     msgs++; got += rs.length; records.push(...rs);
     console.log(tp, '→', rs.length, 'rows', rs.map((r) => new Date(r.ts * 1000).toISOString().slice(5, 16) + ' ' + (r.total ?? '-')).join(' | '));
-    save(records);
+    save(records, status);
   });
   const finish = () => {
     c.end(true);
     // มีข้อมูลใหม่ หรือเพิ่งตั้ง WATER_DATA_KEY (ต้องเข้ารหัสไฟล์เดิม) จึงเขียนไฟล์
-    const n = got || (KEY && fs.existsSync(PLAIN)) ? save(records) : records.length;
+    const n = got || stOnly || (KEY && fs.existsSync(PLAIN)) ? save(records, status) : records.length;
     if (!connected) console.log(`::error::could not connect to ${url}: ${lastErr || 'no CONNACK'}`);
     else if (!got) console.log(`::notice::connected (subscribe ${subOk === false ? 'REFUSED' : 'ok'}) but no meter messages in ${listenMs / 60e3} min`);
-    console.log(`received ${msgs} messages / ${got} rows, ${n} records stored (was ${before})`);
+    console.log(`received ${msgs} data messages / ${got} rows (+${stOnly} shadow status), ${n} records stored (was ${before})`);
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `added=${got}\nrecords=${n}\n`);
     process.exit(connected ? 0 : 1);
   };
