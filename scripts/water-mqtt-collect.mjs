@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execFile } from 'node:child_process';
 
 const DIR = process.env.WATER_DIR || 'water/data';
 const PLAIN = path.join(DIR, 'latest.json');
@@ -125,6 +126,28 @@ export function save(records, status = {}) {
   return all.length;
 }
 
+// ---------- เผยแพร่ทันที: ดัน latest.enc.json ไปที่ branch water-live (commit เดียว เขียนทับ ไม่สะสมประวัติ) ----------
+// หน้าเว็บอ่านจาก branch นี้ (raw.githubusercontent.com) จึงเห็นข้อมูลใหม่ภายในไม่กี่นาที ไม่ต้องรอจบรอบ 55 นาที
+let liveDirty = false, livePushing = false;
+function pushLive() {
+  const tok = process.env.GH_TOKEN, repo = process.env.GITHUB_REPOSITORY;
+  if (!tok || !repo || process.env.LIVE_PUSH === '0' || !liveDirty || livePushing || !fs.existsSync(ENC)) return Promise.resolve();
+  livePushing = true; liveDirty = false;
+  const tmp = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP || '/tmp', 'wlive-'));
+  const g = (args) => new Promise((res, rej) => execFile('git', args, { cwd: tmp, timeout: 60000 }, (e, o, er) => (e ? rej(new Error(er || e.message)) : res(o))));
+  const hdr = 'AUTHORIZATION: basic ' + Buffer.from('x-access-token:' + tok).toString('base64');
+  return (async () => {
+    fs.mkdirSync(path.join(tmp, 'water/data'), { recursive: true });
+    fs.copyFileSync(ENC, path.join(tmp, 'water/data/latest.enc.json'));
+    await g(['init', '-q', '-b', 'water-live']);
+    await g(['add', '-A']);
+    await g(['-c', 'user.name=coredash-water-bot', '-c', 'user.email=water-bot@users.noreply.github.com', 'commit', '-q', '-m', 'water-live ' + new Date().toISOString()]);
+    await g(['-c', 'http.https://github.com/.extraheader=' + hdr, 'push', '-q', '-f', `https://github.com/${repo}.git`, 'HEAD:refs/heads/water-live']);
+    console.log('live push ok');
+  })().catch((e) => { liveDirty = true; console.log('::warning::live push failed: ' + String(e.message).replace(tok, '***').slice(0, 200)); })
+    .finally(() => { livePushing = false; try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (_) {} });
+}
+
 function blocks(txt) {
   const out = []; let d = 0, st = -1, q = false, esc = false, topic = '';
   for (let i = 0; i < txt.length; i++) {
@@ -175,13 +198,15 @@ async function main() {
   c.on('message', (tp, pl) => {
     let j; try { j = JSON.parse(pl.toString()); } catch (_) { return; }
     const st = statusOf(tp, j);
-    if (st) { addStatus(st); stOnly++; save(records, status); return; }
+    if (st) { addStatus(st); stOnly++; save(records, status); liveDirty = true; return; }
     const rs = normalize(tp, j); if (!rs.length) return;
     msgs++; got += rs.length; records.push(...rs);
     console.log(tp, '→', rs.length, 'rows', rs.map((r) => new Date(r.ts * 1000).toISOString().slice(5, 16) + ' ' + (r.total ?? '-')).join(' | '));
-    save(records, status);
+    save(records, status); liveDirty = true;
   });
-  const finish = () => {
+  const liveTimer = setInterval(pushLive, 60e3);
+  const finish = async () => {
+    clearInterval(liveTimer);
     c.end(true);
     // มีข้อมูลใหม่ หรือเพิ่งตั้ง WATER_DATA_KEY (ต้องเข้ารหัสไฟล์เดิม) จึงเขียนไฟล์
     const n = got || stOnly || (KEY && fs.existsSync(PLAIN)) ? save(records, status) : records.length;
@@ -189,6 +214,7 @@ async function main() {
     else if (!got) console.log(`::notice::connected (subscribe ${subOk === false ? 'REFUSED' : 'ok'}) but no meter messages in ${listenMs / 60e3} min`);
     console.log(`received ${msgs} data messages / ${got} rows (+${stOnly} shadow status), ${n} records stored (was ${before})`);
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `added=${got}\nrecords=${n}\n`);
+    await pushLive();
     process.exit(connected ? 0 : 1);
   };
   setTimeout(finish, listenMs);
