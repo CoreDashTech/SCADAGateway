@@ -450,6 +450,7 @@ body.ptestpg .top .ctl{display:none}
 .tssw{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:99px;background:#c9c4b3;position:relative;cursor:pointer;flex:none;transition:.2s;border:0}.tssw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:.2s}.tssw:checked{background:#2f8a5b}.tssw:checked::after{left:25px}
 .tssf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 16px;background:#f3efe2;border-top:1px solid var(--line)}
 .tsdist{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;background:#eef5fb;border:1px solid #bcd3ea;border-radius:11px;padding:10px 14px;margin-bottom:16px}
+.tsit .b s.tt{background:#c27c12;margin-right:4px}
 </style>
 </head>
 <body>
@@ -2047,7 +2048,8 @@ if(!DEMO){const bb=$('dBadge');bb.style.display='block';bb.className='dbadge rea
 (()=>{const nd=$('navDemo');if(DEMO){nd.href=location.pathname;$('navDemoT').textContent=TX('ออกจาก Demo','Exit demo');$('cap-demo').textContent=TX('กลับระบบจริง','Back to live system');}else{$('navDemoT').textContent=TX('ดูตัวอย่าง Demo','View Demo');$('cap-demo').textContent=TX('5 ไซต์ · ข้อมูลจำลอง','5 sites · simulated data');}$('lockDemo').textContent='🧪 '+TX('ดูระบบตัวอย่าง (Demo — ข้อมูลจำลอง ไม่ต้องใช้รหัส)','View the sample system (Demo — simulated data, no password needed)');})();
 /* ====================== โหมดทดสอบมิเตอร์ SMCV4 (Clamp-on DCC → MQTT) ====================== */
 const TS_DEF={batMin:3.07,batMax:3.20,batLow:3.0,batCrit:2.8,lcdOff:2.55,sagMv:80,slopeWarn:6,slopeBad:20,stepMv:150,gapMin:35,noreadPct:5,rssiWarn:-100,dccWarn:20,tMin:-10,tMax:60,stuckN:8,maxFlow:6250,minSamples:8,staleMin:150,life:10,batGate:true,dropMv:50};
-const TS={id:null,rng:{k:'24h',from:'',to:''},tab:'live',lq:'',lf:'all',hq:'',hv:'all',hf:'',ht:'',rules:Object.assign({},TS_DEF,store.get('trules',{})),sess:store.get('tsess',null),hist:store.get('thist',[]),alog:store.get('talog',[]),seen:{},open:null,notif:store.get('tnotif',false),catchB:null,fd:{},endWarn:0,op:store.get('tsop','')};
+const TS={id:null,rng:{k:'24h',from:'',to:''},tab:'live',lq:'',lf:'all',hq:'',hv:'all',hf:'',ht:'',rules:Object.assign({},TS_DEF,store.get('trules',{})),ses:(()=>{let a=store.get('tsess2',null);if(!a){const o=store.get('tsess',null);a=o?[o]:[];}return Array.isArray(a)?a:[];})(),hist:store.get('thist',[]),alog:store.get('talog',[]),seen:{},open:null,notif:store.get('tnotif',false),catchB:null,fd:{},endWarn:0,op:store.get('tsop','')};
+Object.defineProperty(TS,'sess',{get(){return TS.ses.find(x=>x.id===TS.id)||null;},set(v){TS.ses=TS.ses.filter(x=>x.id!==TS.id);if(v)TS.ses.push(v);}});
 const tsR=()=>TS.rules;
 const tsAgo=t=>{if(!t)return '—';const m=Math.round((Date.now()-t)/6e4);return m<1?TX('เมื่อสักครู่','just now'):m<60?m+TX(' นาทีที่แล้ว',' min ago'):m<48*60?Math.round(m/60)+TX(' ชม.ที่แล้ว',' h ago'):Math.round(m/1440)+TX(' วันที่แล้ว',' d ago');};
 const tsDur=ms=>{const m=Math.round(ms/6e4);return m<60?m+TX(' นาที',' min'):m<2880?(m/60).toFixed(1)+TX(' ชม.',' h'):(m/1440).toFixed(1)+TX(' วัน',' d');};
@@ -2189,16 +2191,16 @@ function tsItems(){
   if(q)ids=ids.filter(i=>i.toLowerCase().includes(q)||(mname(i)||'').toLowerCase().includes(q));
   let it=ids.map(id=>{const a=S.meters[id]||[],L=a.length?a[a.length-1]:null,st=L?meterStatus(id):null,on=!!(st&&st.online),b=L&&L.battery>0?L.battery:null;
     const hl=!L?'nod':(b!=null&&b<R.batLow)?'bad':(b!=null&&(b<R.batMin||b>R.batMax+.005))?'warn':on?'ok':'off';
-    return {id,name:mname(id)||'',L,t:L?L.t:0,on,b,hl,fresh:!!L&&now-L.t<=H};});
-  TS.cnt={all:it.length,on:it.filter(x=>x.on).length,off:it.filter(x=>x.L&&!x.on).length,bat:it.filter(x=>x.hl==='bad'||x.hl==='warn').length,fresh:it.filter(x=>x.fresh).length};
-  const f=TS.lf;it=it.filter(x=>f==='all'||(f==='on'&&x.on)||(f==='off'&&x.L&&!x.on)||(f==='bat'&&(x.hl==='bad'||x.hl==='warn'))||(f==='fresh'&&x.fresh));
+    return {id,name:mname(id)||'',L,t:L?L.t:0,on,b,hl,fresh:!!L&&now-L.t<=H,ts:TS.ses.some(q=>q.id===id)};});
+  TS.cnt={all:it.length,on:it.filter(x=>x.on).length,off:it.filter(x=>x.L&&!x.on).length,bat:it.filter(x=>x.hl==='bad'||x.hl==='warn').length,fresh:it.filter(x=>x.fresh).length,ts:it.filter(x=>x.ts).length};
+  const f=TS.lf;it=it.filter(x=>f==='all'||(f==='on'&&x.on)||(f==='off'&&x.L&&!x.on)||(f==='bat'&&(x.hl==='bad'||x.hl==='warn'))||(f==='fresh'&&x.fresh)||(f==='test'&&x.ts));
   it.sort((a,b)=>b.t-a.t||a.id.localeCompare(b.id));return it;}
 function tsListFill(){
-  const it=tsItems(),c=TS.cnt,q=TS.lq.trim(),ch=[['all','📋',TX('ทั้งหมด','All'),c.all],['fresh','🆕',TX('ส่งใน 1 ชม.','Last 1 h'),c.fresh],['on','🟢',TX('ออนไลน์','Online'),c.on],['off','⚪',TX('ออฟไลน์','Offline'),c.off],['bat','🔋',TX('แบตผิดปกติ','Battery'),c.bat]];
+  const it=tsItems(),c=TS.cnt,q=TS.lq.trim(),ch=[['all','📋',TX('ทั้งหมด','All'),c.all],['test','▶',TX('กำลังทดสอบ','Testing'),c.ts],['fresh','🆕',TX('ส่งใน 1 ชม.','Last 1 h'),c.fresh],['on','🟢',TX('ออนไลน์','Online'),c.on],['off','⚪',TX('ออฟไลน์','Offline'),c.off],['bat','🔋',TX('แบตผิดปกติ','Battery'),c.bat]];
   const e1=$('tsChips');if(e1)e1.innerHTML=ch.map(x=>`<button data-lf="${x[0]}" class="${TS.lf===x[0]?'on':''}">${x[1]} ${x[2]} <em>${x[3]}</em></button>`).join('');
   const e2=$('tsLs');if(!e2)return;const MAX=80;let h='';
   if(q&&!it.some(x=>x.id===q))h+=`<button class="tsit use" data-pick="${esc(q)}"><i class="dot nod"></i><span class="b"><b>${TX('ใช้เลข','Use ID')} “${esc(q)}” ${TX('ทดสอบ','for test')}</b><em>${TX('ยังไม่มีข้อมูลของเลขนี้ — จะรอข้อมูลเข้ามา','No data for this ID yet — will wait for data')}</em></span></button>`;
-  h+=it.slice(0,MAX).map(x=>`<button class="tsit ${TS.id===x.id?'sel':''}" data-pick="${esc(x.id)}"><i class="dot ${x.hl}"></i><span class="b"><b class="mono">${esc(x.id)}</b>${x.fresh?'<s>NEW</s>':''}<em>${esc(x.name)||(x.L?'':TX('ยังไม่มีข้อมูล','no data yet'))}</em></span><span class="r"><small>${x.L?tsAgo(x.t):''}</small>${x.b!=null?`<u class="bp ${x.hl}">${x.b.toFixed(2)} V</u>`:''}</span></button>`).join('');
+  h+=it.slice(0,MAX).map(x=>`<button class="tsit ${TS.id===x.id?'sel':''}" data-pick="${esc(x.id)}"><i class="dot ${x.hl}"></i><span class="b"><b class="mono">${esc(x.id)}</b>${x.ts?'<s class="tt">▶ '+TX('ทดสอบอยู่','TESTING')+'</s>':''}${x.fresh?'<s>NEW</s>':''}<em>${esc(x.name)||(x.L?'':TX('ยังไม่มีข้อมูล','no data yet'))}</em></span><span class="r"><small>${x.L?tsAgo(x.t):''}</small>${x.b!=null?`<u class="bp ${x.hl}">${x.b.toFixed(2)} V</u>`:''}</span></button>`).join('');
   if(!it.length&&!q)h+=`<div class="tsmt" style="padding:14px">${TX('ยังไม่มีมิเตอร์ที่ส่งข้อมูลเข้ามา','No meter has reported yet')}</div>`;
   if(it.length>MAX)h+=`<div class="tsmt" style="padding:10px;text-align:center">${TX('แสดง '+MAX+' จาก '+it.length+' — พิมพ์ค้นหาเพื่อกรอง','Showing '+MAX+' of '+it.length+' — type to filter')}</div>`;
   e2.innerHTML=h;}
@@ -2277,7 +2279,7 @@ function renderTest(){
   const keep={};['tsName','tsOp','tsPur','tsNote','tsV0'].forEach(k=>{const e=$(k);if(e)keep[k]=e.value;});Object.assign(TS.fd,keep);
   const ls0=$('tsLs'),sc=ls0?ls0.scrollTop:0,y=window.scrollY;
   const A=tsCurA();let h=tsHead();
-  if(TS.sess&&TS.tab!=='live')h+=`<div class="banner" style="margin-bottom:12px">▶ ${TX('กำลังทดสอบ','Test running')}: <b>${esc(TS.sess.name||'')}</b> (${esc(TS.sess.id)}) · ${tsDur(Date.now()-TS.sess.t0)}</div>`;
+  if(TS.ses.length&&TS.tab!=='live')h+=`<div class="banner" style="margin-bottom:12px">▶ ${TX('กำลังทดสอบ','Tests running')}: ${TS.ses.map(x=>'<b>'+esc(x.id)+'</b> ('+tsDur(Date.now()-x.t0)+')').join(' · ')}</div>`;
   if(TS.tab==='live')h+=`<div class="tsgrid">${tsPickBox()}<div class="tsmain" id="tsMain">${tsMain(A)}</div></div>`;
   else if(TS.tab==='hist')h+=tsHistTab();else if(TS.tab==='alert')h+=tsAlertTab();else h+=tsRulesTab();
   $('tsBox').innerHTML=h;
@@ -2298,9 +2300,9 @@ function tsBind(A){
   on('tsGear',tsOpenSet);on('tsGoStart',()=>{const e=$('tsStep3');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});const n=$('tsName');if(n)setTimeout(()=>n.focus(),400);});
   on('tsRef',()=>{if(DEMO)renderTest();else loadCloud(false);toastTs(TX('อ่านข้อมูลใหม่แล้ว','Refreshed'));});
   on('tsPrev',()=>A&&tsPreview(tsSrcLive(A)));on('tsPdf',()=>A&&tsPrintReport(tsSrcLive(A)));on('tsXls',()=>A&&tsXlsx(tsSrcLive(A)));on('tsCsvR',()=>A&&tsCsvRaw(tsSrcLive(A)));
-  on('tsStart',()=>{const op=$('tsOp').value.trim();TS.op=op;store.set('tsop',op);const v0i=parseFloat(($('tsV0')||{}).value),a0=S.meters[TS.id]||[],lb=[...a0].reverse().find(r=>r.battery>0);TS.sess={id:TS.id,t0:Date.now(),name:$('tsName').value.trim(),op,purpose:$('tsPur').value,note:$('tsNote').value.trim(),v0:isFinite(v0i)?v0i:(lb?lb.battery:null)};store.set('tsess',TS.sess);TS.fd={};TS.endWarn=0;renderTest();});
-  on('tsCancel',()=>{TS.sess=null;store.set('tsess',null);TS.endWarn=0;renderTest();});
-  on('tsEnd',()=>{const s=TS.sess,B=tsAnalyze(s.id,s.t0,Infinity,s.v0);if(B.n<tsR().minSamples&&!TS.endWarn){TS.endWarn=1;renderTest();return;}TS.endWarn=0;const src=tsSrc(B),rec=Object.assign({},src,{id:'T'+Date.now().toString(36),name:s.name,op:s.op,purpose:s.purpose,note:s.note,t0:s.t0,t1:Date.now()});delete rec.rows;TS.hist.push(rec);store.set('thist',TS.hist);TS.sess=null;store.set('tsess',null);TS.tab='hist';TS.open=rec.id;renderTest();toastTs(TX('บันทึกผลการทดสอบแล้ว','Test result saved'));});
+  on('tsStart',()=>{const op=$('tsOp').value.trim();TS.op=op;store.set('tsop',op);const v0i=parseFloat(($('tsV0')||{}).value),a0=S.meters[TS.id]||[],lb=[...a0].reverse().find(r=>r.battery>0);TS.sess={id:TS.id,t0:Date.now(),name:$('tsName').value.trim(),op,purpose:$('tsPur').value,note:$('tsNote').value.trim(),v0:isFinite(v0i)?v0i:(lb?lb.battery:null)};store.set('tsess2',TS.ses);TS.fd={};TS.endWarn=0;renderTest();});
+  on('tsCancel',()=>{TS.sess=null;store.set('tsess2',TS.ses);TS.endWarn=0;renderTest();});
+  on('tsEnd',()=>{const s=TS.sess,B=tsAnalyze(s.id,s.t0,Infinity,s.v0);if(B.n<tsR().minSamples&&!TS.endWarn){TS.endWarn=1;renderTest();return;}TS.endWarn=0;const src=tsSrc(B),rec=Object.assign({},src,{id:'T'+Date.now().toString(36),name:s.name,op:s.op,purpose:s.purpose,note:s.note,t0:s.t0,t1:Date.now()});delete rec.rows;TS.hist.push(rec);store.set('thist',TS.hist);TS.sess=null;store.set('tsess2',TS.ses);TS.tab='hist';TS.open=rec.id;renderTest();toastTs(TX('บันทึกผลการทดสอบแล้ว','Test result saved'));});
   const hq=$('tsHq');if(hq)hq.oninput=()=>{TS.hq=hq.value;$('tsHB').innerHTML=tsHistBody();tsHBind();};
   all('[data-hv]',b=>b.onclick=()=>{TS.hv=b.dataset.hv;renderTest();});
   const hf=$('tsHf'),ht=$('tsHt');if(hf)hf.onchange=()=>{TS.hf=hf.value;renderTest();};if(ht)ht.onchange=()=>{TS.ht=ht.value;renderTest();};
@@ -2324,7 +2326,8 @@ async function tsHistXlsx(){try{const X=await loadXLSX(),wb=X.utils.book_new(),L
 function tsWatch(){
   if(TS.catchB){let best=null;for(const id in S.meters){const a=S.meters[id];if(!a.length)continue;const t=a[a.length-1].t;if(t>(TS.catchB[id]||0)&&(!best||t>best.t))best={id,t};}
     if(best){TS.id=best.id;TS.catchB=null;toastTs(TX('พบมิเตอร์ ','Found meter ')+best.id+TX(' ส่งข้อมูลเข้ามา',' reporting'));const p=$('p-test');if(p&&p.classList.contains('on'))renderTest();}}
-  const s=TS.sess;if(!s||!S.meters[s.id])return;const B=tsAnalyze(s.id,s.t0,Infinity,s.v0);let fresh=[];B.F.filter(f=>f.lv==='bad').forEach(f=>{const k=s.id+'|'+f.k+'|'+s.t0;if(!TS.seen[k]){TS.seen[k]=1;fresh.push(f);TS.alog.push({t:Date.now(),meter:s.id,lv:f.lv,ic:f.ic,th:f.th,en:f.en,val:f.val});}});
+  TS.ses.forEach(tsWatchOne);}
+function tsWatchOne(s){if(!S.meters[s.id])return;const B=tsAnalyze(s.id,s.t0,Infinity,s.v0);let fresh=[];B.F.filter(f=>f.lv==='bad').forEach(f=>{const k=s.id+'|'+f.k+'|'+s.t0;if(!TS.seen[k]){TS.seen[k]=1;fresh.push(f);TS.alog.push({t:Date.now(),meter:s.id,lv:f.lv,ic:f.ic,th:f.th,en:f.en,val:f.val});}});
   if(fresh.length){store.set('talog',TS.alog.slice(-200));if(TS.notif){tsBeep();if(window.Notification&&Notification.permission==='granted')try{new Notification('CoreDash · '+s.id,{body:fresh.map(f=>TX(f.th,f.en)).join(' · ')});}catch(e){}}const nb=$('bd-test');if(nb)nb.textContent=fresh.length;}}
 
 document.addEventListener('click',e=>{const b=e.target.closest('#dBadge');if(!b)return;const q=location.search;location.href=DEMO?('./'+q):('demo.html'+q);});
