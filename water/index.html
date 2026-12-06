@@ -2252,8 +2252,31 @@ function gsStatTxt(){return GS.err?'⚠️ '+TX('เชื่อมต่อไ�
 function gsStat(){const e=$('tsGsSt');if(e)e.textContent=gsStatTxt();}
 function gsBar(){
   if(DEMO)return `<div class="tssync"><span>🧪 ${TX('โหมด Demo — เก็บการทดสอบในเครื่องนี้เท่านั้น ไม่ส่งขึ้น Google Sheet','Demo — tests stay on this device and are not sent to Google Sheet')}</span></div>`;
-  if(!gsUrl())return `<div class="tssync warn"><span>⚠️ <b>${TX('ยังไม่ได้เชื่อม Google Sheet','Google Sheet not connected')}</b> · ${TX('การทดสอบอยู่เฉพาะเครื่องนี้ เครื่องอื่นมองไม่เห็น','tests stay on this device only')}</span><button class="btn gold" id="tsSync" type="button">☁️ ${TX('ตั้งค่าเชื่อม Google Sheet','Connect Google Sheet')}</button></div>`;
-  return `<div class="tssync ok"><span>☁️ <b>${TX('ซิงก์กับ Google Sheet','Synced with Google Sheet')}</b> · <span id="tsGsSt">${gsStatTxt()}</span> · ${TX('กำลังทดสอบ','running')} <b>${TS.ses.length}</b></span><span class="tsbtns"><button class="btn" id="tsGsNow" type="button">↻ ${TX('ซิงก์ตอนนี้','Sync now')}</button>${GS.sheet?`<a class="btn" href="${esc(GS.sheet)}" target="_blank" rel="noopener">📄 ${TX('เปิด Sheet','Open Sheet')}</a>`:''}<button class="btn gold" id="tsSync" type="button">⚙️ ${TX('ตั้งค่า','Settings')}</button></span></div>`;}
+  const adm=admOk();
+  if(!gsUrl())return `<div class="tssync warn"><span>⚠️ <b>${TX('ยังไม่ได้เชื่อม Google Sheet','Google Sheet not connected')}</b> · ${TX('การทดสอบอยู่เฉพาะเครื่องนี้ เครื่องอื่นมองไม่เห็น — ให้แอดมินเป็นผู้เชื่อม','tests stay on this device only — ask an admin to connect')}</span><button class="btn gold" id="tsSync" type="button">${adm?'⚙️':'🔒'} ${TX('แอดมิน: ตั้งค่า Google Sheet','Admin: connect Google Sheet')}</button></div>`;
+  return `<div class="tssync ok"><span>☁️ <b>${TX('ซิงก์กับ Google Sheet','Synced with Google Sheet')}</b> · <span id="tsGsSt">${gsStatTxt()}</span> · ${TX('กำลังทดสอบ','running')} <b>${TS.ses.length}</b></span><span class="tsbtns"><button class="btn" id="tsGsNow" type="button">↻ ${TX('ซิงก์ตอนนี้','Sync now')}</button>${adm&&GS.sheet?`<a class="btn" href="${esc(GS.sheet)}" target="_blank" rel="noopener">📄 ${TX('เปิด Sheet','Open Sheet')}</a>`:''}<button class="btn ${adm?'gold':''}" id="tsSync" type="button">${adm?'⚙️':'🔒'} ${TX('แอดมิน','Admin')}</button></span></div>`;}
+const ADM={s:"cdw-adm-67e3dcd318ef0e80",i:200000,h:"4a2af0af43b00e7087a1896971dbbbd24b14ee12ced0174f5153251fd444a1e7"};
+let admFail=0,admLock=0;
+const admOk=()=>{try{return +sessionStorage.getItem('cdw.adm')>Date.now();}catch(e){return false;}};
+const admGrant=()=>{try{sessionStorage.setItem('cdw.adm',String(Date.now()+20*60000));}catch(e){}};
+const admLockOut=()=>{try{sessionStorage.removeItem('cdw.adm');}catch(e){}};
+async function admCheck(pw){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(ADM.s),iterations:ADM.i,hash:'SHA-256'},k,256);
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===ADM.h;}
+function admAsk(then){let m=$('tsAdmM');if(m)m.remove();m=document.createElement('div');m.id='tsAdmM';
+  m.style.cssText='position:fixed;inset:0;background:rgba(19,35,63,.6);z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px';
+  m.innerHTML=`<div class="card" style="max-width:380px;width:100%;padding:20px"><h2 style="margin:0 0 4px">🔒 ${TX('สำหรับแอดมินเท่านั้น','Admin only')}</h2>
+  <div class="tsmt" style="margin-bottom:10px">${TX('การตั้งค่า Google Sheet ทำได้เฉพาะผู้ดูแลระบบ กรุณาใส่รหัสผ่านแอดมิน (ไม่ใช่รหัสผ่านเข้าดูข้อมูล)','Google Sheet settings are for administrators. Enter the admin password (not the data password).')}</div>
+  <input id="tsAdmP" type="password" autocomplete="off" placeholder="${TX('รหัสผ่านแอดมิน','Admin password')}" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:16px">
+  <div id="tsAdmE" class="tsmt" style="color:#b83a3a;min-height:20px;margin-top:6px"></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px"><button class="btn" id="tsAdmX" type="button">${TX('ยกเลิก','Cancel')}</button><button class="btn gold" id="tsAdmG" type="button">🔓 ${TX('ปลดล็อก','Unlock')}</button></div></div>`;
+  document.body.appendChild(m);const P=$('tsAdmP'),E=$('tsAdmE'),X=()=>m.remove();setTimeout(()=>P.focus(),50);
+  $('tsAdmX').onclick=X;m.addEventListener('click',e=>{if(e.target===m)X();});
+  const go=async()=>{const w=Math.ceil((admLock-Date.now())/1000);if(w>0){E.textContent=TX('ลองผิดหลายครั้ง รอ '+w+' วินาที','Too many attempts — wait '+w+' s');return;}
+    if(!P.value)return;E.textContent=TX('กำลังตรวจสอบ…','Checking…');let ok=false;try{ok=await admCheck(P.value);}catch(e){E.textContent=TX('ตรวจสอบไม่ได้ (ต้องเปิดผ่าน https)','Cannot verify (https required)');return;}
+    if(ok){admFail=0;admGrant();X();then&&then();}else{admFail++;P.value='';P.focus();if(admFail>=5){admLock=Date.now()+60000;admFail=0;E.textContent=TX('ผิด 5 ครั้ง ล็อก 1 นาที','5 wrong attempts — locked for 1 minute');}else E.textContent=TX('รหัสผ่านแอดมินไม่ถูกต้อง','Wrong admin password');}};
+  $('tsAdmG').onclick=go;P.addEventListener('keydown',e=>{if(e.key==='Enter')go();});}
+const gsAdmin=()=>admOk()?(admGrant(),gsOpen()):admAsk(gsOpen);
 function gsB64(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function gsUnB64(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return decodeURIComponent(escape(atob(t)));}
 async function gsCheck(){let c=null;try{c=new URLSearchParams(location.search).get('gs');}catch(e){}if(!c)return;
@@ -2262,7 +2285,7 @@ async function gsCheck(){let c=null;try{c=new URLSearchParams(location.search).g
   }catch(e){toastTs(TX('ลิงก์ไม่ถูกต้อง','Invalid link'));}
   try{history.replaceState(null,'',location.pathname+'#test');}catch(e){}
   gsTick();if($('p-test')&&$('p-test').classList.contains('on'))renderTest();}
-function gsOpen(){let m=$('tsGsM');if(m)m.remove();m=document.createElement('div');m.id='tsGsM';
+function gsOpen(){if(!admOk()){admAsk(gsOpen);return;}let m=$('tsGsM');if(m)m.remove();m=document.createElement('div');m.id='tsGsM';
   m.style.cssText='position:fixed;inset:0;background:rgba(19,35,63,.6);z-index:99999;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 10px';
   const on=!!gsUrl();
   m.innerHTML=`<div class="card" style="max-width:680px;width:100%;padding:20px"><h2 style="margin:0 0 4px">☁️ ${TX('เชื่อม Google Sheet — ที่เก็บผลทดสอบกลาง','Connect Google Sheet — shared test storage')}</h2>
@@ -2284,18 +2307,19 @@ function gsOpen(){let m=$('tsGsM');if(m)m.remove();m=document.createElement('div
   ${on?`<div class="card" style="padding:12px;margin-top:10px;background:#eef6f1"><b>📲 ${TX('เชื่อมเครื่องอื่น (มือถือ/คอมเครื่องอื่น)','Connect another device')}</b><div class="tsmt">${TX('ส่งลิงก์นี้ไปเปิดบนอีกเครื่อง (ต้องใส่รหัสผ่าน CoreDash เดียวกัน)','Send this link to open on another device (it needs the same CoreDash password)')}</div>
   <input id="gsL" readonly style="width:100%;padding:8px;border:1px solid var(--line);border-radius:9px;margin:6px 0;font:12px monospace" value="${esc(location.origin+location.pathname+'?gs='+gsB64(gsUrl())+'#test')}">
   <button class="btn" id="gsLc" type="button">📋 ${TX('คัดลอกลิงก์','Copy link')}</button> <button class="btn" id="gsLs" type="button" style="display:none">📤 ${TX('แชร์','Share')}</button></div>`:''}
-  <div style="text-align:right;margin-top:12px"><button class="btn" id="gsX" type="button">${TX('ปิด','Close')}</button></div></div>`;
-  document.body.appendChild(m);const X=()=>m.remove(),msg=(t,ok)=>{$('gsMsg').style.color=ok===false?'#b83a3a':ok?'#2f8a5b':'';$('gsMsg').textContent=t;};
-  $('gsX').onclick=X;m.addEventListener('click',e=>{if(e.target===m)X();});
+  <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px"><button class="btn" id="gsLock" type="button">🔒 ${TX('ล็อก (ออกจากโหมดแอดมิน)','Lock (leave admin mode)')}</button><button class="btn" id="gsX" type="button">${TX('ปิด','Close')}</button></div></div>`;
+  document.body.appendChild(m);const X=()=>{m.remove();const e=$('tsBox');if(e&&$('p-test')&&$('p-test').classList.contains('on'))renderTest();},msg=(t,ok)=>{$('gsMsg').style.color=ok===false?'#b83a3a':ok?'#2f8a5b':'';$('gsMsg').textContent=t;};
+  $('gsX').onclick=X;m.addEventListener('click',e=>{if(e.target===m)X();});$('gsLock').onclick=()=>{admLockOut();X();toastTs(TX('ล็อกโหมดแอดมินแล้ว','Admin mode locked'));};
+  const gate=()=>{if(!admOk()){X();admAsk(gsOpen);return false;}return true;};
   const cp=async t=>{try{await navigator.clipboard.writeText(t);}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}};
-  $('gsCopy').onclick=async()=>{if(!KEYSTORE.get()){msg(TX('ต้องเข้าสู่ระบบด้วยรหัสผ่านข้อมูลจริงก่อน (หน้าข้อมูลจริง ไม่ใช่ Demo)','Sign in with your real-data password first (not Demo)'),false);return;}await cp(GSCODE.replace('__TOKEN__',await gsTok()));msg(TX('คัดลอกโค้ดแล้ว — ไปวางใน Apps Script','Code copied — paste it into Apps Script'),true);};
+  $('gsCopy').onclick=async()=>{if(!gate())return;if(!KEYSTORE.get()){msg(TX('ต้องเข้าสู่ระบบด้วยรหัสผ่านข้อมูลจริงก่อน (หน้าข้อมูลจริง ไม่ใช่ Demo)','Sign in with your real-data password first (not Demo)'),false);return;}await cp(GSCODE.replace('__TOKEN__',await gsTok()));msg(TX('คัดลอกโค้ดแล้ว — ไปวางใน Apps Script','Code copied — paste it into Apps Script'),true);};
   const chk=u=>/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/.test(u);
   $('gsTest').onclick=async()=>{const u=$('gsU').value.trim();if(!chk(u)){msg(TX('URL ต้องขึ้นต้น https://script.google.com/macros/s/…/exec','URL must look like https://script.google.com/macros/s/…/exec'),false);return;}
     msg(TX('กำลังทดสอบ…','Testing…'));try{await gsApi('ping',{},u);msg(TX('✓ เชื่อมต่อสำเร็จ','✓ Connected'),true);}catch(e){msg(TX('เชื่อมต่อไม่ได้: ','Failed: ')+(e.message||e)+TX(' (ตรวจว่า Deploy เป็นเว็บแอป “ทุกคน” และใช้รหัสผ่านเดียวกับตอนคัดลอกโค้ด)',' (check the deployment is Web app / Anyone, and the code was copied with this password)'),false);}};
-  $('gsSave').onclick=async()=>{const u=$('gsU').value.trim();if(!chk(u)){msg(TX('URL ไม่ถูกต้อง','Invalid URL'),false);return;}if(!KEYSTORE.get()){msg(TX('ต้องเข้าสู่ระบบด้วยรหัสผ่านข้อมูลจริงก่อน','Sign in with the real-data password first'),false);return;}
+  $('gsSave').onclick=async()=>{if(!gate())return;const u=$('gsU').value.trim();if(!chk(u)){msg(TX('URL ไม่ถูกต้อง','Invalid URL'),false);return;}if(!KEYSTORE.get()){msg(TX('ต้องเข้าสู่ระบบด้วยรหัสผ่านข้อมูลจริงก่อน','Sign in with the real-data password first'),false);return;}
     msg(TX('กำลังเชื่อมและรวมข้อมูล…','Connecting and merging…'));try{await gsApi('ping',{},u);store.set('gsurl',u);await gsConnect();X();renderTest();toastTs(TX('เชื่อม Google Sheet แล้ว','Google Sheet connected'));}catch(e){msg(TX('ไม่สำเร็จ: ','Failed: ')+(e.message||e),false);}};
-  const off=$('gsOff');if(off)off.onclick=()=>{if(confirm(TX('ยกเลิกการเชื่อม? ข้อมูลใน Sheet ยังอยู่ แต่เครื่องนี้จะกลับไปเก็บในเครื่องเดียว','Disconnect? Sheet data stays; this device goes back to local-only.'))){store.set('gsurl','');store.set('gsrv',0);store.set('gsq',[]);X();renderTest();}};
-  const lc=$('gsLc');if(lc){lc.onclick=async()=>{await cp($('gsL').value);toastTs(TX('คัดลอกลิงก์แล้ว','Link copied'));};if(navigator.share){const b=$('gsLs');b.style.display='';b.onclick=()=>navigator.share({title:'CoreDash Water',text:TX('เชื่อมเครื่องกับ Google Sheet ผลทดสอบ','Connect to the tests Google Sheet'),url:$('gsL').value}).catch(()=>{});}}}
+  const off=$('gsOff');if(off)off.onclick=()=>{if(!gate())return;if(confirm(TX('ยกเลิกการเชื่อม? ข้อมูลใน Sheet ยังอยู่ แต่เครื่องนี้จะกลับไปเก็บในเครื่องเดียว','Disconnect? Sheet data stays; this device goes back to local-only.'))){store.set('gsurl','');store.set('gsrv',0);store.set('gsq',[]);X();renderTest();}};
+  const lc=$('gsLc');if(lc){lc.onclick=async()=>{if(!gate())return;await cp($('gsL').value);toastTs(TX('คัดลอกลิงก์แล้ว','Link copied'));};if(navigator.share){const b=$('gsLs');b.style.display='';b.onclick=()=>navigator.share({title:'CoreDash Water',text:TX('เชื่อมเครื่องกับ Google Sheet ผลทดสอบ','Connect to the tests Google Sheet'),url:$('gsL').value}).catch(()=>{});}}}
 window.addEventListener('load',()=>{setTimeout(gsCheck,700);setTimeout(gsTick,1800);setInterval(gsTick,20000);});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)gsTick();});
 
@@ -2420,7 +2444,7 @@ function tsBind(A){
   all('[data-rg]',b=>b.onclick=()=>{TS.rng.k=b.dataset.rg;if(TS.rng.k==='custom'&&!TS.rng.from)TS.rng.from=tsIso(Date.now()-24*H);renderTest();});
   const fr=$('tsFrom'),to=$('tsTo');if(fr)fr.onchange=()=>{TS.rng.from=fr.value;renderTest();};if(to)to.onchange=()=>{TS.rng.to=to.value;renderTest();};
   all('[data-qd]',b=>b.onclick=()=>{const d=new Date();d.setHours(0,0,0,0);const k=b.dataset.qd;if(k==='today'){TS.rng.from=tsIso(d);TS.rng.to='';}else if(k==='yday'){TS.rng.to=tsIso(d);TS.rng.from=tsIso(d.getTime()-D);}else if(TS.sess){TS.rng.from=tsIso(TS.sess.t0);TS.rng.to='';}renderTest();});
-  on('tsGear',tsOpenSet);on('tsSync',gsOpen);on('tsGsNow',()=>{gsPull(true).then(()=>{renderTest();toastTs(TX('ซิงก์แล้ว','Synced'));});});on('tsGoStart',()=>{const e=$('tsStep3');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});const n=$('tsName');if(n)setTimeout(()=>n.focus(),400);});
+  on('tsGear',tsOpenSet);on('tsSync',gsAdmin);on('tsGsNow',()=>{gsPull(true).then(()=>{renderTest();toastTs(TX('ซิงก์แล้ว','Synced'));});});on('tsGoStart',()=>{const e=$('tsStep3');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});const n=$('tsName');if(n)setTimeout(()=>n.focus(),400);});
   on('tsRef',()=>{if(DEMO)renderTest();else loadCloud(false);toastTs(TX('อ่านข้อมูลใหม่แล้ว','Refreshed'));});
   on('tsPrev',()=>A&&tsPreview(tsSrcLive(A)));on('tsPdf',()=>A&&tsPrintReport(tsSrcLive(A)));on('tsXls',()=>A&&tsXlsx(tsSrcLive(A)));on('tsCsvR',()=>A&&tsCsvRaw(tsSrcLive(A)));
   on('tsStart',()=>{const op=$('tsOp').value.trim();TS.op=op;store.set('tsop',op);const v0i=parseFloat(($('tsV0')||{}).value),a0=S.meters[TS.id]||[],lb=[...a0].reverse().find(r=>r.battery>0);TS.sess={id:TS.id,t0:Date.now(),name:$('tsName').value.trim(),op,purpose:$('tsPur').value,note:$('tsNote').value.trim(),v0:isFinite(v0i)?v0i:(lb?lb.battery:null)};store.set('tsess2',TS.ses);gsPush('start',{ses:TS.sess});TS.fd={};TS.endWarn=0;renderTest();});
