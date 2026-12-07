@@ -2154,9 +2154,52 @@ const SITES=[
  {id:'ac',n:['แจ้งเตือนไฟดับ (สำรอง)','Power-fail alarm (backup)'],hw:'SIM7080G NB-IoT + แบตสำรอง',net:'nb',to:'tower',pw:'bat',ev:3600,price:1600,p:[-20,1.8,7.8],f:[['ac',['ไฟฟ้าปกติ','Mains OK'],'',1,0,0,'b'],['bat',['แบตเตอรี่','Battery'],'V',4.05,.005,2]],
   tip:['ไฟดับทำให้ลมหมดทั้งโรงงาน ส่งแจ้งเตือนตรงผ่าน NB-IoT ไม่พึ่งเราเตอร์','A power cut drains the whole plant’s air — alert directly over NB-IoT, independent of the router']}],
  use:[['เห็นความดันถัง ท่อหลัก และเครื่องจักรสำคัญในจอเดียว','Tank, header and key machine pressures on one screen'],['ตรวจจับลมรั่วจากการกินไฟตอนหยุดงาน ประหยัดค่าไฟ','Spot leaks from off-shift power and cut the bill'],['แจ้งเตือนความดันผิดปกติของหม้อไอน้ำและเครื่องอัดไฮดรอลิก','Alerts for abnormal boiler and hydraulic-press pressure']]}
+,
+{k:'vax',ic:'💉',n:['ห้องเย็นวัคซีน + ไฟสำรอง','Vaccine cold room + backup power'],sub:['2–8 °C · ตู้แช่ −80 °C · UPS · เครื่องปั่นไฟ','2–8 °C · −80 °C freezers · UPS · generator'],
+ story:['คลังยาและวัคซีนของโรงพยาบาลเก็บวัคซีนที่ต้องคุมอุณหภูมิ 2–8 °C ตลอด 24 ชั่วโมง ถ้าไฟดับเพียงไม่กี่ชั่วโมงในคืนวันหยุด วัคซีนมูลค่าหลายแสนบาทอาจใช้ไม่ได้ ระบบนี้เฝ้าอุณหภูมิ ไฟเมน UPS และเครื่องปั่นไฟพร้อมกัน ส่งเตือนทันทีเมื่อไฟดับ ไม่ต้องรอใครเดินมาเจอ และมีบันทึกอุณหภูมิย้อนหลังให้ตรวจ','A hospital pharmacy stores vaccines that must stay at 2–8 °C around the clock. A few hours of power loss on a holiday night can ruin stock worth hundreds of thousands. This setup watches temperature, mains, UPS and generator together, alerts the moment power drops, and keeps a temperature record for audits'],
+ scene:'vax',hubs:[{id:'router',n:['เราเตอร์อุตสาหกรรม (ห้องไฟฟ้า)','Industrial router (power room)'],p:[7.5,3.8,5.4],kind:'router',net:'lan'},{id:'tower',n:['เสาสัญญาณมือถือ','Cell tower'],p:[28.5,0,-18],kind:'tower',net:'lte'}],
+ devs:[
+ {id:'vx',n:['ห้องวัคซีน 2–8 °C','Vaccine room 2–8 °C'],hw:'ESP32 + DS18B20 ×2 (แช่ในขวดไกลคอล) + SHT31',net:'wifi',to:'router',pw:'ac',ev:60,price:1500,p:[-18.5,1.9,0],lim:['t',2,8],f:[['t',['อุณหภูมิห้อง','Room temp'],'°C',5.0,.03,1],['h',['ความชื้น','Humidity'],'%',52,.03,0]],
+  tip:['แช่หัววัดในขวดไกลคอลเพื่อให้ค่าตอบสนองช้าเหมือนตัววัคซีน ไม่แกว่งตามลมเปิดประตู ตั้งเตือนเมื่อต่ำกว่า 2 หรือสูงกว่า 8 °C','Immerse the probe in a glycol bottle so it reacts as slowly as the vaccines and ignores door-open spikes; alert below 2 or above 8 °C']},
+ {id:'ulf',n:['ตู้แช่ −80 °C','−80 °C freezers'],hw:'ESP32 + PT100 + MAX31865',net:'wifi',to:'router',pw:'ac',ev:60,price:2900,p:[-8.5,3.7,-2],lim:['t',-90,-65],f:[['t',['อุณหภูมิในตู้','Cabinet temp'],'°C',-79.5,.01,1],['amb',['อุณหภูมิห้อง','Room temp'],'°C',24,.03,1]],
+  tip:['ตู้แช่ลึกเสียแล้วอุ่นขึ้นเร็วมาก ตั้งเตือนที่ −65 °C และดูอุณหภูมิห้องด้วย ถ้าห้องร้อนคอมเพรสเซอร์จะทำงานหนักและเสียก่อนเวลา','A failed deep freezer warms quickly: alert at −65 °C, and watch room temperature too — a hot room makes the compressor work harder and fail sooner']},
+ {id:'door',n:['ประตูห้องวัคซีน · ตู้ · ห้องไฟฟ้า','Vaccine, freezer & power-room doors'],hw:'ESP32 + สวิตช์แม่เหล็ก (reed) ×3',net:'wifi',to:'router',pw:'ac',ev:30,price:700,p:[-18.5,2.9,6.4],f:[['dA',['ประตูห้องวัคซีน','Vaccine-room door'],'',0,0,0,'b'],['dB',['ประตูห้องตู้แช่ −80','−80 °C room door'],'',0,0,0,'b'],['dC',['ประตูห้องไฟฟ้า','Power-room door'],'',0,0,0,'b']],
+  tip:['ประตูค้างนานกว่า 2 นาทีให้แจ้งเตือน และบันทึกเวลาเปิดปิดไว้เป็นหลักฐานว่าใครเข้าห้องเมื่อไร','Alert when a door stays open over 2 minutes, and log open/close times as evidence of who entered and when']},
+ {id:'mains',n:['ไฟเมน + ตู้ ATS','Mains power + ATS'],hw:'ESP32 + PZEM-004T + หน้าสัมผัสแห้ง ATS',net:'wifi',to:'router',pw:'ac',ev:15,price:1100,p:[-0.5,3.7,-4.5],lim:['v',200,245],f:[['v',['แรงดันไฟเมน','Mains voltage'],'V',231,.01,0],['hz',['ความถี่','Frequency'],'Hz',50,.002,1],['gen',['ATS ใช้เครื่องปั่นไฟ','ATS on generator'],'',0,0,0,'b']],
+  tip:['ใช้หน้าสัมผัสแห้งของ ATS บอกว่ากำลังใช้ไฟเมนหรือเครื่องปั่นไฟ ถ้าแรงดันตกหรือขึ้นสูงจะเตือนล่วงหน้าก่อนไฟดับจริง','Read the ATS dry contact to know whether mains or generator is feeding; sag or surge in voltage warns you before a full outage']},
+ {id:'ups',n:['UPS (แบตเตอรี่ · เวลาสำรอง)','UPS (battery · runtime)'],hw:'ESP32 + MAX3485 → การ์ด Modbus ของ UPS',net:'wifi',to:'router',pw:'ac',ev:15,price:2600,p:[3.5,3.5,-4.4],lim:['chg',30,101],f:[['chg',['แบตเตอรี่ UPS','UPS battery'],'%',100,.005,0],['load',['โหลด','Load'],'%',46,.05,0],['rt',['เวลาสำรองที่เหลือ','Runtime left'],'min',42,.04,0],['onb',['กำลังใช้แบตเตอรี่','On battery'],'',0,0,0,'b']],
+  tip:['อ่านค่าจากการ์ด Modbus/SNMP ของ UPS ที่มีอยู่แล้ว ไม่ต้องรื้อระบบ เตือนเมื่อแบตต่ำกว่า 30% หรือเวลาสำรองเหลือน้อยกว่าที่เครื่องปั่นไฟใช้สตาร์ท','Read the UPS’s existing Modbus/SNMP card — no rewiring; alert below 30% battery or when runtime drops under the generator start-up time']},
+ {id:'gen',n:['เครื่องปั่นไฟสำรอง','Backup generator'],hw:'ESP32 + MAX3485 → ตู้ควบคุมเครื่องปั่นไฟ + ทุ่นระดับน้ำมัน',net:'wifi',to:'router',pw:'ac',ev:30,price:3900,p:[18.5,4.5,0],lim:['fuel',25,101],f:[['fuel',['น้ำมันเชื้อเพลิง','Fuel level'],'%',78,.02,0],['vb',['แบตเตอรี่สตาร์ท','Starter battery'],'V',26.4,.01,1],['run',['เครื่องกำลังเดิน','Engine running'],'',0,0,0,'b'],['hr',['ชั่วโมงเดินเครื่อง','Run hours'],'h',412,0,1]],
+  tip:['เครื่องปั่นไฟที่สตาร์ทไม่ติดตอนไฟดับคือปัญหาที่พบบ่อยที่สุด เตือนเมื่อแบตสตาร์ทต่ำ น้ำมันต่ำกว่า 25% และบันทึกการทดสอบเดินเครื่องประจำสัปดาห์','A generator that will not start during an outage is the classic failure: alert on a weak starter battery, fuel below 25%, and log the weekly test run']},
+ {id:'van',n:['รถส่งวัคซีน','Vaccine delivery van'],hw:'ESP32 + SIM7600 (4G) + DS18B20 ×2 + GPS',net:'lte',to:'tower',pw:'dc',ev:120,price:4200,p:[-13,3.9,14.6],lim:['t',2,8],f:[['t',['อุณหภูมิตู้','Cargo temp'],'°C',4.6,.05,1],['door',['ประตูตู้เปิด','Cargo door'],'',0,0,0,'b'],['bat',['แบตรถ','Vehicle battery'],'V',12.7,.01,1]],
+  tip:['ส่งอุณหภูมิทุก 2 นาทีผ่าน 4G พร้อมพิกัด ให้ปลายทางรับของพร้อมรายงานอุณหภูมิตลอดทาง','Temperature every 2 min over 4G with location, so the receiving clinic gets a full cold-chain report']},
+ {id:'ac',n:['แจ้งเตือนไฟดับ (สำรอง)','Power-fail alarm (backup)'],hw:'SIM7080G NB-IoT + แบตสำรอง',net:'nb',to:'tower',pw:'bat',ev:3600,price:1600,p:[6.5,1.9,4.6],f:[['ac',['ไฟฟ้าปกติ','Mains OK'],'',1,0,0,'b'],['bat',['แบตเตอรี่','Battery'],'V',4.05,.005,2]],
+  tip:['ส่งแจ้งเตือนทางมือถือตรงผ่าน NB-IoT ไม่พึ่งเราเตอร์หรือไฟของอาคาร จึงยังเตือนได้แม้ระบบเครือข่ายภายในดับไปด้วย','Alerts straight over NB-IoT, independent of the router and building power, so you are warned even if the local network goes down too']}],
+ use:[['เห็นไฟเมน UPS และเครื่องปั่นไฟพร้อมอุณหภูมิวัคซีนในจอเดียว','Mains, UPS, generator and vaccine temperature on one screen'],['ได้รับแจ้งเตือนทันทีเมื่อไฟดับหรืออุณหภูมิหลุดช่วง 2–8 °C ตอนไม่มีใครอยู่','Instant alert on power loss or a 2–8 °C breach when nobody is on site'],['มีบันทึกอุณหภูมิย้อนหลังและบันทึกการทดสอบเครื่องปั่นไฟ ไว้ตรวจสอบตามมาตรฐาน','Temperature history and generator test logs for audits']]},
+{k:'ice',ic:'🧊',n:['โรงน้ำแข็ง (แอมโมเนีย)','Ice plant (ammonia)'],sub:['ถังน้ำเกลือ −10 °C · ปั้นจั่น · NH₃','Brine tank −10 °C · crane · NH₃'],
+ story:['โรงน้ำแข็งทำก้อนน้ำแข็งด้วยระบบทำความเย็นแอมโมเนีย ต้องเฝ้าอุณหภูมิน้ำเกลือ ความดันระบบ และที่สำคัญคือแอมโมเนียรั่ว ซึ่งเป็นอันตรายต่อคนงาน ระบบนี้เตือนทันทีเมื่อค่า NH₃ สูงและสั่งเปิดพัดลมดูดอากาศ พร้อมดูแนวโน้มการกินไฟของคอมเพรสเซอร์เพื่อวางแผนซ่อม','An ice plant freezes blocks with an ammonia refrigeration system. Brine temperature, system pressures and — above all — ammonia leaks must be watched, since NH₃ endangers workers. This setup alerts the moment NH₃ rises, turns on the exhaust fan, and tracks compressor power to plan maintenance'],
+ scene:'ice',hubs:[{id:'router',n:['เราเตอร์อุตสาหกรรม (ห้องควบคุม)','Industrial router (control room)'],p:[-23,4.6,-8.4],kind:'router',net:'lan'},{id:'tower',n:['เสาสัญญาณมือถือ','Cell tower'],p:[31.5,0,-22],kind:'tower',net:'lte'}],
+ devs:[
+ {id:'brine',n:['ถังน้ำเกลือ','Brine tank'],hw:'ESP32 + PT100 + MAX31865 + ทุ่นระดับ',net:'wifi',to:'router',pw:'ac',ev:60,price:2800,p:[-5.5,4.7,0],lim:['t',-14,-7],f:[['t',['อุณหภูมิน้ำเกลือ','Brine temp'],'°C',-10,.02,1],['lvl',['ระดับน้ำเกลือ','Brine level'],'%',92,.02,0]],
+  tip:['อุณหภูมิน้ำเกลือบอกว่าระบบทำความเย็นพอหรือไม่ น้ำเกลืออุ่นขึ้นแปลว่าทำน้ำแข็งช้าและกินไฟมากขึ้น ใช้หัววัดชนิดทนเกลือ','Brine temperature shows whether refrigeration keeps up — warmer brine means slower freezing and higher power use; use a salt-resistant probe']},
+ {id:'nh3',n:['ตรวจแอมโมเนียรั่ว','Ammonia leak detector'],hw:'ESP32 + เซนเซอร์ NH₃ 0–300 ppm + รีเลย์พัดลม',net:'wifi',to:'router',pw:'ac',ev:15,price:7200,p:[-18.8,4.2,-9],lim:['ppm',0,25],f:[['ppm',['ก๊าซแอมโมเนีย','Ammonia gas'],'ppm',4,.3,0],['fan',['พัดลมดูดอากาศทำงาน','Exhaust fan on'],'',0,0,0,'b']],
+  tip:['ติดเซนเซอร์สูงจากพื้น 0.3 ม. ในห้องเครื่อง ตั้งเตือนที่ 25 ppm แล้วสั่งพัดลมดูดอากาศทันที ใช้เซนเซอร์ที่รับรองสำหรับ NH₃ และสอบเทียบตามกำหนด','Mount the sensor in the engine room per its datasheet, alert at 25 ppm and start the exhaust fan at once; use a certified NH₃ sensor and calibrate on schedule']},
+ {id:'comp',n:['ความดันระบบแอมโมเนีย สูง/ต่ำ','Ammonia HP / LP pressure'],hw:'ESP32 + MAX3485 + ทรานสดิวเซอร์ 4–20 mA ×2',net:'wifi',to:'router',pw:'ac',ev:30,price:5600,p:[-11.5,3.9,-11.4],lim:['hp',8,16],f:[['hp',['ความดันด้านสูง','High side'],'bar',12.4,.02,1],['lp',['ความดันด้านต่ำ','Low side'],'bar',1.9,.04,2]],
+  tip:['ความดันด้านสูงพุ่งแปลว่าคอนเดนเซอร์สกปรกหรือน้ำระบายความร้อนไม่พอ ความดันด้านต่ำตกแปลว่าสารทำความเย็นเหลือน้อย ให้ช่างทำความเย็นเป็นผู้ติดตั้งและตั้งค่า','High-side pressure rising means a dirty condenser or too little cooling water; low-side falling means low refrigerant. Have a refrigeration technician fit and set the limits']},
+ {id:'pw',n:['มิเตอร์ไฟโรงน้ำแข็ง','Plant power meter'],hw:'ESP32 + PZEM-004T 3 เฟส + CT 200 A',net:'wifi',to:'router',pw:'ac',ev:30,price:2600,p:[-22,3.1,-12.6],f:[['kw',['กำลังไฟรวม','Total power'],'kW',74,.08,1],['a',['กระแสรวม','Total current'],'A',125,.07,0],['e',['พลังงานสะสม','Energy'],'kWh',612400,0,1]],
+  tip:['หน่วยไฟต่อก้อนน้ำแข็งคือตัวชี้วัดสำคัญของโรงน้ำแข็ง ถ้าค่าสูงขึ้นเรื่อย ๆ แปลว่าระบบเริ่มเสื่อมหรือสกปรก','Energy per ice block is the key metric; if it keeps creeping up, the system is fouling or wearing']},
+ {id:'cond',n:['คอนเดนเซอร์ · น้ำระบายความร้อน','Condenser · cooling water'],hw:'ESP32 + DS18B20 (กันน้ำ) + PZEM-004T',net:'wifi',to:'router',pw:'ac',ev:30,price:1800,p:[8.5,6.1,-10.8],lim:['wt',15,35],f:[['wt',['อุณหภูมิน้ำระบายความร้อน','Cooling-water temp'],'°C',28.5,.02,1],['pump',['ปั๊มน้ำทำงาน','Water pump running'],'',1,0,0,'b']],
+  tip:['น้ำระบายความร้อนที่ร้อนกว่าปกติทำให้คอมเพรสเซอร์กินไฟมากขึ้น ดูควบคู่กับความดันด้านสูงเพื่อรู้ว่าต้องล้างคอนเดนเซอร์เมื่อไร','Hotter cooling water makes the compressors burn more power; read it with high-side pressure to know when to clean the condenser']},
+ {id:'crane',n:['ปั้นจั่นยกก้อนน้ำแข็ง','Ice-block crane'],hw:'ESP32 + PZEM-004T + CT 50 A + สวิตช์ลิมิต',net:'wifi',to:'router',pw:'ac',ev:30,price:1900,p:[-3.5,7.4,0],lim:['a',0,40],f:[['a',['กระแสมอเตอร์ยก','Hoist motor current'],'A',22,.12,1],['cyc',['รอบยกต่อชั่วโมง','Lifts per hour'],'',18,.05,0]],
+  tip:['กระแสมอเตอร์ยกสูงผิดปกติแปลว่าโซ่หรือลวดสลิงฝืด หรือก้อนน้ำแข็งติดแม่พิมพ์ ใช้วางแผนซ่อมก่อนปั้นจั่นหยุดกลางงาน','Unusually high hoist current points to a binding chain or rope, or a block stuck in its can — fix it before the crane stops mid-shift']},
+ {id:'store',n:['ห้องเก็บน้ำแข็ง','Ice store'],hw:'ESP32 + SHT31 + DS18B20',net:'wifi',to:'router',pw:'ac',ev:60,price:1200,p:[11.5,5.6,-2],lim:['t',-12,0],f:[['t',['อุณหภูมิห้อง','Room temp'],'°C',-5.5,.03,1],['h',['ความชื้น','Humidity'],'%',82,.03,0]],
+  tip:['ห้องเก็บน้ำแข็งอุ่นกว่า 0 °C แปลว่าก้อนเริ่มละลายและเสียของ ตั้งเตือนเมื่อสูงกว่า 0 °C นานเกิน 20 นาที','If the store climbs above 0 °C the blocks start melting; alert above 0 °C for more than 20 minutes']},
+ {id:'ac',n:['แจ้งเตือนไฟดับ (สำรอง)','Power-fail alarm (backup)'],hw:'SIM7080G NB-IoT + แบตสำรอง',net:'nb',to:'tower',pw:'bat',ev:3600,price:1600,p:[-24,1.9,5.5],f:[['ac',['ไฟฟ้าปกติ','Mains OK'],'',1,0,0,'b'],['bat',['แบตเตอรี่','Battery'],'V',4.05,.005,2]],
+  tip:['ไฟดับทำให้ปั๊มและพัดลมดูดอากาศหยุด ส่งแจ้งเตือนตรงผ่าน NB-IoT เพื่อให้รู้ทันก่อนน้ำแข็งละลาย','A power cut stops the pumps and exhaust fans; alert directly over NB-IoT so you know before ice starts to melt']}],
+ use:[['เห็นอุณหภูมิน้ำเกลือ ความดันแอมโมเนีย และห้องเก็บน้ำแข็งในจอเดียว','Brine temperature, ammonia pressures and the ice store on one screen'],['เตือนทันทีเมื่อแอมโมเนียรั่วและสั่งพัดลมดูดอากาศ ช่วยปกป้องคนงาน','Immediate ammonia-leak alert with exhaust-fan trigger to protect workers'],['ดูหน่วยไฟต่อก้อนน้ำแข็งและสภาพคอนเดนเซอร์ เพื่อวางแผนซ่อมก่อนเสีย','Track energy per block and condenser condition to plan repairs before failure']]}
 ];
 
-const HWEN={"(Modbus RS-485 ของอินเวอร์เตอร์)": "(inverter Modbus RS-485)", "รีเลย์ 2 ช่อง (ผ่านคอนแทคเตอร์)": "2-channel relay (via contactors)", "หน้าสัมผัสแห้งจากตู้แจ้งเหตุ": "fire-panel dry contact", "มิเตอร์น้ำพัลส์ 1 L/พัลส์": "pulse water meter 1 L/pulse", "เซนเซอร์ความดัน 0–10 bar": "0–10 bar pressure sensor", "นับพัลส์มิเตอร์น้ำ ×6": "water-meter pulse inputs ×6", "สวิตช์แม่เหล็ก (reed)": "magnetic reed switch", "หัววัด DO แสง RS-485": "optical DO probe RS-485", "(อัลตราโซนิกกันน้ำ)": "(waterproof ultrasonic)", "หัววัด EC/pH RS-485": "EC/pH probes RS-485", "เซนเซอร์ NH₃ RS-485": "NH₃ sensor RS-485", "(อ่านอย่างเดียว)": "(read-only)", "โซลินอยด์ 24 VAC": "24 VAC solenoids", "(กล่องกันฝุ่น)": "(dust-proof box)", "แผงโซลาร์ 10 W": "10 W solar panel", "รีเลย์ 4 ช่อง": "4-channel relay", "แบต 18650 ×2": "2 × 18650 battery", "คอนแทคเตอร์": "contactor", "รีเลย์ 30 A": "30 A relay", "แผ่นตรวจน้ำ": "water-sense pad", "แบตสำรอง": "backup battery", "โซลาร์": "solar", "รีเลย์": "relay"};
+const HWEN={"หัววัดแก๊ส RS-485": "gas probe RS-485","(คอยล์)": "(coil)","เซนเซอร์ความดันต่าง ±100 Pa": "differential-pressure sensor ±100 Pa","เซนเซอร์ความดันต่าง 0–500 Pa": "differential-pressure sensor 0–500 Pa","(ความแม่นยำสูง)": "(high accuracy)","อินเวอร์เตอร์ Modbus RTU": "inverter Modbus RTU","เครื่องวัดอัตราไหลแบบ thermal mass": "thermal-mass flow meter","เซนเซอร์จุดน้ำค้าง": "dew-point sensor","ผลต่างอัตราไหลช่วงหยุดเครื่อง": "off-shift flow difference","อัลตราโซนิกจุดต้องสงสัย": "ultrasonic spot check","(น้ำมัน)": "(oil)","(ต่อเสริมไม่ยุ่งกับระบบนิรภัย)": "(add-on, separate from the safety system)","เทอร์โมคัปเปิล K": "K thermocouple","แช่ในขวดไกลคอล": "in glycol bottle","หน้าสัมผัสแห้ง ATS": "ATS dry contact","การ์ด Modbus ของ UPS": "UPS Modbus card","ตู้ควบคุมเครื่องปั่นไฟ": "generator controller","ทุ่นระดับน้ำมัน": "fuel level float","ทุ่นระดับ": "level float","ทรานสดิวเซอร์ 4–20 mA ×2": "4–20 mA transducers ×2","ทรานสดิวเซอร์ 4–20 mA": "4–20 mA transducer","ทรานสดิวเซอร์ 0–16 bar": "0–16 bar transducer","ทรานสดิวเซอร์ 0–250 bar": "0–250 bar transducer","เซนเซอร์ NH₃ 0–300 ppm": "NH₃ sensor 0–300 ppm","รีเลย์พัดลม": "fan relay","(กันน้ำ)": "(waterproof)","3 เฟส": "3-phase","สวิตช์ลิมิต": "limit switches","ที่รับรอง": "certified", "(Modbus RS-485 ของอินเวอร์เตอร์)": "(inverter Modbus RS-485)", "รีเลย์ 2 ช่อง (ผ่านคอนแทคเตอร์)": "2-channel relay (via contactors)", "หน้าสัมผัสแห้งจากตู้แจ้งเหตุ": "fire-panel dry contact", "มิเตอร์น้ำพัลส์ 1 L/พัลส์": "pulse water meter 1 L/pulse", "เซนเซอร์ความดัน 0–10 bar": "0–10 bar pressure sensor", "นับพัลส์มิเตอร์น้ำ ×6": "water-meter pulse inputs ×6", "สวิตช์แม่เหล็ก (reed)": "magnetic reed switch", "หัววัด DO แสง RS-485": "optical DO probe RS-485", "(อัลตราโซนิกกันน้ำ)": "(waterproof ultrasonic)", "หัววัด EC/pH RS-485": "EC/pH probes RS-485", "เซนเซอร์ NH₃ RS-485": "NH₃ sensor RS-485", "(อ่านอย่างเดียว)": "(read-only)", "โซลินอยด์ 24 VAC": "24 VAC solenoids", "(กล่องกันฝุ่น)": "(dust-proof box)", "แผงโซลาร์ 10 W": "10 W solar panel", "รีเลย์ 4 ช่อง": "4-channel relay", "แบต 18650 ×2": "2 × 18650 battery", "คอนแทคเตอร์": "contactor", "รีเลย์ 30 A": "30 A relay", "แผ่นตรวจน้ำ": "water-sense pad", "แบตสำรอง": "backup battery", "โซลาร์": "solar", "รีเลย์": "relay"};
 const hwT=h=>{if(LANG!=='en')return h;for(const k in HWEN)h=h.split(k).join(HWEN[k]);return h;};
 /* ---------- state ---------- */
 const ls=(k,d)=>{try{const v=localStorage.getItem('cdmb.iot.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
@@ -2256,7 +2299,7 @@ function mist(g,x0,x1,y0,y1,z0,z1,n,col,spd,sz){const pos=new Float32Array(n*3);
  G.anim.push((t,dt)=>{const a=geo.attributes.position.array;for(let i=0;i<n;i++){a[i*3+1]-=dt*spd;if(a[i*3+1]<y0){a[i*3+1]=y1;a[i*3]=x0+Math.random()*(x1-x0);a[i*3+2]=z0+Math.random()*(z1-z0);}}geo.attributes.position.needsUpdate=true;});return p;}
 function flow(g,pts,n,col,spd,sz){const cp=new THREE.CurvePath();const v=pts.map(p=>new THREE.Vector3(p[0],p[1],p[2]));for(let i=0;i<v.length-1;i++)cp.add(new THREE.LineCurve3(v[i],v[i+1]));const ms=[];
  for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(sz||.15,8,6),new THREE.MeshBasicMaterial({color:col}));g.add(m);ms.push(m);}
- G.anim.push(t=>{ms.forEach((m,i)=>m.position.copy(cp.getPoint(((t*spd)+i/n)%1)));});}
+ G.anim.push(t=>{ms.forEach((m,i)=>m.position.copy(cp.getPoint(((t*spd)+i/n)%1)));});return ms;}
 function pipe(g,a,b,r,col,o){const A=new THREE.Vector3(a[0],a[1],a[2]),B=new THREE.Vector3(b[0],b[1],b[2]),d=B.clone().sub(A),L=d.length();const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,12),mat(col,Object.assign({metalness:.5,roughness:.35},o||{})));
  m.position.copy(A.clone().add(B).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;g.add(m);const j=new THREE.SphereGeometry(r*1.05,10,8);for(const P of [A,B]){const s=new THREE.Mesh(j,m.material);s.position.copy(P);g.add(s);}return m;}
 function person(g,x,z,col,hood){const p=new THREE.Group();const mk=(geo,c,y)=>{const m=new THREE.Mesh(geo,mat(c));m.position.y=y;m.castShadow=true;p.add(m);return m;};
@@ -2352,10 +2395,154 @@ Object.assign(SCN,{
   lb(['ห้องคอมเพรสเซอร์ลม','Compressor room'],'#cfe8ff',-14.5,9.2,0);lb(['โรงงานผลิต · ใช้ลมอัด','Production hall · air tools'],'#e9edf3',6.5,8.6,0);lb(['ลมรั่ว!','Air leak!'],'#ffb4a8',4,5.4,0);lb(['หม้อต้มไอน้ำ','Steam boiler'],'#ffd2a0',14,10.6,6);lb(['เครื่องอัดไฮดรอลิก','Hydraulic press'],'#d6f3e2',16,7.6,-4);
   tree(g,-26,11,1.1);tree(g,26,-12,1.2);tree(g,27,12,1);}
 });
+Object.assign(SCN,{
+ vax(g){const g0=g;g=new THREE.Group();g0.add(g);g.position.set(-3.5,0,0);
+  const CX=-15,UX=-5,EX=6.5;
+  box(g,70,.1,44,'#dfe3e8',2,-.1,0);box(g,70,.04,8,'#9aa1ab',2,0,14);for(let x=-30;x<34;x+=5)box(g,2.4,.05,.22,'#f1f3f6',x,.04,14);
+  box(g,34,.3,13,'#cfd5dc',-4.2,0,0);
+  /* vaccine cold room 2-8 C */
+  glass(g,12,6.2,12,'#bfeee4',CX,.3,0,.26,'#4fc4b0');edges(g,12,6.2,12,CX,.3,0,'#5bb8ee',.9);box(g,11.6,.04,11.6,'#d6f1ec',CX,.3,0);
+  const vc=['#f4f8fb','#e6f1fa','#fbeedd','#e9f5ee'];
+  for(const z of [-3.6,-.4,2.8]){
+   for(let k=0;k<3;k++){box(g,9.6,.08,1.5,'#aab4c2',CX,.55+k*1.25,z);
+    for(let i=0;i<9;i++){const x=CX-4.2+i*1.05;box(g,.85,.7,1.2,vc[(i+k+Math.round(z+4))%4],x,.63+k*1.25,z);box(g,.87,.1,1.22,'#2a6fb5',x,1.33+k*1.25,z);}}
+   for(const dx of [-4.95,4.95])box(g,.1,3.9,1.5,'#7c8697',CX+dx,.3,z);}
+  for(const z of [-3,2]){box(g,3.4,.8,1.3,'#eef3f8',CX,5.0,z);box(g,3.4,.07,1.3,'#bfe8ff',CX,4.93,z,{emissive:'#7fd0ff',emissiveIntensity:.9});fanAt(g,CX-.8,4.88,z,.5,'#cfd8e3',null,11);fanAt(g,CX+.8,4.88,z,.5,'#cfd8e3',null,11);}
+  mist(g,CX-5.6,CX+5.6,.5,4.8,-5.6,5.6,80,'#e6f6ff',1.0,.19);
+  box(g,2.4,3,.2,'#fafcfe',CX,.3,6.08);box(g,2.5,.2,.26,'#1f6fb2',CX,3.2,6.08);box(g,.08,.8,.08,'#9aa3b5',CX+.9,1.2,6.22);
+  box(g,.9,.22,.06,'#d9302f',CX,2.1,6.2);box(g,.22,.9,.06,'#d9302f',CX,1.76,6.2);
+  person(g,CX,1.2,'#f7f9fb','#4fb3d9');
+  /* ultra-low freezers -80 C */
+  glass(g,6,4.5,8,'#cfe4ff',UX,.3,0,.26,'#6aa8ff');edges(g,6,4.5,8,UX,.3,0,'#7fb0ff',.9);box(g,5.6,.04,7.6,'#dde8f6',UX,.3,0);
+  for(const x of [UX-1.4,UX+1.4]){
+   box(g,1.8,2.9,1.5,'#f4f7fa',x,.3,-2);box(g,1.5,2.3,.05,'#e1e8f0',x,.5,-1.25);box(g,.08,1.2,.08,'#6b7686',x+.7,1.4,-1.2);
+   box(g,.8,.4,.05,'#0d1b2e',x,2.75,-1.24);box(g,.6,.2,.04,'#6fd8ff',x,2.85,-1.22,{emissive:'#6fd8ff',emissiveIntensity:1});box(g,1.84,.07,1.54,'#e8f4ff',x,3.2,-2);}
+  mist(g,UX-2.8,UX+2.8,.4,3.2,-3.6,3.6,34,'#cfe9ff',.5,.15);
+  person(g,UX,2.2,'#f7f9fb','#7fb0ff');
+  /* electrical room */
+  glass(g,12,4.6,12,'#e8edf3',EX,.3,0,.12,'#9fb0c8');edges(g,12,4.6,12,EX,.3,0,'#9aa8ba',.85);box(g,11.6,.04,11.6,'#e5e9ee',EX,.3,0);
+  const lamp=(x,y,z,c)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),new THREE.MeshBasicMaterial({color:c}));m.position.set(x,y,z);g.add(m);return m;};
+  box(g,2.4,3,1.2,'#5c6f8a',3,.3,-4.5);box(g,1.8,.16,.05,'#2b2f36',3,2.2,-3.88);box(g,.16,.9,.1,'#e0a43a',3,1.1,-3.9);box(g,.9,.24,.05,'#2b2f36',2.2,2.95,-3.88);box(g,.9,.24,.05,'#2b2f36',3.8,2.95,-3.88);
+  const lM=lamp(2.2,2.95,-3.84,'#37e08a'),lG=lamp(3.8,2.95,-3.84,'#6b7686');
+  box(g,2.2,2.8,1.4,'#eef2f6',7,.3,-4.4);box(g,1.1,.7,.05,'#0d1b2e',7,1.9,-3.7);box(g,.9,.12,.03,'#5fe0ff',7,2.45,-3.68,{emissive:'#5fe0ff',emissiveIntensity:1});
+  const seg=[];for(let i=0;i<5;i++){const s=box(g,.14,.3,.03,'#37e08a',6.6+i*.2,2.0,-3.67,{emissive:'#37e08a',emissiveIntensity:.8});seg.push(s);}
+  const lU=lamp(7.7,1.3,-3.68,'#37e08a');
+  for(const [x,z] of [[8.7,-5.1],[12.1,-5.1],[8.7,-3.7],[12.1,-3.7]])box(g,.1,3.0,.1,'#7c8697',x,.3,z);
+  for(let k=0;k<3;k++){box(g,3.5,.08,1.5,'#9aa3b5',10.4,.6+k*.9,-4.4);for(let i=0;i<4;i++){box(g,.75,.55,1.2,'#2b3140',9.2+i*.8,.7+k*.9,-4.4);box(g,.6,.05,1.0,'#37e08a',9.2+i*.8,1.25+k*.9,-4.4);}}
+  box(g,2.4,2.4,.8,'#8d98a8',1.9,.3,4.9);for(let i=0;i<6;i++)box(g,.18,.18,.04,i%3?'#37e08a':'#f5a524',1.2+i*.3,2.3,4.46,{emissive:i%3?'#37e08a':'#f5a524',emissiveIntensity:.6});
+  /* genset yard */
+  box(g,9.4,.2,9,'#c9ced4',22,0,0);box(g,6,.7,2.4,'#6b7686',22,.2,0);box(g,6,2.8,2.4,'#e0a43a',22,.9,0);
+  for(let j=0;j<4;j++)for(let i=0;i<6;i++)box(g,.5,.07,.05,'#a8741f',19.6+i*.8,1.5+j*.38,1.22);
+  box(g,1.4,.9,.05,'#0d1b2e',22.4,2.7,1.23);box(g,1.1,.5,.03,'#37e08a',22.4,2.82,1.25,{emissive:'#37e08a',emissiveIntensity:.8});
+  cyl(g,.2,.2,2.6,'#4b5563',20.4,3.7,0);box(g,.6,.1,.6,'#2b2f36',20.4,6.3,0);
+  fanAt(g,25.08,2.5,0,.95,'#4b5563','x',14);
+  box(g,1.4,1.0,1,'#f4f6f8',17.6,0,3.8);person(g,18.5,4.6,'#f0b429','#f0b429');
+  const puffs=[];for(let i=0;i<7;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.45,10,8),new THREE.MeshBasicMaterial({color:'#9ca3ae',transparent:true,opacity:.5,depthWrite:false}));g.add(m);puffs.push(m);}
+  /* utility pole */
+  cyl(g,.22,.28,9,'#7a5a3a',27,0,-9);box(g,3.4,.2,.2,'#6b5a3a',27,8.4,-9);for(const dx of [-1.4,0,1.4])cyl(g,.08,.08,.35,'#cfd8e3',27+dx,8.6,-9);
+  cyl(g,.7,.7,1.5,'#8d98a8',27.9,6,-8.3);
+  const lk=new THREE.Mesh(new THREE.TorusGeometry(.7,.08,8,24),new THREE.MeshBasicMaterial({color:'#ff4a3a',transparent:true,opacity:0}));lk.position.set(27,8.5,-9);lk.rotation.x=Math.PI/2;g.add(lk);
+  /* cables + power flow */
+  const cab=(pts,col,n)=>{for(let i=0;i<pts.length-1;i++)pipe(g,pts[i],pts[i+1],.07,'#2b2f36');return flow(g,pts,n,col,.09,.15);};
+  const fM=cab([[27,8.5,-9],[2.2,5.6,-9],[2.2,5.6,-4.5],[2.2,3.3,-4.5]],'#f3c96b',9);
+  const fG=cab([[22,3.7,0],[22,5.4,0],[3.8,5.4,0],[3.8,5.4,-4.5],[3.8,3.3,-4.5]],'#ff9a4a',9);
+  const fU=cab([[3,3.3,-4.5],[3,4.0,-4.5],[6.4,4.0,-4.5],[6.4,3.1,-4.5]],'#ffe9b0',4);
+  const fB=cab([[10.4,3.1,-4.0],[10.4,3.7,-4.0],[7.0,3.7,-4.0],[7.0,3.1,-4.0]],'#5fe0ff',5);
+  const fL=cab([[7.7,3.1,-4.8],[7.7,7.2,-4.8],[-15,7.2,-4.8],[-15,7.2,-3],[-15,5.85,-3]],'#c8f7ff',22);
+  const fL2=cab([[-5,7.2,-4.8],[-5,7.2,-2],[-5,3.35,-2]],'#c8f7ff',5);
+  /* delivery van */
+  box(g,5.2,2.6,2.4,'#f6f8fa',-9.5,.8,14.6);box(g,5.24,.45,2.44,'#1f6fb2',-9.5,1.6,14.6);box(g,1.8,2.0,2.4,'#1f6fb2',-5.9,.8,14.6);box(g,.06,1.0,2,'#bfe0f5',-5.0,1.7,14.6);
+  box(g,.9,.2,.05,'#d9302f',-9.5,2.55,15.84);box(g,.2,.9,.05,'#d9302f',-9.5,2.2,15.84);
+  for(const [x,z] of [[-11.5,13.4],[-11.5,15.8],[-6.4,13.4],[-6.4,15.8]])cyl(g,.5,.5,.4,'#22262d',x,.3,z).rotation.x=Math.PI/2;
+  /* labels */
+  const lb=(tx,c,x,y,z,b)=>{const s=label(t(tx),c,b);s.position.set(x,y,z);g.add(s);return s;};
+  const bN=lb(['✅ ไฟเมนปกติ · UPS ชาร์จเต็ม','✅ Mains OK · UPS full'],'#d6ffe8',EX,8.8,0,true);
+  const bB=lb(['⚠ ไฟดับ! UPS รับช่วงทันที','⚠ Power cut! UPS takes over'],'#ffb4a8',EX,8.8,0,true);
+  const bG=lb(['🔌 เครื่องปั่นไฟสตาร์ท · ตู้เย็นไม่ดับ','🔌 Generator running · fridges stay on'],'#ffe2a8',EX,8.8,0,true);
+  tree(g,-27,-3,1.1);tree(g,-28,9,1);tree(g,32,10,1.2);tree(g,31,-14,1);
+  const sv=(arr,v)=>arr.forEach(m=>m.visible=v);
+  G.anim.push(t=>{
+   const p=t%20,bridge=p>=8&&p<10.5,gen=p>=10.5&&p<16,out=bridge||gen;
+   sv(fM,!out);sv(fG,gen);sv(fU,!bridge);sv(fB,bridge);
+   bN.visible=!out;bB.visible=bridge;bG.visible=gen;
+   lM.material.color.set(out?'#ff4a3a':'#37e08a');lG.material.color.set(gen?'#37e08a':bridge?'#f5a524':'#6b7686');lU.material.color.set(bridge?'#f5a524':'#37e08a');
+   const lvl=bridge?4:5;seg.forEach((s,i)=>{const on=i<lvl;s.visible=on;});
+   lk.material.opacity=out?.9*(1-((t*1.2)%1)):0;lk.scale.setScalar(.6+((t*1.2)%1)*2);
+   const gs=gen?1:bridge?.35:(p>=16&&p<18?1-(p-16)/2:0);
+   puffs.forEach((m,i)=>{const u=((t*.4)+i/7)%1;m.position.set(20.4+u*.8,6.5+u*3.4,0);m.scale.setScalar((.4+u*1.3)*Math.max(.01,gs));m.material.opacity=.55*(1-u)*gs;});
+  });
+ },
+ ice(g){const g0=g;g=new THREE.Group();g0.add(g);g.position.set(-2.5,0,0);
+  const BX=-8;
+  box(g,72,.1,46,'#dfe3e8',2,-.1,0);box(g,72,.04,8,'#9aa1ab',2,0,15);for(let x=-30;x<34;x+=5)box(g,2.4,.05,.22,'#f1f3f6',x,.04,15);
+  box(g,44,.3,27,'#cfd5dc',-1,0,-1.5);
+  /* brine tank + ice cans */
+  box(g,23,2.0,9,'#c5ced8',BX,.3,0);
+  box(g,22.4,.08,8.4,'#68bff0',BX,2.3,0,{emissive:'#3aa7e8',emissiveIntensity:.35,transparent:true,opacity:.92});
+  edges(g,26,5.4,12,BX,.3,0,'#7fb6d9',.7);
+  for(const z of [-2.1,2.1])for(let i=0;i<12;i++){const x=BX-9.9+i*1.8;box(g,1.1,1.0,1.1,'#e3e9f0',x,2.38,z);box(g,1.14,.08,1.14,'#8d98a8',x,3.3,z);box(g,.9,.04,.9,'#f4fcff',x,3.36,z,{emissive:'#cfeeff',emissiveIntensity:.4});}
+  mist(g,BX-11,BX+11,2.6,5.2,-4.5,4.5,50,'#e6f6ff',.5,.18);
+  /* overhead crane */
+  for(const z of [-5.6,5.6])box(g,32,.3,.4,'#6b7686',-5,6.0,z);
+  for(const x of [-21,11])for(const z of [-5.6,5.6])cyl(g,.2,.2,5.7,'#8a94a3',x,.3,z);
+  const br=new THREE.Group();br.position.set(BX,6.5,0);g.add(br);
+  box(br,.6,.5,11.8,'#e0a43a',0,-.25,0);box(br,1.3,.5,1.1,'#2b2f36',0,-.75,0);
+  const rope=new THREE.Mesh(new THREE.BoxGeometry(.08,1,.08),mat('#2b2f36'));br.add(rope);
+  const blk=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.1,1.2),mat('#eaf6ff',{transparent:true,opacity:.88,emissive:'#cfeeff',emissiveIntensity:.3}));br.add(blk);
+  const hook=new THREE.Mesh(new THREE.BoxGeometry(.5,.3,.5),mat('#e0a43a'));br.add(hook);
+  /* dump station */
+  box(g,2.2,2.0,2.6,'#9aa3b5',6.5,.3,0);box(g,2.4,.15,2.8,'#6b7686',6.5,2.3,0);
+  /* ice store */
+  glass(g,12,5,10,'#e3f1fb',14,.3,0,.2,'#8fd0ff');edges(g,12,5,10,14,.3,0,'#6fb0e0',.9);box(g,11.6,.04,9.6,'#e6f1f9',14,.3,0);
+  for(let i=0;i<7;i++)for(let j=0;j<4;j++){const h=1+((i*3+j*5)%4),x=9.8+i*1.4,z=-3+j*2;for(let k=0;k<h;k++)box(g,1.25,.85,1.25,'#e8f6ff',x,.36+k*.88,z,{transparent:true,opacity:.92,emissive:'#bfe6ff',emissiveIntensity:.25});}
+  box(g,3.4,.8,1.3,'#eef3f8',14,4.3,0);box(g,3.4,.07,1.3,'#bfe8ff',14,4.23,0,{emissive:'#7fd0ff',emissiveIntensity:.9});fanAt(g,13.2,4.18,0,.5,'#cfd8e3',null,11);fanAt(g,14.8,4.18,0,.5,'#cfd8e3',null,11);
+  mist(g,8.4,19.6,.5,4.2,-4.6,4.6,70,'#e6f6ff',.9,.18);
+  box(g,2.6,3,.2,'#fafcfe',13,.3,5.08);box(g,2.7,.2,.26,'#1f6fb2',13,3.2,5.08);
+  const fk=forklift(g,14,4.3);G.anim.push(t=>{const vx=Math.cos(t*.4);fk.position.x=14+Math.sin(t*.4)*3.2;fk.rotation.y=vx>=0?0:Math.PI;});
+  /* conveyor + truck */
+  box(g,1.0,.3,7.4,'#4b5563',17.5,.55,8.8);for(const z of [5.6,8.8,11.8])for(const dx of [-.4,.4])box(g,.1,.55,.1,'#6b7686',17.5+dx,0,z);
+  const bags=[];for(let i=0;i<6;i++){bags.push(box(g,.8,.45,.8,'#eaf6ff',17.5,.85,5.6));}
+  G.anim.push(t=>bags.forEach((b,i)=>{b.position.z=5.6+(((t*.08)+i/6)%1)*7+.4;}));
+  box(g,5.4,2.6,2.4,'#f6f8fa',17.5,.8,14.6);box(g,5.44,.45,2.44,'#1f6fb2',17.5,1.6,14.6);box(g,1.8,2.0,2.4,'#1f6fb2',21.2,.8,14.6);box(g,.06,1.0,2,'#bfe0f5',22.1,1.7,14.6);
+  for(const x of [15.4,19.4,21.4])for(const z of [13.4,15.8])cyl(g,.5,.5,.4,'#22262d',x,.3,z).rotation.x=Math.PI/2;
+  /* ammonia engine room */
+  glass(g,26,4.6,6.4,'#e8edf3',-9,.3,-10.8,.1,'#9fb0c8');edges(g,26,4.6,6.4,-9,.3,-10.8,'#9aa8ba',.85);box(g,25.6,.04,6,'#e5e9ee',-9,.3,-10.8);
+  [-17,-11.5,-6].forEach(x=>{box(g,2.4,1.6,1.6,'#1f5fa8',x,.3,-11.4);box(g,2.6,1.7,1.8,'#2b6f99',x+2.6,.3,-11.4);cyl(g,.25,.25,.4,'#8a94a3',x+1.35,1.0,-11.4).rotation.z=Math.PI/2;
+   cyl(g,.7,.7,2.8,'#b9c4d0',x+.4,.3,-13.0);});
+  const ev=cyl(g,.9,.9,6.4,'#9fb6cc',-6.4,-1.9,-6.3,{metalness:.5,roughness:.3});ev.rotation.z=Math.PI/2;box(g,.4,1.2,1.6,'#6b7686',-9,.3,-6.3);box(g,.4,1.2,1.6,'#6b7686',-3.8,.3,-6.3);
+  cyl(g,1.0,1.0,3.2,'#cdd6e0',2,.3,-12.6,{metalness:.5,roughness:.3});dome(g,1.0,'#cdd6e0',2,3.5,-12.6);
+  /* condenser */
+  box(g,5,3.6,4,'#c9d6e3',11,.3,-10.8);for(let i=0;i<5;i++)box(g,5.04,.08,4.04,'#9fb0c2',11,.7+i*.6,-10.8);fanAt(g,11,4.0,-10.8,1.5,'#9aa5b3',null,14);
+  const pf=[];for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.6,10,8),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.5,depthWrite:false}));g.add(m);pf.push(m);}
+  G.anim.push(t=>pf.forEach((m,i)=>{const u=((t*.3)+i/6)%1;m.position.set(11+Math.sin(i*2)*.5*u,4.4+u*3.4,-10.8);m.scale.setScalar(.5+u*1.6);m.material.opacity=.5*(1-u);}));
+  /* piping */
+  const pp=(a,b,r,c)=>pipe(g,a,b,r,c);
+  [-14.4,-8.9,-3.4].forEach(x=>{pp([x,1.9,-11.4],[x,4.2,-11.4],.12,'#d9a62e');pp([x,4.2,-11.4],[x,4.2,-9.6],.12,'#d9a62e');});
+  pp([-14.4,4.2,-9.6],[8.5,4.2,-9.6],.16,'#d9a62e');pp([8.5,4.2,-9.6],[8.5,3.4,-10.8],.16,'#d9a62e');
+  flow(g,[[-14.4,1.9,-11.4],[-14.4,4.2,-11.4],[-14.4,4.2,-9.6],[8.5,4.2,-9.6],[8.5,3.4,-10.8]],14,'#ffd36b',.06,.15);
+  pp([8.5,.9,-12.2],[2,.9,-12.2],.12,'#5aa9e6');pp([2,.9,-12.2],[2,.9,-6.4],.12,'#5aa9e6');pp([2,.9,-6.4],[-3.2,.9,-6.4],.12,'#5aa9e6');
+  flow(g,[[8.5,.9,-12.2],[2,.9,-12.2],[2,.9,-6.4],[-3.2,.9,-6.4]],12,'#7fc4ff',.07,.14);
+  pp([-9.6,1.6,-6.3],[-9.6,1.6,-7.6],.12,'#8fd0ff');pp([-9.6,1.6,-7.6],[-17.6,1.6,-7.6],.12,'#8fd0ff');pp([-17.6,1.6,-7.6],[-17.6,1.9,-11.4],.12,'#8fd0ff');
+  flow(g,[[-9.6,1.6,-6.3],[-9.6,1.6,-7.6],[-17.6,1.6,-7.6],[-17.6,1.9,-11.4]],9,'#cfeaff',.06,.13);
+  pp([-4.3,1.6,-6.3],[-4.3,1.8,-4.4],.13,'#3b82c4');pp([-8.8,1.6,-6.3],[-8.8,1.8,-4.4],.13,'#3b82c4');
+  flow(g,[[-4.3,1.8,-4.4],[-4.3,1.6,-6.3],[-8.8,1.6,-6.3],[-8.8,1.8,-4.4]],6,'#8fd6ff',.1,.14);
+  person(g,-12.5,-8.4,'#f0b429','#f0b429');
+  const nh=new THREE.Mesh(new THREE.TorusGeometry(.5,.07,8,24),new THREE.MeshBasicMaterial({color:'#ffb21f',transparent:true,opacity:.8}));nh.position.set(-14.4,3.4,-9.6);nh.rotation.x=Math.PI/2;g.add(nh);
+  box(g,.5,.7,.3,'#2b2f36',-16.3,2.6,-9.0);const nl=new THREE.Mesh(new THREE.SphereGeometry(.1,8,6),new THREE.MeshBasicMaterial({color:'#37e08a'}));nl.position.set(-16.3,3.45,-8.82);g.add(nl);
+  fanAt(g,-21.9,3.2,-10.8,.7,'#9aa5b3','x',10);
+  G.anim.push(t=>{const k=(t*.9)%1;nh.scale.setScalar(.4+k*1.6);nh.material.opacity=.8*(1-k);
+   const ph=Math.floor(t/6)%3;nl.material.color.set('#37e08a');
+   const u=.5+.5*Math.sin(t*.35),xr=-17+u*24,e=Math.min(u,1-u),L=1.0+1.3*(1-Math.min(1,e*7));
+   br.position.x=xr-BX;rope.scale.y=L;rope.position.y=-.75-L/2;hook.position.y=-.75-L-.1;blk.position.y=-.75-L-.7;});
+  const lb=(tx,c,x,y,z,b)=>{const s=label(t(tx),c,b);s.position.set(x,y,z);g.add(s);};
+  lb(['⚗ ห้องเครื่องแอมโมเนีย (NH₃)','⚗ Ammonia engine room (NH₃)'],'#fff0c4',-9,6.8,-10.8);lb(['🚚 รถส่งน้ำแข็ง','🚚 Ice truck'],'#d7ecff',17.5,5.0,14.6);
+  tree(g,-27,8,1.1);tree(g,30,-8,1.2);tree(g,31,8,1);}
+});
+
 
 function build3d(host){const s=site();if(G.renderer){cancelAnimationFrame(G.raf);G.renderer.dispose();G.ctl&&G.ctl.dispose();}
  const W=host.clientWidth||800,H=host.clientHeight||460;const sc=new THREE.Scene();sc.background=new THREE.Color('#f3efe6');sc.fog=new THREE.Fog('#f3efe6',70,140);
- const CZ={home:[19,15,22],dorm:[24,18,27],green:[27,18,27],poultry:[27,19,29],pond:[30,22,32],chill:[30,21,32],clean:[25,18,28],air:[33,23,35]}[s.scene].map(v=>v*(W/H<1?1.7:1));const cam=new THREE.PerspectiveCamera(42,W/H,.1,400);cam.position.set(...CZ);
+ const CZ={home:[19,15,22],dorm:[24,18,27],green:[27,18,27],poultry:[27,19,29],pond:[30,22,32],chill:[30,21,32],clean:[25,18,28],air:[33,23,35],vax:[34,23,36],ice:[34,23,36]}[s.scene].map(v=>v*(W/H<1?1.7:1));const cam=new THREE.PerspectiveCamera(42,W/H,.1,400);cam.position.set(...CZ);
  const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;host.innerHTML='';host.appendChild(r.domElement);
  sc.add(new THREE.HemisphereLight('#ffffff','#b9a98a',.75));const sun=new THREE.DirectionalLight('#fff4dc',.85);sun.position.set(25,40,18);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40});sc.add(sun);
  G.anim=[];const g=new THREE.Group();sc.add(g);SCN[s.scene](g);
@@ -3003,7 +3190,7 @@ function setupLang(){$('homeLink').href=LANG==='en'?'../en.html':'../';$('homeLi
   a.onclick=e=>{e.preventDefault();if(!on)location.href='?lang='+a.dataset.l+location.hash;};});}
 
 /* ---------- nav / route ---------- */
-const TITLES=LANG==='en'?{iot:['Wireless IoT sites','Wi-Fi · 4G · NB-IoT · LoRa for homes, dorms, farms, cold stores, cleanrooms and air plants — 3D installation view and live MQTT'],factory:['Model factory','A fictional demo plant for sales presentations: live devices, mobile view and payback'],devices:['Example devices','Pick a model from the strip below (scroll left-right), adjust it, then add it to the project'],project:['Project · bus','Collect every device, validate the setup and build the Gateway config'],live:['Live test','Read real values from devices, before and after installing the Gateway'],guide:['Wiring guide','Wiring, setup, installation and troubleshooting for Modbus RTU / TCP']}:{iot:['ไซต์ IoT ไร้สาย','Wi-Fi · 4G · NB-IoT · LoRa สำหรับบ้าน หอพัก ฟาร์ม ห้องเย็น ห้องสะอาด โรงงานลมอัด · ภาพ 3D จุดติดตั้ง และ MQTT สด'],factory:['โรงงานตัวอย่าง','โรงงานจำลอง (ชื่อสมมติ) สำหรับนำเสนอลูกค้า: อุปกรณ์สด มือถือ และจุดคุ้มทุน'],devices:['อุปกรณ์ตัวอย่าง','เลือกรุ่นจากแถบด้านล่าง (เลื่อนซ้าย-ขวาได้) ปรับค่าแล้วเพิ่มเข้าโครงการ'],project:['โครงการ · สายสื่อสาร','รวมอุปกรณ์ทุกตัว ตรวจความถูกต้อง และสร้างไฟล์ตั้งค่า Gateway'],live:['ทดสอบสด','อ่านค่าจริงจากอุปกรณ์ ก่อนและหลังติดตั้ง Gateway'],guide:['คู่มือต่อพ่วง','ต่อสาย ตั้งค่า ติดตั้ง และแก้ปัญหา Modbus RTU / TCP']};
+const TITLES=LANG==='en'?{iot:['Wireless IoT sites','Wi-Fi · 4G · NB-IoT · LoRa for homes, dorms, farms, cold stores, vaccine rooms, ice plants, cleanrooms and air plants — 3D installation view and live MQTT'],factory:['Model factory','A fictional demo plant for sales presentations: live devices, mobile view and payback'],devices:['Example devices','Pick a model from the strip below (scroll left-right), adjust it, then add it to the project'],project:['Project · bus','Collect every device, validate the setup and build the Gateway config'],live:['Live test','Read real values from devices, before and after installing the Gateway'],guide:['Wiring guide','Wiring, setup, installation and troubleshooting for Modbus RTU / TCP']}:{iot:['ไซต์ IoT ไร้สาย','Wi-Fi · 4G · NB-IoT · LoRa สำหรับบ้าน หอพัก ฟาร์ม ห้องเย็น ห้องวัคซีน โรงน้ำแข็ง ห้องสะอาด โรงงานลมอัด · ภาพ 3D จุดติดตั้ง และ MQTT สด'],factory:['โรงงานตัวอย่าง','โรงงานจำลอง (ชื่อสมมติ) สำหรับนำเสนอลูกค้า: อุปกรณ์สด มือถือ และจุดคุ้มทุน'],devices:['อุปกรณ์ตัวอย่าง','เลือกรุ่นจากแถบด้านล่าง (เลื่อนซ้าย-ขวาได้) ปรับค่าแล้วเพิ่มเข้าโครงการ'],project:['โครงการ · สายสื่อสาร','รวมอุปกรณ์ทุกตัว ตรวจความถูกต้อง และสร้างไฟล์ตั้งค่า Gateway'],live:['ทดสอบสด','อ่านค่าจริงจากอุปกรณ์ ก่อนและหลังติดตั้ง Gateway'],guide:['คู่มือต่อพ่วง','ต่อสาย ตั้งค่า ติดตั้ง และแก้ปัญหา Modbus RTU / TCP']};
 function renderNav(){const P=S.proj,iss=P.length?issues().filter(i=>i[0]==='bad').length:0;
  $('cap-project').textContent=P.length?`${P.length} ${T('อุปกรณ์','devices')} · ${P.reduce((s,d)=>s+d.regs.filter(r=>r.on).length,0)} ${T('ค่า','values')}`:T('ยังไม่มีอุปกรณ์','No devices yet');
  const b=$('bd-project');b.textContent=iss?String(iss):P.length?String(P.length):'';b.className='bd'+(iss?' show red':P.length?' show':'');
