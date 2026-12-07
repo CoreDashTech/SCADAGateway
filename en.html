@@ -483,6 +483,99 @@ s.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();}
 </div>
 </section>
 
+
+
+<style id="wow-css">
+.wow{position:relative;background:radial-gradient(900px 520px at 85% 0%,rgba(47,107,255,.35),transparent 60%),radial-gradient(700px 480px at 0% 100%,rgba(34,211,238,.16),transparent 60%),#060F2E;color:#E7ECF7;overflow:hidden;font-family:'Sarabun','Space Grotesk',system-ui,sans-serif}
+.wow:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(160,185,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(160,185,255,.06) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);pointer-events:none}
+.wow-in{position:relative;max-width:1320px;margin:0 auto;padding:88px 32px 96px}
+.wow-eye{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(245,199,106,.12);border:1px solid rgba(245,199,106,.35);color:#F5C76A;font-size:14px;font-weight:600}
+.wow-eye i{width:8px;height:8px;border-radius:50%;background:#3CF08C;box-shadow:0 0 0 0 rgba(60,240,140,.7);animation:wowPing 1.8s infinite}
+@keyframes wowPing{70%{box-shadow:0 0 0 10px rgba(60,240,140,0)}100%{box-shadow:0 0 0 0 rgba(60,240,140,0)}}
+.wow h2{margin:16px 0 12px;font-family:'Space Grotesk','Sarabun',sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,52px);line-height:1.18;letter-spacing:-.01em;color:#fff;max-width:980px}
+.wow h2 em{font-style:normal;background:linear-gradient(90deg,#7FB0FF,#3CF0C8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wow-sub{font-size:18px;line-height:1.7;color:#A9B8E6;max-width:760px;margin:0 0 40px}
+.wow-grid>*{min-width:0}
+.wow-grid{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:32px;align-items:start}
+.wow-tabs{display:flex;flex-direction:column;gap:10px}
+.wow-tab{position:relative;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid rgba(160,185,255,.16);background:rgba(14,33,94,.45);color:#C9D5F5;font:inherit;cursor:pointer;overflow:hidden;transition:transform .25s,background .25s,border-color .25s}
+.wow-tab:hover{transform:translateX(4px);border-color:rgba(160,185,255,.4)}
+.wow-tab .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.08)}
+.wow-tab b{display:block;font-size:17px;color:#fff;font-weight:700;line-height:1.25}
+.wow-tab small{display:block;font-size:13.5px;color:#9FB0DD;margin-top:2px;line-height:1.35}
+.wow-tab[aria-selected="true"]{background:linear-gradient(135deg,rgba(47,107,255,.55),rgba(14,33,94,.75));border-color:rgba(127,176,255,.8);box-shadow:0 10px 30px rgba(31,95,255,.35);transform:translateX(8px)}
+.wow-tab[aria-selected="true"] .ic{background:rgba(255,255,255,.18)}
+.wow-tab .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#7FB0FF,#3CF0C8)}
+.wow-tab[aria-selected="true"] .bar{width:100%;transition:width var(--dur,7s) linear}
+.wow-tab[aria-selected="true"].paused .bar{transition:none;width:0}
+.wow-stage{position:relative;perspective:1600px}
+.wow-frame{position:relative;border-radius:18px;background:#0B1738;border:1px solid rgba(160,185,255,.25);box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;overflow:hidden;transform:rotateY(-2.5deg) rotateX(1.5deg);transition:transform .6s}
+.wow-stage:hover .wow-frame{transform:none}
+.wow-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0E1F4D;border-bottom:1px solid rgba(160,185,255,.18)}
+.wow-bar i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.wow-bar i:nth-child(2){background:#FEBC2E}.wow-bar i:nth-child(3){background:#28C840}
+.wow-url{flex:1;margin-left:10px;padding:5px 12px;border-radius:8px;background:rgba(255,255,255,.07);color:#B8C7F0;font-size:13px;font-family:'Space Grotesk',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wow-tag{padding:3px 10px;border-radius:999px;background:rgba(245,199,106,.16);color:#F5C76A;font-size:12px;font-weight:700;white-space:nowrap}
+.wow-shots{position:relative;aspect-ratio:16/9;background:#0A1230;overflow:hidden}
+.wow-shot{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .7s,transform 9s ease-out;pointer-events:none}
+.wow-shot.on{opacity:1;transform:scale(1);pointer-events:auto}
+.wow-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.wow-shot img+img{position:absolute;inset:0;animation:wowSwap 8s infinite}
+@keyframes wowSwap{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.wow-call{position:absolute;left:18px;bottom:18px;max-width:min(78%,520px);display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:14px;background:rgba(6,15,46,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(127,176,255,.5);color:#fff;font-size:15.5px;font-weight:600;line-height:1.4;box-shadow:0 12px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(14px)}
+.wow-shot.on .wow-call{animation:wowUp .6s .5s forwards}
+@keyframes wowUp{to{opacity:1;transform:none}}
+.wow-call span{font-size:22px}
+.wow-info{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-top:22px}
+.wow-pain{font-size:14px;font-weight:700;letter-spacing:.04em;color:#F5C76A;margin-bottom:8px}
+.wow-bul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wow-bul li{position:relative;padding-left:26px;font-size:16.5px;line-height:1.55;color:#DCE5FA}
+.wow-bul li:before{content:"";position:absolute;left:0;top:.5em;width:16px;height:16px;border-radius:50%;background:#16A36B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.wow-go{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:14px;background:linear-gradient(135deg,#3B7BFF,#1F5FFF);color:#fff;font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap;box-shadow:0 14px 34px rgba(31,95,255,.5);transition:transform .2s,box-shadow .2s}
+.wow-go:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(31,95,255,.65)}
+.wow-go svg{transition:transform .2s}.wow-go:hover svg{transform:translateX(4px)}
+.wow-note{margin-top:28px;font-size:14px;color:#8EA0D4}
+@media (max-width:1000px){
+ .wow-in{padding:64px 20px 72px}
+ .wow-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ .wow-tabs{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+ .wow-tab{flex:0 0 auto;grid-template-columns:34px auto;padding:10px 14px;scroll-snap-align:start}
+ .wow-tab small{display:none}.wow-tab .ic{width:34px;height:34px;font-size:18px}.wow-tab b{font-size:15px;white-space:nowrap}
+ .wow-tab:hover,.wow-tab[aria-selected="true"]{transform:none}
+ .wow-frame{transform:none}
+ .wow-info{grid-template-columns:minmax(0,1fr)}.wow-go{justify-content:center}
+ .wow-call{font-size:13.5px;left:10px;bottom:10px;padding:9px 12px}
+ .wow-url{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){.wow-shot,.wow-frame,.wow-tab{transition:none!important}.wow-shot img+img{animation:none}.wow-shot.on .wow-call{animation:none;opacity:1;transform:none}.wow-eye i{animation:none}}
+</style>
+<section id="showcase" class="wow" aria-labelledby="wow-h">
+<div class="wow-in">
+<span class="wow-eye"><i></i>Try the real thing · no sign-up</span>
+<h2 id="wow-h">Open it and <em>get it instantly</em> — see how CoreDash fits your work</h2>
+<p class="wow-sub">Every picture is a real screen of the system (simulated data). Pick the topic that matches your job and open the live demo.</p>
+<div class="wow-grid">
+<div class="wow-tabs" role="tablist" aria-label="Try the real thing · no sign-up"><button class="wow-tab" role="tab" aria-selected="true" data-url="coredashtech.com/app/#home" data-href="app/#home"><span class="ic">🏭</span><span><b>Virtual control room</b><small>See the whole plant in one picture</small></span><span class="bar"></span></button><button class="wow-tab" role="tab" aria-selected="false" data-url="coredashtech.com/app/#power" data-href="app/#power"><span class="ic">⚡</span><span><b>Plant power simulation</b><small>High bills and power-factor penalties</small></span><span class="bar"></span></button><button class="wow-tab" role="tab" aria-selected="false" data-url="coredashtech.com/app/#pq" data-href="app/#pq"><span class="ic">〰️</span><span><b>Power quality</b><small>Sags and surges with no clear cause</small></span><span class="bar"></span></button><button class="wow-tab" role="tab" aria-selected="false" data-url="coredashtech.com/modbus/#iot" data-href="modbus/?lang=en#iot"><span class="ic">🧊</span><span><b>3D IoT sites</b><small>Customers cannot picture what goes where</small></span><span class="bar"></span></button><button class="wow-tab" role="tab" aria-selected="false" data-url="coredashtech.com/water/" data-href="water/?lang=en"><span class="ic">💧</span><span><b>Water Smart Meter</b><small>Reading meters by hand, leaks go unseen</small></span><span class="bar"></span></button><button class="wow-tab" role="tab" aria-selected="false" data-url="coredashtech.com/chill/" data-href="chill/?lang=en"><span class="ic">❄️</span><span><b>Cold-room monitoring</b><small>Chilled goods spoil when nobody is there</small></span><span class="bar"></span></button></div>
+<div class="wow-stage">
+<div class="wow-frame"><div class="wow-bar"><i></i><i></i><i></i><span class="wow-url">coredashtech.com/app/#home</span><span class="wow-tag">Simulated data</span></div>
+<div class="wow-shots"><div class="wow-shot on" role="tabpanel"><img src="showcase/twin.webp" alt="3D virtual control room of a factory" width="1280" height="720" loading="eager" decoding="async"><div class="wow-call"><span>👆</span>Tap a machine in the picture for live values and control</div></div><div class="wow-shot" role="tabpanel"><img src="showcase/power.webp" alt="Plating and rolling mill with PF and harmonics" width="1280" height="720" loading="lazy" decoding="async"><div class="wow-call"><span>📈</span>See which machine drags PF down and adds harmonics</div></div><div class="wow-shot" role="tabpanel"><img src="showcase/pq.webp" alt="Power quality centre with automatic diagnosis" width="1280" height="720" loading="lazy" decoding="async"><div class="wow-call"><span>🧠</span>Diagnoses the cause automatically, with the fix</div></div><div class="wow-shot" role="tabpanel"><img src="showcase/iot.webp" alt="3D IoT site: vaccine cold room and ice plant" width="1280" height="720" loading="lazy" decoding="async"><img src="showcase/iot2.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><div class="wow-call"><span>🖱️</span>Drag, zoom and tap pins for live values, as if on site</div></div><div class="wow-shot" role="tabpanel"><img src="showcase/water.webp" alt="Water usage overview of digital smart meters" width="1280" height="720" loading="lazy" decoding="async"><div class="wow-call"><span>🔔</span>Leaks, reverse flow, low battery — alerted automatically</div></div><div class="wow-shot" role="tabpanel"><img src="showcase/chill.webp" alt="CoreDash Chill cold-room overview" width="1280" height="720" loading="lazy" decoding="async"><div class="wow-call"><span>🚨</span>Temperature out of range? Alerted instantly — no one has to find it</div></div></div></div>
+<div class="wow-info"><div><div class="wow-det"><div class="wow-pain">The problem: See the whole plant in one picture</div><ul class="wow-bul"><li>Power, water and machines of the whole plant in one 3D view</li><li>Switch day/night and tap value tags for live numbers on each machine</li><li>Instant alerts when a value goes abnormal</li></ul></div><div class="wow-det" hidden><div class="wow-pain">The problem: High bills and power-factor penalties</div><ul class="wow-bul"><li>Simulate before → after to estimate the bill and savings</li><li>Power triangle P·Q·S and live current/voltage waveforms</li><li>Tap each machine for its cause and what to fix first</li></ul></div><div class="wow-det" hidden><div class="wow-pain">The problem: Sags and surges with no clear cause</div><ul class="wow-bul"><li>Pull data from Hioki PW3198 analysers over LAN — no SD-card swapping</li><li>Diagnoses abnormal events (e.g. high current harmonics) and suggests fixes</li><li>Payback analysis of each fix in baht</li></ul></div><div class="wow-det" hidden><div class="wow-pain">The problem: Customers cannot picture what goes where</div><ul class="wow-bul"><li>10 example sites from homes and farms to cold stores, vaccine rooms and ice plants</li><li>A power-cut drill: UPS → generator, visible at a glance</li><li>Generates ESP32 firmware and a device price list on the spot</li></ul></div><div class="wow-det" hidden><div class="wow-pain">The problem: Reading meters by hand, leaks go unseen</div><ul class="wow-bul"><li>Thousands of digital meters across sites on one screen (demo: 6,660 meters)</li><li>Automatic alerts: leak, reverse flow, low battery, burst pipe, missing reports</li><li>Water-cost summary, billing and PDF/Excel reports</li></ul></div><div class="wow-det" hidden><div class="wow-pain">The problem: Chilled goods spoil when nobody is there</div><ul class="wow-bul"><li>Every room, cabinet and truck on one page, updating automatically</li><li>Alerts for out-of-range temperature, offline sensors or low battery</li><li>Printable PDF/CSV reports for customers and auditors</li></ul></div></div><a class="wow-go" href="app/#home" target="_blank" rel="noopener">Open live demo<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></div>
+<p class="wow-note">* All screenshots and figures are simulated data for demonstration, not real customer data.</p>
+</div></section>
+
+<script id="wow-js">(function(){var r=document.getElementById('showcase');if(!r)return;
+var tabs=[].slice.call(r.querySelectorAll('.wow-tab')),shots=[].slice.call(r.querySelectorAll('.wow-shot')),infos=[].slice.call(r.querySelectorAll('.wow-det')),url=r.querySelector('.wow-url'),go=r.querySelector('.wow-go'),i=0,t=null,vis=false,hold=false,DUR=7000;
+r.style.setProperty('--dur',DUR/1000+'s');
+function show(n,user){i=(n+tabs.length)%tabs.length;tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1;b.classList.remove('paused');if(k===i){void b.offsetWidth;}});
+shots.forEach(function(s,k){s.classList.toggle('on',k===i)});infos.forEach(function(d,k){d.hidden=k!==i});
+var d=tabs[i].dataset;url.textContent=d.url;go.href=d.href;arm();}
+function arm(){clearTimeout(t);if(!vis||hold)return;t=setTimeout(function(){show(i+1)},DUR);}
+tabs.forEach(function(b,k){b.addEventListener('click',function(){show(k,true)});b.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();show(i+1);tabs[i].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();show(i-1);tabs[i].focus()}})});
+var st=r.querySelector('.wow-stage');['mouseenter','focusin','touchstart'].forEach(function(ev){st.addEventListener(ev,function(){hold=true;clearTimeout(t);tabs[i].classList.add('paused')},{passive:true})});
+['mouseleave','focusout'].forEach(function(ev){st.addEventListener(ev,function(){hold=false;tabs[i].classList.remove('paused');void tabs[i].offsetWidth;arm()})});
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){show(i)}else{clearTimeout(t)}},{threshold:.25}).observe(r)}else{vis=true;show(0)}
+show(0);})();</script>
+
 <section id="features" style="background: #F4F6FB; color: #0B1430">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
