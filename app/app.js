@@ -402,6 +402,35 @@ function mountBench() {
   if (sc && sc.dataset.left) sc.scrollLeft = Number(sc.dataset.left);
   else if (sc && sc.scrollWidth > sc.clientWidth) { sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) * 0.4; sc.dataset.left = sc.scrollLeft; }
 }
+// ---------------------------------------------------------------- bench lock (R&D passcode)
+const BENCH_HASH = 'a06792b9951d413fccaf4e2081f5217469a32aaf84a8bcc8f80dce06b0ab8ad2';
+let benchOk = false, benchBusy = false;
+try { benchOk = sessionStorage.getItem('cdn.benchOk') === '1'; } catch (_) { /* private mode */ }
+async function benchHash(pw) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('coredash-bench:' + pw));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function benchTry() {
+  const el = document.getElementById('bench-pw'); if (!el || benchBusy) return;
+  benchBusy = true; S.benchErr = '';
+  try {
+    if (!(window.crypto && crypto.subtle)) S.benchErr = S.lang === 'th' ? 'เบราว์เซอร์นี้ตรวจรหัสไม่ได้ (ต้องเปิดผ่าน https)' : 'This browser cannot check the code (open over https)';
+    else if ((await benchHash(el.value.trim())) === BENCH_HASH) { benchOk = true; try { sessionStorage.setItem('cdn.benchOk', '1'); } catch (_) { /* ignore */ } }
+    else S.benchErr = S.lang === 'th' ? 'รหัสไม่ถูกต้อง' : 'Incorrect code';
+  } finally { benchBusy = false; }
+  schedule();
+}
+function viewBenchLock() {
+  const th = S.lang === 'th';
+  return `<div class="card" style="max-width:420px;margin:48px auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:stretch">
+    <div style="font-size:40px;line-height:1">🔒</div>
+    <b style="font-size:20px;color:var(--tx)">${th ? 'ส่วนนี้สำหรับ R&D' : 'R&D only'}</b>
+    <div class="muted">${th ? 'แท่นทดสอบมาตรเป็นเครื่องมือภายในของบริษัท กรุณาป้อนรหัสเพื่อเข้าใช้งาน' : 'The meter test bench is an internal company tool. Enter the code to continue.'}</div>
+    <input id="bench-pw" type="password" autocomplete="off" placeholder="${th ? 'รหัสผ่าน' : 'Access code'}" style="font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--bg,#fff);color:var(--tx);text-align:center">
+    ${S.benchErr ? `<div style="color:#DC2626;font-weight:700" role="alert">${S.benchErr}</div>` : ''}
+    <button class="btn primary" data-act="bench-unlock">${th ? 'ปลดล็อก' : 'Unlock'}</button>
+  </div>`;
+}
 function viewBench() {
   const x = t(), pts = bench.points(), run = bench.run;
   const chip = (act, arg, label, on, extra = '') => `<button class="chip ${on ? 'on' : ''}" data-act="${act}" data-arg="${arg}" aria-pressed="${on}" ${extra}>${label}</button>`;
@@ -1449,7 +1478,7 @@ function render() {
   if (benchView) { const sc = benchView.el.querySelector('.bench-scroll'); if (sc && benchView.el.isConnected) sc.dataset.left = sc.scrollLeft; }
   const scroll = prevMain ? prevMain.scrollTop : 0;
   const prevRp = root.querySelector('.rp-scrim'), rpScroll = prevRp ? prevRp.scrollTop : 0;
-  const views = { home: viewHome, house: viewHouse, scada: viewScadaTab, power: viewPower, pq: viewPq, bench: viewBench, control: viewControl, alerts: viewAlerts, report: viewReport };
+  const views = { home: viewHome, house: viewHouse, scada: viewScadaTab, power: viewPower, pq: viewPq, bench: () => (benchOk ? viewBench() : viewBenchLock()), control: viewControl, alerts: viewAlerts, report: viewReport };
   const body = isDesk() && S.tab === 'home'
     ? `<div class="overview"><section class="twin-hero"><div class="row"><h2>${t().twinTitle}</h2></div>${twinBlock()}</section><div class="dgrid"><section class="col">${viewHome()}</section><section class="col">${viewScada()}</section><section class="col">${viewAlerts()}</section></div></div>`
     : `<div class="wrap wrap-${S.tab}">${views[S.tab]()}</div>`;
@@ -1690,6 +1719,7 @@ root.addEventListener('click', async (ev) => {
     case 'notif': if ('Notification' in window) await Notification.requestPermission(); break;
     case 'logout': store.set('session', null); if (src) src.stop(); src = null; S.settings = false; S.view = 'login'; break;
     case 'signin': await signIn(document.getElementById('tok').value.trim()); break;
+    case 'bench-unlock': await benchTry(); break;
     case 'signin-demo': await signIn('demo-operator'); break;
     case 'offline-demo': startDemo(); break;
   }
@@ -1732,7 +1762,8 @@ function attach(source) {
   S.view = 'app';
   if (S.tab === 'report') loadHistory();
   setInterval(() => { if (S.tab === 'report') loadHistory(); }, 60000);
-  setInterval(() => { if (S.tab === 'bench') schedule(); }, 500);
+  setInterval(() => { if (S.tab === 'bench' && benchOk) schedule(); }, 500);
+  root.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target && ev.target.id === 'bench-pw') benchTry(); });
   setInterval(() => { if (S.tab === 'house' && !S.mread) schedule(); }, 1000);
   setInterval(() => { retryDeferred(); if (src && src.interlocks && src.interlocks().some((il) => il.bypass)) schedule(); }, 2000);
   schedule();
