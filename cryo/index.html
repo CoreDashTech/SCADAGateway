@@ -81,7 +81,7 @@ h2{font:700 22px 'Space Grotesk','Sarabun';margin:6px 0 10px}h3{margin:0 0 8px;f
 .lvl{fill:var(--lvl);opacity:.75}
 .legend{display:flex;gap:12px;flex-wrap:wrap;padding:10px 12px;font-size:13px;color:var(--mu)}.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
 /* sheet & modal */
-.ov{position:fixed;inset:0;background:rgba(2,6,23,.66);z-index:60;display:none;align-items:flex-end;justify-content:center}.ov.on{display:flex}
+.ov{position:fixed;inset:0;background:rgba(2,6,23,.66);z-index:100;display:none;align-items:flex-end;justify-content:center}.ov.on{display:flex}
 .sheet{width:min(720px,100%);max-height:88vh;overflow:auto;background:var(--sheet);border:1px solid var(--ln);border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}
 .sheet .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}.sheet .hd h3{margin:0;flex:1;font-size:19px}.x{background:var(--fl2);border:0;border-radius:50%;width:38px;height:38px;font-size:20px}
 @media(min-width:760px){.ov{align-items:center}.sheet{border-radius:22px}}
@@ -94,7 +94,7 @@ input[type=range]{width:100%;accent-color:#3b82f6}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}th{color:var(--mu);font-weight:600;font-size:12.5px;position:sticky;top:0;background:var(--sheet)}
 .tw{overflow:auto;max-height:420px;border-radius:12px}
 .tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}.tag.ok{background:rgba(52,211,153,.18);color:var(--okt)}.tag.wr{background:rgba(251,191,36,.2);color:var(--wrt)}.tag.bd{background:rgba(248,113,113,.2);color:var(--bdt)}.tag.mu{background:var(--fl2);color:var(--mu)}
-.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--sheet);border:1px solid var(--bl2);padding:10px 16px;border-radius:14px;z-index:80;max-width:92vw;display:none;box-shadow:0 12px 40px var(--shadow);font-weight:600}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--sheet);border:1px solid var(--bl2);padding:10px 16px;border-radius:14px;z-index:110;max-width:92vw;display:none;box-shadow:0 12px 40px var(--shadow);font-weight:600}
 canvas{width:100%;height:300px;display:block;background:var(--pid);border:1px solid var(--ln);border-radius:14px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{border:1px solid var(--ln);background:var(--fl);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}.chips button.on{background:var(--bl);border-color:transparent}
 details{border:1px solid var(--ln);border-radius:14px;margin-bottom:8px;background:var(--fl)}details>summary{padding:12px 14px;font-weight:700;cursor:pointer;font-size:17px}details>div{padding:0 14px 12px;color:var(--tx2)}details li{margin:3px 0}details code,.code{background:var(--codebg);border:1px solid var(--ln);border-radius:8px;padding:1px 6px;font:13px ui-monospace,monospace;color:var(--codet)}pre.code{padding:10px;overflow:auto;white-space:pre;max-height:340px}
@@ -103,9 +103,35 @@ details{border:1px solid var(--ln);border-radius:14px;margin-bottom:8px;backgrou
 .foot{color:var(--mu);font-size:13px;text-align:center;padding:18px 8px}
 input.f,select.f{background:var(--fl2);border:1px solid var(--ln);border-radius:10px;padding:9px 11px;width:100%;min-height:42px}
 label.lb{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
-#h-role,#h-mode,.rotor,#h-lang,#h-theme{flex:none}
-@media(max-width:600px){.hs{display:none}header.top{gap:6px;padding:8px 10px}.brand{font-size:16px;gap:7px}.brand small{display:none}.brand i{width:30px;height:30px}.pill{padding:4px 9px;font-size:12px}#h-role{max-width:140px;overflow:hidden;text-overflow:ellipsis}.rotor img{height:20px}main{padding:10px}}
+#h-role,#h-mode,.rotor,#h-lang,#h-theme,#h-safe,#h-lock{flex:none}
+@media(max-width:600px){.hs{display:none}header.top{gap:6px;padding:8px 10px;flex-wrap:wrap}.sp{display:none}.pill.safe{padding:4px 9px}.rotor{margin-left:auto}.brand{font-size:16px;gap:7px}.brand small{display:none}.brand i{width:30px;height:30px}.pill{padding:4px 9px;font-size:12px}#h-role{max-width:140px;overflow:hidden;text-overflow:ellipsis}.rotor img{height:20px}main{padding:10px}}
 html,body{max-width:100%;overflow-x:hidden}
+.pill.safe{font-weight:800;border-width:2px}.pill.safe.ok{border-color:var(--ok);color:var(--okt)}.pill.safe.warn{border-color:var(--wr);color:var(--wrt)}.pill.safe.comm{border-color:var(--wr);color:var(--wrt)}
+.pill.safe.alarm,.pill.safe.trip{border-color:var(--bd);background:var(--bd);color:#fff}.pill.safe.un{animation:blinkbar 1s steps(2) infinite}
+.albar{position:sticky;top:var(--hh,56px);z-index:29;display:flex;align-items:center;gap:10px;padding:9px 14px;font-weight:600;border-bottom:3px solid rgba(0,0,0,.25)}
+.albar .ic{font-size:20px}.albar .tx{flex:1;min-width:0}.albar button{border:0;border-radius:10px;padding:7px 12px;font-weight:800;background:#fff;color:#111;min-height:36px}
+.albar.trip{background:#a50f1f;color:#fff;animation:blinkbar .9s steps(2) infinite}.albar.alarm{background:#d92d3a;color:#fff;animation:blinkbar 1.5s steps(2) infinite}
+.albar.warn{background:#f5b301;color:#2a1c00}.albar.acked{animation:none;opacity:.95}
+@keyframes blinkbar{50%{filter:brightness(1.4)}}
+.subseg{overflow-x:auto;flex-wrap:nowrap}.subseg button{white-space:nowrap;flex:1 0 auto}
+tr.alr{cursor:pointer}tr.alr.un td:first-child{box-shadow:inset 4px 0 0 var(--bd)}tr.alr:hover{background:var(--fl)}
+.prot{border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--fl)}.prot.warn{border-left-color:var(--wr)}.prot.alarm,.prot.trip{border-left-color:var(--bd)}
+.prot .ph{display:flex;justify-content:space-between;gap:8px;align-items:center}.prot .pb{height:9px;border-radius:6px;background:var(--fl2);margin:8px 0 6px;overflow:hidden}.prot .pb i{display:block;height:100%;background:var(--ok);border-radius:6px;transition:width .4s}.prot.warn .pb i{background:var(--wr)}.prot.alarm .pb i,.prot.trip .pb i{background:var(--bd)}
+.prot .pm{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.prot .pm small{color:var(--mu)}
+body.stale .chip .cv,body.stale [data-v]{opacity:.45;text-decoration:line-through}
+/* field photo AR */
+.ph2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ar{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--ln);background:#000;line-height:0}
+.ar img{width:100%;height:auto;display:block}
+.ar figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;background:linear-gradient(0deg,rgba(0,0,0,.78),transparent);color:#fff;font-size:13px;line-height:1.4}
+.ar .hs{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:2;line-height:1.2}
+.ar .hs .dot{width:16px;height:16px;border-radius:50%;background:#94a3b8;border:2px solid #fff;box-shadow:0 0 0 0 rgba(255,255,255,.7)}
+.ar .hs.run .dot{background:var(--ok);animation:ping 1.6s infinite}.ar .hs.trip .dot{background:var(--bd)}.ar .hs.wr .dot{background:var(--wr)}
+.ar .hs .lb2{margin-top:4px;background:rgba(6,15,46,.88);border:1px solid rgba(160,185,255,.45);color:#fff;border-radius:9px;padding:3px 8px;font-size:12px;white-space:nowrap;text-align:center}
+.ar .hs .lb2 b{display:block;font:700 15px 'Space Grotesk',sans-serif}
+.ar .hs.up .lb2{order:-1;margin:0 0 4px}
+.pidbox.fs{position:fixed;inset:0;z-index:90;border-radius:0;border:0}.pidbox.fs .pidwrap{height:100%;overflow:auto}.pidbox.fs .pidwrap svg{min-width:1200px}
+body.fsm{overflow:hidden}
 #thm{position:fixed;top:56px;right:10px;z-index:70;display:none;background:var(--sheet);border:1px solid var(--ln);border-radius:16px;padding:10px;box-shadow:0 18px 50px var(--shadow);width:min(300px,calc(100vw - 20px))}#thm.on{display:block}
 #thm h4{margin:2px 4px 8px;font-size:14px;color:var(--mu)}
 #thm .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -119,12 +145,15 @@ html,body{max-width:100%;overflow-x:hidden}
 <header class="top">
  <div class="brand"><i>❄</i><div><span class="hs">CoreDash </span><span style="color:var(--brand2)">CryoLink</span><small>ระบบทำความเย็น · ร่วมกับ ROTOR</small></div></div>
  <div class="sp"></div>
+ <button class="pill safe ok" id="h-safe" aria-label="Safety status"><span class="stx">✔</span></button>
+ <span class="pill" id="h-lock" style="display:none" title="Control lock">🔒</span>
  <span class="pill sim" id="h-mode"><i></i><span>DEMO · จำลอง</span></span>
  <button class="pill" id="h-theme" aria-label="Theme / ธีมสี" title="Theme / ธีมสี">🎨</button>
  <button class="pill" id="h-lang" aria-label="Language / ภาษา">EN</button>
  <button class="pill" id="h-role" aria-label="ผู้ใช้และสิทธิ์">👤 Viewer</button>
  <a class="rotor" href="../index.html#partners" aria-label="ROTOR พาร์ทเนอร์"><img src="assets/rotor-logo.png" alt="ROTOR Expert Engineering"></a>
 </header>
+<div id="albar" class="albar" role="alert" aria-live="assertive" style="display:none"></div>
 <main>
  <div id="banner"></div>
 
@@ -158,8 +187,9 @@ html,body{max-width:100%;overflow-x:hidden}
  <section class="view" id="v-pid">
   <div class="seg" id="sysseg"></div>
   <div id="pid-alert"></div>
-  <div class="pidbox"><div class="zoom"><button data-z="-1" aria-label="ซูมออก">−</button><button data-z="0" aria-label="พอดีจอ">⤢</button><button data-z="1" aria-label="ซูมเข้า">+</button></div><div class="pidwrap" id="pidwrap"></div></div>
+  <div class="pidbox"><div class="zoom"><button data-z="-1" aria-label="ซูมออก">−</button><button data-z="0" aria-label="พอดีจอ">⤢</button><button data-z="1" aria-label="ซูมเข้า">+</button><button data-z="fs" aria-label="เต็มจอ" id="z-fs">⛶</button></div><div class="pidwrap" id="pidwrap"></div></div>
   <div class="legend" id="legend"></div>
+  <div class="card noprint" id="photos" style="display:none"></div>
   <div class="note noprint">แตะที่อุปกรณ์/วาล์ว/ค่าวัดเพื่อเปิดหน้าต่างควบคุม · บนมือถือเลื่อนแผนผังไปมาได้ หรือกด + เพื่อขยาย</div>
   <div class="grid g4" id="pid-kpi" style="margin-top:8px"></div>
  </section>
@@ -179,11 +209,7 @@ html,body{max-width:100%;overflow-x:hidden}
  </section>
 
  <!-- ============ ALARM ============ -->
- <section class="view" id="v-alm">
-  <div class="card"><div class="row"><h3 style="flex:1;margin:0">แจ้งเตือนที่ยังค้างอยู่</h3><button class="btn sm" id="al-ack">รับทราบทั้งหมด</button></div><div id="al-act"></div></div>
-  <div class="card"><div class="row"><h3 style="flex:1;margin:0">บันทึกคำสั่ง (Audit log)</h3><button class="btn sm" id="au-csv">⬇ CSV</button><button class="btn sm" id="au-clr">ล้าง</button></div><div class="tw" id="au-tb"></div></div>
-  <div class="card"><h3>ประวัติแจ้งเตือน</h3><div class="tw" id="al-hist"></div></div>
- </section>
+ <section class="view" id="v-alm"><div id="alm-root"></div></section>
 
  <!-- ============ CONNECT ============ -->
  <section class="view" id="v-con">
@@ -359,7 +385,15 @@ const MAN_EN=[
 <table><tr><th>Role</th><th>Can do</th></tr><tr><td>Viewer</td><td>View only</td></tr><tr><td>Operator</td><td>Start/stop · change setpoints within the safe range · pumps and valves on/off · reset trips · start/stop sequences</td></tr><tr><td>Engineer</td><td>Everything an Operator can + out-of-range setpoints · manual EXV/LCV · hot-gas bypass</td></tr></table>
 <div class="note bd"><b>Important:</b> PINs on this page are for demonstration only (anyone can read the browser-side code). A real system must check permissions and interlocks <b>again at the Gateway/PLC</b> — the web page is only a commander, not a protection.</div>
 <p>Example interlocks demonstrated: the Cl₂ compressor can start only when valves V1/V2/V6/V7 are open, cooling water is flowing, the oil pump has run ≥ 8 s with differential pressure ≥ 1.5 bar, oil ≥ 35 °C and Liquefier level ≥ 20% · V1/V2/V6/V7 cannot be closed while the machine runs.</p>`],
-['Using a PC / control-room big screen',`<ul><li>Open in Chrome or Edge — press <code>F11</code> for full screen on a control-room display.</li><li>Shortcuts: <code>?sys=rf</code> opens the Cl₂ unit · <code>#pid</code> opens the diagram directly, e.g. <code>…/cryo/?sys=ch#pid</code></li><li>The − ⤢ + buttons at the corner of the diagram zoom it · trends show the last 5 minutes and can be exported as CSV.</li><li>On the “Manual” tab, print (Ctrl+P) to get only the manual — useful for a PDF to give customers.</li><li>Connect the Gateway over the plant LAN for the lowest latency.</li></ul>`],
+['Alarms and safety',`<p>The heart of CryoLink is that operators <b>know immediately, can check the cause, and can trust nothing is missed</b>. Open the <b>Alarms</b> tab (or tap the status badge ✔ SAFE / ⛔ TRIP in the top bar).</p>
+<table><tr><th>Priority</th><th>Meaning</th><th>Annunciation</th></tr>
+<tr><td>⛔ P1 Critical · TRIP</td><td>Protection has stopped the machine; stays latched until the cause is fixed and reset</td><td>Flashing red bar + cause summary + fast siren + phone vibration</td></tr>
+<tr><td>◆ P2 High · ALARM</td><td>Abnormal, action needed</td><td>Red bar + repeating double beep + vibration</td></tr>
+<tr><td>▲ P3 Medium · Warning</td><td>Should be checked</td><td>Yellow bar + soft beep</td></tr></table>
+<ul><li><b>Must be acknowledged:</b> Operator or higher presses “Acknowledge”; name and time are recorded · the horn repeats until acknowledged (“Silence 60 s” only mutes it, it does not acknowledge).</li><li><b>Returned to normal but still listed</b> until acknowledged, so an event that happened while nobody was watching never disappears silently.</li><li><b>First-out:</b> the alarm that occurred before the others is tagged FIRST-OUT — usually the root cause.</li><li><b>Tap an alarm</b> for first-check guidance · an Engineer can shelve a non-trip alarm for 30 minutes with a recorded reason · trips can never be shelved.</li><li><b>Protection board:</b> live “margin to trip” bars for every key point, plus the compressor start permissives.</li><li><b>Sequence of events (SOE):</b> millisecond-resolution log to trace the cause after a trip; export as CSV.</li><li><b>Stale data:</b> in LIVE mode, if no data arrives for over 5 s the system warns, dims the values and <b>blocks commands</b>.</li><li><b>Control lock:</b> when locked every command is rejected except stop commands · unlocking needs an Engineer.</li><li><b>Hash-chained audit log (SHA-256):</b> if past entries on this device are edited or deleted the system detects it and shows ✖.</li><li><b>Alarm self-test:</b> in Settings there is a horn test and a full self-test (bar, sound, acknowledgement). Run it at the start of each shift.</li></ul>
+<div class="note">Browser notifications and sound work while this page is open (some phones limit them when the screen is off). To be notified when the page is closed (LINE / email / SMS) configure it on the Gateway or a server.</div>
+<div class="note bd"><b>Not a safety system:</b> primary protection and the emergency stop must always be hardware/PLC. The “Controlled stop” button on this page is a normal stop sequence, not an E-Stop.</div>`],
+['Using a PC / control-room big screen',`<ul><li>Open in Chrome or Edge — press <code>F11</code> for full screen on a control-room display.</li><li>Shortcuts: <code>?sys=rf</code> opens the Cl₂ unit · <code>#pid</code> opens the diagram directly, e.g. <code>…/cryo/?sys=ch#pid</code></li><li>The ⛶ button at the corner of the diagram opens it full screen (large P&amp;ID, ideal for control-room displays or a phone in landscape) · the Cl₂ unit also shows real site photos with live values overlaid below the diagram.</li><li>The − ⤢ + buttons at the corner of the diagram zoom it · trends show the last 5 minutes and can be exported as CSV.</li><li>On the “Manual” tab, print (Ctrl+P) to get only the manual — useful for a PDF to give customers.</li><li>Connect the Gateway over the plant LAN for the lowest latency.</li></ul>`],
 ['Using a mobile phone',`<ul><li><b>Android (Chrome):</b> open the link → menu ⋮ → “Add to Home screen” for a full-screen icon.</li><li><b>iPhone (Safari):</b> Share button → “Add to Home Screen”.</li><li>Wide diagram: swipe left/right, rotate to landscape, or press + to zoom.</li><li>Commands need a 1-second hold — keep the phone steady before lifting your finger.</li><li>On a trip the phone vibrates briefly (if the device/browser supports it) and a red badge appears on the “Alarms” tab.</li><li><b>Off-site:</b> never expose PLC ports to the internet; use a VPN or a Gateway on HTTPS/WSS with a token.</li></ul>`],
 ['PLC connection — 3-step overview',`<ol><li><b>Wire / network:</b> PLC or machine controller → Edge Gateway (RS-485 for Modbus RTU, or Ethernet for Modbus TCP / OPC UA).</li><li><b>Map the tags:</b> download the table from “Connect → JSON for Gateway” and adjust register addresses to match your PLC program.</li><li><b>Switch to LIVE mode:</b> “Connect” tab → LIVE → enter the Gateway URL (<code>ws://IP:8787</code> or <code>wss://…</code>) → connect. Values on the diagram change from the simulator to real readings.</li></ol>
 <table><tr><th>PLC / device</th><th>Suggested channel</th></tr>
@@ -397,7 +431,7 @@ const MAN_EN=[
 <div class="row" style="margin-top:10px"><a class="btn gd" href="tel:0991909977">📞 ROTOR 099-190-9977</a><a class="btn" href="tel:0819232380">CoreDash 081-923-2380</a></div>`]
 ];
 /* ================= bilingual TH / EN ================= */
-DICT.push(['สีพื้นหลัง','Background'],['มืด · ห้องควบคุม','Dark · control room'],['ขาวไข่มุก','Pearl white'],['สีเปลือกไข่','Eggshell'],['เทาฟ้าอ่อน','Soft mist']);
+DICT.push(['ภาพถ่ายหน้างานจริง · ค่าสดซ้อนบนภาพ','Real site photos · live values overlaid'],['จุดบนภาพคืออุปกรณ์จริงของยูนิตนี้ ค่าที่เห็นมาจากตัวจำลอง (หรือจาก PLC เมื่อต่อ LIVE) · แตะที่จุดเพื่อดูรายละเอียด/สั่งงาน','Dots mark the real equipment of this unit. Values come from the simulator (or the PLC in LIVE mode) · tap a dot for details/control'],['ห้องเครื่อง: Screw compressor (MYCOM) + มอเตอร์ · Oil separator · Oil cooler 15 14 03 D','Machine room: screw compressor (MYCOM) + motor · oil separator · oil cooler 15 14 03 D'],['Condenser 15 14 04 B/C (บน) · Freon Receiver 15 12 03 B (ล่าง) · ชุดวาล์ว/เกจ','Condenser 15 14 04 B/C (top) · Freon receiver 15 12 03 B (bottom) · valves/gauge'],['มอเตอร์ · kW','Motor · kW'],['ดูด PT 15.106','Suction PT 15.106'],['จ่าย PT 15.107','Discharge PT 15.107'],['น้ำมัน °C','Oil °C'],['น้ำหล่อเย็น m³/h','Cooling water m³/h'],['น้ำหล่อเย็นออก °C','CW out °C'],['เกจ · ความดันจ่าย','Gauge · discharge pressure'],['ระดับ Receiver %','Receiver level %'],['เต็มจอ','Full screen'],['สีพื้นหลัง','Background'],['มืด · ห้องควบคุม','Dark · control room'],['ขาวไข่มุก','Pearl white'],['สีเปลือกไข่','Eggshell'],['เทาฟ้าอ่อน','Soft mist']);
 let LANG=LS.get('cryo.lang')||((navigator.language||'').toLowerCase().startsWith('th')?'th':'en');
 const THRE=/[฀-๿]/;
 const DK=DICT.slice().sort((a,b)=>b[0].length-a[0].length),DM=new Map(DK);
@@ -517,7 +551,7 @@ function stepRF(dt){const r=S.rf;
  r.tc=lerp(r.tc,tcT,dt/(r.cwflow>5?18:7));
  r.ps=Math.max(0,psat(R22,r.te)-ATM+rnd()*.02);r.pd=Math.max(0,psat(R22,r.tc)-ATM+rnd()*.03);
  r.ts=r.te+8;r.td=r.compRun?r.tc+34:r.toil;
- r.recv=clamp(r.recv+(cap*.07-feed)*dt*.4,0,100);
+ r.recv=clamp(r.recv+(cap*.07-feed-(r.recv>68?(r.recv-68)*.6:0))*dt*.4,0,100);
  r.kw=r.compRun?cap/1.7+1.5:0;
  /* protection */
  const trip=(c,m)=>{if(!r.trip){r.trip=c;r.comp=false;r.slide=Math.min(r.slide,10);ev('ทริป '+c+': '+m,'trip')}};
@@ -539,7 +573,7 @@ function preset(n){
  Object.assign(r,{comp:n==='run',slide:n==='run'?58:0,slideTgt:58,slideMan:50,capAuto:true,oilpump:n==='run',oilRunT:n==='run'?60:0,heater:n==='run',cw:n==='run',cwLoss:false,oilFault:false,lcvAuto:true,lcvMan:30,hgb:false,sp:-30,cl2:55,te:n==='run'?-35:-5,tc:n==='run'?42:31,pdiff:n==='run'?4.2:0,toil:n==='run'?54:28,lev:n==='run'?50:35,recv:n==='run'?55:60,tcwi:30,cwflow:n==='run'?25:0,tout:n==='run'?-30:-4,trip:'',lowT:0,cwT:0,seq:{on:false,step:0,msg:'พร้อม'},stopT:0,lcvPos:25});
  r.compRun=n==='run'?1:0;
  for(let i=0;i<40;i++)step(.25);   // settle
- AL.active={};AL.hist.length=0;EV.length=0;
+ AL.active={};AL.rtn={};AL.hist.length=0;EV.length=0;
 }
 /* ================= alarms ================= */
 const AL={active:{},hist:[]};
@@ -566,13 +600,6 @@ rule('RF.LL','rf','warn','ระดับ Liquefier ต่ำ',()=>S.rf.compRun&
 rule('RF.LH','rf','warn','ระดับ Liquefier สูง',()=>S.rf.lev>80);
 rule('RF.TCL','rf','warn','Cl₂ เหลวออกสูงกว่า Setpoint เกิน 6 °C',()=>S.rf.compRun&&S.rf.tout>S.rf.sp+6);
 rule('LIVE.COMM','all','alarm','ขาดการสื่อสารกับ Gateway',()=>S.live&&LIVE.on&&Date.now()-LIVE.rx>8000);
-function alarmScan(){const now=Date.now();
- RULES.forEach(r=>{let on=false;try{on=!!r.fn()}catch(e){}
-  const a=AL.active[r.id];
-  if(on&&!a){AL.active[r.id]={id:r.id,sys:r.sys,lvl:r.lvl,text:r.text,ts:now,ack:false};AL.hist.unshift({ts:now,id:r.id,text:r.text,lvl:r.lvl,st:'เกิด'});ev(r.text,r.lvl);
-   if(r.lvl!=='warn'){toast('⚠ '+r.text);try{navigator.vibrate&&navigator.vibrate(r.lvl==='trip'?[200,100,200]:120)}catch(e){}}}
-  else if(!on&&a){AL.hist.unshift({ts:now,id:r.id,text:r.text,lvl:r.lvl,st:'หาย'});delete AL.active[r.id]}});
- if(AL.hist.length>200)AL.hist.length=200}
 const alCount=sys=>Object.values(AL.active).filter(a=>!sys||a.sys===sys||a.sys==='all').length;
 const alWorst=sys=>{const L=Object.values(AL.active).filter(a=>!sys||a.sys===sys||a.sys==='all');return L.some(a=>a.lvl==='trip')?'trip':L.some(a=>a.lvl==='alarm')?'alarm':L.length?'warn':''};
 
@@ -672,7 +699,7 @@ const ROLES=[{n:'Viewer',l:0,pin:''},{n:'Operator',l:1,pin:'1234'},{n:'Engineer'
 const USER={name:(()=>{const n=LS.get('cryo.user')||'';return(!n||/^drago$/i.test(n))?'ROTOR':n})(),role:+(LS.get('cryo.role')||0)};
 const role=()=>ROLES[USER.role];
 let AUDIT=[];try{AUDIT=JSON.parse(LS.get('cryo.audit')||'[]')}catch(e){}
-function audit(c,from,to,res){AUDIT.unshift({ts:Date.now(),user:USER.name||'(ไม่ระบุ)',role:role().n,mode:S.live?'LIVE':'DEMO',tag:c.id,label:c.label,from,to,res});if(AUDIT.length>300)AUDIT.length=300;LS.set('cryo.audit',JSON.stringify(AUDIT))}
+function audit(c,from,to,res){AUDIT.unshift({ts:Date.now(),user:USER.name||'(ไม่ระบุ)',role:role().n,mode:S.live?'LIVE':'DEMO',tag:c.id,label:c.label,from,to,res});auditChain();if(AUDIT.length>300)AUDIT.length=300;LS.set('cryo.audit',JSON.stringify(AUDIT))}
 function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
 const fmtT=ts=>{const d=new Date(ts),p=n=>String(n).padStart(2,'0');return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())};
 const fmtD=ts=>{const d=new Date(ts),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+fmtT(ts)};
@@ -698,7 +725,8 @@ function ask(id,val){const c=CM[id];if(!c)return;
  if(role().l<c.role){toast('🔒 ต้องสิทธิ์ '+ROLES[c.role].n+' (ตอนนี้ '+role().n+') — แตะ 👤 ด้านบนเพื่อเปลี่ยน');return}
  if(c.kind==='num'){val=clamp(+val,c.min,c.max)}
  const from=curVal(c),checks=[chk(role().l>=c.role,'สิทธิ์ผู้ใช้ '+role().n+' เพียงพอ')];
- if(S.live)checks.push(chk(LIVE.on&&Date.now()-LIVE.rx<8000,'การเชื่อมต่อ Gateway ปกติ'));
+ if(S.live)checks.push(chk(LIVE.on&&Date.now()-LIVE.rx<5000,L('การเชื่อมต่อ Gateway ปกติ (ข้อมูลสดไม่เกิน 5 วินาที)','Gateway link healthy (data fresher than 5 s)')));
+ if(LOCK.on)checks.push(lockBlocks(c,val)?chk(false,L('การสั่งงานถูกล็อกอยู่ (ปลดล็อกที่ แจ้งเตือน → ตั้งค่า/ทดสอบ) — คำสั่ง “หยุด” ยังทำได้','Controls are locked (unlock in Alarms → Settings) — “stop” commands are still allowed')):chk(true,L('คำสั่งหยุดผ่านได้แม้ล็อกอยู่','Stop commands are allowed while locked')));
  if(c.checks)try{checks.push(...c.checks(S,val,role().l))}catch(e){}
  const ok=checks.every(x=>x.ok);
  if(!ok)audit(c,showVal(c,from),showVal(c,val),'ถูกปฏิเสธ (Interlock/สิทธิ์)');
@@ -730,7 +758,7 @@ function sysSeg(){return ['ch','rf'].map(s=>`<button data-sys="${s}" class="${CU
 function setSys(s){CUR.sys=s;LS.set('cryo.sys',s);['sysseg','sysseg2','sysseg3'].forEach(i=>$('#'+i).innerHTML=sysSeg());if(CUR.tab==='pid')buildPid();if(CUR.tab==='ctl')buildCtl();if(CUR.tab==='trend')buildTrend();paint()}
 function buildPid(){$('#sysseg').innerHTML=sysSeg();$('#pidwrap').innerHTML=CUR.sys==='ch'?svgCH():svgRF();applyZoom();
  const lg=CUR.sys==='ch'?[['var(--fl_l)','สารทำความเย็นเหลว'],['var(--fl_v)','ไอสารทำความเย็น'],['var(--fl_w)','น้ำเย็น']]:[['var(--fl_l)','Freon เหลว'],['var(--fl_v)','Freon ไอ/ก๊าซร้อน'],['var(--fl_o)','น้ำมัน'],['var(--fl_cw)','น้ำหล่อเย็น'],['var(--fl_g)','Cl₂ ก๊าซ'],['var(--fl_cl)','Cl₂ เหลว']];
- $('#legend').innerHTML=lg.map(x=>`<span><i style="background:${x[0]}"></i>${x[1]}</span>`).join('')+'<span>● ขอบเขียว = ทำงาน · แดง = ทริป · วาล์วเขียว = เปิด</span>';paint()}
+ $('#legend').innerHTML=lg.map(x=>`<span><i style="background:${x[0]}"></i>${x[1]}</span>`).join('')+'<span>● ขอบเขียว = ทำงาน · แดง = ทริป · วาล์วเขียว = เปิด</span>';buildPhotos();paint()}
 function applyZoom(){const s=$('#pidwrap svg');if(s)s.style.width=(CUR.zoom*100)+'%'}
 function buildCtl(){$('#sysseg2').innerHTML=sysSeg();
  const L=CMDS.filter(c=>c.sys===CUR.sys),G={};L.forEach(c=>(G[c.grp]=G[c.grp]||[]).push(c.id));
@@ -794,11 +822,7 @@ function paint(){
 }
 /* ---- alarms / audit lists ---- */
 const LV={trip:['bd','ทริป'],alarm:['bd','ALARM'],warn:['wr','เตือน'],info:['mu','ข้อมูล'],cmd:['mu','คำสั่ง']};
-function renderLists(){if(CUR.tab!=='alm')return;
- const A=Object.values(AL.active).sort((a,b)=>b.ts-a.ts);
- $('#al-act').innerHTML=A.length?`<div class="tw"><table><tr><th>เวลา</th><th>ระบบ</th><th>ระดับ</th><th>รายการ</th><th></th></tr>${A.map(a=>`<tr><td>${fmtT(a.ts)}</td><td>${a.sys==='ch'?'ชิลเลอร์':a.sys==='rf'?'ยูนิต Cl₂':'ทั้งหมด'}</td><td><span class="tag ${LV[a.lvl][0]}">${LV[a.lvl][1]}</span></td><td>${esc(a.text)}</td><td>${a.ack?'<span class="tag ok">รับทราบ</span>':`<button class="btn sm" data-ack="${a.id}">รับทราบ</button>`}</td></tr>`).join('')}</table></div>`:'<div class="banner ok">✔ ไม่มีแจ้งเตือนค้าง</div>';
- $('#au-tb').innerHTML=AUDIT.length?`<table><tr><th>เวลา</th><th>ผู้ใช้</th><th>โหมด</th><th>คำสั่ง</th><th>จาก → เป็น</th><th>ผล</th></tr>${AUDIT.slice(0,60).map(a=>`<tr><td>${fmtD(a.ts)}</td><td>${esc(a.user)}<br><small style="color:var(--mu)">${a.role}</small></td><td>${a.mode}</td><td>${esc(a.label)}<br><small class="mono" style="color:var(--mu)">${a.tag}</small></td><td>${esc(a.from)} → ${esc(a.to)}</td><td><span class="tag ${a.res==='สำเร็จ'?'ok':a.res.startsWith('รอ')?'wr':'bd'}">${esc(a.res)}</span></td></tr>`).join('')}</table>`:'<div class="note">ยังไม่มีคำสั่ง — ลองสั่งงานที่แท็บ “สั่งงาน”</div>';
- $('#al-hist').innerHTML=`<table><tr><th>เวลา</th><th>สถานะ</th><th>รายการ</th></tr>${AL.hist.slice(0,60).map(h=>`<tr><td>${fmtT(h.ts)}</td><td><span class="tag ${h.st==='เกิด'?LV[h.lvl][0]:'ok'}">${h.st}</span></td><td>${esc(h.text)}</td></tr>`).join('')||'<tr><td colspan="3">—</td></tr>'}</table>`}
+function renderLists(){if(CUR.tab!=='alm')return;renderAlm();if(SAFE.sub==='aud')fillAudit()}
 /* ---- trend ---- */
 const HIST={};let HT=0;
 function recHist(ts){HT++;const now=ts||Date.now();TAGS.forEach(t=>{if(t.t!=='AI')return;const v=getP(S,t.path);if(typeof v!=='number')return;(HIST[t.id]=HIST[t.id]||[]).push([now,v]);if(HIST[t.id].length>420)HIST[t.id].shift()})}
@@ -838,6 +862,204 @@ function buildCon(){
   ['เซนเซอร์ PT / TT / LIT (4–20 mA)','เข้า AI ของ PLC / โมดูล I/O','Scale ใน PLC แล้วส่งเป็นค่าวิศวกรรมให้ Gateway'],
   ['VFD ปั๊ม/พัดลม (ถ้ามี)','Modbus RTU','สั่ง Run/Stop + อ่านกระแส ผ่านรีจิสเตอร์ของ VFD']].map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="mono" style="font-size:12.5px">${r[2]}</td><td>${S.live?'<span class="tag '+(LIVE.on?'ok':'bd')+'">'+(LIVE.on?'เชื่อมแล้ว':'ไม่เชื่อมต่อ')+'</span>':'<span class="tag wr">จำลอง ● '+(8+i*5)+' ms</span>'}</td></tr>`).join('');
  $('#map-tb').innerHTML=`<tr><th>แท็ก</th><th>ชื่อ</th><th>แบบ</th><th>R/W</th><th>FC</th><th>ที่อยู่</th><th>Offset</th><th>Scale</th><th>ชนิด</th></tr>`+MAP.map(m=>`<tr><td class="mono">${m.tag}</td><td>${esc(m.name)}</td><td class="mono">${esc(m.dr)}</td><td>${m.rw}</td><td>${m.fc}</td><td class="mono">${m.addr}</td><td class="mono">${m.off}</td><td>${m.scale>1?'× '+m.scale:'1'}</td><td>${m.type}</td></tr>`).join('')}
+/* ================= Alarm & Safety Center ================= */
+const L=(th,en)=>LANG==='en'?en:th;
+const SAFE={snd:LS.get('cryo.snd')==='1',notif:LS.get('cryo.notif')==='1',silUntil:0,lastHorn:0,sub:'act',ctx:null,blocked:false};
+const LOCK={on:LS.get('cryo.lock')==='1'};
+const SHELF={},FO={};AL.rtn={};
+let SOE=[];try{SOE=JSON.parse(LS.get('cryo.soe')||'[]')}catch(e){}
+const PRI={trip:{p:'P1',ic:'⛔',n:['วิกฤต · ทริป','Critical · TRIP'],cls:'bd',o:0},alarm:{p:'P2',ic:'◆',n:['สูง · ALARM','High · ALARM'],cls:'bd',o:1},warn:{p:'P3',ic:'▲',n:['กลาง · เตือน','Medium · Warning'],cls:'wr',o:2}};
+const priN=l=>L(PRI[l].n[0],PRI[l].n[1]);
+function soe(type,text,textEn){SOE.unshift({ts:Date.now(),type,th:text,en:textEn||text,user:USER.name||''});if(SOE.length>400)SOE.length=400;LS.set('cryo.soe',JSON.stringify(SOE))}
+const fmtMs=ts=>fmtT(ts)+'.'+String(ts%1000).padStart(3,'0');
+/* ---- sha256 (audit chain) ---- */
+const sha256=(()=>{const K=[],H=[];let n=2,c=0;while(c<64){let p=1;for(let i=2;i*i<=n;i++)if(n%i===0){p=0;break}if(p){if(c<8)H.push(Math.floor((Math.sqrt(n)%1)*4294967296));K.push(Math.floor((Math.cbrt(n)%1)*4294967296));c++}n++}
+ const rr=(x,n)=>(x>>>n)|(x<<(32-n));
+ return s=>{const b=[...new TextEncoder().encode(s)],l=b.length*8;b.push(0x80);while(b.length%64!==56)b.push(0);for(let i=7;i>=0;i--)b.push(i>3?0:(l>>>(i*8))&255);
+  const h=H.slice(),w=new Array(64);for(let o=0;o<b.length;o+=64){for(let i=0;i<16;i++)w[i]=(b[o+i*4]<<24|b[o+i*4+1]<<16|b[o+i*4+2]<<8|b[o+i*4+3])>>>0;
+   for(let i=16;i<64;i++){const s0=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3),s1=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0}
+   let [a,bb,cc,d,e,f,g,hh]=h;for(let i=0;i<64;i++){const S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^(~e&g),t1=(hh+S1+ch+K[i]+w[i])>>>0,S0=rr(a,2)^rr(a,13)^rr(a,22),mj=(a&bb)^(a&cc)^(bb&cc),t2=(S0+mj)>>>0;hh=g;g=f;f=e;e=(d+t1)>>>0;d=cc;cc=bb;bb=a;a=(t1+t2)>>>0}
+   [a,bb,cc,d,e,f,g,hh].forEach((v,i)=>h[i]=(h[i]+v)>>>0)}
+  return h.map(v=>v.toString(16).padStart(8,'0')).join('')}})();
+const auditStr=a=>[a.ts,a.user,a.role,a.mode,a.tag,a.label,a.from,a.to,a.res].join('|');
+function auditChain(){const a=AUDIT[0];if(!a||a.h)return;const prev=AUDIT[1]&&AUDIT[1].h||'GENESIS';a.ph=prev;a.h=sha256(prev+'|'+auditStr(a))}
+function auditVerify(){let ok=0,bad=-1,legacy=0;for(let i=AUDIT.length-1;i>=0;i--){const a=AUDIT[i];if(!a.h){legacy++;continue}const prev=AUDIT[i+1]&&AUDIT[i+1].h||'GENESIS';if(a.ph!==prev&&AUDIT[i+1]&&AUDIT[i+1].h){bad=i;break}if(sha256(a.ph+'|'+auditStr(a))!==a.h){bad=i;break}ok++}return{ok,bad,legacy}}
+/* ---- guidance ---- */
+const GD={
+ 'CH.HP':['ตรวจพัดลมคอนเดนเซอร์ ความสะอาดคอยล์ และอุณหภูมิอากาศภายนอก · ลดโหลดถ้าจำเป็น','Check condenser fans, coil cleanliness and outdoor temperature. Reduce load if needed.'],
+ 'CH.TRIPHP':['ทริปความดันสูงค้างอยู่: แก้สาเหตุก่อน รอความดันจ่ายกลับสู่ปกติ แล้วกด “รีเซ็ตทริป”','High-pressure trip is latched: fix the cause, wait for discharge pressure to normalise, then press “Reset trip”.'],
+ 'CH.LP':['ตรวจปริมาณสารทำความเย็น EXV และการไหลของน้ำเย็นที่ Evaporator','Check refrigerant charge, EXV and chilled-water flow through the evaporator.'],
+ 'CH.SHL':['เสี่ยงของเหลวเข้าคอมเพรสเซอร์: ตรวจ EXV และให้อยู่โหมดอัตโนมัติ','Risk of liquid reaching the compressor: check the EXV and keep it in auto mode.'],
+ 'CH.SHH':['ตรวจสารทำความเย็นพร่อง หรือ EXV ค้างปิด','Check for low refrigerant charge or an EXV stuck closed.'],
+ 'CH.FAN':['ตรวจมอเตอร์พัดลม เบรกเกอร์ และคอนแทคเตอร์ · ความดันจ่ายอาจเพิ่มขึ้น','Check fan motor, breaker and contactor. Discharge pressure may rise.'],
+ 'CH.NOFLOW':['ตรวจปั๊มน้ำเย็น วาล์ว Strainer และสวิตช์การไหล · ห้ามสตาร์ทซ้ำจนกว่าจะมีน้ำไหล','Check chilled-water pumps, valves, strainer and flow switch. Do not restart until flow is restored.'],
+ 'CH.FREEZE':['น้ำเย็นต่ำเกินเกณฑ์กันน้ำแข็ง: ตรวจการไหลและ Setpoint ก่อนสตาร์ทใหม่','Chilled water below freeze limit: check flow and setpoint before restarting.'],
+ 'CH.PMP':['ตรวจเบรกเกอร์/มอเตอร์ปั๊ม · ระบบสลับไปปั๊มสำรองอัตโนมัติ','Check pump breaker/motor. The system changes over to the standby pump automatically.'],
+ 'CH.TH':['น้ำเย็นออกสูงกว่าตั้งไว้: ตรวจโหลดอาคาร จำนวนคอมเพรสเซอร์ที่เปิด และอุณหภูมิภายนอก','Leaving water above setpoint: check building load, enabled compressors and outdoor temperature.'],
+ 'RF.HP':['ตรวจการไหลและอุณหภูมิน้ำหล่อเย็น และความสะอาดคอนเดนเซอร์','Check cooling-water flow and temperature, and condenser fouling.'],
+ 'RF.TRIP':['ดูรหัสสาเหตุทริป (HP / OILP / CW / TOIL / LLL / VLV) แก้สาเหตุแล้วจึงรีเซ็ต · ยูนิตเกี่ยวกับคลอรีน: ทำตามขั้นตอนความปลอดภัยของโรงงาน ระบบป้องกันฮาร์ดแวร์มาก่อนเสมอ','See the trip cause code (HP / OILP / CW / TOIL / LLL / VLV), fix it, then reset. Chlorine unit: follow the plant safety procedure — hardware protection always takes priority.'],
+ 'RF.OILP':['ตรวจปั๊มน้ำมัน ไส้กรอง ระดับและอุณหภูมิน้ำมัน','Check oil pump, filter, oil level and temperature.'],
+ 'RF.TOIL':['ตรวจน้ำหล่อเย็น Oil cooler และความสะอาดของ Oil cooler','Check oil-cooler water flow and oil-cooler fouling.'],
+ 'RF.CW':['ตรวจปั๊ม/วาล์วน้ำหล่อเย็น Strainer และสวิตช์การไหล FS 15.102','Check cooling-water pump/valve, strainer and flow switch FS 15.102.'],
+ 'RF.LL':['ตรวจวาล์วควบคุมระดับ LCV และการจ่ายจาก Receiver','Check level control valve LCV and supply from the receiver.'],
+ 'RF.LH':['ตรวจ LCV และอัตราป้อนคลอรีน','Check LCV and the chlorine feed rate.'],
+ 'RF.TCL':['อุณหภูมิ Cl₂ เหลวออกสูง: ตรวจโหลดคอมเพรสเซอร์ (Slide) และสารทำความเย็น','Liquid Cl₂ outlet temperature high: check compressor load (slide) and refrigerant.'],
+ 'LIVE.COMM':['ตรวจเครือข่าย Gateway และ PLC · ขณะข้อมูลไม่สด ระบบจะ “บล็อกคำสั่ง” เพื่อความปลอดภัย','Check network, Gateway and PLC. While data is stale the system blocks commands for safety.']};
+const gdOf=id=>GD[id]||GD[id.replace(/\d$/,'')]||null;
+/* ---- audio / vibration / notifications ---- */
+function audioOn(){try{if(!SAFE.ctx)SAFE.ctx=new (window.AudioContext||window.webkitAudioContext)();SAFE.ctx.resume&&SAFE.ctx.resume();SAFE.blocked=SAFE.ctx.state!=='running'}catch(e){SAFE.blocked=true}}
+function beep(f,t0,d,v){const x=SAFE.ctx;if(!x)return;const o=x.createOscillator(),g=x.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(0,x.currentTime+t0);g.gain.linearRampToValueAtTime(v||.18,x.currentTime+t0+.01);g.gain.setValueAtTime(v||.18,x.currentTime+t0+d-.02);g.gain.linearRampToValueAtTime(0,x.currentTime+t0+d);o.connect(g);g.connect(x.destination);o.start(x.currentTime+t0);o.stop(x.currentTime+t0+d+.02)}
+function horn(kind){if(!SAFE.snd||!SAFE.ctx)return;SAFE.blocked=SAFE.ctx.state!=='running';if(SAFE.blocked)return;
+ if(kind==='trip'){[0,.34,.68].forEach(t=>{beep(880,t,.16);beep(660,t+.17,.16)})}else if(kind==='alarm'){beep(740,0,.22);beep(740,.3,.22)}else beep(520,0,.15,.1)}
+function notify(rec){try{if(SAFE.notif&&'Notification' in window&&Notification.permission==='granted'&&document.hidden)new Notification('CryoLink · '+priN(rec.lvl),{body:rec.text,tag:rec.id,requireInteraction:rec.lvl==='trip'})}catch(e){}}
+function annun(rec){horn(rec.lvl);notify(rec);if(rec.lvl!=='warn'){toast('⚠ '+rec.text);try{navigator.vibrate&&navigator.vibrate(rec.lvl==='trip'?[300,120,300,120,300]:[160,80,160])}catch(e){}}
+ if(rec.lvl==='trip'&&!$('#ov').classList.contains('on'))critSheet(rec)}
+function critSheet(rec){const g=gdOf(rec.id),fo=FO[rec.sys];
+ openSheet(`<div class="hd"><h3 style="color:var(--bdt)">⛔ ${L('ทริป — ระบบป้องกันทำงาน','TRIP — protection acted')}</h3><button class="x" data-close aria-label="close">×</button></div>
+ <div class="banner bd" style="display:block"><b>${esc(rec.text)}</b><br><small>${fmtMs(rec.ts)}${fo&&fo.id===rec.id?' · FIRST-OUT':''}</small></div>
+ ${g?`<p style="margin:10px 0"><b>${L('สิ่งที่ควรตรวจ','What to check')}:</b> ${esc(g[LANG==='en'?1:0])}</p>`:''}
+ <div class="note bd">${L('ระบบป้องกันหยุดเครื่องให้แล้ว · หน้านี้ไม่ใช่ระบบ Safety — ปฏิบัติตามขั้นตอนความปลอดภัยของโรงงาน','The protection has already stopped the machine · this page is not a safety system — follow the plant safety procedure.')}</div>
+ <div class="row" style="margin-top:12px"><button class="btn pri" data-crit-ack="${rec.id}">✔ ${L('รับทราบ','Acknowledge')}</button><button class="btn" data-sub="prot">🛡 ${L('ดูระบบป้องกัน','View protections')}</button><button class="btn" data-close>${L('ปิด','Close')}</button></div>`)}
+/* ---- lifecycle ---- */
+function ackAlarm(id){const a=AL.active[id]||AL.rtn[id];if(!a)return;if(role().l<1){toast('🔒 '+L('ต้องสิทธิ์ Operator ขึ้นไปจึงรับทราบได้','Operator role or higher is required to acknowledge'));return}
+ a.ack=true;a.ackBy=USER.name||'?';a.ackTs=Date.now();SAFE.silUntil=0;soe('ack','รับทราบ: '+a.text+' โดย '+a.ackBy,'Acknowledged: '+a.text+' by '+a.ackBy);
+ if(id==='TEST'){delete AL.active.TEST}
+ if(AL.rtn[id]){delete AL.rtn[id]}
+ renderLists();chrome()}
+function ackAll(){if(role().l<1){toast('🔒 '+L('ต้องสิทธิ์ Operator ขึ้นไป','Operator role or higher is required'));return}
+ [...Object.keys(AL.active),...Object.keys(AL.rtn)].forEach(id=>{const a=AL.active[id]||AL.rtn[id];if(a&&!a.ack)ackAlarm(id)})}
+function shelve(id,min,why){const a=AL.active[id];if(!a||a.lvl==='trip'||role().l<2)return;SHELF[id]={until:Date.now()+min*60000,why,by:USER.name};a.shelved=true;
+ soe('shelve','พักการแจ้งเตือน '+min+' นาที: '+a.text+' เหตุผล: '+why+' โดย '+(USER.name||'?'),'Shelved '+min+' min: '+a.text+' reason: '+why+' by '+(USER.name||'?'));renderLists();chrome()}
+function alarmScan(){const now=Date.now();
+ RULES.forEach(r=>{let on=false;try{on=!!r.fn()}catch(e){}
+  const a=AL.active[r.id];let sh=SHELF[r.id];if(sh&&sh.until<=now){delete SHELF[r.id];sh=null;soe('shelve','สิ้นสุดการพัก: '+r.text,'Shelf expired: '+r.text);if(a)a.shelved=false}
+  const txt=r.text+(r.id==='RF.TRIP'&&S.rf.trip?' ['+S.rf.trip+']':'');
+  if(on&&!a){const prev=AL.rtn[r.id];const rec={id:r.id,sys:r.sys,lvl:r.lvl,text:txt,ts:now,ack:false,count:(prev?prev.count:0)+1,shelved:!!sh};delete AL.rtn[r.id];AL.active[r.id]=rec;
+   AL.hist.unshift({ts:now,id:r.id,text:txt,lvl:r.lvl,st:'เกิด'});ev(txt,r.lvl);soe('alarm',priN2(r.lvl,0)+': '+txt,priN2(r.lvl,1)+': '+txt);
+   if(r.lvl!=='warn'){const others=Object.values(AL.active).filter(x=>x.id!==r.id&&x.sys===r.sys&&x.lvl!=='warn'&&now-x.ts<4000);if(!FO[r.sys]||!Object.values(AL.active).some(x=>x.id===FO[r.sys].id)){FO[r.sys]={id:r.id,ts:now}}}
+   if(!sh)annun(rec);else soe('shelve','เกิดขณะพัก: '+txt,'Raised while shelved: '+txt)}
+  else if(on&&a&&a.text!==txt)a.text=txt;
+  else if(!on&&a){delete AL.active[r.id];AL.hist.unshift({ts:now,id:r.id,text:a.text,lvl:r.lvl,st:'หาย'});soe('rtn','กลับสู่ปกติ: '+a.text+(a.ack?'':' (ยังไม่รับทราบ)'),'Returned to normal: '+a.text+(a.ack?'':' (unacknowledged)'));if(!a.ack&&!a.shelved)AL.rtn[r.id]={...a,rtnTs:now}}});
+ if(AL.hist.length>200)AL.hist.length=200;
+ if(!Object.values(AL.active).some(x=>x.lvl!=='warn')&&!Object.keys(AL.rtn).length)for(const k in FO)delete FO[k];
+ hornTick(now);chrome()}
+const priN2=(l,i)=>PRI[l].n[i];
+const unacked=()=>[...Object.values(AL.active).filter(a=>!a.ack&&!a.shelved),...Object.values(AL.rtn)];
+function hornTick(now){const U=unacked().filter(a=>a.lvl!=='warn'&&!a.rtn);if(!U.length||!SAFE.snd||now<SAFE.silUntil)return;const worst=U.some(a=>a.lvl==='trip')?'trip':'alarm',gap=worst==='trip'?3200:8000;if(now-SAFE.lastHorn>gap){SAFE.lastHorn=now;horn(worst)}}
+/* ---- data health / lock ---- */
+function dataAge(){return S.live?(LIVE.on?(Date.now()-LIVE.rx)/1000:Infinity):0}
+function dataState(){if(!S.live)return'sim';if(!LIVE.on)return'off';return dataAge()>5?'stale':'good'}
+function lockBlocks(c,v){if(!LOCK.on)return false;if(c.kind==='bool'&&!v)return false;if(/AUTOSTOP$/.test(c.id))return false;return true}
+/* ---- chrome (header pill, alarm bar, title) ---- */
+let lastTitle='';
+function chrome(){const U=unacked(),act=Object.values(AL.active).filter(a=>!a.shelved),ds=dataState();
+ const worst=act.some(a=>a.lvl==='trip')?'trip':act.some(a=>a.lvl==='alarm')?'alarm':act.length?'warn':'';
+ const hs=$('#h-safe');if(hs){const st=worst||((ds==='stale'||ds==='off')?'comm':'ok');hs.className='pill safe '+st+(U.length?' un':'');
+  const t=st==='ok'?'✔ '+L('ปกติ','SAFE'):st==='comm'?'📡 '+L(ds==='off'?'ออฟไลน์':'ข้อมูลไม่สด',ds==='off'?'OFFLINE':'STALE'):PRI[st].ic+' '+(st==='trip'?'TRIP':st==='alarm'?'ALARM':L('เตือน','WARN'))+(act.length>1?' · '+act.length:'');hs.innerHTML='<span class="stx">'+t+'</span>'}
+ const hl=$('#h-lock');if(hl)hl.style.display=LOCK.on?'':'none';
+ document.body.classList.toggle('stale',ds==='stale'||ds==='off');
+ const bar=$('#albar');if(bar){let html='',cls='';
+  const top=[...U,...act.filter(a=>a.ack)].sort((a,b)=>PRI[a.lvl].o-PRI[b.lvl].o||b.ts-a.ts)[0];
+  if(ds==='stale'||ds==='off'){cls='warn';html=`<span class="ic">📡</span><span class="tx">${L(ds==='off'?'ไม่ได้เชื่อมต่อ Gateway — ค่าที่เห็นไม่ใช่ค่าล่าสุด · คำสั่งถูกบล็อก':'ข้อมูลไม่สด (เกิน 5 วินาที) — ค่าที่เห็นอาจเก่า · คำสั่งถูกบล็อก',ds==='off'?'Gateway not connected — values shown are not current · commands blocked':'Data is stale (over 5 s) — values may be old · commands blocked')}</span>`}
+  if(top&&top.lvl!=='warn'||(top&&U.length)){const un=U.length,isAck=top.ack;cls=top.lvl==='warn'?'warn':top.lvl;if(isAck)cls+=' acked';
+   html=`<span class="ic">${PRI[top.lvl].ic}</span><span class="tx"><b>${priN(top.lvl)}</b> · ${esc(top.text)}${un>1?' · +'+(un-1):''}${isAck?' · '+L('รับทราบแล้ว','acknowledged'):''}${FO[top.sys]&&FO[top.sys].id===top.id?' · FIRST-OUT':''}</span>`+(SAFE.snd&&un&&Date.now()<SAFE.silUntil?`<small>🔕</small>`:'')+(un&&SAFE.snd?`<button data-silence>🔕 ${L('ปิดเสียง','Silence')}</button>`:'')+(un?`<button data-ackall>✔ ${L('รับทราบ','Ack')}</button>`:'')+`<button data-sub="act">${L('ดู','View')}</button>`}
+  bar.className='albar '+cls;bar.style.display=html?'':'none';if(bar.dataset.h!==html){bar.dataset.h=html;bar.innerHTML=html}
+  const hh=$('header.top');if(hh)document.documentElement.style.setProperty('--hh',hh.offsetHeight+'px')}
+ const nt=(U.length?'🔴 ('+U.length+') ':'')+(LANG==='en'?'CoreDash CryoLink':'CoreDash CryoLink');if(nt!==lastTitle){lastTitle=nt;document.title=nt}}
+/* ---- protection board ---- */
+const PROT=[
+ ...[0,1].map(i=>({sys:'ch',n:['ความดันจ่ายสูง วงจร '+(i+1),'High discharge pressure · circuit '+(i+1)],tag:'CH.C'+(i+1)+'.PD',get:()=>S.ch.c[i].pd,u:'bar',d:1,dir:'hi',nom:11,w:15.5,a:15.5,t:19,latched:()=>S.ch.c[i].trip==='HP',act:['ทริปที่ >19 bar (ค้างจนรีเซ็ต)','Trip above 19 bar (latched until reset)']})),
+ ...[0,1].map(i=>({sys:'ch',n:['ความดันดูดต่ำ วงจร '+(i+1),'Low suction pressure · circuit '+(i+1)],tag:'CH.C'+(i+1)+'.PS',get:()=>S.ch.c[i].ps,u:'bar',d:1,dir:'lo',nom:3,w:1.4,a:1.1,t:0.6,act:['แจ้งเตือนที่ <1.1 bar','Alarm below 1.1 bar']})),
+ ...[0,1].map(i=>({sys:'ch',n:['Superheat ต่ำ วงจร '+(i+1),'Low superheat · circuit '+(i+1)],tag:'CH.C'+(i+1)+'.SH',get:()=>S.ch.c[i].sh,u:'K',d:1,dir:'lo',nom:6,w:2.5,a:2.5,t:0.5,act:['เตือนที่ <2.5 K (กันของเหลวเข้าคอมเพรสเซอร์)','Warning below 2.5 K (prevents liquid flood-back)']})),
+ {sys:'ch',n:['การไหลน้ำเย็น','Chilled-water flow'],tag:'CH.FLOW',get:()=>S.ch.flow,u:'m³/h',d:1,dir:'lo',nom:36,w:15,a:8,t:5,latched:()=>S.ch.tripUnit==='NOFLOW',act:['ทริปถ้าไม่มีน้ำไหล >6 วินาที','Trip if no flow for more than 6 s']},
+ {sys:'ch',n:['กันน้ำแข็ง (น้ำเย็นออก)','Freeze protection (CHWS)'],tag:'CH.TT5',get:()=>S.ch.tsup,u:'°C',d:1,dir:'lo',nom:7,w:5,a:4,t:3,latched:()=>S.ch.tripUnit==='FREEZE',act:['ทริปที่ <3 °C','Trip below 3 °C']},
+ {sys:'rf',n:['ความดันจ่ายสูง','High discharge pressure'],tag:'RF.PD',get:()=>S.rf.pd,u:'bar',d:1,dir:'hi',nom:10,w:17,a:17,t:19,latched:()=>S.rf.trip==='HP',act:['Alarm >17 · ทริป >19 bar','Alarm >17 · trip >19 bar']},
+ {sys:'rf',n:['ความดันต่างน้ำมันต่ำ','Low oil differential pressure'],tag:'RF.POIL',get:()=>S.rf.pdiff,u:'bar',d:1,dir:'lo',nom:4,w:3,a:2,t:1,latched:()=>S.rf.trip==='OILP',act:['Alarm <2 · ทริป <1 bar (6 วินาที)','Alarm <2 · trip <1 bar (6 s)']},
+ {sys:'rf',n:['อุณหภูมิน้ำมันสูง','High oil temperature'],tag:'RF.TOIL',get:()=>S.rf.toil,u:'°C',d:1,dir:'hi',nom:45,w:62,a:62,t:70,latched:()=>S.rf.trip==='TOIL',act:['Alarm >62 · ทริป >70 °C','Alarm >62 · trip >70 °C']},
+ {sys:'rf',n:['การไหลน้ำหล่อเย็น','Cooling-water flow'],tag:'RF.CWF',get:()=>S.rf.cwflow,u:'m³/h',d:1,dir:'lo',nom:25,w:18,a:12,t:5,latched:()=>S.rf.trip==='CW',act:['Alarm <12 · ทริป <5 m³/h (5 วินาที)','Alarm <12 · trip <5 m³/h (5 s)']},
+ {sys:'rf',n:['ระดับ Liquefier ต่ำ','Low Liquefier level'],tag:'RF.LIT1',get:()=>S.rf.lev,u:'%',d:0,dir:'lo',nom:50,w:20,a:20,t:4,latched:()=>S.rf.trip==='LLL',act:['เตือน <20% · ทริป <4%','Warning <20% · trip <4%']},
+ {sys:'rf',n:['วาล์ว V1/V7 เปิดขณะเดิน','Valves V1/V7 open while running'],tag:'RF.V',get:()=>Math.min(S.rf.v[0].pos,S.rf.v[6].pos)*100,u:'%',d:0,dir:'lo',nom:100,w:90,a:60,t:50,latched:()=>S.rf.trip==='VLV',act:['ทริปถ้าปิดขณะคอมเพรสเซอร์เดิน','Trip if closed while the compressor runs']}];
+function protEval(p){const v=p.get();let st='ok';const hi=p.dir==='hi',bad=(x)=>hi?v>=x:v<=x;if(p.latched&&p.latched())st='trip';else if(bad(p.t))st='trip';else if(bad(p.a))st='alarm';else if(bad(p.w))st='warn';
+ const frac=clamp(hi?(v-p.nom)/(p.t-p.nom):(p.nom-v)/(p.nom-p.t),0,1);return{v,st,frac}}
+const STN={ok:['ปกติ','OK'],warn:['เตือน','WARN'],alarm:['ALARM','ALARM'],trip:['ทริป','TRIP']};
+/* ---- UI: alarm center ---- */
+function buildAlmShell(){$('#v-alm').innerHTML='<div id="alm-root"></div>'}
+let almSig='';
+function almSub(){return[['act','🔔',L('แจ้งเตือน','Alarms')],['prot','🛡',L('ระบบป้องกัน','Protection')],['soe','📜',L('ลำดับเหตุการณ์','Events')],['aud','🧾',L('บันทึกคำสั่ง','Audit')],['set','⚙',L('ตั้งค่า/ทดสอบ','Settings')]]}
+function renderAlm(){const root=$('#alm-root');if(!root)return;
+ const A=Object.values(AL.active).sort((a,b)=>PRI[a.lvl].o-PRI[b.lvl].o||b.ts-a.ts),R=Object.values(AL.rtn);
+ const sig=[LANG,SAFE.sub,CUR.sys,LOCK.on,SAFE.snd,SAFE.notif,role().n,USER.name,A.map(a=>a.id+a.ack+(a.shelved?1:0)+a.count).join(),R.map(a=>a.id).join(),SOE.length,AUDIT.length,Object.keys(FO).join(),SAFE.sub==='aud'?'v':''].join('|');
+ if(sig===almSig){updProt();return}almSig=sig;
+ const tabs=`<div class="seg subseg">${almSub().map(s=>`<button data-sub="${s[0]}" class="${SAFE.sub===s[0]?'on':''}">${s[1]} ${s[2]}${s[0]==='act'&&(A.length||R.length)?' <span class="tag bd">'+(A.length+R.length)+'</span>':''}</button>`).join('')}</div>`;
+ let body='';
+ if(SAFE.sub==='act')body=actView(A,R);else if(SAFE.sub==='prot')body=protView();else if(SAFE.sub==='soe')body=soeView();else if(SAFE.sub==='aud')body=audView();else body=setView();
+ root.innerHTML=tabs+body;if(SAFE.sub==='aud')fillAudit();updProt()}
+function sysName(s){return s==='ch'?L('ชิลเลอร์','Chiller'):s==='rf'?L('ยูนิต Cl₂','Cl₂ unit'):L('ทั้งหมด','All')}
+function actView(A,R){const nU=unacked().length,rate=SOE.filter(e=>e.type==='alarm'&&Date.now()-e.ts<600000).length;
+ const kp=`<div class="grid g4" style="margin-bottom:12px"><div class="kpi ${A.some(a=>a.lvl==='trip')?'bd':A.length?'wr':'ok'}"><span>${L('แจ้งเตือนค้าง','Active')}</span><b>${A.length}</b></div><div class="kpi ${nU?'bd':'ok'}"><span>${L('ยังไม่รับทราบ','Unacknowledged')}</span><b>${nU}</b></div><div class="kpi ${rate>10?'bd':'ok'}"><span>${L('อัตราเกิดใน 10 นาที','Raised in 10 min')}</span><b>${rate}</b><small>${rate>10?L('มากผิดปกติ','flood!'):L('ปกติ ≤10','normal ≤10')}</small></div><div class="kpi"><span>${L('พักการแจ้งเตือน','Shelved')}</span><b>${Object.keys(SHELF).length}</b></div></div>`;
+ const row=a=>{const fo=FO[a.sys]&&FO[a.sys].id===a.id;return`<tr class="alr ${a.ack?'':'un'} ${a.lvl}" data-al="${a.id}"><td><span class="tag ${PRI[a.lvl].cls}">${PRI[a.lvl].ic} ${PRI[a.lvl].p}</span></td><td>${fmtMs(a.ts)}</td><td>${sysName(a.sys)}</td><td>${esc(a.text)}${fo?' <span class="tag bd">FIRST-OUT</span>':''}${a.count>1?' <small style="color:var(--mu)">×'+a.count+'</small>':''}${a.shelved?' <span class="tag mu">🔕 '+L('พัก','shelved')+'</span>':''}</td><td>${a.ack?'<span class="tag ok">✔ '+esc(a.ackBy||'')+'</span>':'<span class="tag bd">'+L('รอรับทราบ','UNACK')+'</span>'}</td></tr>`};
+ const rt=R.map(a=>`<tr class="alr un" data-al="${a.id}"><td><span class="tag mu">${PRI[a.lvl].p}</span></td><td>${fmtMs(a.rtnTs)}</td><td>${sysName(a.sys)}</td><td>${esc(a.text)}<br><small style="color:var(--okt)">✔ ${L('กลับสู่ปกติแล้ว แต่ยังไม่รับทราบ','Returned to normal — not yet acknowledged')}</small></td><td><span class="tag wr">${L('รอรับทราบ','UNACK')}</span></td></tr>`).join('');
+ return kp+`<div class="card"><div class="row"><h3 style="flex:1;margin:0">${L('แจ้งเตือนที่ยังค้างอยู่','Active alarms')}</h3><button class="btn sm" data-silence>🔕 ${L('ปิดเสียง 60 วิ','Silence 60 s')}</button><button class="btn sm pri" data-ackall>✔ ${L('รับทราบทั้งหมด','Acknowledge all')}</button></div>
+ ${A.length||R.length?`<div class="tw"><table><tr><th>${L('ระดับ','Pri')}</th><th>${L('เวลา','Time')}</th><th>${L('ระบบ','System')}</th><th>${L('รายการ (แตะเพื่อดูวิธีตรวจ)','Alarm (tap for guidance)')}</th><th></th></tr>${A.map(row).join('')}${rt}</table></div>`:`<div class="banner ok">✔ ${L('ไม่มีแจ้งเตือนค้าง — ระบบป้องกันทุกตัวปกติ','No active alarms — all protections healthy')}</div>`}</div>
+ <div class="card"><h3>${L('ประวัติแจ้งเตือนล่าสุด','Recent alarm history')}</h3><div class="tw"><table><tr><th>${L('เวลา','Time')}</th><th>${L('สถานะ','State')}</th><th>${L('รายการ','Alarm')}</th></tr>${AL.hist.slice(0,40).map(h=>`<tr><td>${fmtT(h.ts)}</td><td><span class="tag ${h.st==='เกิด'?PRI[h.lvl].cls:'ok'}">${h.st==='เกิด'?L('เกิด','Raised'):L('หาย','Cleared')}</span></td><td>${esc(h.text)}</td></tr>`).join('')||'<tr><td colspan="3">—</td></tr>'}</table></div></div>`}
+function protView(){const rows=PROT.filter(p=>p.sys===CUR.sys||false);
+ return`<div class="card"><div class="row"><h3 style="flex:1;margin:0">🛡 ${L('สถานะระบบป้องกัน','Protection status')} · ${CUR.sys==='ch'?L('ชิลเลอร์ 30RBM','Chiller 30RBM'):L('ยูนิต Cl₂','Cl₂ unit')}</h3></div>
+ <div class="seg" style="margin:8px 0">${[['ch',L('ชิลเลอร์','Chiller')],['rf',L('ยูนิต Cl₂','Cl₂ unit')]].map(s=>`<button data-psys="${s[0]}" class="${CUR.sys===s[0]?'on':''}">${s[1]}</button>`).join('')}</div>
+ <p style="margin:0 0 10px;color:var(--mu);font-size:14px">${L('แถบแสดง “ระยะห่างก่อนถึงจุดทริป” แบบสด · ค่าตั้งของระบบป้องกันถูกบังคับที่ PLC/ฮาร์ดแวร์ หน้านี้อ่านอย่างเดียว ไม่สามารถแก้ได้','The bar shows live “margin to trip” · protection setpoints are enforced in the PLC/hardware — this page is read-only and cannot change them.')}</p>
+ ${rows.map((p,i)=>`<div class="prot" data-pi="${PROT.indexOf(p)}"><div class="ph"><b>${esc(L(p.n[0],p.n[1]))}</b><span class="tag" data-ps></span></div><div class="pb"><i data-pbar></i></div><div class="pm"><span class="mono" data-pv>—</span><small>${esc(L(p.act[0],p.act[1]))}</small></div></div>`).join('')}</div>
+ ${CUR.sys==='rf'?permView():''}`}
+function permView(){const c=CM['RF.CMD.COMP'];let ch=[];try{ch=c.checks(S,true,2)}catch(e){}return`<div class="card"><h3>${L('เงื่อนไขอนุญาตสตาร์ทคอมเพรสเซอร์ (Permissives)','Compressor start permissives')}</h3>${ch.map(x=>`<div class="chk ${x.ok?'ok':'no'}">${x.ok?'✔':'✖'} <span>${esc(TR(x.msg))}</span></div>`).join('')||'—'}</div>`}
+function updProt(){$$('.prot').forEach(el=>{const p=PROT[+el.dataset.pi];if(!p)return;const e=protEval(p);el.className='prot '+e.st;el.querySelector('[data-pv]').textContent=fx(e.v,p.d)+' '+p.u;el.querySelector('[data-pbar]').style.width=Math.max(2,e.frac*100)+'%';const s=el.querySelector('[data-ps]');s.className='tag '+(e.st==='ok'?'ok':e.st==='warn'?'wr':'bd');s.textContent=(e.st==='ok'?'✔ ':e.st==='warn'?'▲ ':e.st==='alarm'?'◆ ':'⛔ ')+L(STN[e.st][0],STN[e.st][1])});
+ const lk=$('#lk-st');if(lk){const ds=dataState();lk.innerHTML=`${L('การเชื่อมต่อข้อมูล','Data link')}: <b>${ds==='sim'?'DEMO':ds==='good'?'LIVE · '+L('ปกติ','good'):ds==='stale'?'LIVE · '+L('ข้อมูลไม่สด','STALE'):L('ไม่เชื่อมต่อ','OFFLINE')}</b> · ${L('อายุข้อมูล','age')} ${ds==='sim'?'0.0':isFinite(dataAge())?dataAge().toFixed(1):'—'} s`}}
+function soeView(){const T={alarm:['🔔','bd'],rtn:['✔','ok'],ack:['👍','ok'],cmd:['🎛','mu'],shelve:['🔕','wr'],test:['🧪','mu'],lock:['🔒','wr'],sys:['⚙','mu']};
+ return`<div class="card"><div class="row"><h3 style="flex:1;margin:0">${L('ลำดับเหตุการณ์ (SOE) — เรียงตามเวลา','Sequence of events (SOE) — time ordered')}</h3><button class="btn sm" id="soe-csv">⬇ CSV</button></div><p style="margin:6px 0 10px;color:var(--mu);font-size:14px">${L('บันทึกทุกเหตุการณ์ละเอียดระดับมิลลิวินาที เก็บค้างในเครื่องนี้ (400 รายการล่าสุด) ใช้สืบหาสาเหตุหลังเกิดทริป — ระบบจริงควรเก็บที่ Gateway/เซิร์ฟเวอร์','Every event is time-stamped to the millisecond and kept on this device (latest 400) to trace the cause after a trip — a real system should also store it on the Gateway/server.')}</p><div class="tw"><table><tr><th>${L('เวลา','Time')}</th><th></th><th>${L('เหตุการณ์','Event')}</th><th>${L('ผู้ใช้','User')}</th></tr>${SOE.slice(0,120).map(e=>`<tr><td class="mono">${fmtMs(e.ts)}</td><td><span class="tag ${(T[e.type]||T.sys)[1]}">${(T[e.type]||T.sys)[0]}</span></td><td>${esc(TR(LANG==='en'?e.en:e.th))}</td><td>${esc(e.user||'')}</td></tr>`).join('')||'<tr><td colspan="4">—</td></tr>'}</table></div></div>`}
+function audView(){const v=auditVerify();const st=v.bad>=0?`<span class="tag bd">✖ ${L('พบการแก้ไขย้อนหลังที่รายการ','Tampering detected at entry')} #${AUDIT.length-v.bad}</span>`:`<span class="tag ok">✔ ${L('ตรวจผ่าน','Verified')} ${v.ok} ${L('รายการ (โซ่แฮช SHA-256)','entries (SHA-256 hash chain)')}</span>`;
+ return`<div class="card"><div class="row"><h3 style="flex:1;margin:0">${L('บันทึกคำสั่ง (Audit log)','Command audit log')}</h3><button class="btn sm" id="au-csv">⬇ CSV</button><button class="btn sm" id="au-clr">${L('ล้าง','Clear')}</button></div>
+ <div class="row" style="margin:8px 0">${st}${v.legacy?`<small style="color:var(--mu)">${v.legacy} ${L('รายการเก่าไม่มีแฮช','older entries without hash')}</small>`:''}</div>
+ <p style="margin:0 0 8px;color:var(--mu);font-size:13.5px">${L('แต่ละคำสั่งผูกแฮชต่อกันเป็นโซ่ ถ้ามีการแก้/ลบรายการย้อนหลังในเครื่องนี้ ระบบจะตรวจพบ · การป้องกันเต็มรูปแบบต้องเก็บ log ที่ Gateway/เซิร์ฟเวอร์','Each command is hash-chained to the previous one, so editing or deleting past entries on this device is detected · full protection needs the log stored on the Gateway/server.')}</p>
+ <div class="tw" id="au-tb"></div></div>`}
+function setView(){const ds=dataState();return`<div class="card"><h3>${L('ล็อกการสั่งงาน (Control lock)','Control lock')}</h3><p style="margin:0 0 10px;color:var(--mu);font-size:14px">${L('เมื่อล็อก ทุกคำสั่งจะถูกปฏิเสธ ยกเว้นคำสั่ง “หยุด” เพื่อให้เข้าสู่สภาวะปลอดภัยได้เสมอ · ปลดล็อกต้องสิทธิ์ Engineer','When locked every command is rejected except “stop” commands, so the plant can always be brought to a safe state · unlocking needs the Engineer role.')}</p>
+ <div class="row"><button class="btn ${LOCK.on?'bad':'pri'}" id="lock-t">${LOCK.on?'🔓 '+L('ปลดล็อก (Engineer)','Unlock (Engineer)'):'🔒 '+L('ล็อกการสั่งงาน','Lock controls')}</button><span class="tag ${LOCK.on?'bd':'ok'}">${LOCK.on?L('ล็อกอยู่','LOCKED'):L('ปลดล็อก','Unlocked')}</span></div></div>
+ <div class="card"><h3>${L('เสียงและการแจ้งเตือน','Sound and notifications')}</h3>
+ <div class="ctl"><div class="nm"><b>🔊 ${L('เสียงไซเรนแจ้งเตือน','Alarm horn')}</b><small>${L('ทริปเสียงถี่ · ALARM เสียงสั้นสองครั้ง · ดังซ้ำจนกว่าจะรับทราบ (เบราว์เซอร์ต้องกดเปิดเสียงก่อน)','Trip: fast siren · Alarm: double beep · repeats until acknowledged (the browser needs you to enable sound first)')}</small></div><button class="sw ${SAFE.snd?'on':''}" id="snd-t" aria-label="sound"></button></div>
+ <div class="ctl"><div class="nm"><b>🔔 ${L('แจ้งเตือนของเบราว์เซอร์','Browser notifications')}</b><small>${L('เด้งแจ้งเตือนเมื่อสลับไปแท็บ/แอปอื่น ขณะหน้านี้ยังเปิดอยู่ · ถ้าปิดหน้านี้ต้องใช้การแจ้งเตือนจาก Gateway (LINE/อีเมล/SMS)','Pops up when you switch to another tab/app while this page is still open · if the page is closed, use Gateway-side notifications (LINE/email/SMS).')}</small></div><button class="sw ${SAFE.notif?'on':''}" id="ntf-t" aria-label="notify"></button></div>
+ <div class="row" style="margin-top:8px"><button class="btn" id="horn-test">🔊 ${L('ทดสอบเสียง','Test horn')}</button><button class="btn" id="al-test">🧪 ${L('ทดสอบระบบแจ้งเตือนทั้งชุด','Run alarm self-test')}</button></div>${SAFE.blocked&&SAFE.snd?`<div class="note bd">${L('เบราว์เซอร์บล็อกเสียง — แตะ “ทดสอบเสียง” หนึ่งครั้งเพื่อเปิด','The browser blocked audio — tap “Test horn” once to enable it.')}</div>`:''}</div>
+ <div class="card"><h3>${L('สถานะความน่าเชื่อถือของระบบ','System integrity')}</h3><div id="lk-st" style="margin-bottom:6px"></div>
+ <div class="chk ${ds==='good'||ds==='sim'?'ok':'no'}">${ds==='good'||ds==='sim'?'✔':'✖'} ${L('ข้อมูลสด · ตรวจอายุข้อมูลทุกครั้ง ถ้าเกิน 5 วินาทีจะบล็อกคำสั่งและขึ้นเตือน','Live data · age is checked continuously; over 5 s commands are blocked and a warning is raised')}</div>
+ <div class="chk ok">✔ ${L('ทุกคำสั่งผ่านสิทธิ์ผู้ใช้ + Interlock + กดค้างยืนยัน และบันทึกลง Audit log แบบโซ่แฮช','Every command passes role + interlock + hold-to-confirm and is recorded in a hash-chained audit log')}</div>
+ <div class="chk ok">✔ ${L('แจ้งเตือนต้องรับทราบ · กลับสู่ปกติแล้วยังค้างจนกว่าจะรับทราบ · แสดง First-out','Alarms must be acknowledged · stay listed after returning to normal until acknowledged · first-out shown')}</div>
+ <div class="chk ok">✔ ${L('การแจ้งเตือนทริปมีสี รูปทรง และเสียง (ไม่พึ่งสีอย่างเดียว)','Trips use colour, shape and sound (never colour alone)')}</div>
+ <div class="note bd" style="margin-top:10px"><b>${L('ข้อควรทราบ','Please note')}:</b> ${L('CryoLink ไม่ใช่ระบบ Safety (ESD/SIS) · ระบบป้องกันหลักต้องอยู่ที่ PLC/ฮาร์ดแวร์ และปุ่มหยุดฉุกเฉินจริงต้องเป็นฮาร์ดแวร์เสมอ','CryoLink is not a safety system (ESD/SIS) · primary protection must be in the PLC/hardware and the real emergency stop must always be a hardware button.')}</div></div>
+ <div class="card"><h3>${L('หยุดอย่างปลอดภัย (Controlled stop)','Controlled stop')}</h3><p style="margin:0 0 10px;color:var(--mu);font-size:14px">${L('สั่งหยุดตามลำดับของระบบที่เลือก (ลดโหลด → หยุดคอมเพรสเซอร์ → หยุดปั๊ม) ผ่านขั้นตอนยืนยันตามปกติ · นี่ไม่ใช่ E-Stop','Runs the normal stop sequence of the selected system (unload → stop compressors → stop pumps) through the usual confirmation · this is NOT an E-Stop.')}</p><button class="btn bad" id="cstop">⏹ ${L('หยุดอย่างปลอดภัย','Controlled stop')} · ${CUR.sys==='ch'?L('ชิลเลอร์','Chiller'):L('ยูนิต Cl₂','Cl₂ unit')}</button></div>`}
+/* ---- alarm detail ---- */
+function almDetail(id){const a=AL.active[id]||AL.rtn[id];if(!a)return;const g=gdOf(id),eng=role().l>=2&&a.lvl!=='trip'&&AL.active[id];
+ openSheet(`<div class="hd"><h3>${PRI[a.lvl].ic} ${esc(a.text)}</h3><button class="x" data-close aria-label="close">×</button></div>
+ <div class="grid g2"><div class="kpi"><span>${L('ระดับ','Priority')}</span><b style="font-size:19px">${PRI[a.lvl].p} · ${priN(a.lvl)}</b></div><div class="kpi"><span>${L('เริ่มเมื่อ','Raised')}</span><b class="mono" style="font-size:19px">${fmtMs(a.ts)}</b><small>${L('เกิดซ้ำ','count')} ×${a.count||1}</small></div></div>
+ ${FO[a.sys]&&FO[a.sys].id===a.id?`<div class="note bd">FIRST-OUT — ${L('เป็นเหตุแรกที่เกิดก่อนเหตุอื่น มักเป็นต้นเหตุ','this alarm came first and is the likely root cause')}</div>`:''}
+ ${g?`<h3 style="margin-top:12px">${L('วิธีตรวจเบื้องต้น','What to check')}</h3><p style="margin:0">${esc(g[LANG==='en'?1:0])}</p><small style="color:var(--mu)">${L('คำแนะนำทั่วไป — ปฏิบัติตามขั้นตอนของโรงงานเสมอ','General guidance — always follow your plant procedure.')}</small>`:''}
+ <div class="row" style="margin-top:12px">${a.ack?`<span class="tag ok">✔ ${L('รับทราบโดย','Acknowledged by')} ${esc(a.ackBy||'')}</span>`:`<button class="btn pri" data-ack1="${id}">✔ ${L('รับทราบ','Acknowledge')}</button>`}${eng?`<select id="sh-why" class="f" style="width:auto"><option>${L('ซ่อมบำรุง/ตรวจเช็ก','Maintenance / inspection')}</option><option>${L('เซนเซอร์ผิดพลาด','Faulty sensor')}</option><option>${L('อื่นๆ (ระบุใน Audit)','Other')}</option></select><button class="btn" data-shelve="${id}" data-min="30">🔕 ${L('พัก 30 นาที','Shelve 30 min')}</button>`:''}</div>
+ ${a.lvl!=='trip'&&role().l<2?`<small style="color:var(--mu)">${L('การพักแจ้งเตือนต้องสิทธิ์ Engineer · ทริปพักไม่ได้','Shelving needs the Engineer role · trips can never be shelved')}</small>`:''}`)}
+function alarmTest(){audioOn();SAFE.snd=true;LS.set('cryo.snd','1');const now=Date.now();AL.active.TEST={id:'TEST',sys:'all',lvl:'alarm',text:L('ทดสอบระบบแจ้งเตือน (ไม่ใช่เหตุจริง)','Alarm system self-test (not a real event)'),ts:now,ack:false,count:1};soe('test','ทดสอบระบบแจ้งเตือน โดย '+(USER.name||'?'),'Alarm self-test by '+(USER.name||'?'));horn('alarm');toast(L('🧪 ทดสอบ: ควรเห็นแถบแดงด้านบน ได้ยินเสียง และต้องกดรับทราบ','🧪 Test: you should see the red bar, hear the horn and have to acknowledge'));chrome();renderLists()}
+function safetyClick(t){let el;
+ if(el=t.closest('[data-sub]')){SAFE.sub=el.dataset.sub;if(t.closest('#sheet'))closeSheet();go('alm');almSig='';renderLists();return true}
+ if(t.closest('[data-silence]')){SAFE.silUntil=Date.now()+60000;soe('sys','ปิดเสียง 60 วินาที โดย '+(USER.name||'?'),'Horn silenced 60 s by '+(USER.name||'?'));chrome();renderLists();return true}
+ if(t.closest('[data-ackall]')){ackAll();return true}
+ if(el=t.closest('[data-crit-ack]')){ackAlarm(el.dataset.critAck);closeSheet();return true}
+ if(el=t.closest('[data-ack1]')){ackAlarm(el.dataset.ack1);closeSheet();return true}
+ if(el=t.closest('[data-shelve]')){shelve(el.dataset.shelve,+el.dataset.min,$('#sh-why').value);closeSheet();return true}
+ if(el=t.closest('tr[data-al]')){almDetail(el.dataset.al);return true}
+ if(el=t.closest('[data-psys]')){CUR.sys=el.dataset.psys;LS.set('cryo.sys',CUR.sys);almSig='';renderLists();return true}
+ if(t.closest('#snd-t')){SAFE.snd=!SAFE.snd;LS.set('cryo.snd',SAFE.snd?'1':'0');if(SAFE.snd){audioOn();horn('warn')}almSig='';renderLists();return true}
+ if(t.closest('#horn-test')){audioOn();SAFE.snd=true;LS.set('cryo.snd','1');horn('trip');almSig='';setTimeout(renderLists,300);return true}
+ if(t.closest('#ntf-t')){if(SAFE.notif){SAFE.notif=false;LS.set('cryo.notif','0');almSig='';renderLists()}else if('Notification' in window){Notification.requestPermission().then(p=>{SAFE.notif=p==='granted';LS.set('cryo.notif',SAFE.notif?'1':'0');if(!SAFE.notif)toast(L('เบราว์เซอร์ไม่อนุญาตการแจ้งเตือน','Browser notifications were not allowed'));almSig='';renderLists()})}else toast(L('เบราว์เซอร์นี้ไม่รองรับ','Not supported in this browser'));return true}
+ if(t.closest('#al-test')){alarmTest();return true}
+ if(t.closest('#lock-t')){if(LOCK.on){if(role().l<2){toast('🔒 '+L('ปลดล็อกต้องสิทธิ์ Engineer','Unlocking needs the Engineer role'));return true}LOCK.on=false;soe('lock','ปลดล็อกการสั่งงานโดย '+USER.name,'Controls unlocked by '+USER.name)}else{if(role().l<1){toast('🔒 '+L('ต้องสิทธิ์ Operator ขึ้นไป','Operator role or higher is required'));return true}LOCK.on=true;soe('lock','ล็อกการสั่งงานโดย '+USER.name,'Controls locked by '+USER.name)}
+  LS.set('cryo.lock',LOCK.on?'1':'0');almSig='';renderLists();chrome();return true}
+ if(t.closest('#cstop')){if(CUR.sys==='ch')ask('CH.CMD.RUN',false);else ask('RF.CMD.AUTOSTOP',true);return true}
+ if(t.closest('#soe-csv')){dl('cryolink-events.csv',csv([['time','type','event','user'],...SOE.map(e=>[new Date(e.ts).toISOString(),e.type,e.en,e.user])]));return true}
+ return false}
+
+function fillAudit(){const el=$('#au-tb');if(!el)return;el.innerHTML=AUDIT.length?`<table><tr><th>${L('เวลา','Time')}</th><th>${L('ผู้ใช้','User')}</th><th>${L('โหมด','Mode')}</th><th>${L('คำสั่ง','Command')}</th><th>${L('จาก → เป็น','From → to')}</th><th>${L('ผล','Result')}</th><th>#</th></tr>${AUDIT.slice(0,60).map(a=>`<tr><td>${fmtD(a.ts)}</td><td>${esc(a.user)}<br><small style="color:var(--mu)">${a.role}</small></td><td>${a.mode}</td><td>${esc(a.label)}<br><small class="mono" style="color:var(--mu)">${a.tag}</small></td><td>${esc(a.from)} → ${esc(a.to)}</td><td><span class="tag ${a.res==='สำเร็จ'?'ok':a.res.startsWith('รอ')?'wr':'bd'}">${esc(a.res)}</span></td><td class="mono" style="font-size:11px;color:var(--mu)">${a.h?a.h.slice(0,8):'—'}</td></tr>`).join('')}</table>`:`<div class="note">${L('ยังไม่มีคำสั่ง — ลองสั่งงานที่แท็บ “สั่งงาน”','No commands yet — try one on the “Control” tab')}</div>`}
 
 /* ================= LIVE gateway adapter ================= */
 const LIVE={ws:null,on:false,rx:0,url:LS.get('cryo.ws')||'',pend:{},seq:0};
@@ -903,7 +1125,15 @@ const MAN=[
 <table><tr><th>สิทธิ์</th><th>ทำอะไรได้</th></tr><tr><td>Viewer</td><td>ดูอย่างเดียว</td></tr><tr><td>Operator</td><td>เดิน/หยุด · เปลี่ยน Setpoint ในช่วงปลอดภัย · เปิด-ปิดปั๊ม วาล์ว · รีเซ็ตทริป · ลำดับสตาร์ท/หยุด</td></tr><tr><td>Engineer</td><td>ทุกอย่างของ Operator + Setpoint นอกช่วง · ตั้ง EXV/LCV มือ · Hot-gas bypass</td></tr></table>
 <div class="note bd"><b>สำคัญ:</b> PIN ในหน้านี้ใช้สาธิตเท่านั้น (ฝั่งเบราว์เซอร์ใครก็ดูโค้ดได้) ระบบจริงต้องตรวจสิทธิ์และ Interlock ที่ <b>Gateway/PLC อีกชั้นหนึ่งเสมอ</b> — หน้าเว็บเป็นเพียงตัวสั่ง ไม่ใช่ตัวป้องกัน</div>
 <p>ตัวอย่าง Interlock ที่สาธิต: คอมเพรสเซอร์ Cl₂ ต้องเปิดวาล์ว V1/V2/V6/V7, มีน้ำหล่อเย็นไหล, ปั๊มน้ำมันเดิน ≥ 8 วินาทีและความดันต่าง ≥ 1.5 bar, น้ำมัน ≥ 35 °C และระดับ Liquefier ≥ 20% จึงจะสตาร์ทได้ · ปิด V1/V2/V6/V7 ขณะเครื่องเดินไม่ได้</p>`],
-['ใช้งานบน PC / จอใหญ่ห้องควบคุม',`<ul><li>เปิดด้วย Chrome หรือ Edge — กด <code>F11</code> เพื่อเต็มจอสำหรับจอแสดงผลห้องควบคุม</li><li>ลิงก์ลัด: <code>?sys=rf</code> เปิดยูนิต Cl₂ · <code>#pid</code> เปิดแผนผังทันที เช่น <code>…/cryo/?sys=ch#pid</code></li><li>ปุ่ม − ⤢ + มุมแผนผังใช้ซูม · เทรนด์แสดง 5 นาทีล่าสุด ส่งออก CSV ได้</li><li>แท็บ “คู่มือ” กดพิมพ์ (Ctrl+P) จะได้เฉพาะคู่มือ ใช้ทำ PDF แจกลูกค้าได้</li><li>ต่อ Gateway ผ่านเครือข่ายโรงงาน (LAN) ให้ได้ความหน่วงต่ำสุด</li></ul>`],
+['ระบบแจ้งเตือนและความปลอดภัย',`<p>หัวใจของ CryoLink คือทำให้ผู้ปฏิบัติงาน “รู้ทันที ตรวจได้ และมั่นใจว่าไม่พลาด” ไปที่แท็บ <b>แจ้งเตือน</b> (หรือแตะป้ายสถานะ ✔ ปกติ / ⛔ TRIP ที่แถบบน)</p>
+<table><tr><th>ระดับ</th><th>ความหมาย</th><th>การแจ้งเตือน</th></tr>
+<tr><td>⛔ P1 วิกฤต · ทริป</td><td>ระบบป้องกันหยุดเครื่องแล้ว ค้างจนกว่าจะแก้สาเหตุและรีเซ็ต</td><td>แถบแดงกะพริบ + หน้าต่างสรุปสาเหตุ + เสียงไซเรนถี่ + สั่นมือถือ</td></tr>
+<tr><td>◆ P2 สูง · ALARM</td><td>ผิดปกติ ต้องดำเนินการ</td><td>แถบแดง + เสียงสองครั้งซ้ำ + สั่น</td></tr>
+<tr><td>▲ P3 กลาง · เตือน</td><td>ควรตรวจ</td><td>แถบเหลือง + เสียงเบา</td></tr></table>
+<ul><li><b>ต้องรับทราบ:</b> ผู้ใช้ Operator ขึ้นไปกด “รับทราบ” ระบบบันทึกชื่อและเวลา · เสียงดังซ้ำจนกว่าจะรับทราบ (ปุ่ม “ปิดเสียง 60 วิ” เป็นการพักเสียง ไม่ใช่การรับทราบ)</li><li><b>กลับสู่ปกติแล้วยังค้างรายการ</b> จนกว่าจะรับทราบ เพื่อไม่ให้เหตุที่เกิดช่วงไม่มีคนเห็นหายไปเงียบๆ</li><li><b>First-out:</b> เหตุที่เกิดก่อนเหตุอื่นจะติดป้าย FIRST-OUT มักเป็นต้นเหตุ</li><li><b>แตะรายการแจ้งเตือน</b> เพื่อดูวิธีตรวจเบื้องต้น · Engineer พักการแจ้งเตือน (Shelve) ได้ 30 นาทีพร้อมเหตุผล (บันทึกไว้) · ทริปพักไม่ได้</li><li><b>ระบบป้องกัน:</b> แสดงแถบ “ระยะห่างก่อนถึงจุดทริป” แบบสดของทุกจุดสำคัญ และเงื่อนไขอนุญาตสตาร์ท (Permissives) ของคอมเพรสเซอร์</li><li><b>ลำดับเหตุการณ์ (SOE):</b> บันทึกละเอียดระดับมิลลิวินาที ใช้สืบหาสาเหตุหลังทริป ส่งออก CSV ได้</li><li><b>ข้อมูลไม่สด:</b> ในโหมด LIVE ถ้าไม่ได้รับข้อมูลเกิน 5 วินาที ระบบขึ้นเตือน ทำค่าที่เห็นจางลง และ <b>บล็อกคำสั่ง</b></li><li><b>ล็อกการสั่งงาน:</b> ล็อกแล้วทุกคำสั่งถูกปฏิเสธ ยกเว้นคำสั่งหยุด · ปลดล็อกต้อง Engineer</li><li><b>Audit log แบบโซ่แฮช (SHA-256):</b> ถ้ามีการแก้/ลบรายการย้อนหลังในเครื่อง ระบบตรวจพบและแสดง ✖</li><li><b>ทดสอบระบบแจ้งเตือน:</b> ที่ ตั้งค่า/ทดสอบ มีปุ่มทดสอบเสียงและทดสอบทั้งชุด (แถบ เสียง การรับทราบ) ควรทดสอบก่อนเริ่มกะ</li></ul>
+<div class="note">การแจ้งเตือนของเบราว์เซอร์/เสียง ทำงานเมื่อหน้านี้ยังเปิดอยู่ (บนมือถือบางรุ่นอาจถูกจำกัดเมื่อพับจอ) · ถ้าต้องการแจ้งเตือนเมื่อไม่ได้เปิดหน้านี้ (LINE / อีเมล / SMS) ต้องตั้งที่ Gateway หรือเซิร์ฟเวอร์</div>
+<div class="note bd"><b>ไม่ใช่ระบบ Safety:</b> ระบบป้องกันหลักและปุ่มหยุดฉุกเฉินต้องเป็นฮาร์ดแวร์/PLC เสมอ ปุ่ม “หยุดอย่างปลอดภัย” ในหน้านี้เป็นการหยุดตามลำดับปกติ ไม่ใช่ E-Stop</div>`],
+['ใช้งานบน PC / จอใหญ่ห้องควบคุม',`<ul><li>เปิดด้วย Chrome หรือ Edge — กด <code>F11</code> เพื่อเต็มจอสำหรับจอแสดงผลห้องควบคุม</li><li>ลิงก์ลัด: <code>?sys=rf</code> เปิดยูนิต Cl₂ · <code>#pid</code> เปิดแผนผังทันที เช่น <code>…/cryo/?sys=ch#pid</code></li><li>ปุ่ม ⛶ ที่มุมแผนผังขยายเป็นเต็มจอ (แผนผังใหญ่ เหมาะกับจอห้องควบคุม/มือถือแนวนอน) · ยูนิต Cl₂ มีภาพถ่ายหน้างานพร้อมค่าสดซ้อนบนภาพใต้แผนผัง</li><li>ปุ่ม − ⤢ + มุมแผนผังใช้ซูม · เทรนด์แสดง 5 นาทีล่าสุด ส่งออก CSV ได้</li><li>แท็บ “คู่มือ” กดพิมพ์ (Ctrl+P) จะได้เฉพาะคู่มือ ใช้ทำ PDF แจกลูกค้าได้</li><li>ต่อ Gateway ผ่านเครือข่ายโรงงาน (LAN) ให้ได้ความหน่วงต่ำสุด</li></ul>`],
 ['ใช้งานบนมือถือ',`<ul><li><b>Android (Chrome):</b> เปิดลิงก์ → เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก” จะได้ไอคอนเปิดแบบเต็มจอ</li><li><b>iPhone (Safari):</b> ปุ่มแชร์ → “เพิ่มไปยังหน้าจอโฮม”</li><li>แผนผังกว้าง: เลื่อนซ้าย-ขวาด้วยนิ้ว หรือหมุนเป็นแนวนอน / กดปุ่ม + เพื่อขยาย</li><li>การสั่งงานต้องกดค้าง 1 วินาที — ถือโทรศัพท์ให้นิ่งก่อนปล่อยนิ้ว</li><li>เมื่อมีทริป โทรศัพท์จะสั่นสั้นๆ (ถ้าเครื่อง/เบราว์เซอร์รองรับ) และแถบแดงขึ้นที่แท็บ “แจ้งเตือน”</li><li><b>นอกโรงงาน:</b> อย่าเปิดพอร์ต PLC ออกอินเทอร์เน็ต ให้ใช้ VPN หรือ Gateway ที่เป็น HTTPS/WSS พร้อมโทเคน</li></ul>`],
 ['เชื่อมต่อ PLC — ภาพรวม 3 ขั้น',`<ol><li><b>ต่อสาย/เครือข่าย:</b> PLC หรือตัวควบคุมเครื่อง → Edge Gateway (RS-485 สำหรับ Modbus RTU หรือ Ethernet สำหรับ Modbus TCP / OPC UA)</li><li><b>ทำแผนที่แท็ก:</b> โหลดตารางจากแท็บ “เชื่อมต่อ → JSON สำหรับ Gateway” ปรับที่อยู่รีจิสเตอร์ให้ตรงกับโปรแกรม PLC ของคุณ</li><li><b>เปิดโหมด LIVE:</b> แท็บ “เชื่อมต่อ” → LIVE → ใส่ URL ของ Gateway (<code>ws://IP:8787</code> หรือ <code>wss://…</code>) → เชื่อมต่อ ค่าบนแผนผังจะเปลี่ยนจากตัวจำลองเป็นค่าจริง</li></ol>
 <table><tr><th>PLC / อุปกรณ์</th><th>ช่องทางที่แนะนำ</th></tr>
@@ -954,7 +1184,7 @@ function openRole(){openSheet(`<div class="hd"><h3>ผู้ใช้และ�
   if(pick>0&&pick===USER.role&&pin&&pin!==ROLES[pick].pin){toast('PIN ไม่ถูกต้อง');return}
   if(pick>0&&!nm){toast('ใส่ชื่อผู้ปฏิบัติงานก่อน (ใช้บันทึก Audit log)');return}
   USER.name=nm;USER.role=pick;LS.set('cryo.user',nm);LS.set('cryo.role',String(pick));closeSheet();toast('เข้าสู่ระบบ: '+(nm||'—')+' · '+role().n);if(CUR.tab==='ctl')buildCtl();paint()}}
-document.addEventListener('click',e=>{const t=e.target;let el;
+document.addEventListener('click',e=>{const t=e.target;let el;if(safetyClick(t))return;
  if(t.id==='ov'||t.closest('[data-close]')){closeSheet();return}
  if(t.closest('#h-role')){openRole();return}
  if(el=t.closest('[data-tab]')){go(el.dataset.tab);return}
@@ -968,7 +1198,7 @@ document.addEventListener('click',e=>{const t=e.target;let el;
  if(el=t.closest('[data-eq]')){openFace(el.dataset.eq);return}
  if(el=t.closest('[data-scen]')){scen(el.dataset.scen);return}
  if(el=t.closest('[data-spd]')){S.simx=+el.dataset.spd;buildSim();return}
- if(el=t.closest('[data-z]')){const z=+el.dataset.z;CUR.zoom=z===0?1:clamp(CUR.zoom+z*.35,.8,3);applyZoom();return}
+ if(el=t.closest('[data-z]')){if(el.dataset.z==='fs'){const b=$('.pidbox'),on=b.classList.toggle('fs');document.body.classList.toggle('fsm',on);$('#z-fs').textContent=on?'✕':'⛶';if(on){CUR.zoom=1.25;applyZoom()}return}const z=+el.dataset.z;CUR.zoom=z===0?1:clamp(CUR.zoom+z*.35,.8,3);applyZoom();return}
  if(el=t.closest('[data-trend]')){const id=el.dataset.trend,sel=CUR.sel[TG[id].sys];if(!sel.includes(id)){sel.push(id);if(sel.length>4)sel.shift()}closeSheet();setSys(TG[id].sys);go('trend');return}
  if(el=t.closest('[data-tr]')){const id=el.dataset.tr,sel=CUR.sel[CUR.sys],i=sel.indexOf(id);if(i>=0)sel.splice(i,1);else{sel.push(id);if(sel.length>4)sel.shift()}buildTrend();return}
  if(el=t.closest('[data-ack]')){if(AL.active[el.dataset.ack])AL.active[el.dataset.ack].ack=true;renderLists();return}
@@ -1002,7 +1232,17 @@ buildMan();
 (function(){const q=new URLSearchParams(location.search);if(q.get('sys')==='rf'||q.get('sys')==='ch')setSys(q.get('sys'));
  const h=(location.hash||'').slice(1);go(TABS.some(x=>x[0]===h)?h:'home')})();
 setInterval(tick,250);
-setTheme(document.documentElement.dataset.theme);$('#h-theme').onclick=ev=>{ev.stopPropagation();$('#thm').classList.toggle('on')};$('#thm').addEventListener('click',ev=>{const b=ev.target.closest('[data-th]');if(b){setTheme(b.dataset.th)}});document.addEventListener('click',ev=>{if(!ev.target.closest('#thm'))$('#thm').classList.remove('on')});$('#h-lang').onclick=()=>setLang(LANG==='en'?'th':'en');setLang(LANG,true);
-window.CRYO={setLang,TR,get LANG(){return LANG},S,TG,CM,CMDS,TAGS,MAP,AL,get AUDIT(){return AUDIT},ask,execCmd,go,setSys,applyTags,preset,step,USER,ROLES,LIVE,scen,alarmScan,setMode};
+setTheme(document.documentElement.dataset.theme);$('#h-safe').onclick=()=>{SAFE.sub='act';almSig='';go('alm')};soe('sys','เริ่มระบบ CryoLink','CryoLink started');chrome();$('#h-theme').onclick=ev=>{ev.stopPropagation();$('#thm').classList.toggle('on')};$('#thm').addEventListener('click',ev=>{const b=ev.target.closest('[data-th]');if(b){setTheme(b.dataset.th)}});document.addEventListener('click',ev=>{if(!ev.target.closest('#thm'))$('#thm').classList.remove('on')});$('#h-lang').onclick=()=>setLang(LANG==='en'?'th':'en');setLang(LANG,true);
+const PHOTOS=[
+ {img:'assets/field-comp.jpg',cap:'ห้องเครื่อง: Screw compressor (MYCOM) + มอเตอร์ · Oil separator · Oil cooler 15 14 03 D',hs:[
+  {x:20,y:43,ec:'comp',eq:'comp',lab:'มอเตอร์ · kW',tag:'RF.KW'},{x:55,y:39,ec:'comp',eq:'comp',lab:'Slide %',tag:'RF.SLIDE',up:1},
+  {x:17,y:22,tag:'RF.PS',lab:'ดูด PT 15.106'},{x:74,y:17,tag:'RF.PD',lab:'จ่าย PT 15.107'},
+  {x:75,y:67,ec:'sep',eq:'sep',lab:'น้ำมัน °C',tag:'RF.TOIL'},{x:63,y:81,ec:'ocool',eq:'ocool',lab:'น้ำหล่อเย็น m³/h',tag:'RF.CWF'}]},
+ {img:'assets/field-rec.jpg',cap:'Condenser 15 14 04 B/C (บน) · Freon Receiver 15 12 03 B (ล่าง) · ชุดวาล์ว/เกจ',hs:[
+  {x:25,y:19,ec:'cond',eq:'cond',lab:'น้ำหล่อเย็นออก °C',tag:'RF.TCWO'},{x:27,y:41,tag:'RF.PD',lab:'เกจ · ความดันจ่าย',up:1},
+  {x:48,y:60,ec:'rec',eq:'rec',lab:'ระดับ Receiver %',tag:'RF.LIT2'}]}];
+function buildPhotos(){const el=$('#photos');if(CUR.sys!=='rf'){el.style.display='none';return}el.style.display='';
+ el.innerHTML='<h3>📷 ภาพถ่ายหน้างานจริง · ค่าสดซ้อนบนภาพ</h3><p style="margin:0 0 10px;color:var(--mu);font-size:14px">จุดบนภาพคืออุปกรณ์จริงของยูนิตนี้ ค่าที่เห็นมาจากตัวจำลอง (หรือจาก PLC เมื่อต่อ LIVE) · แตะที่จุดเพื่อดูรายละเอียด/สั่งงาน</p><div class="ph2">'+PHOTOS.map(p=>`<figure class="ar" style="margin:0"><img src="${p.img}" alt="${esc(p.cap)}" loading="lazy">${p.hs.map(h=>`<div class="hs${h.up?' up':''}" style="left:${h.x}%;top:${h.y}%" ${h.ec?`data-ec="${h.ec}"`:''} ${h.eq?`data-eq="${h.eq}"`:`data-tag="${h.tag}"`}><span class="dot"></span><span class="lb2">${h.lab}<b class="mono" data-v="${h.tag}">—</b></span></div>`).join('')}<figcaption>${p.cap}</figcaption></figure>`).join('')+'</div>';paint()}
+window.CRYO={SAFE,LOCK,SOE,SHELF,FO,ackAlarm,ackAll,shelve,alarmTest,auditVerify,sha256,dataState,PROT,protEval,setLang,TR,get LANG(){return LANG},S,TG,CM,CMDS,TAGS,MAP,AL,get AUDIT(){return AUDIT},ask,execCmd,go,setSys,applyTags,preset,step,USER,ROLES,LIVE,scen,alarmScan,setMode};
 </script>
 </body></html>
