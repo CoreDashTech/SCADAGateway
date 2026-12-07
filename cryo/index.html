@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CoreDash CryoLink — มอนิเตอร์และสั่งงานระบบทำความเย็น ผ่าน PC และมือถือ</title>
+<meta name="description" content="CoreDash CryoLink: แผนผัง P&ID สดของชิลเลอร์และยูนิตทำความเย็น สั่งงานผ่านมือถือพร้อม Interlock และ Audit log เชื่อมต่อ PLC ผ่าน Modbus / OPC UA / MQTT — พัฒนาร่วมกับ ROTOR">
+<meta name="theme-color" content="#060F2E">
+<link rel="icon" type="image/png" href="../app/icons/favicon.png">
+<link rel="apple-touch-icon" href="../app/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060F2E;--bg2:#0a1640;--pn:#0d1b48;--pn2:#12255c;--ln:rgba(160,185,255,.18);--tx:#eef3ff;--mu:#9fb0dd;--bl:#1F5FFF;--bl2:#7FB0FF;--cy:#22d3ee;--gd:#F5C76A;--ok:#34d399;--wr:#fbbf24;--bd:#f87171;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 520px at 85% -5%,rgba(47,107,255,.32),transparent 60%),radial-gradient(700px 480px at 0 100%,rgba(34,211,238,.12),transparent 60%),var(--bg);color:var(--tx);font:16px/1.55 'Sarabun',system-ui,sans-serif;min-height:100vh;padding-bottom:84px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--bl2)}
+.mono{font-family:'Space Grotesk',ui-monospace,monospace}
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(6,15,46,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px 'Space Grotesk',sans-serif;white-space:nowrap}
+.brand i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2f6bff,#22d3ee);display:grid;place-items:center;font-style:normal;font-size:18px}
+.brand small{display:block;font:500 11px 'Sarabun';color:var(--mu);margin-top:-3px}
+.sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.05);font-size:13px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:ping 1.8s infinite}
+.pill.sim i{background:var(--gd)}.pill.off i{background:var(--bd);animation:none}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.rotor{background:#fff;border-radius:8px;padding:2px 6px;display:flex;align-items:center}.rotor img{height:24px;display:block}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:rgba(6,15,46,.96);backdrop-filter:blur(14px);border-top:1px solid var(--ln);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1;position:relative;background:none;border:0;border-radius:12px;padding:6px 2px;font-size:11px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+nav.tabs button b{font-size:20px;line-height:1.1;font-weight:400}
+nav.tabs button.on{color:#fff;background:rgba(47,107,255,.35)}
+nav.tabs .bg{position:absolute;top:2px;right:18%;background:var(--bd);color:#fff;border-radius:999px;font-size:10px;font-weight:700;padding:0 5px;min-width:16px}
+main{max-width:1280px;margin:0 auto;padding:14px}
+.view{display:none}.view.on{display:block}
+h2{font:700 22px 'Space Grotesk','Sarabun';margin:6px 0 10px}h3{margin:0 0 8px;font-size:17px}
+.card{background:linear-gradient(180deg,rgba(18,37,92,.7),rgba(10,22,64,.78));border:1px solid var(--ln);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;padding:6px 0 14px}
+.hero h1{font:700 clamp(26px,5.2vw,46px)/1.15 'Space Grotesk','Sarabun';margin:8px 0}.hero h1 em{font-style:normal;background:linear-gradient(90deg,#7FB0FF,#3CF0C8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#b9c7ee;font-size:17px;margin:0 0 12px}
+.hero .ph{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--ln);box-shadow:0 30px 70px rgba(0,0,0,.5)}.hero .ph img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.hero .ph span{position:absolute;left:10px;bottom:10px;background:rgba(6,15,46,.85);padding:5px 12px;border-radius:999px;font-size:13px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.eye{display:inline-flex;gap:8px;align-items:center;padding:5px 14px;border-radius:999px;background:rgba(245,199,106,.12);border:1px solid rgba(245,199,106,.35);color:var(--gd);font-size:14px;font-weight:600}
+.btn{border:1px solid var(--ln);background:rgba(255,255,255,.07);border-radius:12px;padding:10px 16px;font-weight:700;display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:44px;text-decoration:none;color:var(--tx)}
+.btn.pri{background:linear-gradient(135deg,#2f6bff,#1f5fff);border-color:transparent;box-shadow:0 8px 22px rgba(31,95,255,.4)}.btn.gd{background:var(--gd);color:#241a00;border-color:transparent}.btn.bad{background:#7f1d1d;border-color:#f87171}.btn.sm{padding:6px 12px;min-height:34px;font-size:14px;border-radius:10px}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kpi{background:rgba(255,255,255,.05);border:1px solid var(--ln);border-radius:14px;padding:10px 12px}.kpi span{display:block;font-size:12.5px;color:var(--mu)}.kpi b{font:700 26px 'Space Grotesk';line-height:1.15}.kpi small{font-size:13px;color:var(--mu);font-weight:500}
+.kpi.ok b{color:var(--ok)}.kpi.wr b{color:var(--wr)}.kpi.bd b{color:var(--bd)}
+.sys{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:linear-gradient(135deg,rgba(47,107,255,.35),rgba(10,22,64,.8));border:1px solid rgba(127,176,255,.4);border-radius:18px;padding:14px 16px}
+.sys .ic{font-size:34px}.sys b{display:block;font-size:18px}.sys small{color:var(--mu);font-size:14px;display:block}
+.seg{display:flex;gap:6px;background:rgba(255,255,255,.06);border-radius:14px;padding:4px;margin:0 0 10px}.seg button{flex:1;border:0;background:none;border-radius:10px;padding:9px 6px;font-weight:700;color:var(--mu);font-size:14px;min-height:42px}.seg button.on{background:var(--bl);color:#fff}
+.banner{display:none;border-radius:14px;padding:10px 14px;margin:0 0 10px;font-weight:700;border:1px solid}.banner.bd{display:block;background:rgba(248,113,113,.15);border-color:var(--bd);animation:blink 1.4s infinite}.banner.wr{display:block;background:rgba(251,191,36,.13);border-color:var(--wr)}.banner.ok{display:block;background:rgba(52,211,153,.1);border-color:var(--ok);color:#bff5e0}
+@keyframes blink{50%{background:rgba(248,113,113,.3)}}
+/* P&ID */
+.pidbox{position:relative;border:1px solid var(--ln);border-radius:18px;background:#071238;overflow:hidden}
+.pidwrap{overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.pidwrap svg{display:block;min-width:900px;width:100%;height:auto}
+.zoom{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:3}.zoom button{width:38px;height:38px;border-radius:10px;border:1px solid var(--ln);background:rgba(6,15,46,.85);font-weight:700;font-size:18px}
+.pp{fill:none;stroke:#16275f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.pf{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:7 11;opacity:0}
+.pf.on{opacity:1;animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-36}}
+.pf.rev.on{animation-direction:reverse}
+.pf.l{stroke:#38bdf8}.pf.v{stroke:#fb923c}.pf.w{stroke:#22d3ee}.pf.cw{stroke:#2dd4bf}.pf.o{stroke:#fbbf24}.pf.g{stroke:#d9f99d}.pf.cl{stroke:#84cc16}.pf.h{stroke:#f87171}
+.eq{fill:#0d1f55;stroke:#5c7bd0;stroke-width:2.2;cursor:pointer;transition:fill .3s,stroke .3s}.eq:hover{stroke:#fff}.eq.run{stroke:var(--ok);fill:#0c3a45}.eq.trip{stroke:var(--bd);fill:#4a1620}.eq.wr{stroke:var(--wr)}
+.lbl{fill:#b9c7ee;font-size:13px;font-weight:600;pointer-events:none}.lbl.s{font-size:11.5px;fill:#8ea1d6;font-weight:500}.lbl.big{font-size:15px;fill:#fff}
+.chip rect{fill:rgba(6,15,46,.92);stroke:#3a5bb8;stroke-width:1.2}.chip .cl{fill:#8ea1d6;font-size:10.5px}.chip .cv{fill:#fff;font:700 14px 'Space Grotesk',sans-serif}.chip.al rect{stroke:var(--bd);fill:#3a1018}.chip.wn rect{stroke:var(--wr)}
+.chip{cursor:pointer}
+.vlv path{fill:#1b2f73;stroke:#7a98e6;stroke-width:1.8;transition:fill .3s}.vlv.open path{fill:#10b981;stroke:#a7f3d0}.vlv.mid path{fill:#f59e0b}.vlv{cursor:pointer}.vlv text{fill:#fca5a5;font:700 12px 'Space Grotesk'}
+.fan .blades{transform-origin:0 0}.fan.run .blades{animation:spin var(--fd,1s) linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.ring{fill:none;stroke:var(--ok);stroke-width:2;opacity:0}.run .ring{opacity:1;animation:pulse 1.2s ease-out infinite}@keyframes pulse{from{r:30;opacity:.9}to{r:42;opacity:0}}
+.lvl{fill:#38bdf8;opacity:.75}
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:10px 12px;font-size:13px;color:var(--mu)}.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+/* sheet & modal */
+.ov{position:fixed;inset:0;background:rgba(2,6,23,.66);z-index:60;display:none;align-items:flex-end;justify-content:center}.ov.on{display:flex}
+.sheet{width:min(720px,100%);max-height:88vh;overflow:auto;background:#0b1946;border:1px solid var(--ln);border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sheet .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}.sheet .hd h3{margin:0;flex:1;font-size:19px}.x{background:rgba(255,255,255,.1);border:0;border-radius:50%;width:38px;height:38px;font-size:20px}
+@media(min-width:760px){.ov{align-items:center}.sheet{border-radius:22px}}
+.ctl{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap}.ctl:last-child{border:0}.ctl .nm{flex:1;min-width:150px}.ctl .nm b{display:block}.ctl .nm small{color:var(--mu);font-size:13px}
+.sw{position:relative;width:62px;height:34px;border-radius:999px;border:0;background:#334378;transition:.2s;flex:none}.sw:after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--ok)}.sw.on:after{left:32px}.sw[disabled]{opacity:.4}
+.num{display:flex;align-items:center;gap:6px}.num input{width:92px;background:rgba(255,255,255,.08);border:1px solid var(--ln);border-radius:10px;padding:8px;text-align:center;font:600 16px 'Space Grotesk'}
+input[type=range]{width:100%;accent-color:#3b82f6}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:15px}.chk.ok{color:#bff5e0}.chk.no{color:#fecaca;font-weight:700}
+.hold{position:relative;overflow:hidden;width:100%;min-height:58px;border-radius:14px;border:0;background:#1f3d9a;font-weight:800;font-size:17px;touch-action:none;user-select:none}.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#10b981,#34d399)}.hold span{position:relative}.hold[disabled]{opacity:.4;filter:grayscale(1)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}th{color:var(--mu);font-weight:600;font-size:12.5px;position:sticky;top:0;background:#0b1946}
+.tw{overflow:auto;max-height:420px;border-radius:12px}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}.tag.ok{background:rgba(52,211,153,.18);color:#6ee7b7}.tag.wr{background:rgba(251,191,36,.18);color:#fcd34d}.tag.bd{background:rgba(248,113,113,.2);color:#fca5a5}.tag.mu{background:rgba(255,255,255,.08);color:var(--mu)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#0b1946;border:1px solid var(--bl2);padding:10px 16px;border-radius:14px;z-index:80;max-width:92vw;display:none;box-shadow:0 12px 40px rgba(0,0,0,.5);font-weight:600}
+canvas{width:100%;height:300px;display:block;background:#071238;border:1px solid var(--ln);border-radius:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{border:1px solid var(--ln);background:rgba(255,255,255,.05);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}.chips button.on{background:var(--bl);border-color:transparent}
+details{border:1px solid var(--ln);border-radius:14px;margin-bottom:8px;background:rgba(255,255,255,.03)}details>summary{padding:12px 14px;font-weight:700;cursor:pointer;font-size:17px}details>div{padding:0 14px 12px;color:#d3dcf6}details li{margin:3px 0}details code,.code{background:#050d29;border:1px solid var(--ln);border-radius:8px;padding:1px 6px;font:13px ui-monospace,monospace;color:#bff0ff}pre.code{padding:10px;overflow:auto;white-space:pre;max-height:340px}
+.note{border-left:4px solid var(--gd);background:rgba(245,199,106,.08);padding:8px 12px;border-radius:0 10px 10px 0;margin:8px 0;font-size:14.5px}.note.bd{border-color:var(--bd);background:rgba(248,113,113,.08)}
+.steps{display:flex;gap:8px;flex-wrap:wrap}.steps span{padding:3px 11px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.08);color:var(--mu)}.steps span.done{background:rgba(52,211,153,.2);color:#6ee7b7}.steps span.cur{background:var(--bl);color:#fff}
+.foot{color:var(--mu);font-size:13px;text-align:center;padding:18px 8px}
+input.f,select.f{background:rgba(255,255,255,.08);border:1px solid var(--ln);border-radius:10px;padding:9px 11px;width:100%;min-height:42px}
+label.lb{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
+#h-role,#h-mode,.rotor,#h-lang{flex:none}
+@media(max-width:600px){.hs{display:none}header.top{gap:6px;padding:8px 10px}.brand{font-size:16px;gap:7px}.brand small{display:none}.brand i{width:30px;height:30px}.pill{padding:4px 9px;font-size:12px}#h-role{max-width:140px;overflow:hidden;text-overflow:ellipsis}.rotor img{height:20px}main{padding:10px}}
+html,body{max-width:100%;overflow-x:hidden}
+@media print{body{background:#fff;color:#000;padding:0}header.top,nav.tabs,.ov,.toast,.noprint{display:none!important}.view{display:none!important}#v-man{display:block!important}details{border-color:#999}details>div,details>summary{color:#000}details[open]>div{display:block}.code,pre.code{background:#f3f3f3;color:#000;border-color:#bbb}.card{background:#fff;border-color:#bbb;color:#000}a{color:#000}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><i>❄</i><div><span class="hs">CoreDash </span><span style="color:#7FB0FF">CryoLink</span><small>ระบบทำความเย็น · ร่วมกับ ROTOR</small></div></div>
+ <div class="sp"></div>
+ <span class="pill sim" id="h-mode"><i></i><span>DEMO · จำลอง</span></span>
+ <button class="pill" id="h-lang" aria-label="Language / ภาษา">EN</button>
+ <button class="pill" id="h-role" aria-label="ผู้ใช้และสิทธิ์">👤 Viewer</button>
+ <a class="rotor" href="../index.html#partners" aria-label="ROTOR พาร์ทเนอร์"><img src="assets/rotor-logo.png" alt="ROTOR Expert Engineering"></a>
+</header>
+<main>
+ <div id="banner"></div>
+
+ <!-- ============ HOME ============ -->
+ <section class="view on" id="v-home">
+  <div class="hero">
+   <div>
+    <span class="eye">● พัฒนาร่วมกับ ROTOR · Refrigeration &amp; MVAC</span>
+    <h1>เห็นทุกจุดของ<em>ระบบทำความเย็น</em><br>สั่งงานจากมือถือได้</h1>
+    <p>แผนผัง P&amp;ID สด มีแอนิเมชันการไหล ค่าวัดทุกจุด สั่งงานพร้อม Interlock ยืนยันสองชั้น และ Audit log เชื่อมต่อ PLC ได้ทั้ง Modbus / OPC UA / MQTT ใช้ได้ทั้งบน PC และมือถือ</p>
+    <div class="row"><button class="btn pri" data-go="pid">▶ เปิดแผนผังสด</button><button class="btn" data-go="ctl">🎛 ลองสั่งงาน</button><button class="btn" data-go="man">📘 คู่มือ</button></div>
+   </div>
+   <div class="ph"><img src="assets/chiller-30rbm.jpg" alt="เครื่องทำน้ำเย็น air-cooled screw 30RBM ที่ ROTOR ปรับปรุงระบบ"><span>เครื่องจริง: air-cooled screw chiller 30RBM · แผนผังในหน้านี้อ้างอิงจากแบบ P&amp;ID</span></div>
+  </div>
+  <div class="grid g4" id="home-kpi"></div>
+  <h2 style="margin-top:18px">เลือกระบบที่จะดู</h2>
+  <div class="grid g2">
+   <button class="sys" data-sys="ch"><span class="ic">🧊</span><span><b>เครื่องทำน้ำเย็น 30RBM · 60 TR</b><small>2 วงจรสารทำความเย็น · Shell &amp; Tube · ปั๊มน้ำเย็นหลัก/สำรอง · พัดลมคอนเดนเซอร์</small></span></button>
+   <button class="sys" data-sys="rf"><span class="ic">🏭</span><span><b>ยูนิตทำความเย็น ผลิต Cl₂ เหลว</b><small>Screw compressor · Oil system · Condenser · Receiver · Liquefier · วาล์ว V1–V7</small></span></button>
+  </div>
+  <div class="card" style="margin-top:12px" id="scen-card"></div>
+  <div class="grid g3">
+   <div class="card"><h3>① เชื่อมต่อ</h3><p style="margin:0;color:#c6d2f3">Gateway อ่านค่าจาก PLC / ตัวควบคุมชิลเลอร์ แล้วส่งขึ้นหน้านี้ผ่าน WebSocket หรือ MQTT</p></div>
+   <div class="card"><h3>② มอนิเตอร์</h3><p style="margin:0;color:#c6d2f3">ดูแผนผังสด เทรนด์ ค่าเตือน และตารางแท็ก บนเว็บและมือถือเครื่องเดียวกัน</p></div>
+   <div class="card"><h3>③ สั่งการ</h3><p style="margin:0;color:#c6d2f3">สั่งผ่านสิทธิ์ผู้ใช้ ตรวจ Interlock กดค้างยืนยัน และเก็บ Audit log ทุกคำสั่ง</p></div>
+  </div>
+  <div class="card"><div class="row"><div style="flex:1;min-width:230px"><h3 style="margin:0">ติดต่อพาร์ทเนอร์ผู้ออกแบบระบบทำความเย็น</h3><div style="color:var(--mu)">ROTOR · Refrigeration &amp; MVAC Engineering</div></div><a class="btn gd" href="tel:0991909977">📞 099-190-9977</a><a class="btn" href="tel:0819232380">CoreDash 081-923-2380</a></div></div>
+ </section>
+
+ <!-- ============ P&ID ============ -->
+ <section class="view" id="v-pid">
+  <div class="seg" id="sysseg"></div>
+  <div id="pid-alert"></div>
+  <div class="pidbox"><div class="zoom"><button data-z="-1" aria-label="ซูมออก">−</button><button data-z="0" aria-label="พอดีจอ">⤢</button><button data-z="1" aria-label="ซูมเข้า">+</button></div><div class="pidwrap" id="pidwrap"></div></div>
+  <div class="legend" id="legend"></div>
+  <div class="note noprint">แตะที่อุปกรณ์/วาล์ว/ค่าวัดเพื่อเปิดหน้าต่างควบคุม · บนมือถือเลื่อนแผนผังไปมาได้ หรือกด + เพื่อขยาย</div>
+  <div class="grid g4" id="pid-kpi" style="margin-top:8px"></div>
+ </section>
+
+ <!-- ============ CONTROL ============ -->
+ <section class="view" id="v-ctl">
+  <div class="seg" id="sysseg2"></div>
+  <div class="note" id="role-note"></div>
+  <div id="ctl-body"></div>
+  <div class="card" id="sim-card"></div>
+ </section>
+
+ <!-- ============ TREND ============ -->
+ <section class="view" id="v-trend">
+  <div class="seg" id="sysseg3"></div>
+  <div class="card"><h3>เทรนด์สด <small style="color:var(--mu);font-weight:500">(เลือกได้สูงสุด 4 ค่า)</small></h3><canvas id="cv" width="900" height="300"></canvas><div class="chips" id="tr-chips"></div><div class="row"><button class="btn sm" id="tr-pause">⏸ หยุด</button><button class="btn sm" id="tr-csv">⬇ CSV</button><span id="tr-lg" style="color:var(--mu);font-size:13px"></span></div></div>
+ </section>
+
+ <!-- ============ ALARM ============ -->
+ <section class="view" id="v-alm">
+  <div class="card"><div class="row"><h3 style="flex:1;margin:0">แจ้งเตือนที่ยังค้างอยู่</h3><button class="btn sm" id="al-ack">รับทราบทั้งหมด</button></div><div id="al-act"></div></div>
+  <div class="card"><div class="row"><h3 style="flex:1;margin:0">บันทึกคำสั่ง (Audit log)</h3><button class="btn sm" id="au-csv">⬇ CSV</button><button class="btn sm" id="au-clr">ล้าง</button></div><div class="tw" id="au-tb"></div></div>
+  <div class="card"><h3>ประวัติแจ้งเตือน</h3><div class="tw" id="al-hist"></div></div>
+ </section>
+
+ <!-- ============ CONNECT ============ -->
+ <section class="view" id="v-con">
+  <div class="card">
+   <h3>โหมดการทำงาน</h3>
+   <div class="seg" id="modeseg"><button data-m="sim">🧪 DEMO จำลองในหน้านี้</button><button data-m="live">🔌 LIVE เชื่อม Gateway</button></div>
+   <div id="live-box" style="display:none">
+    <label class="lb">Gateway WebSocket URL</label><input class="f mono" id="ws-url" placeholder="ws://192.168.1.50:8787  หรือ  wss://gw.example.com/cryolink">
+    <label class="lb">Token (ถ้า Gateway กำหนด)</label><input class="f mono" id="ws-tok" type="password" autocomplete="off" placeholder="ไม่บังคับ">
+    <div class="row" style="margin-top:10px"><button class="btn pri" id="ws-go">เชื่อมต่อ</button><button class="btn" id="ws-stop">ตัดการเชื่อมต่อ</button><span id="ws-st" class="tag mu">ยังไม่เชื่อมต่อ</span></div>
+    <div class="note">หน้านี้เป็นเว็บล้วน (เบราว์เซอร์ต่อ PLC ตรงๆ ไม่ได้) จึงต่อผ่าน <b>Gateway</b> ที่อยู่ในเครือข่ายโรงงาน ดูตัวอย่างและโปรโตคอลใน “คู่มือ → เชื่อมต่อ PLC”</div>
+   </div>
+  </div>
+  <div class="card"><h3>สถาปัตยกรรมการเชื่อมต่อ</h3><div id="arch"></div></div>
+  <div class="card"><h3>ตัวอย่างอุปกรณ์/ช่องทาง <small style="color:var(--mu);font-weight:500">(ปรับตามหน้างานจริง)</small></h3><div class="tw"><table id="dev-tb"></table></div></div>
+  <div class="card"><div class="row"><h3 style="flex:1;margin:0">ตารางแท็กและรีจิสเตอร์ (ตัวอย่างแผนที่ Modbus)</h3><button class="btn sm" id="map-csv">⬇ CSV</button><button class="btn sm" id="map-json">⬇ JSON สำหรับ Gateway</button></div><div class="tw" style="margin-top:8px"><table id="map-tb"></table></div></div>
+ </section>
+
+ <!-- ============ MANUAL ============ -->
+ <section class="view" id="v-man"><div id="man-body"></div></section>
+</main>
+<nav class="tabs" id="tabs"></nav>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+/* ================= helpers ================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*clamp(k,0,1);
+const fx=(v,d=1)=>(v==null||typeof v!=='number'||!isFinite(v))?'—':v.toFixed(d);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const rnd=()=>Math.random()-.5;
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+function setP(o,p,v){const a=p.split('.'),l=a.pop();const t=a.reduce((x,k)=>x[k],o);t[l]=v}
+const R134=[[-20,1.33],[-10,2.01],[0,2.93],[10,4.15],[20,5.72],[30,7.70],[40,10.17],[50,13.18],[60,16.82],[70,21.17],[80,26.33]];
+const R22=[[-50,.65],[-40,1.05],[-30,1.64],[-20,2.45],[-10,3.55],[0,4.98],[10,6.81],[20,9.10],[30,11.92],[40,15.34],[50,19.42],[60,24.2],[70,30]];
+function psat(tab,T){if(T<=tab[0][0])return tab[0][1];for(let i=1;i<tab.length;i++){if(T<=tab[i][0]){const a=tab[i-1],b=tab[i],k=(T-a[0])/(b[0]-a[0]);return Math.exp(Math.log(a[1])+(Math.log(b[1])-Math.log(a[1]))*k)}}return tab[tab.length-1][1]}
+const ATM=1.013;
+
+/* ================= state ================= */
+const mkC=()=>({load:0,tgt:0,ps:0,pd:0,ts:0,td:0,sh:0,exv:0,exvAuto:true,fans:0,fanFail:false,kw:0,trip:'',run:0});
+const S={t:0,simx:10,live:false,
+ ch:{run:false,runEff:0,sp:7,tamb:32,bld:55,c1en:true,c2en:true,duty:1,pmpAuto:true,pmpFault:[0,0],pmp:[0,0],pmpManual:false,flow:0,tw:11.5,tsup:11.5,tret:12.5,dem:0,cut:false,noflowT:0,tripUnit:'',cap:0,kw:0,cop:0,foul:1,p5:0,p6:0,qb:0,
+  c:[mkC(),mkC()]},
+ rf:{comp:false,compRun:0,slide:0,slideTgt:0,slideMan:50,capAuto:true,oilpump:false,oilRunT:0,heater:false,cw:false,cwLoss:false,oilFault:false,
+  v:Array.from({length:7},()=>({cmd:true,pos:1})),lcvAuto:true,lcvMan:30,lcvPos:25,hgb:false,sp:-30,cl2:55,
+  te:-34,tc:38,ps:0,pd:0,ts:0,td:0,pdiff:0,toil:30,lev:50,recv:55,tcwi:30,tcwo:30,cwflow:0,tout:-30,tgas:30,kw:0,trip:'',lowT:0,seq:{on:false,step:0,msg:'พร้อม'},stopT:0,cap:0,qload:0}};
+S.rf.v.forEach(v=>{v.cmd=false;v.pos=0});
+let simInit=()=>{};
+
+/* ================= tag registry ================= */
+const TAGS=[],TG={};
+function tag(id,name,unit,path,dec,o){const t=Object.assign({id,name,unit,path,dec:dec==null?1:dec,t:'AI',sys:id.startsWith('CH')?'ch':'rf'},o||{});TAGS.push(t);TG[id]=t;return t}
+tag('CH.TT5','น้ำเย็นออก CHWS','°C','ch.tsup',1,{dr:'TT5'});
+tag('CH.TT6','น้ำเย็นกลับ CHWR','°C','ch.tret',1,{dr:'TT6'});
+tag('CH.PT5','ความดันน้ำเย็นออก','bar','ch.p5',1,{dr:'PT5'});
+tag('CH.PT6','ความดันน้ำเย็นกลับ','bar','ch.p6',1,{dr:'PT6'});
+tag('CH.FLOW','อัตราไหลน้ำเย็น','m³/h','ch.flow',1);
+tag('CH.TAMB','อุณหภูมิอากาศภายนอก','°C','ch.tamb',1);
+tag('CH.CAP','กำลังทำความเย็น','kW','ch.cap',0);
+tag('CH.KW','กำลังไฟรวม','kW','ch.kw',1);
+tag('CH.COP','COP รวม','','ch.cop',2);
+[[0,'1','101','103','2','11'],[1,'2','201','203','4','13']].forEach(([i,n,ps,pd,ts,td])=>{
+ tag('CH.C'+n+'.PS','ความดันดูด วงจร '+n,'bar','ch.c.'+i+'.ps',1,{dr:'PT'+ps});
+ tag('CH.C'+n+'.PD','ความดันจ่าย วงจร '+n,'bar','ch.c.'+i+'.pd',1,{dr:'PT'+pd});
+ tag('CH.C'+n+'.TS','อุณหภูมิดูด วงจร '+n,'°C','ch.c.'+i+'.ts',1,{dr:'TT'+ts});
+ tag('CH.C'+n+'.TD','อุณหภูมิจ่าย วงจร '+n,'°C','ch.c.'+i+'.td',1,{dr:'TT'+td});
+ tag('CH.C'+n+'.LOAD','โหลดคอมเพรสเซอร์ '+n,'%','ch.c.'+i+'.load',0);
+ tag('CH.C'+n+'.SH','Superheat วงจร '+n,'K','ch.c.'+i+'.sh',1);
+ tag('CH.C'+n+'.EXV','EXV'+n+' เปิด','%','ch.c.'+i+'.exv',0,{dr:'EXV'+n});
+ tag('CH.C'+n+'.FANS','พัดลมคอนเดนเซอร์ '+n,'ตัว','ch.c.'+i+'.fans',0);
+});
+tag('CH.RUN','สถานะเครื่อง (1=ทำงาน)','','ch.runEff',0,{t:'DI'});
+tag('CH.PMP1','ปั๊ม PMP1 ทำงาน','','ch.pmp.0',0,{t:'DI'});
+tag('CH.PMP2','ปั๊ม PMP2 ทำงาน','','ch.pmp.1',0,{t:'DI'});
+tag('RF.PS','ความดันดูด','bar','rf.ps',1,{dr:'PT 15.106'});
+tag('RF.TS','อุณหภูมิดูด','°C','rf.ts',1,{dr:'TE 15.106'});
+tag('RF.PD','ความดันจ่าย','bar','rf.pd',1,{dr:'PT 15.107'});
+tag('RF.TD','อุณหภูมิจ่าย','°C','rf.td',1,{dr:'TE 15.107'});
+tag('RF.POIL','ความดันต่างน้ำมัน','bar','rf.pdiff',1,{dr:'PT 15.109'});
+tag('RF.TOIL','อุณหภูมิน้ำมัน','°C','rf.toil',1,{dr:'TE 15.108'});
+tag('RF.SLIDE','โหลดคอมเพรสเซอร์ (slide)','%','rf.slide',0);
+tag('RF.LIT1','ระดับ Liquefier','%','rf.lev',0,{dr:'LIT 15.101B'});
+tag('RF.LIT2','ระดับ Receiver','%','rf.recv',0,{dr:'LIT 15.103B'});
+tag('RF.TCWI','น้ำหล่อเย็นเข้า','°C','rf.tcwi',1,{dr:'TE 15.104'});
+tag('RF.TCWO','น้ำหล่อเย็นออก','°C','rf.tcwo',1,{dr:'TE 15.105'});
+tag('RF.CWF','อัตราไหลน้ำหล่อเย็น','m³/h','rf.cwflow',1,{dr:'FS 15.102'});
+tag('RF.TCL2','Cl₂ เหลวออก','°C','rf.tout',1);
+tag('RF.TGAS','Cl₂ ก๊าซเข้า','°C','rf.tgas',1);
+tag('RF.CL2','โหลดคลอรีน (อัตราป้อน)','%','rf.cl2',0);
+tag('RF.LCV','ตำแหน่ง LCV','%','rf.lcvPos',0,{dr:'LCV 15.101B'});
+tag('RF.KW','กำลังไฟคอมเพรสเซอร์','kW','rf.kw',1);
+tag('RF.RUN','คอมเพรสเซอร์ทำงาน','','rf.compRun',0,{t:'DI'});
+for(let i=0;i<7;i++)tag('RF.V'+(i+1),'วาล์ว V'+(i+1)+' เปิดเต็ม','','rf.v.'+i+'.pos',0,{t:'DI',vd:true});
+
+/* ================= commands ================= */
+const CMDS=[],CM={};
+function cmd(id,sys,grp,label,kind,path,o){const c=Object.assign({id,sys,grp,label,kind,path,role:1,unit:'',min:0,max:100,step:1,checks:null,apply:null,desc:''},o||{});CMDS.push(c);CM[id]=c;return c}
+const RF=()=>S.rf,CHs=()=>S.ch;
+const chk=(ok,msg)=>({ok:!!ok,msg});
+/* --- chiller --- */
+cmd('CH.CMD.RUN','ch','เครื่อง','สั่งเดินเครื่อง (Unit Enable)','bool','ch.run',{desc:'เปิด/ปิดเครื่องทำน้ำเย็นทั้งชุด (ปั๊มน้ำเย็น + คอมเพรสเซอร์)',
+ checks:(s,v)=>v?[chk(!s.ch.tripUnit,'ไม่มีทริประดับเครื่องค้าง ('+(s.ch.tripUnit||'ปกติ')+')'),chk(s.ch.c1en||s.ch.c2en,'เปิดใช้คอมเพรสเซอร์อย่างน้อย 1 ตัว'),chk(!(s.ch.pmpFault[0]&&s.ch.pmpFault[1]),'มีปั๊มน้ำเย็นพร้อมใช้อย่างน้อย 1 ตัว'),chk(s.ch.tamb<48,'อุณหภูมิอากาศต่ำกว่า 48 °C')]:[chk(true,'หยุดตามลำดับ: ลดโหลด → หยุดคอมเพรสเซอร์ → หยุดปั๊ม')]});
+cmd('CH.CMD.SP','ch','เครื่อง','ตั้งค่า CHWS Setpoint','num','ch.sp',{min:5,max:12,step:.5,unit:'°C',desc:'อุณหภูมิน้ำเย็นออกที่ต้องการ',
+ checks:(s,v,role)=>[chk(v>=5&&v<=12,'อยู่ในช่วง 5–12 °C'),chk(role>=2||(v>=6&&v<=9),'ผู้ปฏิบัติงานตั้งได้ 6–9 °C (นอกช่วงต้องสิทธิ์ Engineer)'),chk(v>=5.5||s.ch.tamb>0,'กันน้ำแข็งจับ: ไม่ต่ำกว่า 5 °C')]});
+cmd('CH.CMD.C1EN','ch','คอมเพรสเซอร์','เปิดใช้คอมเพรสเซอร์ 1 (วงจร 1)','bool','ch.c1en');
+cmd('CH.CMD.C2EN','ch','คอมเพรสเซอร์','เปิดใช้คอมเพรสเซอร์ 2 (วงจร 2)','bool','ch.c2en');
+cmd('CH.CMD.DUTY','ch','ปั๊มน้ำเย็น','เลือกปั๊มหลัก (Duty)','enum','ch.duty',{opts:[[1,'PMP1'],[2,'PMP2']],desc:'อีกตัวเป็นสำรอง สลับอัตโนมัติเมื่อทริป',
+ checks:(s,v)=>[chk(!s.ch.pmpFault[v-1],'ปั๊ม PMP'+v+' ไม่มีความผิดปกติ')]});
+cmd('CH.CMD.PMPAUTO','ch','ปั๊มน้ำเย็น','สลับปั๊มสำรองอัตโนมัติ','bool','ch.pmpAuto');
+[['1',0],['2',1]].forEach(([n,i])=>{
+ cmd('CH.CMD.C'+n+'.EXVAUTO','ch','วาล์วขยายตัว EXV','EXV'+n+' โหมดอัตโนมัติ (คุม Superheat)','bool','ch.c.'+i+'.exvAuto',{role:2,desc:'ปิด = ตั้งเปิดเอง (เฉพาะ Engineer)'});
+ cmd('CH.CMD.C'+n+'.EXV','ch','วาล์วขยายตัว EXV','EXV'+n+' ตั้งเปิดเอง','num','ch.c.'+i+'.exv',{role:2,unit:'%',min:0,max:100,step:1,desc:'ใช้ได้เมื่อปิดโหมดอัตโนมัติ — เปิดมากไป = Superheat ต่ำ เสี่ยงของเหลวเข้าคอมเพรสเซอร์',
+  checks:(s,v)=>[chk(!s.ch.c[i].exvAuto,'ปิดโหมดอัตโนมัติของ EXV'+n+' แล้ว'),chk(v<=70,'ไม่เกิน 70% (กันของเหลวไหลกลับ)')]});
+});
+cmd('CH.CMD.RESET','ch','ระบบป้องกัน','รีเซ็ตทริป / แจ้งเตือน','pulse','',{desc:'ล้างสถานะทริปที่ค้างเมื่อสาเหตุหายแล้ว',
+ checks:(s)=>[chk(s.ch.c.every(c=>c.pd<15),'ความดันจ่ายกลับสู่ปกติ'),chk(s.ch.flow>5||!s.ch.run,'มีน้ำไหล หรือเครื่องหยุดอยู่'),chk(s.ch.tsup>4,'อุณหภูมิน้ำเย็น > 4 °C')],
+ apply:s=>{s.ch.tripUnit='';s.ch.noflowT=0;s.ch.c.forEach(c=>{c.trip=''});s.ch.cut=false}});
+/* --- refrigeration unit --- */
+const RFV=['ขาดูดเข้าคอมเพรสเซอร์','ท่อ Liquid จาก Receiver','ทางน้ำหล่อเย็น Oil cooler','Drain น้ำมัน Oil separator','ชุดกรองน้ำมัน','น้ำมันเข้าคอมเพรสเซอร์','ก๊าซออก Oil separator'];
+const RFCRIT=[0,1,5,6];
+for(let i=0;i<7;i++)cmd('RF.CMD.V'+(i+1),'rf','วาล์วมือ/ไฟฟ้า V1–V7','V'+(i+1)+' · '+RFV[i],'bool','rf.v.'+i+'.cmd',{desc:'ตำแหน่ง V1–V7 อ้างอิงหมายเลขในแบบ (แก้ชื่อหน้าที่ให้ตรงหน้างานได้)',
+ checks:(s,v)=>v?[chk(true,'เปิดวาล์วได้')]:[chk(!(RFCRIT.includes(i)&&s.rf.compRun),'ห้ามปิดขณะคอมเพรสเซอร์ทำงาน (วาล์วสำคัญ)')],
+ apply:(s,v)=>{s.rf.v[i].cmd=v}});
+cmd('RF.CMD.CW','rf','ระบบรอง','น้ำหล่อเย็น (CW pump/valve)','bool','rf.cw',{checks:(s,v)=>v?[chk(true,'เปิดน้ำหล่อเย็น')]:[chk(!s.rf.compRun,'หยุดคอมเพรสเซอร์ก่อน')]});
+cmd('RF.CMD.OILPUMP','rf','ระบบรอง','ปั๊มน้ำมัน','bool','rf.oilpump',{checks:(s,v)=>v?[chk(true,'เปิดปั๊มน้ำมัน')]:[chk(!s.rf.compRun,'หยุดคอมเพรสเซอร์ก่อน')]});
+cmd('RF.CMD.HEATER','rf','ระบบรอง','Oil heater 500 W','bool','rf.heater');
+cmd('RF.CMD.COMP','rf','คอมเพรสเซอร์','สั่งเดิน Screw compressor','bool','rf.comp',{desc:'ต้องผ่าน Interlock ครบทุกข้อ',
+ checks:(s,v)=>{const r=s.rf;if(!v)return[chk(true,'หยุดตามลำดับ: ลด slide → หยุดมอเตอร์')];
+  return[chk(!r.trip,'ไม่มีทริปค้าง'+(r.trip?' ('+r.trip+')':'')),chk(RFCRIT.every(i=>r.v[i].pos>.95),'วาล์ว V1, V2, V6, V7 เปิดเต็ม'),chk(r.cw&&r.cwflow>=15,'มีน้ำหล่อเย็นไหล (FS 15.102)'),chk(r.oilpump&&r.pdiff>=1.5&&r.oilRunT>=8,'ปั๊มน้ำมันเดิน ≥ 8 วินาที และความดันต่าง ≥ 1.5 bar'),chk(r.toil>=35,'น้ำมัน ≥ 35 °C (เปิด heater รอ)'),chk(r.lev>=20,'ระดับ Liquefier ≥ 20%'),chk(r.slide<=30,'Slide อยู่ตำแหน่ง Unload')]}});
+cmd('RF.CMD.CAPAUTO','rf','คอมเพรสเซอร์','คุมโหลดอัตโนมัติ (ตาม Cl₂ out setpoint)','bool','rf.capAuto');
+cmd('RF.CMD.SLIDE','rf','คอมเพรสเซอร์','ตั้งโหลด Slide เอง','num','rf.slideMan',{unit:'%',min:25,max:100,step:5,desc:'ใช้ได้เมื่อปิดโหมดอัตโนมัติ',checks:(s,v)=>[chk(!s.rf.capAuto,'ปิดโหมดอัตโนมัติแล้ว'),chk(s.rf.compRun,'คอมเพรสเซอร์กำลังทำงาน')]});
+cmd('RF.CMD.SP','rf','กระบวนการ Cl₂','Setpoint อุณหภูมิ Cl₂ เหลวออก','num','rf.sp',{unit:'°C',min:-40,max:-20,step:1,desc:'ค่าที่ต้องการที่ทางออก Liquefier',checks:(s,v,role)=>[chk(v>=-40&&v<=-20,'อยู่ในช่วง −40 ถึง −20 °C'),chk(role>=2||(v>=-35&&v<=-25),'ผู้ปฏิบัติงานตั้งได้ −35 ถึง −25 °C (นอกช่วงต้อง Engineer)')]});
+cmd('RF.CMD.LCVAUTO','rf','กระบวนการ Cl₂','LCV คุมระดับอัตโนมัติ','bool','rf.lcvAuto',{role:2});
+cmd('RF.CMD.LCV','rf','กระบวนการ Cl₂','LCV ตั้งเปิดเอง','num','rf.lcvMan',{role:2,unit:'%',min:0,max:100,step:5,checks:(s,v)=>[chk(!s.rf.lcvAuto,'ปิดโหมดอัตโนมัติของ LCV แล้ว')]});
+cmd('RF.CMD.HGB','rf','กระบวนการ Cl₂','Hot-gas bypass','bool','rf.hgb',{role:2,desc:'เปิดเพื่อลดความสามารถทำความเย็นตอนโหลดต่ำ'});
+cmd('RF.CMD.AUTOSEQ','rf','ลำดับอัตโนมัติ','▶ เริ่มลำดับสตาร์ทอัตโนมัติ','pulse','',{desc:'เปิดวาล์ว → น้ำหล่อเย็น → heater/ปั๊มน้ำมัน → คอมเพรสเซอร์ → คุมโหลดอัตโนมัติ',
+ checks:s=>[chk(!s.rf.trip,'ไม่มีทริปค้าง'),chk(!s.rf.compRun,'คอมเพรสเซอร์ยังไม่ทำงาน'),chk(!s.rf.seq.on,'ยังไม่มีลำดับอื่นทำงานอยู่')],apply:s=>{s.rf.seq={on:true,step:0,msg:'เริ่ม: เปิดวาล์ว V1,V2,V6,V7'};s.rf.capAuto=true;s.rf.lcvAuto=true}});
+cmd('RF.CMD.AUTOSTOP','rf','ลำดับอัตโนมัติ','■ หยุดอย่างปลอดภัย','pulse','',{desc:'ลดโหลด → หยุดคอมเพรสเซอร์ → ปั๊มน้ำมันเดินต่อ → ปิดน้ำหล่อเย็น',apply:s=>{s.rf.seq={on:false,step:0,msg:'กำลังหยุด…'};s.rf.comp=false;s.rf.stopT=1}});
+cmd('RF.CMD.RESET','rf','ระบบป้องกัน','รีเซ็ตทริป','pulse','',{checks:s=>[chk(s.rf.pd<15,'ความดันจ่ายปกติ'),chk(!s.rf.compRun,'คอมเพรสเซอร์หยุดอยู่'),chk(s.rf.cwflow>15||!s.rf.trip.includes('CW'),'น้ำหล่อเย็นกลับมา (ถ้าทริปจาก CW)')],apply:s=>{s.rf.trip='';s.rf.lowT=0}});
+const DICT=[["มอนิเตอร์และสั่งงานระบบทำความเย็น ผ่าน PC และมือถือ", "Monitor and control refrigeration systems from PC and mobile"], ["แผนผัง P&ID สดของชิลเลอร์และยูนิตทำความเย็น สั่งงานผ่านมือถือพร้อม Interlock และ Audit log เชื่อมต่อ PLC ผ่าน Modbus / OPC UA / MQTT", "Live P&ID of the chiller and refrigeration unit, with mobile control, interlocks and audit log. Connects to PLCs via Modbus / OPC UA / MQTT"], ["พัฒนาร่วมกับ ROTOR", "Developed with ROTOR"], ["ระบบทำความเย็น · ร่วมกับ ROTOR", "Refrigeration systems · with ROTOR"], ["จำลอง", "Simulated"], ["ผู้ใช้และสิทธิ์", "Users & permissions"], ["พาร์ทเนอร์", "Partners"], ["พัฒนาร่วมกับ ROTOR · Refrigeration & MVAC", "Developed with ROTOR · Refrigeration & MVAC"], ["เห็นทุกจุดของ", "See every point of "], ["ระบบทำความเย็น", "your refrigeration system"], ["สั่งงานจากมือถือได้", "and control it from your phone"], ["แผนผัง P&ID สด มีแอนิเมชันการไหล ค่าวัดทุกจุด สั่งงานพร้อม Interlock ยืนยันสองชั้น และ Audit log เชื่อมต่อ PLC ได้ทั้ง Modbus / OPC UA / MQTT ใช้ได้ทั้งบน PC และมือถือ", "Live P&ID with flow animation, every measurement, two-step confirmed commands with interlocks, and an audit log. Connects to PLCs via Modbus / OPC UA / MQTT. Works on PC and mobile."], ["เปิดแผนผังสด", "Open live diagram"], ["ลองสั่งงาน", "Try controls"], ["คู่มือ", "Manual"], ["เครื่องทำน้ำเย็น air-cooled screw 30RBM ที่ ROTOR ปรับปรุงระบบ", "Air-cooled screw chiller 30RBM upgraded by ROTOR"], ["เครื่องจริง: air-cooled screw chiller 30RBM · แผนผังในหน้านี้อ้างอิงจากแบบ P&ID", "Real unit: air-cooled screw chiller 30RBM · the diagram on this page is based on the P&ID drawing"], ["เลือกระบบที่จะดู", "Choose a system to view"], ["เครื่องทำน้ำเย็น 30RBM · 60 TR", "Chiller 30RBM · 60 TR"], ["วงจรสารทำความเย็น · Shell & Tube · ปั๊มน้ำเย็นหลัก/สำรอง · พัดลมคอนเดนเซอร์", "Refrigerant circuits · Shell & Tube · duty/standby chilled-water pumps · condenser fans"], ["ยูนิตทำความเย็น ผลิต Cl₂ เหลว", "Refrigeration unit for liquid Cl₂"], ["วาล์ว V1", "Valve V1"], ["เชื่อมต่อ", "Connect"], ["อ่านค่าจาก PLC / ตัวควบคุมชิลเลอร์ แล้วส่งขึ้นหน้านี้ผ่าน WebSocket หรือ MQTT", "Read values from the PLC / chiller controller and send them to this page over WebSocket or MQTT"], ["มอนิเตอร์", "Monitor"], ["ดูแผนผังสด เทรนด์ ค่าเตือน และตารางแท็ก บนเว็บและมือถือเครื่องเดียวกัน", "Live diagram, trends, alarms and tag table on the same web page for PC and mobile"], ["สั่งการ", "Control"], ["สั่งผ่านสิทธิ์ผู้ใช้ ตรวจ Interlock กดค้างยืนยัน และเก็บ Audit log ทุกคำสั่ง", "Commands go through user permissions, interlock checks, hold-to-confirm, and every command is audit-logged"], ["ติดต่อพาร์ทเนอร์ผู้ออกแบบระบบทำความเย็น", "Contact ROTOR, the refrigeration-system design partner"], ["ซูมออก", "Zoom out"], ["พอดีจอ", "Fit"], ["ซูมเข้า", "Zoom in"], ["แตะที่อุปกรณ์/วาล์ว/ค่าวัดเพื่อเปิดหน้าต่างควบคุม · บนมือถือเลื่อนแผนผังไปมาได้ หรือกด + เพื่อขยาย", "Tap a device, valve or reading to open its control panel · on mobile drag the diagram around or press + to zoom"], ["เทรนด์สด", "Live trend"], ["เลือกได้สูงสุด 4 ค่า)", "up to 4 values)"], ["หยุด", "Pause"], ["แจ้งเตือนที่ยังค้างอยู่", "Active alarms"], ["รับทราบทั้งหมด", "Acknowledge all"], ["บันทึกคำสั่ง (Audit log)", "Command log (Audit log)"], ["ล้าง", "Clear"], ["ประวัติแจ้งเตือน", "Alarm history"], ["โหมดการทำงาน", "Operating mode"], ["จำลองในหน้านี้", "Simulate on this page"], ["เชื่อม Gateway", "Connect Gateway"], ["หรือ  wss://gw.example.com/cryolink", "or  wss://gw.example.com/cryolink"], ["ถ้า Gateway กำหนด)", "if the Gateway requires one)"], ["ไม่บังคับ", "optional"], ["ตัดการเชื่อมต่อ", "Disconnect"], ["ยังไม่เชื่อมต่อ", "Not connected"], ["หน้านี้เป็นเว็บล้วน (เบราว์เซอร์ต่อ PLC ตรงๆ ไม่ได้) จึงต่อผ่าน", "This page is pure web (a browser cannot connect to a PLC directly), so it connects through"], ["ที่อยู่ในเครือข่ายโรงงาน ดูตัวอย่างและโปรโตคอลใน “คู่มือ → เชื่อมต่อ PLC", "located on the factory network. See examples and the protocol in “Manual → PLC connection"], ["สถาปัตยกรรมการเชื่อมต่อ", "Connection architecture"], ["ตัวอย่างอุปกรณ์/ช่องทาง", "Example devices / channels"], ["ปรับตามหน้างานจริง)", "adjust to the actual site)"], ["ตารางแท็กและรีจิสเตอร์ (ตัวอย่างแผนที่ Modbus)", "Tag and register table (example Modbus map)"], ["สำหรับ Gateway", "for Gateway"], ["พร้อม", "Ready"], ["น้ำเย็นออก CHWS", "Chilled water out CHWS"], ["น้ำเย็นกลับ CHWR", "Chilled water return CHWR"], ["ความดันน้ำเย็นออก", "CHW out pressure"], ["ความดันน้ำเย็นกลับ", "CHW return pressure"], ["อัตราไหลน้ำเย็น", "CHW flow rate"], ["อุณหภูมิอากาศภายนอก", "Outdoor air temperature"], ["กำลังทำความเย็น", "Cooling capacity"], ["กำลังไฟรวม", "Total power"], ["รวม", "Total"], ["ความดันดูด วงจร", "Suction pressure circuit"], ["ความดันจ่าย วงจร", "Discharge pressure circuit"], ["อุณหภูมิดูด วงจร", "Suction temperature circuit"], ["อุณหภูมิจ่าย วงจร", "Discharge temperature circuit"], ["โหลดคอมเพรสเซอร์", "Compressor load"], ["วงจร", "Circuit"], ["เปิด", "Open"], ["พัดลมคอนเดนเซอร์", "Condenser fans"], ["ตัว", "pcs"], ["สถานะเครื่อง (1", "Unit status (1"], ["ทำงาน)", "running)"], ["ปั๊ม PMP1 ทำงาน", "Pump PMP1 running"], ["ปั๊ม PMP2 ทำงาน", "Pump PMP2 running"], ["ความดันดูด", "Suction pressure"], ["อุณหภูมิดูด", "Suction temperature"], ["ความดันจ่าย", "Discharge pressure"], ["อุณหภูมิจ่าย", "Discharge temperature"], ["ความดันต่างน้ำมัน", "Oil differential pressure"], ["อุณหภูมิน้ำมัน", "Oil temperature"], ["โหลดคอมเพรสเซอร์ (slide)", "Compressor load (slide)"], ["ระดับ Liquefier", "Liquefier level"], ["ระดับ Receiver", "Receiver level"], ["น้ำหล่อเย็นเข้า", "Cooling water in"], ["น้ำหล่อเย็นออก", "Cooling water out"], ["อัตราไหลน้ำหล่อเย็น", "Cooling-water flow rate"], ["เหลวออก", "Liquid out"], ["ก๊าซเข้า", "Gas in"], ["โหลดคลอรีน (อัตราป้อน)", "Chlorine load (feed rate)"], ["ตำแหน่ง LCV", "LCV position"], ["กำลังไฟคอมเพรสเซอร์", "Compressor power"], ["คอมเพรสเซอร์ทำงาน", "Compressor running"], ["วาล์ว V", "Valve V"], ["เปิดเต็ม", "Fully open"], ["เครื่อง", "Unit"], ["สั่งเดินเครื่อง (Unit Enable)", "Unit run (Unit Enable)"], ["เปิด/ปิดเครื่องทำน้ำเย็นทั้งชุด (ปั๊มน้ำเย็น + คอมเพรสเซอร์)", "Start/stop the whole chiller (chilled-water pumps + compressors)"], ["ไม่มีทริประดับเครื่องค้าง", "No unit-level trip latched"], ["ปกติ", "Normal"], ["เปิดใช้คอมเพรสเซอร์อย่างน้อย 1 ตัว", "At least 1 compressor enabled"], ["มีปั๊มน้ำเย็นพร้อมใช้อย่างน้อย 1 ตัว", "At least 1 chilled-water pump available"], ["อุณหภูมิอากาศต่ำกว่า 48 °C", "Outdoor temperature below 48 °C"], ["หยุดตามลำดับ: ลดโหลด → หยุดคอมเพรสเซอร์ → หยุดปั๊ม", "Stops in sequence: unload → stop compressors → stop pumps"], ["ตั้งค่า CHWS Setpoint", "Set CHWS Setpoint"], ["อุณหภูมิน้ำเย็นออกที่ต้องการ", "Desired chilled-water outlet temperature"], ["อยู่ในช่วง 5", "Within range 5"], ["ผู้ปฏิบัติงานตั้งได้ 6", "Operators can set 6"], ["นอกช่วงต้องสิทธิ์ Engineer)", "outside the range requires Engineer)"], ["กันน้ำแข็งจับ: ไม่ต่ำกว่า 5 °C", "Freeze protection: not below 5 °C"], ["คอมเพรสเซอร์", "Compressors"], ["เปิดใช้คอมเพรสเซอร์ 1 (วงจร 1)", "Enable compressor 1 (circuit 1)"], ["เปิดใช้คอมเพรสเซอร์ 2 (วงจร 2)", "Enable compressor 2 (circuit 2)"], ["ปั๊มน้ำเย็น", "Chilled-water pumps"], ["เลือกปั๊มหลัก (Duty)", "Select duty pump"], ["อีกตัวเป็นสำรอง สลับอัตโนมัติเมื่อทริป", "The other is standby, auto-changeover on trip"], ["ปั๊ม PMP", "Pump PMP"], ["ไม่มีความผิดปกติ", "No fault"], ["สลับปั๊มสำรองอัตโนมัติ", "Auto-changeover to standby pump"], ["วาล์วขยายตัว EXV", "Expansion valve EXV"], ["โหมดอัตโนมัติ (คุม Superheat)", "Auto mode (superheat control)"], ["ปิด", "Off"], ["ตั้งเปิดเอง (เฉพาะ Engineer)", "Manual opening (Engineer only)"], ["ตั้งเปิดเอง", "Manual opening"], ["ใช้ได้เมื่อปิดโหมดอัตโนมัติ", "Available when auto mode is off"], ["เปิดมากไป", "Open too wide"], ["ต่ำ เสี่ยงของเหลวเข้าคอมเพรสเซอร์", "low, risk of liquid reaching the compressor"], ["ปิดโหมดอัตโนมัติของ EXV", "Turn off EXV auto mode"], ["แล้ว", "done"], ["ไม่เกิน 70% (กันของเหลวไหลกลับ)", "not above 70% (prevents liquid flood-back)"], ["ระบบป้องกัน", "Protection"], ["รีเซ็ตทริป / แจ้งเตือน", "Reset trips / alarms"], ["ล้างสถานะทริปที่ค้างเมื่อสาเหตุหายแล้ว", "Clear latched trips once the cause has cleared"], ["ความดันจ่ายกลับสู่ปกติ", "Discharge pressure back to normal"], ["มีน้ำไหล หรือเครื่องหยุดอยู่", "flow present or unit stopped"], ["อุณหภูมิน้ำเย็น", "Chilled-water temperature"], ["ขาดูดเข้าคอมเพรสเซอร์", "compressor suction inlet"], ["ท่อ Liquid จาก Receiver", "Liquid line from Receiver"], ["ทางน้ำหล่อเย็น Oil cooler", "Oil cooler water side"], ["น้ำมัน Oil separator", "Oil separator oil"], ["ชุดกรองน้ำมัน", "Oil filter set"], ["น้ำมันเข้าคอมเพรสเซอร์", "Oil to compressor"], ["ก๊าซออก Oil separator", "Gas outlet of oil separator"], ["วาล์วมือ/ไฟฟ้า V1", "Manual/electric valve V1"], ["ตำแหน่ง V1", "Position V1"], ["อ้างอิงหมายเลขในแบบ (แก้ชื่อหน้าที่ให้ตรงหน้างานได้)", "Numbers follow the drawing (rename functions to match your site)"], ["เปิดวาล์วได้", "Valve can be opened"], ["ห้ามปิดขณะคอมเพรสเซอร์ทำงาน (วาล์วสำคัญ)", "Do not close while the compressor runs (critical valve)"], ["ระบบรอง", "Auxiliaries"], ["น้ำหล่อเย็น (CW pump/valve)", "Cooling water (CW pump/valve)"], ["เปิดน้ำหล่อเย็น", "Open cooling water"], ["หยุดคอมเพรสเซอร์ก่อน", "stop the compressor first"], ["ปั๊มน้ำมัน", "Oil pump"], ["เปิดปั๊มน้ำมัน", "Start oil pump"], ["สั่งเดิน Screw compressor", "Start screw compressor"], ["ต้องผ่าน Interlock ครบทุกข้อ", "All interlocks must pass"], ["หยุดตามลำดับ: ลด slide → หยุดมอเตอร์", "Stops in sequence: reduce slide → stop motor"], ["ไม่มีทริปค้าง", "No latched trip"], ["วาล์ว V1, V2, V6, V7 เปิดเต็ม", "Valves V1, V2, V6, V7 fully open"], ["มีน้ำหล่อเย็นไหล (FS 15.102)", "Cooling-water flow present (FS 15.102)"], ["ปั๊มน้ำมันเดิน ≥ 8 วินาที และความดันต่าง ≥ 1.5 bar", "Oil pump running ≥ 8 s and differential pressure ≥ 1.5 bar"], ["น้ำมัน ≥ 35 °C (เปิด heater รอ)", "Oil ≥ 35 °C (heater on while waiting)"], ["ระดับ Liquefier ≥ 20%", "Liquefier level ≥ 20%"], ["อยู่ตำแหน่ง Unload", "At Unload position"], ["คุมโหลดอัตโนมัติ (ตาม Cl₂ out setpoint)", "Auto load control (follows Cl₂ out setpoint)"], ["ตั้งโหลด Slide เอง", "Set slide load manually"], ["ปิดโหมดอัตโนมัติแล้ว", "auto mode turned off"], ["คอมเพรสเซอร์กำลังทำงาน", "Compressor is running"], ["กระบวนการ Cl₂", "Cl₂ process"], ["อุณหภูมิ Cl₂ เหลวออก", "Liquid Cl₂ outlet temperature"], ["ค่าที่ต้องการที่ทางออก Liquefier", "Target at Liquefier outlet"], ["อยู่ในช่วง", "Within range"], ["ถึง", "to"], ["ผู้ปฏิบัติงานตั้งได้", "Operators can set"], ["นอกช่วงต้อง Engineer)", "outside the range requires Engineer)"], ["คุมระดับอัตโนมัติ", "Auto level control"], ["ปิดโหมดอัตโนมัติของ LCV แล้ว", "LCV auto mode turned off"], ["เปิดเพื่อลดความสามารถทำความเย็นตอนโหลดต่ำ", "Turn on to reduce cooling capacity at low load"], ["ลำดับอัตโนมัติ", "Auto sequence"], ["เริ่มลำดับสตาร์ทอัตโนมัติ", "Start auto start sequence"], ["เปิดวาล์ว → น้ำหล่อเย็น → heater/ปั๊มน้ำมัน → คอมเพรสเซอร์ → คุมโหลดอัตโนมัติ", "Open valves → cooling water → heater/oil pump → compressor → auto load control"], ["คอมเพรสเซอร์ยังไม่ทำงาน", "Compressor not running"], ["ยังไม่มีลำดับอื่นทำงานอยู่", "No other sequence is running"], ["เริ่ม: เปิดวาล์ว V1,V2,V6,V7", "Start: open valves V1,V2,V6,V7"], ["หยุดอย่างปลอดภัย", "Safe stop"], ["ลดโหลด → หยุดคอมเพรสเซอร์ → ปั๊มน้ำมันเดินต่อ → ปิดน้ำหล่อเย็น", "Unload → stop compressor → oil pump keeps running → close cooling water"], ["กำลังหยุด", "Stopping"], ["รีเซ็ตทริป", "Reset trip"], ["ความดันจ่ายปกติ", "Discharge pressure normal"], ["คอมเพรสเซอร์หยุดอยู่", "Compressor stopped"], ["น้ำหล่อเย็นกลับมา (ถ้าทริปจาก CW)", "Cooling water restored (if tripped by CW)"], ["ทริป", "Trip"], ["สลับใช้ PMP", "Switch to use PMP"], ["สำรอง)", "standby)"], ["ทริป: ไม่มีน้ำไหลผ่าน Evaporator", "Trip: no water flow through the evaporator"], ["ทริป: อุณหภูมิน้ำเย็นต่ำเกิน (กันน้ำแข็ง)", "Trip: chilled-water temperature too low (freeze protection)"], ["ทริป HP วงจร", "Trip HP circuit"], ["หยุดลำดับ: มีทริป", "Sequence stopped: trip present"], ["เปิด heater + ปั๊มน้ำมัน รอแรงดัน/อุณหภูมิน้ำมัน", "Heater on + oil pump, waiting for oil pressure/temperature"], ["สตาร์ทคอมเพรสเซอร์ (Unload)", "Starting compressor (Unload)"], ["ทำงานปกติ", "Running normally"], ["คุมโหลดอัตโนมัติ", "Auto load control"], ["ลำดับสตาร์ทเสร็จสมบูรณ์", "Start sequence complete"], ["หยุดเรียบร้อย", "Stopped"], ["ความดันจ่ายสูง", "High discharge pressure"], ["ความดันน้ำมันต่ำ", "Low oil pressure"], ["น้ำหล่อเย็นไม่ไหล", "No cooling-water flow"], ["อุณหภูมิน้ำมันสูง", "High oil temperature"], ["ระดับ Liquefier ต่ำมาก", "Liquefier level very low"], ["วาล์ว V1/V7 ปิดขณะเดิน", "Valve V1/V7 closed while running"], ["ความดันจ่ายวงจร", "Discharge pressure circuit"], ["สูง", "High"], ["ค้างจนกว่ารีเซ็ต)", "latched until reset)"], ["ความดันดูดวงจร", "Suction pressure circuit"], ["ต่ำ", "Low"], ["ต่ำ (เสี่ยงของเหลวเข้าคอมเพรสเซอร์)", "Low (risk of liquid to compressor)"], ["พัดลมคอนเดนเซอร์วงจร", "Condenser fan circuit"], ["ขัดข้อง", "fault"], ["ทริป: ไม่มีน้ำไหล", "Trip: no water flow"], ["ทริป: น้ำเย็นต่ำเกิน (กันน้ำแข็ง)", "Trip: chilled water too cold (freeze protection)"], ["ปั๊ม PMP1 ขัดข้อง", "Pump PMP1 fault"], ["ปั๊ม PMP2 ขัดข้อง", "Pump PMP2 fault"], ["น้ำเย็นออกสูงกว่า Setpoint เกิน 3 °C", "CHW outlet more than 3 °C above setpoint"], ["ทริปยูนิต", "Unit trip"], ["ความดันต่างน้ำมันต่ำ", "Low oil differential pressure"], ["น้ำหล่อเย็นไหลต่ำ", "Low cooling-water flow"], ["ระดับ Liquefier ต่ำ", "Low Liquefier level"], ["ระดับ Liquefier สูง", "High Liquefier level"], ["เหลวออกสูงกว่า Setpoint เกิน 6 °C", "Liquid outlet more than 6 °C above setpoint"], ["ขาดการสื่อสารกับ Gateway", "Lost communication with Gateway"], ["เกิด", "Raised"], ["หาย", "Cleared"], ["คอมเพรสเซอร์ 1 · วงจร 1", "Compressor 1 · circuit 1"], ["คอมเพรสเซอร์ 2 · วงจร 2", "Compressor 2 · circuit 2"], ["คอนเดนเซอร์ 1 · พัดลม F111/F112", "Condenser 1 · fans F111/F112"], ["พัดลมเดินเป็นขั้นอัตโนมัติตามความดันจ่าย", "Fans stage automatically by discharge pressure"], ["จำลองพัดลมเสียได้ที่หน้า “สั่งงาน → จำลองสถานการณ์", "Fan failure can be simulated on “Control → Scenarios"], ["คอนเดนเซอร์ 2 · พัดลม F211/F212", "Condenser 2 · fans F211/F212"], ["ปั๊มน้ำเย็น PMP1", "Chilled-water pump PMP1"], ["ปั๊มน้ำเย็น PMP2", "Chilled-water pump PMP2"], ["โหลด %", "Load %"], ["พัดลม", "Fans"], ["แผนผัง P&ID เครื่องทำน้ำเย็น 30RBM", "P&ID – chiller 30RBM"], ["แผนผังเชิงหลักการ อ้างอิงแบบ P&ID (ปรับปรุงเครื่องมือวัด PT/TT/EXV)", "Schematic based on the P&ID (instrumentation upgrade: PT/TT/EXV)"], ["น้ำเย็นออก → อาคาร (CHWS)", "Chilled water out → building (CHWS)"], ["น้ำเย็นกลับ (CHWR)", "Chilled water return (CHWR)"], ["การไหล", "Flow"], ["อากาศภายนอก", "Outdoor air"], ["ระบบน้ำมัน", "Oil system"], ["น้ำหล่อเย็น", "Cooling water"], ["อัตราป้อนคลอรีนและสถานการณ์ต่างๆ ปรับได้ในโหมดจำลองที่หน้า “สั่งงาน", "Chlorine feed rate and scenarios can be adjusted in simulation mode on the “Control"], ["อ้างอิงหมายเลขในแบบ", "Numbers follow the drawing"], ["เปลี่ยนชื่อหน้าที่ได้ในไฟล์ตั้งค่า", "rename functions in the config file"], ["แผนผัง P&ID ยูนิตทำความเย็นผลิตคลอรีนเหลว", "P&ID – liquid chlorine refrigeration unit"], ["แผนผังเชิงหลักการ อ้างอิงแบบ P&ID PC-21726-1 (ตำแหน่ง V1", "Schematic based on P&ID PC-21726-1 (positions V1"], ["โดยประมาณ)", "approximate)"], ["ควบแน่นด้วยสารทำความเย็น", "Condensed by refrigerant"], ["เข้า", "In"], ["ออก", "Out"], ["น้ำมัน", "Oil"], ["กำลัง kW", "Power kW"], ["ไม่ระบุ)", "unspecified)"], ["ชิลเลอร์ 30RBM", "Chiller 30RBM"], ["ยูนิต Cl₂", "Cl₂ unit"], ["สั่งครั้งเดียว", "One-shot"], ["ลด", "Decrease"], ["เพิ่ม", "Increase"], ["ตั้ง", "Set"], ["สั่ง", "Command"], ["ทำงาน", "Running"], ["ต้อง", "Requires"], ["อุปกรณ์นี้ไม่มีคำสั่งควบคุม", "This device has no control commands"], ["ใช้ดูสถานะเท่านั้น", "View status only"], ["สถานะผู้ใช้", "User status"], ["ไม่ระบุชื่อ", "Unnamed"], ["แตะที่หัวมุมขวาบน", "Tap the top-right corner"], ["เพื่อเปลี่ยนสิทธิ์", "to change permissions"], ["ค่าปัจจุบัน", "Current value"], ["รหัสแท็ก", "Tag ID"], ["แบบ P&ID", "P&ID"], ["ที่อยู่", "Address"], ["ค่าที่ส่ง", "Sent value"], ["ค่าจริง", "Actual value"], ["ดูเทรนด์", "View trend"], ["ต้องสิทธิ์", "Requires"], ["ตอนนี้", "now"], ["แตะ", "Tap"], ["ด้านบนเพื่อเปลี่ยน", "at the top to change"], ["สิทธิ์ผู้ใช้", "User permission"], ["เพียงพอ", "sufficient"], ["การเชื่อมต่อ Gateway ปกติ", "Gateway connection normal"], ["ถูกปฏิเสธ (Interlock/สิทธิ์)", "Rejected (interlock/permission)"], ["ยืนยันคำสั่ง", "Confirm command"], ["โหมด", "Mode"], ["ส่งไป PLC จริง)", "sent to the real PLC)"], ["จำลอง ไม่กระทบเครื่องจริง)", "simulated, does not affect the real unit)"], ["ผู้ใช้", "User"], ["ไม่ระบุ", "unspecified"], ["คำสั่งนี้ถูกปฏิเสธโดย Interlock", "This command was rejected by interlock"], ["แก้ข้อที่มี", "Fix the failing items"], ["ก่อน แล้วลองใหม่ (บันทึกใน Audit log แล้ว)", "first, then try again (recorded in the audit log)"], ["กดค้าง 1 วินาทีเพื่อยืนยัน", "Hold for 1 second to confirm"], ["ไม่สามารถสั่งได้", "Cannot send command"], ["ยกเลิก", "Cancel"], ["สำเร็จ", "Success"], ["คำสั่ง", "Command"], ["โดย", "by"], ["ส่งคำสั่งแล้ว", "Command sent"], ["ภาพรวม", "Overview"], ["แผนผัง", "Diagram"], ["สั่งงาน", "Control"], ["เทรนด์", "Trends"], ["แจ้งเตือน", "Alarms"], ["ยูนิต Cl₂ เหลว", "Liquid Cl₂ unit"], ["สารทำความเย็นเหลว", "Liquid refrigerant"], ["ไอสารทำความเย็น", "Refrigerant vapor"], ["น้ำเย็น", "Chilled water"], ["เหลว", "Liquid"], ["ไอ/ก๊าซร้อน", "Hot vapor/gas"], ["ก๊าซ", "Gas"], ["ขอบเขียว", "green border"], ["ทำงาน · แดง", "running · red"], ["ทริป · วาล์วเขียว", "trip · green valve"], ["ยังไม่ระบุชื่อ", "Not signed in"], ["สิทธิ์", "Permission"], ["ดูอย่างเดียว แตะ", "View only, tap"], ["มุมขวาบนเพื่อเข้าสู่ระบบ", "the top-right corner to sign in"], ["ทุกคำสั่งตรวจ Interlock → กดค้างยืนยัน → บันทึก Audit log", "Every command is interlock-checked → hold to confirm → audit-logged"], ["จำลองสถานการณ์", "Scenario simulation"], ["เฉพาะโหมด DEMO", "DEMO mode only"], ["ไม่ใช่คำสั่งควบคุม)", "not control commands)"], ["อุณหภูมิอากาศภายนอก (°C)", "Outdoor air temperature (°C)"], ["โหลดทำความเย็นของอาคาร (%)", "Building cooling load (%)"], ["พัดลมวงจร 1 เสีย", "Circuit-1 fan failure"], ["คอนเดนเซอร์สกปรก", "Dirty condenser"], ["ล้างเหตุทั้งหมด", "Clear all faults"], ["เริ่มจากเครื่องหยุด", "Start from stopped"], ["เริ่มจากเครื่องทำงาน", "Start from running"], ["อัตราป้อนคลอรีน (% ของพิกัด)", "Chlorine feed rate (% of rating)"], ["อุณหภูมิน้ำหล่อเย็นเข้า (°C)", "Cooling water inlet temperature (°C)"], ["น้ำหล่อเย็นหาย", "Cooling water lost"], ["ปั๊มน้ำมันตก", "Oil pump pressure drop"], ["เริ่มจากเครื่องหยุด (ลองลำดับสตาร์ท)", "Start from stopped (try the start sequence)"], ["ความเร็วเวลา", "Time speed"], ["จำลอง: พัดลมวงจร 1 เสีย", "Simulate: circuit-1 fan failure"], ["ดูความดันจ่ายวงจร 1 พุ่ง", "Watch circuit-1 discharge pressure spike"], ["จำลอง: PMP1 ทริป", "Simulate: PMP1 trip"], ["จำลอง: คอนเดนเซอร์สกปรก", "Simulate: dirty condenser"], ["สูงขึ้น", "rises"], ["จำลอง: น้ำหล่อเย็นหาย", "Simulate: cooling water lost"], ["จำลอง: ปั๊มน้ำมันความดันตก", "Simulate: oil pump pressure loss"], ["ล้างเหตุจำลองแล้ว", "Simulated faults cleared"], ["กำลังไฟ / COP", "Power / COP"], ["สถานะ", "Status"], ["ความดันจ่าย / ดูด", "Discharge / suction pressure"], ["กำลังสตาร์ท", "Starting"], ["ชิลเลอร์", "Chiller"], ["ชิลเลอร์ · ทำความเย็น", "Chiller · cooling"], ["แจ้งเตือนค้าง", "Active alarms"], ["รายการ", "items"], ["กำลังเคลื่อน", "Moving"], ["และอีก", "and"], ["ระบบปกติ", "System normal"], ["เครื่องหยุด", "Unit stopped"], ["ยูนิตกำลังทำงาน", "Unit running"], ["ยูนิตหยุด", "Unit stopped"], ["ออฟไลน์", "Offline"], ["เตือน", "Warning"], ["ข้อมูล", "Info"], ["เวลา", "Time"], ["ระบบ", "System"], ["ระดับ", "Level"], ["ทั้งหมด", "All"], ["รับทราบ", "Acknowledge"], ["ไม่มีแจ้งเตือนค้าง", "No active alarms"], ["จาก → เป็น", "From → to"], ["ผล", "Result"], ["รอ", "Pending"], ["ยังไม่มีคำสั่ง", "No commands yet"], ["ลองสั่งงานที่แท็บ “สั่งงาน", "Try a command in the “Control"], ["นาที", "min"], ["รอข้อมูล", "Waiting for data"], ["อ่าน", "Read"], ["เขียน", "Write"], ["เครื่องทำความเย็น", "Refrigeration unit"], ["ตัวควบคุมชิลเลอร์", "Chiller controller"], ["เครือข่าย", "Network"], ["มือถือ", "Mobile"], ["หน้า CryoLink นี้", "this CryoLink page"], ["หน้างาน (ในโรงงาน)", "Site (inside the plant)"], ["ผู้ใช้ (ที่ไหนก็ได้ ผ่านสิทธิ์)", "Users (anywhere, via permissions)"], ["อุปกรณ์", "Device"], ["ช่องทาง", "Channel"], ["พารามิเตอร์ตัวอย่าง", "Example parameters"], ["ตัวควบคุมชิลเลอร์ (เช่น แผงควบคุมของ 30RBM)", "Chiller controller (e.g. the 30RBM control panel)"], ["ตรวจว่ารุ่นมีพอร์ต/ออปชันสื่อสารหรือไม่)", "check whether the model has a communication port/option)"], ["ยูนิตทำความเย็น Cl₂", "Cl₂ refrigeration unit"], ["หรือ OPC UA", "or OPC UA"], ["เซนเซอร์ PT / TT / LIT (4", "PT / TT / LIT sensors (4"], ["เข้า AI ของ PLC / โมดูล I/O", "into the PLC AI / I/O module"], ["ใน PLC แล้วส่งเป็นค่าวิศวกรรมให้ Gateway", "in the PLC, then send engineering values to the Gateway"], ["ปั๊ม/พัดลม (ถ้ามี)", "Pumps/fans (if present)"], ["สั่ง Run/Stop + อ่านกระแส ผ่านรีจิสเตอร์ของ VFD", "Send Run/Stop + read current via the VFD registers"], ["เชื่อมแล้ว", "Connected"], ["ไม่เชื่อมต่อ", "Not connected"], ["แท็ก", "Tag"], ["ชื่อ", "Name"], ["แบบ", "Drawing"], ["ชนิด", "Type"], ["ต้องขึ้นต้นด้วย ws:// หรือ wss", "must start with ws:// or wss"], ["หน้านี้เปิดผ่าน HTTPS", "This page is opened via HTTPS"], ["เบราว์เซอร์บล็อก ws:// ให้ใช้ wss:// (หรือเปิดหน้านี้จากเครื่องในเครือข่ายด้วย http://)", "the browser blocks ws:// — use wss:// (or open this page from a machine on the network over http://)"], ["กำลังเชื่อมต่อ", "Connecting"], ["ไม่ถูกต้อง", "invalid"], ["เชื่อมต่อแล้ว", "Connected"], ["ขาดการเชื่อมต่อ", "Disconnected"], ["เชื่อมต่อไม่สำเร็จ", "Connection failed"], ["ถูกปฏิเสธโดย Gateway", "Rejected by Gateway"], ["รับคำสั่งแล้ว", "accepted the command"], ["ปฏิเสธ", "Rejected"], ["ล้มเหลว: ยังไม่เชื่อมต่อ Gateway", "Failed: Gateway not connected"], ["ยังไม่ได้เชื่อมต่อ Gateway", "Gateway not connected"], ["รอยืนยันจาก Gateway", "Awaiting Gateway confirmation"], ["ส่งคำสั่งแล้ว รอ PLC ตอบกลับ", "Command sent, awaiting PLC reply"], ["ไม่มีผลตอบกลับ (หมดเวลา)", "No reply (timeout)"], ["ไม่มีผลตอบกลับจาก Gateway", "No reply from Gateway"], ["คู่มือ CoreDash CryoLink", "CoreDash CryoLink Manual"], ["เปิดทั้งหมด", "Open all"], ["พิมพ์ / PDF", "Print / PDF"], ["การแสดงผล · การสั่งงาน · การเชื่อมต่อ PC / มือถือ / PLC · พัฒนาร่วมกับ ROTOR", "Displays · controls · PC / mobile / PLC connection · developed with ROTOR"], ["ชื่อผู้ปฏิบัติงาน (บันทึกใน Audit log ทุกคำสั่ง)", "Operator name (recorded in the audit log for every command)"], ["เช่น สมชาย ใจดี", "e.g. John Smith"], ["สิทธิ์ (DEMO", "Role (DEMO"], ["เว้นว่างถ้าเป็น Viewer", "leave blank for Viewer"], ["บันทึก", "Save"], ["ใส่ชื่อผู้ปฏิบัติงานก่อน (ใช้บันทึก Audit log)", "Enter the operator name first (used in the audit log)"], ["เข้าสู่ระบบ", "Sign in"], ["จาก", "from"], ["เป็น", "to"], ["ล้าง Audit log ในเครื่องนี้", "Clear the audit log on this device"], ["ปรับ addr/offset ให้ตรงโปรแกรม PLC จริง", "Adjust addr/offset to match the real PLC program"], ["เล่นต่อ", "Resume"], ["ลองจำลองเหตุการณ์", "Try simulating events"], ["แล้วดูแผนผัง/แจ้งเตือนตอบสนองแบบสด", "and watch the diagram/alarms respond live"], ["พัดลมชิลเลอร์เสีย", "Chiller fan failure"], ["ปั๊ม PMP1 ทริป", "Pump PMP1 trip"], ["น้ำหล่อเย็น Cl₂ หาย", "Cl₂ cooling water lost"], ["ล้างเหตุ", "Clear faults"]];
+const MAN_EN=[
+['Getting started in 3 minutes',`<ol><li>Open this page in Chrome / Edge / Safari — the same page works on PC and mobile.</li><li>The <b>Diagram</b> tab shows the live P&amp;ID of the selected system (chiller 30RBM or the Cl₂ refrigeration unit).</li><li>Tap 👤 at the top right, enter your name and choose a role (DEMO: Operator PIN <code>1234</code> · Engineer PIN <code>9999</code>).</li><li>On the <b>Control</b> tab try a command, e.g. change a setpoint. The system checks interlocks, then asks you to <b>hold for 1 second</b> to confirm.</li><li>On the <b>Alarms</b> tab see alarms and the audit log: who commanded what, and when.</li></ol><div class="note">The default mode is <b>DEMO</b> — the simulator runs inside this page and is not connected to a real machine. To connect a PLC, see “PLC connection”.</div>`],
+['Reading the screen: colours, symbols and values',`<table><tr><th>What you see</th><th>Meaning</th></tr>
+<tr><td>Pipe with moving dashes</td><td>Flow in that pipe (speed is illustrative, not a measurement) · no dashes = no flow / stopped</td></tr>
+<tr><td>Pipe colour</td><td>Blue = liquid refrigerant · orange = hot vapor/gas · cyan = chilled / cooling water · yellow = oil · light green = Cl₂ gas · dark green = liquid Cl₂</td></tr>
+<tr><td>Equipment border green / red / blue</td><td>Green = running · red = trip/fault · blue = normally stopped · yellow = waiting/warning</td></tr>
+<tr><td>Spinning fans, ripple ring around the compressor</td><td>Fans actually running per stage · compressor is running</td></tr>
+<tr><td>Valve (bow-tie shape)</td><td>Green = fully open · amber = moving · blue = closed · tap to command open/close</td></tr>
+<tr><td>Value boxes (e.g. <span class="mono">PT103 12.4 bar</span>)</td><td>Top line is the P&amp;ID tag, bottom line is the live value · red frame = beyond warning limit · tap for details, Modbus address and trend</td></tr>
+<tr><td>Level bar beside a vessel</td><td>Liquid level as % of the vessel (LIT)</td></tr>
+<tr><td>Value shows “—”</td><td>No data (not connected, or the Gateway does not send that tag). Do not read it as zero</td></tr>
+<tr><td>Bar above the diagram</td><td>Green = normal · yellow = warning · flashing red = ALARM/trip with the main cause</td></tr></table>
+<p><b>Alarm levels:</b> <span class="tag wr">Warning</span> should be checked · <span class="tag bd">ALARM</span> abnormal, action needed · <span class="tag bd">Trip</span> protection stopped the machine and it <b>stays latched until reset</b> (fix the cause first)</p>`],
+['Comparing with the P&ID drawings',`<p>The diagrams on this page are schematic redraws from ROTOR's drawings (30RBM/P 160–200) and the P&amp;ID of the liquid-Cl₂ refrigeration unit (PC-21726-1). Instrument tags from the drawings are kept in the value boxes.</p>
+<table><tr><th>In the drawing</th><th>On this page</th></tr>
+<tr><td>PT101 / PT201 · PT103 / PT203</td><td>Suction / discharge pressure, circuits 1 and 2 (interpreted from drawing positions — <b>confirm on site</b>)</td></tr>
+<tr><td>TT2 / TT4 · TT11 / TT13</td><td>Suction / discharge temperature, circuits 1 and 2</td></tr>
+<tr><td>TT5 · TT6 · PT5 · PT6</td><td>Chilled water out / return and water pressure out / return</td></tr>
+<tr><td>EXV1 · EXV2</td><td>Electronic expansion valves, circuits 1 and 2 (superheat control)</td></tr>
+<tr><td>PMP1 · PMP2 · F111/F112 · F211/F212</td><td>Duty/standby chilled-water pumps · 2 condenser fans per circuit</td></tr>
+<tr><td>15 14 05 B · 15 12 04 B · 15 14 04 B · 15 12 03 B · 15 13 03 D · 15 14 03 D · 15 18 02 D</td><td>Liquefier · Surge drum · Condenser · Receiver · Oil separator · Oil cooler · Screw compressor</td></tr>
+<tr><td>PT/TE 15.106–15.109 · LIT 15.101B/15.103B · FS 15.102 · LCV 15.101B</td><td>Suction-discharge-oil pressure/temperature · levels · cooling-water switch · level control valve</td></tr>
+<tr><td>V1–V7 (red numbers in the drawing)</td><td>7 valves, approximate positions; name their functions to match your site</td></tr></table>
+<div class="note">Values and equations in the simulator (refrigerant, capacity, response times) are assumptions that demonstrate behaviour — they are not test data of the real machine. When a real PLC is connected, the screen shows only the values read.</div>`],
+['Operating safely',`<ol><li><b>Tap a device</b> (or go to the “Control” tab) → choose a command.</li><li>The system shows <b>old value → new value</b> and each <b>interlock</b> (✔ pass / ✖ fail).</li><li>If all pass, <b>hold for 1 second</b> to confirm (prevents mis-taps on mobile).</li><li>The command is recorded in the <b>audit log</b> (time · user · role · old/new value · result).</li></ol>
+<table><tr><th>Role</th><th>Can do</th></tr><tr><td>Viewer</td><td>View only</td></tr><tr><td>Operator</td><td>Start/stop · change setpoints within the safe range · pumps and valves on/off · reset trips · start/stop sequences</td></tr><tr><td>Engineer</td><td>Everything an Operator can + out-of-range setpoints · manual EXV/LCV · hot-gas bypass</td></tr></table>
+<div class="note bd"><b>Important:</b> PINs on this page are for demonstration only (anyone can read the browser-side code). A real system must check permissions and interlocks <b>again at the Gateway/PLC</b> — the web page is only a commander, not a protection.</div>
+<p>Example interlocks demonstrated: the Cl₂ compressor can start only when valves V1/V2/V6/V7 are open, cooling water is flowing, the oil pump has run ≥ 8 s with differential pressure ≥ 1.5 bar, oil ≥ 35 °C and Liquefier level ≥ 20% · V1/V2/V6/V7 cannot be closed while the machine runs.</p>`],
+['Using a PC / control-room big screen',`<ul><li>Open in Chrome or Edge — press <code>F11</code> for full screen on a control-room display.</li><li>Shortcuts: <code>?sys=rf</code> opens the Cl₂ unit · <code>#pid</code> opens the diagram directly, e.g. <code>…/cryo/?sys=ch#pid</code></li><li>The − ⤢ + buttons at the corner of the diagram zoom it · trends show the last 5 minutes and can be exported as CSV.</li><li>On the “Manual” tab, print (Ctrl+P) to get only the manual — useful for a PDF to give customers.</li><li>Connect the Gateway over the plant LAN for the lowest latency.</li></ul>`],
+['Using a mobile phone',`<ul><li><b>Android (Chrome):</b> open the link → menu ⋮ → “Add to Home screen” for a full-screen icon.</li><li><b>iPhone (Safari):</b> Share button → “Add to Home Screen”.</li><li>Wide diagram: swipe left/right, rotate to landscape, or press + to zoom.</li><li>Commands need a 1-second hold — keep the phone steady before lifting your finger.</li><li>On a trip the phone vibrates briefly (if the device/browser supports it) and a red badge appears on the “Alarms” tab.</li><li><b>Off-site:</b> never expose PLC ports to the internet; use a VPN or a Gateway on HTTPS/WSS with a token.</li></ul>`],
+['PLC connection — 3-step overview',`<ol><li><b>Wire / network:</b> PLC or machine controller → Edge Gateway (RS-485 for Modbus RTU, or Ethernet for Modbus TCP / OPC UA).</li><li><b>Map the tags:</b> download the table from “Connect → JSON for Gateway” and adjust register addresses to match your PLC program.</li><li><b>Switch to LIVE mode:</b> “Connect” tab → LIVE → enter the Gateway URL (<code>ws://IP:8787</code> or <code>wss://…</code>) → connect. Values on the diagram change from the simulator to real readings.</li></ol>
+<table><tr><th>PLC / device</th><th>Suggested channel</th></tr>
+<tr><td>Mitsubishi (FX5U, iQ-F, iQ-R, Q)</td><td>Modbus TCP (if the unit/module supports it) or MC Protocol (SLMP) through a converter</td></tr>
+<tr><td>Siemens (S7-1200 / 1500)</td><td>OPC UA (depending on model/firmware/licence) or Modbus TCP using program blocks</td></tr>
+<tr><td>Omron (CP/CJ, NX/NJ)</td><td>Modbus TCP / OPC UA / EtherNet/IP depending on model</td></tr>
+<tr><td>Allen-Bradley (CompactLogix)</td><td>EtherNet/IP through a converter, or OPC UA through extra software</td></tr>
+<tr><td>Schneider, Delta, LS, ABB and generic PLCs</td><td>Modbus TCP / Modbus RTU (RS-485)</td></tr>
+<tr><td>Chiller's own controller</td><td>Check the model's communication port (Modbus RTU/JBus or CCN via an optional board) — verify with the machine manual and the manufacturer</td></tr>
+<tr><td>Systems that already have MQTT / OPC UA</td><td>Connect directly through the Gateway, no protocol conversion needed</td></tr></table>
+<div class="note">The CoreDash Gateway supports Modbus, MQTT, OPC UA and BACnet. Other protocols can be handled through the PLC's OPC UA or standard converters — confirm the model and firmware with the manufacturer before purchasing.</div>`],
+['Modbus: setup and common problems',`<ul><li><b>Modbus RTU (RS-485):</b> same Baud/Parity/Stop bits on every device · A/B not swapped · 120 Ω terminator at both ends of the cable · shield grounded at one point only</li><li><b>Modbus TCP:</b> port 502 · IP/subnet in the same range as the Gateway · open any firewall blocking the port</li><li><b>Functions:</b> FC03 read holding registers · FC02 read discrete inputs · FC05 write coil · FC06 write register</li><li><b>Address off by ±1:</b> documents usually start at 1 (e.g. 40001) but the wire uses a 0-based offset — the table on this page shows both</li><li><b>Scale:</b> real value = value read ÷ Scale (e.g. 72 in a register with Scale ×10 = 7.2 °C)</li><li><b>32-bit / Float values:</b> check word/byte order (big/little endian) — wildly wrong values are usually this</li><li><b>Timeout / no value:</b> reduce polling rate · check the Slave ID · check that the PLC allows read/write for that register range</li></ul>
+<p><b>Test order:</b> (1) ping / cabling (2) read a single register with a Modbus test tool (3) compare with the existing HMI (4) let the Gateway read the whole table (5) test <b>writes</b> only on safe commands, e.g. a lamp on/off, before any machine command</p>`],
+['WebSocket protocol between this page and the Gateway',`<p>Messages are JSON, one per message (use <code>cryo/gateway-example.mjs</code> as the template — Node.js + Modbus TCP).</p>
+<pre class="code">// page → Gateway (on connect)
+{"type":"hello","client":"cryolink","ver":1,"token":"…","user":"John","role":"Operator"}
+
+// Gateway → page (periodically; engineering values / status as 0-1)
+{"type":"tags","ts":1730000000000,"values":{"CH.TT5":7.2,"CH.C1.PD":12.4,"CH.RUN":1}}
+
+// page → Gateway (command)
+{"type":"cmd","id":"c1-1730000000000","tag":"CH.CMD.SP","value":7.5,"user":"John","role":"Operator"}
+
+// Gateway → page (command result)
+{"type":"ack","id":"c1-1730000000000","ok":true,"msg":""}</pre>
+<p>All tag IDs are in the “Connect” tab table (export as CSV/JSON). The Gateway must <b>re-check permissions/interlocks</b> before writing to the PLC and always reply with an <code>ack</code>. If there is no reply within 6 seconds the page logs “No reply”.</p>`],
+['Safety (must read)',`<ul><li><b>Not a safety system:</b> CryoLink is general monitoring/control. Never use it in place of ESD / SIS / safety shutdown, especially for units involving hazardous chlorine (Cl₂) — protection must always live in the PLC/hardware.</li><li><b>Network:</b> keep the PLC VLAN separate from the office network · never expose PLC ports (502/4840) to the internet · use a VPN or WSS + token.</li><li><b>Access:</b> use individual accounts, change default codes every time, and disable leavers immediately.</li><li><b>Write commands:</b> start with read-only access, test for 1–2 weeks, then enable command groups one at a time.</li><li><b>Audit log:</b> on this page it is stored in the browser (example). A real system should store it on a tamper-proof Gateway/server.</li></ul>`],
+['Troubleshooting',`<table><tr><th>Symptom</th><th>Check</th></tr>
+<tr><td>Command shows ✖ Interlock</td><td>Read the ✖ items — fix that condition first (e.g. open the valve, wait for oil to warm) then command again</td></tr>
+<tr><td>Cannot command / shows 🔒</td><td>Not enough permission — tap 👤 and sign in as Operator/Engineer</td></tr>
+<tr><td>LIVE mode values show “—”</td><td>Gateway not connected or does not send that tag · check URL, firewall, ws:// vs wss://</td></tr>
+<tr><td>HTTPS page cannot connect to ws://</td><td>Browser blocks it — use wss://, or open this page over http:// inside the plant network</td></tr>
+<tr><td>Values differ from the old HMI</td><td>Scale / offset ±1 / word order of 32-bit values</td></tr>
+<tr><td>Trip stays after the cause is fixed</td><td>Press “Reset trip” (pressure/flow conditions must be satisfied first)</td></tr></table>
+<div class="row" style="margin-top:10px"><a class="btn gd" href="tel:0991909977">📞 ROTOR 099-190-9977</a><a class="btn" href="tel:0819232380">CoreDash 081-923-2380</a></div>`]
+];
+/* ================= bilingual TH / EN ================= */
+let LANG=LS.get('cryo.lang')||((navigator.language||'').toLowerCase().startsWith('th')?'th':'en');
+const THRE=/[฀-๿]/;
+const DK=DICT.slice().sort((a,b)=>b[0].length-a[0].length),DM=new Map(DK);
+const DRE=new RegExp(DK.map(p=>p[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+const TR=s=>(LANG==='en'&&typeof s==='string'&&THRE.test(s))?s.replace(DRE,m=>DM.get(m)):s;
+const ORIG=new Map(),ORIGA=new Map(),TATT=['placeholder','title','aria-label','alt'];
+function trNode(n){
+ if(n.nodeType===3){const v=n.data;if(THRE.test(v)){const t=TR(v);if(t!==v){ORIG.set(n,v);n.data=t}}}
+ else if(n.nodeType===1){const tg=n.nodeName;if(tg==='SCRIPT'||tg==='STYLE')return;
+  for(const a of TATT){const v=n.getAttribute&&n.getAttribute(a);if(v&&THRE.test(v)){const t=TR(v);if(t!==v){ORIGA.set(n,Object.assign(ORIGA.get(n)||{},{[a]:v}));n.setAttribute(a,t)}}}}}
+function trTree(root){trNode(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while((n=w.nextNode()))trNode(n)}
+const MO=new MutationObserver(ms=>{if(LANG!=='en')return;for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(trTree);else if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trNode(m.target)}
+ if(ORIG.size>6000)for(const k of ORIG.keys())if(!k.isConnected)ORIG.delete(k)});
+MO.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TATT});
+function setLang(l,first){
+ LANG=l;LS.set('cryo.lang',l);document.documentElement.lang=l;
+ const b=$('#h-lang');if(b)b.textContent=l==='en'?'TH':'EN';
+ if(l==='th'){for(const [n,v] of ORIG)if(n.isConnected)n.data=v;ORIG.clear();for(const [e,o] of ORIGA)if(e.isConnected)for(const a in o)e.setAttribute(a,o[a]);ORIGA.clear()}
+ document.title=l==='en'?'CoreDash CryoLink — Refrigeration monitoring & control':'CoreDash CryoLink — มอนิเตอร์และสั่งงานระบบทำความเย็น';
+ if(!first){try{buildMan();buildCon();renderLists();paint();buildPid();buildCtl();buildSim()}catch(e){console.warn(e)}}
+ if(l==='en')trTree(document.body)}
+
+/* ================= simulation ================= */
+const EV=[];                       // event / alarm history
+function ev(text,lvl){EV.unshift({ts:Date.now(),text,lvl:lvl||'info'});if(EV.length>150)EV.pop()}
+function stepCH(dt){const c=S.ch;
+ /* pumps */
+ const want=c.run||c.pmpManual;c.pmp=[0,0];
+ if(want){let d=c.duty-1;
+  if(c.pmpFault[d]&&c.pmpAuto&&!c.pmpFault[1-d]){c.duty=2-d;d=1-d;ev('ปั๊ม PMP'+(2-d)+' ทริป — สลับใช้ PMP'+(d+1)+' (สำรอง)','warn')}
+  if(!c.pmpFault[d])c.pmp[d]=1}
+ c.flow=(c.pmp[0]||c.pmp[1])?lerp(c.flow,36+rnd()*.6,dt*.4):lerp(c.flow,0,dt*.6);if(c.flow<.6)c.flow=0;
+ const flowOk=c.flow>5,cpm=Math.max(c.flow*.2778*4.186,1);
+ /* unit protection */
+ if(c.run&&!flowOk){c.noflowT+=dt;if(c.noflowT>6&&!c.tripUnit){c.tripUnit='NOFLOW';ev('ทริป: ไม่มีน้ำไหลผ่าน Evaporator','trip')}}else c.noflowT=0;
+ if(c.run&&c.tsup<3&&!c.tripUnit){c.tripUnit='FREEZE';ev('ทริป: อุณหภูมิน้ำเย็นต่ำเกิน (กันน้ำแข็ง)','trip')}
+ const ru=c.run&&!c.tripUnit;c.runEff=ru?1:0;
+ /* capacity demand */
+ if(ru&&flowOk){const err=c.tsup-c.sp;if(Math.abs(err)>.12)c.dem=clamp(c.dem+err*2.4*dt,0,200);
+  if(c.tsup<c.sp-2.5)c.cut=true;if(c.cut&&c.tsup>c.sp+.8)c.cut=false}else{c.dem=Math.max(0,c.dem-15*dt)}
+ const e=[c.c1en&&!c.c[0].trip,c.c2en&&!c.c[1].trip];let t=[0,0];
+ if(ru&&flowOk&&!c.cut){
+  if(e[0]&&e[1]){t[0]=Math.max(25,Math.min(100,c.dem));t[1]=(c.dem>110||(c.c[1].load>0&&c.dem>95))?Math.max(25,c.dem-100):0}
+  else if(e[0])t[0]=Math.max(25,Math.min(100,c.dem));else if(e[1])t[1]=Math.max(25,Math.min(100,c.dem))}
+ const der=clamp(1-.009*(c.tamb-35),.75,1.2);let Q=0,kw=0,fanN=0;
+ c.c.forEach((ci,i)=>{
+  ci.tgt=ci.trip?0:t[i];ci.load+=clamp(ci.tgt-ci.load,-9*dt,3*dt);if(ci.load<.5&&ci.tgt===0)ci.load=0;
+  const run=ci.load>.5;ci.run=run?1:0;
+  const tcEst=c.tamb+10+.12*ci.load;
+  ci.fans=ci.fanFail?0:(!run?0:(tcEst>45?2:tcEst>34?1:(c.tamb>26?1:0)));
+  const appr=run?(3+.14*ci.load)*(ci.fans>=2?1:ci.fans===1?1.75:3.4)*c.foul:1;
+  const tc=c.tamb+appr,te=run?clamp(c.tsup-4-.03*ci.load,-8,14):c.tsup;
+  const opt=18+.55*ci.load;
+  if(ci.exvAuto)ci.exv=lerp(ci.exv,run?opt:0,dt*.35);
+  ci.sh=run?clamp(5+(opt-ci.exv)*.22+rnd()*.25,0,26):0;
+  ci.ps=Math.max(0,psat(R134,te)-ATM+rnd()*.03);ci.pd=Math.max(0,psat(R134,tc)-ATM+rnd()*.04);
+  ci.ts=run?te+ci.sh:c.tsup;ci.td=run?tc+22+ci.sh*.5:c.tamb;
+  const cap=ci.load/100*105*der,cop=clamp(3.4-.045*(tc-te-30),1.4,4.2);
+  Q+=cap;ci.kw=run?cap/cop:0;kw+=ci.kw;fanN+=ci.fans;
+  if(run&&ci.pd>19&&!ci.trip){ci.trip='HP';ci.load=0;ci.tgt=0;ev('ทริป HP วงจร '+(i+1)+': ความดันจ่าย '+ci.pd.toFixed(1)+' bar','trip')}
+ });
+ c.cap=Q;c.kw=kw+fanN*2.2+(c.pmp[0]+c.pmp[1])*7.5;c.cop=Q>5?Q/c.kw:0;c.qb=c.bld/100*211;
+ /* water loop */
+ if(flowOk)c.tw+=(c.qb-Q)/10465*dt;else c.tw+=(c.qb*.25)/10465*dt+(c.tamb-c.tw)*.0002*dt;
+ c.tw=clamp(c.tw,1.5,20);
+ const dQ=flowOk?Q/(2*cpm):0,tsT=c.tw-dQ,trT=flowOk?tsT+c.qb/cpm:c.tw+.3;
+ c.tsup=lerp(c.tsup,tsT,dt*.5);c.tret=lerp(c.tret,Math.max(trT,c.tsup),dt*.5);
+ c.p5=flowOk?2.9+rnd()*.03:.2;c.p6=flowOk?1.3+rnd()*.03:.2;
+}
+function stepRF(dt){const r=S.rf;
+ r.v.forEach(v=>{v.pos+=clamp((v.cmd?1:0)-v.pos,-.34*dt,.34*dt)});
+ const open=i=>r.v[i].pos>.95;
+ /* sequence */
+ const q=r.seq;
+ if(q.on){
+  if(r.trip){q.on=false;q.msg='หยุดลำดับ: มีทริป '+r.trip}
+  else if(q.step===0){[0,1,5,6].forEach(i=>r.v[i].cmd=true);if([0,1,5,6].every(open)){q.step=1;q.msg='เปิดน้ำหล่อเย็น'}}
+  else if(q.step===1){r.cw=true;if(r.cwflow>20){q.step=2;q.msg='เปิด heater + ปั๊มน้ำมัน รอแรงดัน/อุณหภูมิน้ำมัน'}}
+  else if(q.step===2){r.heater=true;r.oilpump=true;if(r.pdiff>=3&&r.toil>=35&&r.oilRunT>=8){q.step=3;q.msg='สตาร์ทคอมเพรสเซอร์ (Unload)'}}
+  else if(q.step===3){r.comp=true;r.slideTgt=25;if(r.slide>=25){q.step=4;q.msg='ทำงานปกติ — คุมโหลดอัตโนมัติ';q.on=false;ev('ลำดับสตาร์ทเสร็จสมบูรณ์','info')}}}
+ /* stop chain */
+ if(r.comp)r.stopT=0;if(r.stopT>0&&!r.comp){r.stopT+=dt;if(r.stopT>25&&r.oilpump){r.oilpump=false;r.heater=false}if(r.stopT>45&&r.cw){r.cw=false;r.stopT=0;r.seq.msg='หยุดเรียบร้อย'}}
+ /* cooling water */
+ r.cwflow=(r.cw&&!r.cwLoss)?lerp(r.cwflow,25+rnd()*.4,dt*.35):lerp(r.cwflow,0,dt*.6);if(r.cwflow<.5)r.cwflow=0;
+ /* oil */
+ const oilOk=r.oilpump&&!r.oilFault&&open(5);
+ r.pdiff=lerp(r.pdiff,oilOk?4.2+rnd()*.05:(r.oilpump&&r.oilFault?.5:0),dt*.3);if(r.pdiff<.05)r.pdiff=0;
+ r.oilRunT=r.oilpump?r.oilRunT+dt:0;
+ const oilT=r.compRun?(r.cwflow>10?48:62)+r.slide*.12:(r.heater?46:r.tcwi-1);
+ r.toil=lerp(r.toil,oilT,dt/70);
+ /* compressor */
+ const cmpOn=r.comp&&!r.trip;
+ if(!cmpOn){r.comp=false}
+ r.compRun=cmpOn?1:0;
+ if(cmpOn){if(r.capAuto){const err=r.tout-r.sp;r.slideTgt=clamp(r.slideTgt+err*2.2*dt,25,100)}else r.slideTgt=r.slideMan;if(r.hgb)r.slideTgt=Math.min(r.slideTgt,40);r.slide+=clamp(r.slideTgt-r.slide,-5*dt,3*dt)}
+ else r.slide=Math.max(0,r.slide-12*dt);
+ /* thermal */
+ r.qload=r.cl2*.9+2;
+ const cap=r.slide/100*110*(.5+.012*(r.te+45))*(r.hgb?.8:1);r.cap=cap;
+ r.te=clamp(r.te+(r.qload*(r.compRun?.6:.9)-cap)/800*dt,-50,12);
+ /* liquefier level via LCV */
+ const boil=r.qload/100*2*(r.compRun?1:.35),lcvT=clamp(boil/4*100+(50-r.lev)*4,0,100);
+ r.lcvPos=r.lcvAuto?lerp(r.lcvPos,lcvT,dt*.6):lerp(r.lcvPos,r.lcvMan,dt*.6);
+ const feed=open(1)?r.lcvPos/100*4*clamp(r.recv/10,0,1):0;
+ r.lev=clamp(r.lev+(feed-boil)*dt,0,100);
+ r.tout=lerp(r.tout,r.te+3+r.qload*.04,dt/25);r.tgas=30+rnd()*.2;
+ /* condensing */
+ const Qc=cap+cap/1.8;
+ r.tcwo=r.cwflow>5?r.tcwi+Qc/(Math.max(r.cwflow,1)*.2778*4.186):r.tcwi;
+ const tcT=r.cwflow>5?r.tcwo+6+r.slide*.02:(r.compRun?72:r.tcwi+2);
+ r.tc=lerp(r.tc,tcT,dt/(r.cwflow>5?18:7));
+ r.ps=Math.max(0,psat(R22,r.te)-ATM+rnd()*.02);r.pd=Math.max(0,psat(R22,r.tc)-ATM+rnd()*.03);
+ r.ts=r.te+8;r.td=r.compRun?r.tc+34:r.toil;
+ r.recv=clamp(r.recv+(cap*.07-feed)*dt*.4,0,100);
+ r.kw=r.compRun?cap/1.7+1.5:0;
+ /* protection */
+ const trip=(c,m)=>{if(!r.trip){r.trip=c;r.comp=false;r.slide=Math.min(r.slide,10);ev('ทริป '+c+': '+m,'trip')}};
+ if(r.compRun){
+  if(r.pd>19)trip('HP','ความดันจ่ายสูง '+r.pd.toFixed(1)+' bar');
+  if(r.pdiff<1&&r.oilRunT>10){r.lowT+=dt;if(r.lowT>6)trip('OILP','ความดันน้ำมันต่ำ')}else r.lowT=0;
+  if(r.cwflow<5){r.cwT=(r.cwT||0)+dt;if(r.cwT>5)trip('CW','น้ำหล่อเย็นไม่ไหล')}else r.cwT=0;
+  if(r.toil>70)trip('TOIL','อุณหภูมิน้ำมันสูง');
+  if(r.lev<4)trip('LLL','ระดับ Liquefier ต่ำมาก');
+  if(!open(0)||!open(6))trip('VLV','วาล์ว V1/V7 ปิดขณะเดิน')}
+}
+function step(dtReal){const dt=dtReal*S.simx;S.t+=dt;stepCH(dt);stepRF(dt);alarmScan()}
+/* presets */
+function preset(n){
+ const c=S.ch,r=S.rf;
+ Object.assign(c,{run:n==='run',sp:7,tamb:32,bld:55,c1en:true,c2en:true,duty:1,pmpAuto:true,pmpFault:[0,0],pmpManual:false,tripUnit:'',cut:false,noflowT:0,foul:1,dem:n==='run'?60:0,tw:n==='run'?7.5:11.5,tsup:n==='run'?7.2:11.5,tret:n==='run'?12.4:12.5,flow:n==='run'?36:0});
+ c.c.forEach(ci=>Object.assign(ci,mkC(),{load:n==='run'?60:0,exv:n==='run'?51:0}));
+ r.v.forEach(v=>{v.cmd=n==='run';v.pos=n==='run'?1:0});
+ Object.assign(r,{comp:n==='run',slide:n==='run'?58:0,slideTgt:58,slideMan:50,capAuto:true,oilpump:n==='run',oilRunT:n==='run'?60:0,heater:n==='run',cw:n==='run',cwLoss:false,oilFault:false,lcvAuto:true,lcvMan:30,hgb:false,sp:-30,cl2:55,te:n==='run'?-35:-5,tc:n==='run'?42:31,pdiff:n==='run'?4.2:0,toil:n==='run'?54:28,lev:n==='run'?50:35,recv:n==='run'?55:60,tcwi:30,cwflow:n==='run'?25:0,tout:n==='run'?-30:-4,trip:'',lowT:0,cwT:0,seq:{on:false,step:0,msg:'พร้อม'},stopT:0,lcvPos:25});
+ r.compRun=n==='run'?1:0;
+ for(let i=0;i<40;i++)step(.25);   // settle
+ AL.active={};AL.hist.length=0;EV.length=0;
+}
+/* ================= alarms ================= */
+const AL={active:{},hist:[]};
+const RULES=[];function rule(id,sys,lvl,text,fn){RULES.push({id,sys,lvl,text,fn})}
+[0,1].forEach(i=>{const n=i+1;
+ rule('CH.HP'+n,'ch','alarm','ความดันจ่ายวงจร '+n+' สูง',()=>S.ch.c[i].pd>15.5&&!S.ch.c[i].trip);
+ rule('CH.TRIPHP'+n,'ch','trip','ทริป HP วงจร '+n+' (ค้างจนกว่ารีเซ็ต)',()=>S.ch.c[i].trip==='HP');
+ rule('CH.LP'+n,'ch','warn','ความดันดูดวงจร '+n+' ต่ำ',()=>S.ch.c[i].load>1&&S.ch.c[i].ps<1.1);
+ rule('CH.SHL'+n,'ch','warn','Superheat วงจร '+n+' ต่ำ (เสี่ยงของเหลวเข้าคอมเพรสเซอร์)',()=>S.ch.c[i].load>1&&S.ch.c[i].sh<2.5);
+ rule('CH.SHH'+n,'ch','warn','Superheat วงจร '+n+' สูง',()=>S.ch.c[i].load>1&&S.ch.c[i].sh>14);
+ rule('CH.FAN'+n,'ch','alarm','พัดลมคอนเดนเซอร์วงจร '+n+' ขัดข้อง',()=>S.ch.c[i].fanFail&&S.ch.c[i].load>1);
+});
+rule('CH.NOFLOW','ch','trip','ทริป: ไม่มีน้ำไหล',()=>S.ch.tripUnit==='NOFLOW');
+rule('CH.FREEZE','ch','trip','ทริป: น้ำเย็นต่ำเกิน (กันน้ำแข็ง)',()=>S.ch.tripUnit==='FREEZE');
+rule('CH.PMP1','ch','alarm','ปั๊ม PMP1 ขัดข้อง',()=>!!S.ch.pmpFault[0]);
+rule('CH.PMP2','ch','alarm','ปั๊ม PMP2 ขัดข้อง',()=>!!S.ch.pmpFault[1]);
+rule('CH.TH','ch','warn','น้ำเย็นออกสูงกว่า Setpoint เกิน 3 °C',()=>S.ch.run&&S.ch.flow>5&&S.ch.tsup>S.ch.sp+3);
+rule('RF.HP','rf','alarm','ความดันจ่ายสูง',()=>S.rf.pd>17&&!S.rf.trip);
+rule('RF.TRIP','rf','trip','ทริปยูนิต',()=>!!S.rf.trip);
+rule('RF.OILP','rf','alarm','ความดันต่างน้ำมันต่ำ',()=>S.rf.compRun&&S.rf.pdiff<2);
+rule('RF.TOIL','rf','alarm','อุณหภูมิน้ำมันสูง',()=>S.rf.toil>62);
+rule('RF.CW','rf','alarm','น้ำหล่อเย็นไหลต่ำ',()=>S.rf.cw&&S.rf.cwflow<12&&S.rf.cwflow>=0&&(S.rf.compRun||S.rf.cwLoss));
+rule('RF.LL','rf','warn','ระดับ Liquefier ต่ำ',()=>S.rf.compRun&&S.rf.lev<20);
+rule('RF.LH','rf','warn','ระดับ Liquefier สูง',()=>S.rf.lev>80);
+rule('RF.TCL','rf','warn','Cl₂ เหลวออกสูงกว่า Setpoint เกิน 6 °C',()=>S.rf.compRun&&S.rf.tout>S.rf.sp+6);
+rule('LIVE.COMM','all','alarm','ขาดการสื่อสารกับ Gateway',()=>S.live&&LIVE.on&&Date.now()-LIVE.rx>8000);
+function alarmScan(){const now=Date.now();
+ RULES.forEach(r=>{let on=false;try{on=!!r.fn()}catch(e){}
+  const a=AL.active[r.id];
+  if(on&&!a){AL.active[r.id]={id:r.id,sys:r.sys,lvl:r.lvl,text:r.text,ts:now,ack:false};AL.hist.unshift({ts:now,id:r.id,text:r.text,lvl:r.lvl,st:'เกิด'});ev(r.text,r.lvl);
+   if(r.lvl!=='warn'){toast('⚠ '+r.text);try{navigator.vibrate&&navigator.vibrate(r.lvl==='trip'?[200,100,200]:120)}catch(e){}}}
+  else if(!on&&a){AL.hist.unshift({ts:now,id:r.id,text:r.text,lvl:r.lvl,st:'หาย'});delete AL.active[r.id]}});
+ if(AL.hist.length>200)AL.hist.length=200}
+const alCount=sys=>Object.values(AL.active).filter(a=>!sys||a.sys===sys||a.sys==='all').length;
+const alWorst=sys=>{const L=Object.values(AL.active).filter(a=>!sys||a.sys===sys||a.sys==='all');return L.some(a=>a.lvl==='trip')?'trip':L.some(a=>a.lvl==='alarm')?'alarm':L.length?'warn':''};
+
+/* ================= P&ID svg builders ================= */
+const FACE={};          // equipment id -> {title, cmds[], tags[]}
+let FL={},EQC={};       // flow rules, equipment colour rules
+const P=(id,d,cls,rev)=>`<path d="${d}" class="pp"/><path d="${d}" class="pf ${cls}${rev?' rev':''}" data-f="${id}"/>`;
+const chip=(id,x,y,lab,w)=>`<g class="chip" data-tag="${id}" transform="translate(${x},${y})"><rect width="${w||74}" height="34" rx="7"/><text class="cl" x="6" y="13">${esc(lab||TG[id].dr||id)}</text><text class="cv" x="6" y="29" data-v="${id}">—</text></g>`;
+const valve=(id,x,y,lab,small)=>`<g class="vlv" data-eq="${id}" data-vi="${id}" transform="translate(${x},${y})"><path d="M-10,-8 L10,8 L10,-8 L-10,8 Z"/><text x="0" y="${small?-12:22}" text-anchor="middle">${lab}</text></g>`;
+const fan=(id,x,y)=>`<g class="fan" data-fan="${id}" transform="translate(${x},${y})"><circle r="25" fill="#0a1a4d" stroke="#5c7bd0" stroke-width="2"/><g class="blades">${[0,120,240].map(a=>`<path transform="rotate(${a})" d="M0,0 C9,-6 9,-16 0,-21 C-9,-16 -9,-6 0,0Z" fill="#7FB0FF" opacity=".9"/>`).join('')}</g><circle r="3.5" fill="#fff"/></g>`;
+const comp=(id,x,y,lab)=>`<g class="eqg" data-eq="${id}" transform="translate(${x},${y})"><circle class="ring" r="30"/><circle class="eq" r="30" data-ec="${id}"/><path d="M-13,-8 q6,-9 13,0 t13,0 M-13,6 q6,-9 13,0 t13,0" fill="none" stroke="#cfe0ff" stroke-width="2.4"/><text class="lbl big" text-anchor="middle" y="-38">${lab}</text><text class="lbl s" text-anchor="middle" y="46" data-t="${id}">—</text></g>`;
+const pump=(id,x,y,lab)=>`<g class="eqg" data-eq="${id}" transform="translate(${x},${y})"><circle class="eq" r="22" data-ec="${id}"/><path d="M-8,-9 L12,0 L-8,9Z" fill="#cfe0ff"/><text class="lbl" text-anchor="middle" y="-30">${lab}</text></g>`;
+const hatch=`<defs><pattern id="ht" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#3a5bb8" stroke-width="2" opacity=".55"/></pattern><pattern id="fn" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="8" stroke="#3a5bb8" stroke-width="1.6" opacity=".5"/></pattern><pattern id="gd" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#12255c" stroke-width="1"/></pattern></defs>`;
+const vessel=(id,x,y,w,h,lab,sub)=>`<g class="eqg" data-eq="${id}"><rect class="eq" data-ec="${id}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(h/2,16)}"/><rect x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" rx="${Math.min(h/2,14)}" fill="url(#ht)" pointer-events="none"/><text class="lbl" x="${x+w/2}" y="${y+h/2-(sub?2:-4)}" text-anchor="middle">${lab}</text>${sub?`<text class="lbl s" x="${x+w/2}" y="${y+h/2+13}" text-anchor="middle">${sub}</text>`:''}</g>`;
+const gauge=(id,x,y,h)=>`<g transform="translate(${x},${y})" pointer-events="none"><rect width="10" height="${h}" rx="4" fill="#06103a" stroke="#3a5bb8"/><rect class="lvl" data-lv="${id}" x="1" y="${h-1}" width="8" height="0" rx="3"/></g>`;
+
+function svgCH(){
+ FACE.evap={title:'Evaporator · Shell & Tube 60 TR',cmds:['CH.CMD.RUN','CH.CMD.SP','CH.CMD.RESET'],tags:['CH.TT5','CH.TT6','CH.FLOW','CH.CAP','CH.KW','CH.COP']};
+ FACE.c1={title:'คอมเพรสเซอร์ 1 · วงจร 1',cmds:['CH.CMD.C1EN','CH.CMD.C1.EXVAUTO','CH.CMD.C1.EXV','CH.CMD.RESET'],tags:['CH.C1.LOAD','CH.C1.PS','CH.C1.PD','CH.C1.TS','CH.C1.TD','CH.C1.SH','CH.C1.EXV','CH.C1.FANS']};
+ FACE.c2={title:'คอมเพรสเซอร์ 2 · วงจร 2',cmds:['CH.CMD.C2EN','CH.CMD.C2.EXVAUTO','CH.CMD.C2.EXV','CH.CMD.RESET'],tags:['CH.C2.LOAD','CH.C2.PS','CH.C2.PD','CH.C2.TS','CH.C2.TD','CH.C2.SH','CH.C2.EXV','CH.C2.FANS']};
+ FACE.cond1={title:'คอนเดนเซอร์ 1 · พัดลม F111/F112',cmds:[],tags:['CH.C1.PD','CH.C1.TD','CH.C1.FANS','CH.TAMB'],info:'พัดลมเดินเป็นขั้นอัตโนมัติตามความดันจ่าย — จำลองพัดลมเสียได้ที่หน้า “สั่งงาน → จำลองสถานการณ์”'};
+ FACE.cond2={title:'คอนเดนเซอร์ 2 · พัดลม F211/F212',cmds:[],tags:['CH.C2.PD','CH.C2.TD','CH.C2.FANS','CH.TAMB'],info:FACE.cond1.info};
+ FACE.pmp1={title:'ปั๊มน้ำเย็น PMP1',cmds:['CH.CMD.DUTY','CH.CMD.PMPAUTO'],tags:['CH.FLOW','CH.PT5','CH.PT6','CH.PMP1']};
+ FACE.pmp2={title:'ปั๊มน้ำเย็น PMP2',cmds:['CH.CMD.DUTY','CH.CMD.PMPAUTO'],tags:['CH.FLOW','CH.PT5','CH.PT6','CH.PMP2']};
+ FACE.exv1=FACE.c1;FACE.exv2=FACE.c2;
+ FL={ws:()=>S.ch.flow>5,wr0:()=>S.ch.flow>5,wr1:()=>S.ch.pmp[0],wr2:()=>S.ch.pmp[1],wr3:()=>S.ch.flow>5,
+  s1:()=>S.ch.c[0].run,d1:()=>S.ch.c[0].run,l1:()=>S.ch.c[0].run,s2:()=>S.ch.c[1].run,d2:()=>S.ch.c[1].run,l2:()=>S.ch.c[1].run};
+ EQC={evap:()=>S.ch.tripUnit?'trip':S.ch.runEff?'run':'',c1:()=>S.ch.c[0].trip?'trip':S.ch.c[0].run?'run':'',c2:()=>S.ch.c[1].trip?'trip':S.ch.c[1].run?'run':'',
+  pmp1:()=>S.ch.pmpFault[0]?'trip':S.ch.pmp[0]?'run':'',pmp2:()=>S.ch.pmpFault[1]?'trip':S.ch.pmp[1]?'run':'',
+  cond1:()=>S.ch.c[0].fanFail?'trip':S.ch.c[0].run?'run':'',cond2:()=>S.ch.c[1].fanFail?'trip':S.ch.c[1].run?'run':''};
+ const cir=(n,Y)=>{const m=Y?y=>620-y:y=>y,i=n-1,s=Y?-1:1;
+  const pth=(a)=>a;
+  return `${P('s'+n,`M400,${Y?390:230} V${Y?430:190}`,'v')}${P('d'+n,`M430,${m(160)} H760`,'v')}${P('l'+n,`M850,${Y?390:230} V${m(250)} H470`,'l')}
+  ${comp('c'+n,400,m(160),'C'+n)}
+  <g class="eqg" data-eq="cond${n}"><rect class="eq" data-ec="cond${n}" x="760" y="${Y?390:80}" width="180" height="150" rx="12"/><rect x="764" y="${Y?394:84}" width="172" height="142" rx="9" fill="url(#fn)" pointer-events="none"/><text class="lbl s" x="850" y="${Y?532:221}" text-anchor="middle">CONDENSER ${n}</text></g>
+  ${fan('f'+n+'1',810,m(125))}${fan('f'+n+'2',890,m(125))}
+  ${valve('exv'+n,560,m(250),'EXV'+n,true)}
+  ${chip('CH.C'+n+'.PS',288,Y?448:138,undefined)}${chip('CH.C'+n+'.TS',288,Y?406:180)}
+  ${chip('CH.C'+n+'.TD',470,Y?478:108)}${chip('CH.C'+n+'.PD',552,Y?478:108)}
+  ${chip('CH.C'+n+'.LOAD',470,Y?410:176,'โหลด %')}${chip('CH.C'+n+'.SH',548,Y?410:176,'Superheat K')}${chip('CH.C'+n+'.FANS',626,Y?410:176,'พัดลม')}${chip('CH.C'+n+'.EXV',520,Y?318:268,'EXV'+n+' %')}`};
+ return `<svg viewBox="0 0 1000 620" role="img" aria-label="แผนผัง P&ID เครื่องทำน้ำเย็น 30RBM">${hatch}<rect width="1000" height="620" fill="url(#gd)"/>
+ <text class="lbl" x="18" y="24">CHILLER 30RBM 160–200 · AIR-COOLED SCREW · 2 วงจร</text><text class="lbl s" x="18" y="42">แผนผังเชิงหลักการ อ้างอิงแบบ P&amp;ID (ปรับปรุงเครื่องมือวัด PT/TT/EXV)</text>
+ ${P('ws','M330,255 H60','w')}${P('wr0','M50,430 H110','w')}${P('wr1','M110,430 V400 H138 M182,400 H230 V430','w')}${P('wr2','M110,430 V462 H138 M182,462 H230 V430','w')}${P('wr3','M230,430 H300 V372 H330','w')}
+ <text class="lbl" x="62" y="244">▲ น้ำเย็นออก → อาคาร (CHWS)</text><text class="lbl" x="48" y="420">▼ น้ำเย็นกลับ (CHWR)</text>
+ <circle cx="205" cy="255" r="13" fill="#06103a" stroke="#5c7bd0" stroke-width="2"/><text class="lbl s" x="205" y="259" text-anchor="middle">FT</text>
+ <g class="eqg" data-eq="evap"><rect class="eq" data-ec="evap" x="330" y="230" width="140" height="160" rx="12"/><rect x="334" y="234" width="132" height="152" rx="9" fill="url(#ht)" pointer-events="none"/><line x1="334" x2="466" y1="310" y2="310" stroke="#7FB0FF" stroke-dasharray="4 4" opacity=".6"/><text class="lbl big" x="400" y="300" text-anchor="middle">EVAPORATOR</text><text class="lbl s" x="400" y="322" text-anchor="middle">Shell &amp; Tube · 60 TR</text></g>
+ ${cir(1,0)}${cir(2,1)}
+ ${pump('pmp1',160,400,'PMP1')}${pump('pmp2',160,462,'PMP2')}
+ ${chip('CH.TT5',70,198)}${chip('CH.PT5',150,198)}${chip('CH.FLOW',232,198,'การไหล')}${chip('CH.TT6',34,342)}${chip('CH.PT6',34,486)}${chip('CH.TAMB',868,26,'อากาศภายนอก',104)}
+ </svg>`}
+
+function svgRF(){
+ FACE.comp={title:'Screw Compressor 15 18 02 D',cmds:['RF.CMD.AUTOSEQ','RF.CMD.AUTOSTOP','RF.CMD.COMP','RF.CMD.CAPAUTO','RF.CMD.SLIDE','RF.CMD.RESET'],tags:['RF.SLIDE','RF.PS','RF.PD','RF.TS','RF.TD','RF.KW']};
+ FACE.sep={title:'Oil Separator 15 13 03 D · ระบบน้ำมัน',cmds:['RF.CMD.OILPUMP','RF.CMD.HEATER','RF.CMD.V4'],tags:['RF.POIL','RF.TOIL']};
+ FACE.opump=FACE.sep;FACE.ocool={title:'Oil Cooler 15 14 03 D',cmds:['RF.CMD.V3','RF.CMD.OILPUMP'],tags:['RF.TOIL','RF.POIL','RF.CWF']};
+ FACE.cond={title:'Condenser 15 14 04 B · น้ำหล่อเย็น',cmds:['RF.CMD.CW'],tags:['RF.PD','RF.TCWI','RF.TCWO','RF.CWF']};
+ FACE.rec={title:'Receiver 15 12 03 B',cmds:['RF.CMD.V2'],tags:['RF.LIT2','RF.PD']};
+ FACE.liq={title:'Cl₂ Liquefier 15 14 05 B',cmds:['RF.CMD.SP','RF.CMD.LCVAUTO','RF.CMD.LCV','RF.CMD.HGB'],tags:['RF.TCL2','RF.LIT1','RF.LCV','RF.PS','RF.CL2'],info:'อัตราป้อนคลอรีนและสถานการณ์ต่างๆ ปรับได้ในโหมดจำลองที่หน้า “สั่งงาน”'};
+ FACE.surge={title:'Surge Drum 15 12 04 B',cmds:[],tags:['RF.PS','RF.TS','RF.LIT1']};
+ FACE.lcv=FACE.liq;FACE.hgb={title:'Hot-gas bypass',cmds:['RF.CMD.HGB'],tags:['RF.PD','RF.SLIDE']};
+ for(let i=1;i<=7;i++)FACE['v'+i]={title:'วาล์ว V'+i+' · '+RFV[i-1],cmds:['RF.CMD.V'+i],tags:[],info:'ตำแหน่ง V1–V7 อ้างอิงหมายเลขในแบบ — เปลี่ยนชื่อหน้าที่ได้ในไฟล์ตั้งค่า'};
+ FL={sg:()=>S.rf.compRun&&S.rf.v[0].pos>.5,dc:()=>S.rf.compRun,go:()=>S.rf.compRun&&S.rf.v[6].pos>.5,cl:()=>S.rf.cwflow>5,co:()=>S.rf.cwflow>5,lq:()=>S.rf.v[1].pos>.5&&S.rf.lcvPos>1&&S.rf.recv>3,r2:()=>S.rf.compRun,
+  vp:()=>S.rf.compRun&&S.rf.lev>5,sv:()=>S.rf.compRun,gi:()=>S.rf.cl2>2,lo:()=>S.rf.lev>5&&S.rf.cl2>2,hg:()=>S.rf.hgb&&S.rf.compRun,
+  o1:()=>S.rf.oilpump&&S.rf.v[3].pos>.5,o2:()=>S.rf.oilpump&&S.rf.v[2].pos>.5,o3:()=>S.rf.oilpump&&S.rf.v[5].pos>.5,ow:()=>S.rf.cwflow>5&&S.rf.v[2].pos>.5};
+ EQC={comp:()=>S.rf.trip?'trip':S.rf.compRun?'run':'',sep:()=>S.rf.compRun?'run':'',opump:()=>S.rf.oilFault?'trip':S.rf.oilpump?'run':'',ocool:()=>S.rf.cwflow>5&&S.rf.oilpump?'run':'',
+  cond:()=>S.rf.cwflow>5?'run':(S.rf.cw?'wr':''),rec:()=>S.rf.recv>3?'run':'',liq:()=>S.rf.compRun?'run':'',surge:()=>S.rf.compRun?'run':''};
+ return `<svg viewBox="0 0 1000 700" role="img" aria-label="แผนผัง P&ID ยูนิตทำความเย็นผลิตคลอรีนเหลว">${hatch}<rect width="1000" height="700" fill="url(#gd)"/>
+ <text class="lbl" x="18" y="24">REFRIGERATION UNIT · CHLORINE LIQUEFACTION</text><text class="lbl s" x="18" y="42">แผนผังเชิงหลักการ อ้างอิงแบบ P&amp;ID PC-21726-1 (ตำแหน่ง V1–V7 โดยประมาณ)</text>
+ ${P('sg','M380,48 H100 V440 H170 V470','v')}${P('dc','M204,520 H270','h')}${P('go','M450,520 H700','h')}${P('lq','M780,490 V390','l')}${P('r2','M700,360 H520 V174','l')}${P('vp','M600,110 V70','v')}
+ ${P('gi','M250,142 H330','g')}${P('lo','M640,174 V222 H742','cl')}${P('hg','M580,520 V190 H610 V174','h')}
+ ${P('o1','M360,550 V600','o')}${P('o2','M300,622 H225','o')}${P('o3','M185,622 H170 V554','o')}
+ ${P('cl','M780,660 V550','cw')}${P('co','M900,490 V452 H958','cw')}${P('ow','M480,690 V622 H420','cw')}
+ ${vessel('surge',380,26,260,44,'SURGE DRUM 15 12 04 B')}
+ ${vessel('liq',330,110,330,64,'CL₂ LIQUEFIER 15 14 05 B','Cl₂ ควบแน่นด้วยสารทำความเย็น')}
+ <rect class="eq" x="84" y="262" width="32" height="76" rx="8" fill="#0d1f55"/><text class="lbl s" x="124" y="304">SLHX</text>
+ ${vessel('sep',270,490,180,60,'OIL SEPARATOR 15 13 03 D')}
+ ${vessel('cond',700,490,240,60,'CONDENSER 15 14 04 B')}
+ ${vessel('rec',700,330,240,60,'RECEIVER 15 12 03 B')}
+ ${vessel('ocool',300,600,120,44,'OIL COOLER')}
+ ${gauge('lev',672,104,76)}${gauge('recv',944,330,60)}
+ <g class="eqg" data-eq="comp" transform="translate(170,520)"><circle class="ring" r="34"/><circle class="eq" data-ec="comp" r="34"/><rect x="-84" y="-18" width="42" height="36" rx="6" fill="#0d1f55" stroke="#5c7bd0" stroke-width="2"/><text class="lbl s" x="-63" y="4" text-anchor="middle">M</text><path d="M-14,-8 q7,-10 14,0 t14,0 M-14,7 q7,-10 14,0 t14,0" fill="none" stroke="#cfe0ff" stroke-width="2.4"/><text class="lbl big" text-anchor="middle" y="-44">COMP</text><text class="lbl s" text-anchor="middle" y="54" data-t="comp">—</text></g>
+ ${pump('opump',205,622,'OIL PUMP')}
+ <g data-eq="lcv" class="vlv" data-vi="lcv" transform="translate(520,270)"><path d="M-10,-8 L10,8 L10,-8 L-10,8 Z"/><circle cy="-18" r="7" fill="#06103a" stroke="#7a98e6"/><text x="-30" y="4" text-anchor="end" style="fill:#b9c7ee">LCV</text></g>
+ <g data-eq="hgb" class="vlv" data-vi="hgb" transform="translate(580,450)"><path d="M-10,-8 L10,8 L10,-8 L-10,8 Z"/><text x="22" y="4" style="fill:#fca5a5">HGB</text></g>
+ ${valve('v1',100,410,'V1')}${valve('v2',610,360,'V2',true)}${valve('v3',480,655,'V3')}${valve('v4',360,576,'V4')}${valve('v5',170,600,'V5')}${valve('v6',170,574,'V6',true)}${valve('v7',490,520,'V7',true)}
+ <text class="lbl" x="170" y="128">Gas Cl₂ เข้า</text><text class="lbl" x="748" y="218">Cl₂ เหลวออก</text>
+ <text class="lbl s" x="808" y="676">น้ำหล่อเย็นเข้า</text><text class="lbl s" x="800" y="446">ออก</text><text class="lbl s" x="490" y="700">CW</text>
+ <text class="lbl" x="104" y="428" style="fill:#fca5a5"></text><text class="lbl s" x="276" y="480" data-t="heater">—</text>
+ ${chip('RF.PS',118,332)}${chip('RF.TS',118,368)}${chip('RF.PD',205,440)}${chip('RF.TD',285,440)}${chip('RF.POIL',392,556,'ΔP น้ำมัน')}${chip('RF.TOIL',472,556)}
+ ${chip('RF.SLIDE',10,580,'Slide %')}${chip('RF.KW',10,620,'กำลัง kW')}${chip('RF.TGAS',170,150,'Cl₂ เข้า')}${chip('RF.TCL2',748,228,'Cl₂ ออก',84)}
+ ${chip('RF.LIT1',752,104)}${chip('RF.LIT2',700,290)}${chip('RF.LCV',432,232,'LCV %')}${chip('RF.TCWI',798,590)}${chip('RF.CWF',798,628)}${chip('RF.TCWO',880,402)}
+ </svg>`}
+
+/* ================= app state / roles / audit ================= */
+const CUR={sys:LS.get('cryo.sys')||'ch',tab:'home',zoom:1,pause:false,sel:{ch:['CH.TT5','CH.TT6','CH.C1.PD','CH.KW'],rf:['RF.TCL2','RF.PD','RF.PS','RF.SLIDE']}};
+const ROLES=[{n:'Viewer',l:0,pin:''},{n:'Operator',l:1,pin:'1234'},{n:'Engineer',l:2,pin:'9999'}];
+const USER={name:LS.get('cryo.user')||'',role:+(LS.get('cryo.role')||0)};
+const role=()=>ROLES[USER.role];
+let AUDIT=[];try{AUDIT=JSON.parse(LS.get('cryo.audit')||'[]')}catch(e){}
+function audit(c,from,to,res){AUDIT.unshift({ts:Date.now(),user:USER.name||'(ไม่ระบุ)',role:role().n,mode:S.live?'LIVE':'DEMO',tag:c.id,label:c.label,from,to,res});if(AUDIT.length>300)AUDIT.length=300;LS.set('cryo.audit',JSON.stringify(AUDIT))}
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
+const fmtT=ts=>{const d=new Date(ts),p=n=>String(n).padStart(2,'0');return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())};
+const fmtD=ts=>{const d=new Date(ts),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+fmtT(ts)};
+const SYSN={ch:'ชิลเลอร์ 30RBM',rf:'ยูนิต Cl₂'};
+
+/* ================= control widgets ================= */
+const curVal=c=>c.path?getP(S,c.path):null;
+const showVal=(c,v)=>c.kind==='bool'?(v?'ON':'OFF'):c.kind==='enum'?((c.opts.find(o=>o[0]==v)||[0,v])[1]):c.kind==='pulse'?'สั่งครั้งเดียว':(typeof v==='number'?+v.toFixed(2):v)+(c.unit?' '+c.unit:'');
+function ctlRow(id){const c=CM[id];if(!c)return'';const lock=role().l<c.role,v=curVal(c);let w='';
+ if(c.kind==='bool')w=`<button class="sw ${v?'on':''}" data-cs="${id}" data-c="${id}" aria-pressed="${!!v}" aria-label="${esc(c.label)}"></button>`;
+ else if(c.kind==='num')w=`<div class="num"><button class="btn sm" data-step="-1" data-c="${id}" aria-label="ลด">−</button><input type="number" inputmode="decimal" data-cn="${id}" min="${c.min}" max="${c.max}" step="${c.step}" value="${v}"><button class="btn sm" data-step="1" data-c="${id}" aria-label="เพิ่ม">+</button><button class="btn sm pri" data-apply="${id}">ตั้ง</button></div>`;
+ else if(c.kind==='enum')w=`<div class="seg" style="margin:0">${c.opts.map(o=>`<button data-ce="${id}" data-val="${o[0]}" class="${v==o[0]?'on':''}">${o[1]}</button>`).join('')}</div>`;
+ else w=`<button class="btn ${/หยุด|■|รีเซ็ต/.test(c.label)?'':'pri'}" data-c="${id}" data-k="pulse">${c.label.startsWith('▶')||c.label.startsWith('■')?'สั่ง':'ทำงาน'}</button>`;
+ return `<div class="ctl" data-row="${id}"><div class="nm"><b>${esc(c.label)}${lock?' <span class="tag mu">🔒 ต้อง '+ROLES[c.role].n+'</span>':''}</b><small>${esc(c.desc||'')}</small></div>${w}</div>`}
+function openSheet(html){$('#sheet').innerHTML=html;$('#ov').classList.add('on')}
+function closeSheet(){$('#ov').classList.remove('on')}
+function tagBox(id){const t=TG[id];return `<div class="kpi"><span>${esc(t.name)}${t.dr?' · <span class="mono">'+esc(t.dr)+'</span>':''}</span><b class="mono" data-v="${id}">—</b></div>`}
+function openFace(id){const f=FACE[id];if(!f)return;
+ openSheet(`<div class="hd"><h3>${esc(f.title)}</h3><button class="x" data-close aria-label="ปิด">×</button></div>${f.tags.length?`<div class="grid g4" style="margin-bottom:8px">${f.tags.map(tagBox).join('')}</div>`:''}${f.info?`<div class="note">${esc(f.info)}</div>`:''}${f.cmds.map(ctlRow).join('')||'<div class="note">อุปกรณ์นี้ไม่มีคำสั่งควบคุม — ใช้ดูสถานะเท่านั้น</div>'}<div class="note noprint">สถานะผู้ใช้: <b>${esc(USER.name||'ไม่ระบุชื่อ')}</b> · ${role().n} · แตะที่หัวมุมขวาบน 👤 เพื่อเปลี่ยนสิทธิ์</div>`);paint()}
+function openTag(id){const t=TG[id],m=MAP.find(r=>r.tag===id);
+ openSheet(`<div class="hd"><h3>${esc(t.name)}</h3><button class="x" data-close aria-label="ปิด">×</button></div><div class="grid g2"><div class="kpi"><span>ค่าปัจจุบัน</span><b class="mono" data-v="${id}">—</b></div><div class="kpi"><span>รหัสแท็ก</span><b class="mono" style="font-size:18px">${id}</b><small>${t.dr?'แบบ P&ID: '+esc(t.dr):''}</small></div></div>${m?`<div class="note">Modbus: FC${m.fc} · ที่อยู่ ${m.addr} (offset ${m.off}) · ${m.type}${m.scale>1?' · ค่าที่ส่ง = ค่าจริง × '+m.scale:''}</div>`:''}<div class="row"><button class="btn pri" data-trend="${id}">📈 ดูเทรนด์</button></div>`);paint()}
+function ask(id,val){const c=CM[id];if(!c)return;
+ if(role().l<c.role){toast('🔒 ต้องสิทธิ์ '+ROLES[c.role].n+' (ตอนนี้ '+role().n+') — แตะ 👤 ด้านบนเพื่อเปลี่ยน');return}
+ if(c.kind==='num'){val=clamp(+val,c.min,c.max)}
+ const from=curVal(c),checks=[chk(role().l>=c.role,'สิทธิ์ผู้ใช้ '+role().n+' เพียงพอ')];
+ if(S.live)checks.push(chk(LIVE.on&&Date.now()-LIVE.rx<8000,'การเชื่อมต่อ Gateway ปกติ'));
+ if(c.checks)try{checks.push(...c.checks(S,val,role().l))}catch(e){}
+ const ok=checks.every(x=>x.ok);
+ if(!ok)audit(c,showVal(c,from),showVal(c,val),'ถูกปฏิเสธ (Interlock/สิทธิ์)');
+ const prev=document.activeElement;
+ openSheet(`<div class="hd"><h3>ยืนยันคำสั่ง</h3><button class="x" data-close aria-label="ปิด">×</button></div>
+  <div class="card" style="margin:0 0 10px"><b style="font-size:18px">${esc(c.label)}</b><div style="margin-top:6px;font-size:18px" class="mono">${c.kind==='pulse'?esc(showVal(c,val)):esc(showVal(c,from))+' &nbsp;→&nbsp; <b style="color:var(--gd)">'+esc(showVal(c,val))+'</b>'}</div><small style="color:var(--mu)">โหมด ${S.live?'LIVE (ส่งไป PLC จริง)':'DEMO (จำลอง ไม่กระทบเครื่องจริง)'} · ผู้ใช้ ${esc(USER.name||'ไม่ระบุ')} (${role().n})</small></div>
+  <div>${checks.map(x=>`<div class="chk ${x.ok?'ok':'no'}">${x.ok?'✔':'✖'} <span>${esc(x.msg)}</span></div>`).join('')}</div>
+  ${ok?'':'<div class="note bd">คำสั่งนี้ถูกปฏิเสธโดย Interlock — แก้ข้อที่มี ✖ ก่อน แล้วลองใหม่ (บันทึกใน Audit log แล้ว)</div>'}
+  <div style="margin-top:12px"><button class="hold" id="hold" ${ok?'':'disabled'}><i></i><span>${ok?'กดค้าง 1 วินาทีเพื่อยืนยัน':'ไม่สามารถสั่งได้'}</span></button></div>
+  <div class="row" style="margin-top:8px"><button class="btn" data-close>ยกเลิก</button></div>`);
+ holdBtn($('#hold'),()=>{closeSheet();execCmd(c,val,from)})}
+function holdBtn(btn,done){let t0=0,raf=0,fin=false;const bar=btn.querySelector('i');
+ const cancel=()=>{cancelAnimationFrame(raf);if(!fin)bar.style.width='0'};
+ const start=e=>{if(btn.disabled||fin)return;if(e.cancelable)e.preventDefault();t0=performance.now();const tick=()=>{const k=Math.min(1,(performance.now()-t0)/900);bar.style.width=k*100+'%';if(k>=1){fin=true;done()}else raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
+ btn.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(n=>btn.addEventListener(n,cancel));
+ btn.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat)start(e)});btn.addEventListener('keyup',cancel)}
+function execCmd(c,v,from){
+ if(S.live){liveSend(c,v,from);return}
+ if(c.apply)c.apply(S,v);else setP(S,c.path,v);
+ if(c.id==='RF.CMD.COMP'&&v){S.rf.slideTgt=25;S.rf.slide=Math.min(S.rf.slide,5)}
+ if(c.id==='CH.CMD.RUN'&&!v){S.ch.dem=0}
+ audit(c,showVal(c,from),showVal(c,v),'สำเร็จ');ev('คำสั่ง: '+c.label+' → '+showVal(c,v)+' โดย '+(USER.name||'?'),'cmd');toast('✔ ส่งคำสั่งแล้ว: '+c.label);paint();renderLists()}
+
+/* ================= views ================= */
+const TABS=[['home','🏠','ภาพรวม'],['pid','🗺','แผนผัง'],['ctl','🎛','สั่งงาน'],['trend','📈','เทรนด์'],['alm','🔔','แจ้งเตือน'],['con','🔌','เชื่อมต่อ'],['man','📘','คู่มือ']];
+function buildTabs(){$('#tabs').innerHTML=TABS.map(([k,i,l])=>`<button data-tab="${k}" class="${CUR.tab===k?'on':''}"><b>${i}</b>${l}${k==='alm'?'<span class="bg" id="bg-al" style="display:none">0</span>':''}</button>`).join('')}
+function go(tab){CUR.tab=tab;$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+tab));$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));if(tab==='pid')buildPid();if(tab==='ctl')buildCtl();if(tab==='trend')buildTrend();if(tab==='alm')renderLists();if(tab==='con')buildCon();window.scrollTo(0,0);history.replaceState(null,'','#'+tab);paint()}
+function sysSeg(){return ['ch','rf'].map(s=>`<button data-sys="${s}" class="${CUR.sys===s?'on':''}">${s==='ch'?'🧊 ชิลเลอร์ 30RBM':'🏭 ยูนิต Cl₂ เหลว'}</button>`).join('')}
+function setSys(s){CUR.sys=s;LS.set('cryo.sys',s);['sysseg','sysseg2','sysseg3'].forEach(i=>$('#'+i).innerHTML=sysSeg());if(CUR.tab==='pid')buildPid();if(CUR.tab==='ctl')buildCtl();if(CUR.tab==='trend')buildTrend();paint()}
+function buildPid(){$('#sysseg').innerHTML=sysSeg();$('#pidwrap').innerHTML=CUR.sys==='ch'?svgCH():svgRF();applyZoom();
+ const lg=CUR.sys==='ch'?[['#38bdf8','สารทำความเย็นเหลว'],['#fb923c','ไอสารทำความเย็น'],['#22d3ee','น้ำเย็น']]:[['#38bdf8','Freon เหลว'],['#fb923c','Freon ไอ/ก๊าซร้อน'],['#fbbf24','น้ำมัน'],['#2dd4bf','น้ำหล่อเย็น'],['#d9f99d','Cl₂ ก๊าซ'],['#84cc16','Cl₂ เหลว']];
+ $('#legend').innerHTML=lg.map(x=>`<span><i style="background:${x[0]}"></i>${x[1]}</span>`).join('')+'<span>● ขอบเขียว = ทำงาน · แดง = ทริป · วาล์วเขียว = เปิด</span>';paint()}
+function applyZoom(){const s=$('#pidwrap svg');if(s)s.style.width=(CUR.zoom*100)+'%'}
+function buildCtl(){$('#sysseg2').innerHTML=sysSeg();
+ const L=CMDS.filter(c=>c.sys===CUR.sys),G={};L.forEach(c=>(G[c.grp]=G[c.grp]||[]).push(c.id));
+ $('#role-note').innerHTML=`ผู้ใช้: <b>${esc(USER.name||'ยังไม่ระบุชื่อ')}</b> · สิทธิ์ <b>${role().n}</b> ${role().l===0?'— ดูอย่างเดียว แตะ 👤 มุมขวาบนเพื่อเข้าสู่ระบบ':''} · ทุกคำสั่งตรวจ Interlock → กดค้างยืนยัน → บันทึก Audit log`;
+ $('#ctl-body').innerHTML=Object.entries(G).map(([g,ids])=>`<div class="card"><h3>${esc(g)}</h3>${ids.map(ctlRow).join('')}</div>`).join('');
+ buildSim();paint()}
+function buildSim(){const el=$('#sim-card');if(S.live){el.style.display='none';return}el.style.display='';
+ const sl=(k,lab,min,max,step,get)=>`<div class="ctl"><div class="nm"><b>${lab}</b></div><div style="flex:1;min-width:200px;display:flex;gap:8px;align-items:center"><input type="range" data-sim="${k}" min="${min}" max="${max}" step="${step}" value="${get}"><b class="mono" data-simv="${k}" style="min-width:56px;text-align:right"></b></div></div>`;
+ const B=(a,t)=>`<button class="btn sm" data-scen="${a}">${t}</button>`;
+ el.innerHTML=`<h3>🧪 จำลองสถานการณ์ <small style="color:var(--mu);font-weight:500">(เฉพาะโหมด DEMO — ไม่ใช่คำสั่งควบคุม)</small></h3>`+(CUR.sys==='ch'?
+  sl('ch.tamb','อุณหภูมิอากาศภายนอก (°C)',18,46,1,S.ch.tamb)+sl('ch.bld','โหลดทำความเย็นของอาคาร (%)',0,100,1,S.ch.bld)+
+  `<div class="row" style="margin-top:8px">${B('fan1','🌀 พัดลมวงจร 1 เสีย')}${B('pmp1','💧 PMP1 ทริป')}${B('foul','🧱 คอนเดนเซอร์สกปรก')}${B('clear','♻ ล้างเหตุทั้งหมด')}${B('stop','⏹ เริ่มจากเครื่องหยุด')}${B('run','▶ เริ่มจากเครื่องทำงาน')}</div>`:
+  sl('rf.cl2','อัตราป้อนคลอรีน (% ของพิกัด)',0,100,1,S.rf.cl2)+sl('rf.tcwi','อุณหภูมิน้ำหล่อเย็นเข้า (°C)',22,36,1,S.rf.tcwi)+
+  `<div class="row" style="margin-top:8px">${B('cwloss','💧 น้ำหล่อเย็นหาย')}${B('oilp','🛢 ปั๊มน้ำมันตก')}${B('clear','♻ ล้างเหตุทั้งหมด')}${B('stop','⏹ เริ่มจากเครื่องหยุด (ลองลำดับสตาร์ท)')}${B('run','▶ เริ่มจากเครื่องทำงาน')}</div>`)+
+  `<div class="row" style="margin-top:10px"><span style="color:var(--mu)">ความเร็วเวลา</span><div class="seg" style="margin:0;width:240px">${[1,10,30].map(x=>`<button data-spd="${x}" class="${S.simx===x?'on':''}">×${x}</button>`).join('')}</div></div>`;
+ simVals()}
+function simVals(){$$('[data-simv]').forEach(e=>{e.textContent=getP(S,e.dataset.simv)})}
+function scen(a){const c=S.ch,r=S.rf;
+ if(a==='fan1'){c.c[0].fanFail=true;toast('จำลอง: พัดลมวงจร 1 เสีย — ดูความดันจ่ายวงจร 1 พุ่ง')}
+ else if(a==='pmp1'){c.pmpFault[0]=1;toast('จำลอง: PMP1 ทริป')}
+ else if(a==='foul'){c.foul=1.8;toast('จำลอง: คอนเดนเซอร์สกปรก — approach สูงขึ้น')}
+ else if(a==='cwloss'){r.cwLoss=true;toast('จำลอง: น้ำหล่อเย็นหาย')}
+ else if(a==='oilp'){r.oilFault=true;toast('จำลอง: ปั๊มน้ำมันความดันตก')}
+ else if(a==='clear'){c.c.forEach(x=>x.fanFail=false);c.pmpFault=[0,0];c.foul=1;r.cwLoss=false;r.oilFault=false;toast('ล้างเหตุจำลองแล้ว')}
+ else if(a==='stop'){preset('stop');toast('เริ่มจากเครื่องหยุด')}else if(a==='run'){preset('run');toast('เริ่มจากเครื่องทำงาน')}
+ buildSim();buildCtl&&CUR.tab==='ctl'&&buildCtl();paint()}
+
+/* ---- KPI ---- */
+function kpi(l,v,u,cls){return `<div class="kpi ${cls||''}"><span>${l}</span><b>${v}</b> <small>${u||''}</small></div>`}
+function kpiHtml(sys){const c=S.ch,r=S.rf;
+ if(sys==='ch')return kpi('น้ำเย็นออก CHWS',fx(c.tsup,1),'°C (SP '+fx(c.sp,1)+')',Math.abs(c.tsup-c.sp)<1?'ok':'wr')+kpi('กำลังทำความเย็น',fx(c.cap/3.517,0),'TR · '+fx(c.cap,0)+' kW')+kpi('กำลังไฟ / COP',fx(c.kw,0),'kW · COP '+fx(c.cop,2))+kpi('สถานะ',c.tripUnit?'ทริป':c.runEff?'ทำงาน':'หยุด','',c.tripUnit?'bd':c.runEff?'ok':'');
+ return kpi('Cl₂ เหลวออก',fx(r.tout,1),'°C (SP '+r.sp+')',Math.abs(r.tout-r.sp)<3?'ok':'wr')+kpi('ความดันจ่าย / ดูด',fx(r.pd,1)+' / '+fx(r.ps,1),'bar')+kpi('โหลดคอมเพรสเซอร์',fx(r.slide,0),'% · '+fx(r.kw,0)+' kW')+kpi('สถานะ',r.trip?'ทริป '+r.trip:r.compRun?'ทำงาน':(r.seq.on?'กำลังสตาร์ท':'หยุด'),'',r.trip?'bd':r.compRun?'ok':'')}
+function homeKpi(){const n=alCount();return kpi('CHWS ชิลเลอร์',fx(S.ch.tsup,1),'°C',Math.abs(S.ch.tsup-S.ch.sp)<1?'ok':'wr')+kpi('ชิลเลอร์ · ทำความเย็น',fx(S.ch.cap/3.517,0),'TR')+kpi('Cl₂ เหลวออก',fx(S.rf.tout,1),'°C',Math.abs(S.rf.tout-S.rf.sp)<3?'ok':'wr')+kpi('แจ้งเตือนค้าง',String(n),'รายการ',n?(alWorst()==='warn'?'wr':'bd'):'ok')}
+
+/* ---- paint ---- */
+const HI={'CH.C1.PD':15.5,'CH.C2.PD':15.5,'RF.PD':15.5,'RF.TOIL':62},LO={'RF.POIL':[2,()=>S.rf.compRun],'RF.LIT1':[20,()=>S.rf.compRun]};
+function paint(){
+ $$('[data-v]').forEach(el=>{const t=TG[el.dataset.v];if(!t)return;const v=getP(S,t.path);el.textContent=t.vd?(v>.95?'เปิด':v<.05?'ปิด':'กำลังเคลื่อน'):t.t==='DI'?(v?'ON':'OFF'):fx(v,t.dec)+(t.unit&&t.unit.length<5?' '+t.unit:'');
+  const g=el.closest('.chip');if(g){const hi=HI[t.id]!=null&&v>HI[t.id],lo=LO[t.id]&&v<LO[t.id][0]&&LO[t.id][1]();g.classList.toggle('al',!!(hi||lo));}});
+ $$('.pf[data-f]').forEach(el=>{const f=FL[el.dataset.f];el.classList.toggle('on',!!(f&&f()))});
+ $$('[data-ec]').forEach(el=>{const f=EQC[el.dataset.ec],s=f?f():'';el.classList.remove('run','trip','wr');if(s)el.classList.add(s);const g=el.closest('.eqg');if(g)g.classList.toggle('run',s==='run')});
+ $$('.fan[data-fan]').forEach(el=>{const k=el.dataset.fan,n=+k[1]-1,i=+k[2],ci=S.ch.c[n];el.classList.toggle('run',ci.fans>=i);el.querySelector('circle').setAttribute('stroke',ci.fanFail?'#f87171':'#5c7bd0')});
+ $$('[data-vi]').forEach(el=>{const k=el.dataset.vi;let p=0;if(/^v\d$/.test(k))p=S.rf.v[+k[1]-1].pos;else if(k==='lcv')p=S.rf.lcvPos/100>.02?1:0;else if(k==='hgb')p=S.rf.hgb?1:0;else if(k==='exv1')p=S.ch.c[0].exv>2?1:0;else if(k==='exv2')p=S.ch.c[1].exv>2?1:0;
+  el.classList.toggle('open',p>.95);el.classList.toggle('mid',p>.05&&p<=.95)});
+ $$('[data-lv]').forEach(el=>{const v=el.dataset.lv==='lev'?S.rf.lev:S.rf.recv,H=el.dataset.lv==='lev'?74:58,h=clamp(v,0,100)/100*H;el.setAttribute('height',h);el.setAttribute('y',H+1-h)});
+ $$('[data-t]').forEach(el=>{const k=el.dataset.t;let s='';if(k==='c1'||k==='c2')s=fx(S.ch.c[+k[1]-1].load,0)+'% · '+fx(S.ch.c[+k[1]-1].kw,0)+' kW';else if(k==='comp')s=fx(S.rf.slide,0)+'% · '+fx(S.rf.kw,0)+' kW';else if(k==='heater')s=S.rf.heater?'🔥 Heater 500 W ON':'';el.textContent=s});
+ /* banners */
+ const wr=alWorst(CUR.sys),n=alCount(CUR.sys),top=Object.values(AL.active).filter(a=>a.sys===CUR.sys||a.sys==='all').sort((a,b)=>({trip:0,alarm:1,warn:2}[a.lvl]-{trip:0,alarm:1,warn:2}[b.lvl]))[0];
+ const pa=$('#pid-alert');if(pa)pa.innerHTML=n?`<div class="banner ${wr==='warn'?'wr':'bd'}">⚠ ${esc(top.text)}${n>1?' · และอีก '+(n-1)+' รายการ':''}</div>`:`<div class="banner ok">✔ ระบบปกติ ${CUR.sys==='ch'?(S.ch.runEff?'· กำลังทำความเย็น':'· เครื่องหยุด'):(S.rf.compRun?'· ยูนิตกำลังทำงาน':'· ยูนิตหยุด')}</div>`;
+ const bg=$('#bg-al');if(bg){const t=alCount();bg.style.display=t?'':'none';bg.textContent=t}
+ const hk=$('#home-kpi');if(hk&&CUR.tab==='home')hk.innerHTML=homeKpi();const pk=$('#pid-kpi');if(pk&&CUR.tab==='pid')pk.innerHTML=kpiHtml(CUR.sys);
+ const sm=$('#seqbox');
+ /* control state */
+ $$('[data-cs]').forEach(el=>{const v=curVal(CM[el.dataset.cs]);el.classList.toggle('on',!!v);el.setAttribute('aria-pressed',!!v)});
+ $$('[data-cn]').forEach(el=>{if(document.activeElement!==el)el.value=+(+curVal(CM[el.dataset.cn])).toFixed(2)});
+ $$('[data-ce]').forEach(el=>el.classList.toggle('on',curVal(CM[el.dataset.ce])==el.dataset.val));
+ $$('[data-simv]').forEach(e=>e.textContent=getP(S,e.dataset.simv));
+ const hm=$('#h-mode');hm.className='pill '+(S.live?(LIVE.on&&Date.now()-LIVE.rx<8000?'':'off'):'sim');hm.querySelector('span').textContent=S.live?(LIVE.on?'LIVE':'LIVE · ออฟไลน์'):'DEMO';
+ $('#h-role').textContent='👤 '+(USER.name?USER.name+' · ':'')+role().n;
+ if(CUR.tab==='ctl'&&CUR.sys==='rf'&&!$('#seqbox')){}
+}
+/* ---- alarms / audit lists ---- */
+const LV={trip:['bd','ทริป'],alarm:['bd','ALARM'],warn:['wr','เตือน'],info:['mu','ข้อมูล'],cmd:['mu','คำสั่ง']};
+function renderLists(){if(CUR.tab!=='alm')return;
+ const A=Object.values(AL.active).sort((a,b)=>b.ts-a.ts);
+ $('#al-act').innerHTML=A.length?`<div class="tw"><table><tr><th>เวลา</th><th>ระบบ</th><th>ระดับ</th><th>รายการ</th><th></th></tr>${A.map(a=>`<tr><td>${fmtT(a.ts)}</td><td>${a.sys==='ch'?'ชิลเลอร์':a.sys==='rf'?'ยูนิต Cl₂':'ทั้งหมด'}</td><td><span class="tag ${LV[a.lvl][0]}">${LV[a.lvl][1]}</span></td><td>${esc(a.text)}</td><td>${a.ack?'<span class="tag ok">รับทราบ</span>':`<button class="btn sm" data-ack="${a.id}">รับทราบ</button>`}</td></tr>`).join('')}</table></div>`:'<div class="banner ok">✔ ไม่มีแจ้งเตือนค้าง</div>';
+ $('#au-tb').innerHTML=AUDIT.length?`<table><tr><th>เวลา</th><th>ผู้ใช้</th><th>โหมด</th><th>คำสั่ง</th><th>จาก → เป็น</th><th>ผล</th></tr>${AUDIT.slice(0,60).map(a=>`<tr><td>${fmtD(a.ts)}</td><td>${esc(a.user)}<br><small style="color:var(--mu)">${a.role}</small></td><td>${a.mode}</td><td>${esc(a.label)}<br><small class="mono" style="color:var(--mu)">${a.tag}</small></td><td>${esc(a.from)} → ${esc(a.to)}</td><td><span class="tag ${a.res==='สำเร็จ'?'ok':a.res.startsWith('รอ')?'wr':'bd'}">${esc(a.res)}</span></td></tr>`).join('')}</table>`:'<div class="note">ยังไม่มีคำสั่ง — ลองสั่งงานที่แท็บ “สั่งงาน”</div>';
+ $('#al-hist').innerHTML=`<table><tr><th>เวลา</th><th>สถานะ</th><th>รายการ</th></tr>${AL.hist.slice(0,60).map(h=>`<tr><td>${fmtT(h.ts)}</td><td><span class="tag ${h.st==='เกิด'?LV[h.lvl][0]:'ok'}">${h.st}</span></td><td>${esc(h.text)}</td></tr>`).join('')||'<tr><td colspan="3">—</td></tr>'}</table>`}
+/* ---- trend ---- */
+const HIST={};let HT=0;
+function recHist(ts){HT++;const now=ts||Date.now();TAGS.forEach(t=>{if(t.t!=='AI')return;const v=getP(S,t.path);if(typeof v!=='number')return;(HIST[t.id]=HIST[t.id]||[]).push([now,v]);if(HIST[t.id].length>420)HIST[t.id].shift()})}
+const COL=['#38bdf8','#fbbf24','#f87171','#34d399'];
+function buildTrend(){$('#sysseg3').innerHTML=sysSeg();const sel=CUR.sel[CUR.sys];
+ $('#tr-chips').innerHTML=TAGS.filter(t=>t.sys===CUR.sys&&t.t==='AI').map(t=>`<button data-tr="${t.id}" class="${sel.includes(t.id)?'on':''}">${esc(t.name)}</button>`).join('');drawTrend()}
+function drawTrend(){const cv=$('#cv');if(!cv||CUR.tab!=='trend')return;const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr}
+ const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.font='12px Sarabun,sans-serif';
+ const pl=8,pr=8,pt=10,pb=22,w=W-pl-pr,h=H-pt-pb;g.strokeStyle='rgba(160,185,255,.14)';g.lineWidth=1;
+ for(let i=0;i<=4;i++){const y=pt+h*i/4;g.beginPath();g.moveTo(pl,y);g.lineTo(W-pr,y);g.stroke()}
+ g.fillStyle='#8ea1d6';g.fillText(TR('−5 นาที'),pl,H-6);g.textAlign='right';g.fillText(TR('ตอนนี้'),W-pr,H-6);g.textAlign='left';
+ const now=Date.now(),span=300000;let lg='';
+ CUR.sel[CUR.sys].forEach((id,k)=>{const d=(HIST[id]||[]).filter(p=>p[0]>now-span);if(d.length<2)return;const vs=d.map(p=>p[1]);let lo=Math.min(...vs),hi=Math.max(...vs);if(hi-lo<.2){const m=(hi+lo)/2;lo=m-.5;hi=m+.5}
+  g.strokeStyle=COL[k];g.lineWidth=2.2;g.beginPath();d.forEach((p,i)=>{const x=pl+(p[0]-(now-span))/span*w,y=pt+h-(p[1]-lo)/(hi-lo)*h;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+  const t=TG[id];lg+=`<span style="color:${COL[k]};margin-right:12px">● ${esc(t.name)} ${fx(vs[vs.length-1],t.dec)} ${t.unit} <small>(${fx(lo,t.dec)}–${fx(hi,t.dec)})</small></span>`});
+ $('#tr-lg').innerHTML=lg||'รอข้อมูล…'}
+/* ---- connect (modbus map) ---- */
+let MAP=[];
+function buildMap(){const a={ch:{ai:1,di:1,co:1,hr:401},rf:{ai:201,di:101,co:101,hr:601}};MAP=[];
+ TAGS.forEach(t=>{const o=a[t.sys],sc=t.t==='AI'?(t.dec>=2?100:t.dec===1?10:1):1;
+  if(t.t==='AI'){const off=o.ai++;MAP.push({tag:t.id,name:t.name,unit:t.unit,rw:'อ่าน',fc:'03',off,addr:40001+off-1,scale:sc,type:'INT16',sys:t.sys,dr:t.dr||''})}
+  else{const off=o.di++;MAP.push({tag:t.id,name:t.name,unit:t.unit,rw:'อ่าน',fc:'02',off,addr:10000+off,scale:1,type:'BIT',sys:t.sys,dr:t.dr||''})}});
+ CMDS.forEach(c=>{const o=a[c.sys];if(c.kind==='bool'||c.kind==='pulse'){const off=o.co++;MAP.push({tag:c.id,name:c.label,unit:'',rw:'เขียน',fc:'05',off,addr:off,scale:1,type:'COIL',sys:c.sys,dr:''})}
+  else{const off=o.hr++,sc=(c.step<1)?10:1;MAP.push({tag:c.id,name:c.label,unit:c.unit,rw:'เขียน',fc:'06',off,addr:40001+off-1,scale:sc,type:'INT16',sys:c.sys,dr:''})}});
+ MAP.forEach(r=>r.off=r.off-1+(r.fc==='03'||r.fc==='06'?0:0))}
+function csv(rows){return '﻿'+rows.map(r=>r.map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/csv'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function buildCon(){
+ $$('#modeseg button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='live')===S.live));$('#live-box').style.display=S.live?'':'none';$('#ws-url').value=LIVE.url||'';$('#ws-tok').value=LS.get('cryo.tok')||'';
+ $('#arch').innerHTML=`<svg viewBox="0 0 900 190" style="width:100%;max-width:900px" role="img" aria-label="สถาปัตยกรรมการเชื่อมต่อ"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#7FB0FF"/></marker></defs>
+ ${[['🧊','เครื่องทำความเย็น','PLC / ตัวควบคุมชิลเลอร์',10],['🔌','Edge Gateway','Modbus · OPC UA · MQTT',240],['🌐','เครือข่าย','LAN · VPN · 4G (WSS/MQTT)',470],['💻📱','PC + มือถือ','หน้า CryoLink นี้',700]].map(b=>`<g transform="translate(${b[3]},30)"><rect width="190" height="110" rx="16" fill="#0d1f55" stroke="#5c7bd0" stroke-width="1.6"/><text x="95" y="42" text-anchor="middle" font-size="28">${b[0]}</text><text x="95" y="70" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">${b[1]}</text><text x="95" y="92" text-anchor="middle" fill="#9fb0dd" font-size="12.5">${b[2]}</text></g>`).join('')}
+ <g stroke="#7FB0FF" stroke-width="2.4" marker-end="url(#ar)"><line x1="200" y1="85" x2="236" y2="85"/><line x1="430" y1="85" x2="466" y2="85"/><line x1="660" y1="85" x2="696" y2="85"/></g>
+ <text x="102" y="172" fill="#9fb0dd" font-size="12" text-anchor="middle">หน้างาน (ในโรงงาน)</text><text x="810" y="172" fill="#9fb0dd" font-size="12" text-anchor="middle">ผู้ใช้ (ที่ไหนก็ได้ ผ่านสิทธิ์)</text></svg>`;
+ $('#dev-tb').innerHTML=`<tr><th>อุปกรณ์</th><th>ช่องทาง</th><th>พารามิเตอร์ตัวอย่าง</th><th>สถานะ</th></tr>`+[
+  ['ตัวควบคุมชิลเลอร์ (เช่น แผงควบคุมของ 30RBM)','Modbus RTU / RS-485','9600–19200 · 8N1 · Slave 1 (ตรวจว่ารุ่นมีพอร์ต/ออปชันสื่อสารหรือไม่)'],
+  ['PLC ยูนิตทำความเย็น Cl₂','Modbus TCP หรือ OPC UA','192.168.1.10 : 502  ·  opc.tcp://192.168.1.10:4840'],
+  ['เซนเซอร์ PT / TT / LIT (4–20 mA)','เข้า AI ของ PLC / โมดูล I/O','Scale ใน PLC แล้วส่งเป็นค่าวิศวกรรมให้ Gateway'],
+  ['VFD ปั๊ม/พัดลม (ถ้ามี)','Modbus RTU','สั่ง Run/Stop + อ่านกระแส ผ่านรีจิสเตอร์ของ VFD']].map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="mono" style="font-size:12.5px">${r[2]}</td><td>${S.live?'<span class="tag '+(LIVE.on?'ok':'bd')+'">'+(LIVE.on?'เชื่อมแล้ว':'ไม่เชื่อมต่อ')+'</span>':'<span class="tag wr">จำลอง ● '+(8+i*5)+' ms</span>'}</td></tr>`).join('');
+ $('#map-tb').innerHTML=`<tr><th>แท็ก</th><th>ชื่อ</th><th>แบบ</th><th>R/W</th><th>FC</th><th>ที่อยู่</th><th>Offset</th><th>Scale</th><th>ชนิด</th></tr>`+MAP.map(m=>`<tr><td class="mono">${m.tag}</td><td>${esc(m.name)}</td><td class="mono">${esc(m.dr)}</td><td>${m.rw}</td><td>${m.fc}</td><td class="mono">${m.addr}</td><td class="mono">${m.off}</td><td>${m.scale>1?'× '+m.scale:'1'}</td><td>${m.type}</td></tr>`).join('')}
+
+/* ================= LIVE gateway adapter ================= */
+const LIVE={ws:null,on:false,rx:0,url:LS.get('cryo.ws')||'',pend:{},seq:0};
+function setLiveStatus(t,k){const e=$('#ws-st');if(e){e.textContent=t;e.className='tag '+k}}
+function liveConnect(){
+ const url=$('#ws-url').value.trim();
+ if(!/^wss?:\/\//i.test(url)){toast('URL ต้องขึ้นต้นด้วย ws:// หรือ wss://');return}
+ if(location.protocol==='https:'&&/^ws:\/\//i.test(url)&&!/^ws:\/\/(localhost|127\.0\.0\.1)/i.test(url)){toast('หน้านี้เปิดผ่าน HTTPS — เบราว์เซอร์บล็อก ws:// ให้ใช้ wss:// (หรือเปิดหน้านี้จากเครื่องในเครือข่ายด้วย http://)');return}
+ liveClose();LIVE.url=url;LS.set('cryo.ws',url);LS.set('cryo.tok',$('#ws-tok').value);setLiveStatus('กำลังเชื่อมต่อ…','wr');
+ let ws;try{ws=new WebSocket(url)}catch(e){setLiveStatus('URL ไม่ถูกต้อง','bd');return}
+ LIVE.ws=ws;
+ ws.onopen=()=>{LIVE.on=true;LIVE.rx=Date.now();ws.send(JSON.stringify({type:'hello',client:'cryolink',ver:1,token:$('#ws-tok').value,user:USER.name,role:role().n}));setLiveStatus('เชื่อมต่อแล้ว','ok');buildCon()};
+ ws.onmessage=e=>{LIVE.rx=Date.now();let m;try{m=JSON.parse(e.data)}catch(x){return}handleLive(m)};
+ ws.onclose=()=>{LIVE.on=false;setLiveStatus('ขาดการเชื่อมต่อ','bd')};
+ ws.onerror=()=>setLiveStatus('เชื่อมต่อไม่สำเร็จ','bd')}
+function liveClose(){if(LIVE.ws){const w=LIVE.ws;LIVE.ws=null;w.onclose=null;try{w.close()}catch(e){}}LIVE.on=false;setLiveStatus('ยังไม่เชื่อมต่อ','mu')}
+function handleLive(m){
+ if(m.type==='tags')applyTags(m.values||{});
+ else if(m.type==='ack'){const p=LIVE.pend[m.id];if(p){delete LIVE.pend[m.id];audit(p.c,p.from,p.to,m.ok?'สำเร็จ':'ถูกปฏิเสธโดย Gateway: '+(m.msg||''));toast(m.ok?'✔ PLC รับคำสั่งแล้ว':'✖ Gateway ปฏิเสธ: '+(m.msg||''));renderLists()}}}
+function applyTags(v){
+ for(const id in v){const t=TG[id];if(!t)continue;let x=v[id];x=t.t==='DI'?(x?1:0):+x;try{setP(S,t.path,x)}catch(e){}}
+ if('CH.RUN' in v)S.ch.run=!!v['CH.RUN'];
+ if('RF.RUN' in v)S.rf.comp=!!v['RF.RUN'];
+ S.ch.c.forEach(c=>c.run=c.load>.5?1:0);S.ch.cop=S.ch.kw>1?S.ch.cap/S.ch.kw:0;S.ch.pmpFault=S.ch.pmpFault||[0,0];
+ S.rf.v.forEach(x=>x.cmd=x.pos>.5);S.rf.compRun=S.rf.comp?1:0;paint()}
+function liveSend(c,v,from){
+ const f=showVal(c,from),to=showVal(c,v);
+ if(!LIVE.on||!LIVE.ws||LIVE.ws.readyState!==1){audit(c,f,to,'ล้มเหลว: ยังไม่เชื่อมต่อ Gateway');toast('✖ ยังไม่ได้เชื่อมต่อ Gateway');return}
+ const id='c'+(++LIVE.seq)+'-'+Date.now();LIVE.pend[id]={c,from:f,to};
+ LIVE.ws.send(JSON.stringify({type:'cmd',id,tag:c.id,value:v,user:USER.name,role:role().n,ts:Date.now()}));
+ audit(c,f,to,'รอยืนยันจาก Gateway');toast('ส่งคำสั่งแล้ว รอ PLC ตอบกลับ…');renderLists();
+ setTimeout(()=>{if(LIVE.pend[id]){delete LIVE.pend[id];audit(c,f,to,'ไม่มีผลตอบกลับ (หมดเวลา)');toast('⚠ ไม่มีผลตอบกลับจาก Gateway');renderLists()}},6000)}
+function setMode(m){
+ if(m==='live'){S.live=true}else{liveClose();S.live=false}
+ buildCon();if(CUR.tab==='ctl')buildCtl();paint()}
+
+/* ================= manual ================= */
+const MAN=[
+['เริ่มต้นใช้งานใน 3 นาที',`<ol><li>เปิดลิงก์หน้านี้ด้วย Chrome / Edge / Safari — บน PC หรือมือถือใช้หน้าเดียวกัน</li><li>แท็บ <b>แผนผัง</b> ดูแผนผัง P&amp;ID สดของระบบที่เลือก (ชิลเลอร์ 30RBM หรือยูนิตทำความเย็น Cl₂)</li><li>แตะ 👤 มุมขวาบน ใส่ชื่อและเลือกสิทธิ์ (DEMO: Operator PIN <code>1234</code> · Engineer PIN <code>9999</code>)</li><li>แท็บ <b>สั่งงาน</b> ลองสั่ง เช่น เปลี่ยน Setpoint ระบบจะตรวจ Interlock แล้วให้ <b>กดค้าง 1 วินาที</b> เพื่อยืนยัน</li><li>แท็บ <b>แจ้งเตือน</b> ดูแจ้งเตือนและ Audit log ว่าใครสั่งอะไร เมื่อไหร่</li></ol><div class="note">โหมดตั้งต้นคือ <b>DEMO</b> — ตัวจำลองอยู่ในหน้านี้ ไม่ได้ต่อกับเครื่องจริง ถ้าจะต่อ PLC ดูหัวข้อ “เชื่อมต่อ PLC”</div>`],
+['อ่านหน้าจอ: สี สัญลักษณ์ และค่าต่างๆ',`<table><tr><th>สิ่งที่เห็น</th><th>ความหมาย</th></tr>
+<tr><td>เส้นท่อมีเส้นประเคลื่อนที่</td><td>กำลังมีการไหลในท่อนั้น (ความเร็วเป็นภาพประกอบ ไม่ใช่ค่าวัด) · ไม่มีเส้นประ = ไม่ไหล/หยุด</td></tr>
+<tr><td>สีของท่อ</td><td>ฟ้า = สารทำความเย็นเหลว · ส้ม = ไอ/ก๊าซร้อน · ฟ้าเขียว = น้ำเย็น/น้ำหล่อเย็น · เหลือง = น้ำมัน · เขียวอ่อน = Cl₂ ก๊าซ · เขียวเข้ม = Cl₂ เหลว</td></tr>
+<tr><td>ขอบอุปกรณ์เขียว / แดง / น้ำเงิน</td><td>เขียว = กำลังทำงาน · แดง = ทริป/ขัดข้อง · น้ำเงิน = หยุดตามปกติ · เหลือง = รอ/เตือน</td></tr>
+<tr><td>พัดลมหมุน, วงแหวนกระเพื่อมรอบคอมเพรสเซอร์</td><td>พัดลมทำงานจริงตามจำนวนขั้น · คอมเพรสเซอร์กำลังเดิน</td></tr>
+<tr><td>วาล์ว (รูปโบว์ไท)</td><td>เขียว = เปิดเต็ม · เหลืองส้ม = กำลังเคลื่อน · น้ำเงิน = ปิด · แตะเพื่อสั่งเปิด/ปิด</td></tr>
+<tr><td>กล่องค่า (เช่น <span class="mono">PT103 12.4 bar</span>)</td><td>บรรทัดบนคือรหัสในแบบ P&amp;ID บรรทัดล่างคือค่าสด · กรอบแดง = เกินเกณฑ์เตือน · แตะเพื่อดูรายละเอียด ที่อยู่ Modbus และเทรนด์</td></tr>
+<tr><td>แถบระดับข้างถัง</td><td>ระดับของเหลวเป็น % ของถัง (LIT)</td></tr>
+<tr><td>ค่าเป็น “—”</td><td>ไม่มีข้อมูล (ยังไม่เชื่อมต่อ หรือ Gateway ไม่ส่งแท็กนั้น) ห้ามตีความเป็นศูนย์</td></tr>
+<tr><td>แถบด้านบนแผนผัง</td><td>เขียว = ปกติ · เหลือง = เตือน · แดงกะพริบ = ALARM/ทริป พร้อมข้อความสาเหตุหลัก</td></tr></table>
+<p><b>ระดับแจ้งเตือน:</b> <span class="tag wr">เตือน</span> ควรตรวจ · <span class="tag bd">ALARM</span> ผิดปกติต้องดำเนินการ · <span class="tag bd">ทริป</span> ระบบป้องกันหยุดเครื่อง และ <b>ค้างอยู่จนกว่าจะรีเซ็ต</b> (ต้องแก้สาเหตุก่อน)</p>`],
+['เทียบกับแบบ P&ID',`<p>แผนผังในหน้านี้เป็นภาพเชิงหลักการที่วาดใหม่จากแบบของ ROTOR (30RBM/P 160–200) และแบบ P&amp;ID ยูนิตทำความเย็นสำหรับ Cl₂ เหลว (PC-21726-1) โดยคงรหัสเครื่องมือวัดตามแบบไว้ในกล่องค่า</p>
+<table><tr><th>ในแบบ</th><th>ในหน้านี้</th></tr>
+<tr><td>PT101 / PT201 · PT103 / PT203</td><td>ความดันดูด / ความดันจ่าย วงจร 1 และ 2 (การตีความจากตำแหน่งในแบบ — <b>ต้องยืนยันกับหน้างาน</b>)</td></tr>
+<tr><td>TT2 / TT4 · TT11 / TT13</td><td>อุณหภูมิดูด / อุณหภูมิจ่าย วงจร 1 และ 2</td></tr>
+<tr><td>TT5 · TT6 · PT5 · PT6</td><td>น้ำเย็นออก / กลับ และความดันน้ำฝั่งออก/กลับ</td></tr>
+<tr><td>EXV1 · EXV2</td><td>วาล์วขยายตัวอิเล็กทรอนิกส์ วงจร 1 และ 2 (คุม Superheat)</td></tr>
+<tr><td>PMP1 · PMP2 · F111/F112 · F211/F212</td><td>ปั๊มน้ำเย็นหลัก/สำรอง · พัดลมคอนเดนเซอร์ 2 ตัวต่อวงจร</td></tr>
+<tr><td>15 14 05 B · 15 12 04 B · 15 14 04 B · 15 12 03 B · 15 13 03 D · 15 14 03 D · 15 18 02 D</td><td>Liquefier · Surge drum · Condenser · Receiver · Oil separator · Oil cooler · Screw compressor</td></tr>
+<tr><td>PT/TE 15.106–15.109 · LIT 15.101B/15.103B · FS 15.102 · LCV 15.101B</td><td>ความดัน/อุณหภูมิดูด-จ่าย-น้ำมัน · ระดับ · สวิตช์น้ำหล่อเย็น · วาล์วคุมระดับ</td></tr>
+<tr><td>V1–V7 (ตัวเลขสีแดงในแบบ)</td><td>วาล์ว 7 ตัว ตำแหน่งโดยประมาณ ตั้งชื่อหน้าที่ตามหน้างานได้</td></tr></table>
+<div class="note">ค่า/สมการในตัวจำลอง (สารทำความเย็น ความจุ เวลาตอบสนอง) เป็นค่าสมมติเพื่อสาธิตพฤติกรรม ไม่ใช่ข้อมูลทดสอบของเครื่องจริง เมื่อต่อ PLC จริง หน้าจอจะแสดงค่าที่อ่านได้เท่านั้น</div>`],
+['สั่งงานอย่างปลอดภัย',`<ol><li><b>แตะอุปกรณ์</b> (หรือไปแท็บ “สั่งงาน”) → เลือกคำสั่ง</li><li>ระบบแสดง <b>ค่าเดิม → ค่าใหม่</b> และรายการ <b>Interlock</b> ทีละข้อ (✔ ผ่าน / ✖ ไม่ผ่าน)</li><li>ถ้าผ่านครบ ให้ <b>กดค้าง 1 วินาที</b> เพื่อยืนยัน (กันกดพลาดบนมือถือ)</li><li>คำสั่งถูกบันทึกใน <b>Audit log</b> (เวลา · ผู้ใช้ · สิทธิ์ · ค่าเดิม/ใหม่ · ผล)</li></ol>
+<table><tr><th>สิทธิ์</th><th>ทำอะไรได้</th></tr><tr><td>Viewer</td><td>ดูอย่างเดียว</td></tr><tr><td>Operator</td><td>เดิน/หยุด · เปลี่ยน Setpoint ในช่วงปลอดภัย · เปิด-ปิดปั๊ม วาล์ว · รีเซ็ตทริป · ลำดับสตาร์ท/หยุด</td></tr><tr><td>Engineer</td><td>ทุกอย่างของ Operator + Setpoint นอกช่วง · ตั้ง EXV/LCV มือ · Hot-gas bypass</td></tr></table>
+<div class="note bd"><b>สำคัญ:</b> PIN ในหน้านี้ใช้สาธิตเท่านั้น (ฝั่งเบราว์เซอร์ใครก็ดูโค้ดได้) ระบบจริงต้องตรวจสิทธิ์และ Interlock ที่ <b>Gateway/PLC อีกชั้นหนึ่งเสมอ</b> — หน้าเว็บเป็นเพียงตัวสั่ง ไม่ใช่ตัวป้องกัน</div>
+<p>ตัวอย่าง Interlock ที่สาธิต: คอมเพรสเซอร์ Cl₂ ต้องเปิดวาล์ว V1/V2/V6/V7, มีน้ำหล่อเย็นไหล, ปั๊มน้ำมันเดิน ≥ 8 วินาทีและความดันต่าง ≥ 1.5 bar, น้ำมัน ≥ 35 °C และระดับ Liquefier ≥ 20% จึงจะสตาร์ทได้ · ปิด V1/V2/V6/V7 ขณะเครื่องเดินไม่ได้</p>`],
+['ใช้งานบน PC / จอใหญ่ห้องควบคุม',`<ul><li>เปิดด้วย Chrome หรือ Edge — กด <code>F11</code> เพื่อเต็มจอสำหรับจอแสดงผลห้องควบคุม</li><li>ลิงก์ลัด: <code>?sys=rf</code> เปิดยูนิต Cl₂ · <code>#pid</code> เปิดแผนผังทันที เช่น <code>…/cryo/?sys=ch#pid</code></li><li>ปุ่ม − ⤢ + มุมแผนผังใช้ซูม · เทรนด์แสดง 5 นาทีล่าสุด ส่งออก CSV ได้</li><li>แท็บ “คู่มือ” กดพิมพ์ (Ctrl+P) จะได้เฉพาะคู่มือ ใช้ทำ PDF แจกลูกค้าได้</li><li>ต่อ Gateway ผ่านเครือข่ายโรงงาน (LAN) ให้ได้ความหน่วงต่ำสุด</li></ul>`],
+['ใช้งานบนมือถือ',`<ul><li><b>Android (Chrome):</b> เปิดลิงก์ → เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก” จะได้ไอคอนเปิดแบบเต็มจอ</li><li><b>iPhone (Safari):</b> ปุ่มแชร์ → “เพิ่มไปยังหน้าจอโฮม”</li><li>แผนผังกว้าง: เลื่อนซ้าย-ขวาด้วยนิ้ว หรือหมุนเป็นแนวนอน / กดปุ่ม + เพื่อขยาย</li><li>การสั่งงานต้องกดค้าง 1 วินาที — ถือโทรศัพท์ให้นิ่งก่อนปล่อยนิ้ว</li><li>เมื่อมีทริป โทรศัพท์จะสั่นสั้นๆ (ถ้าเครื่อง/เบราว์เซอร์รองรับ) และแถบแดงขึ้นที่แท็บ “แจ้งเตือน”</li><li><b>นอกโรงงาน:</b> อย่าเปิดพอร์ต PLC ออกอินเทอร์เน็ต ให้ใช้ VPN หรือ Gateway ที่เป็น HTTPS/WSS พร้อมโทเคน</li></ul>`],
+['เชื่อมต่อ PLC — ภาพรวม 3 ขั้น',`<ol><li><b>ต่อสาย/เครือข่าย:</b> PLC หรือตัวควบคุมเครื่อง → Edge Gateway (RS-485 สำหรับ Modbus RTU หรือ Ethernet สำหรับ Modbus TCP / OPC UA)</li><li><b>ทำแผนที่แท็ก:</b> โหลดตารางจากแท็บ “เชื่อมต่อ → JSON สำหรับ Gateway” ปรับที่อยู่รีจิสเตอร์ให้ตรงกับโปรแกรม PLC ของคุณ</li><li><b>เปิดโหมด LIVE:</b> แท็บ “เชื่อมต่อ” → LIVE → ใส่ URL ของ Gateway (<code>ws://IP:8787</code> หรือ <code>wss://…</code>) → เชื่อมต่อ ค่าบนแผนผังจะเปลี่ยนจากตัวจำลองเป็นค่าจริง</li></ol>
+<table><tr><th>PLC / อุปกรณ์</th><th>ช่องทางที่แนะนำ</th></tr>
+<tr><td>Mitsubishi (FX5U, iQ-F, iQ-R, Q)</td><td>Modbus TCP (ถ้าตัวเครื่อง/โมดูลรองรับ) หรือ MC Protocol (SLMP) ผ่านตัวแปลง</td></tr>
+<tr><td>Siemens (S7-1200 / 1500)</td><td>OPC UA (ตามรุ่น/เฟิร์มแวร์/ไลเซนส์) หรือ Modbus TCP ด้วยบล็อกในโปรแกรม</td></tr>
+<tr><td>Omron (CP/CJ, NX/NJ)</td><td>Modbus TCP / OPC UA / EtherNet/IP ตามรุ่น</td></tr>
+<tr><td>Allen-Bradley (CompactLogix)</td><td>EtherNet/IP ผ่านตัวแปลง หรือ OPC UA ผ่านซอฟต์แวร์เสริม</td></tr>
+<tr><td>Schneider, Delta, LS, ABB และ PLC ทั่วไป</td><td>Modbus TCP / Modbus RTU (RS-485)</td></tr>
+<tr><td>ตัวควบคุมชิลเลอร์ของเครื่อง</td><td>ดูพอร์ตสื่อสารของรุ่น (Modbus RTU/JBus หรือ CCN ผ่านบอร์ดเสริม) — ต้องตรวจกับคู่มือเครื่องและผู้ผลิต</td></tr>
+<tr><td>ระบบที่มี MQTT / OPC UA อยู่แล้ว</td><td>ต่อผ่าน Gateway ตรงๆ ไม่ต้องแปลงโปรโตคอล</td></tr></table>
+<div class="note">Gateway ของ CoreDash รองรับ Modbus, MQTT, OPC UA และ BACnet โปรโตคอลอื่นทำได้ผ่าน OPC UA ของ PLC หรือตัวแปลงมาตรฐาน — ยืนยันรุ่นและเฟิร์มแวร์กับผู้ผลิตก่อนสั่งซื้อ</div>`],
+['Modbus: ตั้งค่าและปัญหาที่พบบ่อย',`<ul><li><b>Modbus RTU (RS-485):</b> ตั้ง Baud/Parity/Stop bit ให้ตรงกันทุกตัว · ต่อ A/B ไม่สลับ · ตัวต้น-ท้ายสายใส่ตัวต้านทาน 120 Ω · ชีลด์ต่อกราวด์จุดเดียว</li><li><b>Modbus TCP:</b> พอร์ต 502 · IP/Subnet อยู่วงเดียวกับ Gateway · ปิดไฟร์วอลล์ที่บล็อกพอร์ต</li><li><b>ฟังก์ชัน:</b> FC03 อ่าน Holding register · FC02 อ่าน Discrete input · FC05 เขียน Coil · FC06 เขียน Register</li><li><b>ที่อยู่เลื่อน ±1:</b> เอกสารมักเขียนแบบเริ่มที่ 1 (เช่น 40001) แต่สายสื่อสารใช้ offset เริ่มที่ 0 — ตารางในหน้านี้แสดงทั้งสองแบบ</li><li><b>Scale:</b> ค่าจริง = ค่าที่อ่านได้ ÷ Scale (เช่น 72 ในรีจิสเตอร์ที่ Scale ×10 = 7.2 °C)</li><li><b>ค่า 32 บิต/Float:</b> ตรวจลำดับ Word/Byte (big/little endian) ถ้าค่าเพี้ยนมหาศาลมักเป็นเรื่องนี้</li><li><b>Timeout / ค่าไม่ขึ้น:</b> ลดความถี่ Polling · ตรวจ Slave ID · ตรวจว่า PLC เปิดสิทธิ์เขียน/อ่านรีจิสเตอร์ช่วงนั้น</li></ul>
+<p><b>ลำดับทดสอบ:</b> (1) ping/ต่อสาย (2) อ่านรีจิสเตอร์เดียวด้วยโปรแกรมทดสอบ Modbus (3) เทียบค่ากับหน้าจอ HMI เดิม (4) ให้ Gateway อ่านทั้งตาราง (5) ทดสอบ <b>เขียน</b> เฉพาะคำสั่งที่ปลอดภัย เช่น ปิด/เปิดหลอดไฟ ก่อนคำสั่งเครื่องจักร</p>`],
+['โปรโตคอล WebSocket ระหว่างหน้านี้กับ Gateway',`<p>ข้อความเป็น JSON ทีละข้อความ (ใช้ <code>cryo/gateway-example.mjs</code> เป็นต้นแบบ — Node.js + Modbus TCP)</p>
+<pre class="code">// หน้าเว็บ → Gateway (ตอนเชื่อมต่อ)
+{"type":"hello","client":"cryolink","ver":1,"token":"…","user":"สมชาย","role":"Operator"}
+
+// Gateway → หน้าเว็บ (ส่งเป็นระยะ ค่าวิศวกรรมแล้ว / สถานะเป็น 0-1)
+{"type":"tags","ts":1730000000000,"values":{"CH.TT5":7.2,"CH.C1.PD":12.4,"CH.RUN":1}}
+
+// หน้าเว็บ → Gateway (คำสั่ง)
+{"type":"cmd","id":"c1-1730000000000","tag":"CH.CMD.SP","value":7.5,"user":"สมชาย","role":"Operator"}
+
+// Gateway → หน้าเว็บ (ผลคำสั่ง)
+{"type":"ack","id":"c1-1730000000000","ok":true,"msg":""}</pre>
+<p>รหัสแท็กทั้งหมดอยู่ในตารางแท็บ “เชื่อมต่อ” (ส่งออก CSV/JSON ได้) Gateway ต้อง <b>ตรวจสิทธิ์/Interlock ซ้ำ</b> ก่อนเขียนลง PLC และตอบ <code>ack</code> เสมอ ถ้าไม่ตอบใน 6 วินาที หน้าเว็บจะบันทึกว่า “ไม่มีผลตอบกลับ”</p>`],
+['ความปลอดภัย (ต้องอ่าน)',`<ul><li><b>ไม่ใช่ระบบ Safety:</b> CryoLink เป็นระบบมอนิเตอร์/สั่งงานทั่วไป ห้ามใช้แทน ESD / SIS / ระบบตัดความปลอดภัย โดยเฉพาะหน่วยที่เกี่ยวกับคลอรีน (Cl₂) ที่เป็นอันตราย — ระบบป้องกันต้องอยู่ที่ PLC/ฮาร์ดแวร์เสมอ</li><li><b>เครือข่าย:</b> แยก VLAN ของ PLC ออกจากเครือข่ายสำนักงาน · ไม่เปิดพอร์ต PLC (502/4840) สู่อินเทอร์เน็ต · ใช้ VPN หรือ WSS + โทเคน</li><li><b>สิทธิ์:</b> ใช้บัญชีรายบุคคล เปลี่ยนรหัสเริ่มต้นทุกครั้ง ปิดสิทธิ์ผู้ที่ลาออกทันที</li><li><b>คำสั่งเขียน:</b> เริ่มจากสิทธิ์อ่านอย่างเดียว ทดสอบ 1–2 สัปดาห์ แล้วจึงเปิดคำสั่งทีละกลุ่ม</li><li><b>Audit log:</b> ในหน้านี้เก็บในเบราว์เซอร์ (ตัวอย่าง) ระบบจริงควรเก็บที่ Gateway/เซิร์ฟเวอร์ที่แก้ไขไม่ได้</li></ul>`],
+['แก้ปัญหาเบื้องต้น',`<table><tr><th>อาการ</th><th>ตรวจ</th></tr>
+<tr><td>กดสั่งแล้วขึ้น ✖ Interlock</td><td>อ่านข้อที่เป็น ✖ — แก้เงื่อนไขนั้นก่อน (เช่น เปิดวาล์ว รอน้ำมันอุ่น) แล้วสั่งใหม่</td></tr>
+<tr><td>สั่งงานไม่ได้ / ขึ้น 🔒</td><td>สิทธิ์ไม่พอ — แตะ 👤 เข้าสู่ระบบเป็น Operator/Engineer</td></tr>
+<tr><td>โหมด LIVE ค่าเป็น “—”</td><td>ยังไม่เชื่อมต่อ Gateway หรือ Gateway ไม่ได้ส่งแท็กนั้น · ตรวจ URL, ไฟร์วอลล์, ws:// กับ wss://</td></tr>
+<tr><td>หน้า HTTPS เชื่อม ws:// ไม่ได้</td><td>เบราว์เซอร์บล็อก — ใช้ wss:// หรือเปิดหน้านี้ผ่าน http:// ในเครือข่ายโรงงาน</td></tr>
+<tr><td>ค่าไม่ตรง HMI เดิม</td><td>Scale / offset ±1 / ลำดับ Word ของค่า 32 บิต</td></tr>
+<tr><td>ทริปค้างหลังแก้สาเหตุแล้ว</td><td>กด “รีเซ็ตทริป” (ต้องผ่านเงื่อนไขความดัน/น้ำไหลก่อน)</td></tr></table>
+<div class="row" style="margin-top:10px"><a class="btn gd" href="tel:0991909977">📞 ROTOR 099-190-9977</a><a class="btn" href="tel:0819232380">CoreDash 081-923-2380</a></div>`]
+];
+function buildMan(){$('#man-body').innerHTML=`<div class="row noprint" style="margin-bottom:8px"><h2 style="flex:1;margin:0">📘 คู่มือ CoreDash CryoLink</h2><button class="btn sm" id="man-open">เปิดทั้งหมด</button><button class="btn sm" id="man-print">🖨 พิมพ์ / PDF</button></div><p style="color:var(--mu);margin:0 0 10px">การแสดงผล · การสั่งงาน · การเชื่อมต่อ PC / มือถือ / PLC · พัฒนาร่วมกับ ROTOR</p>`+(LANG==='en'?MAN_EN:MAN).map((m,i)=>`<details ${i===0?'open':''}><summary>${i+1}. ${m[0]}</summary><div>${m[1]}</div></details>`).join('')}
+
+/* ================= role sheet / events ================= */
+function openRole(){openSheet(`<div class="hd"><h3>ผู้ใช้และสิทธิ์</h3><button class="x" data-close aria-label="ปิด">×</button></div>
+ <label class="lb">ชื่อผู้ปฏิบัติงาน (บันทึกใน Audit log ทุกคำสั่ง)</label><input class="f" id="u-name" value="${esc(USER.name)}" placeholder="เช่น สมชาย ใจดี" autocomplete="off">
+ <label class="lb">สิทธิ์ (DEMO — Operator PIN 1234 · Engineer PIN 9999)</label><div class="seg" id="u-roles">${ROLES.map(r=>`<button data-role="${r.l}" class="${USER.role===r.l?'on':''}">${r.n}</button>`).join('')}</div>
+ <label class="lb">PIN</label><input class="f mono" id="u-pin" type="password" inputmode="numeric" autocomplete="off" placeholder="เว้นว่างถ้าเป็น Viewer">
+ <div class="row" style="margin-top:12px"><button class="btn pri" id="u-ok">บันทึก</button><button class="btn" data-close>ปิด</button></div>`);
+ let pick=USER.role;$$('#u-roles button').forEach(b=>b.onclick=()=>{pick=+b.dataset.role;$$('#u-roles button').forEach(x=>x.classList.toggle('on',x===b))});
+ $('#u-ok').onclick=()=>{const nm=$('#u-name').value.trim().slice(0,40),pin=$('#u-pin').value;
+  if(pick>0&&pin!==ROLES[pick].pin&&pick!==USER.role){toast('PIN ไม่ถูกต้อง');return}
+  if(pick>0&&pick===USER.role&&pin&&pin!==ROLES[pick].pin){toast('PIN ไม่ถูกต้อง');return}
+  if(pick>0&&!nm){toast('ใส่ชื่อผู้ปฏิบัติงานก่อน (ใช้บันทึก Audit log)');return}
+  USER.name=nm;USER.role=pick;LS.set('cryo.user',nm);LS.set('cryo.role',String(pick));closeSheet();toast('เข้าสู่ระบบ: '+(nm||'—')+' · '+role().n);if(CUR.tab==='ctl')buildCtl();paint()}}
+document.addEventListener('click',e=>{const t=e.target;let el;
+ if(t.id==='ov'||t.closest('[data-close]')){closeSheet();return}
+ if(t.closest('#h-role')){openRole();return}
+ if(el=t.closest('[data-tab]')){go(el.dataset.tab);return}
+ if(el=t.closest('[data-go]')){go(el.dataset.go);return}
+ if(el=t.closest('[data-sys]')){setSys(el.dataset.sys);if(el.classList.contains('sys'))go('pid');return}
+ if(el=t.closest('[data-c]')){const c=CM[el.dataset.c];if(el.dataset.step){const i=$(`[data-cn="${c.id}"]`);const v=clamp(+i.value+el.dataset.step*c.step,c.min,c.max);i.value=+v.toFixed(2);return}
+  if(c.kind==='bool')ask(c.id,!curVal(c));else if(c.kind==='pulse')ask(c.id,true);return}
+ if(el=t.closest('[data-apply]')){const c=CM[el.dataset.apply];ask(c.id,+$(`[data-cn="${c.id}"]`).value);return}
+ if(el=t.closest('[data-ce]')){ask(el.dataset.ce,+el.dataset.val);return}
+ if(el=t.closest('.chip[data-tag]')){openTag(el.dataset.tag);return}
+ if(el=t.closest('[data-eq]')){openFace(el.dataset.eq);return}
+ if(el=t.closest('[data-scen]')){scen(el.dataset.scen);return}
+ if(el=t.closest('[data-spd]')){S.simx=+el.dataset.spd;buildSim();return}
+ if(el=t.closest('[data-z]')){const z=+el.dataset.z;CUR.zoom=z===0?1:clamp(CUR.zoom+z*.35,.8,3);applyZoom();return}
+ if(el=t.closest('[data-trend]')){const id=el.dataset.trend,sel=CUR.sel[TG[id].sys];if(!sel.includes(id)){sel.push(id);if(sel.length>4)sel.shift()}closeSheet();setSys(TG[id].sys);go('trend');return}
+ if(el=t.closest('[data-tr]')){const id=el.dataset.tr,sel=CUR.sel[CUR.sys],i=sel.indexOf(id);if(i>=0)sel.splice(i,1);else{sel.push(id);if(sel.length>4)sel.shift()}buildTrend();return}
+ if(el=t.closest('[data-ack]')){if(AL.active[el.dataset.ack])AL.active[el.dataset.ack].ack=true;renderLists();return}
+ if(el=t.closest('[data-m]')){setMode(el.dataset.m);return}
+ if(t.closest('#al-ack')){Object.values(AL.active).forEach(a=>a.ack=true);renderLists();return}
+ if(t.closest('#au-csv')){dl('cryolink-audit.csv',csv([['เวลา','ผู้ใช้','สิทธิ์','โหมด','แท็ก','คำสั่ง','จาก','เป็น','ผล'],...AUDIT.map(a=>[fmtD(a.ts),a.user,a.role,a.mode,a.tag,a.label,a.from,a.to,a.res])]));return}
+ if(t.closest('#au-clr')){if(confirm(TR('ล้าง Audit log ในเครื่องนี้?'))){AUDIT=[];LS.set('cryo.audit','[]');renderLists()}return}
+ if(t.closest('#map-csv')){dl('cryolink-tags.csv',csv([['tag','name','drawing','unit','rw','fc','address','offset','scale','type'],...MAP.map(m=>[m.tag,m.name,m.dr,m.unit,m.rw,'FC'+m.fc,m.addr,m.off,m.scale,m.type])]));return}
+ if(t.closest('#map-json')){dl('cryolink-map.json',JSON.stringify({version:1,note:'ปรับ addr/offset ให้ตรงโปรแกรม PLC จริง',tags:MAP.map(m=>({tag:m.tag,fc:m.fc,offset:m.off,scale:m.scale,type:m.type,rw:m.rw==='อ่าน'?'r':'w',unit:m.unit}))},null,1),'application/json');return}
+ if(t.closest('#ws-go')){liveConnect();return}
+ if(t.closest('#ws-stop')){liveClose();buildCon();return}
+ if(t.closest('#tr-pause')){CUR.pause=!CUR.pause;$('#tr-pause').textContent=CUR.pause?'▶ เล่นต่อ':'⏸ หยุด';return}
+ if(t.closest('#tr-csv')){const ids=CUR.sel[CUR.sys];const rows=[['เวลา',...ids]];const base=HIST[ids[0]]||[];base.forEach((p,i)=>rows.push([fmtT(p[0]),...ids.map(id=>{const d=HIST[id];return d&&d[i]?d[i][1].toFixed(2):''})]));dl('cryolink-trend.csv',csv(rows));return}
+ if(t.closest('#man-open')){const ds=$$('#man-body details'),all=ds.every(d=>d.open);ds.forEach(d=>d.open=!all);return}
+ if(t.closest('#man-print')){$$('#man-body details').forEach(d=>d.open=true);setTimeout(()=>window.print(),50);return}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.sim){setP(S,t.dataset.sim,+t.value);simVals()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+/* ================= boot ================= */
+let tickN=0;
+function tick(){tickN++;if(!S.live)step(.25);else alarmScan();
+ if(tickN%4===0){recHist();if(CUR.tab==='trend'&&!CUR.pause)drawTrend();if(CUR.tab==='alm')renderLists();if(CUR.tab==='con'&&S.live)setLiveStatus(LIVE.on?'เชื่อมต่อแล้ว':'ไม่เชื่อมต่อ',LIVE.on?'ok':'bd')}
+ paint()}
+buildMap();buildTabs();preset('run');
+for(let i=300;i>0;i--){for(let k=0;k<4;k++)step(.25);recHist(Date.now()-i*1000)}
+AL.active={};AL.hist.length=0;EV.length=0;
+['sysseg','sysseg2','sysseg3'].forEach(i=>$('#'+i).innerHTML=sysSeg());
+$('#scen-card').innerHTML=`<h3>ลองจำลองเหตุการณ์ <small style="color:var(--mu);font-weight:500">แล้วดูแผนผัง/แจ้งเตือนตอบสนองแบบสด</small></h3><div class="row"><button class="btn sm" data-scen="fan1" data-go-after="pid">🌀 พัดลมชิลเลอร์เสีย</button><button class="btn sm" data-scen="pmp1">💧 ปั๊ม PMP1 ทริป</button><button class="btn sm" data-scen="cwloss">🏭 น้ำหล่อเย็น Cl₂ หาย</button><button class="btn sm" data-scen="clear">♻ ล้างเหตุ</button></div>`;
+buildMan();
+(function(){const q=new URLSearchParams(location.search);if(q.get('sys')==='rf'||q.get('sys')==='ch')setSys(q.get('sys'));
+ const h=(location.hash||'').slice(1);go(TABS.some(x=>x[0]===h)?h:'home')})();
+setInterval(tick,250);
+$('#h-lang').onclick=()=>setLang(LANG==='en'?'th':'en');setLang(LANG,true);
+window.CRYO={setLang,TR,get LANG(){return LANG},S,TG,CM,CMDS,TAGS,MAP,AL,get AUDIT(){return AUDIT},ask,execCmd,go,setSys,applyTags,preset,step,USER,ROLES,LIVE,scen,alarmScan,setMode};
+</script>
+</body></html>
