@@ -183,6 +183,27 @@ html,body{overflow-x:clip}
 <body>
 <div lang="en" style="font-family: 'Sarabun', 'Space Grotesk', system-ui, sans-serif; color: #E7ECF7; background: #060B1A; min-width: 0">
 
+<style>
+.rtb{background:linear-gradient(90deg,#06123A,#0B2A7A 55%,#06123A);border-bottom:1px solid rgba(160,190,255,.25);font-family:'Sarabun','Space Grotesk',system-ui,sans-serif}
+.rtb-in{max-width:1240px;margin:0 auto;padding:7px 24px;display:flex;align-items:center;gap:16px}
+.rtb a.logo{flex:none;display:flex;align-items:center;gap:10px;text-decoration:none;background:#fff;border-radius:8px;padding:3px 10px}
+.rtb a.logo img{height:30px;width:auto;display:block}
+.rtb .lb{flex:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8FB8FF}
+.rtb .mq{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rtb .mq span{display:inline-block;padding-left:100%;font-size:14px;color:#DCE6FF;animation:rtbm 34s linear infinite}
+.rtb .mq:hover span{animation-play-state:paused}
+@keyframes rtbm{to{transform:translateX(-100%)}}
+.rtb a.tel{flex:none;display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#22C55E;color:#04210F;font-weight:800;font-size:15px;padding:7px 14px;border-radius:999px;white-space:nowrap}
+@media(max-width:720px){.rtb-in{padding:6px 12px;gap:10px}.rtb .lb{display:none}.rtb a.logo img{height:26px}.rtb a.tel{font-size:14px;padding:6px 11px}}
+@media(prefers-reduced-motion:reduce){.rtb .mq span{animation:none;padding-left:0}}
+</style>
+<div class="rtb" id="rotor-bar"><div class="rtb-in">
+<a class="logo" href="#partners" aria-label="ROTOR Expert Engineering"><img src="cryo/assets/rotor-logo.png" alt="ROTOR Expert Engineering logo" width="120" height="30"></a>
+<span class="lb">Partner</span>
+<div class="mq" aria-hidden="true"><span>ROTOR Expert Engineering · Refrigeration &amp; MVAC · Design and upgrade of refrigeration systems · Co-developing CoreDash CryoLink — monitor and control from your phone · Call 099-190-9977</span></div>
+<a class="tel" href="tel:0991909977" aria-label="Call ROTOR 099-190-9977">📞 099-190-9977</a>
+</div></div>
+
 <header style="background: #FFFFFF; border-bottom: 1px solid #E3E7EF">
 <div class="cdt-util">
 <a href="#cta" class="news"><i></i>CoreDash Nexus 1.0 is now available</a>
@@ -218,7 +239,7 @@ s.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();}
 <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em; color: #0B1430">CoreDash<span style="color: #1F5FFF"> Nexus</span></span>
 </a>
 <div style="display: flex; flex-wrap: wrap; gap: 22px; margin-left: auto; margin-right: 18px; font-weight: 600; font-size: 15px; color: #0B1430; letter-spacing: 0">
-<span>Product</span><span>Solutions</span><a href="hydrolink/" style="color: #0B1430; text-decoration: none; display: inline-flex; align-items: center; gap: 6px">HydroLink<span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #0EA5C6; border-radius: 4px; padding: 1px 6px; letter-spacing: 0">New</span></a><a href="cryo/" style="color: #0B1430; text-decoration: none; display: inline-flex; align-items: center; gap: 6px">CryoLink<span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #22A7F0; border-radius: 4px; padding: 1px 6px; letter-spacing: 0">New</span></a><a href="#partners" style="color: #0B1430; text-decoration: none; display: inline-flex; align-items: center; gap: 6px">Partners</a><span>Pricing</span><span>Services</span><span>Partners</span><span>Company</span>
+<span>Product</span><span>Solutions</span><a href="hydrolink/" style="color: #0B1430; text-decoration: none; display: inline-flex; align-items: center; gap: 6px">HydroLink<span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #0EA5C6; border-radius: 4px; padding: 1px 6px; letter-spacing: 0">New</span></a><a href="cryo/" style="color: #0B1430; text-decoration: none; display: inline-flex; align-items: center; gap: 6px">CryoLink<span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #22A7F0; border-radius: 4px; padding: 1px 6px; letter-spacing: 0">New</span></a><span>Pricing</span><span>Services</span><a href="#partners" style="color: #0B1430; text-decoration: none">Partners</a><span>Company</span>
 </div>
 <a href="tel:0819232380" style="display: inline-flex; align-items: center; gap: 6px; color: #0B1430; text-decoration: none; font-weight: 700; font-size: 15px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F5FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>081-923-2380</a>
 <a href="app/" style="background: #1F5FFF; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 13px 22px; border-radius: 6px; font-size: 15px">Try it free</a>
