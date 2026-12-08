@@ -1,0 +1,3596 @@
+{
+ "version": 1,
+ "tags": [
+  {
+   "tag": "NH.TGS",
+   "fc": "03",
+   "offset": 0,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NH.TGR",
+   "fc": "03",
+   "offset": 1,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NH.GFLOW",
+   "fc": "03",
+   "offset": 2,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "m³/h"
+  },
+  {
+   "tag": "NH.Q",
+   "fc": "03",
+   "offset": 3,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "kW"
+  },
+  {
+   "tag": "NH.QC",
+   "fc": "03",
+   "offset": 4,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "kW"
+  },
+  {
+   "tag": "NH.KW",
+   "fc": "03",
+   "offset": 5,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "kW"
+  },
+  {
+   "tag": "NH.COP",
+   "fc": "03",
+   "offset": 6,
+   "scale": 100,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NH.PS",
+   "fc": "03",
+   "offset": 7,
+   "scale": 100,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "barg"
+  },
+  {
+   "tag": "NH.PD",
+   "fc": "03",
+   "offset": 8,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "barg"
+  },
+  {
+   "tag": "NH.TE",
+   "fc": "03",
+   "offset": 9,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NH.TC",
+   "fc": "03",
+   "offset": 10,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NH.TWB",
+   "fc": "03",
+   "offset": 11,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NH.CP1.LOAD",
+   "fc": "03",
+   "offset": 12,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "NH.CP1.TD",
+   "fc": "03",
+   "offset": 13,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NH.CP1.OILT",
+   "fc": "03",
+   "offset": 14,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NH.CP1.OILDP",
+   "fc": "03",
+   "offset": 15,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "bar"
+  },
+  {
+   "tag": "NH.CP1.AMP",
+   "fc": "03",
+   "offset": 16,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "A"
+  },
+  {
+   "tag": "NH.CP1.RUN",
+   "fc": "02",
+   "offset": 0,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NH.CP1.TRIP",
+   "fc": "02",
+   "offset": 1,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NH.EC1.FAN",
+   "fc": "03",
+   "offset": 17,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "NH.EC1.PUMP",
+   "fc": "02",
+   "offset": 2,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NH.SD1.LV",
+   "fc": "03",
+   "offset": 18,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "NH.SD1.VL",
+   "fc": "03",
+   "offset": 19,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "NH.CP2.LOAD",
+   "fc": "03",
+   "offset": 20,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "NH.CP2.TD",
+   "fc": "03",
+   "offset": 21,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NH.CP2.OILT",
+   "fc": "03",
+   "offset": 22,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NH.CP2.OILDP",
+   "fc": "03",
+   "offset": 23,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "bar"
+  },
+  {
+   "tag": "NH.CP2.AMP",
+   "fc": "03",
+   "offset": 24,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "A"
+  },
+  {
+   "tag": "NH.CP2.RUN",
+   "fc": "02",
+   "offset": 3,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NH.CP2.TRIP",
+   "fc": "02",
+   "offset": 4,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NH.EC2.FAN",
+   "fc": "03",
+   "offset": 25,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "NH.EC2.PUMP",
+   "fc": "02",
+   "offset": 5,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NH.SD2.LV",
+   "fc": "03",
+   "offset": 26,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "NH.SD2.VL",
+   "fc": "03",
+   "offset": 27,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "NH.REC.LV",
+   "fc": "03",
+   "offset": 28,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "NH.ND1",
+   "fc": "03",
+   "offset": 29,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "ppm"
+  },
+  {
+   "tag": "NH.ND2",
+   "fc": "03",
+   "offset": 30,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "ppm"
+  },
+  {
+   "tag": "NH.ND3",
+   "fc": "03",
+   "offset": 31,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "ppm"
+  },
+  {
+   "tag": "NH.VENT",
+   "fc": "02",
+   "offset": 6,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "HV.TWS",
+   "fc": "03",
+   "offset": 200,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "HV.TWR",
+   "fc": "03",
+   "offset": 201,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "HV.FLOW",
+   "fc": "03",
+   "offset": 202,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "m³/h"
+  },
+  {
+   "tag": "HV.DP",
+   "fc": "03",
+   "offset": 203,
+   "scale": 100,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "bar"
+  },
+  {
+   "tag": "HV.Q",
+   "fc": "03",
+   "offset": 204,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "kW"
+  },
+  {
+   "tag": "HV.QTR",
+   "fc": "03",
+   "offset": 205,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "TR"
+  },
+  {
+   "tag": "HV.QC",
+   "fc": "03",
+   "offset": 206,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "kW"
+  },
+  {
+   "tag": "HV.KW",
+   "fc": "03",
+   "offset": 207,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "kW"
+  },
+  {
+   "tag": "HV.KWTR",
+   "fc": "03",
+   "offset": 208,
+   "scale": 100,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "kW/TR"
+  },
+  {
+   "tag": "HV.TCWS",
+   "fc": "03",
+   "offset": 209,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "HV.TCWR",
+   "fc": "03",
+   "offset": 210,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "HV.TWB",
+   "fc": "03",
+   "offset": 211,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "HV.NRUN",
+   "fc": "03",
+   "offset": 212,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "ชุด|units"
+  },
+  {
+   "tag": "HV.CH1.LOAD",
+   "fc": "03",
+   "offset": 213,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "HV.CH1.KW",
+   "fc": "03",
+   "offset": 214,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "kW"
+  },
+  {
+   "tag": "HV.CH1.TLV",
+   "fc": "03",
+   "offset": 215,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "HV.CH1.RUN",
+   "fc": "02",
+   "offset": 200,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CH1.TRIP",
+   "fc": "02",
+   "offset": 201,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CHP1.HZ",
+   "fc": "03",
+   "offset": 216,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Hz"
+  },
+  {
+   "tag": "HV.CHP1.RUN",
+   "fc": "02",
+   "offset": 202,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CDP1.RUN",
+   "fc": "02",
+   "offset": 203,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CH2.LOAD",
+   "fc": "03",
+   "offset": 217,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "HV.CH2.KW",
+   "fc": "03",
+   "offset": 218,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "kW"
+  },
+  {
+   "tag": "HV.CH2.TLV",
+   "fc": "03",
+   "offset": 219,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "HV.CH2.RUN",
+   "fc": "02",
+   "offset": 204,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CH2.TRIP",
+   "fc": "02",
+   "offset": 205,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CHP2.HZ",
+   "fc": "03",
+   "offset": 220,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Hz"
+  },
+  {
+   "tag": "HV.CHP2.RUN",
+   "fc": "02",
+   "offset": 206,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CDP2.RUN",
+   "fc": "02",
+   "offset": 207,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CH3.LOAD",
+   "fc": "03",
+   "offset": 221,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "HV.CH3.KW",
+   "fc": "03",
+   "offset": 222,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "kW"
+  },
+  {
+   "tag": "HV.CH3.TLV",
+   "fc": "03",
+   "offset": 223,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "HV.CH3.RUN",
+   "fc": "02",
+   "offset": 208,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CH3.TRIP",
+   "fc": "02",
+   "offset": 209,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CHP3.HZ",
+   "fc": "03",
+   "offset": 224,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Hz"
+  },
+  {
+   "tag": "HV.CHP3.RUN",
+   "fc": "02",
+   "offset": 210,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CDP3.RUN",
+   "fc": "02",
+   "offset": 211,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CT1.FAN",
+   "fc": "03",
+   "offset": 225,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "HV.CT2.FAN",
+   "fc": "03",
+   "offset": 226,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "HV.CT3.FAN",
+   "fc": "03",
+   "offset": 227,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "HV.CT4.FAN",
+   "fc": "03",
+   "offset": 228,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "AH.CHW",
+   "fc": "03",
+   "offset": 400,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.Z1.T",
+   "fc": "03",
+   "offset": 401,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.Z1.RH",
+   "fc": "03",
+   "offset": 402,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.Z1.DP",
+   "fc": "03",
+   "offset": 403,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z1.FILT",
+   "fc": "03",
+   "offset": 404,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z1.CV",
+   "fc": "03",
+   "offset": 405,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "AH.Z1.RUN",
+   "fc": "02",
+   "offset": 400,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "AH.Z2.T",
+   "fc": "03",
+   "offset": 406,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.Z2.RH",
+   "fc": "03",
+   "offset": 407,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.Z2.DP",
+   "fc": "03",
+   "offset": 408,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z2.FILT",
+   "fc": "03",
+   "offset": 409,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z2.CV",
+   "fc": "03",
+   "offset": 410,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "AH.Z2.RUN",
+   "fc": "02",
+   "offset": 401,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "AH.Z3.T",
+   "fc": "03",
+   "offset": 411,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.Z3.RH",
+   "fc": "03",
+   "offset": 412,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.Z3.DP",
+   "fc": "03",
+   "offset": 413,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z3.FILT",
+   "fc": "03",
+   "offset": 414,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z3.CV",
+   "fc": "03",
+   "offset": 415,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "AH.Z3.RUN",
+   "fc": "02",
+   "offset": 402,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "AH.Z4.T",
+   "fc": "03",
+   "offset": 416,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.Z4.RH",
+   "fc": "03",
+   "offset": 417,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.Z4.DP",
+   "fc": "03",
+   "offset": 418,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z4.FILT",
+   "fc": "03",
+   "offset": 419,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z4.CV",
+   "fc": "03",
+   "offset": 420,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "AH.Z4.RUN",
+   "fc": "02",
+   "offset": 403,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "AH.Z5.T",
+   "fc": "03",
+   "offset": 421,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.Z5.RH",
+   "fc": "03",
+   "offset": 422,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.Z5.DP",
+   "fc": "03",
+   "offset": 423,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z5.FILT",
+   "fc": "03",
+   "offset": 424,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z5.CV",
+   "fc": "03",
+   "offset": 425,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "AH.Z5.RUN",
+   "fc": "02",
+   "offset": 404,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "AH.Z6.T",
+   "fc": "03",
+   "offset": 426,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.Z6.RH",
+   "fc": "03",
+   "offset": 427,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.Z6.DP",
+   "fc": "03",
+   "offset": 428,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z6.FILT",
+   "fc": "03",
+   "offset": 429,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z6.CV",
+   "fc": "03",
+   "offset": 430,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "AH.Z6.RUN",
+   "fc": "02",
+   "offset": 405,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "AH.Z7.T",
+   "fc": "03",
+   "offset": 431,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.Z7.RH",
+   "fc": "03",
+   "offset": 432,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.Z7.DP",
+   "fc": "03",
+   "offset": 433,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z7.FILT",
+   "fc": "03",
+   "offset": 434,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z7.CV",
+   "fc": "03",
+   "offset": 435,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "AH.Z7.RUN",
+   "fc": "02",
+   "offset": 406,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "AH.Z8.T",
+   "fc": "03",
+   "offset": 436,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.Z8.RH",
+   "fc": "03",
+   "offset": 437,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.Z8.DP",
+   "fc": "03",
+   "offset": 438,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z8.FILT",
+   "fc": "03",
+   "offset": 439,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "Pa"
+  },
+  {
+   "tag": "AH.Z8.CV",
+   "fc": "03",
+   "offset": 440,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "AH.Z8.RUN",
+   "fc": "02",
+   "offset": 407,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.PS",
+   "fc": "03",
+   "offset": 700,
+   "scale": 100,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "barg"
+  },
+  {
+   "tag": "NZ.PD",
+   "fc": "03",
+   "offset": 701,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "barg"
+  },
+  {
+   "tag": "NZ.TE",
+   "fc": "03",
+   "offset": 702,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.TC",
+   "fc": "03",
+   "offset": 703,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.REC",
+   "fc": "03",
+   "offset": 704,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "NZ.DEM",
+   "fc": "03",
+   "offset": 705,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "ชุด|units"
+  },
+  {
+   "tag": "NZ.CP1.LOAD",
+   "fc": "03",
+   "offset": 706,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "NZ.CP1.RUN",
+   "fc": "02",
+   "offset": 700,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CP1.TRIP",
+   "fc": "02",
+   "offset": 701,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CP2.LOAD",
+   "fc": "03",
+   "offset": 707,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "NZ.CP2.RUN",
+   "fc": "02",
+   "offset": 702,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CP2.TRIP",
+   "fc": "02",
+   "offset": 703,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CP3.LOAD",
+   "fc": "03",
+   "offset": 708,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "NZ.CP3.RUN",
+   "fc": "02",
+   "offset": 704,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CP3.TRIP",
+   "fc": "02",
+   "offset": 705,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E1.TR",
+   "fc": "03",
+   "offset": 709,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E1.SP",
+   "fc": "03",
+   "offset": 710,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E1.ST",
+   "fc": "03",
+   "offset": 711,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E1.SOL",
+   "fc": "02",
+   "offset": 706,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E1.DOOR",
+   "fc": "02",
+   "offset": 707,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E2.TR",
+   "fc": "03",
+   "offset": 712,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E2.SP",
+   "fc": "03",
+   "offset": 713,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E2.ST",
+   "fc": "03",
+   "offset": 714,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E2.SOL",
+   "fc": "02",
+   "offset": 708,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E2.DOOR",
+   "fc": "02",
+   "offset": 709,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E3.TR",
+   "fc": "03",
+   "offset": 715,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E3.SP",
+   "fc": "03",
+   "offset": 716,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E3.ST",
+   "fc": "03",
+   "offset": 717,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E3.SOL",
+   "fc": "02",
+   "offset": 710,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E3.DOOR",
+   "fc": "02",
+   "offset": 711,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E4.TR",
+   "fc": "03",
+   "offset": 718,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E4.SP",
+   "fc": "03",
+   "offset": 719,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E4.ST",
+   "fc": "03",
+   "offset": 720,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E4.SOL",
+   "fc": "02",
+   "offset": 712,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E4.DOOR",
+   "fc": "02",
+   "offset": 713,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E5.TR",
+   "fc": "03",
+   "offset": 721,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E5.SP",
+   "fc": "03",
+   "offset": 722,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E5.ST",
+   "fc": "03",
+   "offset": 723,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E5.SOL",
+   "fc": "02",
+   "offset": 714,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E5.DOOR",
+   "fc": "02",
+   "offset": 715,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E6.TR",
+   "fc": "03",
+   "offset": 724,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E6.SP",
+   "fc": "03",
+   "offset": 725,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E6.ST",
+   "fc": "03",
+   "offset": 726,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E6.SOL",
+   "fc": "02",
+   "offset": 716,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E6.DOOR",
+   "fc": "02",
+   "offset": 717,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E7.TR",
+   "fc": "03",
+   "offset": 727,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E7.SP",
+   "fc": "03",
+   "offset": 728,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E7.ST",
+   "fc": "03",
+   "offset": 729,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E7.SOL",
+   "fc": "02",
+   "offset": 718,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E7.DOOR",
+   "fc": "02",
+   "offset": 719,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E8.TR",
+   "fc": "03",
+   "offset": 730,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E8.SP",
+   "fc": "03",
+   "offset": 731,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E8.ST",
+   "fc": "03",
+   "offset": 732,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E8.SOL",
+   "fc": "02",
+   "offset": 720,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E8.DOOR",
+   "fc": "02",
+   "offset": 721,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E9.TR",
+   "fc": "03",
+   "offset": 733,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E9.SP",
+   "fc": "03",
+   "offset": 734,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E9.ST",
+   "fc": "03",
+   "offset": 735,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E9.SOL",
+   "fc": "02",
+   "offset": 722,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E9.DOOR",
+   "fc": "02",
+   "offset": 723,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E10.TR",
+   "fc": "03",
+   "offset": 736,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E10.SP",
+   "fc": "03",
+   "offset": 737,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E10.ST",
+   "fc": "03",
+   "offset": 738,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E10.SOL",
+   "fc": "02",
+   "offset": 724,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E10.DOOR",
+   "fc": "02",
+   "offset": 725,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E11.TR",
+   "fc": "03",
+   "offset": 739,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E11.SP",
+   "fc": "03",
+   "offset": 740,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E11.ST",
+   "fc": "03",
+   "offset": 741,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E11.SOL",
+   "fc": "02",
+   "offset": 726,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E11.DOOR",
+   "fc": "02",
+   "offset": 727,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E12.TR",
+   "fc": "03",
+   "offset": 742,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E12.SP",
+   "fc": "03",
+   "offset": 743,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.E12.ST",
+   "fc": "03",
+   "offset": 744,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E12.SOL",
+   "fc": "02",
+   "offset": 728,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.E12.DOOR",
+   "fc": "02",
+   "offset": 729,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.ND1",
+   "fc": "03",
+   "offset": 745,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "ppm"
+  },
+  {
+   "tag": "NZ.ND2",
+   "fc": "03",
+   "offset": 746,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "ppm"
+  },
+  {
+   "tag": "NZ.VENT",
+   "fc": "02",
+   "offset": 730,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.PS",
+   "fc": "03",
+   "offset": 900,
+   "scale": 100,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "barg"
+  },
+  {
+   "tag": "CR.PD",
+   "fc": "03",
+   "offset": 901,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "barg"
+  },
+  {
+   "tag": "CR.TE",
+   "fc": "03",
+   "offset": 902,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.TC",
+   "fc": "03",
+   "offset": 903,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.REC",
+   "fc": "03",
+   "offset": 904,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "CR.DEM",
+   "fc": "03",
+   "offset": 905,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "ชุด|units"
+  },
+  {
+   "tag": "CR.CP1.LOAD",
+   "fc": "03",
+   "offset": 906,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "CR.CP1.RUN",
+   "fc": "02",
+   "offset": 900,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CP1.TRIP",
+   "fc": "02",
+   "offset": 901,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CP2.LOAD",
+   "fc": "03",
+   "offset": 907,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "CR.CP2.RUN",
+   "fc": "02",
+   "offset": 902,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CP2.TRIP",
+   "fc": "02",
+   "offset": 903,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CP3.LOAD",
+   "fc": "03",
+   "offset": 908,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "%"
+  },
+  {
+   "tag": "CR.CP3.RUN",
+   "fc": "02",
+   "offset": 904,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CP3.TRIP",
+   "fc": "02",
+   "offset": 905,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E1.TR",
+   "fc": "03",
+   "offset": 909,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E1.SP",
+   "fc": "03",
+   "offset": 910,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E1.ST",
+   "fc": "03",
+   "offset": 911,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E1.SOL",
+   "fc": "02",
+   "offset": 906,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E1.DOOR",
+   "fc": "02",
+   "offset": 907,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E2.TR",
+   "fc": "03",
+   "offset": 912,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E2.SP",
+   "fc": "03",
+   "offset": 913,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E2.ST",
+   "fc": "03",
+   "offset": 914,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E2.SOL",
+   "fc": "02",
+   "offset": 908,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E2.DOOR",
+   "fc": "02",
+   "offset": 909,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E3.TR",
+   "fc": "03",
+   "offset": 915,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E3.SP",
+   "fc": "03",
+   "offset": 916,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E3.ST",
+   "fc": "03",
+   "offset": 917,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E3.SOL",
+   "fc": "02",
+   "offset": 910,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E3.DOOR",
+   "fc": "02",
+   "offset": 911,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E4.TR",
+   "fc": "03",
+   "offset": 918,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E4.SP",
+   "fc": "03",
+   "offset": 919,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E4.ST",
+   "fc": "03",
+   "offset": 920,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E4.SOL",
+   "fc": "02",
+   "offset": 912,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E4.DOOR",
+   "fc": "02",
+   "offset": 913,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E5.TR",
+   "fc": "03",
+   "offset": 921,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E5.SP",
+   "fc": "03",
+   "offset": 922,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E5.ST",
+   "fc": "03",
+   "offset": 923,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E5.SOL",
+   "fc": "02",
+   "offset": 914,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E5.DOOR",
+   "fc": "02",
+   "offset": 915,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E6.TR",
+   "fc": "03",
+   "offset": 924,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E6.SP",
+   "fc": "03",
+   "offset": 925,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E6.ST",
+   "fc": "03",
+   "offset": 926,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E6.SOL",
+   "fc": "02",
+   "offset": 916,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E6.DOOR",
+   "fc": "02",
+   "offset": 917,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E7.TR",
+   "fc": "03",
+   "offset": 927,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E7.SP",
+   "fc": "03",
+   "offset": 928,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E7.ST",
+   "fc": "03",
+   "offset": 929,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E7.SOL",
+   "fc": "02",
+   "offset": 918,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E7.DOOR",
+   "fc": "02",
+   "offset": 919,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E8.TR",
+   "fc": "03",
+   "offset": 930,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E8.SP",
+   "fc": "03",
+   "offset": 931,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E8.ST",
+   "fc": "03",
+   "offset": 932,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E8.SOL",
+   "fc": "02",
+   "offset": 920,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E8.DOOR",
+   "fc": "02",
+   "offset": 921,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E9.TR",
+   "fc": "03",
+   "offset": 933,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E9.SP",
+   "fc": "03",
+   "offset": 934,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "r",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.E9.ST",
+   "fc": "03",
+   "offset": 935,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E9.SOL",
+   "fc": "02",
+   "offset": 922,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "CR.E9.DOOR",
+   "fc": "02",
+   "offset": 923,
+   "scale": 1,
+   "type": "BIT",
+   "rw": "r",
+   "unit": ""
+  },
+  {
+   "tag": "NH.CMD.CP1.RUN",
+   "fc": "05",
+   "offset": 0,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NH.CMD.CP1.MAN",
+   "fc": "06",
+   "offset": 1000,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "%"
+  },
+  {
+   "tag": "NH.CMD.EC1.PUMP",
+   "fc": "05",
+   "offset": 1,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NH.CMD.EC1.FAN",
+   "fc": "06",
+   "offset": 1001,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "%"
+  },
+  {
+   "tag": "NH.CMD.SD1.AUTO",
+   "fc": "05",
+   "offset": 2,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NH.CMD.SD1.MAN",
+   "fc": "06",
+   "offset": 1002,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "%"
+  },
+  {
+   "tag": "NH.CMD.CP2.RUN",
+   "fc": "05",
+   "offset": 3,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NH.CMD.CP2.MAN",
+   "fc": "06",
+   "offset": 1003,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "%"
+  },
+  {
+   "tag": "NH.CMD.EC2.PUMP",
+   "fc": "05",
+   "offset": 4,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NH.CMD.EC2.FAN",
+   "fc": "06",
+   "offset": 1004,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "%"
+  },
+  {
+   "tag": "NH.CMD.SD2.AUTO",
+   "fc": "05",
+   "offset": 5,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NH.CMD.SD2.MAN",
+   "fc": "06",
+   "offset": 1005,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "%"
+  },
+  {
+   "tag": "NH.CMD.AUTOLOAD",
+   "fc": "05",
+   "offset": 6,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NH.CMD.STAGE",
+   "fc": "05",
+   "offset": 7,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NH.CMD.SP",
+   "fc": "06",
+   "offset": 1006,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "NH.CMD.ECAUTO",
+   "fc": "05",
+   "offset": 8,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NH.CMD.VENT.AUTO",
+   "fc": "05",
+   "offset": 9,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NH.CMD.VENT.MAN",
+   "fc": "05",
+   "offset": 10,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NH.CMD.RESET",
+   "fc": "05",
+   "offset": 11,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NH.CMD.STOPALL",
+   "fc": "05",
+   "offset": 12,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CMD.PLANT",
+   "fc": "05",
+   "offset": 200,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CMD.CH1.RUN",
+   "fc": "05",
+   "offset": 201,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CMD.CH2.RUN",
+   "fc": "05",
+   "offset": 202,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CMD.CH3.RUN",
+   "fc": "05",
+   "offset": 203,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CMD.SP",
+   "fc": "06",
+   "offset": 1200,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "HV.CMD.STAGE",
+   "fc": "05",
+   "offset": 204,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CMD.CHPAUTO",
+   "fc": "05",
+   "offset": 205,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CMD.CHPHZ",
+   "fc": "06",
+   "offset": 1201,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "Hz"
+  },
+  {
+   "tag": "HV.CMD.CTAUTO",
+   "fc": "05",
+   "offset": 206,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CMD.CTFAN",
+   "fc": "06",
+   "offset": 1202,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "%"
+  },
+  {
+   "tag": "HV.CMD.RESET",
+   "fc": "05",
+   "offset": 207,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "HV.CMD.STOPALL",
+   "fc": "05",
+   "offset": 208,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "AH.CMD.Z1.RUN",
+   "fc": "05",
+   "offset": 400,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "AH.CMD.Z1.TSP",
+   "fc": "06",
+   "offset": 1400,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.CMD.Z1.RHSP",
+   "fc": "06",
+   "offset": 1401,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.CMD.Z2.RUN",
+   "fc": "05",
+   "offset": 401,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "AH.CMD.Z2.TSP",
+   "fc": "06",
+   "offset": 1402,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.CMD.Z2.RHSP",
+   "fc": "06",
+   "offset": 1403,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.CMD.Z3.RUN",
+   "fc": "05",
+   "offset": 402,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "AH.CMD.Z3.TSP",
+   "fc": "06",
+   "offset": 1404,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.CMD.Z3.RHSP",
+   "fc": "06",
+   "offset": 1405,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.CMD.Z4.RUN",
+   "fc": "05",
+   "offset": 403,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "AH.CMD.Z4.TSP",
+   "fc": "06",
+   "offset": 1406,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.CMD.Z4.RHSP",
+   "fc": "06",
+   "offset": 1407,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.CMD.Z5.RUN",
+   "fc": "05",
+   "offset": 404,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "AH.CMD.Z5.TSP",
+   "fc": "06",
+   "offset": 1408,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.CMD.Z5.RHSP",
+   "fc": "06",
+   "offset": 1409,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.CMD.Z6.RUN",
+   "fc": "05",
+   "offset": 405,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "AH.CMD.Z6.TSP",
+   "fc": "06",
+   "offset": 1410,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.CMD.Z6.RHSP",
+   "fc": "06",
+   "offset": 1411,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.CMD.Z7.RUN",
+   "fc": "05",
+   "offset": 406,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "AH.CMD.Z7.TSP",
+   "fc": "06",
+   "offset": 1412,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.CMD.Z7.RHSP",
+   "fc": "06",
+   "offset": 1413,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.CMD.Z8.RUN",
+   "fc": "05",
+   "offset": 407,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "AH.CMD.Z8.TSP",
+   "fc": "06",
+   "offset": 1414,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "AH.CMD.Z8.RHSP",
+   "fc": "06",
+   "offset": 1415,
+   "scale": 1,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "%RH"
+  },
+  {
+   "tag": "AH.CMD.RESET",
+   "fc": "05",
+   "offset": 408,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.CP1.RUN",
+   "fc": "05",
+   "offset": 700,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.CP2.RUN",
+   "fc": "05",
+   "offset": 701,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.CP3.RUN",
+   "fc": "05",
+   "offset": 702,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E1.SP",
+   "fc": "06",
+   "offset": 1700,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.CMD.E1.EN",
+   "fc": "05",
+   "offset": 703,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E1.DEF",
+   "fc": "05",
+   "offset": 704,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E2.SP",
+   "fc": "06",
+   "offset": 1701,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.CMD.E2.EN",
+   "fc": "05",
+   "offset": 705,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E2.DEF",
+   "fc": "05",
+   "offset": 706,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E3.SP",
+   "fc": "06",
+   "offset": 1702,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.CMD.E3.EN",
+   "fc": "05",
+   "offset": 707,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E3.DEF",
+   "fc": "05",
+   "offset": 708,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E4.SP",
+   "fc": "06",
+   "offset": 1703,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.CMD.E4.EN",
+   "fc": "05",
+   "offset": 709,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E4.DEF",
+   "fc": "05",
+   "offset": 710,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E5.SP",
+   "fc": "06",
+   "offset": 1704,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.CMD.E5.EN",
+   "fc": "05",
+   "offset": 711,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E5.DEF",
+   "fc": "05",
+   "offset": 712,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E6.SP",
+   "fc": "06",
+   "offset": 1705,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.CMD.E6.EN",
+   "fc": "05",
+   "offset": 713,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E6.DEF",
+   "fc": "05",
+   "offset": 714,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E7.SP",
+   "fc": "06",
+   "offset": 1706,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.CMD.E7.EN",
+   "fc": "05",
+   "offset": 715,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E7.DEF",
+   "fc": "05",
+   "offset": 716,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E8.SP",
+   "fc": "06",
+   "offset": 1707,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.CMD.E8.EN",
+   "fc": "05",
+   "offset": 717,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E8.DEF",
+   "fc": "05",
+   "offset": 718,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E9.SP",
+   "fc": "06",
+   "offset": 1708,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.CMD.E9.EN",
+   "fc": "05",
+   "offset": 719,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E9.DEF",
+   "fc": "05",
+   "offset": 720,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E10.SP",
+   "fc": "06",
+   "offset": 1709,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.CMD.E10.EN",
+   "fc": "05",
+   "offset": 721,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E10.DEF",
+   "fc": "05",
+   "offset": 722,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E11.SP",
+   "fc": "06",
+   "offset": 1710,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.CMD.E11.EN",
+   "fc": "05",
+   "offset": 723,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E11.DEF",
+   "fc": "05",
+   "offset": 724,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E12.SP",
+   "fc": "06",
+   "offset": 1711,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "NZ.CMD.E12.EN",
+   "fc": "05",
+   "offset": 725,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.E12.DEF",
+   "fc": "05",
+   "offset": 726,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.VENT.AUTO",
+   "fc": "05",
+   "offset": 727,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.VENT.MAN",
+   "fc": "05",
+   "offset": 728,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.RESET",
+   "fc": "05",
+   "offset": 729,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "NZ.CMD.STOPALL",
+   "fc": "05",
+   "offset": 730,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.CP1.RUN",
+   "fc": "05",
+   "offset": 900,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.CP2.RUN",
+   "fc": "05",
+   "offset": 901,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.CP3.RUN",
+   "fc": "05",
+   "offset": 902,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E1.SP",
+   "fc": "06",
+   "offset": 1900,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.CMD.E1.EN",
+   "fc": "05",
+   "offset": 903,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E1.DEF",
+   "fc": "05",
+   "offset": 904,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E2.SP",
+   "fc": "06",
+   "offset": 1901,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.CMD.E2.EN",
+   "fc": "05",
+   "offset": 905,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E2.DEF",
+   "fc": "05",
+   "offset": 906,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E3.SP",
+   "fc": "06",
+   "offset": 1902,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.CMD.E3.EN",
+   "fc": "05",
+   "offset": 907,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E3.DEF",
+   "fc": "05",
+   "offset": 908,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E4.SP",
+   "fc": "06",
+   "offset": 1903,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.CMD.E4.EN",
+   "fc": "05",
+   "offset": 909,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E4.DEF",
+   "fc": "05",
+   "offset": 910,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E5.SP",
+   "fc": "06",
+   "offset": 1904,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.CMD.E5.EN",
+   "fc": "05",
+   "offset": 911,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E5.DEF",
+   "fc": "05",
+   "offset": 912,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E6.SP",
+   "fc": "06",
+   "offset": 1905,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.CMD.E6.EN",
+   "fc": "05",
+   "offset": 913,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E6.DEF",
+   "fc": "05",
+   "offset": 914,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E7.SP",
+   "fc": "06",
+   "offset": 1906,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.CMD.E7.EN",
+   "fc": "05",
+   "offset": 915,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E7.DEF",
+   "fc": "05",
+   "offset": 916,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E8.SP",
+   "fc": "06",
+   "offset": 1907,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.CMD.E8.EN",
+   "fc": "05",
+   "offset": 917,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E8.DEF",
+   "fc": "05",
+   "offset": 918,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E9.SP",
+   "fc": "06",
+   "offset": 1908,
+   "scale": 10,
+   "type": "INT16",
+   "rw": "w",
+   "unit": "°C"
+  },
+  {
+   "tag": "CR.CMD.E9.EN",
+   "fc": "05",
+   "offset": 919,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.E9.DEF",
+   "fc": "05",
+   "offset": 920,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.RESET",
+   "fc": "05",
+   "offset": 921,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  },
+  {
+   "tag": "CR.CMD.STOPALL",
+   "fc": "05",
+   "offset": 922,
+   "scale": 1,
+   "type": "COIL",
+   "rw": "w",
+   "unit": ""
+  }
+ ]
+}

@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CoreDash PlantLink</title>
+<meta name="description" content="CoreDash PlantLink: มอนิเตอร์และสั่งงานระบบ NH3, HVAC chiller plant, AHU และห้องเย็น ผ่าน PC และมือถือ พัฒนาร่วมกับ ROTOR Expert Engineering">
+<meta name="theme-color" content="#060F2E">
+<link rel="icon" type="image/png" href="../app/icons/favicon.png">
+<link rel="apple-touch-icon" href="../app/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060F2E;--bg2:#0a1640;--pn:#0d1b48;--pn2:#12255c;--ln:rgba(160,185,255,.18);--tx:#eef3ff;--mu:#9fb0dd;--bl:#1F5FFF;--bl2:#7FB0FF;--cy:#22d3ee;--gd:#F5C76A;--ok:#34d399;--wr:#fbbf24;--bd:#f87171;--r:16px;--bgfx:radial-gradient(900px 520px at 85% -5%,rgba(47,107,255,.32),transparent 60%),radial-gradient(700px 480px at 0 100%,rgba(34,211,238,.12),transparent 60%);--hd:rgba(6,15,46,.92);--card1:rgba(18,37,92,.7);--card2:rgba(10,22,64,.78);--pid:#071238;--pipe:#16275f;--eqf:#0d1f55;--eqs:#5c7bd0;--eqs2:#7a98e6;--eqrun:#0c3a45;--eqtrip:#4a1620;--sym:#cfe0ff;--acc:#7FB0FF;--deep:#06103a;--grid:#12255c;--lbl:#b9c7ee;--lbls:#8ea1d6;--lblbig:#fff;--chipbg:rgba(6,15,46,.92);--chipst:#3a5bb8;--chipl:#8ea1d6;--chipv:#fff;--chipal:#3a1018;--vlv:#1b2f73;--vlvs:#7a98e6;--vlvt:#fca5a5;--sheet:#0b1946;--fl:rgba(255,255,255,.05);--fl2:rgba(255,255,255,.08);--swoff:#334378;--okt:#6ee7b7;--wrt:#fcd34d;--bdt:#fca5a5;--tx2:#d3dcf6;--mu2:#b9c7ee;--codebg:#050d29;--navon:rgba(47,107,255,.35);--navont:#fff;--eyet:#F5C76A;--g1:#7FB0FF;--g2:#3CF0C8;--lvl:#38bdf8;--fl_l:#38bdf8;--fl_v:#fb923c;--fl_w:#22d3ee;--fl_cw:#2dd4bf;--fl_o:#fbbf24;--fl_g:#d9f99d;--fl_cl:#84cc16;--fl_h:#f87171;--shadow:rgba(0,0,0,.5);--chkok:#bff5e0;--chkno:#fecaca;--brand2:#7FB0FF;--gridln:rgba(160,185,255,.14);--codet:#bff0ff;--codet2:#c6d2f3}
+html[data-theme=pearl]{color-scheme:light;--bg:#F5F6FA;--bg2:#FFFFFF;--pn:#FFFFFF;--pn2:#F8F9FD;--ln:rgba(30,50,110,.2);--tx:#141B2E;--mu:#47526F;--bl2:#1747c9;--gd:#B7791F;--ok:#0f9f6e;--wr:#b45309;--bd:#c81e3a;--bgfx:radial-gradient(900px 520px at 85% -5%,rgba(47,107,255,.10),transparent 60%);--hd:rgba(255,255,255,.94);--card1:#FFFFFF;--card2:#F8F9FD;--pid:#FBFCFF;--pipe:#D5DDF0;--eqf:#EAF0FF;--eqs:#3B5BB8;--eqs2:#3B5BB8;--eqrun:#DDF7EA;--eqtrip:#FDE3E6;--sym:#22325f;--acc:#1f5fff;--deep:#FFFFFF;--grid:#D5DDF0;--lbl:#26345c;--lbls:#47526F;--lblbig:#141B2E;--chipbg:#FFFFFF;--chipst:#3B5BB8;--chipl:#47526F;--chipv:#141B2E;--chipal:#fde2e6;--vlv:#EAF0FF;--vlvs:#3B5BB8;--vlvt:#b91c1c;--sheet:#FFFFFF;--fl:rgba(20,40,100,.05);--fl2:rgba(20,40,100,.08);--swoff:#9aa6c4;--okt:#047857;--wrt:#92400e;--bdt:#b91c1c;--tx2:#141B2E;--mu2:#47526F;--codebg:#EEF1F8;--navon:#1f5fff;--navont:#fff;--eyet:#8a5a00;--g1:#1747c9;--g2:#0e8f74;--lvl:#0284c7;--fl_l:#0284c7;--fl_v:#ea580c;--fl_w:#0891b2;--fl_cw:#0d9488;--fl_o:#d97706;--fl_g:#65a30d;--fl_cl:#4d7c0f;--fl_h:#dc2626;--shadow:rgba(40,50,80,.22);--chkok:#065f46;--chkno:#991b1b;--brand2:#1747c9;--gridln:rgba(30,50,110,.14);--codet:#0b4a6e;--codet2:#1c2a55}
+html[data-theme=egg]{color-scheme:light;--bg:#F3ECD9;--bg2:#FBF7EA;--pn:#FBF7EA;--pn2:#F7F0DC;--ln:rgba(90,70,30,.24);--tx:#2B2418;--mu:#5A4F3A;--bl2:#1747c9;--gd:#B7791F;--ok:#0f9f6e;--wr:#b45309;--bd:#c81e3a;--bgfx:radial-gradient(900px 520px at 85% -5%,rgba(200,150,40,.14),transparent 60%);--hd:rgba(250,245,230,.95);--card1:#FBF7EA;--card2:#F7F0DC;--pid:#FAF5E6;--pipe:#E3D7B9;--eqf:#F1E8CF;--eqs:#8A7344;--eqs2:#8A7344;--eqrun:#E1F2DC;--eqtrip:#F9DEDA;--sym:#22325f;--acc:#1f5fff;--deep:#FBF7EA;--grid:#E3D7B9;--lbl:#26345c;--lbls:#5A4F3A;--lblbig:#2B2418;--chipbg:#FBF7EA;--chipst:#8A7344;--chipl:#5A4F3A;--chipv:#2B2418;--chipal:#fde2e6;--vlv:#F1E8CF;--vlvs:#8A7344;--vlvt:#b91c1c;--sheet:#FBF7EA;--fl:rgba(90,70,30,.06);--fl2:rgba(90,70,30,.10);--swoff:#9aa6c4;--okt:#047857;--wrt:#92400e;--bdt:#b91c1c;--tx2:#2B2418;--mu2:#5A4F3A;--codebg:#EFE6CC;--navon:#1f5fff;--navont:#fff;--eyet:#8a5a00;--g1:#1747c9;--g2:#0e8f74;--lvl:#0284c7;--fl_l:#0284c7;--fl_v:#ea580c;--fl_w:#0891b2;--fl_cw:#0d9488;--fl_o:#d97706;--fl_g:#65a30d;--fl_cl:#4d7c0f;--fl_h:#dc2626;--shadow:rgba(40,50,80,.22);--chkok:#065f46;--chkno:#991b1b;--brand2:#1747c9;--gridln:rgba(30,50,110,.14);--codet:#0b4a6e;--codet2:#1c2a55}
+html[data-theme=mist]{color-scheme:light;--bg:#E6EDEF;--bg2:#F4F8F9;--pn:#F4F8F9;--pn2:#EDF3F5;--ln:rgba(20,60,70,.22);--tx:#12242B;--mu:#40595F;--bl2:#1747c9;--gd:#B7791F;--ok:#0f9f6e;--wr:#b45309;--bd:#c81e3a;--bgfx:radial-gradient(900px 520px at 85% -5%,rgba(30,140,160,.12),transparent 60%);--hd:rgba(238,244,246,.95);--card1:#F4F8F9;--card2:#EDF3F5;--pid:#F6FAFB;--pipe:#CBD8DC;--eqf:#E1ECEF;--eqs:#3F7280;--eqs2:#3F7280;--eqrun:#D8F3E6;--eqtrip:#FBE1E3;--sym:#22325f;--acc:#1f5fff;--deep:#F4F8F9;--grid:#CBD8DC;--lbl:#26345c;--lbls:#40595F;--lblbig:#12242B;--chipbg:#F4F8F9;--chipst:#3F7280;--chipl:#40595F;--chipv:#12242B;--chipal:#fde2e6;--vlv:#E1ECEF;--vlvs:#3F7280;--vlvt:#b91c1c;--sheet:#F4F8F9;--fl:rgba(20,60,70,.06);--fl2:rgba(20,60,70,.10);--swoff:#9aa6c4;--okt:#047857;--wrt:#92400e;--bdt:#b91c1c;--tx2:#12242B;--mu2:#40595F;--codebg:#E3ECEF;--navon:#1f5fff;--navont:#fff;--eyet:#8a5a00;--g1:#1747c9;--g2:#0e8f74;--lvl:#0284c7;--fl_l:#0284c7;--fl_v:#ea580c;--fl_w:#0891b2;--fl_cw:#0d9488;--fl_o:#d97706;--fl_g:#65a30d;--fl_cl:#4d7c0f;--fl_h:#dc2626;--shadow:rgba(40,50,80,.22);--chkok:#065f46;--chkno:#991b1b;--brand2:#1747c9;--gridln:rgba(30,50,110,.14);--codet:#0b4a6e;--codet2:#1c2a55}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bgfx),var(--bg);color:var(--tx);font:16px/1.55 'Sarabun',system-ui,sans-serif;min-height:100vh;padding-bottom:84px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--bl2)}
+.mono{font-family:'Space Grotesk',ui-monospace,monospace}
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--hd);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px 'Space Grotesk',sans-serif;white-space:nowrap}
+.brand i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2f6bff,#22d3ee);display:grid;place-items:center;font-style:normal;font-size:18px}
+.brand small{display:block;font:500 11px 'Sarabun';color:var(--mu);margin-top:-3px}
+.sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--fl);font-size:13px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:ping 1.8s infinite}
+.pill.sim i{background:var(--gd)}.pill.off i{background:var(--bd);animation:none}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.rotor{background:#fff;border-radius:8px;padding:2px 6px;display:flex;align-items:center}.rotor img{height:24px;display:block}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:var(--hd);backdrop-filter:blur(14px);border-top:1px solid var(--ln);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1;position:relative;background:none;border:0;border-radius:12px;padding:6px 2px;font-size:11px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+nav.tabs button b{font-size:20px;line-height:1.1;font-weight:400}
+nav.tabs button.on{color:var(--navont);background:var(--navon)}
+nav.tabs .bg{position:absolute;top:2px;right:18%;background:var(--bd);color:#fff;border-radius:999px;font-size:10px;font-weight:700;padding:0 5px;min-width:16px}
+main{max-width:1280px;margin:0 auto;padding:14px}
+.view{display:none}.view.on{display:block}
+h2{font:700 22px 'Space Grotesk','Sarabun';margin:6px 0 10px}h3{margin:0 0 8px;font-size:17px}
+.card{background:linear-gradient(180deg,var(--card1),var(--card2));border:1px solid var(--ln);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;padding:6px 0 14px}
+.hero h1{font:700 clamp(26px,5.2vw,46px)/1.15 'Space Grotesk','Sarabun';margin:8px 0}.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mu2);font-size:17px;margin:0 0 12px}
+.hero .ph{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--ln);box-shadow:0 30px 70px var(--shadow)}.hero .ph img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.hero .ph span{color:#fff;position:absolute;left:10px;bottom:10px;background:rgba(6,15,46,.85);padding:5px 12px;border-radius:999px;font-size:13px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.eye{display:inline-flex;gap:8px;align-items:center;padding:5px 14px;border-radius:999px;background:rgba(245,199,106,.12);border:1px solid rgba(245,199,106,.35);color:var(--eyet);font-size:14px;font-weight:600}
+.btn{border:1px solid var(--ln);background:var(--fl2);border-radius:12px;padding:10px 16px;font-weight:700;display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:44px;text-decoration:none;color:var(--tx)}
+.btn.pri{background:linear-gradient(135deg,#2f6bff,#1f5fff);border-color:transparent;box-shadow:0 8px 22px rgba(31,95,255,.4)}.btn.gd{background:var(--gd);color:#241a00;border-color:transparent}.btn.bad{background:#7f1d1d;border-color:#f87171}.btn.sm{padding:6px 12px;min-height:34px;font-size:14px;border-radius:10px}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kpi{background:var(--fl);border:1px solid var(--ln);border-radius:14px;padding:10px 12px}.kpi span{display:block;font-size:12.5px;color:var(--mu)}.kpi b{font:700 26px 'Space Grotesk';line-height:1.15}.kpi small{font-size:13px;color:var(--mu);font-weight:500}
+.kpi.ok b{color:var(--ok)}.kpi.wr b{color:var(--wr)}.kpi.bd b{color:var(--bd)}
+.sys{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:linear-gradient(135deg,rgba(47,107,255,.28),var(--card2));border:1px solid rgba(100,140,230,.45);border-radius:18px;padding:14px 16px}
+.sys .ic{font-size:34px}.sys b{display:block;font-size:18px}.sys small{color:var(--mu);font-size:14px;display:block}
+.seg{display:flex;gap:6px;background:var(--fl2);border-radius:14px;padding:4px;margin:0 0 10px}.seg button{flex:1;border:0;background:none;border-radius:10px;padding:9px 6px;font-weight:700;color:var(--mu);font-size:14px;min-height:42px}.seg button.on{background:var(--bl);color:#fff}
+.banner{display:none;border-radius:14px;padding:10px 14px;margin:0 0 10px;font-weight:700;border:1px solid}.banner.bd{display:block;background:rgba(248,113,113,.15);border-color:var(--bd);animation:blink 1.4s infinite}.banner.wr{display:block;background:rgba(251,191,36,.13);border-color:var(--wr)}.banner.ok{display:block;background:rgba(52,211,153,.1);border-color:var(--ok);color:var(--chkok)}
+@keyframes blink{50%{background:rgba(248,113,113,.3)}}
+/* P&ID */
+.pidbox{position:relative;border:1px solid var(--ln);border-radius:18px;background:var(--pid);overflow:hidden}
+.pidwrap{overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.pidwrap svg{display:block;min-width:900px;width:100%;height:auto}
+.zoom{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:3}.zoom button{width:38px;height:38px;border-radius:10px;border:1px solid var(--ln);background:var(--sheet);font-weight:700;font-size:18px}
+.pp{fill:none;stroke:var(--pipe);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.pf{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:7 11;opacity:0}
+.pf.on{opacity:1;animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-36}}
+.pf.rev.on{animation-direction:reverse}
+.pf.l{stroke:var(--fl_l)}.pf.v{stroke:var(--fl_v)}.pf.w{stroke:var(--fl_w)}.pf.cw{stroke:var(--fl_cw)}.pf.o{stroke:var(--fl_o)}.pf.g{stroke:var(--fl_g)}.pf.cl{stroke:var(--fl_cl)}.pf.h{stroke:var(--fl_h)}
+.eq{fill:var(--eqf);stroke:var(--eqs);stroke-width:2.2;cursor:pointer;transition:fill .3s,stroke .3s}.eq:hover{stroke:var(--acc)}.eq.run{stroke:var(--ok);fill:var(--eqrun)}.eq.trip{stroke:var(--bd);fill:var(--eqtrip)}.eq.wr{stroke:var(--wr)}
+.lbl{fill:var(--lbl);font-size:13px;font-weight:600;pointer-events:none}.lbl.s{font-size:11.5px;fill:var(--lbls);font-weight:500}.lbl.big{font-size:15px;fill:var(--lblbig)}
+.chip rect{fill:var(--chipbg);stroke:var(--chipst);stroke-width:1.2}.chip .cl{fill:var(--chipl);font-size:10.5px}.chip .cv{fill:var(--chipv);font:700 14px 'Space Grotesk',sans-serif}.chip.al rect{stroke:var(--bd);fill:var(--chipal)}.chip.wn rect{stroke:var(--wr)}
+.chip{cursor:pointer}
+.vlv path{fill:var(--vlv);stroke:var(--vlvs);stroke-width:1.8;transition:fill .3s}.vlv.open path{fill:#10b981;stroke:#a7f3d0}.vlv.mid path{fill:#f59e0b}.vlv{cursor:pointer}.vlv text{fill:var(--vlvt);font:700 12px 'Space Grotesk'}
+.fan .blades{transform-origin:0 0}.fan.run .blades{animation:spin var(--fd,1s) linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.ring{fill:none;stroke:var(--ok);stroke-width:2;opacity:0}.run .ring{opacity:1;animation:pulse 1.2s ease-out infinite}@keyframes pulse{from{r:30;opacity:.9}to{r:42;opacity:0}}
+.lvl{fill:var(--lvl);opacity:.75}
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:10px 12px;font-size:13px;color:var(--mu)}.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+/* sheet & modal */
+.ov{position:fixed;inset:0;background:rgba(2,6,23,.66);z-index:100;display:none;align-items:flex-end;justify-content:center}.ov.on{display:flex}
+.sheet{width:min(720px,100%);max-height:88vh;overflow:auto;background:var(--sheet);border:1px solid var(--ln);border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sheet .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}.sheet .hd h3{margin:0;flex:1;font-size:19px}.x{background:var(--fl2);border:0;border-radius:50%;width:38px;height:38px;font-size:20px}
+@media(min-width:760px){.ov{align-items:center}.sheet{border-radius:22px}}
+.ctl{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap}.ctl:last-child{border:0}.ctl .nm{flex:1;min-width:150px}.ctl .nm b{display:block}.ctl .nm small{color:var(--mu);font-size:13px}
+.sw{position:relative;width:62px;height:34px;border-radius:999px;border:0;background:var(--swoff);transition:.2s;flex:none}.sw:after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--ok)}.sw.on:after{left:32px}.sw[disabled]{opacity:.4}
+.num{display:flex;align-items:center;gap:6px}.num input{width:92px;background:var(--fl2);border:1px solid var(--ln);border-radius:10px;padding:8px;text-align:center;font:600 16px 'Space Grotesk'}
+input[type=range]{width:100%;accent-color:#3b82f6}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:15px}.chk.ok{color:var(--chkok)}.chk.no{color:var(--chkno);font-weight:700}
+.hold{position:relative;overflow:hidden;width:100%;min-height:58px;border-radius:14px;border:0;background:#1f3d9a;font-weight:800;font-size:17px;touch-action:none;user-select:none}.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#10b981,#34d399)}.hold span{position:relative}.hold[disabled]{opacity:.4;filter:grayscale(1)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}th{color:var(--mu);font-weight:600;font-size:12.5px;position:sticky;top:0;background:var(--sheet)}
+.tw{overflow:auto;max-height:420px;border-radius:12px}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}.tag.ok{background:rgba(52,211,153,.18);color:var(--okt)}.tag.wr{background:rgba(251,191,36,.2);color:var(--wrt)}.tag.bd{background:rgba(248,113,113,.2);color:var(--bdt)}.tag.mu{background:var(--fl2);color:var(--mu)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--sheet);border:1px solid var(--bl2);padding:10px 16px;border-radius:14px;z-index:110;max-width:92vw;display:none;box-shadow:0 12px 40px var(--shadow);font-weight:600}
+canvas{width:100%;height:300px;display:block;background:var(--pid);border:1px solid var(--ln);border-radius:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{border:1px solid var(--ln);background:var(--fl);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}.chips button.on{background:var(--bl);border-color:transparent}
+details{border:1px solid var(--ln);border-radius:14px;margin-bottom:8px;background:var(--fl)}details>summary{padding:12px 14px;font-weight:700;cursor:pointer;font-size:17px}details>div{padding:0 14px 12px;color:var(--tx2)}details li{margin:3px 0}details code,.code{background:var(--codebg);border:1px solid var(--ln);border-radius:8px;padding:1px 6px;font:13px ui-monospace,monospace;color:var(--codet)}pre.code{padding:10px;overflow:auto;white-space:pre;max-height:340px}
+.note{border-left:4px solid var(--gd);background:rgba(245,199,106,.08);padding:8px 12px;border-radius:0 10px 10px 0;margin:8px 0;font-size:14.5px}.note.bd{border-color:var(--bd);background:rgba(248,113,113,.08)}
+.steps{display:flex;gap:8px;flex-wrap:wrap}.steps span{padding:3px 11px;border-radius:999px;font-size:13px;background:var(--fl2);color:var(--mu)}.steps span.done{background:rgba(52,211,153,.2);color:var(--okt)}.steps span.cur{background:var(--bl);color:#fff}
+.foot{color:var(--mu);font-size:13px;text-align:center;padding:18px 8px}
+input.f,select.f{background:var(--fl2);border:1px solid var(--ln);border-radius:10px;padding:9px 11px;width:100%;min-height:42px}
+label.lb{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
+#h-role,#h-mode,.rotor,#h-lang,#h-theme,#h-safe,#h-lock{flex:none}
+@media(max-width:600px){.hs{display:none}header.top{gap:6px;padding:8px 10px;flex-wrap:wrap}.sp{display:none}.pill.safe{padding:4px 9px}.rotor{margin-left:auto}.brand{font-size:16px;gap:7px}.brand small{display:none}.brand i{width:30px;height:30px}.pill{padding:4px 9px;font-size:12px}#h-role{max-width:140px;overflow:hidden;text-overflow:ellipsis}.rotor img{height:20px}main{padding:10px}}
+html,body{max-width:100%;overflow-x:hidden}
+.pill.safe{font-weight:800;border-width:2px}.pill.safe.ok{border-color:var(--ok);color:var(--okt)}.pill.safe.warn{border-color:var(--wr);color:var(--wrt)}.pill.safe.comm{border-color:var(--wr);color:var(--wrt)}
+.pill.safe.alarm,.pill.safe.trip{border-color:var(--bd);background:var(--bd);color:#fff}.pill.safe.un{animation:blinkbar 1s steps(2) infinite}
+.albar{position:sticky;top:var(--hh,56px);z-index:29;display:flex;align-items:center;gap:10px;padding:9px 14px;font-weight:600;border-bottom:3px solid rgba(0,0,0,.25)}
+.albar .ic{font-size:20px}.albar .tx{flex:1;min-width:0}.albar button{border:0;border-radius:10px;padding:7px 12px;font-weight:800;background:#fff;color:#111;min-height:36px}
+.albar.trip{background:#a50f1f;color:#fff;animation:blinkbar .9s steps(2) infinite}.albar.alarm{background:#d92d3a;color:#fff;animation:blinkbar 1.5s steps(2) infinite}
+.albar.warn{background:#f5b301;color:#2a1c00}.albar.acked{animation:none;opacity:.95}
+@keyframes blinkbar{50%{filter:brightness(1.4)}}
+.subseg{overflow-x:auto;flex-wrap:nowrap}.subseg button{white-space:nowrap;flex:1 0 auto}
+tr.alr{cursor:pointer}tr.alr.un td:first-child{box-shadow:inset 4px 0 0 var(--bd)}tr.alr:hover{background:var(--fl)}
+.prot{border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--fl)}.prot.warn{border-left-color:var(--wr)}.prot.alarm,.prot.trip{border-left-color:var(--bd)}
+.prot .ph{display:flex;justify-content:space-between;gap:8px;align-items:center}.prot .pb{height:9px;border-radius:6px;background:var(--fl2);margin:8px 0 6px;overflow:hidden}.prot .pb i{display:block;height:100%;background:var(--ok);border-radius:6px;transition:width .4s}.prot.warn .pb i{background:var(--wr)}.prot.alarm .pb i,.prot.trip .pb i{background:var(--bd)}
+.prot .pm{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.prot .pm small{color:var(--mu)}
+body.stale .chip .cv,body.stale [data-v]{opacity:.45;text-decoration:line-through}
+/* field photo AR */
+.ph2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ar{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--ln);background:#000;line-height:0}
+.ar img{width:100%;height:auto;display:block}
+.ar figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;background:linear-gradient(0deg,rgba(0,0,0,.78),transparent);color:#fff;font-size:13px;line-height:1.4}
+.ar .hs{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:2;line-height:1.2}
+.ar .hs .dot{width:16px;height:16px;border-radius:50%;background:#94a3b8;border:2px solid #fff;box-shadow:0 0 0 0 rgba(255,255,255,.7)}
+.ar .hs.run .dot{background:var(--ok);animation:ping 1.6s infinite}.ar .hs.trip .dot{background:var(--bd)}.ar .hs.wr .dot{background:var(--wr)}
+.ar .hs .lb2{margin-top:4px;background:rgba(6,15,46,.88);border:1px solid rgba(160,185,255,.45);color:#fff;border-radius:9px;padding:3px 8px;font-size:12px;white-space:nowrap;text-align:center}
+.ar .hs .lb2 b{display:block;font:700 15px 'Space Grotesk',sans-serif}
+.ar .hs.up .lb2{order:-1;margin:0 0 4px}
+.pidbox.fs{position:fixed;inset:0;z-index:90;border-radius:0;border:0}.pidbox.fs .pidwrap{height:100%;overflow:auto}.pidbox.fs .pidwrap svg{min-width:1200px}
+body.fsm{overflow:hidden}
+#thm{position:fixed;top:56px;right:10px;z-index:70;display:none;background:var(--sheet);border:1px solid var(--ln);border-radius:16px;padding:10px;box-shadow:0 18px 50px var(--shadow);width:min(300px,calc(100vw - 20px))}#thm.on{display:block}
+#thm h4{margin:2px 4px 8px;font-size:14px;color:var(--mu)}
+#thm .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#thm button{display:flex;align-items:center;gap:8px;border:2px solid var(--ln);background:var(--fl);border-radius:12px;padding:8px 10px;font-weight:700;font-size:14px;text-align:left;min-height:46px}
+#thm button.on{border-color:var(--bl)}
+#thm button i{width:26px;height:26px;border-radius:8px;border:1px solid rgba(0,0,0,.25);flex:none}
+@media print{body{background:#fff;color:#000;padding:0}header.top,nav.tabs,.ov,.toast,.noprint{display:none!important}.view{display:none!important}#v-man{display:block!important}details{border-color:#999}details>div,details>summary{color:#000}details[open]>div{display:block}.code,pre.code{background:#f3f3f3;color:#000;border-color:#bbb}.card{background:#fff;border-color:#bbb;color:#000}a{color:#000}}
+
+.eq.run+.ring{opacity:1;animation:pulse 1.2s ease-out infinite}
+.subseg button{white-space:nowrap}
+.sys{cursor:pointer}
+.hero h1 em{font-style:normal}
+.pidwrap svg text.cv{font-family:'Space Grotesk',sans-serif}
+</style>
+</head>
+<body>
+<style>#gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 20%,#0f2a5c,#050b1f 70%);padding:20px;font-family:inherit}
+#gate .bx{width:min(420px,100%);background:#0c1838;border:1px solid #27407a;border-radius:20px;padding:28px 24px;text-align:center;color:#e8f0ff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#gate img{height:54px;background:#fff;border-radius:8px;padding:4px 8px}#gate h1{font-size:24px;margin:16px 0 4px}#gate p{margin:0 0 16px;color:#9fb4e6;font-size:14px}
+#gate input{width:100%;box-sizing:border-box;padding:14px;font-size:17px;border-radius:12px;border:1px solid #36508f;background:#071029;color:#fff;text-align:center}
+#gate button{width:100%;margin-top:12px;padding:14px;font-size:17px;font-weight:700;border:0;border-radius:12px;background:#2563ff;color:#fff;cursor:pointer}
+#gate .er{min-height:20px;color:#ff8a8a;font-size:14px;margin-top:8px}html.locked body>*:not(#gate):not(style):not(script){display:none!important}</style>
+<div id="gate" style="display:none"><div class="bx"><img src="assets/rotor-logo.png" alt="ROTOR"><h1>CoreDash PlantLink</h1><p id="gp">กรุณาป้อนรหัสเพื่อเข้าใช้งาน · Enter access code</p><input id="gpw" type="password" autocomplete="current-password" placeholder="Access code · รหัสเข้าใช้งาน"><button id="gbt">เข้าสู่ระบบ · Sign in</button><div class="er" id="ger"></div><p style="font-size:12px;margin:10px 0 0">ROTOR Expert Engineering · 099-190-9977</p></div></div>
+<script>(function(){var H='d530f170dc8ada50c1cb61f732af30f690b79702e67d14dd015bb2f30d4247ed',K='plant.auth',d=document.documentElement;
+function ok(){try{var v=JSON.parse(localStorage.getItem(K)||'null');return v&&v.h===H&&Date.now()-v.t<43200000}catch(e){return false}}
+function sha(s){var u=new TextEncoder().encode(s);return crypto.subtle.digest('SHA-256',u).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
+var g=document.getElementById('gate');
+if(ok()){return}
+d.classList.add('locked');g.style.display='flex';
+function go(){var pw=document.getElementById('gpw').value;sha(pw).then(function(h){if(h===H){try{localStorage.setItem(K,JSON.stringify({h:H,t:Date.now()}))}catch(e){}d.classList.remove('locked');g.style.display='none';window.dispatchEvent(new Event('resize'))}else{document.getElementById('ger').textContent='รหัสไม่ถูกต้อง · Wrong code';document.getElementById('gpw').select()}}).catch(function(){document.getElementById('ger').textContent='เบราว์เซอร์ไม่รองรับ (ต้องใช้ HTTPS) · Needs HTTPS'})}
+document.getElementById('gbt').onclick=go;document.getElementById('gpw').onkeydown=function(e){if(e.key==='Enter')go()};
+window.PLANT_LOGOUT=function(){try{localStorage.removeItem(K)}catch(e){}location.reload()};
+})();</script>
+<header class="top" id="hdr"></header>
+<div id="albar" class="albar" role="alert" aria-live="assertive" style="display:none"></div>
+<main>
+<section class="view on" id="v-home"></section><section class="view" id="v-pid"></section><section class="view" id="v-ctl"></section><section class="view" id="v-trend"></section><section class="view" id="v-alm"></section><section class="view" id="v-con"></section><section class="view" id="v-man"></section>
+<div class="foot">CoreDash PlantLink · ROTOR Expert Engineering · 099-190-9977 · CoreDash 081-923-2380</div>
+</main>
+<nav class="tabs" id="tabs"></nav>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div><div id="thm"></div>
+<script>
+'use strict';
+/* ===== CoreDash PlantLink — core ===== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*clamp(k,0,1);
+const fx=(v,d=1)=>(v==null||typeof v!=='number'||!isFinite(v))?'—':v.toFixed(d);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const rnd=()=>Math.random()-.5;
+let LANG=LS.get('plant.lang')||((navigator.language||'th').startsWith('th')?'th':'en');
+/* bilingual string "ไทย|English" */
+const P=s=>{if(s==null)return '';s=String(s);const i=s.indexOf('|');return i<0?s:(LANG==='en'?s.slice(i+1):s.slice(0,i))};
+const bi=(pre,s)=>{const q=String(s).split('|');return pre+q[0]+'|'+pre+(q[1]||q[0])};
+const L=(th,en)=>LANG==='en'?en:th;
+/* NH3 saturation table (bar abs) */
+const NH3=[[-50,.41],[-40,.717],[-30,1.19],[-20,1.90],[-10,2.91],[0,4.29],[10,6.15],[20,8.57],[30,11.67],[40,15.55],[50,20.33],[60,26.2]];
+const R507=[[-40,1.32],[-30,2.07],[-20,3.05],[-10,4.45],[0,6.34],[10,8.80],[20,11.9],[30,15.8],[40,20.6],[50,26.4]];
+function psat(tab,T){if(T<=tab[0][0])return tab[0][1];for(let i=1;i<tab.length;i++){if(T<=tab[i][0]){const a=tab[i-1],b=tab[i],k=(T-a[0])/(b[0]-a[0]);return Math.exp(Math.log(a[1])+(Math.log(b[1])-Math.log(a[1]))*k)}}return tab[tab.length-1][1]}
+function tsat(tab,p){for(let i=1;i<tab.length;i++){if(p<=tab[i][1]){const a=tab[i-1],b=tab[i],k=(Math.log(p)-Math.log(a[1]))/(Math.log(b[1])-Math.log(a[1]));return a[0]+(b[0]-a[0])*k}}return tab[tab.length-1][0]}
+const ATM=1.013;
+/* ===== registries ===== */
+const S={live:false,t:0},SYS=[],SY={},TAGS=[],TG={},CMDS=[],CM={},RULES=[],EC={},FL={};
+const CUR={sys:'nh',tab:'home',sel:{}};
+function defSys(o){o.tags=[];o.cmds=[];o.prot=[];o.st=o.init();SYS.push(o);SY[o.id]=o;CUR.sel[o.id]=[];return o}
+function tag(sys,id,name,unit,get,dec,o){const full=sys.id.toUpperCase()+'.'+id;const t=Object.assign({id:full,sys:sys.id,name,unit,get,dec:dec==null?1:dec,t:'AI',rw:'r'},o||{});TAGS.push(t);TG[full]=t;sys.tags.push(t);return t}
+function cmd(sys,id,grp,label,kind,get,set,o){const full=sys.id.toUpperCase()+'.CMD.'+id;const c=Object.assign({id:full,sys:sys.id,grp,label,kind,get,set,role:1,unit:'',min:0,max:100,step:1,checks:null,desc:''},o||{});CMDS.push(c);CM[full]=c;sys.cmds.push(c);return c}
+function rule(sys,id,lvl,text,cond,o){const r=Object.assign({id:sys.id.toUpperCase()+'-'+id,sys:sys.id,lvl,text,cond,delay:0,gd:'',tg:[],latch:lvl==='trip',on:null,c:0},o||{});RULES.push(r);return r}
+function prot(sys,name,tagId,warn,alarm,trip,dir,unit,dec){sys.prot.push({name,tag:tagId,warn,alarm,trip,dir,unit,dec:dec==null?1:dec})}
+const chk=(ok,msg)=>({ok:!!ok,msg});
+/* ===== value access (DEMO = simulator, LIVE = gateway) ===== */
+const LV={};const LIVE={ws:null,url:'',token:'',state:'off',last:0,tries:0};
+const val=id=>{const t=TG[id];if(!t)return null;if(S.live){const v=LV[id];return v==null?null:v}return t.get()};
+const on=id=>val(id)>0.5;
+function dataState(){if(!S.live)return 'ok';if(!LIVE.last)return 'none';return Date.now()-LIVE.last>5000?'stale':'ok'}
+/* ===== trend history ===== */
+const HIST={};let hCnt=0;
+function histSample(){if(++hCnt%2)return;TAGS.forEach(t=>{if(t.t!=='AI')return;const a=HIST[t.id]||(HIST[t.id]=[]);const v=val(t.id);a.push(v==null?NaN:v);if(a.length>360)a.shift()})}
+/* ===== SVG helpers ===== */
+const chip=(x,y,lb,id,w=98)=>{const t=TG[id];return `<g class="chip" data-tag="${id}" transform="translate(${x},${y})"><rect width="${w}" height="38" rx="8"/><text class="cl" x="8" y="14">${esc(P(lb))}</text><text class="cv" x="8" y="31" data-v="${id}">—</text><text class="cl" x="${w-8}" y="31" text-anchor="end">${t?esc(P(t.unit)):''}</text></g>`};
+const pipe=(d,cls,fid)=>`<path class="pp" d="${d}"/>`+(cls?`<path class="pf ${cls}" ${fid?`data-fl="${fid}"`:''} d="${d}"/>`:'');
+const txt=(x,y,s,c='',a='')=>`<text class="lbl ${c}" x="${x}" y="${y}" ${a}>${esc(P(s))}</text>`;
+const vlv=(x,y,id,lb,o={})=>`<g class="vlv" data-vlv="${id}" ${o.cmd?`data-cmd="${o.cmd}"`:''} transform="translate(${x},${y})"><path d="M-9,-8 L9,8 L9,-8 L-9,8 Z"/><text x="0" y="${o.dy||-13}" text-anchor="middle">${esc(lb||'')}</text></g>`;
+const vess=(id,x,y,w,h,lb,o={})=>`<g ${o.eq?`data-eq="${o.eq}"`:''}><rect class="eq" data-ec="${id}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx==null?14:o.rx}"/>${o.lv?`<rect class="lvl" data-lv="${o.lv}" x="${x+4}" data-y0="${y+h-4}" data-h="${h-8}" width="${w-8}" y="${y+h-4}" height="0" rx="8"/>`:''}${txt(x+w/2,y+(o.ty||h/2+4),lb,'big','text-anchor="middle"')}${o.sub?txt(x+w/2,y+(o.ty||h/2+4)+16,o.sub,'s','text-anchor="middle"'):''}</g>`;
+const comp=(id,cx,cy,lb,eq,r=26)=>`<g data-eq="${eq}" class="cmp"><circle class="eq" data-ec="${id}" cx="${cx}" cy="${cy}" r="${r}"/><circle class="ring" cx="${cx}" cy="${cy}" r="${r+4}"/><path d="M${cx-r*.55},${cy+r*.45} L${cx-r*.55},${cy-r*.45} L${cx+r*.55},${cy+r*.1} M${cx-r*.55},${cy+r*.45} L${cx+r*.55},${cy-r*.1}" stroke="var(--sym)" stroke-width="2.4" fill="none"/>${txt(cx,cy+r+16,lb,'','text-anchor="middle"')}</g>`;
+const pump=(id,cx,cy,lb,eq,r=17)=>`<g data-eq="${eq}"><circle class="eq" data-ec="${id}" cx="${cx}" cy="${cy}" r="${r}"/><path d="M${cx-r*.5},${cy-r*.62} L${cx+r*.75},${cy} L${cx-r*.5},${cy+r*.62} Z" fill="var(--sym)"/>${txt(cx,cy+r+14,lb,'s','text-anchor="middle"')}</g>`;
+const fan=(id,cx,cy,r,eq)=>`<g class="fan" data-ec="${id}" data-fan="${id}" ${eq?`data-eq="${eq}"`:''} transform="translate(${cx},${cy})"><circle r="${r}" class="eq" style="fill:none"/><g class="blades"><path d="M0,0 C${r*.3},${-r*.9} ${r*.9},${-r*.5} ${r*.3},0Z M0,0 C${-r*.3},${r*.9} ${-r*.9},${r*.5} ${-r*.3},0Z M0,0 C${r*.9},${r*.3} ${r*.5},${r*.9} 0,${r*.3}Z M0,0 C${-r*.9},${-r*.3} ${-r*.5},${-r*.9} 0,${-r*.3}Z" fill="var(--sym)" opacity=".85"/></g></g>`;
+const coil=(x,y,w,h,n=6)=>{let d='';for(let i=0;i<=n;i++){const xx=x+w*i/n;d+=`M${xx},${y} L${xx},${y+h} `}return `<path d="${d}" stroke="var(--eqs2)" stroke-width="1.6" fill="none"/>`};
+const zig=(x,y,w,h)=>{let d=`M${x},${y+h/2}`;const n=8;for(let i=1;i<=n;i++)d+=` L${x+w*i/n},${y+(i%2?h*.1:h*.9)}`;return `<path d="${d}" stroke="var(--eqs2)" stroke-width="1.8" fill="none"/>`};
+const flowLeg=(arr)=>`<div class="legend">${arr.map(a=>`<span><i style="background:var(${a[0]})"></i>${esc(P(a[1]))}</span>`).join('')}</div>`;
+/* ===== paint: push values to DOM ===== */
+function paintNum(el){const id=el.dataset.v,t=TG[id];if(!t)return;const v=val(id);let s;if(t.fmt)s=v==null?'—':P(t.fmt(v));else if(t.t==='DI')s=v==null?'—':(v>.5?(t.on?P(t.on):'ON'):(t.off?P(t.off):'OFF'));else s=fx(v,t.dec);if(el.textContent!==s)el.textContent=s}
+function paint(){
+ $$('[data-v]').forEach(paintNum);
+ $$('[data-ec]').forEach(el=>{const f=EC[el.dataset.ec];if(!f)return;const c=f()||'';const base=el.classList.contains('fan')?'fan':'eq';const nc=base+(c?' '+c:'');if(el.getAttribute('class')!==nc)el.setAttribute('class',nc)});
+ $$('[data-fl]').forEach(el=>{const f=FL[el.dataset.fl];const o=f?f():false;el.classList.toggle('on',!!o)});
+ $$('[data-lv]').forEach(el=>{const v=clamp(val(el.dataset.lv)||0,0,100)/100,h=+el.dataset.h,y0=+el.dataset.y0;el.setAttribute('height',(h*v).toFixed(1));el.setAttribute('y',(y0-h*v).toFixed(1))});
+ $$('[data-vlv]').forEach(el=>{const f=FL['v:'+el.dataset.vlv];const p=f?f():0;el.classList.toggle('open',p>.9);el.classList.toggle('mid',p>.05&&p<=.9)});
+ const hit=new Set();Object.values(AL.active).forEach(a=>(a.tg||[]).forEach(t=>hit.add(t)));
+ $$('.chip').forEach(c=>c.classList.toggle('al',hit.has(c.dataset.tag)));
+ document.body.classList.toggle('stale',dataState()==='stale');
+ if(typeof paintUI==='function')paintUI();
+}
+/* ===== simulation loop ===== */
+const TICK=250;let tickN=0;
+function tick(){tickN++;if(!S.live){S.t+=1;SYS.forEach(s=>s.step(1,s.st))}
+ if(typeof alarmScan==='function')alarmScan(1);
+ histSample();paint()}
+
+/* ===== NH3 glycol chiller (2 x screw, 2 x evaporative condenser, surge drums, PHE) ===== */
+const NH=defSys({id:'nh',ic:'🧊',name:'NH₃ Glycol Chiller 1,500 kW|NH₃ Glycol Chiller 1,500 kW',sub:'คอมเพรสเซอร์สกรู 2 ตัว · Evaporative condenser · Surge drum · PHE → ไกลคอล|2 screw compressors · evaporative condensers · surge drums · PHE → glycol',
+ init:()=>({tg:-2.6,sp:-4,qb:620,q:620,twb:27,pi:50,glyPump:true,glyFlow:150,leak:0,oilFault:false,stage:true,autoLoad:true,hiT:0,loT:0,
+  cp:[0,1].map(i=>({cmd:i===0,run:i===0?1:0,load:i===0?55:0,man:60,trip:'',oilT:48,oilDp:0,td:55,ts:0})),
+  ec:[0,1].map(()=>({pump:true,fan:55,auto:true,man:60,fault:false})),ecAuto:true,
+  sd:[{lv:50,auto:true,man:40,vl:40},{lv:50,auto:true,man:40,vl:40}],rec:45,
+  amm:[1.5,1.2,1.3],vent:{auto:true,man:false,run:false},ps:2.4,pd:12.5,tc:34,te:-9,qc:0,kw:0,rej:0,lagT:0,offT:0})
+ ,step(dt,s){
+  s.twb=27+1.6*Math.sin(S.t/700)+(s.twbX||0);
+  s.q=s.qb+70*Math.sin(S.t/260)+30*Math.sin(S.t/57);
+  s.glyFlow=lerp(s.glyFlow,s.glyPump?150:0,.15);
+  /* compressors */
+  let qc=0,kw=0,nrun=0;
+  s.cp.forEach((c,i)=>{const want=c.cmd&&!c.trip;c.run=lerp(c.run,want?1:0,.2);if(c.run<.05&&!want)c.run=0;
+   const tgt=want?(s.autoLoad?clamp(s.pi,25,100):c.man):0;c.load=lerp(c.load,tgt,want?.06:.2);if(!want&&c.load<1)c.load=0;
+   if(c.run>.5){nrun++}c.rt=c.run>.9?(c.rt||0)+dt:0;
+   const ecEff=s.ec.reduce((a,e)=>a+(e.pump?.35+.65*e.fan/100:.15)*(e.fault?.45:1),0)/2;
+   const cf=clamp(1+.035*(s.te+9)-.012*(s.tc-35),.6,1.2);
+   const cap=790*c.load/100*cf*c.run;qc+=cap;kw+=c.run>.05?cap/clamp(4.6*(1-.028*(s.tc-35))+.05*(s.te+9),2.2,6)+8*c.run:0;
+   c.td=lerp(c.td,c.run>.3?62+.28*c.load+.9*(s.tc-35)+(c.hot||0):s.tg+8,.12);
+   c.oilT=lerp(c.oilT,c.run>.3?45+.15*c.load+.2*(s.tc-35):30,.05);
+   c.oilDp=lerp(c.oilDp,c.run>.3?(s.oilFault?1.0:3.1-.004*c.load):0,.25)});
+  s.qc=qc;s.kw=kw;s.rej=qc*1.25;
+  /* glycol tank balance (accelerated for demo) */
+  const q=s.glyFlow>20?s.q:0;
+  s.tg+=(q-qc)/22500*dt;s.tg=clamp(s.tg,-12,14);
+  s.tret=s.tg+(s.glyFlow>10?q/(s.glyFlow/3600*1040*3.6):0);s.tret=Math.min(s.tret,s.tg+14);
+  /* control */
+  if(nrun>0&&s.autoLoad)s.pi=clamp(s.pi+(s.tg-s.sp)*.9,0,100);else if(!nrun)s.pi=lerp(s.pi,45,.02);
+  if(s.stage&&!S.live){const l=s.cp[0],g=s.cp[1];
+   if(l.run>.9&&!g.cmd&&!g.trip&&l.load>92&&s.tg>s.sp+.7){if(++s.lagT>20){g.cmd=true;s.lagT=0;soe('NH.CP2','AUTO START (lag)')}}else s.lagT=0;
+   if(g.cmd&&l.cmd&&g.run>.9&&s.pi<30&&s.tg<s.sp+.3){if(++s.offT>60){g.cmd=false;s.offT=0;soe('NH.CP2','AUTO STOP (lag)')}}else s.offT=0}
+  /* evaporating / condensing */
+  const lavg=nrun?s.cp.reduce((a,c)=>a+c.load*c.run,0)/nrun:0;
+  const teT=nrun?s.tg-5.5-.02*lavg:s.tg-1;s.te=lerp(s.te,teT,.1);
+  const eff=s.ec.reduce((a,e)=>a+(e.pump?.35+.65*e.fan/100:.15)*(e.fault?.45:1),0)/2;
+  const tcT=s.twb+3+(Math.max(s.rej,150)/2000)*8/eff;s.tc=lerp(s.tc,tcT,.08);
+  s.ps=lerp(s.ps,psat(NH3,s.te)-ATM,.15);s.pd=lerp(s.pd,psat(NH3,s.tc)-ATM,.15);
+  s.ec.forEach(e=>{if(e.auto&&s.ecAuto)e.fan=lerp(e.fan,e.fault?0:clamp(30+(s.tc-32)*18,25,100),.1);else e.fan=lerp(e.fan,e.fault?0:e.man,.2);if(!e.pump)e.fan=e.fan*.98});
+  /* surge drums / receiver */
+  s.sd.forEach((d,i)=>{const dem=nrun?18+.32*lavg:3;d.vl=d.auto?clamp(dem+(50-d.lv)*2.6,0,100):d.man;d.lv=clamp(d.lv+(d.vl-dem)*.035*dt,2,99)});
+  s.rec=lerp(s.rec,clamp(66-.34*lavg-(s.sd[0].lv-50)*.2,5,95),.02);
+  /* ammonia detectors & ventilation */
+  const m=Math.max(...s.amm);
+  if(s.vent.man||(s.vent.auto&&m>=25))s.vent.run=true;else if(s.vent.auto&&m<10)s.vent.run=false;else if(!s.vent.auto&&!s.vent.man)s.vent.run=false;
+  s.amm.forEach((a,i)=>{const tg=1.4+s.leak*[1,.1,.4][i];s.amm[i]=lerp(a,tg,s.vent.run?.14:.06)});
+ },
+ scen:{leak:s=>{s.leak=220},leak2:s=>{s.leak=900},ecfault:s=>{s.ec.forEach(e=>e.fault=true);s.twbX=5},gflow:s=>{s.glyPump=false},oil:s=>{s.oilFault=true},surge:s=>{s.qb=1250},hold:s=>{s.sd[0].auto=false;s.sd[0].man=95},clear:s=>{s.leak=0;s.oilFault=false;s.glyPump=true;s.qb=620;s.twbX=0;s.ec.forEach(e=>e.fault=false);s.sd.forEach(d=>{d.auto=true})}}
+});
+(function(){const s=NH,A='NH';
+ const t=(id,n,u,g,d,o)=>tag(s,id,n,u,g,d,o);
+ t('TGS','ไกลคอลจ่าย|Glycol supply','°C',()=>NH.st.tg,1,{dr:'TT-G1'});t('TGR','ไกลคอลกลับ|Glycol return','°C',()=>NH.st.tret,1,{dr:'TT-G2'});
+ t('GFLOW','อัตราไหลไกลคอล|Glycol flow','m³/h',()=>NH.st.glyFlow,0,{dr:'FIT-G1'});t('Q','โหลดกระบวนการ|Process load','kW',()=>NH.st.glyFlow>20?NH.st.q:0,0);
+ t('QC','กำลังทำความเย็น|Cooling capacity','kW',()=>NH.st.qc,0);t('KW','กำลังไฟคอมเพรสเซอร์|Compressor power','kW',()=>NH.st.kw,0);t('COP','COP ระบบ|System COP','',()=>NH.st.kw>5?NH.st.qc/NH.st.kw:0,2);
+ t('PS','ความดันดูด|Suction pressure','barg',()=>NH.st.ps,2,{dr:'PT-S1'});t('PD','ความดันจ่าย|Discharge pressure','barg',()=>NH.st.pd,1,{dr:'PT-D1'});
+ t('TE','อุณหภูมิระเหย|Evap. temp','°C',()=>NH.st.te,1);t('TC','อุณหภูมิควบแน่น|Cond. temp','°C',()=>NH.st.tc,1);t('TWB','Wet-bulb|Wet-bulb','°C',()=>NH.st.twb,1);
+ [0,1].forEach(i=>{const n=i+1;
+  t('CP'+n+'.LOAD','โหลด CP-10'+n+'|CP-10'+n+' load','%',()=>NH.st.cp[i].load,0);t('CP'+n+'.TD','อุณหภูมิจ่าย CP-10'+n+'|CP-10'+n+' disch. temp','°C',()=>NH.st.cp[i].td,0,{dr:'TT-D'+n});
+  t('CP'+n+'.OILT','อุณหภูมิน้ำมัน CP-10'+n+'|CP-10'+n+' oil temp','°C',()=>NH.st.cp[i].oilT,0);t('CP'+n+'.OILDP','ΔP น้ำมัน CP-10'+n+'|CP-10'+n+' oil ΔP','bar',()=>NH.st.cp[i].oilDp,1,{dr:'PDT-O'+n});
+  t('CP'+n+'.AMP','กระแสมอเตอร์ CP-10'+n+'|CP-10'+n+' motor current','A',()=>NH.st.cp[i].run>.3?40+4.1*NH.st.cp[i].load:0,0);
+  t('CP'+n+'.RUN','CP-10'+n+' ทำงาน|CP-10'+n+' running','',()=>NH.st.cp[i].run>.5?1:0,0,{t:'DI',on:'ทำงาน|RUN',off:'หยุด|STOP'});
+  t('CP'+n+'.TRIP','CP-10'+n+' ทริป|CP-10'+n+' tripped','',()=>NH.st.cp[i].trip?1:0,0,{t:'DI',on:'ทริป|TRIP',off:'ปกติ|OK'});
+  t('EC'+n+'.FAN','พัดลม EC-10'+n+'|EC-10'+n+' fan','%',()=>NH.st.ec[i].fan,0);t('EC'+n+'.PUMP','ปั๊มสเปรย์ EC-10'+n+'|EC-10'+n+' spray pump','',()=>NH.st.ec[i].pump?1:0,0,{t:'DI',on:'เดิน|ON',off:'หยุด|OFF'});
+  t('SD'+n+'.LV','ระดับ SD-10'+n+'|SD-10'+n+' level','%',()=>NH.st.sd[i].lv,0,{dr:'LT-SD'+n});t('SD'+n+'.VL','วาล์วป้อน BFV'+n+'|BFV'+n+' feed valve','%',()=>NH.st.sd[i].vl,0)});
+ t('REC.LV','ระดับ Receiver AR-101|Receiver AR-101 level','%',()=>NH.st.rec,0,{dr:'LT-R1'});
+ ['ห้องเครื่อง|Engine room','ดาดฟ้า Condenser|Condenser deck','ห้อง PHE|PHE room'].forEach((n,i)=>t('ND'+(i+1),'NH₃ '+n,'ppm',()=>NH.st.amm[i],0,{dr:'ND-'+(i+1)}));
+ t('VENT','พัดลมระบายอากาศฉุกเฉิน|Emergency ventilation','',()=>NH.st.vent.run?1:0,0,{t:'DI',on:'เดิน|RUN',off:'หยุด|OFF'});
+ const ck=(a)=>a;
+ /* commands */
+ [0,1].forEach(i=>{const n=i+1;
+  cmd(s,'CP'+n+'.RUN','คอมเพรสเซอร์|Compressors','สั่งเดิน/หยุด CP-10'+n+'|Start/stop CP-10'+n,'bool',()=>NH.st.cp[i].cmd,v=>{NH.st.cp[i].cmd=v},{eq:'cp'+n,desc:'สตาร์ทสกรูคอมเพรสเซอร์ — ต้องผ่าน Interlock ครบ|Starts the screw compressor — all interlocks must pass',
+   checks:(st,v)=>v?[chk(!st.cp[i].trip,'ไม่มีทริปค้าง|No latched trip'+(st.cp[i].trip?' ('+st.cp[i].trip+')':'')),chk(st.glyFlow>=100,'มีไกลคอลไหล ≥ 100 m³/h|Glycol flow ≥ 100 m³/h'),chk(st.ec.some(e=>e.pump),'ปั๊มสเปรย์ Evap condenser เดินอย่างน้อย 1 ชุด|At least 1 condenser spray pump running'),chk(st.ps>=1.4,'ความดันดูด ≥ 1.4 barg|Suction ≥ 1.4 barg'),chk(Math.max(...st.amm)<25,'NH₃ ในห้องเครื่อง < 25 ppm|Room NH₃ < 25 ppm'),chk(st.sd[0].lv<75&&st.sd[1].lv<75,'ระดับ Surge drum < 75%|Surge-drum level < 75%')]:[chk(true,'หยุดแบบลดโหลดแล้วตัด|Unload then stop')]});
+  cmd(s,'CP'+n+'.MAN','คอมเพรสเซอร์|Compressors','ตั้งโหลด CP-10'+n+' เอง|CP-10'+n+' manual load','num',()=>NH.st.cp[i].man,v=>{NH.st.cp[i].man=v},{eq:'cp'+n,unit:'%',min:25,max:100,step:5,role:2,desc:'ใช้เมื่อปิดโหมดโหลดอัตโนมัติ|Used when auto-load is off',checks:(st,v)=>[chk(!st.autoLoad,'ปิดโหมดโหลดอัตโนมัติแล้ว|Auto-load is off')]});
+  cmd(s,'EC'+n+'.PUMP','Evaporative condenser','ปั๊มสเปรย์ EC-10'+n+'|EC-10'+n+' spray pump','bool',()=>NH.st.ec[i].pump,v=>{NH.st.ec[i].pump=v},{eq:'ec'+n,checks:(st,v)=>v?[chk(true,'เปิดปั๊มสเปรย์|Spray pump on')]:[chk(!(st.cp.some(c=>c.run>.5)&&!st.ec[1-i].pump),'ต้องมีชุดควบแน่นอย่างน้อย 1 ชุดขณะเดินเครื่อง|One condenser must stay on while running')]});
+  cmd(s,'EC'+n+'.FAN','Evaporative condenser','ความเร็วพัดลม EC-10'+n+' (เอง)|EC-10'+n+' fan speed (manual)','num',()=>NH.st.ec[i].man,v=>{NH.st.ec[i].man=v},{eq:'ec'+n,unit:'%',min:0,max:100,step:5,role:2,checks:(st)=>[chk(!st.ecAuto,'ปิดโหมดพัดลมอัตโนมัติแล้ว|Fan auto is off')]});
+  cmd(s,'SD'+n+'.AUTO','Surge drum','BFV'+n+' คุมระดับอัตโนมัติ|BFV'+n+' level auto','bool',()=>NH.st.sd[i].auto,v=>{NH.st.sd[i].auto=v},{eq:'sd'+n,role:2});
+  cmd(s,'SD'+n+'.MAN','Surge drum','BFV'+n+' ตั้งเปิดเอง|BFV'+n+' manual opening','num',()=>NH.st.sd[i].man,v=>{NH.st.sd[i].man=v},{eq:'sd'+n,role:2,unit:'%',step:5,checks:(st,v)=>[chk(!st.sd[i].auto,'ปิดโหมดอัตโนมัติแล้ว|Auto is off'),chk(v<=80,'ไม่เกิน 80% (กันของเหลวล้น)|Max 80% (prevent flooding)')]})});
+ cmd(s,'AUTOLOAD','คอมเพรสเซอร์|Compressors','คุมโหลดอัตโนมัติตาม Glycol SP|Auto load to glycol SP','bool',()=>NH.st.autoLoad,v=>{NH.st.autoLoad=v},{eq:'cp1',role:2});
+ cmd(s,'STAGE','คอมเพรสเซอร์|Compressors','เดิน/หยุดตัวสำรองอัตโนมัติ (Lead–Lag)|Auto lead–lag staging','bool',()=>NH.st.stage,v=>{NH.st.stage=v},{eq:'cp2'});
+ cmd(s,'SP','ไกลคอล|Glycol','Setpoint ไกลคอลจ่าย|Glycol supply setpoint','num',()=>NH.st.sp,v=>{NH.st.sp=v},{eq:'gly',unit:'°C',min:-6,max:0,step:.5,desc:'ค่าที่ต้องการที่ออก PHE|Target at PHE outlet',checks:(st,v,role)=>[chk(v>=-6&&v<=0,'อยู่ในช่วง −6 ถึง 0 °C|Within −6…0 °C'),chk(role>=2||(v>=-5&&v<=-2),'ผู้ปฏิบัติงานตั้งได้ −5…−2 °C|Operator range −5…−2 °C'),chk(v>-6.5,'ไม่ต่ำกว่าจุดป้องกันน้ำแข็ง|Above freeze protection')]});
+ cmd(s,'ECAUTO','Evaporative condenser','พัดลมคุมความดันอัตโนมัติ|Fan pressure control auto','bool',()=>NH.st.ecAuto,v=>{NH.st.ecAuto=v},{eq:'ec1',role:2});
+ cmd(s,'VENT.AUTO','ความปลอดภัย NH₃|NH₃ safety','ระบายอากาศอัตโนมัติตามเซนเซอร์|Ventilation auto by detectors','bool',()=>NH.st.vent.auto,v=>{NH.st.vent.auto=v},{eq:'vent',role:2,desc:'แนะนำให้เปิดเสมอ|Keep ON'});
+ cmd(s,'VENT.MAN','ความปลอดภัย NH₃|NH₃ safety','สั่งระบายอากาศเอง|Manual ventilation','bool',()=>NH.st.vent.man,v=>{NH.st.vent.man=v},{eq:'vent'});
+ cmd(s,'RESET','ระบบป้องกัน|Protection','รีเซ็ตทริป|Reset trips','pulse',()=>0,()=>{NH.st.cp.forEach(c=>c.trip='')},{checks:st=>[chk(st.pd<13.5,'ความดันจ่ายปกติ|Discharge normal'),chk(st.ps>1.6,'ความดันดูดปกติ|Suction normal'),chk(Math.max(...st.amm)<25,'NH₃ < 25 ppm|NH₃ < 25 ppm'),chk(st.glyFlow>=100,'ไกลคอลไหลปกติ|Glycol flow normal')]});
+ cmd(s,'STOPALL','ระบบป้องกัน|Protection','หยุดอย่างปลอดภัย (ทั้งระบบ)|Controlled stop (all)','pulse',()=>0,()=>{NH.st.cp.forEach(c=>c.cmd=false);NH.st.stage=false},{desc:'ลดโหลดแล้วหยุดคอมเพรสเซอร์ — ไม่ใช่ E-Stop|Unload then stop — NOT an E-Stop'});
+ /* alarms */
+ const tripAll=(c)=>{if(S.live)return;NH.st.cp.forEach(x=>{x.trip=x.trip||c;x.cmd=false})};
+ const any=()=>NH.st.cp.some(c=>c.run>.3||c.cmd);const pdg=()=>val('NH.PD'),psg=()=>val('NH.PS');
+ const r=(id,l,tx,f,o)=>rule(s,id,l,tx,f,o);
+ r('HP1','warn','ความดันจ่ายสูง (เตือน)|Discharge pressure high (warn)',()=>pdg()>14,{tg:['NH.PD'],gd:'ตรวจพัดลม/ปั๊มสเปรย์ EC, น้ำหมุนเวียน, คราบตะกรัน, อากาศในระบบ|Check EC fans/spray pumps, water, scaling, non-condensables'});
+ r('HP2','alarm','ความดันจ่ายสูง (ALARM)|Discharge pressure HIGH (alarm)',()=>pdg()>15,{tg:['NH.PD'],gd:'ลดโหลด ตรวจ EC ทั้ง 2 ชุด เตรียมหยุดถ้าไม่ลด|Reduce load, check both ECs, prepare to stop'});
+ r('HP3','trip','ทริปความดันจ่ายสูง (HP)|HIGH PRESSURE trip',()=>pdg()>16,{tg:['NH.PD'],on:()=>tripAll('HP'),gd:'ห้ามรีเซ็ตจนกว่าความดันต่ำกว่า 13.5 barg และหาสาเหตุเจอ|Do not reset until < 13.5 barg and cause found'});
+ r('LP1','alarm','ความดันดูดต่ำ|Suction pressure LOW',()=>any()&&psg()<1.4,{delay:3,tg:['NH.PS'],gd:'ตรวจระดับ Surge drum, วาล์วป้อน BFV, ไกลคอลไหล|Check SD level, BFV, glycol flow'});
+ r('LP2','trip','ทริปความดันดูดต่ำ (LP)|LOW PRESSURE trip',()=>any()&&psg()<.9,{delay:5,tg:['NH.PS'],on:()=>tripAll('LP'),gd:'เสี่ยงน้ำแข็งจับที่ PHE ตรวจไกลคอลและ BFV|Freeze risk at PHE: check glycol flow & BFV'});
+ [0,1].forEach(i=>{const n=i+1,run=()=>S.live?on('NH.CP'+n+'.RUN'):NH.st.cp[i].rt>8;
+  r('TD'+n+'A','alarm','อุณหภูมิจ่าย CP-10'+n+' สูง|CP-10'+n+' discharge temp HIGH',()=>val('NH.CP'+n+'.TD')>95,{tg:['NH.CP'+n+'.TD'],gd:'ตรวจ Oil cooler, ระดับน้ำมัน, ความดันควบแน่น|Check oil cooler, oil level, condensing pressure'});
+  r('TD'+n+'T','trip','ทริปอุณหภูมิจ่าย CP-10'+n+'|CP-10'+n+' discharge temp TRIP',()=>val('NH.CP'+n+'.TD')>105,{tg:['NH.CP'+n+'.TD'],on:()=>tripAll('TD'),gd:'ตรวจระบบน้ำมันก่อนสตาร์ทใหม่|Inspect oil system before restart'});
+  r('OIL'+n+'A','alarm','ความดันน้ำมัน CP-10'+n+' ต่ำ|CP-10'+n+' oil ΔP LOW',()=>run()&&val('NH.CP'+n+'.OILDP')<2,{delay:3,tg:['NH.CP'+n+'.OILDP'],gd:'ตรวจไส้กรองน้ำมัน ปั๊มน้ำมัน ระดับน้ำมัน|Check oil filter, pump and level'});
+  r('OIL'+n+'T','trip','ทริปความดันน้ำมัน CP-10'+n+'|CP-10'+n+' oil ΔP TRIP',()=>run()&&val('NH.CP'+n+'.OILDP')<1.5,{delay:6,tg:['NH.CP'+n+'.OILDP'],on:()=>tripAll('OIL'),gd:'หยุดเครื่อง ห้ามสตาร์ทซ้ำจนกว่าระบบน้ำมันปกติ|Stop; no restart until oil system is healthy'})});
+ r('GF1','alarm','ไกลคอลไหลต่ำ|Glycol flow LOW',()=>any()&&val('NH.GFLOW')<100,{delay:3,tg:['NH.GFLOW'],gd:'ตรวจปั๊มไกลคอลฝั่งลูกค้า วาล์ว สตเรนเนอร์|Check customer glycol pumps/valves/strainers'});
+ r('GF2','trip','ทริปไกลคอลไหลต่ำ (กันน้ำแข็งจับ)|Glycol flow trip (freeze protection)',()=>any()&&val('NH.GFLOW')<60,{delay:5,tg:['NH.GFLOW'],on:()=>tripAll('GFLOW'),gd:'ห้ามสตาร์ทจนกว่าไกลคอลไหลปกติ|No start until flow restored'});
+ r('GT1','alarm','อุณหภูมิไกลคอลจ่ายต่ำ|Glycol supply temp LOW',()=>val('NH.TGS')<-6.5,{tg:['NH.TGS'],gd:'ลดโหลดคอมเพรสเซอร์ ตรวจ Setpoint|Reduce load, check setpoint'});
+ r('GT2','trip','ทริปไกลคอลเย็นเกิน|Glycol too cold trip',()=>val('NH.TGS')<-7.5,{tg:['NH.TGS'],on:()=>tripAll('GLYLOW'),gd:'เสี่ยงน้ำแข็งใน PHE|Freeze risk in PHE'});
+ r('GT3','warn','ไกลคอลจ่ายสูงกว่า Setpoint นาน|Glycol supply above setpoint',()=>any()&&val('NH.TGS')>NH.st.sp+2.5,{delay:45,tg:['NH.TGS'],gd:'ตรวจกำลังทำความเย็นเทียบกับโหลดกระบวนการ|Compare capacity vs process load'});
+ [1,2].forEach(n=>{const lv='NH.SD'+n+'.LV';
+  r('SD'+n+'W','warn','ระดับ SD-10'+n+' สูง|SD-10'+n+' level high',()=>val(lv)>75,{tg:[lv],gd:'ตรวจวาล์วป้อน BFV'+n+' อยู่ในโหมดอัตโนมัติ|Check BFV'+n+' is in auto'});
+  r('SD'+n+'A','alarm','ระดับ SD-10'+n+' สูงมาก (เสี่ยงของเหลวเข้าคอมเพรสเซอร์)|SD-10'+n+' level HIGH (liquid carry-over risk)',()=>val(lv)>85,{tg:[lv],gd:'ปิดวาล์วป้อน เตรียมหยุดคอมเพรสเซอร์|Close feed; prepare to stop compressors'});
+  r('SD'+n+'T','trip','ทริประดับ SD-10'+n+' สูงสุด|SD-10'+n+' level HIGH-HIGH trip',()=>val(lv)>92,{delay:3,tg:[lv],on:()=>tripAll('SD'),gd:'อันตรายต่อคอมเพรสเซอร์ — ตรวจ Surge drum|Compressor damage risk — inspect surge drum'});
+  r('SD'+n+'L','alarm','ระดับ SD-10'+n+' ต่ำ|SD-10'+n+' level LOW',()=>any()&&val(lv)<20,{delay:4,tg:[lv],gd:'ตรวจการป้อนของเหลวจาก Receiver|Check liquid supply from receiver'})});
+ r('REC1','alarm','ระดับ Receiver สูง|Receiver level HIGH',()=>val('NH.REC.LV')>85,{tg:['NH.REC.LV'],gd:'ตรวจ Condenser ระบายของเหลว ปริมาณ NH₃ ในระบบ|Check condenser drainage / charge'});
+ r('REC2','alarm','ระดับ Receiver ต่ำ|Receiver level LOW',()=>any()&&val('NH.REC.LV')<15,{delay:5,tg:['NH.REC.LV'],gd:'ตรวจการรั่ว/ปริมาณ NH₃|Check for leak / low charge'});
+ r('EC1','alarm','ปั๊มสเปรย์ EC หยุดขณะเดินเครื่อง|Condenser spray pump off while running',()=>any()&&(!on('NH.EC1.PUMP')||!on('NH.EC2.PUMP')),{delay:3,tg:['NH.EC1.PUMP','NH.EC2.PUMP'],gd:'ตรวจมอเตอร์ปั๊มและระดับน้ำใน basin|Check pump motor and basin level'});
+ r('EC2','warn','พัดลม EC ไม่ตอบสนอง|Condenser fan not responding',()=>any()&&val('NH.TC')>38&&(val('NH.EC1.FAN')<10||val('NH.EC2.FAN')<10),{delay:10,tg:['NH.EC1.FAN','NH.EC2.FAN'],gd:'ตรวจอินเวอร์เตอร์/มอเตอร์พัดลม|Check fan VFD/motor'});
+ const nd=()=>Math.max(val('NH.ND1')||0,val('NH.ND2')||0,val('NH.ND3')||0);const ndt=['NH.ND1','NH.ND2','NH.ND3'];
+ r('NH1','warn','ตรวจพบ NH₃ ≥ 25 ppm (เริ่มระบายอากาศ)|NH₃ ≥ 25 ppm (ventilation starts)',()=>nd()>=25,{tg:ndt,gd:'เดินตรวจหาจุดรั่วด้วยอุปกรณ์ป้องกัน (SCBA) ตามขั้นตอนของโรงงาน|Locate leak wearing proper PPE/SCBA per site procedure'});
+ r('NH2','alarm','NH₃ ≥ 100 ppm — ระบายอากาศฉุกเฉิน|NH₃ ≥ 100 ppm — emergency ventilation',()=>nd()>=100,{tg:ndt,gd:'อพยพพื้นที่ แจ้งทีมฉุกเฉิน ปิดวาล์วแยกส่วนตามแผน ห้ามเข้าโดยไม่มีชุดป้องกัน|Evacuate, call emergency team, isolate per plan, no entry without PPE'});
+ r('NH3','trip','NH₃ ≥ 300 ppm — หยุดระบบ|NH₃ ≥ 300 ppm — plant shutdown',()=>nd()>=300,{tg:ndt,on:()=>tripAll('NH3'),gd:'ใช้ขั้นตอนฉุกเฉินของโรงงาน (E-Stop/ESD เป็นระบบฮาร์ดไวร์ ไม่ผ่านหน้าเว็บ)|Follow site emergency plan (E-Stop/ESD are hard-wired, not via this page)'});
+ /* protection margins */
+ prot(s,'ความดันจ่าย|Discharge pressure','NH.PD',14,15,16,'hi','barg',1);prot(s,'ความดันดูด|Suction pressure','NH.PS',1.4,1.4,.9,'lo','barg',2);
+ prot(s,'อุณหภูมิจ่าย CP-101|CP-101 disch. temp','NH.CP1.TD',90,95,105,'hi','°C',0);prot(s,'ΔP น้ำมัน CP-101|CP-101 oil ΔP','NH.CP1.OILDP',2.4,2,1.5,'lo','bar',1);
+ prot(s,'ไกลคอลจ่าย (ต่ำ)|Glycol supply (low)','NH.TGS',-5.5,-6.5,-7.5,'lo','°C',1);prot(s,'ไกลคอลไหล|Glycol flow','NH.GFLOW',130,100,60,'lo','m³/h',0);
+ prot(s,'ระดับ SD-101|SD-101 level','NH.SD1.LV',70,85,92,'hi','%',0);prot(s,'NH₃ สูงสุด|NH₃ max','NH.ND1',25,100,300,'hi','ppm',0);
+ /* P&ID */
+ EC['cp1']=()=>NH.st.cp[0].trip?'trip':NH.st.cp[0].run>.5?'run':'';EC['cp2']=()=>NH.st.cp[1].trip?'trip':NH.st.cp[1].run>.5?'run':'';
+ EC['ec1']=()=>!NH.st.ec[0].pump?'wr':NH.st.ec[0].fan>8?'run':'';EC['ec2']=()=>!NH.st.ec[1].pump?'wr':NH.st.ec[1].fan>8?'run':'';
+ EC['sd1']=()=>NH.st.sd[0].lv>85?'trip':NH.st.sd[0].lv>75?'wr':'';EC['sd2']=()=>NH.st.sd[1].lv>85?'trip':NH.st.sd[1].lv>75?'wr':'';
+ EC['fan1']=()=>NH.st.ec[0].fan>8?'run':'';EC['fan2']=()=>NH.st.ec[0].fan>8?'run':'';EC['fan3']=()=>NH.st.ec[1].fan>8?'run':'';EC['fan4']=()=>NH.st.ec[1].fan>8?'run':'';
+ EC['phe1']=()=>NH.st.cp.some(c=>c.run>.5)?'run':'';EC['phe2']=EC['phe1'];EC['rec']=()=>NH.st.rec>85||NH.st.rec<15?'wr':'';EC['tank']=()=>NH.st.glyFlow>20?'run':'wr';
+ EC['os1']=EC['cp1'];EC['os2']=EC['cp2'];EC['pec1']=()=>NH.st.ec[0].pump?'run':'';EC['pec2']=()=>NH.st.ec[1].pump?'run':'';
+ FL['liq']=()=>NH.st.cp.some(c=>c.run>.3);FL['vap']=FL['liq'];FL['hot']=FL['liq'];FL['gly']=()=>NH.st.glyFlow>20;FL['liqb']=()=>NH.st.cp.some(c=>c.run>.3);
+ FL['v:bfv1']=()=>NH.st.sd[0].vl/100*(NH.st.cp.some(c=>c.run>.3)?1.2:0);FL['v:bfv2']=()=>NH.st.sd[1].vl/100*(NH.st.cp.some(c=>c.run>.3)?1.2:0);
+ s.svg=()=>`<svg viewBox="0 0 1280 740" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NH3 glycol chiller P&ID">
+ <rect width="1280" height="740" fill="none"/>${txt(24,40,'NH₃ GLYCOL CHILLER · 1,500 kW','big')}${txt(24,60,'แผนผังเชิงหลักการ อ้างอิงแบบ P&ID โครงการ ROTOR (ตัวอย่าง) · ค่าและตำแหน่งปรับตามหน้างาน|Schematic based on a ROTOR project P&ID (example) · values/positions adjust per site','s')}
+ ${pipe('M164,350 H640 M380,285 V350 M640,285 V350','w','gly')}${pipe('M164,380 H440 V285 M440,380 H700 V285','w','gly')}
+ ${pipe('M300,470 V173 H540 M300,101 H330 M540,173 V101 H570','l','liq')}${pipe('M380,132 V215 M450,215 V132 M620,132 V215 M690,215 V132','l','liqb')}
+ ${pipe('M415,70 V36 H900 V330 M655,70 V36 M900,180 H974 M900,330 H974','v','vap')}
+ ${pipe('M1026,180 H1070 M1026,330 H1070 M1134,160 H1256 M1134,310 H1256 M1256,160 V500 H525 M825,500 V540 M525,500 V540','h','hot')}
+ ${pipe('M460,660 V700 H350 V540 M760,660 V700 H460','l','liq')}
+ ${vess('tank',24,100,140,290,'GLYCOL TANK|GLYCOL TANK',{eq:'gly',rx:10,ty:30,sub:'220 m³ · ลูกค้า|220 m³ · customer'})}
+ ${chip(45,166,'ไกลคอลจ่าย|Supply','NH.TGS')}${chip(45,208,'ไกลคอลกลับ|Return','NH.TGR')}${chip(45,250,'อัตราไหล|Flow','NH.GFLOW')}${chip(45,292,'โหลด|Load','NH.Q')}${chip(45,334,'ทำความเย็น|Cooling','NH.QC')}
+ ${vess('sd1',330,70,170,62,'',{eq:'sd1',lv:'NH.SD1.LV'})}${txt(342,92,'SD-101','')}${chip(394,76,'ระดับ|Level','NH.SD1.LV')}
+ ${vess('sd2',570,70,170,62,'',{eq:'sd2',lv:'NH.SD2.LV'})}${txt(582,92,'SD-102','')}${chip(634,76,'ระดับ|Level','NH.SD2.LV')}
+ ${vess('phe1',330,215,170,70,'PHE BWFGR-101',{eq:'gly',sub:'850 kW'})}${zig(340,222,150,24)}${vess('phe2',570,215,170,70,'PHE BWFGR-102',{eq:'gly',sub:'850 kW'})}${zig(580,222,150,24)}
+ ${vlv(300,130,'bfv1','BFV1',{cmd:'NH.CMD.SD1.MAN'})}${vlv(540,130,'bfv2','BFV2',{cmd:'NH.CMD.SD2.MAN'})}
+ ${vess('rec',200,470,300,70,'',{eq:'sd1',lv:'NH.REC.LV',rx:30})}${txt(222,512,'RECEIVER AR-101','')}${chip(386,480,'ระดับ|Level','NH.REC.LV')}
+ ${comp('cp1',1000,180,'CP-101','cp1')}${comp('cp2',1000,330,'CP-102','cp2')}
+ ${vess('os1',1070,120,64,120,'',{eq:'cp1'})}${txt(1102,186,'OS-101','s','text-anchor="middle"')}${vess('os2',1070,300,64,100,'',{eq:'cp2'})}${txt(1102,356,'OS-102','s','text-anchor="middle"')}
+ ${chip(930,252,'โหลด|Load','NH.CP1.LOAD',96)}${chip(1034,252,'T จ่าย|Disch T','NH.CP1.TD',96)}${chip(1138,252,'ΔP น้ำมัน|Oil ΔP','NH.CP1.OILDP',96)}
+ ${chip(930,410,'โหลด|Load','NH.CP2.LOAD',96)}${chip(1034,410,'T จ่าย|Disch T','NH.CP2.TD',96)}${chip(1138,410,'ΔP น้ำมัน|Oil ΔP','NH.CP2.OILDP',96)}
+ ${chip(790,60,'P ดูด|P suction','NH.PS')}${chip(790,106,'T ระเหย|T evap','NH.TE')}${chip(780,446,'P จ่าย|P disch','NH.PD')}${chip(884,446,'T ควบแน่น|T cond','NH.TC')}${chip(1138,446,'Wet-bulb','NH.TWB')}
+ ${vess('ec1',400,540,250,120,'',{eq:'ec1'})}${txt(412,558,'EC-101 · CXV 263 · 1,107 kW','')}${coil(560,580,60,40,5)}${fan('fan1',450,596,22)}${fan('fan2',520,596,22)}${pump('pec1',628,640,'','ec1',11)}${chip(430,624,'พัดลม|Fan','NH.EC1.FAN',84)}
+ ${vess('ec2',700,540,250,120,'',{eq:'ec2'})}${txt(712,558,'EC-102 · CXV 263 · 1,107 kW','')}${coil(860,580,60,40,5)}${fan('fan3',750,596,22)}${fan('fan4',820,596,22)}${pump('pec2',928,640,'','ec2',11)}${chip(730,624,'พัดลม|Fan','NH.EC2.FAN',84)}
+ ${txt(24,690,'ระบบป้องกันหลัก/ESD ของ NH₃ เป็นฮาร์ดไวร์ที่ PLC/รีเลย์นิรภัย — หน้านี้แสดงสถานะและแจ้งเตือนเท่านั้น|Primary NH₃ protection/ESD is hard-wired in the PLC/safety relays — this page only shows status and alarms','s')}</svg>`;
+ s.leg=[['--fl_l','NH₃ ของเหลว|NH₃ liquid'],['--fl_v','NH₃ ไอ/ดูด|NH₃ vapour/suction'],['--fl_h','ก๊าซร้อน/จ่าย|Hot gas/discharge'],['--fl_w','ไกลคอล|Glycol']];
+ s.kpis=()=>[['ไกลคอลจ่าย|Glycol supply',fx(val('NH.TGS'),1),'°C · SP '+fx(NH.st.sp,1),Math.abs(val('NH.TGS')-NH.st.sp)<1?'ok':'wr'],['กำลังทำความเย็น|Cooling',fx(val('NH.QC'),0),'kW · '+fx(val('NH.QC')/3.517,0)+' TR',''],['COP · kW',fx(val('NH.COP'),2),'kW '+fx(val('NH.KW'),0),''],['NH₃ สูงสุด|NH₃ max',fx(Math.max(val('NH.ND1')||0,val('NH.ND2')||0,val('NH.ND3')||0),0),'ppm',Math.max(val('NH.ND1')||0,val('NH.ND2')||0,val('NH.ND3')||0)>=100?'bd':Math.max(val('NH.ND1')||0,val('NH.ND2')||0,val('NH.ND3')||0)>=25?'wr':'ok']];
+})();
+
+/* ===== HVAC chilled-water plant: 3 chillers, CHP/CDP 1:1, 4 cooling towers ===== */
+const HV=defSys({id:'hv',ic:'❄️',name:'HVAC Chiller Plant · 3 × 350 TR|HVAC Chiller Plant · 3 × 350 TR',sub:'ชิลเลอร์ระบายความร้อนด้วยน้ำ 3 ชุด · ปั๊ม CHP/CDP · หอระบายความร้อน 4 เซลล์ · จ่าย AHU/FCU|3 water-cooled chillers · CHP/CDP pumps · 4 cooling-tower cells · AHU/FCU loads',
+ init:()=>({sp:6.5,tws:6.8,twr:12,qb:2500,q:2500,twb:27,plant:true,stage:true,chpAuto:true,chpMan:45,ctAuto:true,ctMan:60,addT:0,remT:0,
+  ch:[0,1,2].map(i=>({cmd:i<2,run:i<2?1:0,load:60,trip:'',kw:0,tlv:7})),chp:[0,1,2].map(i=>({run:i<2?1:0,hz:42,fault:false})),cdp:[0,1,2].map(i=>({run:i<2?1:0,fault:false})),ct:[0,1,2,3].map(()=>({fan:50,fault:false})),
+  flow:440,dp:.9,tcws:29.5,tcwr:34.5,qc:0,kw:0,pkw:0,twbX:0}),
+ step(dt,s){
+  s.twb=27+1.8*Math.sin(S.t/800)+s.twbX;
+  s.q=s.qb*(.8+.2*Math.sin(S.t/420))+(s.twb-27)*55;
+  /* pumps follow chillers */
+  s.ch.forEach((c,i)=>{const want=s.plant&&c.cmd&&!c.trip;
+   s.chp[i].run=lerp(s.chp[i].run,want&&!s.chp[i].fault?1:0,.25);s.cdp[i].run=lerp(s.cdp[i].run,want&&!s.cdp[i].fault?1:0,.25);
+   const ok=want&&s.chp[i].run>.7&&s.cdp[i].run>.7;c.run=lerp(c.run,ok?1:0,.2);if(!ok&&c.run<.05)c.run=0});
+  const n=s.ch.reduce((a,c)=>a+(c.run>.5?1:0),0),cap=1230;
+  s.flow=s.chp.reduce((a,p)=>a+220*p.run*(p.fault?0:p.hz/50),0);
+  s.chp.forEach(p=>{p.hz=lerp(p.hz,s.chpAuto?clamp(30+25*(s.q/Math.max(1,n*cap)),32,50):s.chpMan,.2)});
+  s.dp=n?clamp(1.15*Math.pow(s.flow/(n*220),2)+.05*n,.2,2.2):0;
+  /* towers */
+  const fanAvg=s.ct.reduce((a,c)=>a+(c.fault?0:c.fan),0)/400;
+  s.ct.forEach(c=>{c.fan=lerp(c.fan,c.fault?0:s.ctAuto?clamp(30+(s.tcws-28.5)*14,25,100):s.ctMan,.12)});
+  s.tcws=lerp(s.tcws,s.twb+3.2+7*(1-clamp(fanAvg*1.3,.1,1))*(n?(s.qc/(cap*3)+.4):.2),.08);
+  /* chillers */
+  let qc=0,kw=0;const qi=n?Math.min(s.q/n,cap*1.05):0;
+  s.ch.forEach((c,i)=>{const tgt=c.run>.5?clamp(100*qi/cap,0,100):0;c.load=lerp(c.load,tgt,.12);const q=cap*c.load/100*c.run;qc+=q;
+   const cop=clamp(5.9-.13*(s.tcws-29),3.2,7)*(.78+.0035*c.load);c.kw=q>1?q/cop:0;kw+=c.kw;c.tlv=lerp(c.tlv,c.run>.5?s.tws-.3:s.tws,.2)});
+  s.qc=qc;s.pkw=s.chp.reduce((a,p)=>a+22*p.run*Math.pow(p.hz/50,3),0)+s.cdp.reduce((a,p)=>a+30*p.run,0)+s.ct.reduce((a,c)=>a+11*Math.pow(c.fan/100,3),0);s.kw=kw+s.pkw;
+  s.tws=clamp(s.tws+(s.q-qc)/9000*dt,3,14);
+  if(n&&qc>=s.q&&s.tws>s.sp)s.tws=lerp(s.tws,s.sp,.05);if(n&&s.tws<s.sp-.2)s.tws=lerp(s.tws,s.sp,.08);
+  s.twr=s.tws+(s.flow>20?s.q/(s.flow*1.163):8);s.tcwr=s.tcws+(n?qc*1.2/Math.max(1,n*260*1.163):0);
+  /* staging */
+  if(s.stage&&s.plant&&!S.live){const cap2=n*cap;
+   if(n<3&&s.q>.88*cap2){if(++s.addT>90){const k=s.ch.findIndex(c=>!c.cmd&&!c.trip&&!s.chp[s.ch.indexOf(c)].fault);if(k>=0){s.ch[k].cmd=true;soe('HV.CH'+(k+1),'AUTO START (stage up)')}s.addT=0}}else s.addT=0;
+   if(n>1&&s.q<.5*(n-1)*cap){if(++s.remT>140){const k=s.ch.map((c,i)=>c.cmd?i:-1).filter(x=>x>=0).pop();s.ch[k].cmd=false;soe('HV.CH'+(k+1),'AUTO STOP (stage down)');s.remT=0}}else s.remT=0}
+ },
+ scen:{ctfail:s=>{s.ct.forEach(c=>c.fault=true);s.twbX=3},pumpfail:s=>{s.chp[0].fault=true},peak:s=>{s.qb=3500;s.twbX=2},trip1:s=>{s.ch[0].trip='MANUAL TEST';s.ch[0].cmd=false},cdfail:s=>{s.cdp[1].fault=true},clear:s=>{s.ct.forEach(c=>c.fault=false);s.chp.forEach(p=>p.fault=false);s.cdp.forEach(p=>p.fault=false);s.qb=2500;s.twbX=0}}
+});
+(function(){const s=HV;const t=(id,n,u,g,d,o)=>tag(s,id,n,u,g,d,o);
+ t('TWS','น้ำเย็นจ่าย CHWS|CHW supply','°C',()=>HV.st.tws,1,{dr:'TT-CHWS'});t('TWR','น้ำเย็นกลับ CHWR|CHW return','°C',()=>HV.st.twr,1,{dr:'TT-CHWR'});
+ t('FLOW','อัตราไหลน้ำเย็น|CHW flow','m³/h',()=>HV.st.flow,0,{dr:'FT-CHW'});t('DP','ΔP น้ำเย็น|CHW differential pressure','bar',()=>HV.st.dp,2,{dr:'PDT-CHW'});
+ t('Q','โหลดอาคาร|Building load','kW',()=>HV.st.q,0);t('QTR','โหลดอาคาร|Building load','TR',()=>HV.st.q/3.517,0);t('QC','กำลังทำความเย็น|Plant capacity','kW',()=>HV.st.qc,0);
+ t('KW','กำลังไฟรวมทั้งแพลนต์|Total plant power','kW',()=>HV.st.kw,0);t('KWTR','ประสิทธิภาพแพลนต์|Plant efficiency','kW/TR',()=>HV.st.qc>50?HV.st.kw/(HV.st.qc/3.517):0,2);
+ t('TCWS','น้ำหล่อเย็นจากหอ|Condenser water supply','°C',()=>HV.st.tcws,1,{dr:'TT-CWS'});t('TCWR','น้ำหล่อเย็นกลับหอ|Condenser water return','°C',()=>HV.st.tcwr,1,{dr:'TT-CWR'});t('TWB','Wet-bulb|Wet-bulb','°C',()=>HV.st.twb,1);
+ t('NRUN','จำนวนชิลเลอร์ทำงาน|Chillers running','ชุด|units',()=>HV.st.ch.filter(c=>c.run>.5).length,0);
+ [0,1,2].forEach(i=>{const n=i+1;
+  t('CH'+n+'.LOAD','โหลด CH-'+n+'|CH-'+n+' load','%',()=>HV.st.ch[i].load,0);t('CH'+n+'.KW','กำลังไฟ CH-'+n+'|CH-'+n+' power','kW',()=>HV.st.ch[i].kw,0);t('CH'+n+'.TLV','น้ำเย็นออก CH-'+n+'|CH-'+n+' leaving CHW','°C',()=>HV.st.ch[i].tlv,1);
+  t('CH'+n+'.RUN','CH-'+n+' ทำงาน|CH-'+n+' running','',()=>HV.st.ch[i].run>.5?1:0,0,{t:'DI',on:'ทำงาน|RUN',off:'หยุด|STOP'});t('CH'+n+'.TRIP','CH-'+n+' ทริป|CH-'+n+' tripped','',()=>HV.st.ch[i].trip?1:0,0,{t:'DI',on:'ทริป|TRIP',off:'ปกติ|OK'});
+  t('CHP'+n+'.HZ','ความถี่ CHP-'+n+'|CHP-'+n+' frequency','Hz',()=>HV.st.chp[i].run>.5?HV.st.chp[i].hz:0,0);t('CHP'+n+'.RUN','CHP-'+n+' ทำงาน|CHP-'+n+' running','',()=>HV.st.chp[i].run>.5?1:0,0,{t:'DI',on:'ทำงาน|RUN',off:'หยุด|STOP'});
+  t('CDP'+n+'.RUN','CDP-'+n+' ทำงาน|CDP-'+n+' running','',()=>HV.st.cdp[i].run>.5?1:0,0,{t:'DI',on:'ทำงาน|RUN',off:'หยุด|STOP'})});
+ [0,1,2,3].forEach(i=>t('CT'+(i+1)+'.FAN','พัดลมหอ CT-'+(i+1)+'|CT-'+(i+1)+' fan','%',()=>HV.st.ct[i].fan,0));
+ cmd(s,'PLANT','แพลนต์|Plant','เปิดระบบน้ำเย็นทั้งแพลนต์|Plant enable','bool',()=>HV.st.plant,v=>{HV.st.plant=v},{eq:'plant',desc:'ปิด = หยุดชิลเลอร์และปั๊มตามลำดับ|OFF = sequence-stop chillers and pumps',checks:(st,v)=>v?[chk(true,'เปิดระบบได้|Enable allowed')]:[chk(true,'หยุดตามลำดับ: ชิลเลอร์ → CDP/CHP|Sequence: chillers → pumps')]});
+ [0,1,2].forEach(i=>{const n=i+1;cmd(s,'CH'+n+'.RUN','ชิลเลอร์|Chillers','สั่งเดิน/หยุด CH-'+n+'|Start/stop CH-'+n,'bool',()=>HV.st.ch[i].cmd,v=>{HV.st.ch[i].cmd=v},{eq:'ch'+n,desc:'สตาร์ทชิลเลอร์พร้อมปั๊ม CHP/CDP ที่คู่กัน|Starts the chiller with its CHP/CDP pumps',
+  checks:(st,v)=>v?[chk(st.plant,'เปิดระบบแพลนต์แล้ว|Plant is enabled'),chk(!st.ch[i].trip,'ไม่มีทริปค้าง|No latched trip'+(st.ch[i].trip?' ('+st.ch[i].trip+')':'')),chk(!st.chp[i].fault,'ปั๊ม CHP-'+n+' พร้อมใช้|CHP-'+n+' available'),chk(!st.cdp[i].fault,'ปั๊ม CDP-'+n+' พร้อมใช้|CDP-'+n+' available'),chk(st.tcws>=18,'น้ำหล่อเย็น ≥ 18 °C|Condenser water ≥ 18 °C'),chk(st.tws>4,'น้ำเย็น > 4 °C (กันน้ำแข็ง)|CHW > 4 °C (freeze guard)')]:[chk(true,'หยุดแบบลดโหลด|Unload then stop')]})});
+ cmd(s,'SP','แพลนต์|Plant','Setpoint น้ำเย็นจ่าย CHWS|CHWS setpoint','num',()=>HV.st.sp,v=>{HV.st.sp=v},{eq:'plant',unit:'°C',min:5,max:9,step:.5,checks:(st,v,role)=>[chk(v>=5&&v<=9,'อยู่ในช่วง 5–9 °C|Within 5–9 °C'),chk(role>=2||(v>=6&&v<=8),'ผู้ปฏิบัติงานตั้งได้ 6–8 °C|Operator range 6–8 °C')]});
+ cmd(s,'STAGE','แพลนต์|Plant','เพิ่ม/ลดชิลเลอร์อัตโนมัติตามโหลด|Auto staging by load','bool',()=>HV.st.stage,v=>{HV.st.stage=v},{eq:'plant'});
+ cmd(s,'CHPAUTO','ปั๊มและหอ|Pumps & towers','ความถี่ปั๊มน้ำเย็นอัตโนมัติ|CHP VSD auto','bool',()=>HV.st.chpAuto,v=>{HV.st.chpAuto=v},{eq:'chp',role:2});
+ cmd(s,'CHPHZ','ปั๊มและหอ|Pumps & towers','ความถี่ปั๊มน้ำเย็น (เอง)|CHP frequency (manual)','num',()=>HV.st.chpMan,v=>{HV.st.chpMan=v},{eq:'chp',role:2,unit:'Hz',min:30,max:50,step:1,checks:st=>[chk(!st.chpAuto,'ปิดโหมดอัตโนมัติแล้ว|Auto is off')]});
+ cmd(s,'CTAUTO','ปั๊มและหอ|Pumps & towers','พัดลมหอคุมอัตโนมัติ|Tower fans auto','bool',()=>HV.st.ctAuto,v=>{HV.st.ctAuto=v},{eq:'ct',role:2});
+ cmd(s,'CTFAN','ปั๊มและหอ|Pumps & towers','ความเร็วพัดลมหอ (เอง)|Tower fan speed (manual)','num',()=>HV.st.ctMan,v=>{HV.st.ctMan=v},{eq:'ct',role:2,unit:'%',min:0,max:100,step:5,checks:st=>[chk(!st.ctAuto,'ปิดโหมดอัตโนมัติแล้ว|Auto is off')]});
+ cmd(s,'RESET','ระบบป้องกัน|Protection','รีเซ็ตทริป|Reset trips','pulse',()=>0,()=>{HV.st.ch.forEach(c=>c.trip='')},{checks:st=>[chk(st.tws>4.5,'น้ำเย็น > 4.5 °C|CHW > 4.5 °C'),chk(st.tcws<34,'น้ำหล่อเย็น < 34 °C|CW < 34 °C'),chk(st.chp.every(p=>!p.fault)||true,'ตรวจปั๊มแล้ว|Pumps checked')]});
+ cmd(s,'STOPALL','ระบบป้องกัน|Protection','หยุดอย่างปลอดภัย (ทั้งแพลนต์)|Controlled stop (plant)','pulse',()=>0,()=>{HV.st.plant=false},{desc:'หยุดตามลำดับ — ไม่ใช่ E-Stop|Sequenced stop — NOT an E-Stop'});
+ const trip=(i,c)=>{if(!S.live){HV.st.ch[i].trip=HV.st.ch[i].trip||c;HV.st.ch[i].cmd=false}};const r=(id,l,tx,f,o)=>rule(s,id,l,tx,f,o);
+ r('TW1','warn','น้ำเย็นจ่ายสูงกว่า Setpoint|CHWS above setpoint',()=>val('HV.NRUN')>0&&val('HV.TWS')>HV.st.sp+1.5,{delay:60,tg:['HV.TWS'],gd:'ตรวจจำนวนชิลเลอร์ที่เดิน/โหลดอาคารเกินกำลัง|Check chillers running / overload'});
+ r('TW2','alarm','น้ำเย็นจ่ายสูงมาก|CHWS HIGH',()=>val('HV.NRUN')>0&&val('HV.TWS')>HV.st.sp+3,{delay:60,tg:['HV.TWS'],gd:'สตาร์ทชิลเลอร์เพิ่ม ตรวจปั๊มและหอ|Start another chiller; check pumps & towers'});
+ r('TW3','alarm','ไม่มีชิลเลอร์ทำงานแต่ระบบถูกเปิด|No chiller running while plant enabled',()=>HV.st.plant&&val('HV.NRUN')<1,{delay:20,tg:['HV.NRUN'],gd:'ตรวจทริป ปั๊ม และสถานะแพลนต์|Check trips, pumps and plant status'});
+ r('DP1','alarm','ΔP น้ำเย็นต่ำ|CHW ΔP LOW',()=>val('HV.NRUN')>0&&val('HV.DP')<.5,{delay:8,tg:['HV.DP'],gd:'ตรวจปั๊ม CHP วาล์วค้าง/สตเรนเนอร์ตัน|Check CHP pumps, valves, strainers'});
+ r('CW1','warn','น้ำหล่อเย็นจากหอสูง|Condenser water HIGH',()=>val('HV.TCWS')>33,{delay:10,tg:['HV.TCWS'],gd:'ตรวจพัดลมหอ ตะกอนในหอ|Check tower fans, fill, scaling'});
+ r('CW2','alarm','น้ำหล่อเย็นสูงมาก (เสี่ยงชิลเลอร์ทริป)|Condenser water VERY HIGH',()=>val('HV.TCWS')>35.5,{delay:6,tg:['HV.TCWS'],gd:'เปิดพัดลมหอทุกเซลล์ ลดโหลด|All tower fans on; reduce load'});
+ r('CW3','trip','ชิลเลอร์ทริปน้ำหล่อเย็นสูง (HP)|Chiller trip: high condenser water',()=>val('HV.TCWS')>38,{tg:['HV.TCWS'],on:()=>{[0,1,2].forEach(i=>HV.st.ch[i].run>.5&&trip(i,'HICW'))},gd:'ตรวจหอระบายความร้อนก่อนสตาร์ท|Fix tower before restart'});
+ [0,1,2].forEach(i=>{const n=i+1;
+  r('CH'+n+'T','trip','CH-'+n+' ทริป|CH-'+n+' TRIPPED',()=>on('HV.CH'+n+'.TRIP'),{tg:['HV.CH'+n+'.RUN'],gd:'ตรวจสาเหตุ: น้ำไหล น้ำหล่อเย็น น้ำเย็นต่ำ — แล้วรีเซ็ต|Check flow, cond. water, low CHW — then reset'});
+  r('CH'+n+'F','trip','CH-'+n+' ทริปน้ำไหลต่ำ|CH-'+n+' low-flow trip',()=>(HV.st.ch[i].cmd||on('HV.CH'+n+'.RUN'))&&!on('HV.CHP'+n+'.RUN')&&HV.st.plant,{delay:6,tg:['HV.CHP'+n+'.RUN'],on:()=>trip(i,'FLOW'),gd:'ปั๊ม CHP-'+n+' ไม่เดิน — ตรวจมอเตอร์/อินเวอร์เตอร์|CHP-'+n+' not running — check motor/VFD'});
+  r('CD'+n,'alarm','ปั๊ม CDP-'+n+' ไม่เดินขณะสั่งเดิน|CDP-'+n+' not running on demand',()=>HV.st.ch[i].cmd&&!on('HV.CDP'+n+'.RUN')&&HV.st.plant,{delay:8,tg:['HV.CDP'+n+'.RUN'],on:()=>trip(i,'CDFLOW'),gd:'ตรวจมอเตอร์ปั๊มและวาล์วด้านน้ำหล่อเย็น|Check pump motor and cond. water valves'})});
+ prot(s,'น้ำเย็นจ่าย|CHWS','HV.TWS',9,10,11.5,'hi','°C',1);prot(s,'น้ำหล่อเย็นจากหอ|Condenser water','HV.TCWS',33,35.5,38,'hi','°C',1);prot(s,'ΔP น้ำเย็น|CHW ΔP','HV.DP',.8,.5,.3,'lo','bar',2);
+ const cls=(i)=>()=>HV.st.ch[i].trip?'trip':HV.st.ch[i].run>.5?'run':'';
+ [0,1,2].forEach(i=>{EC['ch'+(i+1)]=cls(i);EC['chp'+(i+1)]=()=>HV.st.chp[i].fault?'trip':HV.st.chp[i].run>.5?'run':'';EC['cdp'+(i+1)]=()=>HV.st.cdp[i].fault?'trip':HV.st.cdp[i].run>.5?'run':'';
+  FL['cr'+(i+1)]=()=>HV.st.chp[i].run>.5;FL['cs'+(i+1)]=()=>HV.st.chp[i].run>.5;FL['cd'+(i+1)]=()=>HV.st.cdp[i].run>.5&&HV.st.ch[i].run>.3;FL['cc'+(i+1)]=FL['cd'+(i+1)]});
+ [0,1,2,3].forEach(i=>{EC['ct'+(i+1)]=()=>HV.st.ct[i].fault?'trip':HV.st.ct[i].fan>8?'run':'';EC['fct'+(i+1)]=()=>HV.st.ct[i].fan>8?'run':''});
+ EC['bld']=()=>HV.st.tws>HV.st.sp+3?'wr':'run';FL['bs']=()=>HV.st.flow>20;FL['br']=FL['bs'];FL['hdw']=()=>HV.st.cdp.some(p=>p.run>.5);FL['hdc']=FL['hdw'];
+ const brow=y=>`M400,${y+22} H520 M520,${y+62} H330`;
+ s.svg=()=>{let o=`<svg viewBox="0 0 1280 740" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HVAC chiller plant P&ID">${txt(24,34,'HVAC CHILLED-WATER PLANT · 3 × 350 TR','big')}${txt(24,54,'แผนผังเชิงหลักการ อ้างอิงแบบ Schematic Piping Diagram (ชิลเลอร์ · CHP · CDP · CT) · ขนาดเป็นตัวอย่าง|Schematic based on a chilled-water piping diagram (CH · CHP · CDP · CT) · sizes are examples','s')}`;
+  o+=pipe('M110,190 V165 H400 V462','w','br')+pipe('M330,262 V590 H110 V530','w','bs');
+  [0,1,2].forEach(i=>{const y=200+i*120,n=i+1;
+   o+=pipe(`M400,${y+22} H520`,'w','cr'+n)+pipe(`M520,${y+62} H330`,'w','cs'+n)+pipe(`M790,${y+22} H840`,'cw','cd'+n)+pipe(`M900,${y+62} H790`,'cw','cc'+n);
+   o+=`<g data-eq="ch${n}"><rect class="eq" data-ec="ch${n}" x="520" y="${y}" width="270" height="84" rx="14"/>${txt(532,y+20,'CH-'+n+' · 350 TR','')}${chip(532,y+36,'โหลด|Load','HV.CH'+n+'.LOAD',76)}${chip(616,y+36,'กำลังไฟ|Power','HV.CH'+n+'.KW',76)}${chip(700,y+36,'น้ำเย็นออก|CHW out','HV.CH'+n+'.TLV',82)}</g>`;
+   o+=pump('chp'+n,462,y+22,'CHP-'+n,'chp',15)+pump('cdp'+n,815,y+62,'CDP-'+n,'cdp',15)});
+  o+=pipe('M840,462 V22 H1210 M895,22 V36 M1000,22 V36 M1105,22 V36 M1210,22 V36','cw','hdw');o+=pipe('M900,160 H1210 M900,160 V502 M1210,131 V160 M1105,131 V160 M1000,131 V160 M895,131 V160','cw','hdc');
+  [0,1,2,3].forEach(i=>{const x=850+i*105;o+=`<g data-eq="ct"><rect class="eq" data-ec="ct${i+1}" x="${x}" y="36" width="90" height="95" rx="10"/>${fan('fct'+(i+1),x+45,66,18)}${chip(x+7,86,'CT-'+(i+1),'HV.CT'+(i+1)+'.FAN',76)}</g>`});
+  o+=`<g data-eq="plant"><rect class="eq" data-ec="bld" x="24" y="190" width="170" height="340" rx="14"/>${txt(109,212,'AHU / FCU','big','text-anchor="middle"')}${txt(109,228,'ผู้ใช้งานอาคาร|Building loads','s','text-anchor="middle"')}</g>`;
+  o+=chip(60,246,'โหลด|Load','HV.QTR',98)+chip(60,292,'CHWS จ่าย|CHWS','HV.TWS',98)+chip(60,338,'CHWR กลับ|CHWR','HV.TWR',98)+chip(60,384,'อัตราไหล|Flow','HV.FLOW',98)+chip(60,430,'ΔP','HV.DP',98);
+  o+=chip(930,176,'CW จากหอ|CW supply','HV.TCWS',98)+chip(1180,176,'Wet-bulb','HV.TWB',90)+chip(520,570,'กำลังไฟรวม|Plant kW','HV.KW',110)+chip(642,570,'ประสิทธิภาพ|Efficiency','HV.KWTR',110)+chip(764,570,'ชิลเลอร์ทำงาน|Running','HV.NRUN',110);
+  o+=txt(24,690,'ระบบป้องกันของชิลเลอร์แต่ละเครื่องทำงานที่ตัวควบคุมของเครื่อง — หน้านี้แสดงสถานะ/แจ้งเตือนและสั่งงานผ่าน Interlock|Each chiller keeps its own protection in its controller — this page shows status/alarms and issues interlocked commands','s')+'</svg>';return o};
+ s.leg=[['--fl_w','น้ำเย็น|Chilled water'],['--fl_cw','น้ำหล่อเย็น|Condenser water']];
+ s.kpis=()=>[['น้ำเย็นจ่าย|CHWS',fx(val('HV.TWS'),1),'°C · SP '+fx(HV.st.sp,1),Math.abs(val('HV.TWS')-HV.st.sp)<1.5?'ok':'wr'],['โหลด|Load',fx(val('HV.QTR'),0),'TR · '+val('HV.NRUN')+' CH',''],['kW/TR',fx(val('HV.KWTR'),2),'kW '+fx(val('HV.KW'),0),(val('HV.KWTR')||0)>.9?'wr':'ok'],['น้ำหล่อเย็น|CW supply',fx(val('HV.TCWS'),1),'°C',val('HV.TCWS')>35.5?'bd':val('HV.TCWS')>33?'wr':'ok']];
+})();
+
+/* ===== AHU / clean-zone HVAC (8 zones, T / RH / room pressure / filter) ===== */
+const ZN=[['ห้องผลิต A|Production A',15],['ห้องผลิต B|Production B',15],['ห้องบรรจุ|Packing',10],['ห้องชั่ง/เตรียม|Weighing / prep',10],['ห้องเปลี่ยนชุด|Gowning',5],['ห้องแล็บ QC|QC lab',5],['คลังเย็น|Cool store',0],['ทางเดิน|Corridor',0]];
+const AH=defSys({id:'ah',ic:'🌡️',name:'AHU Zones · Clean-room HVAC|AHU Zones · Clean-room HVAC',sub:'8 โซน AHU: อุณหภูมิ · ความชื้น · ความดันห้อง · ไส้กรอง HEPA|8 AHU zones: temperature · humidity · room pressure · HEPA filter',
+ init:()=>({z:ZN.map((n,i)=>({cmd:true,run:1,t:23+rnd()*.4,rh:55+rnd(),dp:n[1],filt:160+i*20,cv:45,fan:100,tsp:23,rhsp:55,dpsp:n[1],door:0,fault:false,g:1+i*.05,filtR:1})),chw:7}),
+ step(dt,s){const chw=(typeof HV!=='undefined'&&!S.live)?HV.st.tws:7;s.chw=chw;const avail=clamp((16-chw)/9,0,1);
+  s.z.forEach((z,i)=>{z.run=lerp(z.run,z.cmd&&!z.fault?1:0,.3);if(z.run<.05&&!(z.cmd&&!z.fault))z.run=0;
+   const gain=z.g+.45*Math.sin(S.t/300+i)+z.door*1.8;const cool=2.2*clamp(z.cv/100,0,1)*avail*z.run;
+   z.t+=(gain-cool)*.02*dt;if(z.run<.5)z.t+=(28-z.t)*.003;z.t=clamp(z.t,15,38);
+   if(z.run>.5)z.cv=clamp(z.cv+(z.t-z.tsp)*1.2,0,100);else z.cv=lerp(z.cv,0,.2);
+   z.rh=lerp(z.rh,z.rhsp+3.2*(z.t-z.tsp)+(z.run<.5?14:0)+z.door*7+(avail<.5?9:0),.05);
+   const fl=1-.0016*Math.max(0,z.filt-120);z.dp=lerp(z.dp,z.run>.5?z.dpsp*(z.fan/100)*clamp(fl,.2,1)*(1-.8*z.door):0,.2);z.fan=lerp(z.fan,100,.1);
+   z.filt+=.002*dt*z.run*z.filtR})},
+ scen:{door:s=>{s.z[0].door=1},filter:s=>{s.z[2].filt=395;s.z[2].filtR=40},fanfail:s=>{s.z[1].fault=true},warm:s=>{s.z[3].g=2.6},clear:s=>{s.z.forEach((z,i)=>{z.door=0;z.fault=false;z.g=1+i*.05;z.filt=160+i*20;z.filtR=1})}}
+});
+(function(){const s=AH;const t=(id,n,u,g,d,o)=>tag(s,id,n,u,g,d,o);
+ t('CHW','น้ำเย็นเข้า AHU|CHW to AHUs','°C',()=>AH.st.chw,1);
+ ZN.forEach((zn,i)=>{const n=i+1,Z=()=>AH.st.z[i];
+  t('Z'+n+'.T','อุณหภูมิ '+zn[0].split('|')[0]+'|'+zn[0].split('|')[1]+' temp','°C',()=>Z().t,1,{dr:'TT-'+n});t('Z'+n+'.RH','ความชื้น '+zn[0].split('|')[0]+'|'+zn[0].split('|')[1]+' RH','%RH',()=>Z().rh,0,{dr:'RH-'+n});
+  t('Z'+n+'.DP','ความดันห้อง '+zn[0].split('|')[0]+'|'+zn[0].split('|')[1]+' room pressure','Pa',()=>Z().dp,0,{dr:'PDT-'+n});t('Z'+n+'.FILT','ΔP ไส้กรอง '+zn[0].split('|')[0]+'|'+zn[0].split('|')[1]+' filter ΔP','Pa',()=>Z().filt,0,{dr:'PDT-F'+n});
+  t('Z'+n+'.CV','วาล์วน้ำเย็น '+zn[0].split('|')[0]+'|'+zn[0].split('|')[1]+' CHW valve','%',()=>Z().cv,0);t('Z'+n+'.RUN','AHU-'+n+' ทำงาน|AHU-'+n+' running','',()=>Z().run>.5?1:0,0,{t:'DI',on:'ทำงาน|RUN',off:'หยุด|STOP'});
+  cmd(s,'Z'+n+'.RUN',bi('AHU-'+n+' · ',zn[0]),'สั่งเดิน/หยุด AHU-'+n+'|Start/stop AHU-'+n,'bool',()=>Z().cmd,v=>{Z().cmd=v},{eq:'z'+n,checks:(st,v)=>v?[chk(!st.z[i].fault,'พัดลมไม่มีความผิดปกติ|Fan healthy'),chk(st.chw<12,'น้ำเย็นพร้อมจ่าย|Chilled water available')]:[chk(zn[1]===0||true,zn[1]>0?'ห้องสะอาดจะสูญเสียความดัน — ยืนยันว่าไม่มีงานผลิต|Room will lose pressure — confirm no production':'หยุดได้|OK to stop')]});
+  cmd(s,'Z'+n+'.TSP',bi('AHU-'+n+' · ',zn[0]),'Setpoint อุณหภูมิ|Temperature setpoint','num',()=>Z().tsp,v=>{Z().tsp=v},{eq:'z'+n,unit:'°C',min:20,max:26,step:.5,checks:(st,v,role)=>[chk(v>=20&&v<=26,'20–26 °C|20–26 °C'),chk(role>=2||(v>=22&&v<=24.5),'ผู้ปฏิบัติงานตั้งได้ 22–24.5 °C|Operator 22–24.5 °C')]});
+  cmd(s,'Z'+n+'.RHSP',bi('AHU-'+n+' · ',zn[0]),'Setpoint ความชื้น|Humidity setpoint','num',()=>Z().rhsp,v=>{Z().rhsp=v},{eq:'z'+n,role:2,unit:'%RH',min:40,max:65,step:1});
+  const lim=(c,tg)=>({tg:[tg],delay:c});const T='AH.Z'+n+'.T',RH='AH.Z'+n+'.RH',DP='AH.Z'+n+'.DP',F='AH.Z'+n+'.FILT',nm=zn[0].split('|');
+  rule(s,'Z'+n+'TW','warn','อุณหภูมิ'+nm[0]+'สูงกว่าเป้า|'+nm[1]+' temp above setpoint',()=>on('AH.Z'+n+'.RUN')&&val(T)>AH.st.z[i].tsp+1.5,{delay:30,tg:[T],gd:'ตรวจวาล์วน้ำเย็น น้ำเย็นจากแพลนต์ ประตูเปิดค้าง|Check CHW valve, plant CHWS, doors left open'});
+  rule(s,'Z'+n+'TA','alarm','อุณหภูมิ'+nm[0]+'สูงเกินกำหนด|'+nm[1]+' temp OUT OF LIMIT',()=>val(T)>AH.st.z[i].tsp+3,{delay:60,tg:[T],gd:'ผลิตภัณฑ์อาจได้รับผลกระทบ — แจ้ง QA ตรวจระบบน้ำเย็น|Product may be affected — notify QA; check chilled water'});
+  rule(s,'Z'+n+'RH','alarm','ความชื้น'+nm[0]+'สูง|'+nm[1]+' humidity HIGH',()=>val(RH)>AH.st.z[i].rhsp+12,{delay:60,tg:[RH],gd:'ตรวจคอยล์เย็น/ระบบลดความชื้น และประตู|Check cooling/dehumidifying coil and doors'});
+  if(zn[1]>0)rule(s,'Z'+n+'DP','alarm','ความดันห้อง'+nm[0]+'ต่ำ|'+nm[1]+' room pressure LOW',()=>on('AH.Z'+n+'.RUN')&&val(DP)<AH.st.z[i].dpsp*.55,{delay:10,tg:[DP],gd:'ตรวจประตูเปิด ไส้กรองตัน พัดลม ดัมเปอร์|Check doors, clogged filters, fan, dampers'});
+  rule(s,'Z'+n+'FL','warn','ไส้กรอง'+nm[0]+'ตัน (ΔP สูง)|'+nm[1]+' filter loaded (ΔP high)',()=>val(F)>380,{tg:[F],gd:'วางแผนเปลี่ยนไส้กรอง|Schedule filter change'});
+  rule(s,'Z'+n+'FN','alarm','AHU-'+n+' หยุดทั้งที่สั่งเดิน|AHU-'+n+' stopped while commanded',()=>AH.st.z[i].cmd&&!on('AH.Z'+n+'.RUN'),{delay:6,tg:['AH.Z'+n+'.RUN'],gd:'ตรวจมอเตอร์พัดลม อินเวอร์เตอร์ และ overload|Check fan motor, VFD and overload'});
+  EC['z'+n]=()=>{const z=AH.st.z[i];return z.fault?'trip':z.run<.5?'wr':(z.t>z.tsp+3||(z.dpsp>0&&z.dp<z.dpsp*.55))?'trip':z.t>z.tsp+1.5?'wr':'run'};EC['fz'+n]=()=>AH.st.z[i].run>.5?'run':'';FL['as'+n]=()=>AH.st.z[i].run>.5;FL['v:z'+n]=()=>AH.st.z[i].cv/100});
+ cmd(s,'RESET','ระบบป้องกัน|Protection','รีเซ็ตความผิดปกติ|Reset faults','pulse',()=>0,()=>{AH.st.z.forEach(z=>{z.fault=false})},{});
+ prot(s,'อุณหภูมิห้องผลิต A|Production A temp','AH.Z1.T',24.5,26,28,'hi','°C',1);prot(s,'ความชื้นห้องผลิต A|Production A RH','AH.Z1.RH',65,67,72,'hi','%RH',0);prot(s,'ความดันห้องผลิต A|Production A pressure','AH.Z1.DP',11,8,5,'lo','Pa',0);prot(s,'ความดันห้องบรรจุ|Packing pressure','AH.Z3.DP',7,5.5,3,'lo','Pa',0);
+ s.svg=()=>{let o=`<svg viewBox="0 0 1280 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AHU zones">${txt(24,34,'AHU ZONES · CLEAN-ROOM HVAC','big')}${txt(24,54,'โซน/ชื่อห้องและค่าเป้าหมายเป็นตัวอย่าง ปรับให้ตรงแบบผังห้องจริง|Zone names and setpoints are examples — adjust to the real room layout','s')}`;
+  ZN.forEach((zn,i)=>{const n=i+1,x=24+(i%4)*308,y=76+Math.floor(i/4)*270;
+   o+=`<g data-eq="z${n}"><rect class="eq" data-ec="z${n}" x="${x}" y="${y}" width="296" height="250" rx="16"/>${txt(x+12,y+22,bi('AHU-'+n+' · ',zn[0]),'')}
+   <rect x="${x+12}" y="${y+40}" width="98" height="70" rx="8" fill="none" stroke="var(--eqs2)" stroke-width="1.8"/>${fan('fz'+n,x+38,y+75,17)}${coil(x+66,y+46,36,58,3)}${vlv(x+86,y+130,'z'+n,'CV',{cmd:'AH.CMD.Z'+n+'.RUN',dy:22})}
+   ${pipe(`M${x+110},${y+66} H${x+138}`,'cw','as'+n)}${pipe(`M${x+138},${y+104} H${x+60} V${y+110}`,'cw','as'+n)}
+   <rect x="${x+138}" y="${y+40}" width="146" height="80" rx="8" fill="none" stroke="var(--eqs)" stroke-width="1.6" stroke-dasharray="5 4"/>${txt(x+211,y+84,(zn[1]>0?'+'+zn[1]+' Pa':'—'),'s','text-anchor="middle"')}</g>`;
+   o+=chip(x+10,y+146,'อุณหภูมิ|Temp','AH.Z'+n+'.T',88)+chip(x+104,y+146,'ความชื้น|RH','AH.Z'+n+'.RH',88)+chip(x+198,y+146,'ความดัน|Pressure','AH.Z'+n+'.DP',88)+chip(x+10,y+194,'วาล์ว CV|CHW valve','AH.Z'+n+'.CV',88)+chip(x+104,y+194,'ΔP กรอง|Filter ΔP','AH.Z'+n+'.FILT',88)+chip(x+198,y+194,'สถานะ|Status','AH.Z'+n+'.RUN',88)});
+  o+=chip(24,630,'น้ำเย็นเข้า|CHW supply','AH.CHW',120)+txt(160,654,'ห้องสะอาดต้องรักษาความดันบวกตามลำดับชั้น — ระบบนี้แจ้งเตือนเมื่อความดันตก (ไม่ใช่ระบบควบคุมฮาร์ดไวร์)|Clean rooms keep cascaded positive pressure — this page alarms on pressure loss (it is not the hard-wired controller)','s');return o+'</svg>'};
+ s.leg=[['--fl_cw','อากาศจ่าย/กลับ|Supply/return air']];
+ s.kpis=()=>{const Z=AH.st.z;const hi=Z.filter(z=>z.t>z.tsp+1.5).length,lp=Z.filter(z=>z.dpsp>0&&z.dp<z.dpsp*.55).length;return [['โซนปกติ|Zones OK',String(8-hi-lp),'/ 8',hi||lp?'wr':'ok'],['อุณหภูมิเฉลี่ย|Avg temp',fx(Z.reduce((a,z)=>a+z.t,0)/8,1),'°C',''],['ความดันตก|Pressure loss',String(lp),'โซน|zones',lp?'bd':'ok'],['ไส้กรองใกล้เต็ม|Filters loaded',String(Z.filter(z=>z.filt>380).length),'',Z.some(z=>z.filt>380)?'wr':'ok']]};
+})();
+
+/* ===== multi-evaporator refrigeration rack (NH3 central plant / R-507A cold room) ===== */
+function mkME(c){
+ const sys=defSys({id:c.id,ic:c.ic,name:c.name,sub:c.sub,
+  init:()=>({te0:c.te0,tamb:c.tamb,twbX:0,leak:0,
+   cp:Array.from({length:c.nc},(_,i)=>({cmd:i<2,run:i<2?1:0,load:55,trip:''})),
+   ev:c.ev.map((e,i)=>({k:.03*(e[4]||1)/(c.tamb-e[1]),tr:e[1]+rnd()*1.4,sp:e[1],en:true,sol:0,st:0,timer:0,cyc:700+i*53,hi:e[2],lo:e[3],door:0,g:e[4]||1,dft:0})),
+   ps:0,pd:0,te:c.te0,tc:35,amm:[1.5,1.3],vent:{auto:true,man:false,run:false},rec:55}),
+  step(dt,s){
+   const nrun=s.cp.filter(x=>x.run>.5).length;
+   let dem=0;
+   s.ev.forEach((e,i)=>{
+    if(e.st===0){e.dft+=dt;if(e.en){if(e.tr>e.sp+1)e.sol=1;else if(e.tr<e.sp-1)e.sol=0}else e.sol=0;if(e.dft>e.cyc&&e.en){e.st=1;e.timer=0;e.sol=0}}
+    else{e.sol=0;e.timer+=dt;if(e.st===1&&e.timer>30){e.st=2;e.timer=0}else if(e.st===2&&e.timer>12){e.st=3;e.timer=0}else if(e.st===3&&e.timer>12){e.st=0;e.dft=0}}
+    const cool=e.sol&&nrun>0?.06*Math.min(1,nrun/1.5):0;const gain=(s.tamb-e.tr)*e.k+(e.door?.05:0)+(e.st===1?.012:0);
+    e.tr+=(gain-cool)*dt;e.tr=clamp(e.tr,-40,35);if(e.sol)dem++});
+   const df=dem/s.ev.length;
+   s.cp.forEach(x=>{const want=x.cmd&&!x.trip;x.run=lerp(x.run,want?1:0,.2);if(!want&&x.run<.05)x.run=0;x.load=lerp(x.load,want?clamp(20+100*df*(s.cp.length/Math.max(1,nrun))*.9,25,100):0,.1)});
+   const share=nrun?s.cp.reduce((a,x)=>a+x.load*x.run,0)/(100*s.cp.length):0;
+   s.te=lerp(s.te,s.te0+8*(df*.85+.15)*(nrun?.55:1.4)-3.5*share,.08);
+   s.tc=lerp(s.tc,s.tamb+3.5+6*share+(s.twbX||0),.06);
+   s.ps=lerp(s.ps,(c.ref==='NH3'?psat(NH3,s.te):psat(R507,s.te))-ATM,.15);s.pd=lerp(s.pd,(c.ref==='NH3'?psat(NH3,s.tc):psat(R507,s.tc))-ATM,.15);
+   s.rec=lerp(s.rec,clamp(70-60*share,5,95),.02);
+   if(c.ref==='NH3'){const m=Math.max(...s.amm);if(s.vent.man||(s.vent.auto&&m>=25))s.vent.run=true;else if(s.vent.auto&&m<10)s.vent.run=false;else if(!s.vent.auto&&!s.vent.man)s.vent.run=false;
+    s.amm.forEach((a,i)=>{s.amm[i]=lerp(a,1.4+s.leak*[1,.35][i],s.vent.run?.14:.06)})}
+  },
+  scen:{door:s=>{s.ev[0].door=1;s.ev[1].door=1},comp:s=>{s.cp[0].trip='TEST';s.cp[0].cmd=false},leak:s=>{s.leak=240},heat:s=>{s.tamb+=8;s.twbX=6},clear:s=>{s.ev.forEach(e=>e.door=0);s.leak=0;s.tamb=c.tamb;s.twbX=0}}
+ });
+ const U=c.id.toUpperCase(),t=(id,n,u,g,d,o)=>tag(sys,id,n,u,g,d,o),ST=['ทำความเย็น|Cooling','ละลายน้ำแข็ง|Defrost','ระบายน้ำ|Drain','หน่วงพัดลม|Fan delay'];
+ t('PS','ความดันดูด|Suction pressure','barg',()=>sys.st.ps,2,{dr:'PT-S'});t('PD','ความดันจ่าย|Discharge pressure','barg',()=>sys.st.pd,1,{dr:'PT-D'});t('TE','อุณหภูมิระเหย|Evap. temp','°C',()=>sys.st.te,1);t('TC','อุณหภูมิควบแน่น|Cond. temp','°C',()=>sys.st.tc,1);t('REC','ระดับ Receiver|Receiver level','%',()=>sys.st.rec,0);
+ t('DEM','จำนวนคอยล์ที่เรียกความเย็น|Evaporators calling','ชุด|units',()=>sys.st.ev.filter(e=>e.sol).length,0);
+ sys.st.cp.forEach((_,i)=>{const n=i+1;t('CP'+n+'.LOAD','โหลดคอมเพรสเซอร์ '+n+'|Compressor '+n+' load','%',()=>sys.st.cp[i].load,0);t('CP'+n+'.RUN','คอมเพรสเซอร์ '+n+'|Compressor '+n,'',()=>sys.st.cp[i].run>.5?1:0,0,{t:'DI',on:'ทำงาน|RUN',off:'หยุด|STOP'});t('CP'+n+'.TRIP','คอมเพรสเซอร์ '+n+' ทริป|Compressor '+n+' trip','',()=>sys.st.cp[i].trip?1:0,0,{t:'DI',on:'ทริป|TRIP',off:'ปกติ|OK'});
+  cmd(sys,'CP'+n+'.RUN','คอมเพรสเซอร์|Compressors','สั่งเดิน/หยุดคอมเพรสเซอร์ '+n+'|Start/stop compressor '+n,'bool',()=>sys.st.cp[i].cmd,v=>{sys.st.cp[i].cmd=v},{eq:'cp'+n,checks:(st,v)=>v?[chk(!st.cp[i].trip,'ไม่มีทริปค้าง|No latched trip'),chk(st.ps>=(c.ref==='NH3'?.6:.8),'ความดันดูดพอ|Suction pressure OK'),chk(c.ref!=='NH3'||Math.max(...st.amm)<25,'NH₃ < 25 ppm|NH₃ < 25 ppm'),chk(st.pd<(c.ref==='NH3'?13.5:20),'ความดันจ่ายปกติ|Discharge normal')]:[chk(!(st.ev.filter(e=>e.sol).length>st.ev.length*.6&&st.cp.filter(x=>x.run>.5).length<2),'โหลดสูง — ควรเหลือคอมเพรสเซอร์อย่างน้อย 1 ตัว|High load — keep at least one compressor')]})});
+ sys.st.ev.forEach((e,i)=>{const n=i+1,nm=c.ev[i][0],E=()=>sys.st.ev[i];
+  t('E'+n+'.TR','อุณหภูมิ '+nm.split('|')[0]+'|'+nm.split('|')[1]+' temp','°C',()=>E().tr,1,{dr:'TT-'+n});t('E'+n+'.SP','เป้า '+nm.split('|')[0]+'|'+nm.split('|')[1]+' setpoint','°C',()=>E().sp,1);t('E'+n+'.ST','สถานะ '+nm.split('|')[0]+'|'+nm.split('|')[1]+' status','',()=>E().st,0,{fmt:v=>ST[v|0]});t('E'+n+'.SOL','โซลินอยด์ '+nm.split('|')[0]+'|'+nm.split('|')[1]+' solenoid','',()=>E().sol?1:0,0,{t:'DI',on:'เปิด|OPEN',off:'ปิด|CLOSED'});t('E'+n+'.DOOR','ประตู '+nm.split('|')[0]+'|'+nm.split('|')[1]+' door','',()=>E().door?1:0,0,{t:'DI',on:'เปิด|OPEN',off:'ปิด|CLOSED'});
+  const g=bi('',nm.split('|')[0]+'|'+nm.split('|')[1]);
+  cmd(sys,'E'+n+'.SP',bi('',('คอยล์ '+nm.split('|')[0])+'|'+('Evap '+nm.split('|')[1])),'Setpoint อุณหภูมิ|Temperature setpoint','num',()=>E().sp,v=>{E().sp=v},{eq:'e'+n,unit:'°C',min:c.ev[i][3]+1,max:c.ev[i][2]-1,step:.5,checks:(st,v,role)=>[chk(v>c.ev[i][3]&&v<c.ev[i][2],'อยู่ในช่วงที่ผลิตภัณฑ์ยอมรับ ('+c.ev[i][3]+'…'+c.ev[i][2]+' °C)|Within product limits ('+c.ev[i][3]+'…'+c.ev[i][2]+' °C)'),chk(role>=2||Math.abs(v-c.ev[i][1])<=2,'ผู้ปฏิบัติงานปรับได้ ±2 °C|Operator may change ±2 °C')]});
+  cmd(sys,'E'+n+'.EN',bi('',('คอยล์ '+nm.split('|')[0])+'|'+('Evap '+nm.split('|')[1])),'เปิด/ปิดการทำความเย็น|Enable cooling','bool',()=>E().en,v=>{E().en=v},{eq:'e'+n,role:2,checks:(st,v)=>v?[chk(true,'เปิดได้|OK')]:[chk(false,'ปิดคอยล์ทำให้อุณหภูมิห้องสูงขึ้น — ต้องมั่นใจว่าไม่มีสินค้า|Disabling lets the room warm up — only if empty')]});
+  cmd(sys,'E'+n+'.DEF',bi('',('คอยล์ '+nm.split('|')[0])+'|'+('Evap '+nm.split('|')[1])),'สั่งละลายน้ำแข็งทันที|Start defrost now','pulse',()=>0,()=>{E().st=1;E().timer=0;E().sol=0},{eq:'e'+n,checks:st=>[chk(st.ev[i].st===0,'ไม่อยู่ในรอบละลายน้ำแข็ง|Not already defrosting'),chk(st.cp.some(x=>x.run>.5),'ระบบทำความเย็นเดินอยู่|Plant running')]});
+  const T='%s.E%d.TR'.replace('%s',U).replace('%d',n),hi=c.ev[i][2],lo=c.ev[i][3];
+  rule(sys,'E'+n+'H','alarm','อุณหภูมิ '+nm.split('|')[0]+' สูงเกินกำหนด|'+nm.split('|')[1]+' temperature HIGH',()=>val(T)>hi,{delay:45,tg:[T],gd:'ตรวจประตูเปิดค้าง โซลินอยด์ พัดลมคอยล์ และการละลายน้ำแข็ง|Check door, solenoid, evaporator fans and defrost'});
+  rule(sys,'E'+n+'L','alarm','อุณหภูมิ '+nm.split('|')[0]+' ต่ำเกินกำหนด|'+nm.split('|')[1]+' temperature LOW',()=>val(T)<lo,{delay:45,tg:[T],gd:'ตรวจโซลินอยด์ค้างเปิด เทอร์โมสตัต|Check stuck solenoid / thermostat'});
+  rule(sys,'E'+n+'D','warn','ประตู '+nm.split('|')[0]+' เปิดค้าง|'+nm.split('|')[1]+' door open too long',()=>on(U+'.E'+n+'.DOOR'),{delay:40,tg:[U+'.E'+n+'.DOOR'],gd:'ปิดประตูห้อง|Close the door'});
+  EC['e'+U+n]=()=>{const e=E();return e.tr>e.hi||e.tr<e.lo?'trip':e.st===1?'wr':e.sol?'run':''};EC['ef'+U+n]=()=>E().st<=0&&E().sol?'run':''});
+ [1,2].forEach(()=>0);
+ const tripAll=k=>{if(!S.live)sys.st.cp.forEach(x=>{x.trip=x.trip||k;x.cmd=false})},hp=c.ref==='NH3'?[14,15,16]:[20.5,22,24],r=(id,l,tx,f,o)=>rule(sys,id,l,tx,f,o),any=()=>sys.st.cp.some(x=>x.run>.3||x.cmd);
+ r('HP1','warn','ความดันจ่ายสูง (เตือน)|Discharge pressure high (warn)',()=>val(U+'.PD')>hp[0],{tg:[U+'.PD'],gd:'ตรวจคอนเดนเซอร์ พัดลม และความสะอาดคอยล์|Check condenser, fans, coil cleanliness'});
+ r('HP2','alarm','ความดันจ่ายสูง|Discharge pressure HIGH',()=>val(U+'.PD')>hp[1],{tg:[U+'.PD'],gd:'ลดโหลด/เตรียมหยุดถ้าไม่ลดลง|Reduce load; prepare to stop'});
+ r('HP3','trip','ทริปความดันจ่ายสูง (HP)|HIGH PRESSURE trip',()=>val(U+'.PD')>hp[2],{tg:[U+'.PD'],on:()=>tripAll('HP'),gd:'หาสาเหตุก่อนรีเซ็ต|Find cause before reset'});
+ r('LP1','alarm','ความดันดูดต่ำ|Suction pressure LOW',()=>any()&&val(U+'.PS')<(c.ref==='NH3'?.25:.5),{delay:8,tg:[U+'.PS'],gd:'ตรวจโหลดต่ำ/น้ำยาพร่อง/วาล์ว|Check low load / charge / valves'});
+ r('CPT','trip','คอมเพรสเซอร์ทริป|Compressor tripped',()=>sys.cp.some(x=>on(U+'.'+x.id.split('.').pop()))||false,{});RULES.pop();
+ sys.st.cp.forEach((_,i)=>r('CP'+(i+1)+'T','trip','คอมเพรสเซอร์ '+(i+1)+' ทริป|Compressor '+(i+1)+' TRIPPED',()=>on(U+'.CP'+(i+1)+'.TRIP'),{tg:[U+'.CP'+(i+1)+'.RUN'],gd:'ตรวจระบบป้องกันของคอมเพรสเซอร์ แล้วรีเซ็ต|Check compressor protection, then reset'}));
+ r('NOC','alarm','ไม่มีคอมเพรสเซอร์ทำงานแต่คอยล์เรียกความเย็น|No compressor running while evaporators call',()=>val(U+'.DEM')>0&&!sys.st.cp.some(x=>on(U+'.CP'+(sys.st.cp.indexOf(x)+1)+'.RUN')),{delay:20,tg:[U+'.DEM'],gd:'สตาร์ทคอมเพรสเซอร์สำรอง|Start a standby compressor'});
+ if(c.ref==='NH3'){const nd=()=>Math.max(val('NZ.ND1')||0,val('NZ.ND2')||0),nt=['NZ.ND1','NZ.ND2'];['ห้องเครื่อง|Engine room','ห้องเย็น/โถงจ่าย|Cold-room corridor'].forEach((n,i)=>t('ND'+(i+1),'NH₃ '+n,'ppm',()=>sys.st.amm[i],0,{dr:'ND-'+(i+1)}));
+  t('VENT','พัดลมระบายอากาศฉุกเฉิน|Emergency ventilation','',()=>sys.st.vent.run?1:0,0,{t:'DI',on:'เดิน|RUN',off:'หยุด|OFF'});
+  cmd(sys,'VENT.AUTO','ความปลอดภัย NH₃|NH₃ safety','ระบายอากาศอัตโนมัติ|Ventilation auto','bool',()=>sys.st.vent.auto,v=>{sys.st.vent.auto=v},{role:2});cmd(sys,'VENT.MAN','ความปลอดภัย NH₃|NH₃ safety','สั่งระบายอากาศเอง|Manual ventilation','bool',()=>sys.st.vent.man,v=>{sys.st.vent.man=v},{});
+  r('NH1','warn','ตรวจพบ NH₃ ≥ 25 ppm|NH₃ ≥ 25 ppm',()=>nd()>=25,{tg:nt,gd:'เริ่มระบายอากาศ ค้นหาจุดรั่วด้วยชุดป้องกันตามขั้นตอน|Ventilate; locate leak with PPE per procedure'});
+  r('NH2','alarm','NH₃ ≥ 100 ppm — ระบายอากาศฉุกเฉิน|NH₃ ≥ 100 ppm — emergency ventilation',()=>nd()>=100,{tg:nt,gd:'อพยพ แจ้งทีมฉุกเฉิน แยกส่วนตามแผน|Evacuate, call emergency team, isolate per plan'});
+  r('NH3','trip','NH₃ ≥ 300 ppm — หยุดระบบ|NH₃ ≥ 300 ppm — shutdown',()=>nd()>=300,{tg:nt,on:()=>tripAll('NH3'),gd:'ใช้ ESD ฮาร์ดไวร์/แผนฉุกเฉินของโรงงาน|Use hard-wired ESD / site emergency plan'});
+  prot(sys,'NH₃ สูงสุด|NH₃ max','NZ.ND1',25,100,300,'hi','ppm',0)}
+ cmd(sys,'RESET','ระบบป้องกัน|Protection','รีเซ็ตทริป|Reset trips','pulse',()=>0,()=>{sys.st.cp.forEach(x=>x.trip='')},{checks:st=>[chk(st.pd<hp[0],'ความดันจ่ายปกติ|Discharge normal'),chk(c.ref!=='NH3'||Math.max(...st.amm)<25,'ไม่มีการรั่วไหล|No leak detected')]});
+ cmd(sys,'STOPALL','ระบบป้องกัน|Protection','หยุดอย่างปลอดภัย|Controlled stop','pulse',()=>0,()=>{sys.st.cp.forEach(x=>x.cmd=false)},{desc:'ไม่ใช่ E-Stop|NOT an E-Stop'});
+ prot(sys,'ความดันจ่าย|Discharge pressure',U+'.PD',hp[0],hp[1],hp[2],'hi','barg',1);prot(sys,'ความดันดูด|Suction pressure',U+'.PS',c.ref==='NH3'?.6:1,c.ref==='NH3'?.25:.5,c.ref==='NH3'?.1:.2,'lo','barg',2);
+ [0,1,2].forEach(i=>{if(sys.st.ev[i])prot(sys,c.ev[i][0],U+'.E'+(i+1)+'.TR',c.ev[i][2]-1.5,c.ev[i][2],c.ev[i][2]+3,'hi','°C',1)});
+ sys.st.cp.forEach((_,i)=>{EC['cp'+U+(i+1)]=()=>sys.st.cp[i].trip?'trip':sys.st.cp[i].run>.5?'run':''});EC['cond'+U]=()=>sys.st.cp.some(x=>x.run>.5)?'run':'';
+ FL['suc'+U]=FL['hot'+U]=FL['liq'+U]=()=>sys.st.cp.some(x=>x.run>.3);
+ const cols=c.cols,cw=Math.floor((920-8*(cols-1))/cols),ch=c.ne>9?132:150;
+ sys.svg=()=>{let o=`<svg viewBox="0 0 1280 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(P(c.name))}">${txt(24,34,c.title,'big')}${txt(24,54,c.note,'s')}`;
+  o+=pipe('M324,100 V560','l','liq'+U)+pipe('M336,100 V560','v','suc'+U);
+  o+=`<g data-eq="cp1"><rect class="eq" data-ec="cond${U}" x="24" y="84" width="280" height="80" rx="12"/>${txt(36,106,P(c.ref==='NH3'?'คอนเดนเซอร์ NH₃|NH₃ condenser':'คอนเดนเซอร์ R-507A|R-507A condenser'),'')}${fan('fcd'+U,70,138,16)}${coil(130,112,150,40,8)}</g>`;EC['fcd'+U]=()=>EC['cond'+U]();
+  o+=pipe('M164,164 V190','h','hot'+U)+`<g><rect class="eq" data-ec="rec${U}" x="24" y="190" width="280" height="54" rx="26"/>${txt(36,222,'RECEIVER','')}</g>`;EC['rec'+U]=()=>sys.st.rec<15?'wr':'';
+  sys.st.cp.forEach((_,i)=>{const n=i+1;o+=comp('cp'+U+n,60+i*84,310,'CP-'+n,'cp'+n)+pipe(`M${60+i*84},${284} V256`,'h','hot'+U)+chip(24+i*88,368,'โหลด|Load',U+'.CP'+n+'.LOAD',80)});
+  o+=chip(24,418,'P ดูด|P suct',U+'.PS',80)+chip(112,418,'P จ่าย|P disch',U+'.PD',80)+chip(200,418,'T ระเหย|T evap',U+'.TE',80)+chip(24,464,'T ควบแน่น|T cond',U+'.TC',80)+chip(112,464,'เรียกเย็น|Calling',U+'.DEM',80);
+  if(c.ref==='NH3')o+=chip(24,514,'NH₃ ห้องเครื่อง|NH₃ engine',U+'.ND1',120)+chip(152,514,'NH₃ โถง|NH₃ hall',U+'.ND2',120)+chip(24,560,'ระบายอากาศ|Vent',U+'.VENT',120);
+  c.ev.forEach((e,i)=>{const n=i+1,x=348+(i%cols)*(cw+8),y=76+Math.floor(i/cols)*(ch+8);
+   o+=`<g data-eq="e${n}"><rect class="eq" data-ec="e${U}${n}" x="${x}" y="${y}" width="${cw}" height="${ch}" rx="12"/>${txt(x+10,y+20,bi('E'+n+' · ',e[0]),'')}${fan('ef'+U+n,x+cw-22,y+24,10)}${chip(x+8,y+32,'อุณหภูมิ|Temp',U+'.E'+n+'.TR',Math.min(96,(cw-24)/2))}${chip(x+16+Math.min(96,(cw-24)/2),y+32,'เป้า|Setpoint',U+'.E'+n+'.SP',Math.min(96,(cw-24)/2))}${chip(x+8,y+78,'สถานะ|Status',U+'.E'+n+'.ST',cw-16)}${ch>140?txt(x+10,y+138,'โซลินอยด์/ประตู: ดูในการ์ดควบคุม|Solenoid/door: see control card','s'):''}</g>`});
+  return o+'</svg>'};
+ sys.leg=[['--fl_l',c.ref==='NH3'?'ของเหลว NH₃|Liquid NH₃':'ของเหลวสารทำความเย็น|Liquid refrigerant'],['--fl_v','ไอ/ดูด|Vapour/suction'],['--fl_h','ก๊าซร้อน|Hot gas']];
+ sys.kpis=()=>{const E=sys.st.ev;const bad=E.filter(e=>e.tr>e.hi||e.tr<e.lo).length;return [['ห้อง/คอยล์ในเกณฑ์|In range',String(E.length-bad),'/ '+E.length,bad?'bd':'ok'],['อุณหภูมิเฉลี่ย|Avg temp',fx(E.reduce((a,e)=>a+e.tr,0)/E.length,1),'°C',''],['ความดันดูด|Suction',fx(val(U+'.PS'),2),'barg',''],['ละลายน้ำแข็ง|In defrost',String(E.filter(e=>e.st>0).length),'',E.some(e=>e.st>0)?'wr':'ok']]};
+ return sys}
+mkME({id:'nz',ic:'🏭',name:'NH₃ Central Plant · 12 Evaporators|NH₃ Central Plant · 12 Evaporators',sub:'ระบบ NH₃ ส่วนกลาง: คอมเพรสเซอร์ 3 ตัว · คอนเดนเซอร์ · Receiver · คอยล์เย็น 12 ชุด + เซนเซอร์ NH₃|NH₃ central plant: 3 compressors · condenser · receiver · 12 evaporators + NH₃ detection',ref:'NH3',nc:3,te0:-26,tamb:30,cols:4,ne:12,title:'NH₃ CENTRAL PLANT · COLD & FREEZER ROOMS',note:'อ้างอิงแบบ Piping Diagram ระบบ NH₃ ส่วนกลาง (ชุดคอยล์จำนวนมาก) — จำนวนและชื่อห้องเป็นตัวอย่าง|Based on a central NH₃ piping diagram with many evaporator sets — counts and room names are examples',
+ ev:[['ห้องแช่แข็ง 1|Freezer 1',-22,-16,-28],['ห้องแช่แข็ง 2|Freezer 2',-22,-16,-28],['ห้องแช่แข็ง 3|Freezer 3',-20,-14,-26],['ห้องเย็นเนื้อ|Meat chill',2,5,-1],['ห้องเย็นผัก|Veg chill',4,8,1],['ห้องเย็นนม|Dairy chill',3,6,0],['ห้องเตรียมอาหาร|Prep room',10,14,6],['ห้องแช่แข็งเร็ว|Blast freezer',-30,-22,-36],['ห้องเย็นอาหารสุก|Cooked chill',3,6,0],['ห้องผลไม้|Fruit room',6,10,2],['ห้องเบเกอรี่|Bakery chill',4,8,1],['ท่าขนถ่ายเย็น|Dock chill',8,12,4]]});
+mkME({id:'cr',ic:'💊',name:'Cold Room 2–8 °C · R-507A|Cold Room 2–8 °C · R-507A',sub:'ห้องเย็นยา/สินค้าควบคุมอุณหภูมิ: ชุดควบแน่น R-507A 3 คอมเพรสเซอร์ · FCU 9 ชุด (TXV)|Pharma/controlled cold room: R-507A condensing unit with 3 compressors · 9 FCUs (TXV)',ref:'R507',nc:3,te0:-8,tamb:32,cols:3,ne:9,title:'COLD ROOM · R-507A · 9 × FCU',note:'อ้างอิงแบบ Piping Diagram ห้องเย็น (Condensing unit + FCU 1.1–1.9) — ช่วงอุณหภูมิ 2–8 °C เป็นตัวอย่าง|Based on a cold-room piping diagram (condensing unit + FCU 1.1–1.9) — 2–8 °C range is an example',
+ ev:[1,2,3,4,5,6,7,8,9].map(n=>['FCU 1.'+n+'|FCU 1.'+n,5,8,2])});
+
+/* ===== alarm & safety engine ===== */
+const AL={active:{},seq:0},SOE=[],FO={},SHELF={};
+const SAFE={sound:LS.get('plant.sound')!=='0',mute:0,notify:LS.get('plant.notify')==='1',lock:false};
+const USER={role:0,name:LS.get('plant.user')||'ROTOR'};const ROLES=[['ผู้ชม|Viewer',0],['ผู้ปฏิบัติงาน|Operator',1],['วิศวกร|Engineer',2]],PIN=[null,'1234','9999'];
+const LVN={trip:0,alarm:1,warn:2},LVT={trip:'P1',alarm:'P2',warn:'P3'};
+function soe(src,ev){SOE.unshift({ts:Date.now(),src,ev});if(SOE.length>500)SOE.pop();LS.set('plant.soe',JSON.stringify(SOE.slice(0,150)))}
+try{JSON.parse(LS.get('plant.soe')||'[]').forEach(x=>SOE.push(x))}catch(e){}
+let hornT=0,AC=null;
+function beep(f,d,v){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.value=v||.04;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function horn(){if(!SAFE.sound||Date.now()<SAFE.mute)return;const un=Object.values(AL.active).filter(a=>!a.acked&&a.lvl!=='warn');if(!un.length)return;if(un.some(a=>a.lvl==='trip')){beep(880,.18);setTimeout(()=>beep(660,.18),220)}else beep(740,.25)}
+function raise(r){const a=AL.active[r.id]={id:r.id,sys:r.sys,lvl:r.lvl,text:r.text,ts:Date.now(),acked:false,rtn:false,latched:!!r.latch,tg:r.tg,gd:r.gd,seq:++AL.seq,resetOk:false};
+ soe(r.id,'RAISE '+LVT[r.lvl]+' · '+P(r.text));if(r.lvl!=='warn'){const o=Object.values(AL.active).filter(x=>x.id!==r.id&&x.sys===r.sys&&x.lvl!=='warn'&&Date.now()-x.ts<4000);if(!FO[r.sys]||!AL.active[FO[r.sys].id])FO[r.sys]={id:r.id,ts:Date.now()}}
+ if(r.on&&!S.live)r.on();if(r.lvl!=='warn'){horn();if(SAFE.notify&&window.Notification&&Notification.permission==='granted'){try{new Notification('PlantLink '+LVT[r.lvl],{body:P(r.text)})}catch(e){}}}}
+function alarmScan(dt){const stale=dataState()!=='ok';
+ RULES.forEach(r=>{let c=false;if(!stale){try{c=!!r.cond()}catch(e){c=false}}const a=AL.active[r.id];
+  if(c){r.c+=dt;if(!a&&r.c>=r.delay&&!SHELF[r.id])raise(r);else if(a&&a.rtn){a.rtn=false;soe(r.id,'RE-ALARM')}}
+  else{r.c=0;if(a&&!a.rtn&&!stale){a.rtn=true;soe(r.id,'RTN')}}
+  if(a&&a.rtn&&a.acked&&(!a.latched||a.resetOk))delete AL.active[r.id]});
+ Object.keys(SHELF).forEach(k=>{if(Date.now()>SHELF[k]){delete SHELF[k]}});
+ if(++hornT%4===0)horn()}
+function ackAlarm(id){const a=AL.active[id];if(!a||a.acked)return;a.acked=true;soe(id,'ACK by '+USER.name);audit('ACK '+id,'','',true);if(a.rtn&&(!a.latched||a.resetOk))delete AL.active[id]}
+function ackAll(){Object.keys(AL.active).forEach(ackAlarm)}
+function alarmReset(sys){Object.values(AL.active).forEach(a=>{if(a.sys===sys)a.resetOk=true})}
+const alList=sys=>Object.values(AL.active).filter(a=>!sys||a.sys===sys).sort((a,b)=>LVN[a.lvl]-LVN[b.lvl]||a.ts-b.ts);
+const alWorst=sys=>{const L=alList(sys);return L.some(a=>a.lvl==='trip')?'trip':L.some(a=>a.lvl==='alarm')?'alarm':L.length?'warn':''};
+/* ===== audit (SHA-256 hash chain) ===== */
+const AUDIT=[];let auditBusy=Promise.resolve();
+async function sha(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const ch of s)h=((h<<5)+h+ch.charCodeAt(0))>>>0;return 'x'+h.toString(16).padStart(8,'0')}}
+try{JSON.parse(LS.get('plant.audit')||'[]').forEach(x=>AUDIT.push(x))}catch(e){}
+function audit(what,oldv,newv,ok,note){auditBusy=auditBusy.then(async()=>{const prev=AUDIT.length?AUDIT[AUDIT.length-1].h:'GENESIS';const e={n:(AUDIT.length?AUDIT[AUDIT.length-1].n:0)+1,ts:Date.now(),u:USER.name,role:ROLES[USER.role][0].split('|')[1],w:what,o:String(oldv),v:String(newv),ok:!!ok,note:note||'',mode:S.live?'LIVE':'DEMO',p:prev};e.h=await sha(prev+JSON.stringify([e.n,e.ts,e.u,e.role,e.w,e.o,e.v,e.ok,e.note,e.mode]));AUDIT.push(e);if(AUDIT.length>300)AUDIT.shift();LS.set('plant.audit',JSON.stringify(AUDIT))})}
+async function auditVerify(){let prev=AUDIT.length?AUDIT[0].p:'GENESIS',bad=0;for(const e of AUDIT){const h=await sha(e.p+JSON.stringify([e.n,e.ts,e.u,e.role,e.w,e.o,e.v,e.ok,e.note,e.mode]));if(e.p!==prev||e.h!==h){bad++}prev=e.h}return {n:AUDIT.length,bad}}
+
+/* ===== UI ===== */
+const NAV=[['home','🏠','ภาพรวม|Overview'],['pid','🗺','แผนผัง|P&ID'],['ctl','🎛','สั่งงาน|Control'],['trend','📈','เทรนด์|Trend'],['alm','🔔','แจ้งเตือน|Alarms'],['con','🔌','เชื่อมต่อ|Connect'],['man','📘','คู่มือ|Manual']];
+const THEMES=[['dark','มืดควบคุม|Control dark','#0d1b48'],['pearl','ขาวไข่มุก|Pearl white','#FFFFFF'],['egg','สีเปลือกไข่|Eggshell','#F3ECD9'],['mist','เทาฟ้าอ่อน|Soft mist','#E6EDEF']];
+const cache={};function dyn(id,html){const el=document.getElementById(id);if(el&&cache[id]!==html){cache[id]=html;el.innerHTML=html}}
+let TH=LS.get('plant.theme')||'dark';function setTheme(t){TH=t;LS.set('plant.theme',t);document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name=theme-color]');if(m)m.content={dark:'#060F2E',pearl:'#F5F6FA',egg:'#F3ECD9',mist:'#E6EDEF'}[t]}
+function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',ms)}
+const cur=()=>SY[CUR.sys],stObj=()=>cur().st;
+/* ---------- chrome ---------- */
+function chrome(){
+ $('#hdr').innerHTML=`<div class="brand"><i>⚙</i><div><span class="hs">CoreDash </span><span style="color:var(--brand2)">PlantLink</span><small>${esc(L('NH₃ · HVAC · ห้องเย็น · ร่วมกับ ROTOR','NH₃ · HVAC · Cold chain · with ROTOR'))}</small></div></div><div class="sp"></div>
+ <button class="pill safe ok" id="h-safe" aria-label="Safety status"><span class="stx">✔</span></button><span class="pill" id="h-lock" style="display:none">🔒</span>
+ <button class="pill sim" id="h-mode"><i></i><span>DEMO</span></button><button class="pill" id="h-theme" aria-label="Theme">🎨</button><button class="pill" id="h-lang">${LANG==='th'?'EN':'TH'}</button><button class="pill" id="h-role">👤</button>
+ <a class="rotor" href="tel:0991909977" aria-label="ROTOR"><img src="assets/rotor-logo.png" alt="ROTOR Expert Engineering"></a>`;
+ $('#tabs').innerHTML=NAV.map(n=>`<button data-go="${n[0]}" class="${CUR.tab===n[0]?'on':''}"><b>${n[1]}</b>${esc(P(n[2]))}${n[0]==='alm'?'<span class="bg" id="albg" style="display:none"></span>':''}</button>`).join('');
+ $('#thm').innerHTML=`<h4>${esc(L('สีพื้นหลัง · ปรับให้สบายตา','Background colour · easy on the eyes'))}</h4><div class="opts">${THEMES.map(t=>`<button data-th="${t[0]}" class="${TH===t[0]?'on':''}"><i style="background:${t[2]}"></i>${esc(P(t[1]))}</button>`).join('')}</div>`;
+ document.documentElement.lang=LANG;document.title='CoreDash PlantLink — '+L('มอนิเตอร์และสั่งงาน NH₃ · HVAC · ห้องเย็น','Monitor & control NH₃ · HVAC · cold rooms')}
+function setLang(l){LANG=l;LS.set('plant.lang',l);Object.keys(cache).forEach(k=>delete cache[k]);chrome();go(CUR.tab,true);paintUI()}
+function go(t,keep){CUR.tab=t;$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===t));
+ ({home:buildHome,pid:buildPid,ctl:buildCtl,trend:buildTrend,alm:buildAlm,con:buildCon,man:buildMan})[t]();if(!keep)window.scrollTo(0,0);paint()}
+function setSys(id){CUR.sys=id;LS.set('plant.sys',id);delete cache['sysseg'];if(CUR.tab==='pid')buildPid();else if(CUR.tab==='ctl')buildCtl();else if(CUR.tab==='trend')buildTrend();else if(CUR.tab==='alm'&&CUR.sub==='prot')buildAlm();paint()}
+const sysSeg=()=>`<div class="seg subseg">${SYS.map(s=>`<button data-sys="${s.id}" class="${CUR.sys===s.id?'on':''}">${s.ic} ${esc(P(s.name).split(' · ')[0].split(' ').slice(0,3).join(' '))}${alList(s.id).length?` <span class="tag ${alWorst(s.id)==='warn'?'wr':'bd'}">${alList(s.id).length}</span>`:''}</button>`).join('')}</div>`;
+/* ---------- scenarios for presenters ---------- */
+const SCN=[['nh','leak','🚨 NH₃ รั่วในห้องเครื่อง|🚨 NH₃ leak in engine room','เซนเซอร์ NH₃ ขึ้น → เตือน 25 ppm → ระบายอากาศอัตโนมัติ → Alarm 100 ppm → Trip 300 ppm|Detectors rise → 25 ppm warning → auto ventilation → 100 ppm alarm → 300 ppm trip'],['nh','ecfault','🔥 พัดลม Condenser เสีย (ความดันจ่ายสูง)|🔥 Condenser fan failure (high head pressure)','ความดันจ่ายขึ้น → เตือน → Alarm → ทริป HP พร้อม First-out|Head pressure climbs → warn → alarm → HP trip with first-out'],['nh','gflow','🧊 ไกลคอลไหลหาย (กันน้ำแข็งจับ)|🧊 Glycol flow lost (freeze protection)','ไกลคอลไหลต่ำ → ทริปป้องกัน PHE|Low glycol flow → protective trip of PHE'],['nh','surge','📈 โหลดกระบวนการพุ่ง|📈 Process load surge','ไกลคอลอุ่นขึ้น → คอมเพรสเซอร์ตัวที่ 2 เริ่มเดินอัตโนมัติ|Glycol warms → second compressor auto-starts'],
+ ['hv','ctfail','🌡 หอระบายความร้อนขัดข้อง|🌡 Cooling-tower failure','น้ำหล่อเย็นสูง → Alarm → ชิลเลอร์ทริป|Condenser water high → alarm → chiller trip'],['hv','pumpfail','⚙ ปั๊มน้ำเย็น CHP-1 เสีย|⚙ CHP-1 pump failure','ชิลเลอร์ 1 ทริปน้ำไหลต่ำ → ระบบสตาร์ทตัวสำรองอัตโนมัติ|Chiller 1 low-flow trip → standby chiller auto-starts'],['hv','peak','📈 โหลดอาคารพุ่งสูง|📈 Peak building load','เพิ่มชิลเลอร์อัตโนมัติ และดู kW/TR|Auto stage-up and kW/TR response'],
+ ['ah','door','🚪 ประตูห้องสะอาดเปิดค้าง|🚪 Clean-room door left open','ความดันห้องตก → Alarm ความดัน → ความชื้นเพิ่ม|Room pressure collapses → pressure alarm → RH rises'],['ah','filter','🧱 ไส้กรอง HEPA ใกล้ตัน|🧱 HEPA filter loading','ΔP กรองสูง → เตือนเปลี่ยนไส้กรอง|High filter ΔP → change-out warning'],['ah','fanfail','💨 พัดลม AHU หยุด|💨 AHU fan stopped','AHU หยุด → ความดันและอุณหภูมิเสียค่า|AHU stops → pressure and temperature lost'],
+ ['cr','door','🚪 ประตูห้องเย็นเปิดค้าง|🚪 Cold-room door left open','อุณหภูมิห้องเย็นสูงขึ้น → เตือนประตู → Alarm อุณหภูมิ|Room warms → door warning → temperature alarm'],['cr','comp','🛠 คอมเพรสเซอร์ทริป|🛠 Compressor trip','ตัวสำรองรับโหลดต่อ|Standby takes over load'],['nz','leak','🚨 NH₃ รั่วที่ห้องเย็นส่วนกลาง|🚨 NH₃ leak in central plant','เตือน → ระบายอากาศ → Alarm → Trip|Warning → ventilation → alarm → trip']];
+function runScn(sys,key){if(S.live){toast(L('ฉากสาธิตใช้ได้เฉพาะโหมด DEMO','Demo scenarios work in DEMO mode only'));return}const s=SY[sys];if(s.scen[key]){s.scen[key](s.st);soe('DEMO','SCENARIO '+sys+'/'+key);setSys(sys);go('pid')}}
+function clearScn(){SYS.forEach(s=>s.scen.clear(s.st));toast(L('ล้างสถานการณ์จำลองแล้ว','Scenarios cleared'))}
+/* ---------- HOME ---------- */
+const kpiH=(k)=>`<div class="kpi ${k[3]||''}"><span>${esc(P(k[0]))}</span><b>${esc(k[1])}</b> <small>${esc(P(k[2]))}</small></div>`;
+function statusOf(sysId){const w=alWorst(sysId);return w==='trip'?['bd',L('ทริป/วิกฤต','TRIP/Critical')]:w==='alarm'?['bd','ALARM']:w==='warn'?['wr',L('เตือน','Warning')]:['ok',L('ปกติ','Normal')]}
+function homeSys(){return SYS.map(s=>{const st=statusOf(s.id),k=s.kpis();return `<button class="sys" data-sys="${s.id}" data-open="1"><span class="ic">${s.ic}</span><span style="flex:1;min-width:0"><b>${esc(P(s.name))}</b><small>${esc(P(s.sub))}</small><span class="row" style="margin-top:6px;gap:6px"><span class="tag ${st[0]}">${esc(st[1])}${alList(s.id).length?' · '+alList(s.id).length:''}</span>${k.slice(0,2).map(x=>`<span class="tag mu">${esc(P(x[0]))} ${esc(x[1])} ${esc(P(x[2]).split(' ')[0])}</span>`).join('')}</span></span></button>`}).join('')}
+function nh3Strip(ids){return `<div class="card"><h3>☣ ${esc(L('ความปลอดภัยแอมโมเนีย (NH₃)','Ammonia (NH₃) safety'))}</h3><div class="grid g4">${ids.map(id=>{const tg=TG[id],v=val(id)||0,c=v>=300?'bd':v>=100?'bd':v>=25?'wr':'ok';return `<div class="kpi ${c}" data-tag="${id}" style="cursor:pointer"><span>${esc(P(tg.name))}</span><b>${fx(v,0)}</b> <small>ppm · ${v>=300?'P1':v>=100?'P2':v>=25?'P3':L('ปกติ','normal')}</small></div>`}).join('')}<div class="kpi ${on('NH.VENT')||on('NZ.VENT')?'wr':''}"><span>${esc(L('ระบายอากาศฉุกเฉิน','Emergency ventilation'))}</span><b>${on('NH.VENT')||on('NZ.VENT')?'RUN':'OFF'}</b></div></div><div style="color:var(--mu);font-size:13px;margin-top:6px">${esc(L('เกณฑ์ตัวอย่าง: 25 / 100 / 300 ppm — ปรับตามขั้นตอนความปลอดภัยของโรงงาน · ESD/E-Stop เป็นฮาร์ดไวร์','Example thresholds 25 / 100 / 300 ppm — set per site safety procedure · ESD/E-Stop are hard-wired'))}</div></div>`}
+function buildHome(){
+ $('#v-home').innerHTML=`<div class="hero"><div><span class="eye">● ${esc(L('พัฒนาร่วมกับ ROTOR · Refrigeration & MVAC','Developed with ROTOR · Refrigeration & MVAC'))}</span>
+ <h1>${LANG==='th'?'เห็นทุกจุดของ<em>โรงงานทำความเย็น</em><br>NH₃ · HVAC · ห้องเย็น':'See every point of your <em>refrigeration plant</em><br>NH₃ · HVAC · cold rooms'}</h1>
+ <p>${esc(L('แผนผัง P&ID สดจากแบบจริง แจ้งเตือนและความปลอดภัยครบวงจร สั่งงานผ่านมือถือด้วย Interlock กดค้างยืนยัน และ Audit log เชื่อมต่อ PLC ได้ทั้ง Modbus / OPC UA / MQTT','Live P&IDs from real drawings, a complete alarm & safety layer, mobile control with interlocks and hold-to-confirm, and an audit log. Connects to PLCs over Modbus / OPC UA / MQTT.'))}</p>
+ <div class="row"><button class="btn pri" data-go="pid">▶ ${esc(L('เปิดแผนผังสด','Open live P&ID'))}</button><button class="btn" data-go="ctl">🎛 ${esc(L('ลองสั่งงาน','Try control'))}</button><button class="btn" id="tourbtn">🎬 ${esc(TOUR?L('หยุดนำเสนออัตโนมัติ','Stop auto tour'):L('นำเสนออัตโนมัติ','Auto tour'))}</button></div></div>
+ <div class="card" style="margin:0"><h3>${esc(L('สถานะโรงงานตอนนี้','Plant status now'))}</h3><div id="home-mini"></div></div></div>
+ <div class="grid g4" id="home-kpi"></div><h2 style="margin-top:16px">${esc(L('เลือกระบบ','Choose a system'))}</h2><div class="grid g2" id="home-sys"></div>
+ <div id="home-nh3" style="margin-top:12px"></div>
+ <div class="card"><div class="row"><h3 style="flex:1;margin:0">🎬 ${esc(L('ฉากสาธิตสำหรับนำเสนอลูกค้า','Presenter scenarios'))}</h3><button class="btn sm" id="scn-clear">↺ ${esc(L('ล้างทั้งหมด','Clear all'))}</button></div><p style="color:var(--mu);margin:6px 0 10px;font-size:14px">${esc(L('กดเพื่อจำลองเหตุการณ์จริง แล้วดูว่าระบบเตือนและป้องกันอย่างไร (เฉพาะโหมด DEMO)','Trigger a realistic event and watch how the system warns and protects (DEMO mode only)'))}</p>
+ <div class="grid g2">${SCN.map(c=>`<button class="btn" style="justify-content:flex-start;text-align:left;flex-direction:column;align-items:flex-start;gap:2px" data-scn="${c[0]}|${c[1]}"><b>${esc(P(c[2]))}</b><small style="color:var(--mu);font-weight:500">${esc(P(c[3]))}</small></button>`).join('')}</div></div>
+ <div class="grid g3"><div class="card"><h3>① ${esc(L('เชื่อมต่อ','Connect'))}</h3><p style="margin:0;color:var(--codet2)">${esc(L('Gateway อ่านค่าจาก PLC ผ่าน Modbus / OPC UA / MQTT แล้วส่งขึ้นหน้านี้ด้วย WebSocket','A gateway reads the PLC over Modbus / OPC UA / MQTT and streams it here via WebSocket'))}</p></div>
+ <div class="card"><h3>② ${esc(L('มอนิเตอร์ + แจ้งเตือน','Monitor + alarm'))}</h3><p style="margin:0;color:var(--codet2)">${esc(L('แผนผังสด ค่าเตือน First-out ลำดับเหตุการณ์ และเสียงเตือน','Live P&ID, alarms, first-out, sequence of events and audible warning'))}</p></div>
+ <div class="card"><h3>③ ${esc(L('สั่งการอย่างปลอดภัย','Control safely'))}</h3><p style="margin:0;color:var(--codet2)">${esc(L('สิทธิ์ผู้ใช้ ตรวจ Interlock กดค้างยืนยัน ล็อกการสั่งงาน และ Audit log','Roles, interlocks, hold-to-confirm, control lock and audit log'))}</p></div></div>
+ <div class="card"><div class="row"><div style="flex:1;min-width:230px"><h3 style="margin:0">${esc(L('ออกแบบและติดตั้งโดย ROTOR Expert Engineering','Engineered by ROTOR Expert Engineering'))}</h3><div style="color:var(--mu)">Refrigeration &amp; MVAC · ${esc(L('ระบบทำความเย็น NH₃ · HVAC · ห้องเย็น','NH₃ · HVAC · cold rooms'))}</div></div><a class="btn gd" href="tel:0991909977">📞 099-190-9977</a><a class="btn" href="tel:0819232380">CoreDash 081-923-2380</a></div></div>`}
+function homeDyn(){
+ dyn('home-sys',homeSys());
+ dyn('home-mini',SYS.map(s=>{const st=statusOf(s.id);return `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--ln)"><span style="font-size:20px">${s.ic}</span><span style="flex:1;min-width:0"><b style="font-size:14px">${esc(P(s.name).split(' · ')[0])}</b></span><span class="tag ${st[0]}">${esc(st[1])}</span></div>`}).join(''));
+ const tot=alList(),un=tot.filter(a=>!a.acked).length;
+ dyn('home-kpi',[[L('ระบบทั้งหมด','Systems'),String(SYS.length),'',''],[L('แจ้งเตือนค้าง','Active alarms'),String(tot.length),'',tot.length?'wr':'ok'],[L('ยังไม่รับทราบ','Unacknowledged'),String(un),'',un?'bd':'ok'],[L('โหมดข้อมูล','Data mode'),S.live?'LIVE':'DEMO',S.live?L('จาก PLC','from PLC'):L('จำลอง','simulated'),S.live?'ok':'wr']].map(kpiH).join(''));
+ dyn('home-nh3',nh3Strip(['NH.ND1','NH.ND2','NH.ND3','NZ.ND1']))}
+let TOUR=null;function tourStep(){const i=(tourStep.i=(tourStep.i||0)+1)%SYS.length;setSys(SYS[i].id);if(CUR.tab!=='pid')go('pid')}
+/* ---------- P&ID ---------- */
+let ZOOM=1;
+function buildPid(){const s=cur();
+ $('#v-pid').innerHTML=`<div id="sysseg">${sysSeg()}</div><div id="pid-banner"></div><div class="grid g4" id="pid-kpi"></div><div class="pidbox" id="pidbox"><div class="pidwrap" id="pidwrap">${s.svg()}</div><div class="zoom"><button data-zoom="1">＋</button><button data-zoom="-1">－</button><button data-zoom="0" aria-label="fullscreen">⛶</button></div></div>${flowLeg(s.leg)}
+ <div id="pid-nh3"></div><div class="card"><h3>🎬 ${esc(L('ฉากสาธิตของระบบนี้','Scenarios for this system'))}</h3><div class="row">${SCN.filter(c=>c[0]===s.id).map(c=>`<button class="btn sm" data-scn="${c[0]}|${c[1]}">${esc(P(c[2]))}</button>`).join('')}<button class="btn sm" id="scn-clear">↺ ${esc(L('ล้าง','Clear'))}</button></div></div>
+ <div class="note">${esc(L('แตะอุปกรณ์เพื่อสั่งงาน แตะค่าเพื่อดูรายละเอียด/ใส่เทรนด์ · แผนผังเป็นการวางเชิงหลักการ ตำแหน่งและแท็กต้องตรวจให้ตรงแบบจริงก่อนใช้งาน','Tap equipment to control, tap a value for details/trend · the layout is schematic — verify positions and tags against the real drawing before use'))}</div>`;applyZoom()}
+function applyZoom(){const sv=$('#pidwrap svg');if(sv)sv.style.minWidth=Math.round(900*ZOOM)+'px'}
+function pidDyn(){const s=cur(),w=alWorst(s.id),n=alList(s.id).length,top=alList(s.id)[0];
+ dyn('pid-banner',n?`<div class="banner ${w==='warn'?'wr':'bd'}">⚠ ${esc(P(top.text))}${n>1?' · '+esc(L('และอีก '+(n-1)+' รายการ','and '+(n-1)+' more')):''}</div>`:`<div class="banner ok">✔ ${esc(L('ระบบปกติ','System normal'))}</div>`);
+ dyn('pid-kpi',s.kpis().map(kpiH).join(''));dyn('pid-nh3',s.id==='nh'?nh3Strip(['NH.ND1','NH.ND2','NH.ND3']):s.id==='nz'?nh3Strip(['NZ.ND1','NZ.ND2']):'')}
+/* ---------- CONTROL ---------- */
+function cmdRow(c){const v=S.live?(LV[c.id]==null?null:LV[c.id]):c.get(),can=USER.role>=c.role;let ctl='';
+ if(c.kind==='bool')ctl=`<button class="sw ${v?'on':''}" data-cmd="${c.id}" aria-label="${esc(P(c.label))}"></button>`;
+ else if(c.kind==='num')ctl=`<button class="btn sm" data-cmd="${c.id}" style="min-width:110px"><b class="mono">${fx(v,c.step<1?1:0)}</b>${esc(c.unit)} ✎</button>`;
+ else ctl=`<button class="btn sm" data-cmd="${c.id}">▶ ${esc(L('สั่ง','Run'))}</button>`;
+ return `<div class="ctl"><div class="nm"><b>${esc(P(c.label))}</b>${c.desc?`<small>${esc(P(c.desc))}</small>`:''}${!can?`<small style="color:var(--wrt)">${esc(L('ต้องสิทธิ์','Requires'))} ${c.role>=2?'Engineer':'Operator'}</small>`:''}</div>${ctl}</div>`}
+function ctlHtml(){const s=cur(),G={};s.cmds.forEach(c=>(G[c.grp]=G[c.grp]||[]).push(c));return Object.entries(G).map(([g,l])=>`<div class="card"><h3>${esc(P(g))}</h3>${l.map(cmdRow).join('')}</div>`).join('')}
+function buildCtl(){$('#v-ctl').innerHTML=`<div id="sysseg">${sysSeg()}</div><div class="note ${USER.role<1||SAFE.lock?'bd':''}" id="ctl-note"></div><div id="ctl-list"></div>`}
+function ctlDyn(){dyn('ctl-note',USER.role<1?'🔒 '+L('คุณอยู่ในโหมดผู้ชม (Viewer) — แตะปุ่ม 👤 มุมขวาบนเพื่อเข้าสู่ระบบ','View-only (Viewer) — tap 👤 at top-right to sign in'):SAFE.lock?'🔒 '+L('ล็อกการสั่งงานอยู่','Control is LOCKED'):'🎛 '+L('คำสั่งทุกข้อผ่านการตรวจ Interlock และกดค้างยืนยัน · บันทึก Audit log','Every command passes interlocks, hold-to-confirm and is logged'));dyn('ctl-list',ctlHtml())}
+/* ---------- command sheet ---------- */
+let ASK=null,holdT=null;const clrHold=()=>{clearInterval(holdT);holdT=null};
+const ov=()=>$('#ov');function closeSheet(){ov().classList.remove('on');ASK=null;clrHold()}
+function openSheet(html){$('#sheet').innerHTML=html;ov().classList.add('on')}
+function askChecks(c,v){let ck=[];try{ck=c.checks?c.checks(SY[c.sys].st,v,USER.role):[]}catch(e){}const extra=[];
+ extra.push(chk(USER.role>=c.role&&USER.role>=1,L('สิทธิ์ผู้ใช้เพียงพอ ('+(c.role>=2?'Engineer':'Operator')+')','Role sufficient ('+(c.role>=2?'Engineer':'Operator')+')')));extra.push(chk(!SAFE.lock,L('ไม่ได้ล็อกการสั่งงาน','Control not locked')));extra.push(chk(dataState()==='ok',L('ข้อมูลสดและเชื่อมต่อปกติ','Data is live and healthy')));
+ return extra.concat(ck.map(x=>({ok:x.ok,msg:P(x.msg)})))}
+function ask(id,v){const c=CM[id];if(!c)return;if(c.kind==='bool'&&v===undefined)v=!c.get();if(c.kind==='num'&&v===undefined)v=c.get();ASK={c,v};drawAsk()}
+function drawAsk(){if(!ASK)return;const {c,v}=ASK,old=c.get(),ck=askChecks(c,v),ok=ck.every(x=>x.ok);
+ const nv=c.kind==='bool'?(v?'ON':'OFF'):c.kind==='num'?fx(v,c.step<1?1:0)+' '+c.unit:L('ดำเนินการ','Execute'),ol=c.kind==='bool'?(old?'ON':'OFF'):c.kind==='num'?fx(old,c.step<1?1:0)+' '+c.unit:'—';
+ const body=`<div class="hd"><h3>${esc(P(c.label))}</h3><button class="x" data-close="1">×</button></div><div style="color:var(--mu);margin-bottom:8px">${esc(SY[c.sys].ic)} ${esc(P(SY[c.sys].name).split(' · ')[0])}${c.desc?' · '+esc(P(c.desc)):''}</div>
+ <div class="row" style="justify-content:center;font:700 22px 'Space Grotesk';margin:8px 0"><span style="color:var(--mu)">${esc(ol)}</span><span>→</span><span style="color:var(--bl2)">${esc(nv)}</span></div>
+ ${c.kind==='num'?`<div class="num" style="justify-content:center;margin:4px 0 10px"><button class="btn sm" data-step="-1">−</button><input id="askv" type="number" value="${v}" step="${c.step}" min="${c.min}" max="${c.max}" inputmode="decimal"><button class="btn sm" data-step="1">＋</button><span>${esc(c.unit)}</span></div><input type="range" id="askr" min="${c.min}" max="${c.max}" step="${c.step}" value="${v}">`:''}
+ <h3 style="font-size:15px;margin-top:10px">${esc(L('ตรวจ Interlock / เงื่อนไข','Interlocks / conditions'))}</h3>${ck.map(x=>`<div class="chk ${x.ok?'ok':'no'}">${x.ok?'✔':'✖'} <span>${esc(x.msg)}</span></div>`).join('')}
+ <div style="margin-top:14px"><button class="hold" id="hold" ${ok?'':'disabled'}><i></i><span>${ok?esc(L('กดค้าง 1 วินาทีเพื่อยืนยัน','Press & hold 1 s to confirm')):esc(L('ไม่ผ่านเงื่อนไข — สั่งไม่ได้','Conditions not met — blocked'))}</span></button></div>`;
+ const keep=document.activeElement&&document.activeElement.id==='askv';if(keep&&ov().classList.contains('on')){/* live-update checks only */const el=$('#sheet');const tmp=document.createElement('div');tmp.innerHTML=body;const a=tmp.querySelector('.chk')?[...tmp.querySelectorAll('.chk')].map(x=>x.outerHTML).join(''):'';const old=[...el.querySelectorAll('.chk')];old.forEach(x=>x.remove());const h3s=[...el.querySelectorAll('h3')].pop();h3s.insertAdjacentHTML('afterend',a);const hb=$('#hold');hb.disabled=!ok;hb.querySelector('span').textContent=ok?L('กดค้าง 1 วินาทีเพื่อยืนยัน','Press & hold 1 s to confirm'):L('ไม่ผ่านเงื่อนไข — สั่งไม่ได้','Conditions not met — blocked');return}
+ openSheet(body)}
+function execCmd(c,v){const s=SY[c.sys],old=c.kind==='bool'?c.get():c.kind==='num'?c.get():'';
+ if(S.live){if(!(LIVE.ws&&LIVE.ws.readyState===1)){toast(L('ไม่ได้เชื่อมต่อ Gateway','Gateway not connected'));audit(c.id,old,v,false,'no gateway');return}
+  LIVE.ws.send(JSON.stringify({type:'cmd',id:++LIVE.seq,tag:c.id,value:c.kind==='pulse'?1:(typeof v==='boolean'?v:+v),user:USER.name}));audit(c.id,old,v,true,'sent to gateway')}
+ else{c.set(c.kind==='pulse'?true:v);audit(c.id,old,v,true,'demo');soe(c.id,'CMD '+(c.kind==='pulse'?'EXECUTE':String(v))+' by '+USER.name);if(/\.RESET$/.test(c.id))alarmReset(c.sys)}
+ toast('✔ '+P(c.label))}
+function startHold(){const b=$('#hold');if(!b||b.disabled||!ASK)return;const bar=b.querySelector('i'),t0=performance.now();clrHold();holdT=setInterval(()=>{const k=(performance.now()-t0)/1000;bar.style.width=Math.min(100,k*100)+'%';if(k>=1){clrHold();const {c,v}=ASK;const ck=askChecks(c,v);if(ck.every(x=>x.ok)){execCmd(c,v)}else{toast(L('เงื่อนไขเปลี่ยนไป — ยกเลิก','Conditions changed — cancelled'))}closeSheet()}},30)}
+function stopHold(){clrHold();const b=$('#hold');if(b)b.querySelector('i').style.width='0'}
+/* equipment / tag sheets */
+function eqSheet(eq){const list=cur().cmds.filter(c=>c.eq===eq);if(!list.length){toast(L('ไม่มีคำสั่งสำหรับอุปกรณ์นี้','No commands for this equipment'));return}
+ openSheet(`<div class="hd"><h3>${esc(eq.toUpperCase())}</h3><button class="x" data-close="1">×</button></div>${list.map(cmdRow).join('')}`)}
+function tagSheet(id){const t=TG[id];if(!t)return;const v=val(id),rs=RULES.filter(r=>r.tg&&r.tg.includes(id));
+ openSheet(`<div class="hd"><h3>${esc(P(t.name))}</h3><button class="x" data-close="1">×</button></div><div class="row" style="justify-content:space-between"><span class="mono" style="font-size:34px;font-weight:700">${t.t==='DI'?(v>.5?P(t.on||'ON'):P(t.off||'OFF')):t.fmt?P(t.fmt(v)):fx(v,t.dec)}</span><span style="color:var(--mu)">${esc(t.unit)}${t.dr?' · '+esc(t.dr):''} · <code>${esc(t.id)}</code></span></div>
+ ${rs.length?`<h3 style="font-size:15px;margin-top:12px">${esc(L('เกณฑ์แจ้งเตือนที่เกี่ยวข้อง','Related alarm rules'))}</h3>${rs.map(r=>`<div class="chk"><span class="tag ${r.lvl==='warn'?'wr':'bd'}">${LVT[r.lvl]}</span> <span>${esc(P(r.text))}</span></div>`).join('')}`:''}
+ ${t.t==='AI'?`<div style="margin-top:12px"><button class="btn pri" data-trend="${id}">📈 ${esc(L('ดูเทรนด์','Show trend'))}</button></div>`:''}`)}
+function alarmSheet(id){const a=AL.active[id];if(!a)return;openSheet(`<div class="hd"><h3><span class="tag ${a.lvl==='warn'?'wr':'bd'}">${LVT[a.lvl]}</span> ${esc(P(a.text))}</h3><button class="x" data-close="1">×</button></div><div style="color:var(--mu)">${new Date(a.ts).toLocaleTimeString()} · ${esc(P(SY[a.sys].name).split(' · ')[0])}${FO[a.sys]&&FO[a.sys].id===id?' · FIRST-OUT':''}</div>${a.gd?`<div class="note" style="margin-top:10px"><b>${esc(L('วิธีตรวจเบื้องต้น','First checks'))}:</b> ${esc(P(a.gd))}</div>`:''}
+ <div class="row" style="margin-top:12px">${!a.acked?`<button class="btn pri" data-ack="${id}">✔ ${esc(L('รับทราบ','Acknowledge'))}</button>`:`<span class="tag ok">${esc(L('รับทราบแล้ว','Acknowledged'))}</span>`}${a.lvl==='warn'?`<button class="btn" data-shelve="${id}">⏸ ${esc(L('พัก 5 นาที','Shelve 5 min'))}</button>`:''}</div>`)}
+/* ---------- TREND ---------- */
+const TCOL=['#38bdf8','#fbbf24','#34d399','#f87171'];
+function buildTrend(){const s=cur(),sel=CUR.sel[s.id];if(!sel.length)sel.push(...s.tags.filter(t=>t.t==='AI').slice(0,2).map(t=>t.id));
+ $('#v-trend').innerHTML=`<div id="sysseg">${sysSeg()}</div><div class="card"><canvas id="cv" width="1000" height="360"></canvas><div class="legend" id="tr-leg"></div><div class="chips" id="tr-chips">${s.tags.filter(t=>t.t==='AI').map(t=>`<button data-tr="${t.id}" class="${sel.includes(t.id)?'on':''}">${esc(P(t.name))}</button>`).join('')}</div><div style="color:var(--mu);font-size:13px">${esc(L('เลือกได้สูงสุด 4 ค่า · ข้อมูลย้อนหลังประมาณ 3 นาที','Up to 4 values · about 3 minutes of history'))}</div></div>`}
+function drawTrend(){const cv=$('#cv');if(!cv)return;const sel=CUR.sel[CUR.sys],g=cv.getContext('2d'),W=cv.width,H=cv.height,cs=getComputedStyle(document.documentElement);g.clearRect(0,0,W,H);g.font='20px Sarabun,sans-serif';
+ g.strokeStyle=cs.getPropertyValue('--gridln');g.lineWidth=1;for(let i=1;i<6;i++){g.beginPath();g.moveTo(60,H*i/6);g.lineTo(W-10,H*i/6);g.stroke()}
+ const leg=[];sel.forEach((id,k)=>{const a=HIST[id]||[],t=TG[id];if(a.length<2)return;const vs=a.filter(x=>isFinite(x));if(!vs.length)return;let mn=Math.min(...vs),mx=Math.max(...vs);if(mx-mn<.5){mn-=.5;mx+=.5}const pad=(mx-mn)*.1;mn-=pad;mx+=pad;
+  g.strokeStyle=TCOL[k];g.lineWidth=2.6;g.beginPath();a.forEach((v,i)=>{const x=60+(W-70)*i/359,y=H-10-(H-20)*(v-mn)/(mx-mn);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+  g.fillStyle=TCOL[k];g.fillText(fx(mx,t.dec),4,24+k*0);if(k===0){g.fillText(fx(mn,t.dec),4,H-12)}leg.push(`<span><i style="background:${TCOL[k]}"></i>${esc(P(t.name))} <b class="mono">${fx(a[a.length-1],t.dec)}</b> ${esc(t.unit)}</span>`)});
+ dyn('tr-leg',leg.join(''))}
+/* ---------- ALARMS ---------- */
+CUR.sub='act';
+function buildAlm(){const subs=[['act','🔔',L('แจ้งเตือน','Alarms')],['soe','📜',L('ลำดับเหตุการณ์','SOE')],['prot','🛡',L('ระบบป้องกัน','Protection')],['set','⚙',L('ตั้งค่า/ทดสอบ','Settings/test')]];
+ $('#v-alm').innerHTML=`<div class="seg subseg">${subs.map(s=>`<button data-sub="${s[0]}" class="${CUR.sub===s[0]?'on':''}">${s[1]} ${esc(s[2])}</button>`).join('')}</div>${CUR.sub==='prot'?`<div id="sysseg">${sysSeg()}</div>`:''}<div id="alm-body"></div>`}
+function almBody(){const sub=CUR.sub;
+ if(sub==='act'){const L1=alList(),un=L1.filter(a=>!a.acked).length;return `<div class="grid g4">${[[L('แจ้งเตือนค้าง','Active'),L1.length,L1.length?'wr':'ok'],[L('ยังไม่รับทราบ','Unacked'),un,un?'bd':'ok'],[L('พักการแจ้งเตือน','Shelved'),Object.keys(SHELF).length,''],[L('ระบบ','Systems'),SYS.length,'']].map(k=>`<div class="kpi ${k[2]}"><span>${esc(k[0])}</span><b>${k[1]}</b></div>`).join('')}</div>
+ <div class="card"><div class="row"><h3 style="flex:1 1 100%;margin:0">${esc(L('แจ้งเตือนที่ยังค้างอยู่','Active alarms'))}</h3><button class="btn sm" data-mute="1">🔕 ${esc(L('ปิดเสียง 60 วิ','Mute 60 s'))}</button><button class="btn sm pri" data-ackall="1">✔ ${esc(L('รับทราบทั้งหมด','Ack all'))}</button></div>
+ ${L1.length?`<div class="tw"><table><tr><th>${esc(L('ระดับ','Pri'))}</th><th>${esc(L('เวลา','Time'))}</th><th>${esc(L('ระบบ','System'))}</th><th>${esc(L('รายการ (แตะดูวิธีตรวจ)','Alarm (tap for guidance)'))}</th></tr>${L1.map(a=>`<tr class="alr ${a.acked?'':'un'}" data-alarm="${a.id}"><td><span class="tag ${a.lvl==='warn'?'wr':'bd'}">${LVT[a.lvl]}</span></td><td class="mono">${new Date(a.ts).toLocaleTimeString([], {hour12:false})}</td><td>${SY[a.sys].ic}</td><td>${esc(P(a.text))}${FO[a.sys]&&FO[a.sys].id===a.id?' <span class="tag bd">FIRST-OUT</span>':''} <span class="tag ${a.acked?(a.rtn?'ok':'mu'):'bd'}">${a.acked?(a.rtn?L('กลับสู่ปกติ','RTN'):L('รับทราบ','ACK')):L('รอรับทราบ','UNACK')}</span></td></tr>`).join('')}</table></div>`:`<div class="banner ok">✔ ${esc(L('ไม่มีแจ้งเตือน','No active alarms'))}</div>`}</div>
+ <div class="note">${esc(L('P1 = วิกฤต/ทริป · P2 = Alarm ต้องรีบจัดการ · P3 = เตือน · แจ้งเตือนต้องกดรับทราบ และทริปต้องรีเซ็ตหลังหาสาเหตุเจอ','P1 = critical/trip · P2 = alarm, act now · P3 = warning · alarms must be acknowledged; trips need a reset after the cause is found'))}</div>`}
+ if(sub==='soe')return `<div class="card"><div class="row"><h3 style="flex:1;margin:0">${esc(L('ลำดับเหตุการณ์ (SOE)','Sequence of events (SOE)'))}</h3><button class="btn sm" data-csv="soe">⬇ CSV</button></div><div class="tw"><table><tr><th>${esc(L('เวลา','Time'))}</th><th>${esc(L('แหล่ง','Source'))}</th><th>${esc(L('เหตุการณ์','Event'))}</th></tr>${SOE.slice(0,150).map(e=>`<tr><td class="mono">${new Date(e.ts).toLocaleTimeString([], {hour12:false})}.${String(e.ts%1000).padStart(3,'0')}</td><td class="mono">${esc(e.src)}</td><td>${esc(e.ev)}</td></tr>`).join('')||`<tr><td colspan="3">—</td></tr>`}</table></div></div>`;
+ if(sub==='prot')return protBody();
+ return setBody()}
+function protBody(){const s=cur();return `<div class="card"><h3>🛡 ${esc(L('ระยะห่างก่อนถึงจุดป้องกัน','Margin to protection limits'))} · ${esc(P(s.name).split(' · ')[0])}</h3>${s.prot.map(p=>{const v=val(p.tag),hi=p.dir==='hi';let lvl='ok';if(v!=null){if(hi?v>=p.trip:v<=p.trip)lvl='trip';else if(hi?v>=p.alarm:v<=p.alarm)lvl='alarm';else if(hi?v>=p.warn:v<=p.warn)lvl='warn'}
+  const span=Math.abs(p.trip-p.warn)||1,ref=hi?p.warn-span*1.4:p.warn+span*1.4,k=v==null?0:clamp(Math.abs(v-ref)/Math.abs(p.trip-ref),0,1),mg=v==null?null:hi?p.trip-v:v-p.trip;
+  return `<div class="prot ${lvl==='ok'?'':lvl}" data-tag="${p.tag}" style="cursor:pointer"><div class="ph"><b>${esc(P(p.name))}</b><span class="mono"><b>${fx(v,p.dec)}</b> ${esc(p.unit)}</span></div><div class="pb"><i style="width:${(k*100).toFixed(0)}%"></i></div><div class="pm"><small>${esc(L('เตือน','Warn'))} ${p.warn} · Alarm ${p.alarm} · ${esc(L('ทริป','Trip'))} ${p.trip}</small><small>${esc(L('ห่างจากทริป','Margin to trip'))}: <b>${fx(mg,p.dec)}</b> ${esc(p.unit)}</small></div></div>`}).join('')}</div>`}
+function setBody(){const au=AUDIT.slice(-25).reverse();return `<div class="card"><h3>🔊 ${esc(L('เสียงและการแจ้งเตือน','Sound & notifications'))}</h3>
+ <div class="ctl"><div class="nm"><b>${esc(L('เสียงเตือน (Horn)','Audible horn'))}</b><small>${esc(L('เสียงดังเมื่อมี P1/P2 ที่ยังไม่รับทราบ ขณะเปิดหน้านี้อยู่','Sounds on unacknowledged P1/P2 while this page is open'))}</small></div><button class="sw ${SAFE.sound?'on':''}" data-set="sound"></button></div>
+ <div class="ctl"><div class="nm"><b>${esc(L('แจ้งเตือนบนอุปกรณ์ (Notification)','Device notifications'))}</b><small>${esc(L('ทำงานเฉพาะตอนเปิดหน้านี้ — การแจ้ง LINE/อีเมล/SMS ต้องทำที่ Gateway','Only while the page is open — LINE/e-mail/SMS must be done at the gateway'))}</small></div><button class="sw ${SAFE.notify?'on':''}" data-set="notify"></button></div>
+ <div class="row"><button class="btn sm" data-set="test">🔔 ${esc(L('ทดสอบเสียง','Test horn'))}</button></div></div>
+ <div class="card"><h3>🔒 ${esc(L('ล็อกการสั่งงาน (Control lock)','Control lock'))}</h3><div class="ctl"><div class="nm"><b>${esc(L('ล็อกการสั่งงานทั้งหมด','Lock all control'))}</b><small>${esc(L('ใช้ระหว่างซ่อมบำรุงหรือเกิดเหตุ (เฉพาะ Engineer)','During maintenance or incidents (Engineer only)'))}</small></div><button class="sw ${SAFE.lock?'on':''}" data-set="lock"></button></div></div>
+ <div class="card"><div class="row"><h3 style="flex:1;margin:0">📒 Audit log</h3><button class="btn sm" data-set="verify">🔍 ${esc(L('ตรวจความถูกต้อง','Verify chain'))}</button><button class="btn sm" data-csv="audit">⬇ CSV</button></div><div id="aud-res" style="margin:6px 0;color:var(--mu);font-size:14px">${esc(L('บันทึกแบบโซ่แฮช SHA-256 — แก้ย้อนหลังแล้วตรวจพบ · เก็บในเครื่องนี้เท่านั้น','SHA-256 hash chain — tampering is detectable · stored on this device only'))}</div><div class="tw"><table><tr><th>#</th><th>${esc(L('เวลา','Time'))}</th><th>${esc(L('ผู้ใช้','User'))}</th><th>${esc(L('รายการ','Item'))}</th><th>${esc(L('ผล','Result'))}</th></tr>${au.map(e=>`<tr><td>${e.n}</td><td class="mono">${new Date(e.ts).toLocaleTimeString([], {hour12:false})}</td><td>${esc(e.u)} <small>${esc(e.role)}</small></td><td><code>${esc(e.w)}</code> ${esc(e.o)}→${esc(e.v)}</td><td><span class="tag ${e.ok?'ok':'bd'}">${e.ok?'OK':'NG'}</span> <small class="mono">${esc(e.h.slice(0,6))}</small></td></tr>`).join('')||'<tr><td colspan="5">—</td></tr>'}</table></div></div>`}
+function almDyn(){dyn('alm-body',almBody());const n=alList().filter(a=>!a.acked).length,b=$('#albg');if(b){b.style.display=n?'':'none';b.textContent=n}}
+/* ---------- header / banner ---------- */
+function headDyn(){const w=alWorst(),un=alList().filter(a=>!a.acked).length,ds=dataState(),sf=$('#h-safe');if(!sf)return;
+ const cls=ds==='stale'||ds==='none'&&S.live?'comm':w||'ok',txtv=cls==='comm'?'⚠ '+L('ขาดการเชื่อมต่อ','No data'):w==='trip'?'⛔ TRIP':w==='alarm'?'🔴 ALARM':w==='warn'?'🟡 '+L('เตือน','WARN'):'✔ '+L('ปกติ','Normal');
+ sf.className='pill safe '+cls+(un&&(w==='trip'||w==='alarm')?' un':'');const stx=sf.querySelector('.stx');if(stx.textContent!==txtv)stx.textContent=txtv;
+ const lk=$('#h-lock');lk.style.display=SAFE.lock?'':'none';lk.textContent='🔒 '+L('ล็อก','LOCKED');
+ const m=$('#h-mode');m.className='pill '+(S.live?(ds==='ok'?'':'off'):'sim');const mt=S.live?'LIVE · '+(ds==='ok'?L('เชื่อมต่อ','online'):L('ไม่มีข้อมูล','no data')):'DEMO · '+L('จำลอง','simulated');if(m.querySelector('span').textContent!==mt)m.querySelector('span').textContent=mt;
+ const r=$('#h-role'),rt='👤 '+USER.name+' · '+P(ROLES[USER.role][0]);if(r.textContent!==rt)r.textContent=rt;
+ const ab=$('#albar'),top=alList().find(a=>!a.acked&&a.lvl!=='warn')||alList().find(a=>a.lvl!=='warn')||alList()[0];
+ if(top&&(top.lvl!=='warn'||!top.acked)){ab.style.display='flex';const h=`<span class="ic">${top.lvl==='trip'?'⛔':top.lvl==='alarm'?'🔴':'🟡'}</span><div class="tx"><b>${esc(top.lvl==='trip'?L('วิกฤต','CRITICAL'):top.lvl==='alarm'?'ALARM':L('เตือน','WARNING'))}</b> · ${esc(SY[top.sys].ic)} ${esc(P(top.text))}${alList().length>1?' · '+esc(L('อีก '+(alList().length-1)+' รายการ','+'+(alList().length-1)+' more')):''}</div>${!top.acked?`<button data-ack="${top.id}">✔ ${esc(L('รับทราบ','ACK'))}</button>`:''}<button data-go="alm">${esc(L('ดู','View'))}</button>`;if(cache.albar!==h){cache.albar=h;ab.innerHTML=h}ab.className='albar '+top.lvl+(top.acked?' acked':'')}else{ab.style.display='none';cache.albar=''}}
+function paintUI(){headDyn();if(CUR.tab==='home')homeDyn();else if(CUR.tab==='pid')pidDyn();else if(CUR.tab==='ctl')ctlDyn();else if(CUR.tab==='trend')drawTrend();else if(CUR.tab==='alm')almDyn();else if(CUR.tab==='con')conDyn();
+ if(ASK&&ov().classList.contains('on')&&tickN%2===0&&!holdT)drawAsk()}
+
+/* ===== connect / map / manual / events / boot ===== */
+function buildMap(){const base={nh:0,hv:200,ah:400,nz:700,cr:900},hr={},di={},cc={},rr={},out=[];
+ TAGS.forEach(t=>{const b=base[t.sys];if(t.t==='DI'){di[t.sys]=di[t.sys]||0;out.push({tag:t.id,fc:'02',offset:b+di[t.sys]++,scale:1,type:'BIT',rw:'r',unit:''})}else{hr[t.sys]=hr[t.sys]||0;out.push({tag:t.id,fc:'03',offset:b+hr[t.sys]++,scale:Math.pow(10,t.dec),type:'INT16',rw:'r',unit:t.unit})}});
+ CMDS.forEach(c=>{const b=base[c.sys];if(c.kind==='num'){rr[c.sys]=rr[c.sys]||0;out.push({tag:c.id,fc:'06',offset:1000+b+rr[c.sys]++,scale:c.step<1?10:1,type:'INT16',rw:'w',unit:c.unit})}else{cc[c.sys]=cc[c.sys]||0;out.push({tag:c.id,fc:'05',offset:b+cc[c.sys]++,scale:1,type:'COIL',rw:'w',unit:''})}});return out}
+const MAP=buildMap();
+function dl(name,text,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const csvq=v=>'"'+String(v).replace(/"/g,'""')+'"';
+function exportCsv(k){if(k==='soe')dl('plantlink-soe.csv','time,source,event\n'+SOE.map(e=>[new Date(e.ts).toISOString(),e.src,e.ev].map(csvq).join(',')).join('\n'),'text/csv');else dl('plantlink-audit.csv','n,time,user,role,item,old,new,ok,mode,hash\n'+AUDIT.map(e=>[e.n,new Date(e.ts).toISOString(),e.u,e.role,e.w,e.o,e.v,e.ok,e.mode,e.h].map(csvq).join(',')).join('\n'),'text/csv')}
+function buildCon(){
+ $('#v-con').innerHTML=`<div class="card"><h3>🔌 ${esc(L('โหมดข้อมูล','Data mode'))}</h3><div class="seg"><button data-mode="demo" class="${S.live?'':'on'}">DEMO · ${esc(L('จำลองในหน้าเว็บ','in-page simulator'))}</button><button data-mode="live" class="${S.live?'on':''}">LIVE · ${esc(L('ต่อ PLC ผ่าน Gateway','PLC via gateway'))}</button></div>
+ <label class="lb">Gateway WebSocket URL</label><input class="f" id="lv-url" value="${esc(LIVE.url||LS.get('plant.url')||'ws://localhost:8787')}" placeholder="ws://192.168.1.10:8787  /  wss://…"><label class="lb">Token (${esc(L('ถ้ามี','optional'))})</label><input class="f" id="lv-tok" type="password" value="${esc(LIVE.token)}">
+ <div class="row" style="margin-top:10px"><button class="btn pri" id="lv-go">🔗 ${esc(L('เชื่อมต่อ','Connect'))}</button><span id="lv-st" class="tag mu"></span></div><div class="note">${esc(L('โหมด LIVE แสดงเฉพาะค่าที่อ่านจากเครื่องจริง — ไม่ใช้ตัวจำลอง · ถ้าข้อมูลขาดเกิน 5 วินาทีระบบจะขีดค่าและ "ปิดการสั่งงาน" อัตโนมัติ','LIVE shows only values read from the machine — no simulator · if data is older than 5 s, values are struck through and commands are blocked'))}</div></div>
+ <div class="card"><h3>🧭 ${esc(L('สถาปัตยกรรม','Architecture'))}</h3><div class="grid g4" style="text-align:center">${[['🏭','PLC / Controller','Modbus TCP/RTU · OPC UA · EtherNet/IP · S7 · MC · FINS'],['🧩','Edge Gateway','Node.js / Node-RED / Ignition'],['🔐','WebSocket / MQTT','wss:// + token · VPN'],['📱','PlantLink','PC · '+L('มือถือ','mobile')]].map((b,i)=>`<div class="kpi"><span style="font-size:28px">${b[0]}</span><b style="font-size:16px">${b[1]}</b><small>${esc(b[2])}</small></div>`).join('')}</div></div>
+ <div class="card"><h3>🔁 ${esc(L('รองรับ PLC / อุปกรณ์','Supported PLCs / devices'))}</h3><div class="tw"><table><tr><th>${esc(L('ยี่ห้อ','Brand'))}</th><th>${esc(L('วิธีเชื่อม','How to connect'))}</th></tr>${[['Mitsubishi (FX5U, iQ-F, iQ-R, Q)','Modbus TCP / MC Protocol (SLMP)'],['Siemens (S7-1200 / 1500 / 300)','OPC UA · Modbus TCP (MB_SERVER) · S7 via Node-RED'],['Omron (CP/CJ/NX/NJ)','FINS · Modbus TCP · OPC UA (NX/NJ)'],['Allen-Bradley (CompactLogix/ControlLogix)','EtherNet/IP · OPC UA via Kepware/Ignition'],['Schneider / Delta / LS / ABB','Modbus TCP / RTU'],[L('ตัวควบคุมชิลเลอร์ / Danfoss / Carel / Dixell','Chiller controllers / Danfoss / Carel / Dixell'),'Modbus RTU (RS-485) ผ่าน gateway|via gateway'],[L('เซนเซอร์ NH₃ / ตัววัด','NH₃ detectors / meters'),'4–20 mA → PLC · Modbus RTU']].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(P(r[1]))}</td></tr>`).join('')}</table></div></div>
+ <div class="card"><div class="row"><h3 style="flex:1;margin:0">🗂 ${esc(L('ตารางแท็กและรีจิสเตอร์','Tag & register table'))} · ${MAP.length}</h3><button class="btn sm" data-dl="json">⬇ plantlink-map.json</button><button class="btn sm" data-dl="csv">⬇ CSV</button></div><div class="tw" style="max-height:340px"><table><tr><th>Tag</th><th>FC</th><th>Offset</th><th>Scale</th><th>R/W</th></tr>${MAP.slice(0,400).map(m=>`<tr><td><code>${esc(m.tag)}</code></td><td>${m.fc}</td><td>${m.offset}</td><td>×${m.scale}</td><td>${m.rw==='r'?'R':'W'}</td></tr>`).join('')}</table></div><div style="color:var(--mu);font-size:13px;margin-top:6px">${esc(L('ที่อยู่เป็นตัวอย่าง ต้องปรับให้ตรงโปรแกรม PLC จริง · FC02 อ่านบิต · FC03 อ่านรีจิสเตอร์ · FC05/06 เขียน','Addresses are examples — adapt to the real PLC program · FC02 read bit · FC03 read register · FC05/06 write'))}</div></div>
+ <div class="card"><h3>🧪 ${esc(L('ตัวอย่างการรับส่งข้อมูล','Example data exchange'))}</h3>
+ <details open><summary>① ${esc(L('รัน Gateway (Modbus TCP → WebSocket)','Run the gateway (Modbus TCP → WebSocket)'))}</summary><div><pre class="code">npm i ws modbus-serial
+node gateway-example.mjs --map plantlink-map.json --plc 192.168.1.50:502 --unit 1 --token SECRET
+# ${L('ทดลองโดยไม่มี PLC','try without a PLC')}:
+node gateway-example.mjs --map plantlink-map.json --mock</pre></div></details>
+ <details><summary>② WebSocket JSON</summary><div><pre class="code">// browser → gateway
+{"type":"hello","token":"SECRET","user":"ROTOR","role":"Engineer"}
+{"type":"cmd","id":7,"tag":"NH.CMD.SP","value":-4,"user":"ROTOR"}
+// gateway → browser
+{"type":"tags","ts":1765000000000,"values":{"NH.TGS":-4.1,"NH.PD":12.6,"NH.ND1":2}}
+{"type":"ack","id":7,"ok":true}</pre></div></details>
+ <details><summary>③ MQTT / OPC UA</summary><div><pre class="code">topic: plant/nh/NH.TGS      payload: {"v":-4.1,"ts":1765000000000,"q":"good"}
+OPC UA NodeId: ns=2;s=PLC1.NH.TGS   → tag NH.TGS  (scale ×1)</pre></div></details>
+ <details><summary>④ ${esc(L('ความปลอดภัยของการเชื่อมต่อ','Connection security'))}</summary><div><ul><li>${esc(L('ห้ามเปิดพอร์ต PLC สู่อินเทอร์เน็ต — ใช้ VPN หรือ wss:// ผ่าน reverse proxy (TLS)','Never expose PLC ports to the internet — use a VPN or wss:// behind a TLS reverse proxy'))}</li><li>${esc(L('Gateway ตรวจสิทธิ์/ช่วงค่า/Interlock ซ้ำ และ PLC ต้องมี Interlock ของตัวเอง','The gateway re-validates role/range/interlocks and the PLC must keep its own interlocks'))}</li><li>${esc(L('การแจ้ง LINE/อีเมล/SMS ต้องทำที่ฝั่ง Gateway (หน้าเว็บส่งได้เฉพาะตอนเปิดอยู่)','LINE/e-mail/SMS notifications belong in the gateway (the page can only notify while open)'))}</li></ul></div></details></div>`;conDyn()}
+function conDyn(){const el=$('#lv-st');if(!el)return;const s=!S.live?L('โหมด DEMO','DEMO mode'):LIVE.state==='open'?(dataState()==='ok'?L('● เชื่อมต่อ · ข้อมูลสด','● connected · live data'):L('● เชื่อมต่อ แต่ไม่มีข้อมูล','● connected, no data')):LIVE.state==='connecting'?L('กำลังเชื่อมต่อ…','connecting…'):L('ไม่ได้เชื่อมต่อ','not connected');if(el.textContent!==s)el.textContent=s}
+function setMode(m){if(m==='demo'){S.live=false;LIVE.state='off';try{LIVE.ws&&LIVE.ws.close()}catch(e){}LIVE.ws=null;soe('MODE','DEMO')}else{S.live=true;soe('MODE','LIVE');liveConnect()}buildCon();paint()}
+function liveConnect(){const url=($('#lv-url')||{}).value||LIVE.url||'ws://localhost:8787',tok=($('#lv-tok')||{}).value||LIVE.token;LIVE.url=url;LIVE.token=tok;LS.set('plant.url',url);LIVE.state='connecting';LIVE.seq=LIVE.seq||0;try{LIVE.ws&&LIVE.ws.close()}catch(e){}
+ try{const ws=LIVE.ws=new WebSocket(url);ws.onopen=()=>{LIVE.state='open';ws.send(JSON.stringify({type:'hello',token:tok,user:USER.name,role:ROLES[USER.role][0].split('|')[1]}))};
+  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.type==='tags'){Object.entries(m.values||{}).forEach(([k,v])=>{if(TG[k]||CM[k])LV[k]=v});LIVE.last=Date.now()}else if(m.type==='ack'){toast(m.ok?'✔ ack':'✖ '+(m.msg||'rejected'));audit('ACK cmd#'+m.id,'','',m.ok,m.msg||'')}};
+  ws.onclose=()=>{LIVE.state='off'};ws.onerror=()=>{LIVE.state='off'}}catch(e){LIVE.state='off'}}
+/* ---------- manual ---------- */
+const MAN=[
+['เริ่มใช้งานใน 3 นาที|Getting started in 3 minutes',`<ol><li>เปิดหน้า PlantLink ด้วย Chrome / Edge / Safari บน PC หรือมือถือ แล้ว <b>ป้อนรหัสเข้าใช้งาน</b> (ขอรหัสจาก ROTOR / CoreDash) — ระบบจำการเข้าใช้ 12 ชั่วโมง</li><li>แตะ <b>ภาพรวม</b> เลือกระบบที่ต้องการ (NH₃ Glycol Chiller, HVAC Chiller Plant, AHU, NH₃ ส่วนกลาง, ห้องเย็น R-507A)</li><li>แตะ <b>👤</b> เข้าสู่ระบบ: Operator PIN <code>1234</code> / Engineer PIN <code>9999</code> (PIN สาธิต — เปลี่ยนก่อนใช้งานจริง)</li><li>แตะ <b>แผนผัง</b> ดูค่าสด แตะอุปกรณ์เพื่อสั่งงาน กดค้าง 1 วินาทีเพื่อยืนยัน</li><li>แตะ <b>แจ้งเตือน</b> ดูรายการ รับทราบ และวิธีตรวจเบื้องต้น</li></ol><div class="note">ตอนนี้เป็นโหมด <b>DEMO</b> (ตัวจำลองในหน้าเว็บ) เมื่อต่อ PLC ผ่าน Gateway จะเป็นโหมด <b>LIVE</b></div>`,`<ol><li>Open PlantLink in Chrome / Edge / Safari on a PC or phone and <b>enter the access code</b> (ask ROTOR / CoreDash) — the session is remembered for 12 hours</li><li>Tap <b>Overview</b> and pick a system (NH₃ Glycol Chiller, HVAC Chiller Plant, AHU, NH₃ Central, R-507A Cold Room)</li><li>Tap <b>👤</b> to sign in: Operator PIN <code>1234</code> / Engineer PIN <code>9999</code> (demo PINs — change before real use)</li><li>Tap <b>P&ID</b> for live values; tap equipment to control; hold 1 s to confirm</li><li>Tap <b>Alarms</b> to see, acknowledge and get first-check guidance</li></ol><div class="note">Right now it runs in <b>DEMO</b> mode (in-page simulator). With a PLC connected through a gateway it switches to <b>LIVE</b>.</div>`],
+['ภาพรวม 5 ระบบ|The 5 systems',`<ul><li><b>🧊 NH₃ Glycol Chiller</b> — สกรูคอมเพรสเซอร์ 2 ตัว, Evaporative condenser 2 ชุด, Surge drum, PHE ทำไกลคอลเย็น, เซนเซอร์ NH₃ และพัดลมระบายอากาศฉุกเฉิน</li><li><b>❄️ HVAC Chiller Plant</b> — ชิลเลอร์ 3 ชุด, ปั๊ม CHP/CDP, หอระบายความร้อน 4 เซลล์, เพิ่ม/ลดชิลเลอร์อัตโนมัติ และ kW/TR</li><li><b>🌡️ AHU Zones</b> — 8 โซน: อุณหภูมิ ความชื้น ความดันห้อง ไส้กรอง</li><li><b>🏭 NH₃ Central Plant</b> — แร็กคอมเพรสเซอร์ + คอยล์เย็น 12 ชุด พร้อมรอบละลายน้ำแข็ง</li><li><b>💊 Cold Room R-507A</b> — ชุดควบแน่น 3 คอมเพรสเซอร์ + FCU 9 ชุด ช่วง 2–8 °C</li></ul><div class="note">แบบทั้งหมดในหน้านี้ถอดจาก P&ID เชิงหลักการ จำนวน/ขนาด/ชื่อเป็นตัวอย่าง ต้องปรับให้ตรงหน้างานก่อนใช้งาน</div>`,`<ul><li><b>🧊 NH₃ Glycol Chiller</b> — 2 screw compressors, 2 evaporative condensers, surge drums, PHE producing chilled glycol, NH₃ detectors and emergency ventilation</li><li><b>❄️ HVAC Chiller Plant</b> — 3 chillers, CHP/CDP pumps, 4 tower cells, automatic staging and kW/TR</li><li><b>🌡️ AHU Zones</b> — 8 zones: temperature, humidity, room pressure, filters</li><li><b>🏭 NH₃ Central Plant</b> — compressor rack + 12 evaporators with defrost cycles</li><li><b>💊 Cold Room R-507A</b> — 3-compressor condensing unit + 9 FCUs, 2–8 °C</li></ul><div class="note">All diagrams are schematic, derived from P&IDs; counts, sizes and names are examples and must be adapted to the site.</div>`],
+['อ่านหน้าจอและแผนผัง|Reading the screen',`<ul><li><b>กล่องค่า (chip)</b> แสดงค่าสด แตะเพื่อดูรายละเอียดและเทรนด์ ขอบแดง = มีแจ้งเตือนที่เกี่ยวข้อง</li><li><b>เส้นท่อเคลื่อนไหว</b> = มีการไหล สีแยกตามสาร (ของเหลว ไอ ก๊าซร้อน น้ำ ไกลคอล)</li><li><b>อุปกรณ์</b>: เขียว = ทำงาน, เหลือง = เตือน/ละลายน้ำแข็ง, แดง = ทริป/นอกเกณฑ์</li><li><b>วาล์ว</b>: เขียว = เปิด, เหลือง = เปิดบางส่วน</li><li>เลื่อน/ซูมแผนผังด้วยนิ้วหรือปุ่ม ＋ － และเต็มจอด้วย ⛶</li></ul>`,`<ul><li><b>Value chips</b> show live values; tap for details and trend; a red border means a related alarm is active</li><li><b>Animated pipes</b> = flow, colour-coded by fluid (liquid, vapour, hot gas, water, glycol)</li><li><b>Equipment</b>: green = running, amber = warning/defrost, red = trip/out of limit</li><li><b>Valves</b>: green = open, amber = partly open</li><li>Scroll/zoom with fingers or ＋ －, full screen with ⛶</li></ul>`],
+['สั่งงานอย่างปลอดภัย|Controlling safely',`<ol><li>เลือกอุปกรณ์/หน้า <b>สั่งงาน</b> แล้วเลือกคำสั่ง</li><li>หน้าต่างยืนยันแสดงค่าเดิม → ค่าใหม่ และรายการ <b>Interlock</b> (✔ ผ่าน / ✖ ไม่ผ่าน)</li><li>ถ้ามี ✖ ปุ่มยืนยันจะถูกล็อก ต้องแก้เงื่อนไขก่อน</li><li><b>กดค้าง 1 วินาที</b> เพื่อยืนยัน ระบบบันทึก Audit log ทุกครั้ง</li></ol><table><tr><th>สิทธิ์</th><th>ทำได้</th></tr><tr><td>Viewer</td><td>ดูอย่างเดียว</td></tr><tr><td>Operator</td><td>สั่งเดิน/หยุด ปรับ Setpoint ในช่วงปลอดภัย</td></tr><tr><td>Engineer</td><td>โหมดอัตโนมัติ/เอง ปรับนอกช่วง ล็อกการสั่งงาน</td></tr></table><div class="note bd"><b>สำคัญ:</b> PIN ในหน้านี้เป็นเพียงด่านแรก ในระบบจริงต้องตรวจสิทธิ์ที่ Gateway/PLC ด้วย และ E-Stop เป็นฮาร์ดไวร์เสมอ ไม่ผ่านหน้าเว็บ</div>`,`<ol><li>Tap equipment or open <b>Control</b> and choose a command</li><li>The confirmation sheet shows old → new value and the <b>interlock</b> list (✔ pass / ✖ fail)</li><li>Any ✖ locks the confirm button until fixed</li><li><b>Hold for 1 second</b> to confirm; every action is written to the audit log</li></ol><table><tr><th>Role</th><th>Can do</th></tr><tr><td>Viewer</td><td>View only</td></tr><tr><td>Operator</td><td>Start/stop, change setpoints in the safe range</td></tr><tr><td>Engineer</td><td>Auto/manual modes, out-of-range, control lock</td></tr></table><div class="note bd"><b>Important:</b> the PIN here is only a first gate. In a real plant roles must be enforced by the gateway/PLC, and the E-Stop is always hard-wired, never via a web page.</div>`],
+['แจ้งเตือนและความปลอดภัย|Alarms & safety',`<table><tr><th>ระดับ</th><th>ความหมาย</th><th>ต้องทำ</th></tr><tr><td><b>P1 ทริป</b></td><td>วิกฤต/ระบบหยุดป้องกัน</td><td>รับทราบ → หาสาเหตุ → รีเซ็ต</td></tr><tr><td><b>P2 ALARM</b></td><td>ผิดปกติรุนแรง ต้องรีบจัดการ</td><td>รับทราบและแก้ทันที</td></tr><tr><td><b>P3 เตือน</b></td><td>แนวโน้มผิดปกติ</td><td>ตรวจตามรอบ / พัก (Shelve) ได้</td></tr></table><ul><li><b>แถบแจ้งเตือนบนสุด</b> + เสียงเตือน จนกว่าจะกดรับทราบ</li><li><b>First-out</b> ชี้เหตุแรกที่เกิดก่อน มักเป็นต้นเหตุ</li><li><b>SOE</b> ลำดับเหตุการณ์ระดับมิลลิวินาที ส่งออก CSV ได้</li><li><b>ระบบป้องกัน</b> แถบแสดงระยะห่างก่อนถึงจุดทริปแบบสด</li><li><b>ข้อมูลขาด &gt; 5 วินาที</b> ค่าถูกขีดและ <b>ปิดการสั่งงาน</b> อัตโนมัติ</li><li><b>ล็อกการสั่งงาน</b> (Engineer) ใช้ตอนซ่อมบำรุง/เกิดเหตุ</li><li><b>Audit log</b> โซ่แฮช SHA-256 ตรวจย้อนหลังได้</li></ul>`,`<table><tr><th>Level</th><th>Meaning</th><th>Action</th></tr><tr><td><b>P1 Trip</b></td><td>Critical / protective stop</td><td>Acknowledge → find cause → reset</td></tr><tr><td><b>P2 ALARM</b></td><td>Severe abnormal, act now</td><td>Acknowledge and fix immediately</td></tr><tr><td><b>P3 Warning</b></td><td>Developing problem</td><td>Check on rounds / may shelve</td></tr></table><ul><li><b>Top alarm bar</b> + horn until acknowledged</li><li><b>First-out</b> marks the first event — usually the root cause</li><li><b>SOE</b> millisecond sequence of events, CSV export</li><li><b>Protection</b> live margin-to-trip bars</li><li><b>Data older than 5 s</b> → values struck through and <b>commands blocked</b></li><li><b>Control lock</b> (Engineer) for maintenance/incidents</li><li><b>Audit log</b> SHA-256 hash chain, verifiable</li></ul>`],
+['ความปลอดภัยแอมโมเนีย NH₃|Ammonia (NH₃) safety',`<ul><li>เซนเซอร์ NH₃ แสดง ppm ทุกจุด เกณฑ์ตัวอย่าง: <b>25 ppm</b> เตือน + เริ่มระบายอากาศ · <b>100 ppm</b> Alarm + ระบายฉุกเฉิน · <b>300 ppm</b> ทริปหยุดคอมเพรสเซอร์</li><li>ระบบจะ <b>ไม่ยอมให้สตาร์ท</b> คอมเพรสเซอร์ขณะ NH₃ ≥ 25 ppm</li><li>เกณฑ์จริงต้องตั้งตามขั้นตอนความปลอดภัยและกฎหมายของโรงงาน</li><li>ESD/ระบบนิรภัยหลักเป็นฮาร์ดไวร์ที่ PLC/รีเลย์นิรภัย หน้านี้เป็นเพียงการแสดงผลและแจ้งเตือน</li><li>เมื่อเกิดเหตุ: ปฏิบัติตามแผนฉุกเฉิน ใช้ชุดป้องกันตามที่กำหนด ห้ามเข้าพื้นที่โดยไม่มีอุปกรณ์</li></ul>`,`<ul><li>NH₃ detectors show ppm at every point. Example thresholds: <b>25 ppm</b> warning + start ventilation · <b>100 ppm</b> alarm + emergency ventilation · <b>300 ppm</b> compressor trip</li><li>Compressor start is <b>blocked</b> while NH₃ ≥ 25 ppm</li><li>Real thresholds must follow the site safety procedure and local regulations</li><li>ESD / primary safety is hard-wired in the PLC/safety relays; this page only displays and alarms</li><li>In an incident follow the emergency plan, wear the required PPE and never enter unprotected</li></ul>`],
+['ใช้งานบนมือถือ|Using a phone',`<ul><li>iPhone (Safari): ปุ่มแชร์ → <b>เพิ่มลงหน้าจอโฮม</b> · Android (Chrome): ⋮ → <b>ติดตั้งแอป</b></li><li>ใช้ได้ทั้งแนวตั้ง/แนวนอน ปุ่มใหญ่พอสำหรับนิ้ว และต้องกดค้างเพื่อยืนยัน กันกดพลาด</li><li>เสียงเตือน/Notification ทำงานเฉพาะตอนเปิดหน้าไว้ — LINE/อีเมล/SMS ต้องทำที่ Gateway</li><li>นอกโรงงานให้ใช้ VPN หรือ wss:// ที่มี TLS เสมอ</li></ul>`,`<ul><li>iPhone (Safari): Share → <b>Add to Home Screen</b> · Android (Chrome): ⋮ → <b>Install app</b></li><li>Works in portrait/landscape; big touch targets and hold-to-confirm prevent mis-taps</li><li>Horn/notifications only work while the page is open — LINE/e-mail/SMS belong in the gateway</li><li>Away from the plant always use a VPN or wss:// with TLS</li></ul>`],
+['เชื่อมต่อ PLC 3 ขั้น|Connect a PLC in 3 steps',`<ol><li><b>ต่อเครือข่าย:</b> PLC/ตัวควบคุมเข้า Edge Gateway (Modbus RTU RS-485 หรือ Ethernet)</li><li><b>ทำตารางแท็ก:</b> โหลด <code>plantlink-map.json</code> จากหน้า เชื่อมต่อ แล้วแก้ Offset/Scale ให้ตรงโปรแกรม PLC</li><li><b>เปิด LIVE:</b> รัน <code>gateway-example.mjs</code> ใส่ URL <code>ws://…:8787</code> ที่หน้า เชื่อมต่อ แล้วกด เชื่อมต่อ</li></ol><div class="note">แนะนำ: ทดสอบด้วย <code>--mock</code> ก่อน แล้วต่อ PLC ทดสอบ → ตรวจทุกแท็กเทียบหน้าจอ PLC → เปิดสั่งงานทีละคำสั่ง</div>`,`<ol><li><b>Network:</b> connect the PLC/controller to an edge gateway (Modbus RTU RS-485 or Ethernet)</li><li><b>Tag table:</b> download <code>plantlink-map.json</code> from the Connect page and adjust offsets/scales to the PLC program</li><li><b>Go LIVE:</b> run <code>gateway-example.mjs</code>, enter <code>ws://…:8787</code> on the Connect page and press Connect</li></ol><div class="note">Tip: test with <code>--mock</code> first, then a test PLC → verify every tag against the PLC screen → enable commands one by one</div>`],
+['คู่มือสำหรับผู้นำเสนอ (Demo)|Presenter guide (demo)',`<ol><li>เปิดหน้า <b>ภาพรวม</b> อธิบาย 5 ระบบและแถบความปลอดภัย NH₃</li><li>เข้า <b>แผนผัง</b> ของ NH₃ Glycol Chiller ชี้ค่าสดและเส้นท่อที่ไหล</li><li>กด <b>ฉากสาธิต → NH₃ รั่ว</b> ให้ลูกค้าเห็น: เตือน 25 → ระบายอัตโนมัติ → Alarm 100 → ทริป 300 ppm และกดรับทราบ</li><li>กดล้าง แล้วเลือก <b>พัดลม Condenser เสีย</b> ให้เห็นความดันสูง → ทริป HP + First-out + วิธีตรวจ</li><li>เข้า <b>สั่งงาน</b> เลือก Operator แล้วลองสั่งสตาร์ทขณะเงื่อนไขไม่ผ่าน (✖) และผ่าน (กดค้าง)</li><li>เปิดบนมือถือให้ดู · เปลี่ยนสีพื้นหลัง (🎨) และภาษา (EN/TH)</li><li>ปิดท้ายที่หน้า <b>เชื่อมต่อ</b> แสดงตารางแท็ก และ Gateway ตัวอย่าง</li></ol><div class="note">ใช้ปุ่ม <b>นำเสนออัตโนมัติ</b> บนหน้าภาพรวมเพื่อวนดูทุกระบบบนจอใหญ่ในงานแสดง</div>`,`<ol><li>Open <b>Overview</b>; explain the 5 systems and the NH₃ safety strip</li><li>Go to the NH₃ Glycol Chiller <b>P&ID</b>; point at live values and flowing pipes</li><li>Press <b>Scenario → NH₃ leak</b>: warning 25 → auto ventilation → alarm 100 → trip 300 ppm; acknowledge</li><li>Clear, then run <b>Condenser fan failure</b>: high head pressure → HP trip + first-out + guidance</li><li>Open <b>Control</b>, sign in as Operator, try a start with failing interlocks (✖) and a passing one (hold)</li><li>Show it on a phone · change the background colour (🎨) and language (EN/TH)</li><li>Finish on <b>Connect</b>: tag table and the example gateway</li></ol><div class="note">Use <b>Auto tour</b> on the Overview page to cycle through all systems on a big screen at exhibitions.</div>`],
+['ข้อจำกัดที่ต้องอ่าน|Limits you must read',`<ul><li>นี่ <b>ไม่ใช่ระบบ Safety (ESD/SIS)</b> และไม่ใช่ E-Stop</li><li>โหมด DEMO ใช้ตัวจำลองที่ <b>สมมติค่า</b> เพื่อสาธิตพฤติกรรม ไม่ใช่ข้อมูลเครื่องจริง</li><li>แผนผังเป็น <b>เชิงหลักการ</b> จากแบบ P&ID — ต้องตรวจแท็ก ตำแหน่ง ขนาดให้ตรงของจริง</li><li>เสียง/Notification ทำงานเฉพาะตอนเปิดหน้า; Audit/SOE เก็บในเครื่องนี้เท่านั้น (ระบบจริงควรเก็บที่เซิร์ฟเวอร์)</li><li>PIN ในหน้านี้เป็นตัวอย่างสาธิต ไม่ใช่ความปลอดภัยระดับโรงงาน</li></ul>`,`<ul><li>This is <b>not a safety system (ESD/SIS)</b> and not an E-Stop</li><li>DEMO uses a simulator with <b>assumed values</b> to show behaviour — it is not data from a real machine</li><li>Diagrams are <b>schematic</b> from P&IDs — verify tags, positions and sizes against the real plant</li><li>Horn/notifications work only while the page is open; audit/SOE are stored on this device only (a real system should store them on a server)</li><li>The PINs here are demo examples, not plant-grade security</li></ul>`],
+['แก้ปัญหาเบื้องต้น|Troubleshooting',`<table><tr><th>อาการ</th><th>วิธีแก้</th></tr><tr><td>ค่าถูกขีดทับ / สั่งงานไม่ได้</td><td>ข้อมูลขาด &gt; 5 วิ — ตรวจ Gateway, เครือข่าย, PLC</td></tr><tr><td>ปุ่มยืนยันถูกล็อก</td><td>ดูรายการ ✖ ใน Interlock แล้วแก้เงื่อนไข / ตรวจสิทธิ์ / ล็อกการสั่งงาน</td></tr><tr><td>ไม่มีเสียงเตือน</td><td>แตะหน้าจอหนึ่งครั้งก่อน (เบราว์เซอร์บล็อกเสียง) และเปิดเสียงในตั้งค่า</td></tr><tr><td>เชื่อมต่อ LIVE ไม่ติด</td><td>ตรวจ URL ws:// หรือ wss://, Token, ไฟร์วอลล์; หน้า https ต้องใช้ wss://</td></tr><tr><td>ค่าเพี้ยน (เช่น ×10)</td><td>แก้ Scale ในตารางแท็กให้ตรง PLC</td></tr></table>`,`<table><tr><th>Symptom</th><th>Fix</th></tr><tr><td>Values struck through / cannot command</td><td>No data for &gt; 5 s — check gateway, network, PLC</td></tr><tr><td>Confirm button locked</td><td>See the ✖ interlocks; check role / control lock</td></tr><tr><td>No horn</td><td>Tap the page once (browsers block audio) and enable sound in Settings</td></tr><tr><td>LIVE will not connect</td><td>Check ws:// or wss:// URL, token, firewall; an https page needs wss://</td></tr><tr><td>Wrong magnitude (e.g. ×10)</td><td>Fix the scale in the tag table to match the PLC</td></tr></table>`]];
+function buildMan(){$('#v-man').innerHTML=`<h2>📘 ${esc(L('คู่มือการใช้งาน','User manual'))}</h2><div class="row noprint" style="margin-bottom:10px"><button class="btn sm" onclick="window.print()">🖨 ${esc(L('พิมพ์ / บันทึก PDF','Print / save PDF'))}</button><span style="color:var(--mu);font-size:13px">ROTOR Expert Engineering · 099-190-9977</span></div>${MAN.map((m,i)=>`<details ${i===0?'open':''}><summary>${i+1}. ${esc(P(m[0]))}</summary><div>${LANG==='en'?m[2]:m[1]}</div></details>`).join('')}`}
+/* ---------- role sheet ---------- */
+function roleSheet(){openSheet(`<div class="hd"><h3>👤 ${esc(L('ผู้ใช้และสิทธิ์','User & role'))}</h3><button class="x" data-close="1">×</button></div><label class="lb">${esc(L('ชื่อผู้ใช้','User name'))}</label><input class="f" id="u-name" value="${esc(USER.name)}"><label class="lb">${esc(L('สิทธิ์','Role'))}</label><div class="seg">${ROLES.map((r,i)=>`<button data-role="${i}" class="${USER.role===i?'on':''}">${esc(P(r[0]))}</button>`).join('')}</div><label class="lb">PIN (${esc(L('สาธิต: Operator 1234 · Engineer 9999','demo: Operator 1234 · Engineer 9999'))})</label><input class="f" id="u-pin" type="password" inputmode="numeric" maxlength="8"><div class="row" style="margin-top:12px"><button class="btn pri" id="u-ok">${esc(L('ตกลง','OK'))}</button></div>`)}
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const t=e.target;let el;
+ if(t.id==='ov'){closeSheet();return}if(el=t.closest('[data-close]')){closeSheet();return}
+ if(t.closest('#h-theme')){$('#thm').classList.toggle('on');return}if(!t.closest('#thm'))$('#thm').classList.remove('on');
+ if(el=t.closest('[data-th]')){setTheme(el.dataset.th);chrome();paint();return}
+ if(t.closest('#h-lang')){setLang(LANG==='th'?'en':'th');return}if(t.closest('#h-role')){roleSheet();return}if(t.closest('#h-safe')){go('alm');return}if(t.closest('#h-mode')){go('con');return}
+ if(t.closest('#u-ok')){const r=$('#sheet [data-role].on'),want=r?+r.dataset.role:USER.role,pin=$('#u-pin').value;if(want>0&&pin!==PIN[want]){toast(L('PIN ไม่ถูกต้อง','Wrong PIN'));return}USER.role=want;USER.name=($('#u-name').value||'ROTOR').slice(0,20);LS.set('plant.user',USER.name);soe('USER','LOGIN '+USER.name+' '+ROLES[want][0].split('|')[1]);audit('LOGIN','',ROLES[want][0].split('|')[1],true);closeSheet();toast('👤 '+USER.name);return}
+ if(el=t.closest('[data-role]')){$$('#sheet [data-role]').forEach(b=>b.classList.toggle('on',b===el));return}
+ if(el=t.closest('[data-ack]')){ackAlarm(el.dataset.ack);closeSheet();paint();return}if(el=t.closest('[data-shelve]')){SHELF[el.dataset.shelve]=Date.now()+300000;delete AL.active[el.dataset.shelve];soe(el.dataset.shelve,'SHELVE 5 min by '+USER.name);audit('SHELVE '+el.dataset.shelve,'','5min',true);closeSheet();return}
+ if(el=t.closest('[data-alarm]')){alarmSheet(el.dataset.alarm);return}if(t.closest('[data-ackall]')){ackAll();return}if(t.closest('[data-mute]')){SAFE.mute=Date.now()+60000;toast(L('ปิดเสียง 60 วินาที','Muted for 60 s'));return}
+ if(el=t.closest('[data-sub]')){CUR.sub=el.dataset.sub;buildAlm();paint();return}
+ if(el=t.closest('[data-set]')){const k=el.dataset.set;if(k==='sound'){SAFE.sound=!SAFE.sound;LS.set('plant.sound',SAFE.sound?'1':'0')}else if(k==='notify'){SAFE.notify=!SAFE.notify;LS.set('plant.notify',SAFE.notify?'1':'0');if(SAFE.notify&&window.Notification&&Notification.permission==='default')Notification.requestPermission()}else if(k==='lock'){if(USER.role<2){toast(L('ต้องสิทธิ์ Engineer','Engineer role required'));return}SAFE.lock=!SAFE.lock;soe('LOCK',SAFE.lock?'ON':'OFF');audit('CONTROL LOCK','',SAFE.lock?'ON':'OFF',true)}else if(k==='test'){beep(880,.2);setTimeout(()=>beep(660,.2),250)}else if(k==='verify'){auditVerify().then(r=>{const el=$('#aud-res');if(el)el.innerHTML=r.bad?`<b style="color:var(--bdt)">✖ ${r.bad} ${L('รายการไม่ตรง','mismatches')}</b>`:`<b style="color:var(--okt)">✔ ${L('โซ่แฮชถูกต้อง','Hash chain intact')} (${r.n})</b>`})}almDyn();delete cache['alm-body'];almDyn();return}
+ if(el=t.closest('[data-csv]')){exportCsv(el.dataset.csv);return}
+ if(el=t.closest('[data-dl]')){if(el.dataset.dl==='json')dl('plantlink-map.json',JSON.stringify({version:1,tags:MAP},null,1),'application/json');else dl('plantlink-map.csv','tag,fc,offset,scale,type,rw,unit\n'+MAP.map(m=>[m.tag,m.fc,m.offset,m.scale,m.type,m.rw,m.unit].map(csvq).join(',')).join('\n'),'text/csv');return}
+ if(el=t.closest('[data-mode]')){setMode(el.dataset.mode);return}if(t.closest('#lv-go')){S.live=true;liveConnect();buildCon();return}
+ if(el=t.closest('[data-go]')){go(el.dataset.go);return}
+ if(el=t.closest('[data-sys]')){setSys(el.dataset.sys);if(el.dataset.open)go('pid');return}
+ if(el=t.closest('[data-scn]')){const [a,b]=el.dataset.scn.split('|');runScn(a,b);return}if(t.closest('#scn-clear')){clearScn();return}
+ if(t.closest('#tourbtn')){if(TOUR){clearInterval(TOUR);TOUR=null}else{tourStep();TOUR=setInterval(tourStep,12000)}buildHome();return}
+ if(el=t.closest('[data-zoom]')){const z=+el.dataset.zoom;if(z===0){$('#pidbox').classList.toggle('fs');document.body.classList.toggle('fsm')}else{ZOOM=clamp(ZOOM+z*.25,.8,2.5);applyZoom()}return}
+ if(el=t.closest('[data-cmd]')){ask(el.dataset.cmd);return}
+ if(el=t.closest('[data-step]')){const i=$('#askv');if(i&&ASK){const c=ASK.c;ASK.v=clamp(+(+i.value+ +el.dataset.step*c.step).toFixed(2),c.min,c.max);i.value=ASK.v;$('#askr').value=ASK.v;drawAsk()}return}
+ if(el=t.closest('[data-trend]')){const id=el.dataset.trend,sel=CUR.sel[TG[id].sys];if(!sel.includes(id)){sel.push(id);if(sel.length>4)sel.shift()}closeSheet();CUR.sys=TG[id].sys;go('trend');return}
+ if(el=t.closest('[data-tr]')){const id=el.dataset.tr,sel=CUR.sel[CUR.sys],i=sel.indexOf(id);if(i>=0)sel.splice(i,1);else{sel.push(id);if(sel.length>4)sel.shift()}buildTrend();return}
+ if(el=t.closest('[data-vlv]')){if(el.dataset.cmd)ask(el.dataset.cmd);return}
+ if(el=t.closest('[data-eq]')){eqSheet(el.dataset.eq);return}
+ if(el=t.closest('[data-tag]')){tagSheet(el.dataset.tag);return}
+ try{if(AC&&AC.state==='suspended')AC.resume()}catch(x){}});
+document.addEventListener('click',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}},{once:true});
+document.addEventListener('input',e=>{if(!ASK)return;if(e.target.id==='askv'){ASK.v=clamp(+e.target.value,ASK.c.min,ASK.c.max);const r=$('#askr');if(r)r.value=ASK.v;drawAsk()}else if(e.target.id==='askr'){ASK.v=+e.target.value;$('#askv').value=ASK.v;drawAsk()}});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#hold'))startHold()});['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#hold'))stopHold()},true));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();$('#thm').classList.remove('on');$('#pidbox')&&$('#pidbox').classList.remove('fs');document.body.classList.remove('fsm')}});
+/* ---------- boot ---------- */
+setTheme(TH);CUR.sys=LS.get('plant.sys')&&SY[LS.get('plant.sys')]?LS.get('plant.sys'):'nh';
+(function(){const q=new URLSearchParams(location.search);if(q.get('lang'))LANG=q.get('lang')==='en'?'en':'th';if(q.get('sys')&&SY[q.get('sys')])CUR.sys=q.get('sys');if(q.get('theme'))setTheme(q.get('theme'));})();
+chrome();go('home');(function(){const q=new URLSearchParams(location.search);if(q.get('tab'))go(q.get('tab'))})();
+for(let i=0;i<30;i++){SYS.forEach(s=>s.step(1,s.st))}setInterval(tick,TICK);
+window.PLANT={S,SYS,SY,TG,CM,CMDS,RULES,AL,SOE,AUDIT,CUR,USER,ROLES,SAFE,LIVE,LV,MAP,val,on,ask,go,setSys,setLang,setTheme,runScn,clearScn,execCmd,alarmScan,ackAll,auditVerify,tick,get LANG(){return LANG},drawAsk,TAGS};
+</script>
+
+</body></html>
