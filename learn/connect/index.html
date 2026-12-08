@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreDash Connect · ต่ออุปกรณ์เข้า CoreDash ได้เองใน 3 ขั้นตอน</title>
+<meta name="description" content="เรียนรู้การเชื่อมต่ออุปกรณ์ในบ้าน โรงงาน สวน เข้ากับ CoreDash แบบเห็นภาพ 3 มิติ เลือกทำเอง (ESP32) หรือใช้บอร์ดสำเร็จรูป พร้อมตัวจำลองข้อมูล">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+:root{--bg:#F5F8FF;--ink:#0A2463;--tx:#1B2A4E;--mu:#52617F;--line:#D5E0F7;--card:#fff;--a:#1F5FFF;--a2:#0EA5C6;--g:#0E9F8E;--amb:#F59E0B;--red:#E11D48}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:'Sarabun',system-ui,sans-serif;font-size:17px;line-height:1.65;color:var(--tx);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--a)}
+.wrap{width:min(1240px,94vw);margin:0 auto}
+h1,h2,h3{font-family:'Sarabun',sans-serif;color:var(--ink);line-height:1.2}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:800;margin-bottom:8px}
+h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.mu{color:var(--mu)}
+.eyebrow{display:inline-block;font-weight:700;font-size:14px;color:var(--a);background:#E6EEFF;border-radius:99px;padding:3px 12px}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:8px;height:62px}
+.brand{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk';font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand i{font-style:normal;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#1F5FFF,#0EA5C6);font-size:16px}
+.brand span{color:var(--a)}
+.links{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.links a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px;padding:7px 11px;border-radius:9px}
+.links a:hover{background:#E6EEFF}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:8px 18px;border-radius:11px;font:inherit;font-weight:800;font-size:15px;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--a)}
+.btn.pri{background:linear-gradient(180deg,#2F6BFF,#1F5FFF);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(31,95,255,.32)}
+.btn.on{background:#E6EEFF;border-color:var(--a);color:var(--a)}
+.btn:focus-visible,input:focus-visible{outline:3px solid #9DB8FF;outline-offset:2px}
+@media(max-width:900px){.links{display:none}.nav .btn:not(.pri){display:none}.brand{font-size:17px}}
+/* hero */
+.hero{padding:34px 0 20px;display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(32px,4.4vw,54px);font-weight:800;margin:10px 0 12px}
+.hero h1 em{font-style:normal;color:var(--a)}
+.hero p.lead{font-size:19px;color:var(--mu);max-width:560px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pills span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-weight:700;font-size:15px}
+.heroimg{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 50px rgba(10,36,99,.16);background:#fff}
+.heroimg img{display:block;width:100%;height:auto}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+/* steps strip */
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 6px}
+.s3{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start}
+.s3 .n{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:22px;color:#fff;background:linear-gradient(135deg,#1F5FFF,#0EA5C6)}
+@media(max-width:800px){.steps3{grid-template-columns:1fr}}
+section{padding:36px 0}
+.head{margin-bottom:18px;max-width:820px}
+.head p{color:var(--mu)}
+/* studio */
+.studio{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:16px;align-items:start}
+.stagebox{position:relative;border-radius:20px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#fff,#E4ECFF);height:min(72vh,640px);min-height:420px;box-shadow:0 14px 40px rgba(10,36,99,.12)}
+#cv{width:100%;height:100%;display:block;touch-action:none}
+.lbl{position:absolute;left:0;top:0;pointer-events:none;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;font-weight:800;font-size:13.5px;color:var(--ink);background:rgba(255,255,255,.92);border:1.5px solid var(--line);border-radius:99px;padding:3px 11px 3px 4px;box-shadow:0 4px 12px rgba(10,36,99,.15);transition:opacity .2s}
+.lbl b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:#fff;font-family:'Space Grotesk';font-size:13px}
+.lbl.act{border-color:var(--amb);background:#FFF8E6}
+.lbl.act b{background:var(--amb);color:#3a2600}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mu);background:rgba(255,255,255,.85);padding:3px 10px;border-radius:99px}
+.busy{position:absolute;inset:0;display:grid;place-items:center;color:var(--mu);font-weight:700;background:#EEF3FF}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:14px}
+.grp>b{display:block;font-size:14px;color:var(--mu);margin-bottom:6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg .btn{flex:1 1 auto;min-height:44px}
+.stepbtn{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;text-align:left;width:100%;padding:9px 11px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit;cursor:pointer;color:var(--ink)}
+.stepbtn b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#E6EEFF;color:var(--a);font-family:'Space Grotesk';font-weight:700}
+.stepbtn span{font-weight:800;font-size:15.5px;line-height:1.3}
+.stepbtn small{display:block;font-weight:500;color:var(--mu);font-size:13.5px}
+.stepbtn.on{border-color:var(--amb);background:#FFF8E6}
+.stepbtn.on b{background:var(--amb);color:#3a2600}
+.info{background:#F1F6FF;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15.5px;min-height:132px}
+.info h3{font-size:17px}
+.info ul{margin:6px 0 0 18px}
+.info li{margin-bottom:2px}
+.live{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.live button{min-height:46px}
+.kv{display:flex;justify-content:space-between;font-size:14.5px;color:var(--mu)}
+.kv b{color:var(--ink);font-family:'Space Grotesk'}
+@media(max-width:980px){.studio{grid-template-columns:1fr}.stagebox{height:440px}}
+/* wizard */
+.wiz{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;grid-template-columns:1fr 1.1fr;gap:22px}
+.q{margin-bottom:16px}
+.q>b{display:block;font-size:17px;color:var(--ink);margin-bottom:8px}
+.q .seg .btn{flex:1 1 140px;min-height:50px;font-size:15.5px}
+.res{background:linear-gradient(180deg,#F1F6FF,#fff);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.res h3{font-size:22px;margin-bottom:2px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.tags span{font-size:13.5px;font-weight:800;border-radius:99px;padding:2px 11px;background:#E6EEFF;color:var(--a)}
+.tags span.g{background:#DDF6F1;color:#0A7A6D}.tags span.am{background:#FFF1D6;color:#8A5A00}
+.res ol{margin:8px 0 0 20px}
+.res li{margin-bottom:4px}
+@media(max-width:900px){.wiz{grid-template-columns:1fr}}
+/* compare */
+.cmp{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+table.t{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15.5px}
+table.t th,table.t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+table.t th{background:#EAF0FF;color:var(--ink);font-weight:800}
+table.t td:first-child{font-weight:800;color:var(--ink);white-space:nowrap}
+.cmp .heroimg{box-shadow:0 10px 30px rgba(10,36,99,.12)}
+.cap{font-size:14px;color:var(--mu);padding:8px 12px}
+@media(max-width:900px){.cmp{grid-template-columns:1fr}table.t td:first-child{white-space:normal}}
+/* sim */
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.flow{display:flex;align-items:center;gap:8px;margin:12px 0;flex-wrap:wrap}
+.node{flex:1 1 100px;text-align:center;border:1.5px solid var(--a);border-radius:12px;padding:9px 6px;font-weight:700;font-size:14.5px;background:#F1F6FF}
+.node small{display:block;color:var(--mu);font-weight:500;font-size:12.5px}
+.arr{color:var(--g);font-weight:800;font-size:20px}
+.arr.pulse{animation:pl .5s}
+@keyframes pl{0%{transform:scale(1)}50%{transform:scale(1.6);color:var(--amb)}100%{transform:scale(1)}}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#F1F6FF;border-radius:12px;padding:10px 14px;margin-bottom:10px}
+input[type=range]{width:150px;accent-color:var(--a)}
+.tgl{padding:8px 16px;border:0;border-radius:9px;font:inherit;font-weight:800;cursor:pointer;background:#E11D48;color:#fff;min-height:42px}
+.tgl.on{background:var(--g)}
+pre{background:#0A1633;color:#8FD0FF;padding:14px;border-radius:12px;overflow-x:auto;font-size:13.5px;line-height:1.5;min-height:208px}
+code.tp{color:#B45309;background:#FFF4DB;border-radius:6px;padding:1px 7px;word-break:break-all}
+@media(max-width:900px){.sim{grid-template-columns:1fr}}
+/* wiring + manager */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.mcard .ic{font-size:30px;line-height:1;margin-bottom:8px}
+.dark{background:linear-gradient(135deg,#0A2463,#14398F);color:#fff;border-radius:24px;padding:32px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}
+.dark h2{color:#fff}
+.dark p{color:#D3DFFB}
+.dark .btn{border-color:transparent}
+.note{background:#FFF8E6;border:1px solid #F3D58A;border-radius:12px;padding:10px 14px;font-size:14.5px;margin-top:12px;color:#5b4300}
+footer{padding:26px 0 40px;color:var(--mu);font-size:14.5px;text-align:center}
+@media(max-width:900px){.g2,.dark{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.g4{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+</style>
+<style>
+.lang{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.lang button{border:0;background:#fff;font:inherit;font-weight:800;font-size:13.5px;padding:7px 11px;cursor:pointer;color:var(--ink)}
+.lang button.on{background:var(--a);color:#fff}
+.code{background:#0A1633;color:#CFE6FF;border-radius:12px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.55;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.code .c{color:#7e93bd}
+.opt{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.opt .mcard h3{display:flex;gap:8px;align-items:center}
+.opt ul{margin:8px 0 0 18px}
+.opt li{margin-bottom:3px}
+.warnr{background:#FFECEF;border:1px solid #F5B5C0;color:#7a1327;border-radius:12px;padding:10px 14px;font-size:14.5px;margin-top:12px}
+@media(max-width:900px){.opt{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="../../" id="homeLink"><i>🔌</i>CoreDash <span>Connect</span></a>
+ <nav class="links"><a href="#studio" data-k="n1">ภาพ 3 มิติ</a><a href="#pick" data-k="n2">เลือกเส้นทาง</a><a href="#compare" data-k="n3">ทำเอง vs สำเร็จรูป</a><a href="#sim" data-k="n4">ลองจำลอง</a><a href="#how" data-k="n5">ต่อสายยังไง</a><a href="#host" data-k="n6">ติดตั้งที่ไหน</a><a href="#boss" data-k="n7">สำหรับผู้บริหาร</a></nav>
+ <div class="lang" role="group" aria-label="Language"><button id="lTH">TH</button><button id="lEN">EN</button></div>
+ <a class="btn pri" href="../../app/" data-k="ntry">ทดลองใช้ฟรี →</a><a class="btn" href="../../" id="backBtn" data-k="nback">← หน้าหลัก</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+ <div>
+  <span class="eyebrow" data-k="h_eb">ศูนย์เรียนรู้ · ไม่ต้องเป็นช่าง ก็เข้าใจได้</span>
+  <h1 data-k="h_h1">ต่ออะไรก็ได้<br><em>ขึ้นหน้าจอ CoreDash</em><br>ใน 3 ขั้นตอน</h1>
+  <p class="lead" data-k="h_lead">บ้าน โรงงาน สวน ฟาร์ม ไม่ว่าจะทำเองด้วยบอร์ด ESP32 หรืออ่านมิเตอร์ผ่าน RS-485 ด้วย CoreDash Gateway ดูเป็นภาพ 3 มิติ ลองกดเอง แล้วจะรู้ว่าต้องซื้ออะไร ต่ออย่างไร ใครทำได้</p>
+  <div class="cta"><a class="btn pri" href="#studio" data-k="h_c1">▶ ดูภาพ 3 มิติ</a><a class="btn" href="#pick" data-k="h_c2">🧭 ช่วยเลือกให้ ตอบ 3 ข้อ</a></div>
+  <div class="pills"><span data-k="h_p1">🏠 ในบ้าน</span><span data-k="h_p2">🏭 โรงงาน</span><span data-k="h_p3">🌱 สวน/ฟาร์ม</span><span data-k="h_p4">📱 เว็บ + มือถือ</span></div>
+ </div>
+ <div class="heroimg"><img src="img/overview.jpg" alt="" width="1600" height="900"></div>
+</div>
+
+<div class="wrap"><div class="steps3">
+ <div class="s3"><span class="n">1</span><div><h3 data-k="s1h">อุปกรณ์หน้างาน</h3><p class="mu" data-k="s1p">เซนเซอร์ มิเตอร์ ปั๊ม วาล์ว ที่มีอยู่แล้วหรือซื้อเพิ่ม</p></div></div>
+ <div class="s3"><span class="n">2</span><div><h3 data-k="s2h">ตัวส่งสัญญาณ</h3><p class="mu" data-k="s2p">บอร์ด ESP32 ส่ง MQTT หรือ Gateway อ่าน Modbus ตรงจากมิเตอร์/PLC</p></div></div>
+ <div class="s3"><span class="n">3</span><div><h3 data-k="s3h">CoreDash Gateway + แอป</h3><p class="mu" data-k="s3p">เห็นค่า กราฟ แจ้งเตือน สั่งเปิด-ปิดจากเว็บหรือมือถือ</p></div></div>
+</div></div>
+
+<section id="studio"><div class="wrap">
+ <div class="head"><span class="eyebrow" data-k="st_eb">ภาพ 3 มิติ แบบกดเล่นได้</span><h2 data-k="st_h" >ข้อมูลเดินทางจากหน้างานถึงหน้าจอ ยังไง</h2><p data-k="st_p">เลือกสถานที่ เลือกวิธีต่อ แล้วกดดูทีละขั้น ลากเพื่อหมุน ล้อเมาส์ (หรือถ่างสองนิ้ว) เพื่อซูม ลองกด "สั่งจากหน้าจอ" ดูว่าคำสั่งวิ่งย้อนกลับไปเปิดอุปกรณ์จริงได้อย่างไร</p></div>
+ <div class="studio">
+  <div class="stagebox" id="stage"><canvas id="cv"></canvas><div class="busy" id="busy">…</div><div class="hint" data-k="st_hint">ลากหมุน · ล้อเมาส์ซูม · ดับเบิลคลิกรีเซ็ตมุมมอง</div></div>
+  <div class="panel">
+   <div class="grp"><b data-k="st_g1">1) หน้างานของคุณคือ</b><div class="seg" id="siteBtns"></div></div>
+   <div class="grp"><b data-k="st_g2">2) เลือกวิธีต่อ</b><div class="seg" id="pathBtns"></div></div>
+   <div class="grp"><b data-k="st_g3">3) กดดูทีละขั้น</b><div style="display:grid;gap:7px" id="stepBtns"></div></div>
+   <div class="info" id="info"></div>
+   <div class="live"><button class="btn pri" id="bSend" data-k="st_send">📤 ส่งข้อมูล</button><button class="btn" id="bCmd" data-k="st_cmd">🕹 สั่งจากหน้าจอ</button></div>
+   <div class="kv"><span data-k="st_rd">ค่าที่อ่านได้</span><b id="vRead">—</b></div>
+   <div class="kv"><span data-k="st_stt">สถานะอุปกรณ์</span><b id="vState">—</b></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="pick"><div class="wrap">
+ <div class="head"><span class="eyebrow" data-k="pk_eb">ไม่รู้จะเริ่มตรงไหน</span><h2 data-k="pk_h" >ตอบ 3 ข้อ แล้วเราบอกว่าต้องใช้อะไร</h2></div>
+ <div class="wiz">
+  <div>
+   <div class="q"><b data-k="q1">1. อยากเชื่อมที่ไหน</b><div class="seg" id="qSite"></div></div>
+   <div class="q"><b data-k="q2">2. ใครจะลงมือทำ</b><div class="seg" id="qWho"></div></div>
+   <div class="q"><b data-k="q3">3. ต้องการอะไร</b><div class="seg" id="qWant"></div></div>
+   <a class="btn pri" href="#studio" id="toStudio" data-k="q_go">🔍 ดูแบบนี้ในภาพ 3 มิติ</a>
+  </div>
+  <div class="res" id="res"></div>
+ </div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+ <div class="head"><span class="eyebrow" data-k="cp_eb">เทียบให้ชัด</span><h2 data-k="cp_h" >ทำเอง หรือ ใช้ Gateway อ่านตรง อันไหนเหมาะ</h2><p data-k="cp_p">ไม่มีแบบไหนผิด ขึ้นกับว่าอุปกรณ์หน้างานพูดภาษาอะไร และใครดูแล</p></div>
+ <div class="cmp">
+  <table class="t">
+   <tr><th></th><th data-k="cp_c1">🧰 บอร์ดทำเอง (ESP32 + MQTT)</th><th data-k="cp_c2">📦 Gateway อ่านตรง (Modbus)</th></tr>
+   <tr><td data-k="cp_r1">เหมาะกับ</td><td data-k="cp_a1">บ้าน สวน งานเล็ก งานทดลอง เซนเซอร์ที่ยังไม่มีตัวส่ง</td><td data-k="cp_b1">โรงงาน สถานีน้ำ มิเตอร์ไฟ PLC อินเวอร์เตอร์ ที่มี Modbus อยู่แล้ว</td></tr>
+   <tr><td data-k="cp_r2">ความยาก</td><td data-k="cp_a2">ปานกลาง ต้องต่อสาย เขียนโค้ดเล็กน้อย และตั้ง Broker</td><td data-k="cp_b2">ง่ายกว่า ต่อสาย RS-485 แล้วใส่เลขรีจิสเตอร์จากคู่มือมิเตอร์ในไฟล์ตั้งค่า</td></tr>
+   <tr><td data-k="cp_r3">เวลาเริ่มต้น</td><td data-k="cp_a3">ครึ่งวันถึงหนึ่งวัน (มือใหม่)</td><td data-k="cp_b3">ไม่กี่ชั่วโมง ถ้ารู้เลขรีจิสเตอร์</td></tr>
+   <tr><td data-k="cp_r4">ข้อดี</td><td data-k="cp_a4">ยืดหยุ่น เพิ่มเซนเซอร์เองได้ ต้นทุนอุปกรณ์ต่ำ</td><td data-k="cp_b4">อ่านหลายอุปกรณ์บนสาย RS-485 เส้นเดียว ไม่ต้องมี Broker มีไดรเวอร์ในตัว</td></tr>
+   <tr><td data-k="cp_r5">ควรระวัง</td><td data-k="cp_a5">ต้องมีคนดูแลโค้ด ตู้กันน้ำ และความปลอดภัยของ Broker</td><td data-k="cp_b5">ต้องมีคอมพิวเตอร์เล็ก (Raspberry Pi/มินิพีซี) เปิดตลอด และตัวแปลง USB-RS485</td></tr>
+   <tr><td data-k="cp_r6">ไดรเวอร์ในตัว</td><td colspan="2" data-k="cp_a6">Modbus TCP · Modbus RTU (RS-485) · MQTT (JSON) อุปกรณ์ที่ใช้โปรโตคอลอื่น (เช่น LoRaWAN) ต้องผ่านตัวแปลงเป็น MQTT หรือ Modbus ก่อน</td></tr>
+  </table>
+  <div class="heroimg"><img src="img/parts.jpg" alt="" width="1600" height="900" loading="lazy"><div class="cap" data-k="cp_cap">ซ้าย: บอร์ดทำเอง ส่งผ่าน Wi-Fi · ขวา: Gateway/มิเตอร์บนราง DIN ต่อด้วยสายคู่บิดเกลียว RS-485 (ภาพประกอบ)</div></div>
+ </div>
+</div></section>
+
+<section id="sim"><div class="wrap">
+ <div class="head"><span class="eyebrow" data-k="sm_eb">ลองเล่น ไม่ต้องมีอุปกรณ์</span><h2 data-k="sm_h" >ข้อมูลที่ส่งเข้า และไฟล์ตั้งค่าที่ใช้อ่าน</h2><p data-k="sm_p">ลากแถบค่า กดปุ่มเปิด-ปิด แล้วดูข้อความจริงที่อุปกรณ์ส่ง พร้อมบรรทัดตั้งค่า (tag) ในไฟล์ config ของ CoreDash Gateway ที่ใช้อ่านค่านั้น</p></div>
+ <div class="seg" id="simTabs" style="margin-bottom:12px;max-width:640px"></div>
+ <div class="sim">
+  <div class="card">
+   <h3 id="sTitle"></h3><p class="mu" id="sDesc" style="font-size:15.5px"></p>
+   <div class="flow"><div class="node" id="nS"></div><span class="arr" id="a1">➔</span><div class="node" id="nG"></div><span class="arr" id="a2">➔</span><div class="node" id="nC"></div></div>
+   <div class="crow"><span id="sLab"></span><input type="range" id="sSl"></div>
+   <div class="crow"><span id="sSw"></span><button class="tgl" id="sBtn">—</button></div>
+  </div>
+  <div class="card">
+   <h3 id="sOutT"></h3>
+   <pre id="sJson" style="margin-top:8px"></pre>
+   <div class="note" data-k="sm_note">ตัวอย่างจากรูปแบบไฟล์ config/plant-a.yaml ในโปรเจกต์ ชื่อ topic และรหัสผ่านตั้งเองได้ ไม่ต้องขอจากใคร เลขรีจิสเตอร์ของ Modbus ให้ดูจากคู่มือมิเตอร์</div>
+  </div>
+ </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <div class="head"><span class="eyebrow" data-k="hw_eb">ลงมือต่อจริง</span><h2 data-k="hw_h" >ต่อสายยังไง ตั้งค่าอะไรบ้าง</h2><p data-k="hw_p">ตัวเลขด้านล่างเป็นตัวอย่างทั่วไป ให้ยึดคู่มือของมิเตอร์หรือบอร์ดที่คุณซื้อเป็นหลัก</p></div>
+ <div class="g2">
+  <div class="card"><h3 data-k="hw_d">🧰 ทำเอง: ESP32 + เซนเซอร์ + รีเลย์</h3>
+   <table class="t" style="margin-top:10px"><tr><th data-k="hw_t1">ต่อจาก</th><th data-k="hw_t2">เข้า</th></tr>
+    <tr><td data-k="hw_d1">DHT22 ขา Data</td><td data-k="hw_d1b">ขา GPIO ของ ESP32 (เช่น 4)</td></tr>
+    <tr><td data-k="hw_d2">โมดูลรีเลย์ ขา IN</td><td data-k="hw_d2b">อีกขา GPIO (เช่น 26)</td></tr>
+    <tr><td data-k="hw_d3">VCC / GND</td><td data-k="hw_d3b">ไฟ 3.3V หรือ 5V ตามโมดูล และ GND ร่วม</td></tr>
+    <tr><td data-k="hw_d4">ไฟบ้าน/ปั๊มน้ำ</td><td data-k="hw_d4b">ผ่านหน้าสัมผัสรีเลย์ ให้ช่างไฟฟ้าต่อฝั่ง 220V</td></tr></table>
+   <ol style="margin:12px 0 8px 20px"><li data-k="hw_ds1">ตั้ง Broker + Gateway ด้วย docker compose up -d (มี Mosquitto ในตัว)</li><li data-k="hw_ds2">ใส่ Wi-Fi และที่อยู่ Broker ในโค้ด ESP32 (ตัวอย่างด้านล่าง)</li><li data-k="hw_ds3">เพิ่มบรรทัด tag ในไฟล์ config ให้ตรงกับ topic แล้วรีสตาร์ท Gateway</li></ol>
+<div class="code"><span class="c">// ESP32 (Arduino) + PubSubClient: minimal example</span>
+#include &lt;WiFi.h&gt;
+#include &lt;PubSubClient.h&gt;
+WiFiClient net; PubSubClient mqtt(net);
+void onCmd(char* topic, byte* p, unsigned int n){ <span class="c">// {"on":true}</span>
+  digitalWrite(26, memmem(p, n, "true", 4) ? HIGH : LOW); }
+void setup(){
+  pinMode(26, OUTPUT);
+  WiFi.begin("WIFI_NAME", "WIFI_PASS");
+  while (WiFi.status() != WL_CONNECTED) delay(300);
+  mqtt.setServer("BROKER_IP", 1883);   <span class="c">// use 8883 + TLS in production</span>
+  mqtt.setCallback(onCmd);
+}
+void loop(){
+  if (!mqtt.connected() &amp;&amp; mqtt.connect("esp-01", "USER", "PASS"))
+    mqtt.subscribe("mysite/home/relay1/set");
+  mqtt.loop();
+  static unsigned long t; if (millis() - t &gt; 5000) { t = millis();
+    mqtt.publish("mysite/home/temp/state", "{\"temperature_c\":28.5}"); }
+}</div></div>
+  <div class="card"><h3 data-k="hw_g">📦 Gateway อ่านตรง: มิเตอร์ RS-485 (Modbus RTU)</h3>
+   <table class="t" style="margin-top:10px"><tr><th data-k="hw_t1b">ต่อจาก</th><th data-k="hw_t2b">เข้า</th></tr>
+    <tr><td data-k="hw_g1">มิเตอร์ ขั้ว A+</td><td data-k="hw_g1b">ตัวแปลง USB-RS485 ขั้ว A+</td></tr>
+    <tr><td data-k="hw_g2">มิเตอร์ ขั้ว B−</td><td data-k="hw_g2b">ตัวแปลง USB-RS485 ขั้ว B−</td></tr>
+    <tr><td data-k="hw_g3">สายชีลด์ / GND</td><td data-k="hw_g3b">ต่อปลายเดียว ตามคู่มือตัวแปลง</td></tr>
+    <tr><td data-k="hw_g4">ตัวแปลง USB</td><td data-k="hw_g4b">เสียบ Raspberry Pi / มินิพีซีที่รัน Gateway</td></tr></table>
+   <ol style="margin:12px 0 8px 20px"><li data-k="hw_gs1">ใช้สายคู่บิดเกลียว A+ กับ A+ และ B− กับ B− ห้ามสลับ หลายมิเตอร์ต่อพ่วงบนสายเดียวได้ แต่ละตัวต้องมี unitId ต่างกัน</li><li data-k="hw_gs2">แก้ config: device แบบ modbus-rtu (path, baudRate, unitId) ให้ตรงกับมิเตอร์</li><li data-k="hw_gs3">เพิ่ม tag ต่อ 1 ค่า (address จากคู่มือมิเตอร์ ชนิด float32 ฯลฯ) แล้วเปิดแอปดูค่าสด</li></ol>
+<div class="code"><span class="c"># config/plant-a.yaml (excerpt)</span>
+devices:
+  - id: MDB-1
+    driver: modbus-rtu
+    path: /dev/ttyUSB0      <span class="c"># COM3 on Windows</span>
+    baudRate: 9600
+    unitId: 1
+tags:
+  - { id: MDB-1.V_L1, device: MDB-1, type: input,
+      address: 0, dataType: float32, unit: V }
+users:
+  - { id: wipa, role: admin, tokenEnv: TOKEN_WIPA }</div></div>
+ </div>
+ <div class="note" data-k="hw_warn">⚠️ งานไฟ 220V/380V และตู้ควบคุมในโรงงานควรให้ช่างไฟฟ้าหรือผู้เชี่ยวชาญตรวจก่อนจ่ายไฟทุกครั้ง</div>
+</div></section>
+
+<section id="host"><div class="wrap">
+ <div class="head"><span class="eyebrow" data-k="ho_eb">Gateway รันที่ไหน · ข้อมูลเก็บที่ไหน</span><h2 data-k="ho_h" >CoreDash ไม่ใช่คลาวด์สำเร็จรูป คุณเลือกที่รันเอง</h2><p data-k="ho_p">CoreDash Gateway เป็นโปรแกรมที่รันบนเครื่องของคุณ (Docker หรือ Node.js) หน้าเว็บบน GitHub Pages เป็นโหมดสาธิตเท่านั้น ค่าย้อนหลังเก็บเป็นไฟล์ในเครื่องที่รัน Gateway ดังนั้นต้องเลือกเครื่อง และสำรองข้อมูลเอง</p></div>
+ <div class="opt">
+  <div class="mcard"><h3 data-k="ho_a">🏠 ที่ไซต์ (Raspberry Pi / มินิพีซี)</h3><ul data-k="ho_al"><li>เหมาะกับโรงงาน อ่าน RS-485 ตรง</li><li>ทำงานต่อได้แม้อินเทอร์เน็ตหลุด (ตารางเวลาอยู่บน Gateway)</li><li>ต้องมีไฟสำรอง และดูแลเครื่องเอง</li></ul></div>
+  <div class="mcard"><h3 data-k="ho_b">☁️ VPS (คลาวด์ของคุณเอง)</h3><ul data-k="ho_bl"><li>เหมาะกับบ้านและสวนหลายจุด ที่ใช้ ESP32 ส่ง MQTT</li><li>ได้ที่อยู่ถาวร เข้าดูจากมือถือได้ทุกที่</li><li>มิเตอร์ RS-485 ยังต้องมีเครื่องที่ไซต์ส่งขึ้นมา</li></ul></div>
+  <div class="mcard"><h3 data-k="ho_c">🔒 เข้าจากภายนอกอย่างปลอดภัย</h3><ul data-k="ho_cl"><li>ใส่ HTTPS ด้วย Caddy หรือ Cloudflare Tunnel (ติดตั้งแอปลงมือถือได้เมื่อเป็น HTTPS)</li><li>Broker ต้องเปิด TLS (พอร์ต 8883) และตั้งรหัสผ่าน</li><li>ใช้ Token แยกตามผู้ใช้ และสิทธิ์ผู้ดู/ผู้ควบคุม/ผู้ดูแล</li></ul></div>
+ </div>
+ <div class="warnr" data-k="ho_warn">⚠️ ไฟล์ mosquitto.conf ในโปรเจกต์เป็นแบบทดสอบ (allow_anonymous true พอร์ต 1883) ห้ามเปิดแบบนี้ออกอินเทอร์เน็ต ให้เปิด TLS และตั้งรหัสผ่านก่อนใช้งานจริง</div>
+ <div class="note" data-k="ho_note">เลือก VPS: ต้องเป็น Linux ที่รัน Docker ได้ ขนาดเริ่มต้น 1–2 vCPU และ RAM 2 GB (ประมาณการ ปรับตามจำนวน tag) เลือกศูนย์ข้อมูลใกล้หน้างาน เช่น กรุงเทพหรือสิงคโปร์ และเปิดสำรองข้อมูลโฟลเดอร์ /data</div>
+</div></section>
+
+<section id="boss"><div class="wrap">
+ <div class="head"><span class="eyebrow" data-k="bs_eb">สำหรับผู้จัดการและเจ้าของกิจการ</span><h2 data-k="bs_h" >เห็นอะไร ได้อะไร</h2></div>
+ <div class="g4">
+  <div class="mcard"><div class="ic">👁</div><h3 data-k="bs1h">เห็นทุกจุดหน้าเดียว</h3><p class="mu" data-k="bs1p">ไฟฟ้า น้ำ เครื่องจักร อุณหภูมิ ดูจากเว็บหรือมือถือ ไม่ต้องเดินไปอ่านมิเตอร์</p></div>
+  <div class="mcard"><div class="ic">🔔</div><h3 data-k="bs2h">รู้ก่อนเสียหาย</h3><p class="mu" data-k="bs2p">ค่าเกินกำหนดแจ้งเตือนทันทีผ่าน LINE, Telegram หรืออีเมล ลดเวลาเครื่องหยุดและของเสีย</p></div>
+  <div class="mcard"><div class="ic">🕹</div><h3 data-k="bs3h">สั่งงานอย่างปลอดภัย</h3><p class="mu" data-k="bs3p">สั่งปั๊ม วาล์ว มอเตอร์ จากหน้าจอ ทุกคำสั่งต้องยืนยัน 2 ชั้น มี Interlock กันคำสั่งเสี่ยง และบันทึกทุกครั้ง</p></div>
+  <div class="mcard"><div class="ic">📈</div><h3 data-k="bs4h">ขยายทีละจุด</h3><p class="mu" data-k="bs4p">เริ่มจากจุดเดียวที่ปวดหัวที่สุด พอเห็นผลค่อยเพิ่ม ไม่ต้องรื้อระบบเดิม</p></div>
+ </div>
+ <div class="dark" style="margin-top:22px">
+  <div><h2 data-k="dk_h" >เริ่มจากจุดเล็ก ๆ ก่อนก็ได้</h2><p data-k="dk_p">ลองโหมดสาธิตได้ทันที ไม่ต้องมีอุปกรณ์ ถ้าอยากให้ช่วยเลือกอุปกรณ์หรือวางระบบ โทรคุยกับทีม CoreDash ได้เลย</p></div>
+  <div style="display:grid;gap:10px"><a class="btn pri" href="../../app/" data-k="dk_b1">ทดลองใช้ฟรี →</a><a class="btn" href="tel:0819232380" data-k="dk_b2">📞 โทร 081-923-2380</a><a class="btn" href="../../#cta" id="consult" data-k="dk_b3">ขอคำปรึกษา</a></div>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span data-k="ft">CoreDash Connect · ศูนย์เรียนรู้การเชื่อมต่ออุปกรณ์</span> · <a href="../../">www.coredashtech.com</a></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const EN={"n1": "3D view", "n2": "Pick a path", "n3": "DIY vs ready-made", "n4": "Try it", "n5": "Wiring", "n6": "Where to host", "n7": "For managers", "ntry": "Try it free →", "nback": "← Home", "h_eb": "Learning hub · no engineering degree needed", "h_h1": "Connect anything<br><em>to your CoreDash screen</em><br>in 3 steps", "h_lead": "Home, factory, farm. Build it yourself with an ESP32 board, or read meters over RS-485 with the CoreDash Gateway. See it in 3D, click around, and learn what to buy, how to wire it and who can do it.", "h_c1": "▶ See the 3D view", "h_c2": "🧭 Help me choose (3 questions)", "h_p1": "🏠 Home", "h_p2": "🏭 Factory", "h_p3": "🌱 Farm", "h_p4": "📱 Web + mobile", "s1h": "Field devices", "s1p": "Sensors, meters, pumps and valves you already have or add", "s2h": "The link", "s2p": "An ESP32 sending MQTT, or the Gateway reading Modbus straight from meters/PLCs", "s3h": "CoreDash Gateway + app", "s3p": "See values, trends and alarms, and switch things on/off from web or mobile", "st_eb": "Interactive 3D", "st_h": "How data travels from the field to your screen", "st_p": "Pick a site and a method, then step through. Drag to rotate, scroll (or pinch) to zoom. Press \"Command\" to see a command travel back and switch the real device.", "st_hint": "Drag to rotate · scroll to zoom · double-click to reset", "st_g1": "1) Your site", "st_g2": "2) How you connect", "st_g3": "3) Step through", "st_send": "📤 Send data", "st_cmd": "🕹 Command", "st_rd": "Reading", "st_stt": "Device state", "pk_eb": "Not sure where to start?", "pk_h": "Answer 3 questions, get a shopping list", "q1": "1. Where are you connecting?", "q2": "2. Who will build it?", "q3": "3. What do you need?", "q_go": "🔍 Show this in 3D", "cp_eb": "Side by side", "cp_h": "DIY board or Gateway reading directly: which fits?", "cp_p": "Neither is wrong. It depends on what your devices speak and who looks after them.", "cp_c1": "🧰 DIY board (ESP32 + MQTT)", "cp_c2": "📦 Gateway reads directly (Modbus)", "cp_r1": "Best for", "cp_a1": "Homes, gardens, small jobs, sensors with no data link", "cp_b1": "Factories, water stations, meters, PLCs and drives that already speak Modbus", "cp_r2": "Difficulty", "cp_a2": "Medium: wiring, a little code, and a broker to set up", "cp_b2": "Simpler: wire RS-485 and put the meter's register numbers in the config file", "cp_r3": "Time to start", "cp_a3": "Half a day to a day (beginner)", "cp_b3": "A few hours if you know the registers", "cp_r4": "Pros", "cp_a4": "Flexible, add your own sensors, low hardware cost", "cp_b4": "Many devices on one RS-485 line, no broker needed, driver built in", "cp_r5": "Watch out", "cp_a5": "Someone must maintain the code, enclosure and broker security", "cp_b5": "Needs a small always-on computer (Raspberry Pi / mini PC) and a USB-RS485 adapter", "cp_r6": "Built-in drivers", "cp_a6": "Modbus TCP · Modbus RTU (RS-485) · MQTT (JSON). Devices on other protocols (e.g. LoRaWAN) need a converter to MQTT or Modbus first.", "cp_cap": "Left: DIY board over Wi-Fi · Right: gateway/meters on a DIN rail, wired with RS-485 twisted pair (illustration)", "sm_eb": "Play, no hardware needed", "sm_h": "The data sent in, and the config that reads it", "sm_p": "Move the slider and flip the switch. You will see the message the device sends, plus the tag line in the CoreDash Gateway config that reads it.", "sm_note": "Examples follow config/plant-a.yaml in the project. You choose the topic names and passwords yourself. Take Modbus register numbers from your meter manual.", "hw_eb": "Hands-on", "hw_h": "What to wire and what to configure", "hw_p": "Numbers below are typical examples. Always follow the manual of the meter or board you buy.", "hw_d": "🧰 DIY: ESP32 + sensor + relay", "hw_t1": "From", "hw_t2": "To", "hw_d1": "DHT22 Data pin", "hw_d1b": "an ESP32 GPIO (e.g. 4)", "hw_d2": "Relay module IN", "hw_d2b": "another GPIO (e.g. 26)", "hw_d3": "VCC / GND", "hw_d3b": "3.3 V or 5 V per module, common GND", "hw_d4": "Mains load / pump", "hw_d4b": "through the relay contacts, wired by an electrician", "hw_ds1": "Start the broker + Gateway with docker compose up -d (Mosquitto is included)", "hw_ds2": "Put your Wi-Fi and broker address in the ESP32 code (example below)", "hw_ds3": "Add a tag line to the config matching the topic, then restart the Gateway", "hw_g": "📦 Gateway direct: RS-485 meters (Modbus RTU)", "hw_t1b": "From", "hw_t2b": "To", "hw_g1": "Meter terminal A+", "hw_g1b": "USB-RS485 adapter A+", "hw_g2": "Meter terminal B−", "hw_g2b": "USB-RS485 adapter B−", "hw_g3": "Shield / GND", "hw_g3b": "one end only, per adapter manual", "hw_g4": "USB adapter", "hw_g4b": "plug into the Raspberry Pi / mini PC running the Gateway", "hw_gs1": "Use twisted pair: A+ to A+, B− to B−, never swapped. Several meters can share one line, each with a different unitId.", "hw_gs2": "Edit the config: a modbus-rtu device (path, baudRate, unitId) matching the meter", "hw_gs3": "Add one tag per value (address from the meter manual, float32, etc.) and open the app for live values", "hw_warn": "⚠️ Have an electrician check any 220/380 V work and control cabinets before powering up.", "ho_eb": "Where it runs · where data lives", "ho_h": "CoreDash is not a ready-made cloud: you choose where it runs", "ho_p": "The CoreDash Gateway is software that runs on your own machine (Docker or Node.js). The GitHub Pages site is a demo only. History is stored as files on the machine running the Gateway, so you choose the machine and back it up yourself.", "ho_a": "🏠 On site (Raspberry Pi / mini PC)", "ho_al": "<li>Best for factories reading RS-485 directly</li><li>Keeps working if the internet drops (schedules live on the Gateway)</li><li>Needs backup power and your own upkeep</li>", "ho_b": "☁️ VPS (your own cloud)", "ho_bl": "<li>Good for several homes or farms using ESP32 over MQTT</li><li>A permanent address, reachable from your phone anywhere</li><li>RS-485 meters still need an on-site machine to send data up</li>", "ho_c": "🔒 Safe remote access", "ho_cl": "<li>Add HTTPS with Caddy or a Cloudflare Tunnel (the phone app installs only over HTTPS)</li><li>Enable TLS on the broker (port 8883) and set a password</li><li>Use one token per user, with viewer / operator / admin roles</li>", "ho_warn": "⚠️ The mosquitto.conf in the project is for testing (allow_anonymous true, port 1883). Never expose it to the internet as-is. Enable TLS and a password first.", "ho_note": "Choosing a VPS: Linux that can run Docker, starting at 1–2 vCPU and 2 GB RAM (an estimate; scale with tag count). Pick a data center near the site, such as Bangkok or Singapore, and back up the /data folder.", "bs_eb": "For managers and owners", "bs_h": "What you see, what you get", "bs1h": "Everything on one screen", "bs1p": "Power, water, machines, temperature on web or phone. No more walking to read meters.", "bs2h": "Know before it breaks", "bs2p": "Out-of-range values alert you at once via LINE, Telegram or email, cutting downtime and waste.", "bs3h": "Safe remote control", "bs3p": "Run pumps, valves and motors from the screen. Every command needs 2-step confirmation, interlocks block risky ones, and everything is logged.", "bs4h": "Grow one point at a time", "bs4p": "Start with the one pain point. Add more when it pays off, without tearing out what you have.", "dk_h": "Start small", "dk_p": "Try the demo mode now, no hardware needed. If you want help choosing devices or designing the system, call the CoreDash team.", "dk_b1": "Try it free →", "dk_b2": "📞 Call 081-923-2380", "dk_b3": "Ask for advice", "ft": "CoreDash Connect · device connection learning hub"};
+let LANG='th';try{const q=new URLSearchParams(location.search).get('lang');LANG=q==='en'||q==='th'?q:(localStorage.getItem('cd_lang')||((navigator.language||'').startsWith('th')?'th':'en'))}catch(e){}
+const T=a=>LANG==='en'?a[1]:a[0];
+const TH0={};
+document.querySelectorAll('[data-k]').forEach(e=>{TH0[e.dataset.k]=e.innerHTML});
+function applyStatic(){document.documentElement.lang=LANG;
+ document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;e.innerHTML=LANG==='en'?EN[k]:TH0[k]});
+ document.title=LANG==='en'?'CoreDash Connect · Connect your devices to CoreDash in 3 steps':'CoreDash Connect · ต่ออุปกรณ์เข้า CoreDash ได้เองใน 3 ขั้นตอน';
+ const alt=LANG==='en'?['Overview: home, factory and farm connect through a gateway to the web and mobile app','Example hardware: ESP32 board with relay and sensor, wireless to a gateway wired to meters']:['ภาพรวม: บ้าน โรงงาน สวน เชื่อมเข้า Gateway แล้วแสดงผลบนเว็บและมือถือ','ตัวอย่างอุปกรณ์จริง: บอร์ด ESP32 พร้อมรีเลย์และเซนเซอร์ ส่งไร้สายไปยัง Gateway ที่ต่อมิเตอร์'];
+ document.querySelectorAll('.heroimg img').forEach((im,i)=>im.alt=alt[i]);
+ $('lTH').classList.toggle('on',LANG==='th');$('lEN').classList.toggle('on',LANG==='en');
+ $('homeLink').href=$('backBtn').href=LANG==='en'?'../../en.html':'../../';$('consult').href=(LANG==='en'?'../../en.html':'../../')+'#cta';
+ $('cv').setAttribute('aria-label',T(['ภาพ 3 มิติการเชื่อมต่ออุปกรณ์เข้า CoreDash','3D view of connecting devices to CoreDash']))}
+/* ---------------- data ---------------- */
+const SITES={
+ home:{n:['🏠 บ้าน/อาคาร','🏠 Home / building'],unit:'°C',lab:['อุณหภูมิห้อง','Room temperature'],base:28.5,amp:1.2,act:['ไฟ/แอร์','Light / A/C'],linkTxt:['Wi-Fi','Wi-Fi']},
+ factory:{n:['🏭 โรงงาน','🏭 Factory'],unit:'A',lab:['กระแสมอเตอร์','Motor current'],base:64.5,amp:3,act:['มอเตอร์','Motor'],linkTxt:['สาย RS-485','RS-485 cable']},
+ farm:{n:['🌱 สวน/ฟาร์ม','🌱 Farm / garden'],unit:'%',lab:['ความชื้นดิน','Soil moisture'],base:52,amp:2,act:['ปั๊ม/วาล์วน้ำ','Pump / valve'],linkTxt:['Wi-Fi หรือ 4G (ส่ง MQTT)','Wi-Fi or 4G (sending MQTT)']}};
+const PATHS={diy:{n:['🧰 ทำเอง (ESP32 + MQTT)','🧰 DIY (ESP32 + MQTT)']},rdy:{n:['📦 Gateway อ่านตรง (Modbus)','📦 Gateway direct (Modbus)']}};
+const DEV={
+ home:{s:['เซนเซอร์อุณหภูมิ (เช่น DHT22) + รีเลย์เปิดไฟหรือแอร์','Temperature sensor (e.g. DHT22) + a relay for lights or A/C'],d:['มิเตอร์หรืออุปกรณ์สำเร็จรูปที่รองรับ Modbus หรือส่ง MQTT ได้','Ready-made meters or devices that speak Modbus or send MQTT']},
+ factory:{s:['มิเตอร์ไฟ / PLC / อินเวอร์เตอร์ ที่มีพอร์ต RS-485','Power meter / PLC / drive with an RS-485 port'],d:['มิเตอร์ไฟ / PLC / อินเวอร์เตอร์ ที่มีพอร์ต RS-485 (Modbus RTU)','Power meter / PLC / drive with an RS-485 port (Modbus RTU)']},
+ farm:{s:['เซนเซอร์ความชื้นดิน + รีเลย์ควบคุมปั๊มหรือโซลินอยด์วาล์ว','Soil-moisture sensor + a relay for a pump or solenoid valve'],d:['ชุดเซนเซอร์ดินและวาล์วสำเร็จรูปที่ต่อ Modbus RS-485 ได้','Ready-made soil sensor and valve kits with Modbus RS-485']}};
+function stepInfo(site,path){
+ const S=SITES[site],diy=path==='diy',L=a=>T(a);
+ return [
+  {t:T(['อุปกรณ์หน้างาน','Field devices']),s:T(['ของที่วัดและสั่งงานจริง','What measures and acts']),h:`<h3>${T(['ขั้นที่ 1 · อุปกรณ์หน้างาน','Step 1 · Field devices'])}</h3><p>${L(diy?DEV[site].s:DEV[site].d)}</p><ul><li>${T(['อ่านค่า','Reads'])} ${L(S.lab)}</li><li>${T(['สั่งเปิด-ปิด','Can switch'])} ${L(S.act)}</li></ul>`},
+  {t:diy?T(['บอร์ด ESP32 (ทำเอง)','ESP32 board (DIY)']):T(['Gateway อ่านตรง (Pi/มินิพีซี)','Gateway (Pi / mini PC)']),s:diy?T(['ส่ง MQTT ไป Broker ของคุณ','Publishes MQTT to your broker']):T(['อ่าน Modbus จากมิเตอร์โดยตรง','Reads Modbus from meters directly']),h:diy?`<h3>${T(['ขั้นที่ 2 · บอร์ด ESP32','Step 2 · ESP32 board'])}</h3><p>${T(['บอร์ดต่อ Wi-Fi ได้ในตัว อ่านเซนเซอร์แล้วส่งข้อความ JSON ผ่าน MQTT ไปยัง Broker ที่คุณตั้งเอง และรอรับคำสั่งกลับ','A Wi-Fi board that reads the sensor, publishes a JSON message over MQTT to a broker you run, and listens for commands.'])}</p><ul><li>${T(['เชื่อมกับหน้างานผ่าน','Reaches the field via'])} ${L(S.linkTxt)}</li><li>${T(['ต้องมีคนดูแลโค้ดและตู้ครอบ','Needs someone to maintain code and enclosure'])}</li></ul>`:`<h3>${T(['ขั้นที่ 2 · Gateway อ่านตรง','Step 2 · Direct Gateway'])}</h3><p>${T(['Raspberry Pi หรือมินิพีซีรัน CoreDash Gateway ต่อตัวแปลง USB-RS485 อ่านมิเตอร์/PLC ผ่าน Modbus โดยตรง ไม่ต้องมี Broker','A Raspberry Pi or mini PC runs the CoreDash Gateway with a USB-RS485 adapter and reads meters/PLCs over Modbus directly. No broker needed.'])}</p><ul><li>${T(['เชื่อมกับหน้างานผ่าน','Reaches the field via'])} ${L(S.linkTxt)}</li><li>${T(['เปิดทิ้งไว้ตลอด ควรมีไฟสำรอง','Runs 24/7, add backup power'])}</li></ul>`},
+  {t:T(['CoreDash Gateway + แอป','CoreDash Gateway + app']),s:T(['เห็นค่า กราฟ แจ้งเตือน สั่งงาน','Values, trends, alarms, control']),h:`<h3>${T(['ขั้นที่ 3 · CoreDash Gateway + แอป','Step 3 · CoreDash Gateway + app'])}</h3><p>${diy?T(['Gateway รับ topic จาก Broker แล้วส่งขึ้นเว็บ/มือถือผ่าน WebSocket แสดงเป็นเกจ กราฟย้อนหลัง และปุ่มสั่งงาน รัน Broker + Gateway ที่ไซต์หรือบน VPS ของคุณ','The Gateway reads topics from the broker and serves the web/mobile app over WebSocket: gauges, history and control buttons. Run broker + Gateway on site or on your own VPS.']):T(['Gateway แปลงค่าที่อ่านได้เป็นเกจ กราฟย้อนหลัง และปุ่มสั่งงานบนเว็บ/มือถือ ถ้าต้องการดูจากนอกไซต์ ใส่ HTTPS ด้วย Caddy หรือ Cloudflare Tunnel','The Gateway turns readings into gauges, history and control buttons on web/mobile. To view from off-site, add HTTPS with Caddy or a Cloudflare Tunnel.'])}</p><ul><li>${T(['แจ้งเตือน LINE / Telegram / อีเมล','Alerts via LINE / Telegram / email'])}</li><li>${T(['คำสั่งยืนยัน 2 ชั้น + บันทึกทุกครั้ง','2-step confirm + full audit log'])}</li></ul>`}];
+}
+const ST={site:'home',path:'diy',step:0,on:false};
+function seg(el,obj,key,cb){el.innerHTML='';for(const k in obj){const b=document.createElement('button');b.className='btn'+(ST[key]===k?' on':'');b.textContent=T(obj[k].n);b.onclick=()=>{ST[key]=k;ST.step=0;seg(el,obj,key,cb);cb()};el.appendChild(b)}}
+function renderSteps(){const I=stepInfo(ST.site,ST.path);const h=$('stepBtns');h.innerHTML='';I.forEach((x,i)=>{const b=document.createElement('button');b.className='stepbtn'+(ST.step===i?' on':'');b.innerHTML=`<b>${i+1}</b><span>${x.t}<small>${x.s}</small></span>`;b.onclick=()=>{ST.step=i;refresh();if(window.focusStep)focusStep()};h.appendChild(b)});$('info').innerHTML=I[ST.step].h;
+ document.querySelectorAll('.lbl').forEach((l,i)=>l.classList.toggle('act',(i===3?2:i)===ST.step))}
+function refresh(){renderSteps();$('vState').textContent=ST.on?T(['เปิดทำงาน','ON']):T(['ปิด','OFF'])}
+function onPick(){ST.on=false;if(window.build3D)build3D();if(window.resetCam)resetCam();refresh()}
+function renderPick(){seg($('siteBtns'),SITES,'site',onPick);seg($('pathBtns'),PATHS,'path',onPick)}
+$('bSend').onclick=()=>window.sendPacket&&sendPacket(false);
+$('bCmd').onclick=()=>window.sendPacket&&sendPacket(true);
+/* ---------------- 3D ---------------- */
+
+function init3D(){
+ if(typeof THREE==='undefined'){$('busy').textContent=T(['ไม่สามารถโหลดภาพ 3 มิติได้ ตรวจสอบอินเทอร์เน็ตแล้วรีเฟรช','Cannot load the 3D view. Check your connection and refresh.']);return}
+ const cv=$('cv'),stage=$('stage');let r;
+ try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){$('busy').textContent=T(['อุปกรณ์นี้เปิดภาพ 3 มิติไม่ได้ ดูรูปประกอบด้านบนแทน','This device cannot show 3D. See the picture above instead.']);return}
+ r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.1,200);
+ const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.47;ctl.minDistance=6;ctl.maxDistance=34;
+ scene.add(new THREE.HemisphereLight(0xffffff,0xb9c7e6,.95));
+ const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(8,14,9);scene.add(dl);
+ const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:.1},o));
+ const box=(w,h,d,m,x=0,y=0,z=0)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);q.position.set(x,y,z);return q};
+ const cyl=(rt,rb,h,m,x=0,y=0,z=0,s=24)=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,s),m);q.position.set(x,y,z);return q};
+ const sph=(r,m,x=0,y=0,z=0)=>{const q=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),m);q.position.set(x,y,z);return q};
+ const world=new THREE.Group();scene.add(world);
+ const ground=box(26,.3,9,M(0xc5d3f0,{roughness:.9}),.3,-.15,0);scene.add(ground);
+ const grid=new THREE.GridHelper(26,26,0xa9bce6,0xb7c7ea);grid.position.set(.3,.01,0);scene.add(grid);
+ const state={act:null,ledA:[],blink:[],spin:null,drops:[],lamp:null,curve:null,packets:[],tex:null,ctx:null,focus:{}};
+ const pos={s:new THREE.Vector3(-8,0,0),c:new THREE.Vector3(-2.2,0,0),k:new THREE.Vector3(3.8,3.2,0),m:new THREE.Vector3(8.6,0,0)};
+ /* labels */
+ const L=[];function mkLabel(n,txt,p){const e=document.createElement('div');e.className='lbl';e.innerHTML=`<b>${n}</b>${txt}`;stage.appendChild(e);L.push({e,p});return e}
+ /* builders */
+ function siteGroup(site){const g=new THREE.Group();g.position.copy(pos.s);
+  const base=box(4.2,.2,3.6,M(site==='farm'?0x7a5a3a:0xffffff,{roughness:.9}),0,.1,0);g.add(base);
+  if(site==='home'){
+   g.add(box(2.2,1.5,1.8,M(0xf3dcb4),-.6,1.0,0));const roof=new THREE.Mesh(new THREE.ConeGeometry(1.9,.9,4),M(0x2f4a7a));roof.rotation.y=Math.PI/4;roof.position.set(-.6,2.15,0);roof.scale.set(1,1,.85);g.add(roof);
+   g.add(box(.35,.5,.05,M(0x7a5a3a),-1.2,.6,.92));
+   state.lamp=sph(.2,M(0xfff3b0,{emissive:0x000000}),.3,1.35,.2);g.add(state.lamp);
+   const t=box(.55,.7,.3,M(0xffffff),1.4,.65,.9);g.add(t);for(let i=0;i<3;i++)g.add(box(.4,.04,.02,M(0x9aa8c4),1.4,.5+i*.15,1.06));
+   g.userData.sense=t;
+  }else if(site==='factory'){
+   g.add(box(.9,.1,2.6,M(0xaab4c4,{metalness:.7}),-1.2,.25,0));
+   g.add(box(.9,1.0,.7,M(0x64748b),-1.2,.8,.4));const scr=box(.55,.35,.02,M(0xcfe6ff,{emissive:0x274a7a}),-1.2,1.05,.76);g.add(scr);
+   g.add(box(.9,.8,.7,M(0x4b5a73),-1.2,.7,-.5));
+   const mot=cyl(.55,.55,1.5,M(0x2f6bff,{metalness:.5}),1.1,.85,0,28);mot.rotation.z=Math.PI/2;g.add(mot);
+   for(let i=-3;i<=3;i++){const f=cyl(.6,.6,.05,M(0x2457d6),1.1+i*.18,.85,0,28);f.rotation.z=Math.PI/2;g.add(f)}
+   state.spin=cyl(.1,.1,.9,M(0xd5dbe3,{metalness:.8}),2.05,.85,0,12);state.spin.rotation.z=Math.PI/2;g.add(state.spin);
+   g.add(box(1.5,.2,1.0,M(0x3b4a63),1.1,.3,0));
+   g.userData.sense=g.children[2];
+  }else{
+   for(let i=0;i<3;i++){const b=box(.5,.12,2.2,M(0x4c3a28),-1.4+i*.65,.25,0);g.add(b);for(let j=0;j<4;j++)g.add(cyl(.0,.12,.38,M(0x3fae5a),-1.4+i*.65,.5,-.8+j*.5,8))}
+   const pr=cyl(.04,.04,1.1,M(0x374151),1.3,.8,.6,10);g.add(pr);g.add(box(.3,.4,.18,M(0x0ea5a5),1.3,1.45,.6));g.userData.sense=g.children[g.children.length-1];
+   const pump=cyl(.45,.45,.9,M(0x2f6bff,{metalness:.4}),1.3,.6,-.7,24);pump.rotation.z=Math.PI/2;g.add(pump);
+   g.add(cyl(.12,.12,1.6,M(0x9aa7bd,{metalness:.7}),.3,.45,-.7,12).rotateZ(Math.PI/2));
+   for(let i=0;i<6;i++){const d=sph(.06,M(0x38bdf8,{emissive:0x0a6ea0}),.6+i*.1,.3,-.4);d.visible=false;g.add(d);state.drops.push(d)}
+  }
+  return g}
+ function ctrlGroup(path,site){const g=new THREE.Group();g.position.copy(pos.c);
+  if(path==='diy'){
+   g.add(box(3.0,.14,1.8,M(0xe8eef8),0,.07,0));
+   g.add(box(1.7,.1,.95,M(0x1d6f8a),-.2,.4,0));g.add(box(.7,.07,.6,M(0xc9ced6,{metalness:.8,roughness:.3}),-.1,.49,0));
+   for(let i=0;i<10;i++){g.add(cyl(.02,.02,.14,M(0x333),-.9+i*.18,.34,.5,6));g.add(cyl(.02,.02,.14,M(0x333),-.9+i*.18,.34,-.5,6))}
+   g.add(box(.3,.1,.25,M(0xb9bcc2,{metalness:.8}),-1.0,.48,0));
+   const rl=box(.9,.45,.8,M(0x2563eb),.9,.35,.75);g.add(rl);g.add(box(.55,.3,.55,M(0x1d4ed8),.9,.7,.75));
+   const dh=box(.5,.5,.4,M(0xffffff),-.9,.35,-.75);g.add(dh);
+   const wire=(a,b,c,col)=>{const cu=new THREE.QuadraticBezierCurve3(a,b,c);const t=new THREE.Mesh(new THREE.TubeGeometry(cu,16,.03,6),M(col));g.add(t)};
+   wire(new THREE.Vector3(-.2,.35,.5),new THREE.Vector3(.2,.1,.9),new THREE.Vector3(.5,.25,.85),0xe11d48);
+   wire(new THREE.Vector3(.1,.35,.5),new THREE.Vector3(.35,.05,1.0),new THREE.Vector3(.6,.2,.95),0x111111);
+   wire(new THREE.Vector3(-.6,.35,-.5),new THREE.Vector3(-.75,.1,-.9),new THREE.Vector3(-.8,.3,-.75),0xf5c542);
+  }else{
+   g.add(box(3.2,.14,1.8,M(0xaab4c4,{metalness:.7,roughness:.4}),0,.07,0));
+   g.add(box(1.5,1.7,1.1,M(0x2a303c,{metalness:.5,roughness:.4}),0,1.0,0));
+   for(let i=0;i<6;i++)g.add(box(.04,1.5,1.15,M(0x1a1e27),-.55+i*.22,1.0,0));
+   g.add(cyl(.05,.05,1.2,M(0x151922),.5,2.3,0,10));g.add(cyl(.08,.08,.18,M(0xc79b3a,{metalness:.8}),.5,1.72,0,10));
+   g.add(box(.7,.45,.5,M(0x22c55e),.45,.55,.7));
+   for(let i=0;i<2;i++)g.add(box(.2,.14,.04,M(0xaab4c4,{metalness:.8}),-.1+i*.3,1.2,.57));
+   for(let i=0;i<3;i++){const led=sph(.05,M(i===1?0xfbbf24:0x4ade80,{emissive:i===1?0x7a5a00:0x1a8a3a}),-.4+i*.18,1.6,.57);g.add(led);state.blink.push(led)}
+  }
+  return g}
+ function cloudGroup(){const g=new THREE.Group();g.position.copy(pos.k);
+  const m=M(0xffffff,{roughness:.9,transparent:true,opacity:.97});
+  [[0,0,0,.9],[.9,-.1,.1,.7],[-.9,-.15,0,.65],[.3,.4,0,.65],[-.35,.35,.1,.55]].forEach(c=>g.add(sph(c[3],m,c[0],c[1],c[2])));
+  g.add(box(.9,.12,.9,M(0x2f6bff),0,-1.15,0));g.add(box(.9,.12,.9,M(0x2f6bff),0,-1.35,0));g.add(box(.9,.12,.9,M(0x0ea5c6),0,-1.55,0));
+  g.add(cyl(.04,.04,.7,M(0x9aa7bd),0,-.8,0,8));
+  const sh=cyl(.3,.3,.06,M(0x1f5fff,{emissive:0x0a2a7a}),0,.05,.8,6);sh.rotation.x=Math.PI/2;g.add(sh);
+  return g}
+ function monitorGroup(){const g=new THREE.Group();g.position.copy(pos.m);
+  g.add(box(3.2,.14,2.0,M(0xe8eef8),0,.07,0));
+  g.add(box(.2,1.1,.2,M(0x394559),0,.65,-.2));
+  g.add(box(2.9,1.8,.12,M(0x1b2336),0,1.9,-.2));
+  const cvs=document.createElement('canvas');cvs.width=512;cvs.height=320;state.ctx=cvs.getContext('2d');state.tex=new THREE.CanvasTexture(cvs);state.tex.encoding=THREE.sRGBEncoding;
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(2.7,1.65),new THREE.MeshBasicMaterial({map:state.tex}));scr.position.set(0,1.9,-.13);g.add(scr);
+  g.add(box(.7,1.15,.1,M(0x1b2336),1.35,1.0,.5));
+  return g}
+ function linkVis(site){const g=new THREE.Group();
+  const a=new THREE.Vector3(-5.8,.9,0),b=new THREE.Vector3(-3.7,.9,0);
+  if(site==='factory'){
+   [0xffffff,0x2f6bff].forEach((col,k)=>{const pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push(new THREE.Vector3(a.x+(b.x-a.x)*t,.8+Math.sin(t*Math.PI*6+k*Math.PI)*.06+Math.sin(t*Math.PI)*.2,Math.cos(t*Math.PI*6+k*Math.PI)*.06))}
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),60,.035,6),M(col)))});
+  }else{
+   const mt=new THREE.MeshBasicMaterial({color:site==='farm'?0x0ea5c6:0x2f6bff,transparent:true,opacity:.6,side:THREE.DoubleSide});
+   for(let i=0;i<3;i++){const t=new THREE.Mesh(new THREE.TorusGeometry(.4+i*.3,.03,6,24,Math.PI*.6),mt);t.position.set(-4.6,1.2,0);t.rotation.set(0,0,-Math.PI*.3);g.add(t)}
+   if(site==='farm'){const t=new THREE.Mesh(new THREE.TorusGeometry(1.8,.02,6,30,Math.PI*.5),new THREE.MeshBasicMaterial({color:0x0ea5c6,transparent:true,opacity:.35}));t.position.set(-4.6,1.0,0);t.rotation.z=-Math.PI*.25;g.add(t)}
+  }
+  return g}
+ function curveFor(){const p=[pos.s.clone().add(new THREE.Vector3(.6,1.3,0)),pos.c.clone().add(new THREE.Vector3(0,1.2,0)),pos.k.clone().add(new THREE.Vector3(-.8,0,0)),pos.k.clone().add(new THREE.Vector3(.9,-.3,.3)),pos.m.clone().add(new THREE.Vector3(0,1.9,.6))];
+  return new THREE.CatmullRomCurve3(p,false,'catmullrom',.3)}
+ /* cables as visual pipes along the curve */
+ function pipe(c){const t=new THREE.Mesh(new THREE.TubeGeometry(c,80,.05,6),new THREE.MeshBasicMaterial({color:0x9db8ff,transparent:true,opacity:.55}));return t}
+ const dyn=new THREE.Group();scene.add(dyn);
+ function clearDyn(){while(dyn.children.length){const o=dyn.children.pop();o.traverse&&o.traverse(x=>{if(x.geometry)x.geometry.dispose()})}
+  L.splice(0).forEach(l=>l.e.remove());state.ledA=[];state.blink=[];state.drops=[];state.spin=null;state.lamp=null}
+ window.build3D=function(){clearDyn();
+  dyn.add(siteGroup(ST.site),ctrlGroup(ST.path,ST.site),cloudGroup(),monitorGroup(),linkVis(ST.site));
+  state.curve=curveFor();dyn.add(pipe(state.curve));
+  state.packets=[];
+  mkLabel(1,T(['อุปกรณ์หน้างาน','Field devices']),pos.s.clone().add(new THREE.Vector3(0,2.9,0)));
+  mkLabel(2,T(ST.path==='diy'?['บอร์ด ESP32','ESP32 board']:['Gateway (Pi/มินิพีซี)','Gateway (Pi / mini PC)']),pos.c.clone().add(new THREE.Vector3(0,ST.path==='diy'?1.8:3.1,0)));
+  mkLabel(3,T(ST.path==='diy'?['Broker + Gateway','Broker + Gateway']:['ออกเน็ต HTTPS (ทางเลือก)','Remote HTTPS (optional)']),pos.k.clone().add(new THREE.Vector3(0,1.7,0)));
+  mkLabel(3,T(['เว็บ/มือถือ','Web / Mobile']),pos.m.clone().add(new THREE.Vector3(0,3.5,0)));
+  document.querySelectorAll('.lbl').forEach((l,i)=>l.classList.toggle('act',(i===3?2:i)===ST.step));
+  };
+ function focusStep(){const f=[pos.s,pos.c,pos.k,pos.m][ST.step===2?2:ST.step];state.focus={t:new THREE.Vector3(f.x+(ST.step===2?2.5:0),ST.step===2?2:1,0),d:D0()*(ST.step===2?.8:.62),t0:performance.now()}}
+ window.focusStep=focusStep;
+ window.sendPacket=function(cmd){if(!state.curve)return;const col=cmd?0xf59e0b:0x22c55e;const m=new THREE.Mesh(new THREE.SphereGeometry(.18,16,12),new THREE.MeshBasicMaterial({color:col}));m.userData={t:cmd?1:0,dir:cmd?-1:1,cmd};dyn.add(m);state.packets.push(m)};
+ /* camera */
+ const D0=()=>{const a=cam.aspect;return a>=1.6?22:a>=1.2?28:a>=0.9?38:52};
+ const VD=new THREE.Vector3(.12,.5,1).normalize();
+ window.resetCam=()=>{ctl.target.set(.3,1.1,0);cam.position.copy(ctl.target).addScaledVector(VD,D0());state.focus={}};
+ ctl.maxDistance=70;
+ cv.addEventListener('dblclick',window.resetCam);
+ function resize(){const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.fov=w/h<1.1?52:36;cam.updateProjectionMatrix()}
+ addEventListener('resize',resize);resize();window.resetCam();
+ /* screen */
+ let val=SITES.home.base,lastDraw=0;
+ function drawScreen(now){const S=SITES[ST.site],c=state.ctx;if(!c)return;
+  val=S.base+Math.sin(now/900)*S.amp;$('vRead').textContent=val.toFixed(1)+' '+S.unit;
+  c.fillStyle='#0f1b36';c.fillRect(0,0,512,320);c.fillStyle='#8fb4ff';c.font='bold 22px sans-serif';c.fillText('CoreDash',20,36);
+  c.fillStyle=ST.on?'#22c55e':'#64748b';c.beginPath();c.arc(470,28,9,0,7);c.fill();
+  c.fillStyle='#fff';c.font='bold 64px sans-serif';c.fillText(val.toFixed(1),20,128);c.font='26px sans-serif';c.fillStyle='#8fb4ff';c.fillText(S.unit,24+c.measureText(val.toFixed(1)).width*0+190,128);
+  c.font='20px sans-serif';c.fillStyle='#a9b8da';c.fillText(T(S.lab),20,160);
+  c.strokeStyle='#38bdf8';c.lineWidth=3;c.beginPath();for(let i=0;i<60;i++){const x=20+i*7.9,y=250-(Math.sin((now/900)-i*.18)*S.amp/S.amp*28)-8;i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+  c.fillStyle=ST.on?'#22c55e':'#475569';c.fillRect(20,280,200,28);c.fillStyle='#fff';c.font='bold 18px sans-serif';c.fillText((ST.on?T(['เปิด: ','ON: ']):T(['ปิด: ','OFF: ']))+T(S.act),30,300);
+  state.tex.needsUpdate=true}
+ /* loop */
+ const tmp=new THREE.Vector3(),clk=new THREE.Clock();
+ function frame(now){requestAnimationFrame(frame);const dt=Math.min(clk.getDelta(),.05);
+  if(state.focus.t){const k=Math.min(1,(now-state.focus.t0)/700);ctl.target.lerp(state.focus.t,.08);const dir=cam.position.clone().sub(ctl.target).normalize();cam.position.lerp(ctl.target.clone().add(dir.multiplyScalar(state.focus.d)),.06);if(k>=1&&ctl.target.distanceTo(state.focus.t)<.05)state.focus={}}
+  ctl.update();
+  if(now-lastDraw>120){drawScreen(now);lastDraw=now}
+  state.blink.forEach((b,i)=>{b.material.emissiveIntensity=.5+.5*Math.sin(now/200+i*2)});
+  if(state.lamp)state.lamp.material.emissive.setHex(ST.on?0xffd34d:0x000000);
+  if(state.spin&&ST.on)state.spin.rotation.x+=dt*14;
+  state.drops.forEach((d,i)=>{d.visible=ST.on;if(ST.on){const t=((now/500)+i/6)%1;d.position.set(.6+t*.9,.35-t*.12,-.4-(i%3)*.05)}});
+  for(let i=state.packets.length-1;i>=0;i--){const p=state.packets[i];p.userData.t+=p.userData.dir*dt*.35;const t=p.userData.t;
+   if(t>1||t<0){if(p.userData.cmd&&t<0){ST.on=!ST.on;refresh()}dyn.remove(p);state.packets.splice(i,1);continue}
+   state.curve.getPoint(t,tmp);p.position.copy(tmp)}
+  const w=stage.clientWidth,h=stage.clientHeight;
+  L.forEach(l=>{tmp.copy(l.p).project(cam);l.e.style.left=((tmp.x*.5+.5)*w)+'px';l.e.style.top=((-tmp.y*.5+.5)*h)+'px';l.e.style.opacity=tmp.z<1?1:0});
+  r.render(scene,cam)}
+ build3D();refresh();requestAnimationFrame(frame);$('busy').style.display='none';
+ setInterval(()=>{if(!document.hidden&&!state.packets.length&&document.querySelector('#studio')&&ST.auto)sendPacket(false)},4000);ST.auto=true;
+ /* ambient auto packets when idle */
+}
+window.addEventListener('load',()=>{try{init3D()}catch(e){console.error(e);$('busy').textContent=T(['ภาพ 3 มิติทำงานผิดพลาด ลองรีเฟรชหน้านี้','3D view failed. Try refreshing.'])}});
+if(!window.build3D)window.build3D=()=>{};if(!window.sendPacket)window.sendPacket=()=>{};if(!window.focusStep)window.focusStep=()=>{};
+
+if(!window.build3D)window.build3D=()=>{};if(!window.sendPacket)window.sendPacket=()=>{};
+/* ---------------- wizard ---------------- */
+const Q={site:'home',who:'diy',want:'both'};
+const QS={site:SITES,who:{diy:{n:['🧰 ผมทำเองได้','🧰 I can build it']},rdy:{n:['📦 อยากได้แบบอ่านตรง ง่ายกว่า','📦 Simpler: direct Gateway']}},want:{view:{n:['👁 แค่ดูค่า','👁 View only']},both:{n:['🕹 ดู และ สั่งงาน','🕹 View and control']}}};
+function qseg(id,key){const el=$(id);el.innerHTML='';for(const k in QS[key]){const b=document.createElement('button');b.className='btn'+(Q[key]===k?' on':'');b.textContent=T(QS[key][k].n);b.onclick=()=>{Q[key]=k;qseg(id,key);qres()};el.appendChild(b)}}
+function qres(){
+ const S=SITES[Q.site],diy=Q.who==='diy',ctl=Q.want==='both',parts=[];
+ if(diy){parts.push(T(['บอร์ด ESP32 (+ โมดูล RS-485 ถ้าจะอ่านมิเตอร์)','ESP32 board (+ an RS-485 module if reading a meter)']));
+   parts.push(Q.site==='home'?T(['เซนเซอร์อุณหภูมิ/ความชื้น (เช่น DHT22)','Temperature/humidity sensor (e.g. DHT22)']):Q.site==='farm'?T(['เซนเซอร์ความชื้นดิน','Soil-moisture sensor']):T(['มิเตอร์/PLC ที่มีพอร์ต RS-485','Meter/PLC with an RS-485 port']));
+   parts.push(T(['เครื่องรัน Broker + Gateway (มินิพีซี หรือ VPS)','A machine for broker + Gateway (mini PC or VPS)']));
+ }else{parts.push(T(['Raspberry Pi หรือมินิพีซี รัน CoreDash Gateway','Raspberry Pi or mini PC running the CoreDash Gateway']),T(['ตัวแปลง USB-RS485 + สายคู่บิดเกลียว','USB-RS485 adapter + twisted-pair cable']),Q.site==='home'?T(['มิเตอร์ไฟดิจิทัลที่มีพอร์ต RS-485','Digital power meter with RS-485']):Q.site==='farm'?T(['เซนเซอร์ดิน/ชุดวาล์วที่รองรับ Modbus','Soil sensor / valve kit with Modbus']):T(['มิเตอร์/PLC/อินเวอร์เตอร์ ที่มีพอร์ต RS-485','Meter / PLC / drive with RS-485']))}
+ if(ctl)parts.push(Q.site==='home'?T(['รีเลย์ 1–4 ช่อง (ให้ช่างไฟต่อฝั่ง 220V)','1–4 channel relay (an electrician wires the 220 V side)']):Q.site==='farm'?T(['รีเลย์ + โซลินอยด์วาล์วหรือปั๊มน้ำ','Relay + solenoid valve or pump']):T(['รีเลย์/คอนแทคเตอร์ควบคุมมอเตอร์ (ให้ช่างไฟตรวจ)','Relay / contactor for the motor (electrician to check)']));
+ const lvl=diy?(Q.site==='factory'?3:2):1,time=diy?T(['ครึ่งวัน – 1 วัน','Half a day – 1 day']):T(['ไม่กี่ชั่วโมง','A few hours']);
+ $('res').innerHTML=`<span class="eyebrow">${T(['เส้นทางที่แนะนำ','Recommended path'])}</span><h3 style="margin-top:8px">${T(S.n)} · ${T(PATHS[diy?'diy':'rdy'].n)}${ctl?T([' · ดู+สั่งงาน',' · view + control']):T([' · ดูอย่างเดียว',' · view only'])}</h3>
+ <div class="tags"><span>${T(['ความยาก','Difficulty'])} ${'★'.repeat(lvl)}${'☆'.repeat(3-lvl)}</span><span class="g">${T(['เวลาเริ่มต้น','Setup time'])} ${time}</span><span class="am">${T(['การเชื่อมต่อ: ','Link: '])}${T(S.linkTxt)}</span></div>
+ <b>${T(['รายการอุปกรณ์','Parts list'])}</b><ol>${parts.map(p=>`<li>${p}</li>`).join('')}</ol>
+ <b style="display:block;margin-top:10px">${T(['ขั้นตอน','Steps'])}</b><ol><li>${T(['ต่อสายอุปกรณ์ตามคู่มือ','Wire the devices per their manuals'])}</li><li>${T(['รัน Gateway (docker compose up -d) และตั้ง Token ผู้ใช้เอง','Run the Gateway (docker compose up -d) and set your own user tokens'])}</li><li>${T(['เพิ่ม tag ในไฟล์ config แล้วเปิดแอปดูค่า','Add tags to the config file, then open the app'])}${ctl?T([' ลองกดสั่งเปิด-ปิด',' and try a command']):''}</li></ol>`}
+$('toStudio').onclick=()=>{ST.site=Q.site;ST.path=Q.who;ST.step=0;ST.on=false;renderPick();onPick()};
+/* ---------------- simulator ---------------- */
+const SIM={
+ home:{n:['🏠 ในบ้าน','🏠 Home'],t:['ระบบอัตโนมัติในบ้าน','Home automation'],d:['ESP32 ต่อ Wi-Fi ส่งอุณหภูมิ และรับคำสั่งเปิด-ปิดไฟหรือแอร์','An ESP32 on Wi-Fi sends temperature and takes on/off commands for lights or A/C'],s:['🌡 เซนเซอร์ + รีเลย์<small>DHT22 + Relay</small>','🌡 Sensor + relay<small>DHT22 + Relay</small>'],g:['📡 ESP32<small>Wi-Fi · MQTT</small>','📡 ESP32<small>Wi-Fi · MQTT</small>'],lab:['อุณหภูมิห้อง (°C)','Room temperature (°C)'],min:15,max:45,val:28.5,step:.5,sw:['สวิตช์ไฟ / แอร์','Light / A/C switch'],mq:true,id:'ROOM',key:'temperature_c',unit:'°C',topic:'mysite/home/room1/state',cmd:'mysite/home/room1/set',cmdKey:'on'},
+ farm:{n:['🌱 ในสวน','🌱 Farm'],t:['ระบบสมาร์ทฟาร์ม','Smart farm'],d:['เซนเซอร์ดินและวาล์วน้ำ ส่ง MQTT ผ่าน Wi-Fi หรือ 4G','Soil sensor and water valve sending MQTT over Wi-Fi or 4G'],s:['💧 ดิน + วาล์ว<small>Soil + Solenoid</small>','💧 Soil + valve<small>Soil + Solenoid</small>'],g:['📶 ESP32 + 4G/Wi-Fi<small>MQTT (TLS)</small>','📶 ESP32 + 4G/Wi-Fi<small>MQTT (TLS)</small>'],lab:['ความชื้นดิน (%)','Soil moisture (%)'],min:10,max:100,val:52,step:1,sw:['ปั๊มน้ำ / วาล์ว','Pump / valve'],mq:true,id:'ZONEA',key:'soil_moisture_pct',unit:'%',topic:'mysite/farm/zoneA/state',cmd:'mysite/farm/zoneA/set',cmdKey:'valve'},
+ factory:{n:['🏭 ในโรงงาน','🏭 Factory'],t:['มิเตอร์และเครื่องจักร','Meters and machines'],d:['Gateway อ่านมิเตอร์/PLC ผ่านสาย RS-485 (Modbus RTU) โดยตรง ไม่ผ่าน Broker','The Gateway reads meters/PLCs directly over RS-485 (Modbus RTU), no broker'],s:['⚡ มิเตอร์ / PLC<small>Modbus RTU · RS-485</small>','⚡ Meter / PLC<small>Modbus RTU · RS-485</small>'],g:['🖥 Gateway<small>USB-RS485</small>','🖥 Gateway<small>USB-RS485</small>'],lab:['กระแสไฟฟ้า (A)','Current (A)'],min:0,max:200,val:64.5,step:.5,sw:['มอเตอร์ 1','Motor 1'],mq:false,id:'MDB-1',unit:'A'}};
+let se='home',sOn=false;
+function simTabs(){const el=$('simTabs');el.innerHTML='';for(const k in SIM){const b=document.createElement('button');b.className='btn'+(se===k?' on':'');b.textContent=T(SIM[k].n);b.onclick=()=>{se=k;sOn=false;const d=SIM[k],s=$('sSl');s.min=d.min;s.max=d.max;s.step=d.step;s.value=d.val;simTabs();simUp()};el.appendChild(b)}}
+function f32regs(v){const b=new DataView(new ArrayBuffer(4));b.setFloat32(0,v);return [b.getUint16(0),b.getUint16(2)]}
+function simUp(pulse){const d=SIM[se],v=parseFloat($('sSl').value);
+ $('sTitle').textContent=T(d.t);$('sDesc').textContent=T(d.d);$('nS').innerHTML=T(d.s);$('nG').innerHTML=T(d.g);$('nC').innerHTML=T(['☁️ CoreDash Gateway<small>เว็บ + มือถือ</small>','☁️ CoreDash Gateway<small>web + mobile</small>']);
+ $('sLab').innerHTML=`${T(d.lab)}: <b>${v}</b>`;$('sSw').textContent=T(d.sw);const b=$('sBtn');b.className='tgl'+(sOn?' on':'');b.textContent=sOn?T(['เปิด','ON']):T(['ปิด','OFF']);
+ $('sOutT').textContent=d.mq?T(['1) ข้อความที่อุปกรณ์ส่ง (MQTT)  2) บรรทัดตั้งค่าใน CoreDash','1) Message the device sends (MQTT)  2) The tag line in CoreDash']):T(['ค่าที่อ่านจากรีจิสเตอร์ และบรรทัดตั้งค่าใน CoreDash','Register values read, and the tag line in CoreDash']);
+ let o;
+ if(d.mq){const m={};m[d.key]=v;m[d.cmdKey]=sOn;
+  o=`# ${T(['อุปกรณ์ส่งไปที่ topic','Device publishes to topic'])}: ${d.topic}\n${JSON.stringify(m)}\n\n# ${T(['Gateway ส่งคำสั่งกลับที่ topic','Gateway sends the command back to'])}: ${d.cmd}\n${JSON.stringify({[d.cmdKey]:sOn})}\n\n# config/plant-a.yaml\n- { id: ${d.id}.VALUE, device: ESP-01,\n    topic: ${d.topic},\n    jsonPath: ${d.key}, dataType: float32, unit: "${d.unit}" }\n- { id: ${d.id}.SW, device: ESP-01,\n    topic: ${d.topic}, jsonPath: ${d.cmdKey},\n    commandTopic: ${d.cmd}, commandKey: ${d.cmdKey},\n    dataType: bool, writable: true }`;
+ }else{const r=f32regs(v);
+  o=`# ${T(['มิเตอร์ตอบกลับ (Modbus, 2 รีจิสเตอร์ = float32)','Meter replies (Modbus, 2 registers = float32)'])}\nreg[6] = 0x${r[0].toString(16).toUpperCase().padStart(4,'0')}  reg[7] = 0x${r[1].toString(16).toUpperCase().padStart(4,'0')}  =>  ${v} A\n\n# config/plant-a.yaml  (${T(['เลข address ดูจากคู่มือมิเตอร์','take the address from your meter manual'])})\n- id: MDB-1\n  driver: modbus-rtu\n  path: /dev/ttyUSB0\n  baudRate: 9600\n  unitId: 1\n- { id: MDB-1.AMPS, device: MDB-1, type: input,\n    address: 6, dataType: float32, unit: A }`}
+ $('sJson').textContent=o;
+ if(pulse)['a1','a2'].forEach(i=>{const e=$(i);e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse')})}
+$('sSl').oninput=()=>simUp(true);$('sBtn').onclick=()=>{sOn=!sOn;simUp(true)};
+{const d=SIM.home,s=$('sSl');s.min=d.min;s.max=d.max;s.step=d.step;s.value=d.val}
+/* ---------------- language ---------------- */
+function setLang(l){LANG=l;try{localStorage.setItem('cd_lang',l)}catch(e){}applyStatic();renderPick();qseg('qSite','site');qseg('qWho','who');qseg('qWant','want');qres();simTabs();simUp();if(window.build3D)build3D();refresh();if(history.replaceState){const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}}
+$('lTH').onclick=()=>setLang('th');$('lEN').onclick=()=>setLang('en');
+applyStatic();renderPick();qseg('qSite','site');qseg('qWho','who');qseg('qWant','want');qres();simTabs();simUp();refresh();
+</script>
+</body>
+</html>
