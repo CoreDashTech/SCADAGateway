@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreDash Valve Control</title>
+<meta name="description" content="See the STM32 NODE-1 board installed on machines in 5 factories, 3 homes and 5 other places, sending data to AWS and CoreDash on PC and phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f6f1;--card:#fff;--soft:#f1eee7;--line:#ddd8cc;--ink:#172033;--mut:#46536a;--ac:#946a00;--acs:#f6ecd0;--acd:#6b4c00;--acfg:#fff;
+--ok:#1b7a4b;--warn:#a85f00;--bad:#b3261e;--c-tel:#2f6fe0;--c-rd:#0b8ea6;--c-cm:#d97706;--hd1:#1b2a47;--hd2:#2c4470;--fs:17px}
+*{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;font-size:1rem}
+a{color:var(--acd)}
+button{font:inherit;color:inherit;cursor:pointer}
+header{background:linear-gradient(135deg,var(--hd1),var(--hd2));color:#fff;padding:.9rem 1.2rem 0}
+.top{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.logo{width:2.6rem;height:2.6rem;border-radius:50%;background:#f0c14b;color:#1b2a47;display:grid;place-items:center;font-weight:800;font-size:1.3rem;flex:none}
+h1{margin:0;font-size:1.35rem;line-height:1.25;font-weight:800}
+h1 small{display:block;font-size:.82rem;font-weight:500;opacity:.9}
+.sp{flex:1}
+.tools{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:#ffffff26;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#fff;padding:.25rem .8rem;border-radius:999px;font-weight:700}
+.seg button.on{background:#f0c14b;color:#1b2a47}
+.pill{border:1px solid #ffffff66;background:#ffffff14;color:#fff;border-radius:999px;padding:.28rem .8rem;text-decoration:none;font-size:.88rem;white-space:nowrap}
+.pill:hover{background:#ffffff2e}
+.pal{display:inline-flex;gap:.3rem;align-items:center;background:#ffffff1f;border-radius:999px;padding:.28rem .5rem}
+.pal i{width:1.15rem;height:1.15rem;border-radius:50%;border:2px solid #fff9;cursor:pointer;display:block}
+.pal i.on{border-color:#fff;box-shadow:0 0 0 2px #0006}
+.notice{max-width:1240px;margin:.7rem auto 0;background:#fff4d6;color:#5a3d00;border-radius:12px 12px 0 0;padding:.5rem .9rem;font-size:.9rem}
+[data-theme=dark] .notice{background:#3a3118;color:#f3dfa3}
+.tabs{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.4rem;padding:.7rem 0 .9rem}
+.tabs button{flex:none;border:1px solid #ffffff40;background:#ffffff1c;color:#fff;padding:.45rem .95rem;border-radius:999px;font-weight:700;font-size:.95rem;white-space:nowrap}
+.tabs button:hover{background:#ffffff33}
+.tabs button.on{background:#f0c14b;color:#1b2a47;border-color:#f0c14b}
+main{max-width:1240px;margin:0 auto;padding:1.1rem 1.2rem 3rem}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:1.45rem;margin:.2rem 0 .3rem;line-height:1.3}
+h3{font-size:1.15rem;margin:1.3rem 0 .4rem}
+p{margin:.35rem 0}
+.lead{font-size:1.05rem;color:var(--mut);max-width:62rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin:.8rem 0;box-shadow:0 1px 2px #0001}
+.grid{display:grid;gap:.9rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.road{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+.road button{border:1px solid var(--line);background:var(--card);padding:.35rem .8rem;border-radius:999px;font-weight:600;font-size:.9rem}
+.road button:hover{border-color:var(--ac);background:var(--acs)}
+.btn{border:0;background:var(--ac);color:var(--acfg);padding:.5rem 1rem;border-radius:10px;font-weight:700}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:.25rem .65rem;font-size:.85rem;border-radius:8px}
+.tip,.warnb,.dang{border-radius:12px;padding:.65rem .9rem;margin:.7rem 0;font-size:.97rem}
+.tip{background:#e6f4ec;color:#124d30;border:1px solid #b6dcc4}
+.warnb{background:#fff1d6;color:#5c3a00;border:1px solid #efce8a}
+.dang{background:#fde9e7;color:#6e1510;border:1px solid #f0b4af}
+[data-theme=dark] .tip{background:#12301f;color:#bfeacf;border-color:#235a3a}
+[data-theme=dark] .warnb{background:#3a3118;color:#f3dfa3;border-color:#6b5a1f}
+[data-theme=dark] .dang{background:#3a1c1c;color:#ffd0cb;border-color:#6a2f2f}
+.step{display:flex;gap:.85rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.95rem 1.05rem;margin:.8rem 0}
+.step.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--card))}
+.sn{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ac);color:var(--acfg);display:grid;place-items:center;font-weight:800}
+.sb{flex:1;min-width:0}
+.sb h3{margin:0 0 .25rem}
+.chk{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;color:var(--mut);cursor:pointer;margin-top:.4rem}
+.chk input{width:1.15rem;height:1.15rem;accent-color:var(--ok)}
+.prog{height:.7rem;border-radius:999px;background:var(--soft);overflow:hidden;border:1px solid var(--line);margin:.3rem 0 .6rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#6fcf97);transition:.3s}
+.code{margin:.6rem 0;border-radius:12px;overflow:hidden;background:#0e1a2e;border:1px solid #1d2f4d}
+.ch{display:flex;align-items:center;gap:.5rem;padding:.35rem .7rem;background:#16263f;color:#b9c8e6;font-size:.82rem;font-family:"JetBrains Mono",ui-monospace,monospace}
+.ch b{flex:1;font-weight:600}
+.ch button{border:1px solid #3a4f78;background:#223559;color:#e8f0ff;border-radius:7px;padding:.15rem .6rem;font-size:.8rem}
+.ch button.ok{background:#1f6e46;border-color:#2f9a64}
+pre{margin:0;padding:.8rem .95rem;overflow:auto;color:#e8f0ff;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.55;max-height:30rem;tab-size:2}
+pre .cm{color:#8fb0e6}
+code.i{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.05rem .35rem;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85em}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+.badge{display:inline-block;padding:.1rem .55rem;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--acs);color:var(--acd)}
+/* simulator */
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center;padding:.7rem .9rem}
+.ctl label{display:inline-flex;align-items:center;gap:.4rem;font-size:.92rem;font-weight:600}
+.ctl input[type=range]{width:8rem;accent-color:var(--ac)}
+.sw{position:relative;display:inline-block;width:2.6rem;height:1.45rem;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#98a2b3;border-radius:999px;transition:.2s;cursor:pointer}
+.sw span:before{content:"";position:absolute;width:1.1rem;height:1.1rem;left:.18rem;top:.18rem;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span:before{transform:translateX(1.15rem)}
+.lab{display:grid;grid-template-columns:minmax(250px,300px) 1fr;gap:.9rem;align-items:start}
+@media(max-width:980px){.lab{grid-template-columns:1fr}}
+.dev h3{margin:.1rem 0 .5rem}
+.sl{display:grid;grid-template-columns:1fr auto;gap:.1rem .6rem;margin:.45rem 0;font-size:.93rem}
+.sl b{font-weight:700}.sl span{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acd)}
+.sl input{grid-column:1/3;width:100%;accent-color:var(--ac)}
+.rl{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.5rem}
+.rb{display:flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:.45rem .55rem;text-align:left;font-size:.88rem;font-weight:600}
+.rb .led{width:.8rem;height:.8rem;border-radius:50%;background:#7b8394;flex:none;box-shadow:inset 0 0 0 2px #0002}
+.rb.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.rb.on .led{background:#2ad16f;box-shadow:0 0 8px #2ad16f}
+.stagebox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.5rem}
+#flow{width:100%;min-width:720px;height:auto;display:block}.fw{overflow-x:auto}
+#flow text{font-family:"Sarabun",system-ui,sans-serif}
+.nd rect{fill:var(--card);stroke:var(--line);stroke-width:2;transition:stroke .2s}
+.nd{cursor:pointer}.nd:hover rect{stroke:var(--ac)}
+.nd .nl{font-size:13px;font-weight:700;fill:var(--ink)}
+.nd .ns{font-size:10.5px;fill:var(--mut)}
+.zone{fill:none;stroke-width:1.5;stroke-dasharray:3 6;opacity:.7}
+.zt{font-size:12px;font-weight:700;opacity:.9}
+.tel{fill:none;stroke:var(--c-tel);stroke-width:2.4;stroke-dasharray:7 7;animation:dash 1s linear infinite;opacity:.85}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.rd{fill:none;stroke:var(--c-rd);stroke-width:3;stroke-linecap:round}
+.cm{fill:none;stroke:var(--c-cm);stroke-width:3;stroke-linecap:round}
+.lanebg{fill:none;stroke-width:9;opacity:.14;stroke-linecap:round}
+.lg{display:flex;gap:1rem;flex-wrap:wrap;padding:.4rem .7rem;font-size:.88rem;font-weight:600}
+.lg i{display:inline-block;width:1.7rem;height:0;border-top:3px solid;vertical-align:middle;margin-right:.35rem}
+.lg i.d{border-top-style:dashed}
+.info{padding:.6rem .85rem;border-top:1px dashed var(--line);font-size:.95rem;min-height:3.3rem}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:.9rem;margin-top:.9rem}
+.json{font-size:.78rem;max-height:11rem}
+.logb{height:9.5rem;overflow:auto;font-size:.84rem;font-family:"JetBrains Mono",ui-monospace,monospace;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem}
+.logb div{padding:.08rem 0}
+.l-r{color:var(--bad)}.l-g{color:var(--ok)}.l-c{color:var(--c-rd)}.l-o{color:var(--c-cm)}
+.views{align-items:start;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.9rem;margin-top:.9rem}
+@media(max-width:860px){.views{grid-template-columns:1fr}}
+.dash{background:#0f1b30;color:#eaf1ff;border-radius:16px;padding:.8rem;border:1px solid #223a63}
+.dash .bar{display:flex;align-items:center;gap:.5rem;font-weight:700;margin-bottom:.5rem}
+.dash .bar .dot{width:.7rem;height:.7rem;border-radius:50%;background:#2ad16f}
+.dash .bar.off .dot{background:#ff5d5d}
+.dash .bar em{font-style:normal;font-weight:500;font-size:.8rem;opacity:.75;margin-left:auto}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+@media(max-width:560px){.kp{grid-template-columns:repeat(2,1fr)}}
+.kp div{background:#182a47;border-radius:12px;padding:.45rem .6rem}
+.kp small{display:block;font-size:.74rem;opacity:.8}.kp b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.dash canvas{width:100%;height:auto;display:block;margin:.5rem 0}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+@media(max-width:560px){.tg{grid-template-columns:repeat(2,1fr)}}
+.tg button{position:relative;border:1px solid #2b4673;background:#182a47;color:#eaf1ff;border-radius:12px;padding:.5rem .4rem;font-weight:600;font-size:.88rem}
+.tg button.on{background:#17543a;border-color:#2ad16f}
+.tg button.pend:after{content:"…";position:absolute;right:.5rem;top:.25rem;color:#f0c14b;font-weight:800}
+.phone{width:min(100%,290px);margin:0 auto;background:#0b1220;border-radius:34px;padding:12px;border:3px solid #2a3550;box-shadow:0 6px 20px #0004}
+.phone .scr{background:#101c33;color:#eaf1ff;border-radius:24px;padding:.7rem .65rem 1rem;min-height:26rem}
+.phone .nt{width:36%;height:.8rem;background:#0b1220;border-radius:0 0 12px 12px;margin:-.7rem auto .5rem}
+.phone .big{font-size:2.1rem;font-weight:800;line-height:1.1}
+.phone .tg{grid-template-columns:repeat(2,1fr);margin-top:.5rem}
+.phone .mini{display:flex;gap:.5rem;font-size:.82rem;opacity:.9;margin:.3rem 0}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);padding:.55rem .8rem;border-radius:10px;margin:.35rem 0;font-size:.98rem}
+.opt:hover{border-color:var(--ac)}.opt.ok{background:#e0f3e8;border-color:var(--ok);color:#0e4a2c}.opt.no{background:#fde7e5;border-color:var(--bad);color:#6e1510}
+[data-theme=dark] .opt.ok{background:#12301f;color:#bfeacf}[data-theme=dark] .opt.no{background:#3a1c1c;color:#ffd0cb}
+input.num{width:6.5rem;padding:.3rem .5rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+footer{max-width:1240px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--mut);font-size:.88rem}
+
+/* stm32 extras */
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:.6rem;margin:.8rem 0}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.55rem .8rem}
+.res small{display:block;color:var(--mut);font-size:.82rem}.res b{font-size:1.45rem;font-variant-numeric:tabular-nums;color:var(--acd)}
+.gauge{height:.9rem;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:.3rem}.gauge i{display:block;height:100%;background:linear-gradient(90deg,#e5484d,#f0b24a 35%,#2ad16f);transition:width .4s}
+.phs{display:flex;flex-wrap:wrap;gap:.35rem;padding:.55rem .7rem;border-top:1px dashed var(--line)}
+.phs span{padding:.2rem .65rem;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:.86rem;font-weight:600;color:var(--mut)}
+.phs span.on{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+.cur{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.mem{display:flex;gap:3px;height:3.4rem;margin:.4rem 0;font-size:.78rem;font-weight:700}
+.mem div{display:grid;place-items:center;text-align:center;border-radius:8px;padding:.1rem .2rem;position:relative;overflow:hidden;line-height:1.2}
+.mem .m-b{flex:0 0 12%;background:#6b7a99;color:#fff}.mem .m-m{flex:0 0 7%;background:#b3873a;color:#fff}.mem .m-a{flex:1;background:#1b7a4b;color:#fff}.mem .m-s{flex:1;background:#4b6fb8;color:#fff}
+.mem .m-s i{position:absolute;left:0;top:0;bottom:0;background:#ffffff40;width:0}
+.pcb{width:100%;height:520px;display:block;background:radial-gradient(120% 90% at 50% 0%,var(--soft),var(--card));border:1px solid var(--line);border-radius:16px;cursor:grab;touch-action:none}.pcb:active{cursor:grabbing}
+.lockbadge{display:inline-block;background:#fde9e7;color:#6e1510;border-radius:999px;padding:.05rem .6rem;font-size:.78rem;font-weight:700}
+.schem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.4rem;overflow-x:auto}
+.schem svg{min-width:720px;width:100%;height:auto;display:block}
+.schem text{font-family:"Sarabun",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+.cats{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:.6rem 0 .3rem}
+.cat{display:flex;flex-direction:column;gap:.3rem}.cat>b{font-size:.85rem;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{border:1px solid var(--line);background:var(--card);padding:.35rem .8rem;border-radius:999px;font-weight:700;font-size:.9rem}
+.chip:hover{border-color:var(--ac)}.chip.on{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+.scn{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:.6rem 0}
+.scn .cvw{overflow-x:auto;background:linear-gradient(#eaf3fb,#f7fbff)}
+[data-theme=dark] .scn .cvw{background:linear-gradient(#0f1b30,#13233d)}
+#fcv{display:block;width:100%;min-width:720px;aspect-ratio:1000/600;cursor:pointer;touch-action:manipulation}
+.scn .bar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;padding:.6rem .9rem;border-top:1px solid var(--line)}
+.stg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:.9rem;margin-top:.9rem}
+@media(max-width:900px){.stg{grid-template-columns:1fr}}
+.sg{display:flex;justify-content:space-between;gap:.6rem;padding:.35rem .6rem;border-radius:10px;background:var(--soft);margin:.3rem 0;font-weight:600}
+.sg b{font-variant-numeric:tabular-nums}.sg.bad{background:#fde7e5;color:#6e1510}[data-theme=dark] .sg.bad{background:#3a1c1c;color:#ffd0cb}
+.tile{background:#182a47;border-radius:12px;padding:.5rem .65rem;border:2px solid transparent}
+.tile.al{border-color:#ff5d5d;animation:bl 1s infinite}@keyframes bl{50%{background:#4a2330}}
+.tile small{display:block;font-size:.76rem;opacity:.8}.tile b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.tile .tb{margin-top:.3rem;width:100%;border:1px solid #2b4673;background:#10203a;color:#eaf1ff;border-radius:8px;padding:.25rem;font-weight:700;font-size:.82rem}
+.tile .tb.on{background:#17543a;border-color:#2ad16f}.tile .tb.pend{border-color:#f0c14b}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem}
+.prow{display:flex;justify-content:space-between;align-items:center;background:#182a47;border-radius:10px;padding:.4rem .55rem;margin:.3rem 0;font-size:.85rem}
+.prow.al{background:#5a2430}.pbn{background:#5a2430;border-radius:10px;padding:.4rem .55rem;font-size:.8rem;margin-bottom:.4rem;border:1px solid #ff7a7a}
+.dual{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.9rem;margin-top:.9rem;align-items:start}
+@media(max-width:860px){.dual{grid-template-columns:1fr}}
+.pills{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .5rem;scrollbar-width:thin}.pill{flex:none;border:1px solid var(--bd,#2b4673);background:transparent;color:inherit;border-radius:999px;padding:.4rem .8rem;font-weight:700;cursor:pointer;font-size:.9rem}.pill small{opacity:.7;margin-left:.2rem}.pill.on{background:var(--ac,#2a7de1);color:#fff;border-color:transparent}
+.bnf{margin:1rem 0;border:1px solid var(--bd,#2b4673);border-radius:16px;padding:1rem 1.2rem;background:rgba(127,127,127,.06)}.bnf .tag{display:inline-block;background:#e5232b;color:#fff;border-radius:6px;padding:.1rem .5rem;font-size:.78rem;font-weight:700}.bnf .pt{font-size:1.1rem;font-weight:600;margin:.4rem 0 .8rem}.bcols{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:700px){.bcols{grid-template-columns:1fr}}.bcols h4{margin:.1rem 0 .4rem}.bcols ul{list-style:none;margin:0;padding:0}.bcols li{display:flex;justify-content:space-between;gap:.6rem;padding:.55rem .7rem;margin-bottom:.4rem;border-radius:10px;font-weight:600}.bcols li.dn{background:rgba(229,35,43,.1);border-left:4px solid #e5232b}.bcols li.up{background:rgba(31,184,106,.12);border-left:4px solid #1fb86a}.bcols li b{white-space:nowrap}.bnf .fine{font-size:.8rem;opacity:.75;margin:.5rem 0}.roi{display:flex;flex-wrap:wrap;gap:.7rem;align-items:flex-end;border-top:1px dashed rgba(127,127,127,.4);padding-top:.7rem}.roi>b{width:100%}.roi label{font-size:.82rem;display:flex;flex-direction:column;gap:.2rem}.roi input{width:9rem;padding:.35rem;border-radius:8px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;font-size:.95rem}.roi .rr{width:100%;font-size:1rem}.roi .rr b{color:#1fb86a;font-size:1.15rem}
+@media(max-width:700px){.roi label{width:100%}.roi input{width:100%;box-sizing:border-box}.bcols li{flex-wrap:wrap}.bcols li b{white-space:normal}.bnf{padding:.8rem}}.bnf,.roi{max-width:100%;box-sizing:border-box}.ins{margin:1rem 0;border:1px solid var(--bd,#2b4673);border-radius:16px;padding:.4rem 1.2rem 1rem;background:rgba(127,127,127,.05)}.ins>summary{cursor:pointer;font-weight:800;font-size:1.1rem;padding:.7rem 0}.ins h4{margin:1.1rem 0 .4rem;font-size:1.02rem}.own{background:rgba(42,125,225,.1);border-radius:12px;padding:.8rem 1rem}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:.6rem 0}.tri>div{background:rgba(127,127,127,.1);border-radius:10px;padding:.6rem}.tri i{font-style:normal;font-size:1.6rem;display:block}.tri span{display:block;font-size:.88rem;opacity:.85;margin-top:.2rem}.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:.8rem 0}.sum>div{text-align:center;border-radius:10px;padding:.6rem;background:rgba(31,184,106,.12)}.sum b{display:block;font-size:1.6rem}.sum span{font-size:.8rem}.shop{margin:.2rem 0;padding-left:1.1rem}.shop li{margin:.2rem 0}.mcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:.7rem}.mc{border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:.6rem .8rem}.mh{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.3rem}.mh .no{background:#2a7de1;color:#fff;border-radius:50%;width:1.6rem;height:1.6rem;display:grid;place-items:center;font-weight:800}.mh .nb{font-size:.78rem;opacity:.7;margin-left:auto}.ir{display:grid;grid-template-columns:5.6rem 1fr;gap:.5rem;padding:.45rem 0;border-top:1px dashed rgba(127,127,127,.35)}.chip2{display:inline-block;background:rgba(42,125,225,.18);border-radius:8px;padding:.1rem .45rem;font-weight:700;font-size:.82rem}.chip2.go{background:rgba(229,160,35,.25)}.ip{font-weight:700}.iw,.ic{font-size:.88rem;margin-top:.15rem}.wl{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.wl>div{border-radius:12px;padding:.7rem .9rem}.wl .ok{background:rgba(31,184,106,.13)}.wl .no{background:rgba(229,35,43,.1)}.wl span,.env span{display:block;font-size:.9rem;margin-top:.2rem}.envs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.6rem}.env{border-left:4px solid #e5a023;background:rgba(229,160,35,.1);border-radius:10px;padding:.6rem .8rem}.stp{padding-left:0;list-style:none;margin:0}.stp li{margin:.4rem 0;padding:.5rem .8rem;border-radius:10px;background:rgba(127,127,127,.08)}.stp li span{display:block;font-size:.9rem;margin-top:.15rem}@media(max-width:700px){.tri,.wl{grid-template-columns:1fr}.sum{grid-template-columns:1fr 1fr}.mcs,.envs{grid-template-columns:1fr}.ir{grid-template-columns:1fr}.ins{padding:.3rem .8rem .8rem}}
+.stg>*,.dual>*{min-width:0}.tw{overflow-x:auto;max-width:100%}.card{max-width:100%;box-sizing:border-box}
+.vtop{display:flex;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .8rem}.vsel{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:.55rem .9rem;cursor:pointer;font-weight:700;display:flex;gap:.5rem;align-items:center}.vsel.on{outline:3px solid var(--ac);background:var(--acs)}.vsel i{width:.7rem;height:.7rem;border-radius:50%;background:#9aa4b5;display:inline-block}.vsel i.o{background:#1fb86a;box-shadow:0 0 8px #1fb86a}.vsel i.m{background:#e5a023}
+.vgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem;align-items:start}.vapp.ph{max-width:420px;margin:0 auto;border:10px solid #111;border-radius:36px;padding:.8rem;background:var(--bg)}.vapp.ph .vgrid{grid-template-columns:1fr}
+@media(max-width:900px){.vgrid{grid-template-columns:1fr}}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;margin-bottom:1rem;min-width:0}.vcard h3{margin:0 0 .6rem;font-size:1.05rem}
+.vhero{text-align:center}.vhero svg{width:100%;max-width:520px;height:auto}.vst{font-size:1.5rem;font-weight:800;margin:.2rem 0}.vst.o{color:#1fb86a}.vst.c{color:#e5232b}.vst.m{color:#e5a023}
+.vbig{display:inline-flex;align-items:center;gap:.6rem;border:0;border-radius:999px;padding:.9rem 2.2rem;font-size:1.25rem;font-weight:800;cursor:pointer;color:#fff;margin:.6rem 0;box-shadow:0 8px 20px rgba(0,0,0,.2)}.vbig.open{background:linear-gradient(135deg,#047857,#10b981)}.vbig.close{background:linear-gradient(135deg,#b91c1c,#ef4444)}.vbig:disabled{opacity:.5;cursor:wait}
+.vtm{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin:.3rem 0}.vtm button,.vd button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:.35rem .8rem;font-weight:700;cursor:pointer}.vtm button:hover,.vd button.on{background:var(--ac);color:var(--acfg)}
+.vpipe{display:flex;gap:.3rem;justify-content:center;align-items:center;margin:.6rem 0 0;font-size:.82rem;flex-wrap:wrap}.vpipe span{padding:.25rem .6rem;border-radius:999px;background:var(--soft);border:1px solid var(--line);opacity:.5;transition:.25s}.vpipe span.on{opacity:1;background:var(--acs);border-color:var(--ac)}.vpipe span.ok{opacity:1;background:rgba(31,184,106,.18);border-color:#1fb86a}.vpipe span.er{opacity:1;background:rgba(229,35,43,.15);border-color:#e5232b}
+.vk{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.6rem}.vk div{background:var(--soft);border-radius:12px;padding:.5rem;text-align:center}.vk b{display:block;font-size:1.25rem}.vk small{color:var(--mut)}
+@media(max-width:600px){.vk{grid-template-columns:1fr 1fr}}
+.vsch{display:flex;gap:.6rem;align-items:center;padding:.5rem .6rem;border-radius:12px;background:var(--soft);margin-bottom:.4rem;flex-wrap:wrap}.vsch b{font-size:1.1rem}.vsch .dd{font-size:.8rem;color:var(--mut)}.vsch button.x{margin-left:auto;border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:1.1rem}
+.vd{display:flex;gap:.25rem;flex-wrap:wrap;margin:.3rem 0}.vd button{padding:.2rem .5rem;font-size:.8rem}
+.vf{display:flex;gap:.5rem;flex-wrap:wrap;align-items:flex-end;margin-top:.5rem}.vf label{font-size:.8rem;display:flex;flex-direction:column;gap:.15rem}.vf input,.vf select{padding:.4rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.95rem;max-width:11rem}
+.vlog{max-height:15rem;overflow:auto;font-size:.88rem}.vlog div{padding:.3rem .2rem;border-bottom:1px dashed var(--line)}.vlog .w{color:#e5a023}.vlog .b{color:#e5232b}.vlog .g{color:#1fb86a}.vlog small{color:var(--mut)}
+.vrule{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.45rem 0;border-bottom:1px dashed var(--line)}.vrule small{display:block;color:var(--mut)}
+.vtoast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:#172033;color:#fff;padding:.7rem 1.2rem;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:50;max-width:92vw;font-weight:600}.vtoast.b{background:#b91c1c}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.9rem}.opt>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem}.opt .rec{outline:3px solid #1fb86a}.opt h3{margin:.2rem 0}.opt .tg{display:inline-block;font-size:.75rem;font-weight:800;border-radius:6px;padding:.1rem .5rem;background:#1fb86a;color:#fff}.opt ul{padding-left:1.1rem;margin:.4rem 0}.opt .pro{color:#1fb86a}.opt .con{color:#e5232b}
+.dg{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}.dg text{fill:var(--ink);font-family:inherit}
+.dgb{fill:var(--soft);stroke:var(--line)}
+.d3c{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;margin-top:.8rem}.d3c .vcard{margin:0}.d3s{margin:.2rem 0 .5rem;font-size:.95rem}@keyframes vfl{to{stroke-dashoffset:-24}}.wfl{animation:vfl .6s linear infinite}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">C</div>
+  <h1 id="ttl">CoreDash Valve Control<small id="sub"></small></h1>
+  <span class="sp"></span>
+  <div class="tools">
+   <div class="seg" id="langSeg"><button data-l="th">TH</button><button data-l="en">EN</button></div>
+   <button class="pill" id="themeBtn"></button>
+   <span class="pal" id="pal" title="Color"></span>
+   <span class="seg" id="fsSeg"><button data-f="-1" aria-label="smaller">A−</button><button data-f="1" aria-label="larger">A+</button></span>
+   <a class="pill" href="./" id="lkHome"></a>
+  </div>
+ </div>
+ <div class="notice" id="notice"></div>
+ <div class="tabs" id="tabs" role="tablist"></div>
+</header>
+<main id="main">
+ <section class="panel" id="p_app"></section>
+ <section class="panel" id="p_d3"></section>
+ <section class="panel" id="p_start"></section>
+ <section class="panel" id="p_model"></section>
+ <section class="panel" id="p_way"></section>
+ <section class="panel" id="p_inst"></section>
+ <section class="panel" id="p_arch"></section>
+ <section class="panel" id="p_code"></section>
+ <section class="panel" id="p_safe"></section>
+</main>
+<footer id="foot"></footer>
+<script>
+"use strict";
+/* ============ basics ============ */
+const $=id=>document.getElementById(id);
+const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=(new URLSearchParams(location.search).get('lang')||LS.g('cdw.lang','th'));if(lang!=='en')lang='th';
+let theme=LS.g('cdw.labtheme','soft')==='dark'?'dark':'soft';
+let palK=LS.g('cdw.esp.pal','pearl');let fsz=+LS.g('cdw.esp.fs','17');
+const T=(th,en)=>lang==='th'?th:en;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const PAL={
+pearl:{n:['ไขมุก','Pearl'],l:{bg:'#f8f6f1',card:'#ffffff',soft:'#f1eee7',line:'#ddd8cc',ac:'#946a00',acs:'#f6ecd0',acd:'#6b4c00'},d:{bg:'#14171f',card:'#1c212c',soft:'#232a37',line:'#303949',ac:'#f0c14b',acs:'#3a3118',acd:'#f0c14b'}},
+ocean:{n:['ทะเล','Ocean'],l:{bg:'#eef4fa',card:'#ffffff',soft:'#e4edf7',line:'#cbd9ea',ac:'#1d6fd6',acs:'#dbe9fb',acd:'#0f4fa0'},d:{bg:'#0e1726',card:'#162235',soft:'#1c2b43',line:'#2a3c58',ac:'#5aa2ff',acs:'#1b3354',acd:'#7db6ff'}},
+mint:{n:['มินต์','Mint'],l:{bg:'#eef7f2',card:'#ffffff',soft:'#e2f1e9',line:'#c7e0d2',ac:'#167a53',acs:'#d6efe3',acd:'#0b6a46'},d:{bg:'#0f1a17',card:'#16241f',soft:'#1c2f28',line:'#2a4439',ac:'#4fd6a0',acs:'#1b3a2e',acd:'#6ee3b3'}},
+violet:{n:['ม่วง','Violet'],l:{bg:'#f4f1fa',card:'#ffffff',soft:'#ebe6f6',line:'#d8d0ec',ac:'#6a4bd0',acs:'#e4dcf8',acd:'#4a2fa8'},d:{bg:'#15121f',card:'#1e1a2d',soft:'#262138',line:'#38314f',ac:'#a58bff',acs:'#322a55',acd:'#bda9ff'}},
+rose:{n:['กุหลาบ','Rose'],l:{bg:'#fbf1f2',card:'#ffffff',soft:'#f6e4e6',line:'#ebcdd1',ac:'#cc3d63',acs:'#f9dbe2',acd:'#a02448'},d:{bg:'#1d1216',card:'#2a1a20',soft:'#33212a',line:'#4a2f3a',ac:'#ff7a9c',acs:'#4a2230',acd:'#ff9db6'}},
+slate:{n:['เทาน้ำเงิน','Slate'],l:{bg:'#f0f2f5',card:'#ffffff',soft:'#e6e9ee',line:'#cfd5de',ac:'#3a4f75',acs:'#dde4f1',acd:'#2a3b5e'},d:{bg:'#0f1218',card:'#171b24',soft:'#1e2430',line:'#2c3445',ac:'#8fb0ee',acs:'#25324d',acd:'#a9c3f5'}}
+};
+function applyTheme(){
+ const dk=theme==='dark',p=(PAL[palK]||PAL.pearl)[dk?'d':'l'],r=document.documentElement;
+ r.dataset.theme=dk?'dark':'soft';
+ const v={'--bg':p.bg,'--card':p.card,'--soft':p.soft,'--line':p.line,'--ac':p.ac,'--acs':p.acs,'--acd':p.acd,'--acfg':dk?'#0b1220':'#ffffff','--ink':dk?'#eef3fc':'#172033','--mut':dk?'#b3c0d8':'#46536a','--ok':dk?'#4fd68f':'#1b7a4b','--warn':dk?'#f0b24a':'#a85f00','--bad':dk?'#ff8077':'#b3261e','--c-tel':dk?'#6aa2ff':'#2f6fe0','--c-rd':dk?'#4fd8ee':'#0b8ea6','--c-cm':dk?'#ffb34d':'#d97706','--fs':fsz+'px'};
+ for(const k in v)r.style.setProperty(k,v[k]);
+ $('themeBtn').textContent=dk?'🌙 '+T('มืด','Dark'):'🌤 '+T('นุ่มตา','Soft');
+ $('pal').innerHTML=Object.keys(PAL).map(k=>`<i data-p="${k}" class="${k===palK?'on':''}" style="background:${PAL[k].l.ac}" title="${PAL[k].n[lang==='th'?0:1]}"></i>`).join('');
+}
+function hl(code,k){let s=esc(code);
+ if(k==='cpp'||k==='js'||k==='sql'&&0)s=s.replace(/(\/\/.*$)/gm,'<span class="cm">$1</span>');
+ else if(k==='py'||k==='sh')s=s.replace(/(^|\s)(#.*$)/gm,'$1<span class="cm">$2</span>');
+ else if(k==='sql')s=s.replace(/(--.*$)/gm,'<span class="cm">$1</span>');
+ return s;}
+const CODE={};
+function codeText(id){const el=$(id);if(!el)return'';return el.textContent.replace(/^\n/,'').replace(/<\\\/script>/g,'<\/script>').replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g,(m,a,b)=>lang==='th'?a:b);}
+function cb(id){const el=$(id);const t=codeText(id);CODE[id]=t;const f=(el.dataset.f||'').replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g,(m,a,b)=>lang==='th'?a:b);
+ return `<div class="code"><div class="ch"><b>${esc(f)}</b><button data-copy="${id}">${T('คัดลอก','Copy')}</button></div><pre>${hl(t,el.dataset.k)}</pre></div>`;}
+/* progress (checklists) */
+let DONE={};try{DONE=JSON.parse(LS.g('cdw.fld.done','{}'))}catch(e){}
+function steps(group,arr){
+ const n=arr.filter((s,i)=>DONE[group+i]).length;
+ return `<div class="prog"><i style="width:${Math.round(n/arr.length*100)}%"></i></div><div class="lead" style="font-size:.92rem">${T('ทำแล้ว','Done')} ${n}/${arr.length}</div>`+
+ arr.map((s,i)=>`<div class="step ${DONE[group+i]?'done':''}"><div class="sn">${i+1}</div><div class="sb"><h3>${s[0]}</h3>${s[1]}<label class="chk"><input type="checkbox" data-done="${group+i}" ${DONE[group+i]?'checked':''}> ${T('ทำขั้นนี้แล้ว','I did this step')}</label></div></div>`).join('');}
+const box=(k,h)=>`<div class="${k}">${h}</div>`;
+const li=a=>'<ol style="margin:.3rem 0 .3rem 1.2rem;padding:0">'+a.map(x=>`<li>${x}</li>`).join('')+'</ol>';
+const ul=a=>'<ul style="margin:.3rem 0 .3rem 1.2rem;padding:0">'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const ci=s=>`<code class="i">${s}</code>`;
+
+
+/* ============ valve app (demo engine) ============ */
+const L=()=>lang==='th'?0:1;
+const TABS=[['app','🎛',['แอปควบคุมวาล์ว (ตัวอย่าง)','Valve app (demo)']],['d3','🏡',['เดโม 3D บ้าน-สวน-โรงงาน','3D demo: house · plant · farm']],['start','🚀',['เริ่มวันแรก: ใส่ค่าอะไรที่ไหน','Day one: what to type where']],['model','🎯',['แนะนำรุ่นอุปกรณ์','Recommended models']],['way','🧭',['เลือกวิธีเชื่อมต่อ','Choose how to connect']],['inst','🛠',['ติดตั้งทีละขั้น','Install step by step']],['arch','🏗',['ระบบทำงานยังไง','How it works']],['code','💻',['โค้ดตัวอย่าง','Sample code']],['safe','🛡',['ความปลอดภัย','Safety']]];
+let tab=LS.g('cdw.vlv.tab','app');if(!TABS.some(t=>t[0]===tab))tab='app';
+const DAYN=[['จ','M'],['อ','T'],['พ','W'],['พฤ','T'],['ศ','F'],['ส','S'],['อา','S']];
+const V=[
+ {id:'v1',apiId:'gw-001.valve1',ic:'🏭',n:['น้ำเมนโรงงาน','Factory main'],base:48,pres:2.8,pos:1,tgt:1,sch:[],maxMin:240},
+ {id:'v2',apiId:'gw-001.valve2',ic:'🌳',n:['รดน้ำสวน','Garden watering'],base:14,pres:2.2,pos:0,tgt:0,sch:[{t:'06:00',m:20,d:[1,1,1,1,1,1,1],on:true},{t:'18:00',m:20,d:[1,1,1,1,1,1,1],on:true}],maxMin:60},
+ {id:'v3',apiId:'gw-001.valve3',ic:'🛢️',n:['เติมถังดาดฟ้า','Roof tank refill'],base:30,pres:3.1,pos:1,tgt:1,sch:[],maxMin:90}];
+V.forEach(v=>{v.flow=v.pos?v.base:0;v.today=Math.round(v.base*60*(3+Math.random()*3));v.openS=3*3600;v.until=0;v.hrs=Array.from({length:24},(_,h)=>h<new Date().getHours()?Math.round(v.base*(h>=6&&h<20?18:3)*(.6+Math.random()*.8)):0);v.lqi=150+Math.floor(Math.random()*80);v.fired='';});
+try{const sv=JSON.parse(LS.g('cdw.vlv.sch','null'));if(sv)V.forEach(v=>{if(sv[v.id])v.sch=sv[v.id];});}catch(e){}
+let cur='v1',net=true,phone=false,mode=LS.g('cdw.vlv.mode','demo'),apiBase=LS.g('cdw.vlv.api',''),apiTok='',busy=false,leakAuto=true,maxAuto=true,LOG=[],pipeSt=[0,0,0,0],pipeEr=false,toastT=0,leakOn=false;
+function addLog(kind,who,msg,vid){LOG.unshift({t:new Date(),k:kind,w:who,m:msg,v:vid||cur});LOG.length=Math.min(LOG.length,60);}
+addLog('g',T('ระบบ','System'),T('เริ่มระบบ — เชื่อมต่อเกตเวย์สำเร็จ','Started — gateway connected'));
+const vn=v=>v.n[L()];
+function toast(msg,bad){let e=$('vtoast');if(!e){e=document.createElement('div');e.id='vtoast';document.body.appendChild(e);}e.className='vtoast'+(bad?' b':'');e.textContent=msg;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',3200);}
+function stateOf(v){return Math.abs(v.pos-v.tgt)>.02?'m':(v.pos>.5?'o':'c');}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function cmd(v,action,minutes,who,src){
+ if(busy)return;busy=true;PULSE={t:performance.now(),id:v.id};pipeEr=false;pipeSt=[0,0,0,0];paintPipe();
+ const lab=action==='open'?T('เปิด','open'):T('ปิด','close');
+ for(let i=0;i<3;i++){pipeSt[i]=1;paintPipe();await sleep(mode==='live'?150:330);if(!net&&i===1){pipeEr=true;paintPipe();addLog('b',who||T('คุณ','You'),T('ส่งคำสั่ง'+lab+'ไม่สำเร็จ: เน็ตหลุด — เกตเวย์หน้างานยังทำตามตาราง/กฎความปลอดภัยเอง','Could not send "'+lab+'": internet down — the on-site gateway still follows schedules and safety rules'),v.id);toast(T('ส่งคำสั่งไม่ได้ (เน็ตหลุด) แต่ตารางและกฎความปลอดภัยที่เกตเวย์ยังทำงานอยู่','Cannot send (internet down) — schedules and safety rules on the gateway keep running'),true);busy=false;render();return;}}
+ if(mode==='live'&&apiBase){try{const r=await fetch(apiBase.replace(/\/$/,'')+'/valves/'+(v.apiId||v.id)+'/command',{method:'POST',headers:{'Content-Type':'application/json',Authorization:apiTok},body:JSON.stringify({action,minutes:minutes||0})});const j=await r.json();if(!r.ok||j.ok===false)throw new Error(j.error||r.status);}catch(e){pipeEr=true;paintPipe();addLog('b',who||T('คุณ','You'),T('API ตอบกลับผิดพลาด: ','API error: ')+e.message,v.id);toast(T('ส่งคำสั่งไม่สำเร็จ: ','Command failed: ')+e.message,true);busy=false;render();return;}}
+ pipeSt[3]=1;paintPipe();v.tgt=action==='open'?1:0;v.until=action==='open'&&minutes?Date.now()+minutes*60000:0;
+ addLog(action==='open'?'g':'w',who||T('คุณ','You'),(action==='open'?T('สั่งเปิดวาล์ว','Opened valve'):T('สั่งปิดวาล์ว','Closed valve'))+' '+vn(v)+(minutes&&action==='open'?T(' (ปิดเองใน '+minutes+' นาที)',' (auto-close in '+minutes+' min)'):'')+' · '+(src||T('เว็บแอป','Web app')),v.id);
+ await sleep(350);busy=false;render();}
+function tick(dt){V.forEach(v=>{
+  const d=v.tgt-v.pos;if(Math.abs(d)>.001)v.pos+=Math.sign(d)*Math.min(Math.abs(d),dt/2.4);
+  const target=v.pos>.98?v.base*(1+(Math.random()-.5)*.08):0;v.flow+=(target-v.flow)*Math.min(1,dt*3);if(v.flow<.05)v.flow=0;
+  const lit=v.flow*dt/60;v.today+=lit;v.hrs[new Date().getHours()]+=lit;if(v.pos>.5)v.openS+=dt;
+  if(v.until&&Date.now()>=v.until){v.until=0;v.tgt=0;addLog('w',T('ตัวตั้งเวลา','Timer'),T('ครบเวลา ปิด ','Time up, closed ')+vn(v),v.id);}
+  if(maxAuto&&v.tgt===1&&v.openMax===undefined)v.openMax=Date.now();if(v.tgt===0)v.openMax=undefined;
+  if(maxAuto&&v.openMax&&!v.until&&v.id!=='v1'&&Date.now()-v.openMax>v.maxMin*60000){v.tgt=0;addLog('w',T('กฎความปลอดภัย','Safety rule'),T('เปิดนานเกิน '+v.maxMin+' นาที → ปิดอัตโนมัติ ','Open longer than '+v.maxMin+' min → auto-closed ')+vn(v),v.id);}
+  const n=new Date(),hm=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);
+  v.sch.forEach(s=>{if(s.on&&s.t===hm&&s.d[(n.getDay()+6)%7]&&v.fired!==hm+s.t){v.fired=hm+s.t;v.tgt=1;v.until=Date.now()+s.m*60000;addLog('g',T('ตารางเวลา','Schedule'),T('เปิด ','Opened ')+vn(v)+T(' ตามตาราง '+s.t+' นาน '+s.m+' นาที',' per schedule '+s.t+' for '+s.m+' min'),v.id);}});
+ });}
+function leak(){const v=V.find(x=>x.id===cur);leakOn=true;addLog('b',T('เซนเซอร์น้ำรั่ว','Leak sensor'),T('ตรวจพบน้ำรั่วที่ห้องเครื่อง!','Water detected in the plant room!'),v.id);
+ if(leakAuto){V.forEach(x=>{if(x.tgt){x.tgt=0;x.until=0;addLog('w',T('กฎความปลอดภัย (ที่เกตเวย์)','Safety rule (on gateway)'),T('ปิด ','Closed ')+vn(x)+T(' อัตโนมัติภายใน 1 วินาที — ไม่ต้องรอเน็ต',' automatically within 1 second — no internet needed'),x.id);}});toast(T('💧 น้ำรั่ว! ระบบปิดวาล์วให้อัตโนมัติแล้ว','💧 Leak! The system closed the valves automatically'),true);}
+ else toast(T('💧 น้ำรั่ว! (กฎปิดอัตโนมัติถูกปิดอยู่)','💧 Leak! (auto-close rule is OFF)'),true);setTimeout(()=>{leakOn=false;},5000);render();}
+/* ---- drawing ---- */
+function valveSVG(v){const ang=(1-v.pos)*90,open=v.pos>.98,st=stateOf(v);
+ return `<svg viewBox="0 0 520 250" role="img" aria-label="valve"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd6e0"/><stop offset="1" stop-color="#8e99a8"/></linearGradient></defs>
+ <rect x="10" y="118" width="500" height="34" rx="6" fill="url(#pg)"/><rect x="16" y="124" width="${open?488:236}" height="22" rx="4" fill="#2a9df4" opacity=".85"/>
+ ${open||v.pos>.05?`<line x1="22" y1="135" x2="498" y2="135" stroke="#bfe6ff" stroke-width="3" stroke-dasharray="8 16" class="wfl" opacity="${Math.min(1,v.pos)}"/>`:''}
+ <rect x="206" y="104" width="108" height="62" rx="14" fill="#5b6676"/><rect x="214" y="108" width="92" height="54" rx="10" fill="#7d8898"/>
+ <rect x="252" y="66" width="16" height="42" fill="#59626f"/>
+ <g transform="translate(260 74) rotate(${ang})"><rect x="-70" y="-7" width="140" height="14" rx="7" fill="#e5232b"/><circle r="9" fill="#a3161c"/></g>
+ <g><rect x="212" y="28" width="96" height="52" rx="16" fill="#f3f5f8" stroke="#aeb8c6" stroke-width="2"/><circle cx="260" cy="54" r="11" fill="${st==='o'?'#1fb86a':st==='m'?'#e5a023':'#e5232b'}"/><text x="260" y="16" text-anchor="middle" font-size="12" font-weight="700">${T('ตัวหมุนวาล์ว Zigbee','Zigbee valve turner')}</text></g>
+ <text x="64" y="104" font-size="13" font-weight="700">${T('น้ำจากเมน','Water in')}</text><text x="440" y="104" text-anchor="end" font-size="13" font-weight="700">${T('ไปใช้งาน','To use')}</text>
+ <text x="260" y="206" text-anchor="middle" font-size="14" font-weight="800">${open?T('วาล์วเปิด — น้ำไหล','Valve open — water flows'):v.pos<.02?T('วาล์วปิด — น้ำหยุด','Valve closed — water stopped'):T('กำลังหมุนวาล์ว…','Turning the valve…')}</text></svg>`;}
+function fmtT(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}${T(' ชม. ',' h ')}${m}${T(' นาที',' min')}`:`${m}${T(' นาที',' min')}`;}
+function chartSVG(v){const mx=Math.max(50,...v.hrs),W=520,H=130,bw=W/24;return `<svg viewBox="0 0 ${W} ${H+22}" style="width:100%;height:auto">${v.hrs.map((x,h)=>{const bh=x/mx*H;return `<rect x="${h*bw+2}" y="${H-bh}" width="${bw-4}" height="${bh}" rx="3" fill="${h===new Date().getHours()?'#10b981':'#2a9df4'}" opacity=".85"/>${h%3===0?`<text x="${h*bw+bw/2}" y="${H+15}" text-anchor="middle" font-size="10" fill="currentColor">${h}</text>`:''}`;}).join('')}</svg>`;}
+function paintPipe(){const e=$('vpipe');if(!e)return;const nm=[T('เว็บแอป','Web app'),'AWS',T('เกตเวย์','Gateway'),T('วาล์ว','Valve')];e.innerHTML=nm.map((x,i)=>`<span class="${pipeEr&&pipeSt[i]&&!pipeSt[i+1]&&i<3&&!net&&i===1?'er':pipeSt[i]?'ok':''}">${x}</span>`).join('→');}
+function pAPP(){const v=V.find(x=>x.id===cur),st=stateOf(v);
+ const sel=V.map(x=>`<button class="vsel ${x.id===cur?'on':''}" data-v="${x.id}"><i class="${stateOf(x)==='o'?'o':stateOf(x)==='m'?'m':''}"></i>${x.ic} ${vn(x)}</button>`).join('');
+ return `<h2>🎛 ${T('แอปควบคุมวาล์วของ CoreDash','CoreDash valve control app')}</h2>
+<p class="lead">${T('นี่คือหน้าตาแอปที่ลูกค้าใช้ — เปิด/ปิดน้ำ ตั้งเวลา ดูปริมาณน้ำ และมีระบบปิดเองเมื่อเกิดเหตุ ใช้ได้ทั้งคอมและมือถือ · ตอนนี้เป็น','This is the app your customers would use: open/close water, schedules, usage and automatic shut-off on faults, on PC and phone · right now it is a')} <b>${T('โหมดสาธิต (ยังไม่ต่อวาล์วจริง)','demo (not connected to a real valve)')}</b></p>
+<div class="vtop">${sel}<span style="flex:1"></span><button class="btn sm" id="bPhone">${phone?'🖥 '+T('มุมมองคอม','Desktop view'):'📱 '+T('มุมมองมือถือ','Phone view')}</button><button class="btn sm" id="bNet">${net?'🌐 '+T('จำลองเน็ตหลุด','Simulate internet loss'):'✅ '+T('ต่อเน็ตกลับ','Reconnect internet')}</button></div>
+<div class="vapp ${phone?'ph':''}"><div class="vgrid"><div>
+ <div class="vcard vhero"><h3 style="text-align:left">${v.ic} ${vn(v)}</h3><div id="vsvg">${valveSVG(v)}</div>
+  <div class="vst ${st}" id="vstat"></div>
+  <button class="vbig ${v.tgt?'close':'open'}" id="bTog" ${busy?'disabled':''}>${v.tgt?'⏻ '+T('ปิดน้ำ','Close water'):'⏻ '+T('เปิดน้ำ','Open water')}</button>
+  ${v.tgt?'':`<div class="vtm"><span style="align-self:center;color:var(--mut)">${T('หรือเปิดแล้วปิดเองใน','Or open and auto-close in')}</span>${[5,15,30,60].map(m=>`<button data-tm="${m}">${m} ${T('นาที','min')}</button>`).join('')}</div>`}
+  <div class="vpipe" id="vpipe"></div>
+  <div class="vk"><div><b id="kFlow">–</b><small>${T('ลิตร/นาที','L/min')}</small></div><div><b id="kToday">–</b><small>${T('ใช้น้ำวันนี้ (ลิตร)','Today (litres)')}</small></div><div><b id="kOpen">–</b><small>${T('เปิดนานวันนี้','Open today')}</small></div><div><b>${v.pres.toFixed(1)}</b><small>${T('แรงดัน (บาร์)','Pressure (bar)')}</small></div></div>
+  <p style="font-size:.8rem;color:var(--mut);margin:.5rem 0 0">📶 ${T('สัญญาณ Zigbee','Zigbee link')} ${v.lqi}/255 · ${net?'🟢 '+T('ออนไลน์','online'):'🔴 '+T('เน็ตหลุด (เกตเวย์ยังทำงาน)','internet down (gateway still working)')}</p></div>
+ <div class="vcard"><h3>📊 ${T('การใช้น้ำรายชั่วโมง (ลิตร)','Hourly water use (litres)')}</h3><div id="vch">${chartSVG(v)}</div><p style="font-size:.82rem;color:var(--mut);margin:.3rem 0 0">${T('ข้อมูลนี้ถูกเก็บในระบบของเราเอง นำไปทำรายงาน เทียบรอบเดือน หรือแจ้งเตือนเมื่อใช้น้ำผิดปกติได้','This data is stored in our own system for reports, month-to-month comparison, or alerts on unusual use.')}</p></div>
+</div><div>
+ <div class="vcard"><h3>⏰ ${T('ตั้งเวลาเปิด-ปิดอัตโนมัติ','Automatic schedules')}</h3><div id="vsch">${schHTML(v)}</div>
+  <div class="vf"><label>${T('เวลาเริ่ม','Start')}<input type="time" id="sT" value="07:00"></label><label>${T('เปิดนาน (นาที)','Duration (min)')}<input type="number" id="sM" value="15" min="1" max="600" style="width:6rem"></label></div>
+  <div class="vd" id="sD">${DAYN.map((d,i)=>`<button class="on" data-d="${i}">${d[L()]}</button>`).join('')}</div>
+  <button class="btn sm" id="bAddS">＋ ${T('เพิ่มตารางเวลา','Add schedule')}</button> <button class="btn sm" id="bTestS" title="demo">▶ ${T('ทดสอบตารางทันที','Test now')}</button></div>
+ <div class="vcard"><h3>🛡 ${T('กฎความปลอดภัย (ทำงานที่เกตเวย์ แม้เน็ตหลุด)','Safety rules (run on the gateway, even offline)')}</h3>
+  <div class="vrule"><div><b>💧 ${T('ปิดน้ำเองเมื่อเซนเซอร์เจอน้ำรั่ว','Auto-close when the leak sensor trips')}</b><small>${T('ปิดทุกวาล์วภายใน ~1 วินาที','Closes every valve in ~1 second')}</small></div><label class="sw"><input type="checkbox" id="rLeak" ${leakAuto?'checked':''}><span></span></label></div>
+  <div class="vrule"><div><b>⏱ ${T('ปิดเองถ้าเปิดนานเกิน '+v.maxMin+' นาที','Auto-close if open longer than '+v.maxMin+' min')}</b><small>${T('กันลืมปิด (ยกเว้นน้ำเมนที่ต้องเปิดตลอด)','Prevents forgetting (except the always-on main)')}</small></div><label class="sw"><input type="checkbox" id="rMax" ${maxAuto?'checked':''}><span></span></label></div>
+  <button class="btn sm" id="bLeak" style="margin-top:.6rem">💧 ${T('จำลองน้ำรั่ว','Simulate a leak')}</button></div>
+ <div class="vcard"><h3>📜 ${T('ประวัติการสั่งงาน (ใครสั่ง เมื่อไหร่)','Command history (who, when)')}</h3><div class="vlog" id="vlog"></div></div>
+ <div class="vcard"><h3>🔗 ${T('การเชื่อมต่อ','Connection')}</h3>
+  <div class="vf"><label>${T('โหมด','Mode')}<select id="mMode"><option value="demo" ${mode==='demo'?'selected':''}>${T('สาธิต (จำลอง)','Demo (simulated)')}</option><option value="live" ${mode==='live'?'selected':''}>${T('ใช้งานจริง (เรียก API ของเรา)','Live (call our API)')}</option></select></label>
+  <label>API URL<input id="mApi" value="${esc(apiBase)}" placeholder="https://xxxx.execute-api…/prod" style="width:15rem"></label><label>Token<input id="mTok" type="password" placeholder="Cognito ID token" style="width:10rem"></label></div>
+  <p style="font-size:.82rem;color:var(--mut);margin:.5rem 0 0">${T('โหมดจริงจะส่ง POST /valves/{id}/command ไปที่ API ที่คุณสร้างตามแท็บ "โค้ดตัวอย่าง" (ไม่เก็บ Token ลงเครื่อง) — ถ้ายังไม่ได้สร้าง API ให้ใช้โหมดสาธิตครับ','Live mode sends POST /valves/{id}/command to the API you build from the "Sample code" tab (the token is never stored) — use demo mode until the API exists.')}</p></div>
+</div></div></div>`;}
+function schHTML(v){return v.sch.length?v.sch.map((s,i)=>`<div class="vsch"><label class="sw"><input type="checkbox" data-sion="${i}" ${s.on?'checked':''}><span></span></label><b>${s.t}</b><span>${T('เปิดนาน','for')} ${s.m} ${T('นาที','min')}</span><span class="dd">${s.d.every(x=>x)?T('ทุกวัน','Every day'):DAYN.filter((d,k)=>s.d[k]).map(d=>d[L()]).join(' ')}</span><button class="x" data-sdel="${i}" aria-label="delete">✕</button></div>`).join(''):`<p style="color:var(--mut)">${T('ยังไม่มีตารางเวลา','No schedules yet')}</p>`;}
+function live(){const v=V.find(x=>x.id===cur),st=stateOf(v),e=$('vstat');if(!e)return;
+ e.className='vst '+st;e.textContent=st==='o'?'● '+T('เปิดอยู่','OPEN')+(v.until?' · '+T('ปิดเองในอีก ','closes in ')+fmtT((v.until-Date.now())/1000):''):st==='m'?'◐ '+T('กำลังหมุน…','Moving…'):'○ '+T('ปิดอยู่','CLOSED');
+ $('kFlow').textContent=v.flow.toFixed(1);$('kToday').textContent=Math.round(v.today).toLocaleString();$('kOpen').textContent=fmtT(v.openS);
+ $('vsvg').innerHTML=valveSVG(v);const g=$('vlog');if(g)g.innerHTML=LOG.filter(l=>l.v===cur||l.k==='b').slice(0,14).map(l=>`<div class="${l.k}"><small>${l.t.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</small> <b>${esc(l.w)}</b> ${esc(l.m)}</div>`).join('');
+ document.querySelectorAll('.vsel i').forEach((i,k)=>{const s=stateOf(V[k]);i.className=s==='o'?'o':s==='m'?'m':'';});}
+let lastCh=0;
+
+/* ============ "first day" tab: what to buy, what to type where ============ */
+const G={gw:'gw-001',vn:'valve1',reg:'ap-southeast-1',acc:'123456789012',ep:'xxxxxxxxxxxxxx-ats.iot.ap-southeast-1.amazonaws.com',api:'https://xxxx.execute-api.ap-southeast-1.amazonaws.com/prod',tb:'(ใส่ Base URL จากหน้าโปรเจกต์ Tuya)',td:'(device_id จาก Tuya)',dp:'switch_1'};
+function genOut(){const o={};
+ o.bridge=`connection awsiot
+address ${G.ep}:8883
+bridge_protocol_version mqttv311
+clientid ${G.gw}
+cleansession true
+start_type automatic
+bridge_cafile /mosquitto/certs/AmazonRootCA1.pem
+bridge_certfile /mosquitto/certs/device.pem.crt
+bridge_keyfile /mosquitto/certs/private.pem.key
+topic # out 1 zigbee2mqtt/ coredash/${G.gw}/state/
+topic # in 1 zigbee2mqtt/ coredash/${G.gw}/cmd/`;
+ o.policy=`{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect": "Allow", "Action": "iot:Connect",   "Resource": "arn:aws:iot:${G.reg}:${G.acc}:client/${G.gw}" },
+    { "Effect": "Allow", "Action": "iot:Publish",   "Resource": "arn:aws:iot:${G.reg}:${G.acc}:topic/coredash/${G.gw}/state/*" },
+    { "Effect": "Allow", "Action": "iot:Subscribe", "Resource": "arn:aws:iot:${G.reg}:${G.acc}:topicfilter/coredash/${G.gw}/cmd/*" },
+    { "Effect": "Allow", "Action": "iot:Receive",   "Resource": "arn:aws:iot:${G.reg}:${G.acc}:topic/coredash/${G.gw}/cmd/*" }
+  ]
+}`;
+ o.env=`# Lambda environment variables (ทาง A)
+IOT_ENDPOINT=${G.ep}
+DEFAULT_GW=${G.gw}
+# Lambda environment variables (ทาง B — Tuya) เก็บ SECRET ใน Secrets Manager
+TUYA_BASE_URL=${G.tb}
+TUYA_ACCESS_ID=(Access ID ของโปรเจกต์)
+TUYA_ACCESS_SECRET=(Access Secret — ห้ามใส่ในโค้ดหน้าเว็บ)
+TUYA_DEVICE_ID=${G.td}
+TUYA_DP_CODE=${G.dp}`;
+ o.test=`# 1) ทดสอบในเกตเวย์ (ก่อนต่อ AWS)
+mosquitto_pub -h localhost -t 'zigbee2mqtt/${G.vn}/set' -m '{"state":"ON"}'
+mosquitto_pub -h localhost -t 'zigbee2mqtt/${G.vn}/set' -m '{"state":"OFF"}'
+mosquitto_pub -h localhost -t 'zigbee2mqtt/${G.vn}/get' -m '{"state":""}'
+mosquitto_sub -h localhost -t 'zigbee2mqtt/${G.vn}' -v
+
+# 2) ทดสอบผ่าน AWS: เปิด AWS Console > IoT Core > MQTT test client
+#    Subscribe : coredash/${G.gw}/state/#
+#    Publish   : coredash/${G.gw}/cmd/${G.vn}/set   {"state":"ON"}
+
+# 3) ทดสอบ API ของเรา
+curl -X POST '${G.api}/valves/${G.gw}.${G.vn}/command' \\
+  -H 'Content-Type: application/json' -H 'Authorization: <Cognito ID token>' \\
+  -d '{"action":"open","minutes":5}'`;
+ return o;}
+function genPaint(){const o=genOut();[['bridge','sh'],['policy','js'],['env','sh'],['test','sh']].forEach(([k])=>{CB['g_'+k]=o[k];const e=$('gp_'+k);if(e)e.textContent=o[k];});}
+function gblock(k,file,kind){const o=genOut();CB['g_'+k]=o[k];return `<div class="code"><div class="ch"><b>${esc(file)}</b><button data-copy="g_${k}">${T('คัดลอก','Copy')}</button></div><pre id="gp_${k}">${esc(o[k])}</pre></div>`;}
+function pSTART(){const gi=(id,lab,val,w)=>`<label>${lab}<input data-g="${id}" value="${esc(val)}" style="width:${w||14}rem"></label>`;
+ return `<h2>🚀 ${T('ซื้อวาล์วมาแล้วทำอะไรต่อ — ต่อ CoreDash ได้เลยไหม','You bought the valve — can it connect to CoreDash right away?')}</h2>
+<div class="warnb" style="font-size:1.05rem"><b>${T('คำตอบสั้น:','Short answer:')}</b> ${T('ยังไม่ได้ทันทีครับ วาล์วตัวนี้พูดภาษา Tuya (Zigbee หรือ Wi-Fi) ไม่ได้ส่งข้อมูลเข้า CoreDash/AWS เอง ต้องมี "ตัวกลาง" 1 ตัวระหว่างวาล์วกับระบบเรา แต่ตัวกลางนี้เราทำเองได้ทั้งหมด และไม่ต้องเปิดแอป Tuya ตอนใช้งานจริง','Not out of the box. The valve speaks Tuya (Zigbee or Wi-Fi) and does not send data to CoreDash/AWS by itself. You need one "bridge" between the valve and our system, but we can build that bridge ourselves, and the Tuya app is not needed in daily use.')}</div>
+<h3>🛒 ${T('1) ควรสั่งอะไรมาเริ่มพัฒนา','1) What to order to start developing')}</h3>
+<div class="opt"><div class="rec"><span class="tg">${T('แนะนำสำหรับทำผลิตภัณฑ์','FOR A PRODUCT')}</span><h3>${T('ชุด Zigbee','Zigbee kit')}</h3>${ul([T('วาล์วรุ่น <b>ZIGBEE</b> 1 ตัว (ซื้อตัวเดียวมาลองก่อน)','1× valve, <b>ZIGBEE</b> model (buy just one to test)'),T('USB Zigbee dongle ที่ Zigbee2MQTT รองรับ (เช่นชิป EFR32 หรือ CC2652 — ตรวจรายการ "Supported Adapters" ก่อนซื้อ)','USB Zigbee dongle supported by Zigbee2MQTT (e.g. EFR32 or CC2652 chip; check its "Supported Adapters" list first)'),T('Raspberry Pi 4/5 (หรือมินิพีซี) + SD card/SSD + อะแดปเตอร์','Raspberry Pi 4/5 (or mini PC) + SD card/SSD + power supply'),T('สาย USB ต่อยาว ~1 เมตร, เซนเซอร์น้ำรั่ว Zigbee 1 ตัว','~1 m USB extension, one Zigbee leak sensor')])}</div>
+<div><span class="tg" style="background:#2a7de1">${T('เร็วสุดสำหรับลองก่อน','FASTEST TRIAL')}</span><h3>${T('ชุด Wi-Fi','Wi-Fi kit')}</h3>${ul([T('วาล์วรุ่น <b>WIFI</b> 1 ตัว — ไม่ต้องมีเกตเวย์','1× valve, <b>WIFI</b> model — no gateway'),T('ใช้ทางที่ 2 (Tuya Cloud API) สั่งผ่านระบบเรา','Use option B (Tuya Cloud API) driven by our system'),T('เหมาะลองเขียนโปรแกรมก่อนตัดสินใจทำชุด Zigbee','Good for coding against it before committing to the Zigbee kit')])}</div></div>
+<div class="note" style="margin-top:.8rem"><b>${T('ตรวจรุ่นให้ชัวร์ก่อนสั่งเยอะ:','Verify the model before ordering many:')}</b> ${T('ในรายการอุปกรณ์ที่ Zigbee2MQTT รองรับ มีวาล์วน้ำ/แก๊ส Tuya แบบ Zigbee ที่สั่งด้วย {"state":"ON"} / {"state":"OFF"} ได้ เช่นรุ่น TS0111_valve และ ZN231392','The Zigbee2MQTT supported list includes Tuya Zigbee water/gas valves controlled with {"state":"ON"} / {"state":"OFF"}, such as TS0111_valve and ZN231392')} <cite>[<a href="https://www.zigbee2mqtt.io/devices/ZN231392.html" target="_blank" rel="noopener">Zigbee2MQTT</a>]</cite> ${T('แต่ผมยืนยันไม่ได้ว่าตัวที่คุณซื้อคือรุ่นนั้น — หลังจับคู่ ให้ดูช่อง "Model" ในหน้าอุปกรณ์ของ Zigbee2MQTT ถ้าขึ้นว่าไม่รองรับ ให้ใช้ทางที่ 2 แทน','but I cannot confirm that your unit is one of them. After pairing, read the "Model" field on its Zigbee2MQTT device page; if it says unsupported, fall back to option B.')}</div>
+<h3 style="margin-top:1.4rem">🧩 ${T('2) ต้องป้อนค่าอะไร ที่ไหน (ทีละจุด)','2) What to type, and where')}</h3>
+<div class="tw"><table><tr><th>${T('ที่ไหน','Where')}</th><th>${T('ช่อง / ค่า','Field / value')}</th><th>${T('ได้ค่านี้มาจากไหน','Where the value comes from')}</th></tr>
+<tr><td>Zigbee2MQTT<br><code class="i">configuration.yaml</code></td><td><code class="i">serial.port</code></td><td>${T('พอร์ตของ dongle เช่น /dev/ttyUSB0 (ดูด้วยคำสั่ง ls /dev/serial/by-id)','the dongle port, e.g. /dev/ttyUSB0 (list with ls /dev/serial/by-id)')}</td></tr>
+<tr><td>Zigbee2MQTT</td><td><code class="i">friendly_name</code></td><td>${T('ตั้งเอง เช่น valve1 — ชื่อนี้คือส่วนหนึ่งของ MQTT topic','you choose, e.g. valve1; it becomes part of the MQTT topic')}</td></tr>
+<tr><td>AWS IoT Core</td><td>Thing name = <code class="i">gw-001</code></td><td>${T('ตั้งเอง 1 ชื่อต่อเกตเวย์ (ใช้เป็น clientid และใน topic ด้วย)','you choose, one per gateway (used as clientid and in topics)')}</td></tr>
+<tr><td>AWS IoT Core</td><td>${T('Device data endpoint','Device data endpoint')}</td><td>AWS Console → IoT Core → Settings</td></tr>
+<tr><td>AWS IoT Core</td><td>${T('ใบรับรอง 3 ไฟล์ + Root CA','3 certificate files + Root CA')}</td><td>${T('ตอนสร้าง Thing กดดาวน์โหลด (ดาวน์โหลดได้ครั้งเดียว เก็บให้ดี) แล้ววางที่ mosquitto/certs','download when you create the Thing (only once, keep them safe) and place them in mosquitto/certs')}</td></tr>
+<tr><td>mosquitto.conf</td><td><code class="i">address</code>, <code class="i">clientid</code>, <code class="i">topic</code></td><td>${T('ใช้ตัวสร้างค่าด้านล่าง','use the generator below')}</td></tr>
+<tr><td>Lambda</td><td><code class="i">IOT_ENDPOINT</code></td><td>${T('ค่า Device data endpoint ข้างบน','the Device data endpoint above')}</td></tr>
+<tr><td>API Gateway</td><td>${T('เส้นทาง','Route')} <code class="i">POST /valves/{gw}.{valve}/command</code></td><td>${T('ตั้งเอง ผูกกับ Lambda และ Cognito authorizer','you define it; attach the Lambda and a Cognito authorizer')}</td></tr>
+<tr><td>CoreDash ${T('หน้าเว็บ','web app')}</td><td>API URL, Token</td><td>${T('API URL = Invoke URL ของ stage · Token = Cognito ID token หลังล็อกอิน','API URL = the stage Invoke URL · Token = Cognito ID token after login')}</td></tr>
+<tr><td>Tuya IoT Platform<br>(${T('ทาง B','option B')})</td><td>Data Center, Access ID, Access Secret</td><td>${T('Cloud → Development → เลือกโปรเจกต์ → Overview (Data Center ต้องตรงกับภูมิภาคของบัญชีแอป)','Cloud → Development → your project → Overview (the Data Center must match the app account\'s region)')}</td></tr>
+<tr><td>Tuya IoT Platform</td><td><code class="i">device_id</code></td><td>${T('หน้า Devices ของโปรเจกต์ หลังกด Link App Account และสแกน QR ด้วย Smart Life','project Devices page after Link App Account and scanning the QR with Smart Life')}</td></tr>
+<tr><td>Tuya IoT Platform</td><td><code class="i">code</code> ${T('ของคำสั่ง','of the command')}</td><td>${T('Device Debugging → ดู Standard Instruction Set (มักเป็น switch_1 สำหรับวาล์ว)','Device Debugging → Standard Instruction Set (often switch_1 for valves)')}</td></tr></table></div>
+<h3 style="margin-top:1.4rem">🧮 ${T('3) ตัวสร้างค่า — กรอกของคุณ ได้ไฟล์พร้อมวาง','3) Config generator — type your values, get paste-ready files')}</h3>
+<div class="vf" id="gform">${gi('gw',T('ชื่อเกตเวย์ (Thing)','Gateway (Thing) name'),G.gw,9)}${gi('vn',T('ชื่อวาล์ว (friendly_name)','Valve friendly_name'),G.vn,9)}${gi('reg',T('AWS Region','AWS Region'),G.reg,10)}${gi('acc',T('AWS Account ID','AWS Account ID'),G.acc,10)}${gi('ep','IoT endpoint',G.ep,24)}${gi('api','API URL',G.api,24)}${gi('tb','Tuya Base URL',G.tb,16)}${gi('td','Tuya device_id',G.td,14)}${gi('dp','Tuya DP code',G.dp,8)}</div>
+<h4>${T('บริดจ์ขึ้น AWS (mosquitto.conf ส่วนท้าย)','AWS bridge (end of mosquitto.conf)')}</h4>${gblock('bridge','mosquitto.conf','sh')}
+<h4>${T('นโยบาย AWS IoT (วางตอนสร้าง Policy)','AWS IoT policy (paste when creating the Policy)')}</h4>${gblock('policy','iot-policy.json','js')}
+<h4>${T('ตัวแปร Lambda','Lambda variables')}</h4>${gblock('env','lambda.env','sh')}
+<h4>${T('คำสั่งทดสอบ — ดูผลทีละขั้น','Test commands — check each step')}</h4>${gblock('test','test.sh','sh')}
+<h3 style="margin-top:1.4rem">📡 ${T('4) สัญญาของข้อมูล — สิ่งที่คุณเขียนโปรแกรมรับ-ส่ง','4) Data contract — what your own code reads and writes')}</h3>
+<div class="tw"><table><tr><th>${T('ทิศ','Direction')}</th><th>MQTT topic</th><th>${T('ข้อมูล','Payload')}</th></tr>
+<tr><td>↑ ${T('สถานะ','state')}</td><td><code class="i">coredash/&lt;gw&gt;/state/&lt;valve&gt;</code></td><td><code class="i">{"state":"ON","linkquality":120}</code> ${T('(ฟิลด์จริงขึ้นกับรุ่น ดูหน้า Exposes)','(actual fields depend on the model; see Exposes)')}</td></tr>
+<tr><td>↓ ${T('สั่ง','command')}</td><td><code class="i">coredash/&lt;gw&gt;/cmd/&lt;valve&gt;/set</code></td><td><code class="i">{"state":"ON"}</code> / <code class="i">{"state":"OFF"}</code></td></tr>
+<tr><td>↓ ${T('สั่งแบบตั้งเวลา','timed')}</td><td><code class="i">coredash/&lt;gw&gt;/cmd/&lt;valve&gt;/timed</code></td><td><code class="i">{"minutes":15}</code> ${T('(เกตเวย์เปิดแล้วปิดเอง)','(the gateway opens, then auto-closes)')}</td></tr>
+<tr><td>↓ ${T('ขออ่านค่า','read request')}</td><td><code class="i">coredash/&lt;gw&gt;/cmd/&lt;valve&gt;/get</code></td><td><code class="i">{"state":""}</code></td></tr></table></div>
+<div class="tw" style="margin-top:.6rem"><table><tr><th>REST API</th><th>${T('ทำอะไร','Does what')}</th></tr>
+<tr><td><code class="i">GET /valves</code></td><td>${T('รายการวาล์วและสถานะล่าสุด','valve list and latest state')}</td></tr>
+<tr><td><code class="i">POST /valves/{gw}.{valve}/command</code></td><td>${T('body: {action:"open"|"close", minutes?}','body: {action:"open"|"close", minutes?}')}</td></tr>
+<tr><td><code class="i">GET /valves/{gw}.{valve}/history?from=&amp;to=</code></td><td>${T('ประวัติคำสั่งและสถานะ','command and state history')}</td></tr>
+<tr><td><code class="i">GET /valves/{gw}.{valve}/usage?from=&amp;to=</code></td><td>${T('ปริมาณน้ำรายชั่วโมง (ถ้ามีเซนเซอร์วัดน้ำ)','hourly litres (needs a flow sensor)')}</td></tr></table></div>
+<div class="note" style="margin-top:.8rem">💡 ${T('วาล์วตัวหมุนแบบนี้ปกติรายงานแค่ "เปิด/ปิด" ไม่รู้ปริมาณน้ำ ถ้าต้องการกราฟลิตร ต้องเพิ่มโฟลว์มิเตอร์ (เช่น ใช้บอร์ด NODE-1 + เซนเซอร์ไหล) ในหน้าตัวอย่างค่าลิตรเป็นการจำลอง','A turner like this normally reports only open/closed, not litres. For litre charts add a flow meter (e.g. NODE-1 board + flow sensor); the litre values in the demo are simulated.')}</div>
+<h3 style="margin-top:1.4rem">✅ ${T('5) แต่ละขั้นควรเห็นอะไร (ไม่เห็น = หยุดแก้ก่อน)','5) What you should see at each step (if not, stop and fix)')}</h3>
+${li([T('Zigbee2MQTT: เห็นวาล์วในรายการอุปกรณ์ ช่อง Model ไม่ขึ้นว่า unsupported','Zigbee2MQTT lists the valve and its Model is not "unsupported"'),T('คำสั่ง mosquitto_pub ...ON ทำให้ตัวหมุนหมุนและไฟสถานะเปลี่ยน','mosquitto_pub …ON makes the turner rotate and its LED change'),T('MQTT test client ใน AWS เห็นข้อความสถานะใน coredash/gw-001/state/#','the AWS MQTT test client shows state messages on coredash/gw-001/state/#'),T('ส่ง {"state":"ON"} จาก AWS ลงมา วาล์วหมุนจริง','publishing {"state":"ON"} from AWS rotates the real valve'),T('curl เรียก API แล้วได้ {"ok":true} และวาล์วหมุน','curl to the API returns {"ok":true} and the valve rotates'),T('หน้าเว็บ CoreDash ในโหมดใช้งานจริงสั่งได้ และมีประวัติลง DynamoDB','CoreDash in Live mode controls it and the history lands in DynamoDB'),T('ดึงสายเน็ตออก แล้วกฎน้ำรั่ว/ตัวตั้งเวลาที่เกตเวย์ยังทำงาน','with the network unplugged, the gateway\'s leak rule and timers still work')])}`;}
+
+/* ============ 3D scenes (house / factory / farm / close-up) ============ */
+const SCN3=[['house','🏡',['บ้าน + สวน','House + garden']],['plant','🏭',['โรงงาน','Factory']],['farm','🌱',['ฟาร์ม / แปลงผัก','Farm / vegetable plot']],['zoom','🔍',['ซูมดูตัวหมุนวาล์ว','Valve turner close-up']]];
+const NAMES3={house:[['เมนเข้าบ้าน','Main to house'],['รดน้ำสวน','Garden'],['เติมถังเก็บน้ำ','Storage tank']],plant:[['เมนเข้าโรงงาน','Plant main'],['ล้างลาน / พ่นหมอก','Yard wash / mist'],['เติมถังน้ำสำรองใช้งาน','Reserve process tank']],farm:[['เมนฟาร์ม','Farm main'],['แปลงผัก (น้ำหยด)','Vegetable plot (drip)'],['เติมถังพักน้ำ','Holding tank']]};
+const NOTES3={
+ house:[['วาล์ว 1 · ท่อเมนเข้าบ้าน','Valve 1 · main into the house','ติดหลังมิเตอร์น้ำ บนท่อที่มีวาล์วบอลอยู่แล้ว ให้ก้านวาล์วหมุนได้ 90° โดยไม่ชนผนัง และต้องเอื้อมถึงหมุนด้วยมือได้ ใช้ปิดน้ำตอนไม่อยู่บ้านหรือเมื่อน้ำรั่ว','Fit it after the water meter on a pipe that already has a ball valve; the stem must turn 90° without hitting a wall and stay reachable by hand. Use it to shut water when away or on a leak.'],
+  ['วาล์ว 2 · ท่อแยกไปสวน','Valve 2 · garden branch','ติดก่อนเข้าชุดสปริงเกลอร์ แนะนำใส่ตัวกรองหน้าวาล์วกันตะกอนทำให้ปิดไม่สนิท ตั้งเวลารดน้ำเช้า-เย็นในแอป','Fit before the sprinkler manifold; add a strainer upstream so debris does not stop it sealing. Set morning/evening schedules in the app.'],
+  ['วาล์ว 3 · เติมถังเก็บน้ำ','Valve 3 · storage-tank refill','ใส่ลูกลอยกลไกกันล้นอีกชั้นเสมอ เพราะถ้าระบบสั่งพลาด ลูกลอยต้องกันน้ำล้นได้เอง','Always add a mechanical float valve as a second layer so an erroneous command cannot overflow the tank.'],
+  ['เกตเวย์ + เซนเซอร์น้ำรั่ว','Gateway + leak sensor','เกตเวย์ติดในที่ร่มใกล้ปลั๊กไฟ ห่างวาล์วไม่เกินประมาณ 10 เมตรในอาคาร ถ้าไกลกว่านั้นเพิ่ม Zigbee router (ปลั๊กอัจฉริยะ Zigbee) คั่นกลาง เซนเซอร์น้ำรั่ววางใต้ซิงก์/ข้างเครื่องซักผ้า','Mount the gateway indoors near a socket, within roughly 10 m of the valves indoors; beyond that add a Zigbee router (a Zigbee smart plug). Put leak sensors under the sink / beside the washing machine.']],
+ plant:[['วาล์ว 1 · เมนเข้าโรงงาน','Valve 1 · plant main','อย่าเป็นวาล์วเดียวที่ตัดน้ำให้ไลน์ผลิต ต้องมีวาล์วมือคู่ขนาน (bypass) และแจ้งเตือนก่อนปิดเสมอ ตั้งเป็นวาล์ว "สำคัญ" ให้ยืนยัน 2 ขั้น','It must not be the only way to cut water to production: keep a parallel manual bypass, warn before closing, and mark it "critical" so it needs double confirmation.'],
+  ['วาล์ว 2 · ล้างลาน / พ่นหมอกลดฝุ่น','Valve 2 · yard wash / dust mist','ตั้งเวลาตามกะ และใช้กฎ "เปิดนานเกิน X นาทีให้ปิดเอง" เพื่อกันลืมปิดน้ำทิ้ง','Schedule by shift and use the "close after X minutes" rule so water is never left running.'],
+  ['วาล์ว 3 · ถังน้ำสำรองใช้งาน','Valve 3 · reserve process tank','ห้ามใช้เป็นระบบดับเพลิงหรือถังน้ำดับเพลิง ใส่ลูกลอยกันล้นและเซนเซอร์ระดับน้ำแยกอีกชุด','Never use this for fire-fighting water. Add a float valve and a separate level sensor.'],
+  ['เกตเวย์ในโรงงาน','Gateway in the plant','เหล็กและมอเตอร์ใหญ่ทำให้สัญญาณ Zigbee อ่อน ติดเกตเวย์สูง ห่างอินเวอร์เตอร์ และเพิ่ม router ถ้าต้องผ่านผนังเหล็ก','Steel and large drives weaken Zigbee: mount the gateway high, away from inverters, and add routers where it must pass steel walls.']],
+ farm:[['วาล์ว 1 · เมนฟาร์ม','Valve 1 · farm main','ติดหลังปั๊มบ่อ/แท็งก์ และใช้ไฟของวาล์วจากแผงโซลาร์เล็ก+แบตถ้าไม่มีไฟฟ้า','Fit after the pump/tank, powered from a small solar panel + battery if there is no mains.'],
+  ['วาล์ว 2 · แปลงผัก (น้ำหยด)','Valve 2 · vegetable plot (drip)','ใส่ตัวกรองและตัวลดแรงดันหน้าวาล์ว เพราะน้ำหยดใช้แรงดันต่ำ ตั้งตารางรดน้ำเช้าก่อนแดดจัด','Add a filter and pressure reducer before the valve (drip lines need low pressure). Water early before the sun is strong.'],
+  ['วาล์ว 3 · เติมถังพักน้ำ','Valve 3 · holding tank','ใส่ลูกลอยกันล้น และเซนเซอร์ระดับน้ำเพื่อให้ระบบเติมอัตโนมัติ','Add a float valve and a level sensor so refill can be automatic.'],
+  ['เกตเวย์กลางแจ้ง','Outdoor gateway','ใส่กล่อง IP65 ที่มีที่กันแดดฝน ระยะ Zigbee กลางแจ้งโดยทั่วไปไกลกว่าในอาคาร แต่ขึ้นกับสภาพจริง ต้องทดสอบหน้างาน ถ้าไม่มีเน็ตให้ใช้ 4G router','Use an IP65 enclosure with a rain/sun shield. Outdoor Zigbee range is usually longer than indoors but depends on the site, so test on site. Use a 4G router if there is no internet.']]};
+let scn3=LS.g('cdw.vlv.scn','house');if(!SCN3.some(s=>s[0]===scn3))scn3='house';
+let CV3=null,cx3=null,Q3=[],T3=0,ROT=0,ROTC=[0,0],U3=34,OX3=360,OY3=150,VPOS={},PULSE=null,wet=0,TK=[.35,.25],drag3=null,smoke=0;
+const CL3=[895,80],PH3=[895,560];
+function shd(h,f){const n=parseInt(h.slice(1),16);const c=v=>Math.max(0,Math.min(255,v*f))|0;return `rgb(${c((n>>16)&255)},${c((n>>8)&255)},${c(n&255)})`;}
+function P3(x,y,z){const dx=x-ROTC[0],dy=y-ROTC[1],c=Math.cos(ROT),s=Math.sin(ROT),rx=dx*c-dy*s+ROTC[0],ry=dx*s+dy*c+ROTC[1];return[OX3+(rx-ry)*U3*.87,OY3+(rx+ry)*U3*.5-(z||0)*U3];}
+function poly3(pr,fill,st){cx3.beginPath();pr.forEach((p,i)=>i?cx3.lineTo(p[0],p[1]):cx3.moveTo(p[0],p[1]));cx3.closePath();cx3.fillStyle=fill;cx3.fill();if(st){cx3.strokeStyle=st;cx3.lineWidth=1;cx3.stroke();}}
+const sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],crs3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function face3(v3,idx,n,col,f){const pts=idx.map(i=>v3[i]);const c3=crs3(sub3(pts[1],pts[0]),sub3(pts[2],pts[1]));if(dot3(c3,n)<0)idx=idx.slice().reverse();const pr=idx.map(i=>P3(v3[i][0],v3[i][1],v3[i][2]));const c=(pr[1][0]-pr[0][0])*(pr[2][1]-pr[1][1])-(pr[1][1]-pr[0][1])*(pr[2][0]-pr[1][0]);if(c>0)poly3(pr,shd(col,f));}
+function box3(x,y,z,w,d,h,col){const v=[[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z],[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]];
+ face3(v,[4,5,6,7],[0,0,1],col,1.12);face3(v,[1,2,6,5],[1,0,0],col,.9);face3(v,[2,3,7,6],[0,1,0],col,.78);face3(v,[3,0,4,7],[-1,0,0],col,.7);face3(v,[0,1,5,4],[0,-1,0],col,.62);}
+function cyl3(x,y,z,r,h,col,N){N=N||18;const top=[];for(let i=0;i<N;i++){const a0=i/N*6.2832,a1=(i+1)/N*6.2832,m=(a0+a1)/2;const v=[[x+Math.cos(a0)*r,y+Math.sin(a0)*r,z],[x+Math.cos(a1)*r,y+Math.sin(a1)*r,z],[x+Math.cos(a1)*r,y+Math.sin(a1)*r,z+h],[x+Math.cos(a0)*r,y+Math.sin(a0)*r,z+h]];face3(v,[0,1,2,3],[Math.cos(m),Math.sin(m),0],col,.62+.5*Math.max(0,Math.cos(m-.785))+.1);top.push(P3(x+Math.cos(a0)*r,y+Math.sin(a0)*r,z+h));}poly3(top,shd(col,1.15));}
+function pyr3(x,y,z,w,d,h,col){const v=[[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z],[x+w/2,y+d/2,z+h]];face3(v,[0,1,4],[0,-1,.5],col,.7);face3(v,[1,2,4],[1,0,.5],col,.95);face3(v,[2,3,4],[0,1,.5],col,.8);face3(v,[3,0,4],[-1,0,.5],col,.62);}
+function ball3(x,y,z,r,col){const p=P3(x,y,z),rr=r*U3,g=cx3.createRadialGradient(p[0]-rr*.3,p[1]-rr*.35,rr*.1,p[0],p[1],rr);g.addColorStop(0,shd(col,1.3));g.addColorStop(1,shd(col,.72));cx3.beginPath();cx3.arc(p[0],p[1],rr,0,7);cx3.fillStyle=g;cx3.fill();}
+function qX(x,y0,y1,z0,z1,col){poly3([P3(x,y0,z0),P3(x,y1,z0),P3(x,y1,z1),P3(x,y0,z1)],col);}
+function qY(y,x0,x1,z0,z1,col){poly3([P3(x0,y,z0),P3(x1,y,z0),P3(x1,y,z1),P3(x0,y,z1)],col);}
+function path3(pts,z){cx3.beginPath();pts.forEach((p,i)=>{const q=P3(p[0],p[1],z);i?cx3.lineTo(q[0],q[1]):cx3.moveTo(q[0],q[1]);});}
+function pipe3(pts,z,flow,pressured){cx3.lineJoin='round';cx3.lineCap='round';cx3.setLineDash([]);path3(pts,z);cx3.strokeStyle='#5d6877';cx3.lineWidth=11;cx3.stroke();path3(pts,z);cx3.strokeStyle='#aab4c3';cx3.lineWidth=7;cx3.stroke();
+ if(flow>.02||pressured){path3(pts,z);cx3.strokeStyle=flow>.02?'#4aa8f0':'#8fb8dc';cx3.lineWidth=4;if(flow>.02){cx3.setLineDash([9,13]);cx3.lineDashOffset=-T3*45*Math.min(1,flow);}cx3.stroke();cx3.setLineDash([]);}}
+function label3(sx,sy,l1,l2,col){cx3.font='700 13px system-ui,sans-serif';const w=Math.max(cx3.measureText(l1).width,cx3.measureText(l2).width)+18,h=38;const x=sx-w/2,y=sy-h;cx3.fillStyle='rgba(255,255,255,.94)';cx3.strokeStyle=col||'#9aa4b5';cx3.lineWidth=2;cx3.beginPath();cx3.roundRect?cx3.roundRect(x,y,w,h,9):cx3.rect(x,y,w,h);cx3.fill();cx3.stroke();cx3.fillStyle='#172033';cx3.textAlign='center';cx3.fillText(l1,sx,y+16);cx3.fillStyle=col||'#555';cx3.fillText(l2,sx,y+32);cx3.textAlign='left';}
+let LB3=[];
+function lab3(sx,sy,lx,ly,l1,l2,col){LB3.push([sx,sy,lx,ly,l1,l2,col]);}
+function drawLB(){cx3.font='700 13px system-ui,sans-serif';LB3.forEach(([sx,sy,lx,ly,l1,l2,col])=>{const w=Math.max(cx3.measureText(l1).width,cx3.measureText(l2).width)+18;cx3.strokeStyle=col;cx3.lineWidth=1.5;cx3.setLineDash([4,4]);cx3.beginPath();cx3.moveTo(sx,sy);cx3.lineTo(lx-w/2,ly-19);cx3.stroke();cx3.setLineDash([]);cx3.beginPath();cx3.arc(sx,sy,3.5,0,7);cx3.fillStyle=col;cx3.fill();label3(lx,ly+19,l1,l2,col);});LB3=[];}
+function valve3(v,x,y,axis,z){z=z||.2;const st=stateOf(v),ang=(1-v.pos)*Math.PI/2;
+ box3(x-.28,y-.28,z-.2,.56,.56,.5,'#8c97a6');cyl3(x,y,z+.3,.07,.25,'#59626f',8);
+ const hx=Math.cos(ang),hy=Math.sin(ang),a=axis==='x'?[hx,hy]:[hy,hx];const s0=P3(x,y,z+.62),s1=P3(x+a[0]*.8,y+a[1]*.8,z+.62),s2=P3(x-a[0]*.8,y-a[1]*.8,z+.62);cx3.lineCap='round';cx3.strokeStyle='#e5232b';cx3.lineWidth=6;cx3.beginPath();cx3.moveTo(s2[0],s2[1]);cx3.lineTo(s1[0],s1[1]);cx3.stroke();
+ box3(x-.2,y-.2,z+.62,.4,.4,.12,'#aeb8c6');cyl3(x,y,z+.72,.36,.62,'#f3f5f8',20);
+ const led=P3(x+.2,y+.2,z+1.3);cx3.beginPath();cx3.arc(led[0],led[1],4,0,7);cx3.fillStyle=st==='o'?'#1fb86a':st==='m'?'#e5a023':'#e5232b';cx3.fill();
+ if(st==='m'){cx3.strokeStyle='rgba(229,160,35,.6)';cx3.lineWidth=2;cx3.beginPath();cx3.arc(led[0],led[1],7+Math.sin(T3*10)*2,0,7);cx3.stroke();}}
+function tank3(x,y,r,h,z0,lvl,legs,lab){if(legs){[[-.6,-.6],[.6,-.6],[.6,.6],[-.6,.6]].forEach(l=>box3(x+l[0]*r*.8-.06,y+l[1]*r*.8-.06,0,.12,.12,z0,'#8a95a5'));}
+ cyl3(x,y,z0,r*.93,Math.max(.02,h*lvl),'#3a9be6',20);cx3.globalAlpha=.28;cyl3(x,y,z0,r,h,'#dfe6ee',20);cx3.globalAlpha=1;
+ const p=P3(x,y,z0+h+.4);label3(p[0],p[1]-6,lab,Math.round(lvl*100)+' %','#2a7de1');}
+function scene3(kind){const names=NAMES3[kind],Vv=V;VPOS={};Q3=[];
+ const gcol=kind==='plant'?'#b9bdc4':kind==='farm'?'#a98b62':'#a9d083';
+ box3(0,0,-.45,15,11,.45,gcol);
+ // ground details
+ const wv=Math.min(1,wet);const pcol=kind==='plant'?`rgb(${150-wv*40|0},${156-wv*38|0},${166-wv*30|0})`:kind==='farm'?`rgb(${150-wv*70|0},${118-wv*40|0},${78-wv*25|0})`:`rgb(${150-wv*60|0},${205-wv*45|0},${118-wv*50|0})`;
+ poly3([P3(5.8,4.8,.02),P3(11,4.8,.02),P3(11,9.9,.02),P3(5.8,9.9,.02)],pcol);
+ cx3.strokeStyle='rgba(0,0,0,.06)';cx3.lineWidth=1;for(let i=0;i<=15;i++){const a=P3(i,0,.01),b=P3(i,11,.01);cx3.beginPath();cx3.moveTo(a[0],a[1]);cx3.lineTo(b[0],b[1]);cx3.stroke();}for(let j=0;j<=11;j++){const a=P3(0,j,.01),b=P3(15,j,.01);cx3.beginPath();cx3.moveTo(a[0],a[1]);cx3.lineTo(b[0],b[1]);cx3.stroke();}
+ if(kind==='farm'){for(let i=0;i<7;i++){const y=5.2+i*.66;poly3([P3(6,y,.03),P3(10.8,y,.03),P3(10.8,y+.22,.03),P3(6,y+.22,.03)],shd('#4f8f3a',.9+wv*.1));}}
+ // pipes
+ const f1=V[0].flow/Math.max(1,V[0].base),f2=V[1].flow/Math.max(1,V[1].base),f3=V[2].flow/Math.max(1,V[2].base);
+ pipe3([[15,2],[8.6,2]],.2,0,true);
+ pipe3([[8.6,2],[5,2]],.2,f1);pipe3([[6.6,2],[6.6,1.2]],.2,f1);
+ pipe3([[11,2],[11,7.5],[6.3,7.5]],.2,0,true);pipe3([[11,4.2],[11,7.5],[6.3,7.5]],.2,f2);
+ pipe3([[13.5,2],[13.5,8.4]],.2,0,true);pipe3([[13.5,5.2],[13.5,8.4]],.2,f3);
+ // buildings (back)
+ Q3.push([-.5,()=>{if(kind==='house'){box3(1,.6,0,4,4,2.6,'#f4e8d2');pyr3(.7,.3,2.6,4.6,4.6,1.5,'#b5483a');box3(3.9,.9,2.8,.5,.5,1.2,'#8a5a4a');qX(5,1.7,2.5,0,1.6,'#7a5a3a');qX(5,3,4,1,1.8,'#9fd3f0');qX(5,1,1.6,1,1.8,'#9fd3f0');qY(4.6,1.3,2.3,1,1.8,'#9fd3f0');qY(4.6,3,4,1,1.8,'#9fd3f0');}
+  else if(kind==='plant'){box3(1,.6,0,5,4.4,2.4,'#aab4c3');[1.2,2.6,4].forEach(x=>{box3(x,.6,2.4,1.1,4.4,.5,'#8794a8');qY(5,x+.1,x+1,2.45,2.8,'#bfe3ff');});cyl3(5.6,1,2.4,.28,2.3,'#7d8898',12);for(let i=0;i<4;i++){const u=(T3*.25+i/4)%1,p=P3(5.6+u*.8,1-u*.4,4.7+u*1.5);cx3.globalAlpha=.4*(1-u);cx3.fillStyle='#dfe6ee';cx3.beginPath();cx3.arc(p[0],p[1],(5+u*12),0,7);cx3.fill();cx3.globalAlpha=1;}qX(6,1.3,3.3,0,1.8,'#4a5566');qX(6,3.6,4.6,0,1.8,'#4a5566');box3(.6,5.4,0,1.3,1,1.1,'#c0782b');box3(2.2,5.4,0,1.3,1,1.1,'#2d7d9a');}
+  else{box3(1,.8,0,4,3.2,2,'#c0463a');pyr3(.7,.5,2,4.6,3.8,1.6,'#6f2a22');qX(5,1.7,3,0,1.5,'#e8d8c0');cyl3(4.6,4.6,0,.6,3.2,'#cfd5dd',16);}}]);
+ // tower tank
+ Q3.push([.9,()=>tank3(6.6,.9,.8,1.1,2.3,TK[0],true,kind==='plant'?T('ถังน้ำสำรอง','Reserve tank'):T('ถังบนหอ','Tower tank'))]);
+ Q3.push([6.6+.9,()=>{const a=P3(6.6,1.2,.2),b=P3(6.6,1.2,2.3);cx3.strokeStyle='#aab4c3';cx3.lineWidth=6;cx3.beginPath();cx3.moveTo(a[0],a[1]);cx3.lineTo(b[0],b[1]);cx3.stroke();if(f1>.02){cx3.strokeStyle='#4aa8f0';cx3.lineWidth=3;cx3.setLineDash([8,10]);cx3.lineDashOffset=T3*40;cx3.stroke();cx3.setLineDash([]);}}]);
+ // ground tank
+ Q3.push([13.2+9.4,()=>tank3(13.3,9.6,.95,1.8,0,TK[1],false,kind==='plant'?T('ถังสำรอง','Reserve'):T('ถังพักน้ำ','Holding tank'))]);
+ // gateway
+ Q3.push([10.8,()=>{box3(9.6,.4,0,1,.7,1.0,'#2a323e');box3(9.75,.52,1.0,.28,.2,.5,'#59626f');cyl3(10.35,.75,1.0,.04,.9,'#59626f',6);const on=Math.sin(T3*5)>0;const p=P3(10.0,1.12,.7);cx3.beginPath();cx3.arc(p[0],p[1],4,0,7);cx3.fillStyle=net?(on?'#35d07f':'#1d8a55'):'#e5232b';cx3.fill();const l=P3(10.1,.75,1.6);lab3(l[0],l[1],860,275,'CoreDash Gateway',net?T('ออนไลน์','online'):T('เน็ตหลุด · ทำงานต่อ','offline · still runs'),net?'#1fb86a':'#e5232b');}]);
+ // valves
+ [[8.6,2,'x',0],[11,4.2,'y',1],[13.5,5.2,'y',2]].forEach(([x,y,ax,i])=>Q3.push([x+y+.5,()=>{valve3(V[i],x,y,ax);const t=P3(x,y,1.4),v=V[i],st=stateOf(v);VPOS[v.id]=P3(x,y,1.0);lab3(t[0],t[1],860,[210,340,400][i],names[i][L()],(st==='o'?'● '+T('เปิด','OPEN')+' '+v.flow.toFixed(0)+' L/min':st==='m'?'◐ '+T('กำลังหมุน','moving'):'○ '+T('ปิด','CLOSED')),st==='o'?'#1fb86a':st==='m'?'#e5a023':'#e5232b');}]));
+ // sprinklers / drip
+ [[10,7.5],[8.9,7.5],[7.8,7.5],[6.7,7.5]].forEach((s,si)=>Q3.push([s[0]+s[1]+.2,()=>{box3(s[0]-.06,s[1]-.06,.2,.12,.12,.3,'#59626f');ball3(s[0],s[1],.55,.1,'#d65b2a');
+  if(V[1].flow>.5){const drip=kind==='farm';for(let k=0;k<(drip?5:9);k++){const ph=(T3*(drip?.7:1.1)+k/9+si*.13)%1,ang=k*2.4+T3*(drip?0:.9),r=ph*(drip?1.2:2.1),z=Math.sin(ph*Math.PI)*(drip?.5:1.1)+.45,p=P3(s[0]+Math.cos(ang)*r,s[1]+Math.sin(ang)*r*.9,z);cx3.globalAlpha=.85*(1-ph*.4);cx3.fillStyle='#9ad5ff';cx3.beginPath();cx3.arc(p[0],p[1],2.3,0,7);cx3.fill();cx3.globalAlpha=1;}}}]));
+ // plants
+ if(kind==='house'){[[7,5.3],[9,5.2],[10.2,5.6],[6.3,9.2],[10,9.3]].forEach((p,i)=>Q3.push([p[0]+p[1],()=>{ball3(p[0],p[1],.35,.4+wv*.06,['#3f9d4a','#4cae55','#2f8a3e'][i%3]);[0,1.9,3.8].forEach(a=>{const q=P3(p[0]+Math.cos(a)*.3,p[1]+Math.sin(a)*.3,.65);cx3.beginPath();cx3.arc(q[0],q[1],3,0,7);cx3.fillStyle=['#ff7aa8','#ffd23f','#ffffff'][(i+a|0)%3];cx3.fill();});}]));[[1.5,7],[3.2,8.6]].forEach(p=>Q3.push([p[0]+p[1],()=>{cyl3(p[0],p[1],0,.14,1.1,'#7a5a3a',8);ball3(p[0],p[1],1.5,.75,'#3f9d4a');}]));}
+ if(kind==='plant'){[[2,8],[3.8,8.6],[1.6,9.6]].forEach(p=>Q3.push([p[0]+p[1],()=>box3(p[0],p[1],0,1.3,.9,1,'#c0782b')]));}
+ if(kind==='farm'){[[2,7.4],[3.4,8.8]].forEach(p=>Q3.push([p[0]+p[1],()=>{cyl3(p[0],p[1],0,.14,1.1,'#7a5a3a',8);ball3(p[0],p[1],1.5,.75,'#3f9d4a');}]));}
+ Q3.sort((a,b)=>a[0]-b[0]);Q3.forEach(q=>q[1]());
+ drawLB();hud3();}
+function hud3(){const cl=CL3,ph=PH3;cx3.fillStyle='#fff';cx3.strokeStyle='#9fc3ea';cx3.lineWidth=2;cx3.beginPath();cx3.arc(cl[0]-22,cl[1]+6,20,0,7);cx3.arc(cl[0]+4,cl[1]-10,26,0,7);cx3.arc(cl[0]+30,cl[1]+6,20,0,7);cx3.fill();cx3.stroke();cx3.fillStyle='#e8a22a';cx3.font='800 15px system-ui';cx3.textAlign='center';cx3.fillText('AWS',cl[0],cl[1]+8);cx3.fillStyle='#172033';cx3.font='700 12px system-ui';cx3.fillText(T('คลาวด์ของเรา','our cloud'),cl[0],cl[1]+48);
+ cx3.fillStyle='#172033';cx3.beginPath();cx3.roundRect?cx3.roundRect(ph[0]-34,ph[1]-58,68,116,10):cx3.rect(ph[0]-34,ph[1]-58,68,116);cx3.fill();cx3.fillStyle='#f3f6fb';cx3.fillRect(ph[0]-28,ph[1]-46,56,88);V.forEach((v,i)=>{const st=stateOf(v);cx3.fillStyle=st==='o'?'#1fb86a':st==='m'?'#e5a023':'#e5232b';cx3.beginPath();cx3.arc(ph[0]-16,ph[1]-30+i*24,6,0,7);cx3.fill();cx3.fillStyle=st==='o'?'#c9efdc':'#e4e7ec';cx3.fillRect(ph[0]-4,ph[1]-36+i*24,26,12);});cx3.fillStyle='#172033';cx3.font='700 12px system-ui';cx3.fillText('CoreDash',ph[0],ph[1]+78);cx3.textAlign='left';
+ // command pulse
+ if(PULSE){const age=(performance.now()-PULSE.t)/1000;const gw=P3(10.1,.75,1.2),vp=VPOS[PULSE.id]||gw;const seg=[[ph,cl,0,.5],[cl,gw,.5,1.1],[gw,vp,1.1,1.7]];let dead=age>1.9;seg.forEach((s,k)=>{if(age>=s[2]){const u=Math.min(1,(age-s[2])/(s[3]-s[2]));if(!net&&k===1){cx3.fillStyle='#e5232b';cx3.font='800 22px system-ui';cx3.fillText('✕',cl[0]-50+(gw[0]-cl[0])*0,cl[1]+80);return;}const x=s[0][0]+(s[1][0]-s[0][0])*u,y=s[0][1]+(s[1][1]-s[0][1])*u-Math.sin(u*Math.PI)*(k===1?40:20);cx3.beginPath();cx3.arc(x,y,7,0,7);cx3.fillStyle='#e5a023';cx3.fill();cx3.strokeStyle='#fff';cx3.lineWidth=2;cx3.stroke();if(k===2){for(let r=0;r<3;r++){const q=((age-1.1)*1.6+r/3)%1;cx3.strokeStyle=`rgba(42,125,225,${.6*(1-q)})`;cx3.lineWidth=2;cx3.beginPath();cx3.arc(gw[0],gw[1],q*70,0,7);cx3.stroke();}}}});if(dead)PULSE=null;}}
+/* ---- close-up of the turner ---- */
+function zoom3(){U3=96;OX3=500;OY3=330;ROTC=[0,0];Q3=[];const o=V[0],st=stateOf(o);
+ box3(-3.2,-3.2,-1.2,6.4,6.4,.15,'#e4e9f0');
+ // horizontal pipe along x (as long thin prisms)
+ Q3.push([-2,()=>{for(let i=0;i<14;i++){const x=-2.9+i*.42;if(x>-.55&&x<.55)continue;box3(x,-.22,-.5,.44,.44,.44,'#aab4c3');}}]);
+ Q3.push([0,()=>{box3(-.5,-.5,-.62,1,1,.78,'#8c97a6');cyl3(0,0,.16,.1,.4,'#59626f',10);}]);
+ Q3.push([.5,()=>{const ang=(1-o.pos)*Math.PI/2,hx=Math.cos(ang),hy=Math.sin(ang);const s1=P3(hx*1.2,hy*1.2,.62),s2=P3(-hx*1.2,-hy*1.2,.62);cx3.lineCap='round';cx3.strokeStyle='#e5232b';cx3.lineWidth=11;cx3.beginPath();cx3.moveTo(s2[0],s2[1]);cx3.lineTo(s1[0],s1[1]);cx3.stroke();box3(-.45,-.18,.5,.9,.36,.14,'#aeb8c6');box3(-.18,-.45,.5,.36,.9,.14,'#aeb8c6');cyl3(0,0,.7,.55,.95,'#f3f5f8',28);const led=P3(.38,.38,1.65);cx3.beginPath();cx3.arc(led[0],led[1],6,0,7);cx3.fillStyle=st==='o'?'#1fb86a':st==='m'?'#e5a023':'#e5232b';cx3.fill();const btn=P3(-.38,.38,1.65);cx3.beginPath();cx3.arc(btn[0],btn[1],7,0,7);cx3.fillStyle='#e5232b';cx3.fill();cx3.strokeStyle='#fff';cx3.lineWidth=2;cx3.stroke();
+  cx3.strokeStyle='#2a323e';cx3.lineWidth=4;cx3.beginPath();const c0=P3(.55,0,1.1),c1=P3(1.5,.6,.3),c2=P3(2.6,1.2,-.6);cx3.moveTo(c0[0],c0[1]);cx3.quadraticCurveTo(c1[0],c1[1]-30,c2[0],c2[1]);cx3.stroke();box3(2.5,1.1,-.62,.5,.4,.3,'#2a323e');}]);
+ Q3.sort((a,b)=>a[0]-b[0]);Q3.forEach(q=>q[1]());
+ const call=[[T('1 ตัวหมุนวาล์ว (มอเตอร์ + เกียร์)','1 Valve turner (motor + gearbox)'),P3(0,0,1.65),[640,70]],[T('2 ไฟสถานะ — เขียว=เปิด เหลือง=กำลังหมุน แดง=ปิด','2 Status LED — green=open, amber=moving, red=closed'),P3(.38,.38,1.65),[690,150]],[T('3 ปุ่มจับคู่/สั่งมือ (ตามคู่มือผู้ขาย)','3 Pair / manual button (see maker\'s manual)'),P3(-.38,.38,1.65),[130,100]],[T('4 ขายึดหนีบก้านวาล์ว','4 Bracket clamping the stem'),P3(0,.45,.56),[100,330]],[T('5 ก้านก๊อกบอลเดิม เช่น SANWA ด้ามแดง (หมุน 90°)','5 Your existing ball-tap handle, e.g. red SANWA lever (90°)'),P3(.9,.5,.62),[760,300]],[T('6 สายไฟ DC เข้าอะแดปเตอร์','6 DC power lead to the adapter'),P3(1.6,.65,.2),[790,520]],[T('7 ท่อน้ำเดิม — ไม่ต้องตัดท่อ','7 Your existing pipe — no cutting'),P3(-1.8,0,-.28),[120,540]]];
+ cx3.font='700 13px system-ui';call.forEach(c=>{cx3.strokeStyle='#2a7de1';cx3.lineWidth=1.5;cx3.beginPath();cx3.moveTo(c[1][0],c[1][1]);cx3.lineTo(c[2][0],c[2][1]);cx3.stroke();const w=cx3.measureText(c[0]).width+16;cx3.fillStyle='rgba(255,255,255,.95)';cx3.strokeStyle='#2a7de1';cx3.beginPath();cx3.roundRect?cx3.roundRect(c[2][0]-w/2,c[2][1]-14,w,26,8):cx3.rect(c[2][0]-w/2,c[2][1]-14,w,26);cx3.fill();cx3.stroke();cx3.fillStyle='#172033';cx3.textAlign='center';cx3.fillText(c[0],c[2][0],c[2][1]+4);cx3.textAlign='left';});
+ cx3.fillStyle='#46536a';cx3.font='12px system-ui';cx3.fillText(T('ภาพประกอบทั่วไปของชนิดอุปกรณ์ ไม่ใช่รูปจริงของรุ่นที่ขาย · ลากเมาส์เพื่อหมุนดู','Generic illustration of this type of device, not a photo of a specific product · drag to rotate'),16,664);}
+function draw3(){if(!CV3)return;cx3=CV3.getContext('2d');cx3.setTransform(1,0,0,1,0,0);const g=cx3.createLinearGradient(0,0,0,680);g.addColorStop(0,'#d8ecff');g.addColorStop(1,'#f7fbff');cx3.fillStyle=g;cx3.fillRect(0,0,1000,680);
+ if(scn3==='zoom'){zoom3();return;}U3=34;OX3=360;OY3=150;ROT=0;ROTC=[0,0];scene3(scn3);}
+function tick3(dt){T3+=dt;if(V[1].flow>.5)wet=Math.min(1.2,wet+dt*.06);else wet=Math.max(0,wet-dt*.004);const a=V[0].flow>.5?.05:-.004,b=V[2].flow>.5?.04:-.003;TK[0]=Math.max(.04,Math.min(1,TK[0]+a*dt));TK[1]=Math.max(.04,Math.min(1,TK[1]+b*dt));if(scn3==='zoom'&&!drag3)ROT+=dt*.25;}
+function pD3(){const notes=NOTES3[scn3]||[];
+ return `<h2>🏡 ${T('เดโม 3D: ติดตั้งใช้งานจริงในบ้าน สวน โรงงาน ฟาร์ม','3D demo: real installation at a house, garden, factory and farm')}</h2>
+<p class="lead">${T('กดปุ่มบนวาล์วหรือคลิกที่วาล์วในภาพ ดูตัวหมุนหมุนก้านวาล์ว น้ำไหล สปริงเกลอร์พ่น ถังน้ำเปลี่ยนระดับ และเส้นทางคำสั่ง มือถือ → คลาวด์ → เกตเวย์ → วาล์ว ทั้งหมดเป็นการจำลองเพื่อให้เห็นภาพ','Press the buttons or click a valve in the picture: watch the turner rotate the handle, water flow, sprinklers spray, tanks change level and the command path phone → cloud → gateway → valve. All simulated to help you picture it.')}</p>
+<div class="vtop">${SCN3.map(s=>`<button class="vsel ${s[0]===scn3?'on':''}" data-scn="${s[0]}">${s[1]} ${s[2][L()]}</button>`).join('')}<span style="flex:1"></span><button class="btn sm" id="bNet2">${net?'🌐 '+T('จำลองเน็ตหลุด','Simulate internet loss'):'✅ '+T('ต่อเน็ตกลับ','Reconnect internet')}</button><button class="btn sm" id="bLeak2">💧 ${T('จำลองน้ำรั่ว','Simulate a leak')}</button></div>
+<div class="vcard" style="padding:.6rem"><canvas id="cv3" width="1000" height="680" style="width:100%;height:auto;border-radius:12px;display:block;touch-action:pan-y" aria-label="3D scene"></canvas></div>
+${scn3==='zoom'?'':`<div class="d3c">${V.map((v,i)=>{const nm=NAMES3[scn3][i][L()];return `<div class="vcard"><h3>${nm}</h3><div class="d3s" data-st="${v.id}"></div><div class="vtm" style="justify-content:flex-start"><button data-d3="${v.id}:open">▶ ${T('เปิด','Open')}</button><button data-d3="${v.id}:close">■ ${T('ปิด','Close')}</button><button data-d3="${v.id}:5">⏱ 5 ${T('นาที','min')}</button></div></div>`;}).join('')}</div>
+<div class="opt"><div><h3>🧭 ${T('ลำดับที่เกิดขึ้นเมื่อกดสั่ง','What happens when you press a button')}</h3>${li([T('แอปบนมือถือ/คอมส่งคำสั่งไปที่ API ของเรา (ตรวจว่าล็อกอินและมีสิทธิ์)','The app on phone/PC sends the command to our API (login and rights are checked)'),T('API ส่งต่อผ่าน AWS IoT Core ลงไปที่เกตเวย์หน้างาน','The API forwards it through AWS IoT Core to the on-site gateway'),T('เกตเวย์ส่งคำสั่ง Zigbee ไปที่ตัวหมุนวาล์ว','The gateway sends a Zigbee command to the valve turner'),T('ตัวหมุนหมุนก้านวาล์ว 90° ไฟสถานะเปลี่ยน แล้วรายงานสถานะกลับขึ้นมา','The turner rotates the handle 90°, its LED changes and it reports back up')])}</div>
+<div><h3>🛠 ${T('ติดตั้งอะไรบ้างในฉากนี้','What gets installed in this scene')}</h3>${ul([`3 × ${T('ตัวหมุนวาล์ว Zigbee (1 ตัวต่อ 1 วาล์ว)','Zigbee valve turners (one per valve)')}`,`1 × CoreDash Gateway`,`1–2 × ${T('เซนเซอร์น้ำรั่ว Zigbee','Zigbee leak sensors')}`,T('ลูกลอยกันล้นทุกถัง และวาล์วมือสำรองทุกจุด','Float valve on every tank and a manual valve at every point')])}</div></div>
+<h3 style="margin-top:1.2rem">📍 ${T('ติดตรงไหน ทำอย่างไร (ฉากนี้)','Where and how (this scene)')}</h3><div class="mcs" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.7rem">${notes.map(n=>`<div class="vcard" style="margin:0"><b>${n[L()]}</b><p style="margin:.4rem 0 0;font-size:.92rem">${n[L()+2]}</p></div>`).join('')}</div>`}`;}
+function d3Live(){V.forEach(v=>{const e=document.querySelector(`[data-st="${v.id}"]`);if(!e)return;const st=stateOf(v);e.innerHTML=`<span style="font-weight:800;color:${st==='o'?'#1fb86a':st==='m'?'#e5a023':'#e5232b'}">${st==='o'?'● '+T('เปิด','OPEN'):st==='m'?'◐ '+T('กำลังหมุน','Moving'):'○ '+T('ปิด','CLOSED')}</span> · ${v.flow.toFixed(1)} L/min · ${T('วันนี้','today')} ${Math.round(v.today)} L${v.until?' · ⏱ '+fmtT((v.until-Date.now())/1000):''}`;});}
+function initCv3(){CV3=$('cv3');if(!CV3)return;CV3.onclick=e=>{if(scn3==='zoom')return;const r=CV3.getBoundingClientRect(),sx=(e.clientX-r.left)*1000/r.width,sy=(e.clientY-r.top)*680/r.height;for(const v of V){const p=VPOS[v.id];if(p&&Math.hypot(sx-p[0],sy-p[1])<34){cmd(v,v.tgt?'close':'open',0,T('คุณ (คลิกในภาพ)','You (click in picture)'));return;}}};
+ CV3.onpointerdown=e=>{if(scn3==='zoom'){drag3={x:e.clientX,r:ROT};CV3.setPointerCapture(e.pointerId);}};CV3.onpointermove=e=>{if(drag3)ROT=drag3.r+(e.clientX-drag3.x)*.01;};CV3.onpointerup=()=>{drag3=null;};}
+
+/* ============ model recommendations ============ */
+
+const SNW=[
+ ['ball',['ก๊อกบอลสนาม / ก๊อกบอล SANWA (ด้ามอะลูมิเนียมสีแดง)','SANWA ball tap / field ball tap (red aluminium lever)'],'q',['เป็นชนิดบอล ด้ามหมุนแบบ 1/4 รอบ — เข้าข่ายใช้กับตัวหมุนก้านวาล์วได้','Ball type with a quarter-turn lever: in principle suitable for the clamp-on turner']],
+ ['mini',['มินิบอลวาล์ว SANWA','SANWA mini ball valve'],'q',['ด้ามหมุนมุมฉาก 90° แต่ตัวเล็ก ด้ามสั้น — ตัวหมุนอาจไม่มีที่หนีบพอ ต้องวัดขนาดก่อน','90° lever but small with a short handle: the turner may not fit, measure first']],
+ ['fancy',['ก๊อกสนามแฟนซี SANWA (ชนิดบอลสนาม)','SANWA fancy field tap (ball type)'],'q',['เป็นชนิดบอล โดยทั่วไปหมุน 90° แต่ด้ามมีดีไซน์เฉพาะ ต้องตรวจว่าหนีบได้มั่นคงไหม','Ball type, normally 90°, but the handle has a custom shape: check it can be clamped securely']],
+ ['gate',['ประตูน้ำทองเหลือง SANWA (วาล์วหมุนหลายรอบ)','SANWA brass gate valve (multi-turn)'],'m',['หมุนหลายรอบ ตัวหมุนก้านวาล์วแบบ 90° ใช้ไม่ได้','Multi-turn: a 90° turner cannot operate it']],
+ ['knob',['ก๊อกน้ำแบบหมุนปุ่ม/หมุนหลายรอบ','Knob-type tap (multi-turn)'],'m',['หมุนหลายรอบ ตัวหมุนแบบ 90° ใช้ไม่ได้','Multi-turn: a 90° turner cannot operate it']],
+ ['mixer',['ก๊อกผสม / ก๊อกอ่างล้างหน้า / ก๊อกซิงก์','Mixer / basin / sink tap'],'x',['กลไกต่างกัน (ปลอกเซรามิก/ก้านโยก) ตัวหมุนแบบหนีบไม่เหมาะ','Different mechanism (cartridge / lever): a clamp-on turner is not suitable']]];
+let snw='ball';
+function snwHTML(){const t=SNW.find(x=>x[0]===snw),k=t[2];
+ const verdict=k==='q'?`<div class="note" style="border-left:6px solid #1fb86a"><b>✅ ${T('ทางเลือก A: ใช้ตัวหมุนก้านวาล์ว (รุ่นที่คุณดู) — ต้องทดสอบหนีบจริงก่อน','Option A: use the clamp-on turner (the model you are looking at): test the clamp first')}</b><br>${t[3][L()]}<br><br><b>${T('ก่อนสั่งหลายชุด:','Before ordering many:')}</b>${li([T('ถ่ายรูปก๊อกด้านบน วัดความยาวด้ามและความกว้างด้าม ส่งให้ร้านที่ขายตัวหมุนยืนยันว่าหนีบได้และแรงบิดพอ','photograph the tap from above, measure handle length and width, and ask the turner seller to confirm the clamp fits and the torque is enough'),T('ลองหมุนก๊อกด้วยมือ ต้องหมุนได้เบา ถ้าฝืดมากให้เปลี่ยนก๊อกก่อน','turn the tap by hand: it must move easily, replace it first if stiff'),T('สั่ง 1 ชุดมาลองติดกับก๊อกจริง 3–5 วัน เปิด-ปิดซ้ำวันละหลายรอบ','order one set and test it on the real tap for 3–5 days with repeated cycles'),T('ติดให้ก้านหมุนได้ครบ 90° โดยไม่ชนผนัง','mount so the handle swings a full 90° without hitting the wall')])}</div><div class="note" style="margin-top:.6rem;border-left:6px solid #2a7de1"><b>🔁 ${T('ทางเลือก B (ไม่เสี่ยงเรื่องการหนีบ): ใช้วาล์วอัจฉริยะแบบสวมต่อท่อ','Option B (no clamp-fit risk): an in-line smart valve')}</b><br>${T('เปิดก๊อก SANWA ค้างไว้ แล้วต่อ SONOFF SWV (ตระกูล Hydro) ระหว่างก๊อกกับสายยาง ให้ SWV เป็นตัวเปิด-ปิดน้ำแทน ต้องเช็กเกลียวปลายก๊อกกับเกลียวของ SWV (3/4 นิ้ว) ก๊อก 1/2 นิ้วอาจต้องใช้ข้อต่อแปลง','Leave the SANWA tap open and fit a SONOFF SWV (Hydro family) between the tap and the hose so the SWV does the switching. Check the tap\'s outlet thread against the SWV\'s 3/4" thread; a 1/2" tap may need an adapter.')}</div>`
+ :k==='m'?`<div class="note" style="border-left:6px solid #e5232b"><b>⛔ ${T('ตัวหมุนแบบ 90° ใช้กับก๊อกชนิดนี้ไม่ได้','A 90° turner will not work with this tap')}</b><br>${t[3][L()]}<br><br><b>${T('ทางออก:','Options:')}</b>${li([T('เปลี่ยนเป็นก๊อกบอล/บอลวาล์วแบบหมุน 90° แล้วค่อยติดตัวหมุน (ค่าก๊อกบอลไม่แพง)','replace it with a ball tap / ball valve (90°) and then fit the turner (ball taps are cheap)'),T('หรือเปิดก๊อกค้างไว้ แล้วใช้ SONOFF SWV สวมต่อท่อเป็นตัวเปิด-ปิดน้ำแทน (ถ้าเป็นก๊อกปลายสายยาง)','or leave the tap open and use a SONOFF SWV in line as the switch (for a hose-end tap)'),T('หรือใช้วาล์วมิเตอร์/วาล์วอัจฉริยะแทรกในท่อ โดยช่างประปา','or an in-line metering / smart valve fitted by a plumber')])}</div>`
+ :`<div class="note" style="border-left:6px solid #e5a023"><b>⚠️ ${T('ไม่แนะนำตัวหมุนแบบหนีบ','Clamp-on turner not recommended')}</b><br>${t[3][L()]}<br><br>${T('ถ้าต้องการควบคุมน้ำที่ก๊อกนี้ ให้ติดวาล์วอัจฉริยะแบบแทรกในท่อใต้ซิงก์/ก่อนเข้าก๊อกแทน โดยช่างประปา','To control water at this tap, fit an in-line smart valve under the sink / upstream of the tap, installed by a plumber.')}</div>`;
+ return `<div class="vf" style="margin-bottom:.6rem;width:100%"><label style="width:100%">${T('ก๊อก SANWA ของคุณเป็นแบบไหน','Which SANWA tap do you have?')}<select id="snwSel" style="width:100%;max-width:30rem;box-sizing:border-box">${SNW.map(x=>`<option value="${x[0]}" ${x[0]===snw?'selected':''}>${x[1][L()]}</option>`).join('')}</select></label></div>${verdict}`;}
+function snwPaint(){const e=$('snwOut');if(e)e.innerHTML=snwHTML();}
+function pMODEL(){const lk=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+ return `<h2>🎯 ${T('แนะนำรุ่นอุปกรณ์ — ใช้กับระบบเราเองโดยไม่พึ่งแอป Tuya','Recommended hardware — for our own system, no Tuya app')}</h2>
+<p class="lead">${T('หลักคิด: เลือกอุปกรณ์ Zigbee ที่ซอฟต์แวร์โอเพนซอร์ส Zigbee2MQTT รองรับอยู่แล้ว อุปกรณ์ก็จะคุยกับเกตเวย์ของเราโดยตรง ไม่ผ่านคลาวด์ของใคร · รายการด้านล่างคือรุ่นที่ปรากฏในรายการอุปกรณ์ที่รองรับของ Zigbee2MQTT ณ วันที่ตรวจ ผมไม่ได้ทดสอบกับตัวจริง และไม่ได้ตรวจราคา/ที่ขาย','Principle: pick Zigbee devices the open-source Zigbee2MQTT already supports; they talk straight to our gateway, with no one else\'s cloud. The models below appear on the Zigbee2MQTT supported-devices list at the time of checking; I have not tested real units or checked prices/availability.')}</p>
+<h3 style="margin-top:1rem">🚰 ${T('ก๊อกน้ำ SANWA ของคุณ ใช้เปิด-ปิดได้ไหม','Can your SANWA tap be switched automatically?')}</h3>
+<p>${T('SANWA เป็นแบรนด์ก๊อกและวาล์วทองเหลือง มีทั้งแบบบอล (ด้ามหมุน 90°) และแบบประตูน้ำ (หมุนหลายรอบ) หลักการคือ ตัวหมุนก้านวาล์วแบบหนีบทำงานได้เฉพาะแบบที่หมุนแค่ 1/4 รอบ เลือกชนิดก๊อกของคุณด้านล่าง','SANWA makes brass taps and valves, both ball type (90° lever) and gate type (multi-turn). A clamp-on turner works only on quarter-turn types. Pick your tap below.')}</p>
+<div id="snwOut">${snwHTML()}</div>
+<div class="note" style="margin-top:.6rem">ℹ️ ${T('ผมสมมติว่า "ก๊อกน้ำ SANWA" คือก๊อกสนาม/ก๊อกบอลทองเหลือง ถ้าเป็นก๊อกอ่างล้างหน้า/ซิงก์ ให้เลือกข้อสุดท้ายในรายการ','I assumed "SANWA tap" means the brass field / ball tap. If it is a basin or sink tap, choose the last item in the list.')}</div>
+<div class="opt" style="margin-top:1rem">
+<div><span class="tg" style="background:#2a7de1">${T('รุ่นที่คุณกำลังดู','THE ONE YOU ARE LOOKING AT')}</span><h3>${T('ตัวหมุนก้านวาล์ว (Tuya Zigbee valve controller)','Clamp-on valve turner (Tuya Zigbee valve controller)')}</h3><p>${T('ตระกูลที่ตรงที่สุดในรายการ: TS0111_valve / ZN231392 ("Smart water/gas valve") สั่งได้ด้วย state ON/OFF','Closest families on the list: TS0111_valve / ZN231392 ("Smart water/gas valve"), controlled with state ON/OFF')}</p><ul><li class="pro">✔ ${T('ใช้กับวาล์วบอลเดิม ไม่ต้องตัดท่อ — เหมาะติดตั้งเพิ่มในบ้านเดิม','Works on your existing ball valve, no pipe cutting — ideal for retrofit')}</li><li class="pro">✔ ${T('ถูกและหาง่าย','Cheap and easy to find')}</li><li class="con">✖ ${T('รายงานแค่เปิด/ปิด ไม่รู้ปริมาณน้ำและไม่ยืนยันตำแหน่งจริงของก้านวาล์ว','Reports only on/off: no litres and no confirmation of the true handle position')}</li><li class="con">✖ ${T('ใช้กับน้ำเท่านั้น (ห้ามใช้ตัดแก๊สเพื่อความปลอดภัย)','Water only (never as a gas safety cut-off)')}</li><li class="con">✖ ${T('ต้องยืนยันว่าตัวที่ได้รับคือรุ่นที่รองรับ ดูช่อง Model หลังจับคู่','Confirm your unit is a supported model: check the Model field after pairing')}</li></ul><p><b>${T('เหมาะกับ:','Best for:')}</b> ${T('บ้าน สวน ทดลองต้นแบบ งานที่ไม่วิกฤต','homes, gardens, prototypes, non-critical jobs')}</p></div>
+<div class="rec"><span class="tg">${T('แนะนำสำหรับสวน/เกษตร','FOR GARDEN / FARM')}</span><h3>SONOFF SWV ${T('ซีรีส์','series')} (SWV-ZNU, ZFU, ZFE, ZF2)</h3><p>${T('วาล์วน้ำ Zigbee สำเร็จรูป ในรายการ Zigbee2MQTT บางรุ่นมีแบตเตอรี่ ตั้งแผนรดน้ำในตัว และรายงานสถานะผิดปกติ เช่น น้ำขาด/น้ำรั่ว/fail-safe (ขึ้นกับรุ่น)','Ready-made Zigbee water valves on the Zigbee2MQTT list; some models are battery powered, hold irrigation plans and report faults such as water shortage / leakage / fail-safe (varies by model)')}</p><ul><li class="pro">✔ ${T('ออกแบบมาเป็นวาล์วโดยตรง รายงานสถานะได้มากกว่า','Built as valves, so more status information')}</li><li class="pro">✔ ${T('รุ่น ZF2 เป็นแบบ 2 ช่อง คุมสองโซนจากตัวเดียว','The ZF2 is dual-channel: two zones from one unit')}</li><li class="con">✖ ${T('ต้องต่อเข้ากับท่อ (ใช้ท่อเกลียว/ข้อต่อตามสเปค) ต้องวางแผนงานท่อ','Must be plumbed into the line (threads/fittings per spec), so plan the plumbing')}</li><li class="con">✖ ${T('ตรวจขนาดท่อ แรงดัน และการใช้แบตเตอรี่ตามสเปคผู้ผลิตก่อนซื้อ','Check pipe size, pressure and battery use against the maker\'s spec before buying')}</li></ul><p><b>${T('เหมาะกับ:','Best for:')}</b> ${T('รดน้ำสวน แปลงผัก ฟาร์ม','garden, vegetable plots, farms')}</p></div>
+<div><span class="tg" style="background:#7a4bd6">${T('ถ้าต้องการลิตร/ค่าน้ำ','IF YOU NEED LITRES')}</span><h3>Tuya TS0601 ${T('วาล์วมิเตอร์น้ำอัลตราโซนิก','ultrasonic water-meter valve')}</h3><p>${T('รายการ Zigbee2MQTT ระบุว่ารายงาน switch, water_consumed, flow_rate, temperature, voltage และ auto_clean — ได้ปริมาณน้ำจากตัวเดียว','The Zigbee2MQTT entry lists switch, water_consumed, flow_rate, temperature, voltage and auto_clean: litres from a single device')}</p><ul><li class="pro">✔ ${T('ได้ทั้งสั่งเปิด-ปิดและวัดปริมาณน้ำ — เหมาะทำบิลน้ำ/ตรวจน้ำรั่วจากการไหลผิดปกติ','Both switching and metering, suited to billing and detecting leaks from abnormal flow')}</li><li class="con">✖ ${T('ติดตั้งแทรกในท่อ ควรให้ช่างประปาทำ และมีวาล์วมือบายพาส','Installed in-line; use a plumber and fit a manual bypass')}</li><li class="con">✖ ${T('ต้องตรวจความแม่นยำ (calibrate) เทียบมิเตอร์มาตรฐานก่อนใช้คิดเงิน','Verify accuracy against a reference meter before billing anyone')}</li></ul><p><b>${T('เหมาะกับ:','Best for:')}</b> ${T('โรงงานขนาดเล็ก ห้องเช่า อาคาร ที่ต้องรู้ปริมาณน้ำ','small plants, rentals, buildings that need to know consumption')}</p></div>
+<div><span class="tg" style="background:#9a6a00">${T('ทางเลือกตัวตั้งเวลารดน้ำ','GARDEN TIMER ALTERNATIVES')}</span><h3>Moes ZWV-YC · HOBEIAN ZG-308Z · Nova ZVL-PRO</h3><p>${T('ตัวตั้งเวลารดน้ำ Zigbee แบบแบตเตอรี่ที่อยู่ในรายการ Zigbee2MQTT มี switch และ countdown (นับถอยหลังปิดเอง)','Battery Zigbee garden timers on the Zigbee2MQTT list, with a switch and a countdown (auto-off)')}</p><ul><li class="pro">✔ ${T('ติดตั้งง่ายที่ก๊อกน้ำ ไม่ต้องมีไฟฟ้า','Easy at a hose tap, no mains needed')}</li><li class="con">✖ ${T('สำหรับก๊อกสวนเท่านั้น ไม่เหมาะกับท่อเมนอาคาร','Hose taps only, not for a building main')}</li></ul></div></div>
+<h3 style="margin-top:1.3rem">🧭 ${T('เลือกรุ่นตามงาน','Pick by use case')}</h3>
+<div class="tw"><table><tr><th>${T('งาน','Use case')}</th><th>${T('แนะนำ','Recommended')}</th><th>${T('หมายเหตุ','Note')}</th></tr>
+<tr><td>🏡 ${T('บ้านเดิม ปิดน้ำตอนไม่อยู่ / น้ำรั่ว','Existing home: shut water when away / on leak')}</td><td>${T('ตัวหมุนก้านวาล์ว (รุ่นที่คุณดู) + เซนเซอร์น้ำรั่ว','Clamp-on turner (your model) + leak sensors')}</td><td>${T('ติดง่ายสุด ไม่แตะท่อ','Easiest, leaves the pipe alone')}</td></tr>
+<tr><td>🌳 ${T('สวน แปลงผัก','Garden, vegetable plot')}</td><td>SONOFF SWV ${T('หรือตัวตั้งเวลาก๊อกสวน','or a hose-tap timer')}</td><td>${T('ตั้งตารางรดน้ำในตัว + ระบบเรา','Built-in schedules + our system')}</td></tr>
+<tr><td>🏭 ${T('โรงงาน/อาคารที่ต้องวัดน้ำ','Plants / buildings that need metering')}</td><td>TS0601 ${T('วาล์วมิเตอร์ + วาล์วมือบายพาส','metering valve + manual bypass')}</td><td>${T('ให้ช่างประปาติด ตั้งเป็นวาล์ว "สำคัญ"','plumber installs; mark as "critical"')}</td></tr>
+<tr><td>🔥 ${T('แก๊ส ดับเพลิง สิ่งที่เกี่ยวกับชีวิต','Gas, fire-fighting, life-safety')}</td><td>⛔ ${T('ไม่ใช้อุปกรณ์กลุ่มนี้','Not these devices')}</td><td>${T('ใช้อุปกรณ์ที่ได้รับรองมาตรฐาน โดยช่างที่ได้รับอนุญาต','Use certified equipment installed by licensed technicians')}</td></tr></table></div>
+<div class="note" style="margin-top:1rem"><h3 style="margin-top:0">✅ ${T('ก่อนซื้อเช็ก 5 ข้อ','Check 5 things before buying')}</h3>${li([T('เป็นรุ่น Zigbee (ไม่ใช่ Wi-Fi) ถ้าต้องการใช้เกตเวย์ของเรา','Zigbee, not Wi-Fi, if you want to use our gateway'),T('ชื่อรุ่น/โมเดลอยู่ในรายการอุปกรณ์ของ Zigbee2MQTT ('+'zigbee2mqtt.io/supported-devices)','Model appears on the Zigbee2MQTT supported-devices list (zigbee2mqtt.io/supported-devices)'),T('ขนาดท่อ/ก้านวาล์ว/ขนาดข้อต่อตรงกับสเปค','Pipe size / valve stem / fittings match the spec'),T('ได้รับ dongle ที่รองรับ และเกตเวย์อยู่ในระยะ','A supported dongle and the gateway within range'),T('ขอรับประกันและตัวอย่าง 1 ตัวมาทดสอบก่อนสั่งหลายตัว','Order one unit to test before ordering many')])}</div>`;}
+
+/* ============ content tabs ============ */
+const CB={};let cbN=0;
+function CBK(file,k,text){const id='cb'+(cbN++);CB[id]=text;return `<div class="code"><div class="ch"><b>${esc(file)}</b><button data-copy="${id}">${T('คัดลอก','Copy')}</button></div><pre>${hl(text,k)}</pre></div>`;}
+function pWAY(){return `<h2>🧭 ${T('จะควบคุมวาล์วตัวนี้เองได้อย่างไร (ไม่ใช้แอป Tuya/Smart Life ในการใช้งานจริง)','How to control this valve yourself (without the Tuya / Smart Life app in daily use)')}</h2>
+<p class="lead">${T('วาล์วตัวนี้คือ "ตัวหมุนก้านวาล์ว" ที่ติดคร่อมวาล์วบอลเดิม มี 2 รุ่น: ZIGBEE (ต้องมีตัวรับ/เกตเวย์) และ WIFI (ต่อ Wi-Fi ตรง) · ทั้งสองรุ่นสั่งผ่านแอปเขาได้ แต่เราสามารถให้ CoreDash สั่งแทนได้ 3 ทาง','This is a "valve turner" that clamps onto your existing ball valve. It comes as ZIGBEE (needs a receiver/gateway) or WIFI (direct) · both work with their own app, but CoreDash can drive them in 3 ways')}</p>
+<div class="opt">
+<div class="rec"><span class="tg">${T('แนะนำ','RECOMMENDED')}</span><h3>A · ${T('Zigbee + เกตเวย์ของเราเอง','Zigbee + our own gateway')}</h3><p>${T('ใช้รุ่น ZIGBEE ต่อกับกล่องเกตเวย์เล็ก (Raspberry Pi หรือมินิพีซี + USB Zigbee dongle) ที่รัน Zigbee2MQTT แล้วส่งขึ้น AWS IoT Core ของเรา','Use the ZIGBEE model with a small gateway box (Raspberry Pi or mini PC + USB Zigbee dongle) running Zigbee2MQTT, publishing to our AWS IoT Core')}</p><ul><li class="pro">✔ ${T('ไม่พึ่งคลาวด์ Tuya เลย — ไม่มีค่าบริการ ไม่มีวันหมดอายุ','No dependency on Tuya cloud — no fees, nothing that expires')}</li><li class="pro">✔ ${T('เน็ตหลุดก็ยังทำตามตาราง/ปิดเมื่อน้ำรั่วได้ (ทำงานที่เกตเวย์)','Still runs schedules and leak shut-off when the internet is down (runs on the gateway)')}</li><li class="pro">✔ ${T('เก็บข้อมูลทุกอย่างเป็นของเรา ขยายไปวาล์ว/เซนเซอร์อื่นได้เรื่อย ๆ','All data is yours; add more valves and sensors endlessly')}</li><li class="pro">✔ ${T('กลายเป็นผลิตภัณฑ์ "CoreDash Gateway" ขายลูกค้าได้','Becomes a sellable "CoreDash Gateway" product')}</li><li class="con">✖ ${T('ต้องซื้อเกตเวย์ + ตั้งค่าครั้งแรก (ทำครั้งเดียวต่อหน้างาน)','You buy a gateway and do a one-time setup per site')}</li><li class="con">✖ ${T('ต้องตรวจว่ารุ่นวาล์วอยู่ในรายการอุปกรณ์ที่ Zigbee2MQTT รองรับ','Check that the valve model is on the Zigbee2MQTT supported list')}</li></ul></div>
+<div><h3>B · ${T('เรียก API คลาวด์ของ Tuya จากระบบเรา','Call the Tuya cloud API from our system')}</h3><p>${T('ผูกวาล์วกับแอป Smart Life ครั้งเดียวเพื่อจับคู่ แล้วให้ระบบเราเรียก Tuya OpenAPI สั่งเปิด-ปิด (ได้ทั้ง ZIGBEE และ WIFI)','Pair the valve once in Smart Life, then our backend calls the Tuya OpenAPI to open/close (works for both ZIGBEE and WIFI)')}</p><ul><li class="pro">✔ ${T('เร็วที่สุด ใช้เวลาไม่กี่ชั่วโมง ไม่ต้องซื้อเกตเวย์เพิ่ม (รุ่น WIFI)','Fastest, a few hours, no extra gateway (WIFI model)')}</li><li class="pro">✔ ${T('เหมาะทำต้นแบบ/โชว์ลูกค้าก่อน','Great for a prototype or customer demo')}</li><li class="con">✖ ${T('ยังต้องพึ่งคลาวด์ Tuya: เน็ตหรือ Tuya ล่ม = สั่งไม่ได้','Still depends on Tuya cloud: internet or Tuya outage = no control')}</li><li class="con">✖ ${T('Tuya ให้ทดลองบริการคลาวด์ฟรีช่วงหนึ่ง (เดิมประมาณ 1 เดือน ต่ออายุได้) — เงื่อนไขอาจเปลี่ยน ต้องตรวจหน้าเว็บ Tuya ก่อนขายจริง','Tuya offers a free cloud trial for a limited period (about one month, renewable) — terms can change; check Tuya before selling')}</li></ul></div>
+<div><h3>C · ${T('Wi-Fi สั่งในวงแลนโดยตรง (Local)','Wi-Fi local control on the LAN')}</h3><p>${T('รุ่น WIFI รองรับการสั่งผ่านเครือข่ายในอาคารด้วยไลบรารีโอเพนซอร์ส (เช่น tinytuya) โดยใช้ "local key" ที่ดึงได้จากบัญชี Tuya','The WIFI model can be driven over the local network with open-source libraries (e.g. tinytuya) using a "local key" obtained from your Tuya account')}</p><ul><li class="pro">✔ ${T('สั่งได้แม้อินเทอร์เน็ตหลุด (ขอแค่เราเตอร์ในอาคาร)','Works with the internet down (needs only the local router)')}</li><li class="con">✖ ${T('เป็นโปรโตคอลไม่เป็นทางการ อาจเปลี่ยนตามเฟิร์มแวร์','Unofficial protocol; may change with firmware')}</li><li class="con">✖ ${T('ต้องดึง local key ครั้งแรกผ่านบัญชี Tuya developer อยู่ดี และ key เปลี่ยนเมื่อจับคู่ใหม่','You still need a Tuya developer account once to fetch the key, and it changes when you re-pair')}</li><li class="con">✖ ${T('ไม่เหมาะเป็นผลิตภัณฑ์ที่ขายและรับประกัน','Not ideal for a product you sell and support')}</li></ul></div></div>
+<div class="note" style="margin-top:1rem"><h3 style="margin-top:0">💡 ${T('สรุปคำตอบที่คุณถาม','Short answers to your questions')}</h3>${ul([
+T('<b>ทำเป็น Web App หรือแอปมือถือดี?</b> เริ่มที่ <b>Web App แบบ PWA</b> ก่อน — โค้ดชุดเดียว ใช้ได้ทั้งคอมและมือถือ กด "เพิ่มลงหน้าจอหลัก" แล้วเปิดเหมือนแอป ไม่ต้องผ่าน App Store/Play Store แล้วค่อยห่อเป็นแอปสโตร์ภายหลังเมื่อมีลูกค้าจริง และต้องการแจ้งเตือนแบบ Push','<b>Web app or mobile app?</b> Start with a <b>PWA web app</b>: one codebase for PC and phone, "Add to Home screen" and it opens like an app, no store review. Wrap it for the app stores later when you have real customers who need push alerts.'),
+T('<b>เก็บข้อมูลอื่น ๆ ด้วยดีไหม?</b> ดีมาก — ทุกคำสั่ง (ใครสั่ง เมื่อไหร่) และค่าที่ได้ (สถานะ ปริมาณน้ำ) ควรเก็บใน DynamoDB/Timestream ของเราเอง เพื่อทำรายงาน ค่าน้ำ การแจ้งเตือนผิดปกติ และหลักฐานเมื่อมีข้อโต้แย้ง · ระวังเรื่องข้อมูลส่วนบุคคลถ้าเป็นลูกค้าบ้าน','<b>Keep the other data too?</b> Yes: store every command (who, when) and reading (state, litres) in our own DynamoDB/Timestream for reports, water bills, anomaly alerts and evidence in disputes. Mind privacy rules for home customers.'),
+T('<b>ถ้าจะขายเป็นผลิตภัณฑ์:</b> ใช้ทาง A (เกตเวย์ของเรา) และให้บอร์ด NODE-1 กับเซนเซอร์น้ำรั่ว/ท่อแตก/แรงดัน เป็นชุดเดียวกัน — ลูกค้าได้ทั้ง "ดู" และ "สั่ง" ในแอปเดียว','<b>To sell it as a product:</b> use option A (our gateway) and bundle NODE-1 boards with leak / burst / pressure sensors; the customer both sees and controls in one app.')])}</div>`;}
+function pINST(){const A=[
+[T('เตรียมของ','Get the parts'),'<p>'+T('วาล์ว ZIGBEE 1 ตัวต่อวาล์ว · USB Zigbee dongle (ชิป EFR32 หรือ CC2652 ที่ Zigbee2MQTT รองรับ) · Raspberry Pi 4/5 หรือมินิพีซี · สาย USB ต่อยาว ~1 ม. · อะแดปเตอร์ไฟของวาล์ว (ตามสเปคผู้ขาย) · เซนเซอร์น้ำรั่ว Zigbee 1–2 ตัว','1 ZIGBEE valve per valve · USB Zigbee dongle (EFR32 or CC2652 chip supported by Zigbee2MQTT) · Raspberry Pi 4/5 or mini PC · ~1 m USB extension · valve power adapter (per maker spec) · 1–2 Zigbee leak sensors')+'</p>'],
+[T('ติดตั้งเกตเวย์','Set up the gateway'),'<p>'+T('ติดตั้ง Docker บนเครื่อง ต่อ dongle ผ่านสายต่อยาว (อย่าเสียบชิดพอร์ต USB 3.0 เพราะรบกวนสัญญาณ 2.4 GHz) แล้วรันชุด mosquitto + zigbee2mqtt ตามแท็บ "โค้ดตัวอย่าง"','Install Docker, plug the dongle through the extension cable (not right next to USB 3.0 ports, which disturb 2.4 GHz), then run mosquitto + zigbee2mqtt from the "Sample code" tab')+'</p>'],
+[T('จับคู่วาล์วเข้า Zigbee2MQTT','Pair the valve with Zigbee2MQTT'),'<p>'+T('เปิดหน้าเว็บ Zigbee2MQTT (พอร์ต 8080) กด Permit join แล้วทำตามคู่มือของวาล์ว (โดยทั่วไปกดปุ่มบนตัววาล์วค้างจนไฟกะพริบ) ตั้งชื่ออุปกรณ์เป็น valve1 แล้วเปิดหน้าอุปกรณ์ดู "Exposes" ว่าสั่งด้วยคีย์อะไร (มักเป็น state)','Open the Zigbee2MQTT web UI (port 8080), click Permit join and follow the valve\'s manual (usually hold the button until the LED blinks). Rename the device valve1 and check its "Exposes" tab for the control key (often state)')+'</p>'],
+[T('ทดสอบสั่งจากเครื่องก่อนติดจริง','Bench-test before mounting'),'<p>'+T('ส่งคำสั่ง MQTT เปิด-ปิด ดูว่าตัวหมุนหมุนครบ 90° และไฟสถานะเปลี่ยน ยังไม่ต้องติดกับท่อ','Publish open/close MQTT commands and watch the turner rotate a full 90° and its LED change. Do not mount on the pipe yet.')+'</p>'],
+[T('ติดตัวหมุนเข้ากับวาล์วจริง','Mount the turner on the real valve'),'<p>'+T('ปิดน้ำเมนก่อน · ใช้ได้กับวาล์วบอลแบบหมุน 1/4 รอบ (90°) ที่ก้านมีขนาดตามสเปค · ลองหมุนวาล์วด้วยมือก่อน ถ้าฝืดมากให้เปลี่ยนวาล์ว · ยึดขายึดให้แน่น แล้วทดสอบเปิด-ปิดซ้ำหลายรอบ · ต้องมีวิธีหมุนด้วยมือสำรองเสมอ','Shut the main first · works on quarter-turn (90°) ball valves with a stem size inside the spec · turn the valve by hand first; if it is stiff, replace it · fix the bracket firmly and cycle it several times · always keep a manual fallback')+'</p>'+box('warnb','⚠️ '+T('ชื่อสินค้าเขียนว่า "แก๊ส" แต่ห้ามใช้ตัวหมุนนี้เป็นอุปกรณ์ตัดแก๊สเพื่อความปลอดภัย ดูแท็บ "ความปลอดภัย"','The listing says "gas", but do NOT rely on this turner as a safety gas shut-off. See the Safety tab.'))],
+[T('เชื่อมเกตเวย์ขึ้น AWS IoT Core','Link the gateway to AWS IoT Core'),'<p>'+T('สร้าง Thing + ใบรับรอง + policy ใน AWS IoT Core แล้วตั้ง mosquitto bridge (ตัวอย่างในแท็บโค้ด) ให้ส่งสถานะขึ้น และรับคำสั่งลงมา','Create a Thing + certificate + policy in AWS IoT Core, then configure the mosquitto bridge (example in the code tab) to push state up and receive commands down')+'</p>'],
+[T('สร้าง API สั่งงาน (Lambda + API Gateway)','Build the command API (Lambda + API Gateway)'),'<p>'+T('ฟังก์ชัน Lambda ตรวจสิทธิ์ผู้ใช้ (Cognito) แล้ว publish คำสั่งไปยัง topic ของเกตเวย์ พร้อมบันทึกลง DynamoDB ว่าใครสั่งอะไร','A Lambda checks the user (Cognito), publishes the command to the gateway topic and logs who did what in DynamoDB')+'</p>'],
+[T('ต่อหน้าเว็บ CoreDash เข้ากับ API','Point the CoreDash web app at the API'),'<p>'+T('กลับไปแท็บ "แอปควบคุมวาล์ว" ใส่ API URL ในช่องการเชื่อมต่อ เปลี่ยนเป็นโหมดใช้งานจริง แล้วลองกดเปิด-ปิด','Go back to the "Valve app" tab, enter the API URL under Connection, switch to Live and try open/close')+'</p>'],
+[T('ตั้งกฎความปลอดภัยที่เกตเวย์','Put safety rules on the gateway'),'<p>'+T('สคริปต์ gateway.js (ในแท็บโค้ด) ปิดวาล์วเองเมื่อเซนเซอร์น้ำรั่วทำงาน และรับคำสั่ง "เปิดแล้วปิดเองใน N นาที" — ทำงานในเครื่องเกตเวย์ เน็ตหลุดก็ยังปลอดภัย','The gateway.js script (code tab) closes the valve when a leak sensor trips and handles "open then auto-close after N minutes" — it runs on the gateway so it stays safe with the internet down')+'</p>'],
+[T('ทดสอบตัดเน็ตและไฟดับ','Test internet loss and power cuts'),'<p>'+T('ถอดสายเน็ตแล้วจำลองน้ำรั่ว (หยดน้ำบนเซนเซอร์) ต้องปิดวาล์วเอง · ดับไฟแล้วเปิดใหม่ ต้องกลับมาเชื่อมต่อเองโดยไม่ต้องมีใครเข้าไปกด','Pull the network cable and wet the leak sensor: the valve must close by itself · cut power and restore it: everything must reconnect with nobody touching it')+'</p>']];
+const B=[
+[T('สร้างบัญชีนักพัฒนา Tuya','Create a Tuya developer account'),'<p>'+T('สมัครที่ Tuya IoT Platform สร้าง Cloud Project เลือก Data Center ให้ตรงกับภูมิภาคที่ผูกแอป (สำคัญ ถ้าเลือกผิดจะไม่เห็นอุปกรณ์)','Sign up on the Tuya IoT Platform and create a Cloud Project; pick the Data Center matching your app account\'s region (important; the wrong one shows no devices)')+'</p>'],
+[T('จับคู่วาล์วในแอป Smart Life ครั้งเดียว','Pair the valve once in Smart Life'),'<p>'+T('ใช้แอปแค่ครั้งนี้เพื่อให้วาล์วต่อ Wi-Fi/Zigbee แล้วในโปรเจกต์ใช้ Link App Account สแกน QR เพื่อให้เห็นอุปกรณ์','Use the app only now so the valve joins Wi-Fi/Zigbee; then in the project use Link App Account and scan the QR so the device shows up')+'</p>'],
+[T('ดู device_id และรหัสคำสั่ง','Find the device_id and command code'),'<p>'+T('ในหน้า Device Debugging ของโปรเจกต์ ดู device_id และ "code" ที่สั่งได้ (มักเป็น switch_1 สำหรับวาล์ว)','In the project\'s Device Debugging page note the device_id and the controllable "code" (often switch_1 for valves)')+'</p>'],
+[T('วางโค้ด Lambda และเก็บ Secret','Deploy the Lambda and keep the secrets'),'<p>'+T('นำโค้ดแบบ B ในแท็บโค้ดไปใช้ เก็บ Access ID/Secret ใน AWS Secrets Manager ห้ามใส่ในโค้ดหน้าเว็บ','Use the option-B code from the code tab; keep the Access ID/Secret in AWS Secrets Manager and never in front-end code')+'</p>'],
+[T('ต่อกับหน้าเว็บและตรวจเงื่อนไขบริการ','Connect the web app and check the service terms'),'<p>'+T('ใส่ API URL ในแอป ทดสอบสั่ง และตรวจสอบว่าบริการคลาวด์ของ Tuya ยังอยู่ในช่วงทดลอง/ต้องต่ออายุหรือไม่ก่อนนำไปขายจริง','Enter the API URL in the app, test, and check whether your Tuya cloud service is still in trial / needs renewing before selling it')+'</p>']];
+return `<h2>🛠 ${T('ติดตั้งทีละขั้น','Step by step')}</h2><p class="lead">${T('เลือกทางที่ต้องการ ติ๊กทีละข้อเมื่อทำเสร็จ','Pick a route and tick each step when done')}</p>
+<h3>A · ${T('Zigbee + เกตเวย์ของเรา (แนะนำ)','Zigbee + our gateway (recommended)')}</h3>${steps('va',A)}
+<h3 style="margin-top:1.4rem">B · ${T('ผ่าน Tuya Cloud API (ทำเร็ว/ต้นแบบ)','Via Tuya Cloud API (fast / prototype)')}</h3>${steps('vb',B)}`;}
+function pARCH(){const c='currentColor';return `<h2>🏗 ${T('ระบบทำงานยังไง (อธิบายให้เจ้าของเข้าใจ)','How it works (explained for the owner)')}</h2>
+<p class="lead">${T('เมื่อกด "เปิดน้ำ" ในแอป คำสั่งเดินทางไปที่คลาวด์ ลงมาที่กล่องเกตเวย์หน้างาน แล้วสั่งตัวหมุนวาล์ว · ส่วนตารางเวลาและการปิดเมื่อน้ำรั่ว ทำงานที่กล่องหน้างานโดยตรง จึงปลอดภัยแม้เน็ตหลุด','Pressing "Open water" sends a command to the cloud, down to the on-site gateway box, then to the valve turner. Schedules and leak shut-off run on the box itself, so they stay safe even when the internet is down.')}</p>
+<svg class="dg" viewBox="0 0 960 470" role="img" aria-label="architecture">
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2a9df4"/></marker><marker id="ag" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#e5a023"/></marker></defs>
+<rect class="dgb" x="14" y="40" width="262" height="390" rx="16" stroke-dasharray="6 5"/><text x="145" y="30" text-anchor="middle" font-weight="800">${T('หน้างาน (ในโรงงาน/บ้าน)','On site')}</text>
+<rect class="dgb" x="52" y="70" width="214" height="80" rx="12"/><text x="159" y="102" text-anchor="middle" font-weight="700">🚰 ${T('วาล์ว + ตัวหมุน Zigbee','Valve + Zigbee turner')}</text><text x="159" y="126" text-anchor="middle" font-size="13">${T('หมุนก้านวาล์ว 90°','turns the stem 90°')}</text>
+<rect class="dgb" x="52" y="170" width="214" height="70" rx="12"/><text x="159" y="200" text-anchor="middle" font-weight="700">💧 ${T('เซนเซอร์น้ำรั่ว/แรงดัน','Leak / pressure sensors')}</text><text x="159" y="222" text-anchor="middle" font-size="13">NODE-1 / Zigbee</text>
+<rect x="52" y="270" width="214" height="140" rx="12" fill="#10b981" opacity=".18" stroke="#10b981" stroke-width="2"/><text x="159" y="300" text-anchor="middle" font-weight="800">📦 CoreDash Gateway</text><text x="159" y="326" text-anchor="middle" font-size="13">Zigbee dongle + Zigbee2MQTT</text><text x="159" y="346" text-anchor="middle" font-size="13">Mosquitto + gateway.js</text><text x="159" y="376" text-anchor="middle" font-size="13" font-weight="700">${T('ตารางเวลา + กฎปิดฉุกเฉิน','schedules + emergency rules')}</text>
+<path d="M52 110 H34 V340 H50" fill="none" stroke="#2a9df4" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ar)"/><path d="M52 205 H34" fill="none" stroke="#2a9df4" stroke-width="2.5" stroke-dasharray="6 5"/><text x="40" y="262" font-size="11" fill="#2a9df4" transform="rotate(-90 40 262)">Zigbee</text>
+<rect class="dgb" x="340" y="40" width="300" height="390" rx="16" stroke-dasharray="6 5"/><text x="490" y="30" text-anchor="middle" font-weight="800">AWS ${T('คลาวด์ของเรา','our cloud')}</text>
+<rect class="dgb" x="365" y="64" width="250" height="76" rx="12"/><text x="490" y="95" text-anchor="middle" font-weight="700">⚙️ Lambda + API Gateway</text><text x="490" y="118" text-anchor="middle" font-size="13">${T('ตรวจสิทธิ์ แล้วส่งคำสั่ง','checks rights, sends commands')}</text>
+<rect class="dgb" x="365" y="165" width="250" height="76" rx="12"/><text x="490" y="196" text-anchor="middle" font-weight="700">🗄 DynamoDB / Timestream</text><text x="490" y="219" text-anchor="middle" font-size="13">${T('เก็บสถานะ ปริมาณน้ำ ประวัติ','state, litres, history')}</text>
+<rect class="dgb" x="365" y="266" width="250" height="76" rx="12"/><text x="490" y="297" text-anchor="middle" font-weight="700">☁️ AWS IoT Core</text><text x="490" y="320" text-anchor="middle" font-size="13">MQTT + TLS</text>
+<rect class="dgb" x="365" y="364" width="250" height="52" rx="12"/><text x="490" y="388" text-anchor="middle" font-weight="700">🔐 Amazon Cognito</text><text x="490" y="406" text-anchor="middle" font-size="12">${T('ล็อกอิน/สิทธิ์ผู้ใช้','logins / roles')}</text>
+<rect class="dgb" x="700" y="40" width="246" height="390" rx="16" stroke-dasharray="6 5"/><text x="823" y="30" text-anchor="middle" font-weight="800">${T('ผู้ใช้','Users')}</text>
+<rect x="716" y="62" width="214" height="150" rx="12" fill="#2a7de1" opacity=".18" stroke="#2a7de1" stroke-width="2"/><text x="823" y="96" text-anchor="middle" font-weight="800" font-size="15">🖥📱 CoreDash Web App</text><text x="823" y="122" text-anchor="middle" font-size="13">PWA · ${T('คอม + มือถือ','PC + phone')}</text><text x="823" y="146" text-anchor="middle" font-size="13">${T('เปิด/ปิด · ตั้งเวลา','open/close · schedules')}</text><text x="823" y="168" text-anchor="middle" font-size="13">${T('รายงาน · ประวัติ','reports · history')}</text>
+<rect class="dgb" x="716" y="266" width="214" height="76" rx="12"/><text x="823" y="298" text-anchor="middle" font-weight="700">🔔 ${T('แจ้งเตือน','Notifications')}</text><text x="823" y="320" text-anchor="middle" font-size="13">Push / LINE / Email</text>
+<path d="M266 295 H363" stroke="#2a9df4" stroke-width="2.5" marker-end="url(#ar)"/><path d="M363 325 H268" stroke="#e5a023" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ag)"/>
+<path d="M440 266 V243" stroke="#2a9df4" stroke-width="2.5" marker-end="url(#ar)"/>
+<path d="M615 124 H640 V318 H617" fill="none" stroke="#e5a023" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ag)"/>
+<path d="M714 92 H617" stroke="#e5a023" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ag)"/><text x="664" y="84" font-size="12" fill="#e5a023">${T('คำสั่ง','command')}</text>
+<path d="M615 203 H714" stroke="#2a9df4" stroke-width="2.5" marker-end="url(#ar)"/>
+<path d="M617 288 H714" stroke="#2a9df4" stroke-width="2.5" stroke-dasharray="2 5" marker-end="url(#ar)"/>
+<text x="480" y="456" text-anchor="middle" font-size="13">━ ${T('ข้อมูลขึ้น (ฟ้า)','data up (blue)')} &nbsp; ╍ ${T('คำสั่งลง (ทอง)','commands down (gold)')}</text></svg>
+<div class="opt" style="margin-top:1rem"><div><h3>🙋 ${T('ถ้าเจ้าของถามว่า "ทำไมต้องมีกล่องเกตเวย์"','If the owner asks "why a gateway box?"')}</h3><p>${T('กล่องนี้คือ "สมองหน้างาน" — ตัวหมุนวาล์วพูดภาษา Zigbee ซึ่งอินเทอร์เน็ตไม่เข้าใจ กล่องจึงทำหน้าที่แปลภาษา และทำงานต่อเองได้เมื่อเน็ตหลุด','The box is the "on-site brain": the valve speaks Zigbee, which the internet does not understand, so the box translates, and keeps working by itself when the internet drops.')}</p></div><div><h3>💾 ${T('เก็บข้อมูลอะไรบ้าง','What data we keep')}</h3>${ul([T('สถานะวาล์ว เปิด/ปิด และเวลาที่เปลี่ยน','valve state and when it changed'),T('ใครสั่ง สั่งจากไหน (เว็บ/ตาราง/กฎอัตโนมัติ)','who commanded, from where (web / schedule / auto rule)'),T('ปริมาณน้ำและเวลาเปิด รายชั่วโมง','litres and open-time per hour'),T('เหตุแจ้งเตือน เช่น น้ำรั่ว เปิดนานเกิน','alert events such as leaks or open too long')])}</div></div>`;}
+function pCODE(){cbN=0;return `<h2>💻 ${T('โค้ดตัวอย่าง (เทมเพลตเริ่มต้น)','Sample code (starter templates)')}</h2>
+<p class="lead">${T('ทั้งหมดเป็นเทมเพลตสำหรับเริ่มต้น ยังไม่ได้ทดสอบกับวาล์วและบัญชี AWS/Tuya ของคุณ — ต้องแก้ชื่ออุปกรณ์ ภูมิภาค และทดสอบเองก่อนใช้งานจริง ชื่อคีย์คำสั่งของวาล์วดูได้จากหน้าอุปกรณ์ใน Zigbee2MQTT','These are starter templates, not yet tested against your valve or AWS/Tuya accounts. Adjust device names and regions and test them before real use; the valve\'s command key is shown on its Zigbee2MQTT device page.')}</p>
+<h3>A1 · docker-compose.yml (${T('บนเกตเวย์','on the gateway')})</h3>${CBK('docker-compose.yml','sh',`services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports: ["1883:1883"]
+    volumes: ["./mosquitto:/mosquitto/config", "./mosquitto/certs:/mosquitto/certs"]
+    restart: unless-stopped
+  zigbee2mqtt:
+    image: koenkk/zigbee2mqtt
+    depends_on: [mosquitto]
+    ports: ["8080:8080"]
+    volumes: ["./z2m:/app/data"]
+    devices: ["/dev/ttyUSB0:/dev/ttyUSB0"]   # ใช้ /dev/serial/by-id/... จะเสถียรกว่า
+    restart: unless-stopped`)}
+<h3>A2 · z2m/configuration.yaml</h3>${CBK('configuration.yaml','sh',`mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://mosquitto:1883
+serial:
+  port: /dev/ttyUSB0
+frontend:
+  port: 8080
+permit_join: false        # เปิดชั่วคราวตอนจับคู่เท่านั้น
+devices:
+  '0x00158d0000000000':   # ที่อยู่จริงจะขึ้นหลังจับคู่
+    friendly_name: valve1`)}
+<h3>A3 · ${T('ทดสอบสั่งเปิด-ปิดด้วย MQTT','Test open/close with MQTT')}</h3>${CBK('terminal','sh',`# เปิด (ปิด = OFF) ตรวจชื่อคีย์จากหน้า Exposes ของอุปกรณ์
+mosquitto_pub -h localhost -t 'zigbee2mqtt/valve1/set' -m '{"state":"ON"}'
+mosquitto_pub -h localhost -t 'zigbee2mqtt/valve1/set' -m '{"state":"OFF"}'
+# ดูสถานะ
+mosquitto_sub -h localhost -t 'zigbee2mqtt/#' -v`)}
+<h3>A4 · ${T('mosquitto.conf — บริดจ์ขึ้น AWS IoT Core','mosquitto.conf — bridge to AWS IoT Core')}</h3>${CBK('mosquitto/mosquitto.conf','sh',`listener 1883
+allow_anonymous true      # ใช้ในวงแลนปิดเท่านั้น ถ้าเปิดสู่ภายนอกต้องตั้งรหัสผ่าน
+
+connection awsiot
+address YOUR-ENDPOINT-ats.iot.ap-southeast-1.amazonaws.com:8883
+bridge_protocol_version mqttv311
+clientid gw-001
+cleansession true
+start_type automatic
+bridge_cafile /mosquitto/certs/AmazonRootCA1.pem
+bridge_certfile /mosquitto/certs/device.pem.crt
+bridge_keyfile /mosquitto/certs/private.pem.key
+# local zigbee2mqtt/#  →  AWS coredash/gw-001/state/#
+topic # out 1 zigbee2mqtt/ coredash/gw-001/state/
+# AWS coredash/gw-001/cmd/#  →  local zigbee2mqtt/#
+topic # in 1 zigbee2mqtt/ coredash/gw-001/cmd/`)}
+<h3>A5 · gateway.js — ${T('กฎความปลอดภัยที่เกตเวย์','safety rules on the gateway')}</h3>${CBK('gateway.js','js',`// npm i mqtt   |   node gateway.js   (ให้รันเป็น service อัตโนมัติ)
+import mqtt from 'mqtt';
+const c = mqtt.connect('mqtt://localhost:1883');
+const VALVES = ['valve1'];                 // ชื่อวาล์วใน Zigbee2MQTT
+const LEAK   = ['leak1'];                  // ชื่อเซนเซอร์น้ำรั่ว
+const timers = {};
+const set = (v, on) => c.publish('zigbee2mqtt/' + v + '/set', JSON.stringify({ state: on ? 'ON' : 'OFF' }));
+c.on('connect', () => c.subscribe([...LEAK.map(l => 'zigbee2mqtt/' + l), 'zigbee2mqtt/+/timed']));
+c.on('message', (topic, buf) => {
+  const m = JSON.parse(buf.toString() || '{}');
+  const name = topic.split('/')[1];
+  if (LEAK.includes(name) && m.water_leak === true) {      // เจอน้ำรั่ว → ปิดทุกวาล์วทันที
+    VALVES.forEach(v => set(v, false));
+    c.publish('coredash/alert', JSON.stringify({ type: 'leak', sensor: name, ts: Date.now() }));
+  }
+  if (topic.endsWith('/timed')) {                           // {"minutes":15} → เปิดแล้วปิดเอง
+    clearTimeout(timers[name]); set(name, true);
+    timers[name] = setTimeout(() => set(name, false), (m.minutes || 15) * 60000);
+  }
+});`)}
+<h3>A6 · Lambda — ${T('สั่งผ่าน AWS IoT (ทาง A)','command via AWS IoT (option A)')}</h3>${CBK('lambda-command-iot.mjs','js',`import { IoTDataPlaneClient, PublishCommand } from '@aws-sdk/client-iot-data-plane';
+const iot = new IoTDataPlaneClient({ endpoint: 'https://' + process.env.IOT_ENDPOINT });
+export const handler = async (e) => {
+  const { gw, valveId, action, minutes } = JSON.parse(e.body || '{}');
+  // TODO: ตรวจสิทธิ์จาก Cognito (e.requestContext.authorizer.claims) ว่าผู้ใช้นี้คุมเกตเวย์ gw ได้
+  if (!['open', 'close'].includes(action)) return { statusCode: 400, body: '{"ok":false,"error":"bad action"}' };
+  const base = 'coredash/' + gw + '/cmd/' + valveId;
+  const topic = (action === 'open' && minutes) ? base + '/timed' : base + '/set';
+  const payload = (action === 'open' && minutes) ? { minutes } : { state: action === 'open' ? 'ON' : 'OFF' };
+  await iot.send(new PublishCommand({ topic, qos: 1, payload: Buffer.from(JSON.stringify(payload)) }));
+  // TODO: บันทึกลง DynamoDB: who / ts / action / source
+  return { statusCode: 200, body: '{"ok":true}' };
+};`)}
+<h3>B1 · Lambda — ${T('สั่งผ่าน Tuya Cloud (ทาง B)','command via Tuya Cloud (option B)')}</h3>${CBK('lambda-command-tuya.mjs','js',`import { TuyaContext } from '@tuya/tuya-connector-nodejs';
+const tuya = new TuyaContext({
+  baseUrl: process.env.TUYA_BASE_URL,        // ตาม Data Center ของโปรเจกต์
+  accessKey: process.env.TUYA_ACCESS_ID,     // เก็บใน Secrets Manager
+  secretKey: process.env.TUYA_ACCESS_SECRET,
+});
+export const handler = async (e) => {
+  const { deviceId, action } = JSON.parse(e.body || '{}');
+  const r = await tuya.request({
+    method: 'POST',
+    path: '/v1.0/iot-03/devices/' + deviceId + '/commands',
+    body: { commands: [{ code: 'switch_1', value: action === 'open' }] },   // ตรวจ code จากหน้า Device Debugging
+  });
+  return { statusCode: r.success ? 200 : 502, body: JSON.stringify({ ok: !!r.success }) };
+};`)}
+<h3>${T('หน้าเว็บ — เรียก API','Web app — calling the API')}</h3>${CBK('app.js','js',`async function setValve(id, action, minutes) {
+  const r = await fetch(API + '/valves/' + id + '/command', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: idToken },  // Cognito ID token
+    body: JSON.stringify({ action, minutes }),
+  });
+  const j = await r.json();
+  if (!r.ok || j.ok === false) throw new Error(j.error || r.status);
+  return j;
+}`)}
+<h3>${T('รูปแบบข้อมูลใน DynamoDB','DynamoDB item shapes')}</h3>${CBK('dynamodb.json','js',`// ตาราง valve_events   PK: valveId   SK: ts
+{ "valveId": "gw-001#valve1", "ts": 1765290000000, "action": "open",
+  "who": "somchai@customer.com", "source": "web|schedule|rule", "minutes": 15 }
+// ตาราง valve_usage   PK: valveId   SK: hour (YYYYMMDDHH)
+{ "valveId": "gw-001#valve1", "hour": "2026120919", "litres": 412.5, "openSec": 3120 }`)}`;}
+function pSAFE(){return `<h2>🛡 ${T('ความปลอดภัย — ต้องอ่านก่อนติดจริง','Safety — read before installing')}</h2>
+<div class="warnb" style="font-size:1.05rem">⛔ <b>${T('เรื่องแก๊ส','About gas')}</b> — ${T('ชื่อสินค้าที่ขายเขียนว่าใช้กับ "แก๊ส" แต่ตัวหมุนนี้เป็นอุปกรณ์สำหรับผู้บริโภค ไม่ใช่อุปกรณ์ตัดแก๊สที่ผ่านมาตรฐานความปลอดภัย ห้ามใช้เป็นระบบความปลอดภัยของแก๊ส (LPG/NGV) ถ้าต้องการสั่งตัดแก๊สอัตโนมัติ ให้ใช้โซลินอยด์วาล์วแก๊สที่ได้รับรองมาตรฐาน คู่กับเครื่องตรวจจับแก๊สรั่ว ติดตั้งโดยช่างผู้ได้รับอนุญาต ผมแนะนำให้ใช้ตัวนี้กับ "น้ำ" เท่านั้น','The listing says it works with "gas", but this is a consumer gadget, not a certified gas shut-off. Never use it as a gas (LPG/NGV) safety system. For automatic gas cut-off use a certified gas solenoid valve with a gas detector, installed by a licensed technician. I recommend using this one for WATER only.')}</div>
+<div class="opt" style="margin-top:1rem">
+<div><h3>🔧 ${T('ฝั่งอุปกรณ์','Hardware side')}</h3>${ul([T('ต้องมีวิธีหมุนวาล์วด้วยมือสำรองเสมอ (ถอดตัวหมุนออกได้)','Always keep a manual way to turn the valve (the turner must be removable)'),T('อย่าใช้กับระบบดับเพลิง สปริงเกอร์ หรือน้ำที่เกี่ยวกับชีวิตและกระบวนการสำคัญที่ปิดผิดพลาดแล้วเกิดอันตราย','Never on fire-fighting, sprinklers, or critical process/life-safety water where a wrong close is dangerous'),T('ปิดวาล์วช้า ๆ ลดน้ำกระแทกท่อ (water hammer) — ตรวจแรงบิดและความฝืดของวาล์ว','Close slowly to avoid water hammer; check valve torque and stiffness'),T('แหล่งจ่ายไฟของวาล์วให้ใช้ตามสเปคผู้ขายและกันน้ำ — ไฟบ้านให้ช่างไฟทำ','Power the valve per the maker\'s spec, protected from water — mains by an electrician')])}</div>
+<div><h3>☁️ ${T('ฝั่งระบบ','System side')}</h3>${ul([T('ทุกคำสั่งต้องล็อกอิน (Cognito) และมีสิทธิ์ตามบทบาท: ดูอย่างเดียว / สั่งได้ / ผู้ดูแล','Every command needs a login (Cognito) and role-based rights: view-only / operator / admin'),T('บันทึกทุกคำสั่ง (ใคร เมื่อไหร่ จากไหน) แก้ไขย้อนหลังไม่ได้','Log every command (who, when, from where), tamper-proof'),T('วาล์วสำคัญ (เช่น น้ำเมน) ให้ขอยืนยัน 2 ขั้นก่อนปิด','Ask for a second confirmation before closing critical valves (e.g. the main)'),T('ตั้งอัตราจำกัดการส่งคำสั่งและแจ้งเตือนเมื่อมีคำสั่งผิดปกติ','Rate-limit commands and alert on unusual ones'),T('เก็บคีย์/Secret ใน Secrets Manager ใบรับรองต่อเกตเวย์แยกตามตัว เพิกถอนได้','Keep keys in Secrets Manager; one certificate per gateway, revocable')])}</div>
+<div><h3>🧠 ${T('ออกแบบให้ล้มเหลวอย่างปลอดภัย','Design to fail safely')}</h3>${ul([T('กฎปิดน้ำเมื่อน้ำรั่ว ต้องทำงานที่เกตเวย์ ไม่ต้องรอคลาวด์','The leak-close rule must run on the gateway, never wait for the cloud'),T('ถ้าเกตเวย์หลุดจากคลาวด์เกิน X นาที ให้แจ้งเตือนผู้ดูแล','If the gateway is offline for X minutes, alert the admin'),T('ทดสอบสั่งปิด-เปิดและทดสอบน้ำรั่วจริงเป็นประจำ (เช่น เดือนละครั้ง)','Test open/close and a real leak trigger regularly (e.g. monthly)'),T('ข้อมูลลูกค้าบ้าน (เวลาใช้น้ำ) เป็นข้อมูลส่วนบุคคล ขอความยินยอมและเก็บเท่าที่จำเป็น','Home customers\' water-use times are personal data; get consent and keep only what is needed')])}</div></div>`;}
+/* ============ chrome / events ============ */
+function go(k){tab=k;LS.s('cdw.vlv.tab',k);document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p_'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));window.scrollTo({top:0});}
+function renderChrome(){$('sub').textContent=T('สั่งเปิด-ปิดวาล์วด้วยระบบของเราเอง เก็บข้อมูลเอง','Control valves with our own system and keep our own data');$('lkHome').textContent='← '+T('หน้าแรก CoreDash','CoreDash home');
+ $('notice').innerHTML='🎛 <b>'+T('แอปตัวอย่างนี้เป็นการจำลอง','This demo app is simulated')+'</b> — '+T('ยังไม่ได้ต่อวาล์วหรือ AWS จริง ใช้ดูหน้าตาและลำดับการทำงานก่อนสร้างระบบจริง','not connected to a real valve or AWS yet; use it to judge the look and flow before building the real system');
+ $('tabs').innerHTML=TABS.map(t=>`<button role="tab" data-t="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]} ${t[2][L()]}</button>`).join('');
+ document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ $('foot').innerHTML=T('คำเตือน: อย่าใช้ตัวหมุนวาล์วนี้เป็นระบบความปลอดภัยของแก๊ส · งานไฟ 220 V ให้ช่างไฟทำ · โค้ดเป็นเทมเพลต ต้องทดสอบก่อนใช้จริง','Warning: do not use this valve turner as a gas safety system · mains work by an electrician · code is a template; test before real use');
+ document.documentElement.lang=lang;document.title='CoreDash Valve Control';}
+function renderAll(){applyTheme();renderChrome();$('p_app').innerHTML=pAPP();$('p_d3').innerHTML=pD3();initCv3();$('p_model').innerHTML=pMODEL();$('p_start').innerHTML=pSTART();$('p_way').innerHTML=pWAY();$('p_inst').innerHTML=pINST();$('p_arch').innerHTML=pARCH();$('p_code').innerHTML=pCODE();$('p_safe').innerHTML=pSAFE();go(tab);paintPipe();live();d3Live();}
+function reD3(){const y=window.scrollY;$('p_d3').innerHTML=pD3();initCv3();window.scrollTo(0,y);}
+function reApp(){const y=window.scrollY;$('p_app').innerHTML=pAPP();paintPipe();live();window.scrollTo(0,y);}
+function render(){if(tab==='d3')d3Live();else reApp();}
+let dayPick=[1,1,1,1,1,1,1];
+function saveSch(){const o={};V.forEach(v=>o[v.id]=v.sch);LS.s('cdw.vlv.sch',JSON.stringify(o));}
+document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let x;const v=V.find(q=>q.id===cur);
+ if(x=c('[data-t]'))return go(x.dataset.t);
+ if(x=c('#langSeg [data-l]')){lang=x.dataset.l;LS.s('cdw.lang',lang);return renderAll();}
+ if(c('#themeBtn')){theme=theme==='dark'?'soft':'dark';LS.s('cdw.labtheme',theme);return applyTheme();}
+ if(x=c('#pal [data-p]')){palK=x.dataset.p;LS.s('cdw.esp.pal',palK);return applyTheme();}
+ if(x=c('#fsSeg [data-f]')){fsz=Math.max(14,Math.min(22,fsz+ +x.dataset.f*1.5));LS.s('cdw.esp.fs',fsz);return applyTheme();}
+ if(x=c('[data-copy]')){const id=x.dataset.copy;try{navigator.clipboard.writeText(CB[id]);}catch(er){}x.textContent='✓';setTimeout(()=>x.textContent=T('คัดลอก','Copy'),1200);return;}
+ if(x=c('[data-scn]')){scn3=x.dataset.scn;LS.s('cdw.vlv.scn',scn3);return reD3();}
+ if(x=c('[data-d3]')){const[id,a]=x.dataset.d3.split(':'),vv=V.find(q=>q.id===id);return a==='5'?cmd(vv,'open',5):cmd(vv,a);}
+ if(c('#bNet2')){net=!net;addLog(net?'g':'w',T('ระบบ','System'),net?T('อินเทอร์เน็ตกลับมา','Internet restored'):T('อินเทอร์เน็ตหลุด (เกตเวย์ทำงานต่อ)','Internet lost (gateway keeps running)'));return reD3();}
+ if(c('#bLeak2')){cur='v1';return leak();}
+ if(x=c('[data-v]')){cur=x.dataset.v;return reApp();}
+ if(c('#bPhone')){phone=!phone;return reApp();}
+ if(c('#bNet')){net=!net;addLog(net?'g':'w',T('ระบบ','System'),net?T('อินเทอร์เน็ตกลับมา','Internet restored'):T('อินเทอร์เน็ตหลุด (เกตเวย์ทำงานต่อ)','Internet lost (gateway keeps running)'));return reApp();}
+ if(c('#bTog')){const open=!v.tgt;return cmd(v,open?'open':'close',0);}
+ if(x=c('[data-tm]'))return cmd(v,'open',+x.dataset.tm);
+ if(x=c('#sD [data-d]')){const i=+x.dataset.d;dayPick[i]=dayPick[i]?0:1;x.classList.toggle('on',!!dayPick[i]);return;}
+ if(c('#bAddS')){const tt=$('sT').value||'07:00',m=Math.max(1,+$('sM').value||15);if(!dayPick.some(q=>q)){toast(T('เลือกวันอย่างน้อย 1 วัน','Pick at least one day'),true);return;}v.sch.push({t:tt,m,d:dayPick.slice(),on:true});v.sch.sort((a,b)=>a.t<b.t?-1:1);saveSch();addLog('g',T('คุณ','You'),T('เพิ่มตารางเวลา ','Added schedule ')+tt+' · '+m+T(' นาที',' min'));return reApp();}
+ if(c('#bTestS')){v.tgt=1;v.until=Date.now()+60000;addLog('g',T('ตารางเวลา (ทดสอบ)','Schedule (test)'),T('เปิดทดสอบ 1 นาที','Test-opened for 1 minute'));return reApp();}
+ if(x=c('[data-sdel]')){v.sch.splice(+x.dataset.sdel,1);saveSch();return reApp();}
+ if(c('#bLeak'))return leak();
+});
+document.addEventListener('input',e=>{const g=e.target.dataset&&e.target.dataset.g;if(g){G[g]=e.target.value;genPaint();}});
+document.addEventListener('change',e=>{const t=e.target,v=V.find(q=>q.id===cur);
+ if(t.id==='snwSel'){snw=t.value;return snwPaint();}
+ if(t.dataset&&t.dataset.done){DONE[t.dataset.done]=t.checked;LS.s('cdw.fld.done',JSON.stringify(DONE));const y=window.scrollY;$('p_inst').innerHTML=pINST();window.scrollTo(0,y);return;}
+ if(t.dataset&&t.dataset.sion!==undefined){v.sch[+t.dataset.sion].on=t.checked;saveSch();return;}
+ if(t.id==='rLeak')leakAuto=t.checked;if(t.id==='rMax')maxAuto=t.checked;
+ if(t.id==='mMode'){mode=t.value;LS.s('cdw.vlv.mode',mode);toast(mode==='live'?T('โหมดใช้งานจริง: จะเรียก API ที่ตั้งไว้','Live mode: calls the configured API'):T('โหมดสาธิต','Demo mode'));}
+ if(t.id==='mApi'){apiBase=t.value.trim();LS.s('cdw.vlv.api',apiBase);}
+ if(t.id==='mTok')apiTok=t.value.trim();});
+let lastT=performance.now(),acc=0;
+function frame(now){const dt=Math.min(.1,(now-lastT)/1000);lastT=now;if(tab==='d3'){tick(dt);tick3(dt);acc+=dt;if(acc>.2){acc=0;d3Live();}draw3();}if(tab==='app'){tick(dt);acc+=dt;if(acc>.2){acc=0;live();if(now-lastCh>2000){lastCh=now;const g=$('vch');if(g)g.innerHTML=chartSVG(V.find(q=>q.id===cur));}}}requestAnimationFrame(frame);}
+renderAll();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
