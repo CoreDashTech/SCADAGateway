@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreDash Factory Lab · จำลอง 10 โรงงาน บน AWS (โหมดจำลอง)</title>
+<style>
+:root{--navy:#2b4468;--navy2:#3e6288;--h1:#2d4a70;--h2:#43698f;--gold:#f0c14b;--cream:#e8edf0;--card:#fbfcfd;--soft:#f1f4f6;--track:#dde4ea;--ink:#1d2d45;--mut:#5f6b80;--ok:#2f8a5b;--warn:#b9741a;--bad:#b83a3a;--blue:#1f6fb2;--line:#d3dbe3;--amb:#fff3d6;--ambt:#6b4a0a;--tipbg:#e9f5ee;--tipbd:#b9dcc5;--warnbg:#fdeeec;--warnbd:#f1c3be;--incbg:#fff2f0;--incbd:#f0b4af;--glass:#25395acc;--hint:#4b5f82;--stage1:#dce8f4;--stage2:#b4c9e0;--stageb:#9fb6d0}
+[data-theme=dark]{--navy:#3a5a8a;--navy2:#2a4166;--h1:#16233b;--h2:#1f3355;--cream:#0f1726;--card:#172236;--soft:#1d2a43;--track:#2a3a58;--ink:#e4ebf7;--mut:#9aabc9;--line:#2a3a58;--amb:#3a3118;--ambt:#f1dba0;--tipbg:#12301f;--tipbd:#235a3a;--warnbg:#3a1c1c;--warnbd:#6a2f2f;--incbg:#3a1d1d;--incbd:#7a3636;--glass:#0b1429cc;--hint:#8fa2cc;--stage1:#1b2f58;--stage2:#0a1328;--stageb:#0b1429;--blue:#6fb1ec;--warn:#e0a247;--ok:#58c88a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Sarabun","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+a{color:var(--blue)}
+header{background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;padding:18px 20px 0}
+.hw{max-width:1240px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.top h1{margin:0;font-size:22px;line-height:1.2}.top small{display:block;color:#b8c3da;font-weight:400;font-size:13px}
+.sp{flex:1}.lk{color:#cdd8ee;text-decoration:none;font-size:14px;border:1px solid #3a4d78;border-radius:999px;padding:6px 14px}.lk:hover{background:#ffffff14}
+.sim{margin:12px 0 0;background:var(--amb);color:var(--ambt);border-radius:10px 10px 0 0;padding:8px 14px;font-size:13.5px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:14px}
+nav.tabs button{border:0;background:transparent;color:#b8c3da;font:inherit;font-weight:600;padding:11px 16px;border-radius:12px 12px 0 0;cursor:pointer;white-space:nowrap}
+nav.tabs button.on{background:var(--cream);color:var(--navy)}nav.tabs button:hover:not(.on){background:#ffffff14;color:#fff}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+section.pg{display:none}section.pg.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 0 #0001}
+.card h2{margin:0 0 6px;font-size:19px}.card h3{margin:14px 0 4px;font-size:16px}
+.mut{color:var(--mut);font-size:13.5px}
+.btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--navy)}.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}.btn.sm{padding:5px 12px;font-size:13px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font:inherit;font-size:14px;cursor:pointer}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stage{position:relative;background:radial-gradient(120% 90% at 50% 0%,var(--stage1) 0%,var(--stage2) 78%);border-radius:16px;overflow:hidden;border:1px solid var(--stageb)}
+#cv{display:block;width:100%;height:600px;touch-action:none;cursor:grab}#cv:active{cursor:grabbing}
+.hud{position:absolute;left:10px;top:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.kp{background:var(--glass);color:#dbe5fa;border:1px solid #ffffff2e;border-radius:14px;padding:6px 12px;backdrop-filter:blur(4px);min-width:112px}
+.kp small{display:block;font-size:11.5px;color:#8fa2cc}.kp b{font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums}.kp.bad b{color:#ff8f8f}.kp.ok b{color:#7be0a4}
+.views{position:absolute;right:10px;bottom:10px;display:flex;gap:5px}
+.views button{background:var(--glass);color:#dbe5fa;border:1px solid #ffffff2e;border-radius:8px;padding:4px 9px;font-size:12.5px;cursor:pointer}.views button:hover{background:#1c2f55}
+.hint{position:absolute;left:12px;bottom:10px;color:var(--hint);font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px}
+@media(max-width:980px){.grid2,.grid3{grid-template-columns:1fr}#cv{height:470px}}
+@media(max-width:700px){.hud{position:static;padding:8px 8px 0}.kp{min-width:0;flex:1 1 30%}.views{position:static;padding:6px 8px;justify-content:flex-end}.hint{position:static;padding:0 10px 8px;text-align:right}}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.ctl label{font-size:14px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.ctl input[type=range]{width:150px}
+pre{background:#0f1b33;color:#dbe5fa;border-radius:12px;padding:12px 14px;overflow:auto;font-size:12.8px;line-height:1.5;margin:6px 0;font-family:ui-monospace,Consolas,Menlo,monospace}
+.pre{position:relative}.pre .cp{position:absolute;right:8px;top:8px;background:#ffffff1a;color:#dbe5fa;border:1px solid #ffffff33;border-radius:8px;font-size:12px;padding:3px 9px;cursor:pointer}
+#log{height:200px;overflow:auto;font-size:12.8px;font-family:ui-monospace,Consolas,Menlo,monospace;background:#0f1b33;color:#b9c8e6;border-radius:12px;padding:10px 12px}
+#log div{margin-bottom:2px}#log .t{color:#6f84b3}#log .g{color:#7be0a4}#log .r{color:#ff8f8f}#log .y{color:var(--gold)}#log .c{color:#7fd3ff}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;border:1.5px solid currentColor}.tag.free{color:var(--ok)}.tag.warn{color:var(--warn)}.tag.bad{color:var(--bad)}
+.inc{border:2px solid var(--incbd);background:var(--incbg);border-radius:14px;padding:10px 12px;margin-bottom:10px;animation:pl 1.4s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 5px #b83a3a22}}
+.inc b{display:block}.inc .tm{height:6px;border-radius:999px;background:#f0d3d0;margin:6px 0;overflow:hidden}.inc .tm i{display:block;height:100%;background:var(--bad);transition:width .3s linear}
+.inc button{display:block;width:100%;text-align:left;margin:4px 0;border:1.5px solid #e0b9b5;background:var(--card);border-radius:10px;padding:7px 11px;font:inherit;font-size:14px;cursor:pointer}.inc button:hover{background:#fff8f7;border-color:var(--bad)}
+.noinc{background:var(--tipbg);border:1px solid var(--tipbd);color:var(--ok);border-radius:12px;padding:10px 14px;font-weight:600}
+.fi h2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.dvc{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;background:var(--soft)}.dvc b{display:block;font-size:15px}
+.bars{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.br{display:flex;align-items:center;gap:8px;font-size:13px}.br span.l{width:128px;color:var(--mut)}.br .bb{flex:1;height:14px;background:var(--track);border-radius:999px;overflow:hidden;display:flex}.br .bb i{display:block;height:100%}.br span.v{width:70px;text-align:right;font-variant-numeric:tabular-nums}
+.prog{height:12px;border-radius:999px;background:var(--track);overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#6fcf97);transition:.3s}
+.lsn{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--card);overflow:hidden}
+.lsn>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;gap:12px;align-items:center;font-weight:700}.lsn>summary::-webkit-details-marker{display:none}
+.lsn .n{width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;flex:none}.lsn.done .n{background:var(--ok);color:#fff}
+.lsn .tm2{margin-left:auto;font-weight:500;color:var(--mut);font-size:13px;white-space:nowrap}
+.lsn .bd{padding:2px 18px 16px 58px}.lsn ol,.lsn ul{margin:6px 0 6px 18px;padding:0}.lsn li{margin-bottom:4px}
+.lsn label.ck{display:inline-flex;gap:8px;align-items:center;margin-top:8px;font-weight:600;cursor:pointer}
+.warnbox{background:var(--warnbg);border:1px solid var(--warnbd);border-left:5px solid var(--bad);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px}
+.tipbox{background:var(--tipbg);border:1px solid var(--tipbd);border-left:5px solid var(--ok);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px}
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ac{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}.ac .ic{font-size:28px}.ac b{display:block}
+table.cal{width:100%;border-collapse:collapse;font-size:14px}table.cal th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;white-space:nowrap}table.cal td{padding:8px 10px;border-bottom:1px solid var(--line)}table.cal td.r,table.cal th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow:auto}
+input[type=number],select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;width:110px;background:var(--card)}
+.tot{font-size:32px;font-weight:800}
+.pc{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);flex:1;min-width:210px}.pc.on{border-color:var(--navy);box-shadow:0 0 0 3px #0f1b3322}.pc b{font-size:15px}.pc .v{font-size:24px;font-weight:800;margin:4px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--card)}.q>b{display:block;margin-bottom:6px}
+.q button{display:block;width:100%;text-align:left;margin:4px 0;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}.q button.ok{background:#e8f5ec;border-color:var(--ok)}.q button.no{background:#fdeceb;border-color:var(--bad)}
+.q .ex{font-size:13.5px;color:var(--mut);margin-top:4px;display:none}.q.done .ex{display:block}
+details.pr{margin-top:8px}details.pr summary{cursor:pointer;font-weight:600;color:var(--blue)}
+
+html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
+.seg{display:inline-flex;background:#ffffff1f;border-radius:999px;padding:3px;gap:2px}.seg button{border:0;background:transparent;color:#dbe5f7;border-radius:999px;padding:5px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}.seg button.on{background:var(--gold);color:#13233f}
+.thb{border:1px solid #ffffff44;background:transparent;color:#dbe5f7;border-radius:999px;padding:6px 13px;font:inherit;font-size:13.5px;cursor:pointer}.thb:hover{background:#ffffff18}
+.lk{border-color:#ffffff44!important}
+[data-theme=dark] .inc button{background:var(--card);color:var(--ink)}[data-theme=dark] .inc button:hover{background:var(--soft)}
+[data-theme=dark] pre{background:#0a1220}[data-theme=dark] .pre .cp{background:#ffffff1a}
+[data-theme=dark] input[type=number],[data-theme=dark] select{background:var(--soft);color:var(--ink);border-color:var(--line)}
+[data-theme=dark] .btn,[data-theme=dark] .chip,[data-theme=dark] .q button{color:var(--ink)}[data-theme=dark] .chip.on,[data-theme=dark] .btn.pri{color:#fff}[data-theme=dark] .btn.gold{color:#13233f}
+[data-theme=dark] .q button.ok{background:#12301f}[data-theme=dark] .q button.no{background:#3a1c1c}
+[data-theme=dark] .fhx{}
+</style>
+</head>
+<body>
+<header><div class="hw">
+ <div class="top"><div class="logo">C</div><h1>CoreDash Factory Lab<small>จำลอง 10 โรงงาน · อุปกรณ์ · AWS · เว็บ coredashtech.com · ค่าใช้จ่าย</small></h1><span class="sp"></span><div class="seg" id="langSeg" title="ภาษา / Language"><button data-l="th">TH</button><button data-l="en">EN</button></div><button class="thb" id="themeBtn" title="สลับธีมสี"><span id="themeIc">🌤</span> <span id="themeTx">นุ่มตา</span></button><a class="lk" href="aws-lab.html">☁ AWS Lab</a><a class="lk" href="./">← CoreDash Water</a></div>
+ <div class="sim">🧪 <b>โหมดจำลองเพื่อการเรียนรู้</b> — โรงงานและชื่อบริษัททั้งหมดเป็นสมมติ ไม่ได้เชื่อมต่อ AWS จริง ไม่มีค่าใช้จ่าย · ตัวเลขเงินคำนวณจากราคาสมมติที่ปรับได้</div>
+ <nav class="tabs" id="tabs"><button data-t="sim" class="on">🏭 โลก 3 มิติ</button><button data-t="sys">🧩 อุปกรณ์ & ระบบ</button><button data-t="cost">💰 ค่าใช้จ่าย</button><button data-t="guide">📘 คู่มือขยาย 10 โรงงาน</button><button data-t="code">💻 โค้ดตัวอย่าง</button><button data-t="quiz">🎯 ทดสอบ</button></nav>
+</div></header>
+<main>
+
+<!-- ===== SIM ===== -->
+<section class="pg on" id="pg-sim">
+ <div class="stage"><canvas id="cv"></canvas>
+  <div class="hud">
+   <div class="kp"><small>📡 ข้อความ / วินาที</small><b id="k_mps">0</b></div>
+   <div class="kp"><small>💸 ค่าใช้จ่ายเดือนนี้</small><b id="k_sp">$0</b></div>
+   <div class="kp" id="kc"><small>🎫 เครดิตคงเหลือ</small><b id="k_cr">$100</b></div>
+   <div class="kp ok"><small>🏭 ออนไลน์</small><b id="k_on">10/10</b></div>
+   <div class="kp" id="kinc"><small>🚨 เหตุการณ์</small><b id="k_inc">0</b></div>
+   <div class="kp"><small>⭐ คะแนน</small><b id="k_sc">0</b></div>
+   <div class="kp"><small>🗓 วันที่จำลอง</small><b id="k_day">1/30</b></div>
+  </div>
+  <div class="views"><button data-v="iso">เฉียง</button><button data-v="top">มุมสูง</button><button data-v="low">ระดับสายตา</button></div>
+  <div class="hint">ลากเพื่อหมุน · ล้อเมาส์/บีบนิ้วเพื่อซูม · แตะโรงงานหรือกล่องเพื่อดูรายละเอียด</div>
+ </div>
+ <div class="card" style="margin-top:12px;padding:12px 14px">
+  <div class="ctl">
+   <label><input type="checkbox" id="run" checked> ▶ เดินเวลา</label>
+   <label>ความเร็ว <input type="range" id="spd" min="1" max="8" step="1" value="3"> <b id="spdv">3×</b></label>
+   <label><input type="checkbox" id="rot" checked> 🔄 หมุนกล้องอัตโนมัติ</label>
+   <label><input type="checkbox" id="mis" checked> 🚨 สร้างเหตุการณ์ (ภารกิจ)</label>
+   <button class="btn sm" id="bRst">↺ เริ่มใหม่</button>
+  </div>
+  <div class="ctl">
+   <label>อุปกรณ์/โรงงาน <input type="range" id="c_D" min="6" max="200" step="2" value="24"> <b id="c_Dv">24</b></label>
+   <label>ส่งทุก <input type="range" id="c_i" min="1" max="60" step="1" value="15"> <b id="c_iv">15 นาที</b></label>
+   <label><input type="checkbox" id="c_b"> 📦 รวมข้อมูล (batching) 6 ค่า/ข้อความ</label>
+   <label><input type="checkbox" id="c_g" checked> 🔌 เกตเวย์ต่อโรงงาน (เชื่อมต่อ 1 จุด)</label>
+  </div>
+  <div class="mut" id="costline"></div>
+ </div>
+ <div class="grid3">
+  <div>
+   <div class="card fi" id="fi"></div>
+  </div>
+  <div>
+   <div class="card"><h2>🚨 ภารกิจ: แก้เหตุการณ์ให้ทัน</h2><div class="mut">เหตุการณ์จะขึ้นที่โรงงานต่าง ๆ เลือกวิธีแก้ที่ถูกก่อนหมดเวลา ได้คะแนน ถ้าเลือกผิดหรือช้าจะเสียคะแนนและค่าเสียหายจำลอง</div><div id="incs" style="margin-top:8px"></div></div>
+   <div class="card"><h2>💸 ค่าใช้จ่ายแยกบริการ (เดือนนี้)</h2><div class="bars" id="svcBars"></div></div>
+  </div>
+  <div>
+   <div class="card"><h2>📜 บันทึกเหตุการณ์</h2><div id="log"></div></div>
+   <div class="card"><h2>🏆 อันดับของคุณ</h2><div id="rank" class="mut"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== SYSTEM ===== -->
+<section class="pg" id="pg-sys">
+ <div class="card"><h2>🧩 อุปกรณ์ในโรงงานหนึ่งแห่ง</h2><div class="mut">ตัวอย่าง 24 เครื่องต่อโรงงาน (ปรับได้ในหน้า “โลก 3 มิติ”) · ทุกชนิดคุยกับ AWS ด้วยภาษากลางเดียวกันคือ MQTT + JSON</div><div class="arch" id="devgrid" style="margin-top:10px"></div></div>
+ <div class="card"><h2>🔌 มีกี่วิธีต่ออุปกรณ์เข้า AWS</h2><div class="arch" id="gwgrid"></div></div>
+ <div class="card"><h2>🌐 ทั้งระบบ 10 โรงงานต่อกันอย่างไร</h2>
+  <ol style="margin:6px 0 0 18px;padding:0"><li><b>ในโรงงาน:</b> มิเตอร์/เซนเซอร์ → DCC หรือเกตเวย์ (Modbus/4-20mA/Pulse แปลงเป็น MQTT)</li><li><b>เชื่อมต่อออก:</b> 4G/NB-IoT หรืออินเทอร์เน็ตโรงงาน ด้วย TLS ใบรับรองประจำเครื่อง</li><li><b>AWS IoT Core:</b> จุดรับกลาง จำแนกโรงงานจากชื่อ topic <code>coredash/{โรงงาน}/{อุปกรณ์}/data</code></li><li><b>IoT Rule → Lambda:</b> ตรวจเกณฑ์ ตัดสินใจเตือน เขียนลง DynamoDB และสำเนาลง S3</li><li><b>SNS:</b> แจ้งเตือนทีมซ่อมตามโรงงาน (อีเมล/เว็บฮุกเข้า LINE)</li><li><b>API Gateway + coredashtech.com (GitHub Pages):</b> แดชบอร์ดของคุณเรียกดูข้อมูลผ่าน API ที่ล็อกอินก่อน</li></ol>
+  <div class="tipbox">💡 โรงงานหนึ่งแห่ง = ผู้เช่าหนึ่งราย (tenant): ให้ใช้ชื่อ topic, แท็ก, สิทธิ์ และงบแยกตามโรงงาน จะดูค่าใช้จ่ายและตัดสิทธิ์รายโรงงานได้ง่าย</div></div>
+</section>
+
+<!-- ===== COST ===== -->
+<section class="pg" id="pg-cost">
+ <div class="card"><h2>💰 ค่าใช้จ่ายโดยประมาณ — 10 โรงงาน</h2>
+  <div class="warnbox">⚠ ราคาต่อหน่วยเป็น <b>ค่าสมมติสำหรับเรียนรู้</b> แก้ไขได้ ราคาจริงขึ้นกับภูมิภาคและเวลา ให้ตรวจที่ aws.amazon.com/pricing และใช้ AWS Pricing Calculator ก่อนตัดสินใจ</div>
+  <div class="ctl"><label>โรงงาน <input type="number" id="cc_F" value="10" min="1" max="100"></label><label>อุปกรณ์เฉลี่ย/โรงงาน <input type="number" id="cc_D" value="24" min="1"></label><label>ส่งทุก (นาที) <input type="number" id="cc_i" value="15" min="1"></label><label>รวม (ค่า/ข้อความ) <input type="number" id="cc_b" value="1" min="1"></label><label>ขนาด/ค่า (KB) <input type="number" id="cc_kb" value="0.5" step="0.1" min="0.1"></label><label>เก็บ DB (วัน) <input type="number" id="cc_r" value="90" min="1"></label><label>ผู้ใช้ดูเว็บ/วัน <input type="number" id="cc_v" value="2000" min="0"></label></div>
+  <label class="mut"><input type="checkbox" id="cc_g" checked> ใช้เกตเวย์ต่อโรงงาน (นับเชื่อมต่อต่อโรงงาน ไม่ใช่ต่ออุปกรณ์)</label>
+  <details class="pr"><summary>ราคาต่อหน่วย (แก้ไขได้)</summary><div class="ctl">
+   <label>IoT $/ล้านข้อความ <input type="number" id="p_iot" value="1" step="0.05"></label><label>IoT $/ล้านนาทีเชื่อมต่อ <input type="number" id="p_conn" value="0.08" step="0.01"></label><label>Lambda $/ล้านครั้ง <input type="number" id="p_lam" value="0.2" step="0.05"></label><label>DDB $/ล้านเขียน <input type="number" id="p_ddb" value="0.625" step="0.025"></label><label>DDB $/GB-เดือน <input type="number" id="p_ddbgb" value="0.25" step="0.05"></label><label>S3 $/GB-เดือน <input type="number" id="p_s3" value="0.025" step="0.005"></label><label>API $/ล้านคำขอ <input type="number" id="p_api" value="1" step="0.1"></label></div></details>
+  <div style="margin-top:14px" class="row"><div><div class="mut">รวมโดยประมาณ</div><div class="tot" id="ct">—</div><div class="mut" id="cth"></div></div><div style="flex:1;min-width:260px"><div class="mut">เครดิต $100 อยู่ได้</div><div class="tot" id="cr_run" style="font-size:26px">—</div><div class="mut">คำนวณจากยอดรวมต่อเดือนด้านซ้าย (แผน Free plan ใช้เครดิตครอบค่าบริการ)</div></div></div>
+ </div>
+ <div class="card"><h2>⚖ เปรียบเทียบ 3 แบบการตั้งค่า</h2><div class="row" id="presets"></div></div>
+ <div class="card"><h2>📊 แยกตามบริการ</h2><div class="bars" id="cBars"></div></div>
+ <div class="card"><h2>🏭 แยกตามโรงงาน</h2><div class="tw"><table class="cal"><thead><tr><th>โรงงาน</th><th>อุตสาหกรรม</th><th class="r">อุปกรณ์</th><th class="r">ข้อความ/เดือน</th><th class="r">≈ USD/เดือน</th><th class="r">≈ บาท/เดือน</th></tr></thead><tbody id="fBody"></tbody></table></div></div>
+ <div class="card"><h2>💡 7 วิธีลดค่าใช้จ่าย</h2><ol style="margin:6px 0 0 18px;padding:0"><li>รวมค่าหลายตัวเป็นข้อความเดียว (batching) — ข้อความเดียวมักจ่ายถูกกว่าหลายข้อความ ตราบที่ขนาดไม่เกินช่วงคิดเงิน</li><li>ส่งเฉพาะเมื่อค่าเปลี่ยนมาก (report by exception) และส่งสรุปรายชั่วโมง</li><li>ใช้เกตเวย์ต่อโรงงาน ลดจำนวนการเชื่อมต่อ</li><li>ตั้ง TTL ใน DynamoDB และย้ายข้อมูลเก่าไป S3 พร้อม Lifecycle</li><li>ใช้ HTTP API แทน REST API และแคชคำตอบฝั่งเว็บ</li><li>ตั้ง Budget รายโรงงานด้วยแท็ก และแจ้งเตือนที่ 50/80/100%</li><li>ลบทรัพยากรทดลองที่ไม่ใช้ทุกสัปดาห์</li></ol></div>
+</section>
+
+<!-- ===== GUIDE ===== -->
+<section class="pg" id="pg-guide">
+ <div class="card"><h2>📘 แผนขยายจาก 1 → 10 โรงงาน ทีละระยะ</h2><div class="mut">ติ๊กเมื่อทำเสร็จ ระบบจำความคืบหน้าไว้ในเบราว์เซอร์ของคุณ</div><div class="prog"><i id="gBar" style="width:0"></i></div><div class="mut" id="gTx"></div>
+  <div class="tipbox">💡 หลักคิด: ทำให้ได้ 1 โรงงานก่อน วัดค่าใช้จ่ายจริง 1–2 สัปดาห์ แล้วค่อยทำซ้ำด้วยสคริปต์ — อย่าสร้าง 10 โรงงานด้วยมือ</div></div>
+ <div id="lessons"></div>
+</section>
+
+<!-- ===== CODE ===== -->
+<section class="pg" id="pg-code">
+ <div class="card"><h2>💻 โค้ดตัวอย่างสำหรับหลายโรงงาน</h2><div class="mut">ทั้งหมดเป็นตัวอย่างเพื่อเรียนรู้ — แก้ ACCOUNT_ID, Region, ชื่อให้ตรงของคุณ · ห้ามอัปโฟลเดอร์ certs/ หรือคีย์ใด ๆ ขึ้น GitHub</div><div class="ctl" id="codeTabs"></div></div>
+ <div id="codeBox"></div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section class="pg" id="pg-quiz">
+ <div class="card"><h2>🎯 ทดสอบความเข้าใจ <span class="tag free" id="qScore">0 / 0</span></h2></div><div id="quizBox"></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DICT={"แต้ม":"pts","โหมดจำลองเพื่อการเรียนรู้": "Learning simulation mode", "โค้ดตัวอย่าง": "Code samples", "ทดสอบความเข้าใจ": "Check your understanding", "รับ": "received", "แจ้งเตือน": "Alerts", "เฉียง": "Angled", "หน้า": "Front", "บน": "Top", "ความเร็ว": "Speed", "บันทึกเหตุการณ์": "Event log", "ค่าสมมติสำหรับเรียนรู้": "assumptions for learning", "ส่งทุก (นาที)": "Send every (min)", "เก็บ DB (วัน)": "DB retention (days)", "ล้านข้อความ": "million messages", "ล้านครั้ง": "million calls", "เดือน": "month", "รายการ": "Item", "รวมโดยประมาณ": "Estimated total", "ตั้ง": "Set a", "อีเมล": "Email", "มิเตอร์น้ำ SMCV4": "SMCV4 water meter", "ขึ้นกับช่องทางที่เลือก": "Depends on the channel you choose", "ฟรีสำหรับเว็บคงที่": "Free for static sites", "ฟรี/โควต้าฟรี": "Free / free quota", "ระวังค่าใช้จ่าย": "Watch the cost", "ค่าใช้จ่าย": "Cost", "ปกติ": "Normal", "ท่อแตก": "Burst pipe", "หน้างาน": "On site", "นาที": "min", "เดียวกัน": "Region", "หัวข้อ": "topic", "ชื่อ": "named", "สร้าง": "Create an", "ทำแล้ว": "Done", "เก็บข้อมูลดิบถาวร": "Permanent raw data", "ให้เว็บดึงข้อมูล": "Lets the website fetch data", "มิเตอร์": "Meter", "คัดลอก": "Copy", "คัดลอกแล้ว ✓": "Copied ✓", "ข้อความ": "messages", "ครั้ง": "calls", "การเขียน": "writes", "ประมาณ": "About", "ฝังไว้ในหน้าเว็บ": "Embed it in the web page", "เพื่อความสวยงาม": "For looks", "ปิด Budget alert": "Turning off Budget alerts", "จำลอง 10 โรงงาน บน AWS (โหมดจำลอง)": "Simulate 10 factories on AWS (simulation)", "จำลอง 10 โรงงาน · อุปกรณ์ · AWS · เว็บ coredashtech.com · ค่าใช้จ่าย": "Simulate 10 factories · devices · AWS · coredashtech.com website · costs", "โรงงานและชื่อบริษัททั้งหมดเป็นสมมติ ไม่ได้เชื่อมต่อ AWS จริง ไม่มีค่าใช้จ่าย · ตัวเลขเงินคำนวณจากราคาสมมติที่ปรับได้": "All factories and company names are fictional; nothing is connected to real AWS and there is no cost · money figures are computed from editable assumed prices", "โลก 3 มิติ": "3D world", "อุปกรณ์ & ระบบ": "Devices & system", "คู่มือขยาย 10 โรงงาน": "Scale-to-10 guide", "ทดสอบ": "Quiz", "ข้อความ / วินาที": "Messages / second", "ค่าใช้จ่ายเดือนนี้": "Spend this month", "เครดิตคงเหลือ": "Credits remaining", "ออนไลน์": "Online", "เหตุการณ์": "Incidents", "คะแนน": "Score", "วันที่จำลอง": "Sim day", "มุมสูง": "Top-down", "ระดับสายตา": "Eye level", "ลากเพื่อหมุน · ล้อเมาส์/บีบนิ้วเพื่อซูม · แตะโรงงานหรือกล่องเพื่อดูรายละเอียด": "Drag to rotate · wheel/pinch to zoom · tap a factory or box for details", "เดินเวลา": "Run time", "หมุนกล้องอัตโนมัติ": "Auto-rotate camera", "สร้างเหตุการณ์ (ภารกิจ)": "Generate incidents (mission)", "เริ่มใหม่": "Restart", "อุปกรณ์/โรงงาน": "Devices / factory", "ส่งทุก": "Send every", "รวมข้อมูล (batching) 6 ค่า/ข้อความ": "Batching (6 readings / message)", "เกตเวย์ต่อโรงงาน (เชื่อมต่อ 1 จุด)": "One gateway per factory (1 connection point)", "ภารกิจ: แก้เหตุการณ์ให้ทัน": "Mission: fix incidents in time", "เหตุการณ์จะขึ้นที่โรงงานต่าง ๆ เลือกวิธีแก้ที่ถูกก่อนหมดเวลา ได้คะแนน ถ้าเลือกผิดหรือช้าจะเสียคะแนนและค่าเสียหายจำลอง": "Incidents appear at different factories. Pick the right fix before time runs out to score points; a wrong or late choice costs points and simulated damage", "ค่าใช้จ่ายแยกบริการ (เดือนนี้)": "Cost by service (this month)", "อันดับของคุณ": "Your rank", "อุปกรณ์ในโรงงานหนึ่งแห่ง": "Devices in one factory", "ตัวอย่าง 24 เครื่องต่อโรงงาน (ปรับได้ในหน้า “โลก 3 มิติ”) · ทุกชนิดคุยกับ AWS ด้วยภาษากลางเดียวกันคือ MQTT + JSON": "Example of 24 devices per factory (adjustable on the “3D world” tab) · every type talks to AWS in the same common language: MQTT + JSON", "มีกี่วิธีต่ออุปกรณ์เข้า AWS": "Ways to connect devices to AWS", "ทั้งระบบ 10 โรงงานต่อกันอย่างไร": "How the 10 factories connect as one system", "ในโรงงาน:": "In the factory:", "มิเตอร์/เซนเซอร์ → DCC หรือเกตเวย์ (Modbus/4-20mA/Pulse แปลงเป็น MQTT)": "meter/sensor → DCC or gateway (Modbus/4-20mA/Pulse converted to MQTT)", "เชื่อมต่อออก:": "Connect out:", "หรืออินเทอร์เน็ตโรงงาน ด้วย TLS ใบรับรองประจำเครื่อง": "or the factory internet, over TLS with a per-device certificate", "จุดรับกลาง จำแนกโรงงานจากชื่อ topic": "central receiving point; identifies the factory from the topic name", "โรงงาน": "factory", "อุปกรณ์": "device", "ตรวจเกณฑ์ ตัดสินใจเตือน เขียนลง DynamoDB และสำเนาลง S3": "checks thresholds, decides to alert, writes to DynamoDB and a copy to S3", "แจ้งเตือนทีมซ่อมตามโรงงาน (อีเมล/เว็บฮุกเข้า LINE)": "alerts the repair team per factory (email/webhook into LINE)", "แดชบอร์ดของคุณเรียกดูข้อมูลผ่าน API ที่ล็อกอินก่อน": "your dashboard fetches data through an API that requires login", "โรงงานหนึ่งแห่ง = ผู้เช่าหนึ่งราย (tenant): ให้ใช้ชื่อ topic, แท็ก, สิทธิ์ และงบแยกตามโรงงาน จะดูค่าใช้จ่ายและตัดสิทธิ์รายโรงงานได้ง่าย": "One factory = one tenant: use topic names, tags, permissions and budgets per factory so costs and access can be managed per factory", "ค่าใช้จ่ายโดยประมาณ — 10 โรงงาน": "Estimated cost — 10 factories", "ราคาต่อหน่วยเป็น": "Unit prices are", "แก้ไขได้ ราคาจริงขึ้นกับภูมิภาคและเวลา ให้ตรวจที่ aws.amazon.com/pricing และใช้ AWS Pricing Calculator ก่อนตัดสินใจ": "editable; real prices depend on region and time — check aws.amazon.com/pricing and use the AWS Pricing Calculator before deciding", "อุปกรณ์เฉลี่ย/โรงงาน": "Average devices / factory", "รวม (ค่า/ข้อความ)": "Batch (readings / message)", "ขนาด/ค่า (KB)": "Size / reading (KB)", "ผู้ใช้ดูเว็บ/วัน": "Web users / day", "ใช้เกตเวย์ต่อโรงงาน (นับเชื่อมต่อต่อโรงงาน ไม่ใช่ต่ออุปกรณ์)": "Use one gateway per factory (count connections per factory, not per device)", "ราคาต่อหน่วย (แก้ไขได้)": "Unit prices (editable)", "ล้านนาทีเชื่อมต่อ": "million connection-minutes", "ล้านเขียน": "million writes", "ล้านคำขอ": "million requests", "เครดิต": "Credits", "อยู่ได้": "last", "คำนวณจากยอดรวมต่อเดือนด้านซ้าย (แผน Free plan ใช้เครดิตครอบค่าบริการ)": "computed from the monthly total on the left (the Free plan uses credits to cover charges)", "เปรียบเทียบ 3 แบบการตั้งค่า": "Compare 3 configurations", "แยกตามบริการ": "By service", "แยกตามโรงงาน": "By factory", "อุตสาหกรรม": "Industry", "ข้อความ/เดือน": "Messages / month", "บาท/เดือน": "THB / month", "วิธีลดค่าใช้จ่าย": "Ways to cut cost", "รวมค่าหลายตัวเป็นข้อความเดียว (batching) — ข้อความเดียวมักจ่ายถูกกว่าหลายข้อความ ตราบที่ขนาดไม่เกินช่วงคิดเงิน": "Combine several readings into one message (batching) — one message is usually cheaper than many, as long as the size stays within the billing step", "ส่งเฉพาะเมื่อค่าเปลี่ยนมาก (report by exception) และส่งสรุปรายชั่วโมง": "Send only when a value changes a lot (report by exception) and send hourly summaries", "ใช้เกตเวย์ต่อโรงงาน ลดจำนวนการเชื่อมต่อ": "Use one gateway per factory to reduce the number of connections", "ตั้ง TTL ใน DynamoDB และย้ายข้อมูลเก่าไป S3 พร้อม Lifecycle": "Set a TTL in DynamoDB and move old data to S3 with a Lifecycle rule", "ใช้ HTTP API แทน REST API และแคชคำตอบฝั่งเว็บ": "Use an HTTP API instead of a REST API and cache answers on the web side", "ตั้ง Budget รายโรงงานด้วยแท็ก และแจ้งเตือนที่ 50/80/100%": "Set a per-factory Budget using tags, with alerts at 50/80/100%", "ลบทรัพยากรทดลองที่ไม่ใช้ทุกสัปดาห์": "Delete unused experiment resources every week", "แผนขยายจาก 1 → 10 โรงงาน ทีละระยะ": "Plan to scale from 1 → 10 factories, phase by phase", "ติ๊กเมื่อทำเสร็จ ระบบจำความคืบหน้าไว้ในเบราว์เซอร์ของคุณ": "Tick when done; progress is remembered in your browser", "หลักคิด: ทำให้ได้ 1 โรงงานก่อน วัดค่าใช้จ่ายจริง 1–2 สัปดาห์ แล้วค่อยทำซ้ำด้วยสคริปต์ — อย่าสร้าง 10 โรงงานด้วยมือ": "Principle: get 1 factory working first, measure real cost for 1–2 weeks, then repeat with scripts — don’t build 10 factories by hand", "โค้ดตัวอย่างสำหรับหลายโรงงาน": "Code samples for multiple factories", "ทั้งหมดเป็นตัวอย่างเพื่อเรียนรู้ — แก้ ACCOUNT_ID, Region, ชื่อให้ตรงของคุณ · ห้ามอัปโฟลเดอร์ certs/ หรือคีย์ใด ๆ ขึ้น GitHub": "Everything here is a learning example — change ACCOUNT_ID, Region and names to yours · never upload the certs/ folder or any keys to GitHub", "พงษ์เจริญฟู้ดส์": "Pongcharoen Foods", "อาหารแปรรูป": "Food processing", "ระยอง": "Rayong", "สยามเท็กซ์ไทล์": "Siam Textile", "สิ่งทอ": "Textiles", "สมุทรสาคร": "Samut Sakhon", "อีสเทิร์นเคมีคอล": "Eastern Chemical", "เคมีภัณฑ์": "Chemicals", "ชลบุรี": "Chonburi", "ไทยออโต้พาร์ท": "Thai Auto Parts", "ชิ้นส่วนยานยนต์": "Auto parts", "ฉะเชิงเทรา": "Chachoengsao", "เจ้าพระยาเปเปอร์": "Chaophraya Paper", "กระดาษ": "Paper", "พระนครศรีอยุธยา": "Ayutthaya", "ภูพานเครื่องดื่ม": "Phuphan Beverage", "เครื่องดื่ม": "Beverages", "ขอนแก่น": "Khon Kaen", "ลานนาอิเล็กทรอนิกส์": "Lanna Electronics", "อิเล็กทรอนิกส์": "Electronics", "ลำพูน": "Lamphun", "ใต้ยางพารา": "Southern Rubber", "ยางพารา": "Rubber", "สงขลา": "Songkhla", "โคราชพลาสติก": "Korat Plastics", "พลาสติก": "Plastics", "นครราชสีมา": "Nakhon Ratchasima", "สระบุรีสตีล": "Saraburi Steel", "เหล็ก": "Steel", "สระบุรี": "Saraburi", "ไหลเข้า-ออกโรงงาน/สายการผลิต": "Flow in/out of the factory / production lines", "ผ่าน DCC": "via DCC", "เซนเซอร์แรงดันท่อ": "Pipe pressure sensor", "จับท่อแตก/แรงดันตก": "Detects bursts / pressure drops", "เกตเวย์": "Gateway", "เซนเซอร์ระดับถัง": "Tank level sensor", "ถังน้ำ/สารเคมี ล้น-ขาด": "Water/chemical tank overflow-empty", "ปั๊ม (สั่นสะเทือน/กระแส)": "Pump (vibration/current)", "พยากรณ์ปั๊มเสีย": "Predicts pump failure", "อุณหภูมิน้ำ/กระบวนการ": "Water/process temperature", "คุมคุณภาพ": "Quality control", "มิเตอร์ไฟฟ้า": "Electricity meter", "เทียบพลังงานต่อปริมาณน้ำ": "Compares energy per volume of water", "ต่อตรง": "direct", "มิเตอร์ SMCV4 + DCC ส่ง MQTT เข้า IoT Core โดยตรงผ่านมือถือ": "The SMCV4 meter + DCC sends MQTT into IoT Core directly over cellular", "เริ่มง่ายที่สุด เหมาะกับมิเตอร์กระจาย": "Easiest to start; good for scattered meters", "เกตเวย์อุตสาหกรรม (Modbus→MQTT)": "Industrial gateway (Modbus→MQTT)", "รวมเซนเซอร์หลายตัวในโรงงาน แล้วเชื่อมต่อ AWS จุดเดียว": "Collects many sensors in the factory and connects to AWS from a single point", "ลดจำนวนการเชื่อมต่อ และเปลี่ยนโปรโตคอลได้": "Fewer connections, and can convert protocols", "รันโค้ดที่ขอบ (edge) ประมวลผลและเก็บคิวเมื่ออินเทอร์เน็ตหลุด": "Runs code at the edge, processes and queues data when the internet drops", "เหมาะเมื่อต้องตัดสินใจเร็วหน้างาน/ออฟไลน์บ่อย": "Good when decisions must be fast on site / offline often", "เครือข่ายโรงงาน": "Factory network", "ช่องทางเชื่อมต่อออกอินเทอร์เน็ต": "Channels to reach the internet", "มี SIM สำรอง และตั้งค่า reconnect อัตโนมัติ": "Have a backup SIM and set up automatic reconnect", "อื่น ๆ (CloudWatch ฯลฯ)": "Other (CloudWatch etc.)", "ทีมซ่อม (LINE/อีเมล)": "Repair team (LINE/email)", "ประตูกลางของทั้ง 10 โรงงาน: ตรวจใบรับรองของอุปกรณ์ทุกเครื่องก่อนรับข้อความ จำแนกโรงงานจากชื่อ topic": "The central gate for all 10 factories: checks every device’s certificate before accepting messages and identifies the factory from the topic name", "คิดตามจำนวนข้อความและนาทีเชื่อมต่อ — ใช้เกตเวย์ต่อโรงงานเพื่อลดจำนวนการเชื่อมต่อ": "Billed by messages and connection minutes — use a gateway per factory to reduce connections", "กฎคัดแยกด้วยภาษาคล้าย SQL: ดึงรหัสโรงงานจาก topic แล้วส่งข้อมูลไป Lambda / S3": "SQL-like routing rule: extracts the factory ID from the topic then forwards data to Lambda / S3", "ค่าใช้จ่ายเล็กน้อยต่อการประมวลผล": "Small cost per execution", "โค้ดตรวจเกณฑ์แยกตามชนิดอุปกรณ์ (ท่อแตก ปั๊มสั่น ถังล้น) และตัดสินใจเตือน": "Code that checks thresholds per device type (burst, pump vibration, tank overflow) and decides whether to alert", "มีโควต้าฟรีรายเดือน ตรวจเงื่อนไขล่าสุด": "Has a monthly free quota; check the latest terms", "เก็บค่าล่าสุดและย้อนหลังสั้น ๆ คีย์แยกตามโรงงาน+อุปกรณ์ ตั้ง TTL ลบเอง": "Stores the latest and short history, keyed by factory+device; set a TTL so it cleans itself", "คิดตามจำนวนการเขียนและพื้นที่เก็บ": "Billed by writes and storage", "เก็บข้อมูลดิบถาวรราคาถูก ใช้ Lifecycle ย้ายไปชั้นถูกลงเมื่อข้อมูลเก่า": "Cheap permanent raw storage; use Lifecycle to move to cheaper tiers as data ages", "ค่าเก็บต่อ GB ต่ำ": "Low per-GB storage cost", "กระจายแจ้งเตือนหลายช่องทาง แยกหัวข้อรายโรงงาน": "Fans alerts out to several channels, with a topic per factory", "อีเมลมีโควต้าฟรี SMS คิดแยก": "Email has a free quota; SMS billed separately", "ทีมซ่อม": "Repair team", "ปลายทางแจ้งเตือน เช่น อีเมลวิศวกรโรงงาน หรือ LINE ผ่านเว็บฮุก": "Alert destination, e.g. factory engineer email or LINE through a webhook", "ประตูให้เว็บดึงข้อมูล: ตรวจสิทธิ์ผู้ใช้ก่อนเรียก Lambda อ่าน DynamoDB": "The gate for the website: checks user permissions before calling Lambda to read DynamoDB", "ใช้ HTTP API ถูกกว่า REST API": "An HTTP API is cheaper than a REST API", "เว็บแดชบอร์ดของคุณ โฮสต์บน GitHub ฟรี เรียกข้อมูลผ่าน API — ห้ามฝังคีย์ AWS ในหน้าเว็บ": "Your dashboard website, hosted free on GitHub, fetching data through an API — never embed AWS keys in the page", "ท่อส่งน้ำหลักรั่ว": "Main water pipe leak", "อัตราไหลกลางคืนสูงผิดปกติ แรงดันท่อตก": "Night flow unusually high, pipe pressure dropping", "ปิดวาล์วช่วงที่รั่วและส่งช่างตรวจท่อ": "Close the valve around the leak and send a crew to check the pipe", "รีสตาร์ทมิเตอร์แล้วรอดู": "Restart the meter and wait and see", "เพิ่มความถี่ส่งข้อมูลเป็นทุก 1 วินาที": "Increase the reporting rate to every 1 second", "ปั๊มสั่นสะเทือนผิดปกติ": "Abnormal pump vibration", "ค่าสั่นสะเทือนเกินเกณฑ์ 3 รอบติด": "Vibration above threshold 3 readings in a row", "สลับไปปั๊มสำรองและแจ้งช่างตรวจ": "Switch to the standby pump and notify the technician", "ปิดแจ้งเตือนของปั๊มทั้งหมด": "Mute all pump alerts", "เปลี่ยน Region ของ AWS": "Change the AWS Region", "เกตเวย์โรงงานออฟไลน์": "Factory gateway offline", "ไม่มีข้อความเข้ามา 20 นาที": "No messages for 20 minutes", "ตรวจสัญญาณ/ซิม/ไฟเลี้ยงที่เกตเวย์ แล้วรีเซ็ต": "Check signal/SIM/power at the gateway, then reset it", "ลบใบรับรองของทุกอุปกรณ์": "Delete every device’s certificate", "ลดความถี่เหลือวันละครั้ง": "Reduce reporting to once a day", "ถังเก็บน้ำระดับสูงใกล้ล้น": "Storage tank level high, near overflow", "ระดับถังเกิน 95%": "Tank level above 95%", "สั่งหยุดปั๊มเติมน้ำและเปิดวาล์วระบาย": "Stop the fill pump and open the relief valve", "ปิดระบบ IoT ทั้งโรงงาน": "Shut down the whole factory’s IoT", "อัปเดตหน้าเว็บ": "Update the web page", "ใบรับรองอุปกรณ์ใกล้หมดอายุ": "Device certificates about to expire", "อุปกรณ์ 6 เครื่องจะเชื่อมต่อไม่ได้ใน 3 วัน": "6 devices will be unable to connect within 3 days", "ออกใบรับรองใหม่และหมุนเปลี่ยน (rotate) ตามแผน": "Issue new certificates and rotate them as planned", "ใช้ใบรับรองเดียวกันทั้งโรงงาน": "Use one shared certificate for the whole factory", "ปล่อยไว้ก่อน": "Leave it for now", "ค่าใช้จ่ายพุ่งผิดปกติ": "Unusual cost spike", "เฟิร์มแวร์บั๊ก ส่งข้อมูลถี่เกิน 60 เท่า": "Firmware bug, sending 60× too often", "ตรวจ Budget alert แล้วลดความถี่/เปิด batching และอัปเดตเฟิร์มแวร์": "Check the Budget alert, then reduce frequency / turn on batching and update the firmware", "ปิดบัญชี AWS ทันที": "Close the AWS account immediately", "สั่งซื้อเครดิตเพิ่ม": "Buy extra credits", "แจ้งเตือนทีมซ่อม —": "Alerted the repair team —", "ขึ้นเดือนใหม่ — ยอดค่าใช้จ่ายรายเดือนเริ่มนับใหม่ (เครดิตยังคงลดลงต่อเนื่อง)": "New month — the monthly cost counter restarts (credits keep decreasing)", "หมดเวลา": "Time ran out", "แก้ถูกต้อง +": "Correct fix +", "วิธีที่เลือกไม่ถูก (-30) —": "That choice was wrong (-30) —", "ปัญหาลุกลาม (-50) · ทางแก้ที่ถูกคือ “": "The problem spread (-50) · the right fix was “", "เริ่มใหม่ — เครดิต": "Restarted — credits", "มือใหม่": "Beginner", "ช่างเทคนิค": "Technician", "วิศวกรระบบ": "Systems engineer", "ผู้จัดการ IoT มือโปร": "IoT pro manager", "แก้สำเร็จ": "Solved", "ครั้ง · พลาด": "times · missed", "เป้าหมาย: คะแนนถึง 1,000 โดยเครดิตเหลือมากกว่า": "Goal: reach 1,000 points with credits left above", "เครดิตหมด! ในชีวิตจริงให้ตั้ง Budget และลดความถี่/เปิด batching ก่อนถึงจุดนี้": "Credits ran out! In real life set a Budget and reduce frequency / enable batching before this point", "มีเหตุการณ์": "Has an incident", "ออฟไลน์": "Offline", "รหัส": "ID", "สุขภาพระบบ": "System health", "เครื่อง": "devices", "อัตราไหลล่าสุด (จำลอง)": "Latest flow rate (simulated)", "ค่าใช้จ่ายโรงงานนี้": "Cost of this factory", "เดือนนี้": "This month", "ประมาณทั้งเดือน": "Estimated full month", "บาท)": "THB)", "ข้อความที่ส่ง (ภาพจำลอง):": "Messages sent (visual sample):", "ตอนนี้ทุกโรงงานปกติ — เหตุการณ์ถัดไปกำลังจะมา…": "All factories are normal right now — the next incident is on its way…", "ประมาณต่อเดือน": "Estimated per month", "บาท) ·": "THB) ·", "อุปกรณ์ ·": "devices ·", "ข้อความ/เดือน · เทียบกับตั้งค่าพื้นฐาน (15 นาที ไม่รวม ต่อทุกอุปกรณ์)": "messages/month · vs baseline (15 min, no batching, connect every device)", "ประหยัด": "saves", "แพงกว่า": "costs more by", "เท่ากัน": "same", "บาท ·": "THB ·", "ข้อความ/เดือน · ต่ออุปกรณ์ ≈": "messages/month · per device ≈", "วัน": "days", "แสดง 10 โรงงานแรก (ทั้งหมด": "Showing the first 10 factories (total", "ส่งทุก 30 นาที · รวม 6 ค่า · เก็บ 30 วัน": "Every 30 min · batch 6 readings · keep 30 days", "มาตรฐาน": "Standard", "ส่งทุก 15 นาที · ไม่รวม · เก็บ 90 วัน": "Every 15 min · no batching · keep 90 days", "ละเอียด": "Detailed", "ส่งทุก 1 นาที · ไม่รวม · เก็บ 365 วัน · เชื่อมต่อทุกอุปกรณ์": "Every 1 min · no batching · keep 365 days · connect every device", "ใช้แบบนี้": "Use this", "ต่อโรงงานประมาณ": "About per factory", "ระยะ 0 · วางรากฐานบัญชี": "Phase 0 · Lay the account foundation", "เปิด MFA ให้ Root และสร้างผู้ใช้ทำงานประจำวัน (IAM Identity Center)": "Turn on MFA for Root and create a user for daily work (IAM Identity Center)", "รวม และแจ้งเตือน 50/80/100% (เมนู Budgets ในหน้า Cost Management)": "total, with alerts at 50/80/100% (Budgets menu in Cost Management)", "เลือก Region เดียวทั้งโปรเจกต์ เช่น ap-southeast-1": "Choose one Region for the whole project, e.g. ap-southeast-1", "ตกลง": "Agree on a", "มาตรฐานการตั้งชื่อ": "naming standard", "ตั้งชื่อให้เป็นระบบตั้งแต่วันแรก — เปลี่ยนทีหลังเจ็บตัวมาก": "Name things systematically from day one — renaming later hurts", "ระยะ 1 · นำร่อง 1 โรงงาน": "Phase 1 · Pilot 1 factory", "เลือกโรงงานที่มีหน้างานง่ายที่สุด ติดมิเตอร์/เซนเซอร์ 5 ตัว + เกตเวย์ 1 ตัว": "Pick the factory with the easiest site; install 5 meters/sensors + 1 gateway", "สร้าง Thing, ใบรับรอง, Policy ด้วยตนเองครั้งแรกเพื่อเรียนรู้ขั้นตอน": "Create the Thing, certificate and Policy by hand the first time to learn the steps", "ส่งข้อมูลจริง 1–2 สัปดาห์ แล้วดูหน้า": "Send real data for 1–2 weeks, then look at", "ว่าบริการไหนกินเงินมากสุด": "to see which service costs the most", "เทียบค่าจริงกับแท็บ “ค่าใช้จ่าย” ปรับราคาสมมติให้ตรง": "Compare real figures with the “Cost” tab and adjust the assumed prices to match", "ผลลัพธ์ที่ต้องได้: ตัวเลข “บาท/อุปกรณ์/เดือน” ของจริง": "Required result: a real “THB / device / month” figure", "ระยะ 2 · ทำให้เป็นสคริปต์": "Phase 2 · Turn it into scripts", "ใช้สคริปต์สร้างอุปกรณ์ทั้งโรงงาน (ดูแท็บ “โค้ดตัวอย่าง”) แทนการคลิกมือ": "Use a script to create all devices in a factory (see the “Code samples” tab) instead of clicking by hand", "ใช้ Policy ตัวเดียวที่ใช้ตัวแปร": "Use a single Policy that uses the variable", "ของแต่ละ Thing": "of each Thing", "เก็บไฟล์ใบรับรองในโฟลเดอร์ที่ไม่ขึ้น Git (ใส่ใน .gitignore) และสำรองในที่ปลอดภัย": "Keep certificate files in a folder that never goes into Git (add to .gitignore) and back them up safely", "ใส่": "Add the", "แท็ก": "tag", "ให้ทรัพยากรเพื่อแยกค่าใช้จ่าย": "to resources to separate costs", "ห้ามอัป certs/ ขึ้น GitHub — ถ้าหลุด ให้เพิกถอนใบรับรองทันที": "Never upload certs/ to GitHub — if it leaks, revoke the certificates immediately", "ระยะ 3 · ขยายเป็น 3 โรงงาน": "Phase 3 · Expand to 3 factories", "สัปดาห์": "week", "ติดตั้งโรงงานที่ 2–3 ด้วยสคริปต์ และตรวจว่าสิทธิ์แยกกันจริง (โรงงาน A ส่งเข้า topic ของ B ไม่ได้)": "Install factories 2–3 with the script and verify permissions are truly separate (factory A cannot publish to B’s topic)", "ตั้ง SNS หัวข้อแยกรายโรงงาน ส่งถึงวิศวกรของโรงงานนั้น": "Create an SNS topic per factory that reaches that factory’s engineer", "เพิ่ม API": "Add the API", "และหน้าเว็บเลือกโรงงานใน coredashtech.com": "and a factory selector on the page in coredashtech.com", "ระยะ 4 · ครบ 10 โรงงาน + เฝ้าระวัง": "Phase 4 · All 10 factories + monitoring", "ตั้ง CloudWatch Alarm: อุปกรณ์เงียบเกิน 30 นาที, Lambda error, ค่า DynamoDB throttle": "Set CloudWatch Alarms: device silent over 30 minutes, Lambda errors, DynamoDB throttles", "เขียน": "Write a", "หน้าเดียวต่อเหตุการณ์ (ท่อรั่ว ปั๊มสั่น เกตเวย์หลุด ใบรับรองหมดอายุ) — คือเนื้อหาของภารกิจในโหมด 3 มิติ": "one-page per incident (leak, pump vibration, gateway down, certificate expiry) — it is the content of the missions in 3D mode", "ซ้อมเหตุการณ์ปีละ 2 ครั้ง": "Rehearse incidents twice a year", "ระยะ 5 · ลดต้นทุนและดูแลระยะยาว": "Phase 5 · Cut cost and look after it long term", "ต่อเนื่อง": "Ongoing", "เปิด batching ที่เกตเวย์ และส่งเมื่อค่าเปลี่ยนมาก": "Turn on batching at the gateway and send when values change a lot", "ตั้ง TTL และ S3 Lifecycle": "Set a TTL and S3 Lifecycle", "ทบทวนค่าใช้จ่ายทุกสัปดาห์ในช่วง 3 เดือนแรก แล้วเป็นรายเดือน": "Review cost weekly for the first 3 months, then monthly", "วางแผนหมุนใบรับรองก่อนหมดอายุ และอัปเดตเฟิร์มแวร์เกตเวย์เป็นรอบ": "Plan certificate rotation before expiry and update gateway firmware in cycles", "เมื่อโตกว่า 10 โรงงาน ให้พิจารณา AWS Organizations แยกบัญชีต่อสภาพแวดล้อม (ทดสอบ/ใช้งานจริง)": "Beyond 10 factories, consider AWS Organizations to separate accounts per environment (test / production)", "ทำระยะนี้เสร็จแล้ว": "I finished this phase", "ระยะ (": "phases (", "โครงสร้างชื่อ (naming)": "Naming structure", "ตกลงรูปแบบก่อนสร้างของจริง": "Agree on the format before building anything real", "โรงงาน        : F01 … F10": "Factory        : F01 … F10", "อุปกรณ์        : F01-D001 … F01-D024": "Device         : F01-D001 … F01-D024", "ชนิดอุปกรณ์     : flow | press | level | pump | temp | power": "Device type    : flow | press | level | pump | temp | power", "แท็ก AWS       : factory=F01 , env=prod , app=coredash": "AWS tags       : factory=F01 , env=prod , app=coredash", "ตาราง DynamoDB : PK = factoryId#deviceId , SK = ts": "DynamoDB table : PK = factoryId#deviceId , SK = ts", "สคริปต์สร้างอุปกรณ์ทั้งโรงงาน": "Script that creates all devices of a factory", "ต้องตั้ง aws configure ด้วยผู้ใช้ IAM ของคุณก่อน · รันทีละโรงงานเพื่อทดสอบ": "Run aws configure with your IAM user first · run one factory at a time to test", "ใส่รหัสโรงงาน เช่น F01": "enter a factory code, e.g. F01", "แล้ว": "then", "สำคัญมาก)": "very important)", "กันไฟล์คีย์หลุดขึ้น GitHub — วางไว้ที่รากของโปรเจกต์": "Stops key files leaking to GitHub — place it at the project root", "ตัวเดียวใช้ทั้ง 10 โรงงาน": "one policy for all 10 factories", "ใช้แอตทริบิวต์ factory ของ Thing เป็นตัวแปร — แต่ละเครื่องส่งได้เฉพาะ topic ของโรงงานตัวเอง": "Uses the Thing’s factory attribute as a variable — each device can publish only to its own factory’s topic", "แยกโรงงานจากชื่อ topic": "separate factories by topic name", "รหัสโรงงาน, topic(3) = รหัสอุปกรณ์": "factory ID, topic(3) = device ID", "รับข้อมูลหลายค่าพร้อมกัน (batch)": "accepts several readings at once (batch)", "รองรับข้อความที่รวมหลายค่า (readings) และเขียนลง DynamoDB ทีละ 25 รายการ": "Supports messages carrying several readings and writes to DynamoDB 25 items at a time", "ปรับตามอุปกรณ์จริง": "adjust to the real devices", "หัวข้อแยกรายโรงงาน": "a topic per factory", "ตาราง DynamoDB หลายโรงงาน": "DynamoDB table for multiple factories", "ตั้งตอนสร้างตาราง — มี GSI สำหรับดูทั้งโรงงานตามเวลา": "Set when creating the table — includes a GSI to view a whole factory by time", "เช่น F01#F01-D001": "e.g. F01#F01-D001", "เปิดใช้งาน)": "enabled)", "ดูข้อมูลทั้งโรงงานตามเวลา": "view a whole factory by time", "ค่าล่าสุดของเครื่อง: Query pk = :pk, ScanIndexForward=false, Limit=1": "Latest value of a device: Query pk = :pk, ScanIndexForward=false, Limit=1", "ทั้งโรงงานล่าสุด    : Query GSI-1 factoryId = :f, ScanIndexForward=false, Limit=50": "Latest of a whole factory   : Query GSI-1 factoryId = :f, ScanIndexForward=false, Limit=50", "แจ้งเตือนรายโรงงาน (CLI)": "per-factory alerts (CLI)", "สร้างไฟล์ budget.json และ notify.json แล้วรันคำสั่ง — แทน F01 ด้วยโรงงานอื่นได้": "Create the files budget.json and notify.json, then run the command — replace F01 with other factories", "หมายเหตุ: ต้องเปิดใช้ Cost Allocation Tag (factory) ใน Billing ก่อน แท็กจึงใช้กรองงบได้": "Note: enable the Cost Allocation Tag (factory) in Billing first so the tag can filter budgets", "เว็บ coredashtech.com เลือกโรงงาน": "Website coredashtech.com with factory selector", "เรียก API ที่มีการยืนยันตัวตน — ไม่มีคีย์ AWS ในหน้าเว็บ": "Calls an authenticated API — no AWS keys in the page", "ทำไมต้องใช้ชื่อ topic และแท็กแยกรายโรงงาน?": "Why use per-factory topic names and tags?", "เพื่อแยกสิทธิ์ ค่าใช้จ่าย และการแจ้งเตือนของแต่ละโรงงาน": "To separate permissions, costs and alerts of each factory", "เพราะ AWS บังคับ": "Because AWS requires it", "โรงงานคือผู้เช่า (tenant) การแยกชัดเจนทำให้ดูค่าใช้จ่ายและตัดสิทธิ์รายโรงงานได้": "A factory is a tenant; clear separation makes per-factory costs and access easy to manage", "ข้อใดลดค่าใช้จ่ายได้มากเมื่อมีอุปกรณ์หลายร้อยเครื่อง?": "What saves the most when you have hundreds of devices?", "ใช้เกตเวย์ต่อโรงงานและรวมหลายค่าเป็นข้อความเดียว": "Use a gateway per factory and combine several readings into one message", "ส่งทุกวินาที": "Send every second", "ค่าใช้จ่ายหลักมาจากจำนวนข้อความและการเชื่อมต่อ": "The main cost comes from the number of messages and connections", "ควรขยายจาก 1 เป็น 10 โรงงานอย่างไร?": "How should you scale from 1 to 10 factories?", "ติดตั้ง 10 แห่งพร้อมกันด้วยมือ": "Install all 10 at once by hand", "นำร่อง 1 โรงงาน วัดต้นทุนจริง แล้วทำซ้ำด้วยสคริปต์": "Pilot 1 factory, measure real cost, then repeat with scripts", "รอให้ AWS ทำให้": "Wait for AWS to do it", "ได้ตัวเลขจริงและขั้นตอนที่ทำซ้ำได้ ก่อนลงทุนเต็มรูปแบบ": "You get real numbers and a repeatable process before a full investment", "ไฟล์ใบรับรองของอุปกรณ์ควรเก็บอย่างไร?": "How should device certificate files be stored?", "ในโฟลเดอร์ certs/ ที่อยู่ใน .gitignore และสำรองในที่ปลอดภัย": "In a certs/ folder listed in .gitignore, with a safe backup", "อัปไว้ใน GitHub เพื่อสำรอง": "Upload to GitHub as a backup", "เป็นสาธารณะ ใครได้คีย์ก็ปลอมเป็นอุปกรณ์ของคุณได้": "is public — anyone who gets the key can impersonate your device", "เมื่อเกตเวย์โรงงานออฟไลน์ 20 นาที ควรทำอะไรก่อน?": "When a factory gateway has been offline for 20 minutes, what first?", "ตรวจซิม/สัญญาณ/ไฟเลี้ยงที่เกตเวย์แล้วรีเซ็ต": "Check SIM/signal/power at the gateway, then reset it", "ลบใบรับรองทั้งหมด": "Delete all certificates", "ปิดบัญชี AWS": "Close the AWS account", "เริ่มจากสาเหตุที่พบบ่อยและแก้ง่ายที่สุด เช่น สัญญาณและไฟเลี้ยง": "Start with the most common and easiest causes, such as signal and power", "คำเตือนสำคัญที่สุดเรื่องเว็บบน GitHub Pages คืออะไร?": "What is the most important warning about a website on GitHub Pages?", "ห้ามฝังคีย์ AWS ในหน้าเว็บ ใช้ API ที่ยืนยันตัวตนแทน": "Never embed AWS keys in the page; use an authenticated API instead", "ต้องใช้สีน้ำเงินเท่านั้น": "It must be blue only", "ต้องมีแค่หน้าเดียว": "It must be a single page", "โค้ดหน้าเว็บทุกบรรทัดเปิดดูได้ — ใครเห็นคีย์ก็ใช้บัญชีคุณได้": "Every line of page code is viewable — anyone who sees a key can use your account", "พร้อมแล้ว — 10 โรงงานออนไลน์ · เหตุการณ์แรกจะมาในไม่กี่วินาที": "Ready — 10 factories online · the first incident arrives in a few seconds", "นุ่มตา": "Soft", "โหมดมืด": "Dark", "มืด": "Dark", "สลับธีมสี": "Switch colour theme", "ภาษา": "Language"};
+const KEYS=Object.keys(DICT).sort((a,b)=>b.length-a.length);
+const RE=new RegExp(KEYS.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+const THR=/[\u0E00-\u0E7F]/;
+let LANG='th',THEME='soft';
+try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='th')localStorage.setItem('cdw.lang',JSON.stringify(q));LANG=JSON.parse(localStorage.getItem('cdw.lang')||'"th"')==='en'?'en':'th';}catch(e){}
+try{THEME=localStorage.getItem('cdw.labtheme')==='dark'?'dark':'soft';}catch(e){}
+const orig=new WeakMap(),origA=new WeakMap();
+const tr=s=>{if(LANG!=='en'||s==null)return s;s=String(s);return THR.test(s)?s.replace(RE,m=>DICT[m]):s;};
+function doNode(n){const v=n.nodeValue;if(LANG==='en'){if(v&&THR.test(v)){if(!orig.has(n))orig.set(n,v);const t=v.replace(RE,m=>DICT[m]);if(t!==v)n.nodeValue=t;}}else if(orig.has(n)){const o=orig.get(n);if(n.nodeValue!==o)n.nodeValue=o;orig.delete(n);}}
+function doAttr(e){const v=e.getAttribute('title');if(LANG==='en'){if(v&&THR.test(v)){if(!origA.has(e))origA.set(e,v);e.setAttribute('title',v.replace(RE,m=>DICT[m]));}}else if(origA.has(e)){e.setAttribute('title',origA.get(e));origA.delete(e);}}
+function walk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;return p&&(p.nodeName==='SCRIPT'||p.nodeName==='STYLE')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});const a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(doNode);if(root.querySelectorAll)root.querySelectorAll('[title]').forEach(doAttr);if(root.getAttribute&&root.hasAttribute('title'))doAttr(root);}
+const mo=new MutationObserver(ms=>{if(LANG!=='en')return;ms.forEach(m=>{if(m.type==='characterData')doNode(m.target);else m.addedNodes.forEach(a=>{if(a.nodeType===3)doNode(a);else if(a.nodeType===1)walk(a);});});});
+mo.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+const T0=document.title;
+function applyLang(){document.documentElement.lang=LANG;document.title=LANG==='en'?tr(T0):T0;walk(document.body);document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));}
+function applyTheme(){document.documentElement.dataset.theme=THEME;const i=document.getElementById('themeIc'),t=document.getElementById('themeTx');if(i)i.textContent=THEME==='dark'?'🌙':'🌤';if(t)t.textContent=THEME==='dark'?'โหมดมืด':'นุ่มตา';}
+window.__tr=tr;window.__lang=()=>LANG;window.__theme=()=>THEME;
+document.documentElement.dataset.theme=THEME;
+function boot(){applyTheme();applyLang();document.querySelectorAll('#langSeg button').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;try{localStorage.setItem('cdw.lang',JSON.stringify(LANG));}catch(e){}applyLang();applyTheme();});
+ const tb=document.getElementById('themeBtn');if(tb)tb.onclick=()=>{THEME=THEME==='dark'?'soft':'dark';try{localStorage.setItem('cdw.labtheme',THEME);}catch(e){}applyTheme();};}
+window.__i18nBoot=boot;
+})();
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const tr=window.__tr||(s=>s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const fmt=(n,d=0)=>n.toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=(n)=>'$'+(n>=100?fmt(n):n>=1?fmt(n,2):n.toFixed(3));
+function tab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('section.pg').forEach(s=>s.classList.toggle('on',s.id==='pg-'+t));if(t==='sim')resize();history.replaceState(null,'','#'+t);}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+/* ================= data ================= */
+const FACT=[['พงษ์เจริญฟู้ดส์','อาหารแปรรูป','ระยอง','#e0902a',1.4],['สยามเท็กซ์ไทล์','สิ่งทอ','สมุทรสาคร','#8a5cc2',1],['อีสเทิร์นเคมีคอล','เคมีภัณฑ์','ชลบุรี','#d4447c',1.2],['ไทยออโต้พาร์ท','ชิ้นส่วนยานยนต์','ฉะเชิงเทรา','#3b6fd4',.8],['เจ้าพระยาเปเปอร์','กระดาษ','พระนครศรีอยุธยา','#2f8a8a',1.1],['ภูพานเครื่องดื่ม','เครื่องดื่ม','ขอนแก่น','#5b9b2f',.9],['ลานนาอิเล็กทรอนิกส์','อิเล็กทรอนิกส์','ลำพูน','#1f9bd1',1.3],['ใต้ยางพารา','ยางพารา','สงขลา','#b8892b',.7],['โคราชพลาสติก','พลาสติก','นครราชสีมา','#c2569a',1],['สระบุรีสตีล','เหล็ก','สระบุรี','#d4513a',1]];
+const DT=[['💧','มิเตอร์น้ำ SMCV4','ไหลเข้า-ออกโรงงาน/สายการผลิต','MQTT ผ่าน DCC','#1f6fb2',8],['🧭','เซนเซอร์แรงดันท่อ','จับท่อแตก/แรงดันตก','4-20mA → เกตเวย์','#2f8a8a',5],['🛢','เซนเซอร์ระดับถัง','ถังน้ำ/สารเคมี ล้น-ขาด','4-20mA/Modbus → เกตเวย์','#b8892b',4],['⚙️','ปั๊ม (สั่นสะเทือน/กระแส)','พยากรณ์ปั๊มเสีย','Modbus → เกตเวย์','#e07b24',4],['🌡','อุณหภูมิน้ำ/กระบวนการ','คุมคุณภาพ','Modbus/MQTT','#d4513a',2],['⚡','มิเตอร์ไฟฟ้า','เทียบพลังงานต่อปริมาณน้ำ','Modbus → เกตเวย์','#c2a21a',1]];
+const GW=[['🔌','DCC-MQ ต่อตรง','มิเตอร์ SMCV4 + DCC ส่ง MQTT เข้า IoT Core โดยตรงผ่านมือถือ','เริ่มง่ายที่สุด เหมาะกับมิเตอร์กระจาย'],['🧰','เกตเวย์อุตสาหกรรม (Modbus→MQTT)','รวมเซนเซอร์หลายตัวในโรงงาน แล้วเชื่อมต่อ AWS จุดเดียว','ลดจำนวนการเชื่อมต่อ และเปลี่ยนโปรโตคอลได้'],['🟧','AWS IoT Greengrass','รันโค้ดที่ขอบ (edge) ประมวลผลและเก็บคิวเมื่ออินเทอร์เน็ตหลุด','เหมาะเมื่อต้องตัดสินใจเร็วหน้างาน/ออฟไลน์บ่อย'],['📶','4G / NB-IoT / เครือข่ายโรงงาน','ช่องทางเชื่อมต่อออกอินเทอร์เน็ต','มี SIM สำรอง และตั้งค่า reconnect อัตโนมัติ']];
+
+/* ================= config / cost ================= */
+const CFG={F:10,D:24,i:15,b:1,kb:.5,r:90,v:2000,g:true};
+const PR={iot:1,conn:.08,lam:.2,ddb:.625,ddbgb:.25,s3:.025,api:1};
+const W=FACT.map(f=>f[4]),WS=W.reduce((a,b)=>a+b,0);
+const devOf=(c,i)=>Math.max(1,Math.round(c.D*W[i%10]*10/WS*(c.F/Math.min(10,c.F))));
+function costOf(c){let dev=0;for(let i=0;i<c.F;i++)dev+=devOf(c,i);
+ const readings=dev*43200/c.i,msgs=readings/c.b,units=Math.max(1,Math.ceil(c.kb*c.b/5));
+ const conns=c.g?c.F:dev;
+ const s={iot:msgs*units/1e6*PR.iot+conns*43200/1e6*PR.conn,lam:msgs/1e6*PR.lam,ddb:readings/1e6*Math.max(1,Math.ceil(c.kb))*PR.ddb+readings*c.kb*(c.r/30)/1048576*PR.ddbgb,s3:readings*c.kb/1048576*6*PR.s3,api:c.v*30*5/1e6*PR.api};
+ const sub=s.iot+s.lam+s.ddb+s.s3+s.api;s.other=sub*.1;const tot=sub+s.other;return {s,tot,dev,msgs,readings};}
+const SVC=[['iot','☁ IoT Core','#5b9b2f'],['lam','λ Lambda','#e07b24'],['ddb','🗄 DynamoDB','#3b6fd4'],['s3','📦 S3','#4f9a3d'],['api','🚪 API Gateway','#b83a8f'],['other','📈 อื่น ๆ (CloudWatch ฯลฯ)','#8a94a8']];
+function bars(el,s,tot){const mx=Math.max(...SVC.map(x=>s[x[0]]),1e-9);$(el).innerHTML=SVC.map(x=>`<div class="br"><span class="l">${x[1]}</span><div class="bb"><i style="width:${Math.max(1,s[x[0]]/mx*100)}%;background:${x[2]}"></i></div><span class="v">${usd(s[x[0]])}</span></div>`).join('');}
+
+/* ================= log ================= */
+const logEl=$('log');function log(c,m){const d=document.createElement('div'),t=new Date().toLocaleTimeString('th-TH');d.innerHTML=`<span class="t">${t}</span> <span class="${c}"></span>`;d.lastChild.textContent=m;logEl.appendChild(d);while(logEl.children.length>70)logEl.removeChild(logEl.firstChild);logEl.scrollTop=logEl.scrollHeight;}
+
+/* ================= entities (positions) ================= */
+const E={};const RING=7.6;
+FACT.forEach((f,i)=>{const a=i/10*Math.PI*2-Math.PI/2;E['f'+i]={id:'f'+i,kind:'fac',i,n:f[0],x:Math.cos(a)*RING,z:Math.sin(a)*RING,a,col:f[3],ang:a};});
+E.iot={id:'iot',kind:'aws',n:'AWS IoT Core',x:0,z:0,w:1.1,h:2.7,d:1.1,c:'#5b9b2f',ic:'☁️'};
+E.rule={id:'rule',kind:'aws',n:'IoT Rule',x:-1.7,z:.2,w:.55,h:.55,d:.55,c:'#c27c12',ic:'🔀'};
+E.lam={id:'lam',kind:'aws',n:'Lambda',x:1.8,z:-1.3,w:.6,h:.8,d:.6,c:'#e07b24',ic:'λ'};
+E.ddb={id:'ddb',kind:'aws',n:'DynamoDB',x:-1.8,z:-1.4,w:.7,h:.7,d:.7,c:'#3b6fd4',ic:'🗄'};
+E.s3={id:'s3',kind:'aws',n:'S3',x:-1.9,z:1.5,w:.7,h:.55,d:.7,c:'#4f9a3d',ic:'📦'};
+E.sns={id:'sns',kind:'aws',n:'SNS',x:1.9,z:1.4,w:.55,h:.55,d:.55,c:'#d4447c',ic:'🔔'};
+E.ntf={id:'ntf',kind:'aws',n:'ทีมซ่อม (LINE/อีเมล)',x:3.2,z:2.7,w:.6,h:.6,d:.6,c:'#8a5cc2',ic:'📲'};
+E.api={id:'api',kind:'aws',n:'API Gateway',x:.2,z:-2.7,w:.7,h:.8,d:.7,c:'#b83a8f',ic:'🚪'};
+E.web={id:'web',kind:'aws',n:'coredashtech.com',x:.2,z:-11.2,w:1.6,h:1,d:1,c:'#17284a',ic:'🖥',gold:1};
+const LINKS=[['iot','rule'],['iot','lam'],['lam','ddb'],['iot','s3'],['lam','sns'],['sns','ntf'],['ddb','api'],['api','web']];
+const INFO={
+ iot:['AWS IoT Core','ประตูกลางของทั้ง 10 โรงงาน: ตรวจใบรับรองของอุปกรณ์ทุกเครื่องก่อนรับข้อความ จำแนกโรงงานจากชื่อ topic','warn','คิดตามจำนวนข้อความและนาทีเชื่อมต่อ — ใช้เกตเวย์ต่อโรงงานเพื่อลดจำนวนการเชื่อมต่อ'],
+ rule:['IoT Rule','กฎคัดแยกด้วยภาษาคล้าย SQL: ดึงรหัสโรงงานจาก topic แล้วส่งข้อมูลไป Lambda / S3','warn','ค่าใช้จ่ายเล็กน้อยต่อการประมวลผล'],
+ lam:['AWS Lambda','โค้ดตรวจเกณฑ์แยกตามชนิดอุปกรณ์ (ท่อแตก ปั๊มสั่น ถังล้น) และตัดสินใจเตือน','free','มีโควต้าฟรีรายเดือน ตรวจเงื่อนไขล่าสุด'],
+ ddb:['DynamoDB','เก็บค่าล่าสุดและย้อนหลังสั้น ๆ คีย์แยกตามโรงงาน+อุปกรณ์ ตั้ง TTL ลบเอง','warn','คิดตามจำนวนการเขียนและพื้นที่เก็บ'],
+ s3:['Amazon S3','เก็บข้อมูลดิบถาวรราคาถูก ใช้ Lifecycle ย้ายไปชั้นถูกลงเมื่อข้อมูลเก่า','free','ค่าเก็บต่อ GB ต่ำ'],
+ sns:['Amazon SNS','กระจายแจ้งเตือนหลายช่องทาง แยกหัวข้อรายโรงงาน','free','อีเมลมีโควต้าฟรี SMS คิดแยก'],
+ ntf:['ทีมซ่อม','ปลายทางแจ้งเตือน เช่น อีเมลวิศวกรโรงงาน หรือ LINE ผ่านเว็บฮุก','free','ขึ้นกับช่องทางที่เลือก'],
+ api:['API Gateway','ประตูให้เว็บดึงข้อมูล: ตรวจสิทธิ์ผู้ใช้ก่อนเรียก Lambda อ่าน DynamoDB','warn','ใช้ HTTP API ถูกกว่า REST API'],
+ web:['coredashtech.com (GitHub Pages)','เว็บแดชบอร์ดของคุณ โฮสต์บน GitHub ฟรี เรียกข้อมูลผ่าน API — ห้ามฝังคีย์ AWS ในหน้าเว็บ','free','GitHub Pages ฟรีสำหรับเว็บคงที่']
+};
+
+/* ================= state ================= */
+const ST={day:0,hr:0,spend:0,credit:100,score:0,mps:0,paid:{iot:0,lam:0,ddb:0,s3:0,api:0,other:0},rec:{solved:0,failed:0}};
+const FS=FACT.map((f,i)=>({online:true,health:100,inc:null,flow:[],msgs:0,spend:0,period:2+Math.random()*2,t:Math.random()*3}));
+let incs=[],selId='f0',incId=0,nextInc=6,packets=[],smoke=[],pulses={};
+const IT=[
+ {k:'leak',ic:'💧',t:'ท่อส่งน้ำหลักรั่ว',d:'อัตราไหลกลางคืนสูงผิดปกติ แรงดันท่อตก',a:['ปิดวาล์วช่วงที่รั่วและส่งช่างตรวจท่อ','รีสตาร์ทมิเตอร์แล้วรอดู','เพิ่มความถี่ส่งข้อมูลเป็นทุก 1 วินาที'],c:0},
+ {k:'pump',ic:'⚙️',t:'ปั๊มสั่นสะเทือนผิดปกติ',d:'ค่าสั่นสะเทือนเกินเกณฑ์ 3 รอบติด',a:['สลับไปปั๊มสำรองและแจ้งช่างตรวจ','ปิดแจ้งเตือนของปั๊มทั้งหมด','เปลี่ยน Region ของ AWS'],c:0},
+ {k:'off',ic:'📴',t:'เกตเวย์โรงงานออฟไลน์',d:'ไม่มีข้อความเข้ามา 20 นาที',a:['ตรวจสัญญาณ/ซิม/ไฟเลี้ยงที่เกตเวย์ แล้วรีเซ็ต','ลบใบรับรองของทุกอุปกรณ์','ลดความถี่เหลือวันละครั้ง'],c:0},
+ {k:'tank',ic:'🛢',t:'ถังเก็บน้ำระดับสูงใกล้ล้น',d:'ระดับถังเกิน 95%',a:['สั่งหยุดปั๊มเติมน้ำและเปิดวาล์วระบาย','ปิดระบบ IoT ทั้งโรงงาน','อัปเดตหน้าเว็บ'],c:0},
+ {k:'cert',ic:'🔐',t:'ใบรับรองอุปกรณ์ใกล้หมดอายุ',d:'อุปกรณ์ 6 เครื่องจะเชื่อมต่อไม่ได้ใน 3 วัน',a:['ออกใบรับรองใหม่และหมุนเปลี่ยน (rotate) ตามแผน','ใช้ใบรับรองเดียวกันทั้งโรงงาน','ปล่อยไว้ก่อน'],c:0},
+ {k:'cost',ic:'💸',t:'ค่าใช้จ่ายพุ่งผิดปกติ',d:'เฟิร์มแวร์บั๊ก ส่งข้อมูลถี่เกิน 60 เท่า',a:['ตรวจ Budget alert แล้วลดความถี่/เปิด batching และอัปเดตเฟิร์มแวร์','ปิดบัญชี AWS ทันที','สั่งซื้อเครดิตเพิ่ม'],c:0}
+];
+const shuf=a=>{const o=a.map((t,i)=>[t,i]);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return o;};
+
+/* ================= 3D engine ================= */
+const cv=$('cv'),cx=cv.getContext('2d');let CW=900,CH=600,DPR=1;
+const MOB=window.innerWidth<700;
+const cam={yaw:-.5,pitch:MOB?.85:.62,zoom:1,tyaw:-.5,tpitch:MOB?.85:.62};
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);const r=cv.getBoundingClientRect();CW=r.width||900;CH=r.height||600;cv.width=CW*DPR;cv.height=CH*DPR;}
+window.addEventListener('resize',resize);
+function proj(x,y,z){const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
+ const x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*cp-z1*sp,z2=y*sp+z1*cp;
+ const sc=(MOB?Math.min(CW/17,CH/15):Math.min(CW/20,CH/13.8))*cam.zoom,p=1/(1+z2*.03);
+ return {x:CW/2+x1*sc*p,y:CH*.6-(y1-.2)*sc*p,z:z2,s:sc*p};}
+const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;return `rgb(${Math.min(255,r*f)|0},${Math.min(255,g*f)|0},${Math.min(255,b*f)|0})`;};
+const THM=()=>document.documentElement.dataset.theme==='dark'?{grid:'#ffffff10',edge:'#ffffff2a',chip:'#25385fee',chipTx:'#e6eeff',sub:'#8fa2cc',lk:'#4a6aa8',pk:1,smoke:'#cfd8ea',zone:1}:{grid:'#2a4a7a26',edge:'#ffffff80',chip:'#223452ee',chipTx:'#f4f8ff',sub:'#b4c4de',lk:'#5878ad',pk:.74,smoke:'#8e9bb0',zone:1};
+const pcol=c=>{const k=THM().pk;return k===1||!/^#[0-9a-f]{6}$/i.test(c)?c:shade(c,k);};
+const FACES=[[4,5,7,6],[1,0,2,3],[5,1,3,7],[0,4,6,2],[6,7,3,2]],FF=[1,.78,.88,.7,1.18];
+function rot(px,pz,a){return [px*Math.cos(a)-pz*Math.sin(a),px*Math.sin(a)+pz*Math.cos(a)];}
+/* part = {x,y,z,w,h,d,c,ang,glow} → returns screen bb and draws */
+function partZ(p){return proj(p.x,0,p.z).z;}
+function drawPart(p){const hw=p.w/2,hd=p.d/2,a=p.ang||0,V=[];
+ for(let i=0;i<8;i++){const lx=i&1?hw:-hw,lz=i&4?hd:-hd,r=rot(lx,lz,a);V.push(proj(p.x+r[0],p.y+(i&2?p.h:0),p.z+r[1]));}
+ let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;V.forEach(v=>{mnx=Math.min(mnx,v.x);mxx=Math.max(mxx,v.x);mny=Math.min(mny,v.y);mxy=Math.max(mxy,v.y);});p.bb=[mnx,mny,mxx,mxy];
+ const fl=[];FACES.forEach((f,fi)=>{const q=f.map(i=>V[i]);let ar=0;for(let i=0;i<4;i++){const n=q[(i+1)%4];ar+=q[i].x*n.y-n.x*q[i].y;}if(ar<0)fl.push({q,fi,z:(q[0].z+q[1].z+q[2].z+q[3].z)/4});});
+ cx.save();if(p.glow>0){cx.shadowColor=p.gc||p.c;cx.shadowBlur=28*p.glow;}
+ fl.sort((m,n)=>n.z-m.z).forEach(o=>{cx.beginPath();o.q.forEach((q,i)=>i?cx.lineTo(q.x,q.y):cx.moveTo(q.x,q.y));cx.closePath();cx.fillStyle=shade(p.c,FF[o.fi]);cx.fill();cx.strokeStyle=THM().edge;cx.lineWidth=1;cx.stroke();});
+ cx.restore();p.top=proj(p.x,p.y+p.h,p.z);}
+function ring(x,z,r,col,al,lw){cx.beginPath();for(let i=0;i<=40;i++){const a=i/40*Math.PI*2,q=proj(x+Math.cos(a)*r,.03,z+Math.sin(a)*r);i?cx.lineTo(q.x,q.y):cx.moveTo(q.x,q.y);}cx.strokeStyle=col;cx.globalAlpha=al;cx.lineWidth=lw||2;cx.stroke();cx.globalAlpha=1;}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();}
+const PT=[[.2,.7],[.2,.2]];
+function factoryParts(i){const e=E['f'+i],s=FS[i],f=FACT[i],ang=e.ang+Math.PI/2,L=(dx,dz)=>{const r=rot(dx,dz,ang);return [e.x+r[0],e.z+r[1]];};
+ const out=[],sick=s.inc||!s.online,glow=(pulses[e.id]?pulses[e.id].t:0)+(selId===e.id?.4:0)+(sick?.5+.5*Math.sin(perf*7):0);
+ const hc=sick?'#7d5a5a':'#5f7391';
+ let q=L(0,0);out.push({x:q[0],y:0,z:q[1],w:2.2,h:.95,d:1.5,c:hc,ang,glow,gc:sick?'#ff4d4d':f[3],ent:e,hall:1});
+ out.push({x:q[0],y:.95,z:q[1],w:2.25,h:.14,d:1.55,c:f[3],ang});
+ q=L(-.85,-.45);out.push({x:q[0],y:.95,z:q[1],w:.26,h:1.6,d:.26,c:'#8d96a8',ang,chim:1});
+ q=L(.82,.35);out.push({x:q[0],y:0,z:q[1],w:.62,h:1.35,d:.62,c:'#9fc4e6',ang});
+ const n=Math.min(6,Math.ceil(devOf(CFG,i)/6)),dt=DT.map(d=>d[4]);
+ for(let k=0;k<n;k++){q=L(-.9+k*.36,.95);const on=s.online;out.push({x:q[0],y:0,z:q[1],w:.2,h:.2+(k%3)*.05,d:.2,c:on?dt[k%dt.length]:'#555',ang,glow:on&&s.blink&&s.blink>0&&k===s.bk?1.2:0,gc:'#fff'});}
+ return out;}
+
+/* ================= packets ================= */
+const posOf=id=>{const e=E[id];return e?[e.x,(e.h||.6)*.5+.2,e.z]:null;};
+function mk(path,col,o){packets.push(Object.assign({path,seg:0,t:0,col,trail:[],wait:0,kind:'d',sz:1},o));}
+function pulse(id,c){pulses[id]={t:1,c};}
+function emit(i,big){const s=FS[i];if(!s.online)return;s.msgs++;s.bk=Math.floor(Math.random()*6);s.blink=.3;
+ const al=s.inc&&Math.random()<.6;mk(['f'+i,'iot'],al?'#ff7a7a':'#7fd3ff',{kind:'a',f:i,al,sz:big?1.7:1});}
+function arrive(pk,id){pulse(id,pk.col);
+ if(id==='iot'&&pk.kind==='a'){pk.path=['iot','lam'];pk.seg=0;pk.t=0;pk.kind='b';mk(['iot','s3'],'#7be0a4',{kind:'e',sz:.8});return;}
+ if(id==='lam'&&pk.kind==='b'){mk(['lam','ddb'],'#8fb2ff',{kind:'e',sz:.9});if(pk.al){mk(['lam','sns','ntf'],'#ff7aa8',{kind:'e',sz:1.2,notify:pk.f});}pk.dead=1;return;}
+ if(id==='ntf'&&pk.notify!=null){log('r','🔔 แจ้งเตือนทีมซ่อม — '+FACT[pk.notify][0]);pk.dead=1;return;}
+ if(id==='web'&&pk.kind==='q2'){pk.dead=1;return;}
+ if(id==='ddb'&&pk.kind==='q'){mk(['ddb','api','web'],'#6fe3ff',{kind:'q2',sz:1.1});pk.dead=1;return;}
+}
+function stepPk(dt){packets.forEach(pk=>{if(pk.dead)return;if(pk.wait>0){pk.wait-=dt;return;}
+ const A=posOf(pk.path[pk.seg]),B=posOf(pk.path[pk.seg+1]);if(!A||!B){pk.dead=1;return;}
+ const len=Math.hypot(B[0]-A[0],B[2]-A[2])||1;pk.t+=dt*speed()*3.2/len;
+ if(pk.t>=1){const id=pk.path[pk.seg+1];pk.seg++;pk.t=0;arrive(pk,id);if(pk.dead)return;pk.wait=.04;if(pk.seg>=pk.path.length-1&&pk.kind!=='a'&&pk.kind!=='b'){pk.dead=1;return;}}
+ const A2=posOf(pk.path[pk.seg]),B2=posOf(pk.path[pk.seg+1]);if(!A2||!B2){return;}
+ const e=pk.t<.5?2*pk.t*pk.t:1-Math.pow(-2*pk.t+2,2)/2;pk.x=A2[0]+(B2[0]-A2[0])*e;pk.y=A2[1]+Math.sin(pk.t*Math.PI)*.45;pk.z=A2[2]+(B2[2]-A2[2])*e;
+ pk.trail.push([pk.x,pk.y,pk.z]);if(pk.trail.length>12)pk.trail.shift();});
+ packets=packets.filter(p=>!p.dead);for(const k in pulses){pulses[k].t-=dt*1.4;if(pulses[k].t<=0)delete pulses[k];}}
+
+/* ================= sim step ================= */
+const speed=()=>+$('spd').value;let perf=0,last=performance.now(),hrAcc=0,lastSel='',uiT=0;
+function costNow(){return costOf(CFG);}
+let CC=costNow();
+function simStep(dt){
+ if($('run').checked){const sp=speed();hrAcc+=dt*sp;
+  while(hrAcc>=1){hrAcc-=1;ST.hr++;
+   const per=CC.tot/720;ST.spend+=per;ST.credit=Math.max(0,ST.credit-per);
+   SVC.forEach(x=>ST.paid[x[0]]+=CC.s[x[0]]/720);
+   for(let i=0;i<CFG.F&&i<10;i++){FS[i].spend+=CC.tot/720*devOf(CFG,i)/CC.dev;}
+   if(ST.hr%24===0){ST.day++;}
+   if(ST.day>=30){ST.day=0;ST.hr=0;ST.spend=0;SVC.forEach(x=>ST.paid[x[0]]=0);log('y','ขึ้นเดือนใหม่ — ยอดค่าใช้จ่ายรายเดือนเริ่มนับใหม่ (เครดิตยังคงลดลงต่อเนื่อง)');}}
+  /* emitters */
+  FS.forEach((s,i)=>{if(i>=CFG.F)return;s.t-=dt*sp;if(s.t<=0){const base=1.2+CFG.i*.22;s.t=(base*(CFG.b>1?1.6:1))*(.7+Math.random()*.6);emit(i,CFG.b>1);}
+   if(s.blink>0)s.blink-=dt;
+   if(s.inc){s.inc.left-=dt*(sp>3?1.4:1);s.health=Math.max(8,s.health-dt*3);}else s.health=Math.min(100,s.health+dt*6);
+   if(s.online===false&&!s.inc)s.online=true;
+   if(s.flow.length===0||Math.random()<dt*sp*.8){const base=FS_BASE(i)+(s.inc&&s.inc.k==='leak'?18:0)+(Math.random()-.5)*3;s.flow.push(Math.max(0,base));if(s.flow.length>40)s.flow.shift();}});
+  if(Math.random()<dt*sp*.25){mk(['web','api','lam','ddb'],'#6fe3ff',{kind:'q',sz:1});}
+  /* smoke */
+  if(Math.random()<dt*14){const i=Math.floor(Math.random()*CFG.F);if(i<10){const ps=factoryParts(i).find(p=>p.chim);if(ps)smoke.push({x:ps.x,y:ps.y+ps.h,z:ps.z,a:.55,r:.12,v:.5+Math.random()*.4,col:FS[i].inc?'#ff8f8f':THM().smoke});}}
+  /* missions */
+  if($('mis').checked){nextInc-=dt;if(nextInc<=0&&incs.length<3){spawnInc();nextInc=14+Math.random()*12;}}
+  incs.forEach(c=>{if(c.left<=0&&!c.done){c.done=1;fail(c,'หมดเวลา');}});
+  incs=incs.filter(c=>!c.done);
+ }
+ smoke.forEach(p=>{p.y+=p.v*dt;p.r+=dt*.18;p.a-=dt*.22;});smoke=smoke.filter(p=>p.a>0);
+ const mps=CFG.F*(CC.dev/CFG.F)/(CFG.i*60)/CFG.b;ST.mps=mps;
+}
+const FS_BASE=i=>20+i*3.5;
+function spawnInc(){const free=FACT.map((f,i)=>i).filter(i=>i<CFG.F&&!FS[i].inc);if(!free.length)return;const i=free[Math.floor(Math.random()*free.length)],t=IT[Math.floor(Math.random()*IT.length)];
+ const c={id:++incId,f:i,t,left:42,max:42,ch:shuf(t.a)};FS[i].inc=c;if(t.k==='off')FS[i].online=false;incs.push(c);log('r',`🚨 ${FACT[i][0]}: ${t.t}`);pulse('f'+i,'#ff4d4d');selId='f'+i;renderInfo();renderIncs();}
+function resolve(c,ci){const ok=c.ch[ci][1]===c.t.c;const i=c.f;if(ok){const bonus=Math.round(60+c.left*2);ST.score+=bonus;ST.rec.solved++;log('g',`✅ ${FACT[i][0]}: แก้ถูกต้อง +${bonus} แต้ม`);}else{ST.score=Math.max(0,ST.score-30);ST.rec.failed++;log('r',`✕ ${FACT[i][0]}: วิธีที่เลือกไม่ถูก (-30) — ${c.t.a[c.t.c]}`);ST.credit=Math.max(0,ST.credit-.3);}
+ if(ok){c.done=1;FS[i].inc=null;FS[i].online=true;incs=incs.filter(x=>x!==c);}else{c.left=Math.max(5,c.left-8);}
+ renderIncs();renderInfo();}
+function fail(c,why){const i=c.f;ST.score=Math.max(0,ST.score-50);ST.rec.failed++;FS[i].inc=null;FS[i].online=true;log('r',`⏱ ${FACT[i][0]}: ${why} — ปัญหาลุกลาม (-50) · ทางแก้ที่ถูกคือ “${c.t.a[c.t.c]}”`);renderIncs();renderInfo();}
+
+/* ================= render frame ================= */
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;perf+=dt;
+ if(!drag&&$('rot').checked){cam.tyaw+=dt*.07;cam.yaw=cam.tyaw;}
+ else if(!drag){cam.yaw+=(cam.tyaw-cam.yaw)*.1;cam.pitch+=(cam.tpitch-cam.pitch)*.1;}
+ simStep(dt);stepPk(dt);
+ uiT+=dt;if(uiT>.25){uiT=0;hud();}
+ cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,CW,CH);
+ /* ground */
+ for(let i=-12;i<=12;i+=2){let a=proj(i,0,-12),b=proj(i,0,12);cx.strokeStyle=THM().grid;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();a=proj(-12,0,i);b=proj(12,0,i);cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}
+ ring(0,0,RING+1.8,'#f0c14b',.25,1.5);ring(0,0,3.6,'#5b9b2f',.35,2);ring(0,0,2.3+.15*Math.sin(perf*2),'#7be0a4',.45,2);
+ /* links: factory -> iot */
+ for(let i=0;i<CFG.F&&i<10;i++){const e=E['f'+i],A=proj(e.x,.05,e.z),B=proj(0,.05,0),sick=FS[i].inc||!FS[i].online;cx.strokeStyle=sick?'#ff6b6b':THM().lk;cx.globalAlpha=sick?.9:.55;cx.lineWidth=2;cx.setLineDash([6,7]);cx.lineDashOffset=-perf*18;cx.beginPath();cx.moveTo(A.x,A.y);cx.lineTo(B.x,B.y);cx.stroke();cx.setLineDash([]);cx.globalAlpha=1;}
+ LINKS.forEach(([a,b])=>{const A=proj(E[a].x,.05,E[a].z),B=proj(E[b].x,.05,E[b].z);cx.strokeStyle=THM().lk;cx.lineWidth=2;cx.setLineDash([5,6]);cx.beginPath();cx.moveTo(A.x,A.y);cx.lineTo(B.x,B.y);cx.stroke();cx.setLineDash([]);});
+ /* incident rings */
+ for(let i=0;i<10;i++){if(FS[i].inc){const e=E['f'+i];ring(e.x,e.z,1.7+.35*Math.sin(perf*6),'#ff4d4d',.9,3);}}
+ /* parts */
+ const parts=[];
+ for(let i=0;i<Math.min(10,CFG.F);i++)factoryParts(i).forEach(p=>parts.push(p));
+ ['iot','rule','lam','ddb','s3','sns','ntf','api','web'].forEach(k=>{const e=E[k];parts.push({x:e.x,y:0,z:e.z,w:e.w,h:e.h,d:e.d,c:e.c,ang:0,glow:(pulses[k]?pulses[k].t:0)+(selId===k?.4:0),gc:e.gold?'#f0c14b':e.c,ent:e,aws:1});});
+ parts.forEach(p=>p.zz=partZ(p));parts.sort((a,b)=>b.zz-a.zz);
+ parts.forEach(drawPart);
+ /* smoke */
+ smoke.forEach(p=>{const q=proj(p.x,p.y,p.z);cx.globalAlpha=Math.max(0,p.a);cx.fillStyle=p.col;cx.beginPath();cx.arc(q.x,q.y,Math.max(1,q.s*p.r),0,7);cx.fill();});cx.globalAlpha=1;
+ /* packets */
+ packets.forEach(pk=>{if(pk.x==null)return;pk.trail.forEach((t,i)=>{const q=proj(t[0],t[1],t[2]);cx.globalAlpha=i/pk.trail.length*.5;cx.fillStyle=pcol(pk.col);cx.beginPath();cx.arc(q.x,q.y,Math.max(1.2,q.s*.055*pk.sz*(i/pk.trail.length)),0,7);cx.fill();});cx.globalAlpha=1;
+  const q=proj(pk.x,pk.y,pk.z);cx.save();cx.shadowColor=pcol(pk.col);cx.shadowBlur=16;cx.fillStyle=pcol(pk.col);cx.beginPath();cx.arc(q.x,q.y,Math.max(3,q.s*.1*pk.sz),0,7);cx.fill();cx.restore();cx.fillStyle='#fff';cx.beginPath();cx.arc(q.x,q.y,Math.max(1.2,q.s*.035*pk.sz),0,7);cx.fill();});
+ /* labels */
+ cx.textAlign='center';
+ for(let i=0;i<Math.min(10,CFG.F);i++){const hp=parts.find(p=>p.ent===E['f'+i]&&p.hall);if(!hp||!hp.top)continue;const t=hp.top,s=FS[i],sz=Math.max(10.5,Math.min(14,t.s*.24)),txt=tr(FACT[i][0]),sub=tr(FACT[i][2]);
+  cx.font=`700 ${sz}px Sarabun,system-ui,sans-serif`;const w=Math.max(cx.measureText(txt).width,cx.measureText(sub).width*.9)+16,y=t.y-26-(s.inc?10:0);
+  cx.fillStyle=selId==='f'+i?'#f0c14b':THM().chip;rr(t.x-w/2,y-sz-5,w,sz*2+12,8);cx.fill();
+  cx.fillStyle=selId==='f'+i?'#0f1b33':THM().chipTx;cx.fillText(txt,t.x,y);cx.font=`${sz*.82}px Sarabun,system-ui,sans-serif`;cx.fillStyle=selId==='f'+i?'#3a3220':THM().sub;cx.fillText(sub,t.x,y+sz+1);
+  cx.fillStyle=s.inc?'#ff4d4d':s.online?'#3ddc84':'#888';cx.beginPath();cx.arc(t.x+w/2-8,y-sz-1+2,3.5,0,7);cx.fill();
+  if(s.inc){cx.font=`${sz*1.8}px system-ui`;cx.fillText('⚠️',t.x,y-sz-10);}}
+ ['iot','rule','lam','ddb','s3','sns','ntf','api','web'].forEach(k=>{const p=parts.find(q=>q.ent===E[k]);if(!p||!p.top)return;const sz=Math.max(10,Math.min(13.5,p.top.s*.22));cx.font=`700 ${sz}px Sarabun,system-ui,sans-serif`;const nm=tr(E[k].n),w=cx.measureText(nm).width+12,y=p.top.y-6;
+  cx.fillStyle=selId===k?'#f0c14b':THM().chip;rr(p.top.x-w/2,y-sz-3,w,sz+8,7);cx.fill();cx.fillStyle=selId===k?'#0f1b33':THM().chipTx;cx.fillText(nm,p.top.x,y);});
+ window.__parts=parts;
+ requestAnimationFrame(frame);}
+
+/* ================= interaction ================= */
+let drag=false,moved=0,pts=new Map(),pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=true;moved=0;if(pts.size===2){const v=[...pts.values()];pinch=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);}});
+cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===2){const v=[...pts.values()],d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);if(pinch)cam.zoom=Math.max(.5,Math.min(2.8,cam.zoom*d/pinch));pinch=d;moved=99;return;}
+ const mx=e.clientX-o[0],my=e.clientY-o[1];moved+=Math.abs(mx)+Math.abs(my);if(moved>5&&$('rot').checked&&Math.abs(mx)>1){$('rot').checked=false;}cam.yaw+=mx*.006;cam.pitch=Math.max(.1,Math.min(1.5,cam.pitch+my*.006));cam.tyaw=cam.yaw;cam.tpitch=cam.pitch;});
+cv.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!pts.size){drag=false;if(moved<6){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bz=-1e9;(window.__parts||[]).forEach(p=>{if(!p.ent||!p.bb)return;if(p.ent.kind==='fac'&&!p.hall)return;const b=p.bb;if(x>=b[0]-6&&x<=b[2]+6&&y>=b[1]-26&&y<=b[3]+6){if(p.zz<(best?best.zz:1e9)){best=p;}}});if(best){selId=best.ent.id;renderInfo();}}}});
+cv.addEventListener('wheel',e=>{e.preventDefault();cam.zoom=Math.max(.5,Math.min(2.8,cam.zoom*(e.deltaY<0?1.08:.92)));},{passive:false});
+document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{$('rot').checked=false;const v=b.dataset.v;cam.tyaw=v==='iso'?-.5:v==='top'?0:-.2;cam.tpitch=v==='iso'?(MOB?.85:.62):v==='top'?1.4:.18;cam.zoom=1;});
+$('spd').oninput=()=>$('spdv').textContent=$('spd').value+'×';
+$('bRst').onclick=()=>{ST.day=0;ST.hr=0;ST.spend=0;ST.credit=100;ST.score=0;ST.rec={solved:0,failed:0};SVC.forEach(x=>ST.paid[x[0]]=0);FS.forEach(s=>{s.inc=null;s.online=true;s.health=100;s.spend=0;s.msgs=0;});incs=[];packets=[];nextInc=6;logEl.innerHTML='';log('y','เริ่มใหม่ — เครดิต $100');renderIncs();renderInfo();};
+
+/* ================= panels ================= */
+function hud(){$('k_mps').textContent=ST.mps>=1?fmt(ST.mps,1):ST.mps.toFixed(2);$('k_sp').textContent=usd(ST.spend);$('k_cr').textContent=usd(ST.credit);$('kc').className='kp'+(ST.credit<20?' bad':'');
+ const on=FS.slice(0,CFG.F).filter(s=>s.online).length;$('k_on').textContent=on+'/'+Math.min(10,CFG.F);$('k_inc').textContent=incs.length;$('kinc').className='kp'+(incs.length?' bad':' ok');$('k_sc').textContent=ST.score;$('k_day').textContent=(ST.day+1)+'/30';
+ bars('svcBars',ST.paid);
+ $('rank').innerHTML=`<b style="font-size:17px;color:var(--ink)">${ST.score<150?'🐣 มือใหม่':ST.score<500?'🔧 ช่างเทคนิค':ST.score<1000?'🛠 วิศวกรระบบ':'👑 ผู้จัดการ IoT มือโปร'}</b><br>แก้สำเร็จ ${ST.rec.solved} ครั้ง · พลาด ${ST.rec.failed} ครั้ง<br>เป้าหมาย: คะแนนถึง 1,000 โดยเครดิตเหลือมากกว่า $60`;
+ if(ST.credit<=0&&!hud.warned){hud.warned=1;log('r','💥 เครดิตหมด! ในชีวิตจริงให้ตั้ง Budget และลดความถี่/เปิด batching ก่อนถึงจุดนี้');}
+ incs.forEach(c=>{const e=document.getElementById('im'+c.id);if(e)e.style.width=Math.max(0,c.left/c.max*100)+'%';});}
+function renderInfo(){const e=E[selId];if(!e)return;
+ if(e.kind==='fac'){const i=e.i,f=FACT[i],s=FS[i],dv=devOf(CFG,i),sh=CC.dev?CC.tot*dv/CC.dev:0;
+  const mix=DT.map(d=>{const n=Math.max(0,Math.round(dv*d[5]/24));return `<div class="dvc"><b>${d[0]} ${n}</b>${d[1]}</div>`;}).join('');
+  const sp=s.flow.length>1?(()=>{const mx=Math.max(...s.flow,1);return `<svg viewBox="0 0 200 40" width="100%" height="40"><polyline fill="none" stroke="${f[3]}" stroke-width="2" points="${s.flow.map((v,k)=>(k/(s.flow.length-1)*200).toFixed(1)+','+(38-v/mx*34).toFixed(1)).join(' ')}"/></svg>`;})():'';
+  $('fi').innerHTML=`<h2><span style="font-size:26px">🏭</span> ${f[0]} <span class="tag ${s.inc?'bad':'free'}">${s.inc?'มีเหตุการณ์':s.online?'ปกติ':'ออฟไลน์'}</span></h2><div class="mut">${f[1]} · ${f[2]} · รหัส <b>F${String(i+1).padStart(2,'0')}</b></div>
+  <div class="mut" style="margin-top:6px">สุขภาพระบบ ${Math.round(s.health)}%</div><div class="prog"><i style="width:${s.health}%;background:${s.health<50?'var(--bad)':''}"></i></div>
+  <h3>📡 อุปกรณ์ ${dv} เครื่อง</h3><div class="dv">${mix}</div>
+  <h3>💧 อัตราไหลล่าสุด (จำลอง)</h3>${sp}
+  <h3>💸 ค่าใช้จ่ายโรงงานนี้</h3><div>เดือนนี้ <b>${usd(s.spend)}</b> · ประมาณทั้งเดือน <b>${usd(sh)}</b> (≈ ${fmt(sh*36)} บาท)</div><div class="mut">ข้อความที่ส่ง (ภาพจำลอง): ${s.msgs} · topic: <code>coredash/F${String(i+1).padStart(2,'0')}/+/data</code></div>`;}
+ else{const i=INFO[e.id];$('fi').innerHTML=`<h2><span style="font-size:26px">${e.ic}</span> ${i[0]} <span class="tag ${i[2]}">${i[2]==='free'?'ฟรี/โควต้าฟรี':'ระวังค่าใช้จ่าย'}</span></h2><div>${i[1]}</div><h3>💸 ค่าใช้จ่าย</h3><div class="mut">${i[3]}</div>`;}}
+function renderIncs(){$('incs').innerHTML=incs.length?incs.map(c=>`<div class="inc"><b>${c.t.ic} ${FACT[c.f][0]} — ${c.t.t}</b><div class="mut">${c.t.d}</div><div class="tm"><i id="im${c.id}" style="width:${c.left/c.max*100}%"></i></div>${c.ch.map((o,k)=>`<button data-i="${c.id}" data-k="${k}">${o[0]}</button>`).join('')}</div>`).join(''):'<div class="noinc">✅ ตอนนี้ทุกโรงงานปกติ — เหตุการณ์ถัดไปกำลังจะมา…</div>';
+ document.querySelectorAll('#incs button').forEach(b=>b.onclick=()=>{const c=incs.find(x=>x.id===+b.dataset.i);if(c)resolve(c,+b.dataset.k);});}
+function sync(){CFG.D=+$('c_D').value;CFG.i=+$('c_i').value;CFG.b=$('c_b').checked?6:1;CFG.g=$('c_g').checked;$('c_Dv').textContent=CFG.D;$('c_iv').textContent=CFG.i+' นาที';
+ const base=costOf(Object.assign({},CFG,{i:15,b:1,g:false}));CC=costNow();const sv=Math.round((1-CC.tot/base.tot)*100);
+ $('costline').innerHTML=`ประมาณต่อเดือน <b>${usd(CC.tot)}</b> (≈ ${fmt(CC.tot*36)} บาท) · ${fmt(CC.dev)} อุปกรณ์ · ${fmt(CC.msgs)} ข้อความ/เดือน · เทียบกับตั้งค่าพื้นฐาน (15 นาที ไม่รวม ต่อทุกอุปกรณ์) ${sv>0?`<b style="color:var(--ok)">ประหยัด ${sv}%</b>`:sv<0?`<b style="color:var(--bad)">แพงกว่า ${-sv}%</b>`:'เท่ากัน'}`;
+ cfgToCost();renderInfo();}
+['c_D','c_i','c_b','c_g'].forEach(i=>$(i).oninput=sync);
+
+/* ================= cost tab ================= */
+function cfgToCost(){['F','D','i','b','kb','r','v'].forEach(k=>{const e=$('cc_'+k);if(e&&document.activeElement!==e)e.value=CFG[k];});$('cc_g').checked=CFG.g;}
+function readCost(){const v=id=>Math.max(0,+$(id).value||0);CFG.F=Math.max(1,Math.min(100,v('cc_F')||1));CFG.D=Math.max(1,v('cc_D'));CFG.i=Math.max(1,v('cc_i'));CFG.b=Math.max(1,v('cc_b'));CFG.kb=Math.max(.1,v('cc_kb'));CFG.r=Math.max(1,v('cc_r'));CFG.v=v('cc_v');CFG.g=$('cc_g').checked;
+ PR.iot=v('p_iot');PR.conn=v('p_conn');PR.lam=v('p_lam');PR.ddb=v('p_ddb');PR.ddbgb=v('p_ddbgb');PR.s3=v('p_s3');PR.api=v('p_api');
+ $('c_D').value=Math.min(200,CFG.D);$('c_i').value=Math.min(60,CFG.i);$('c_b').checked=CFG.b>1;$('c_g').checked=CFG.g;renderCost();sync();}
+function renderCost(){CC=costNow();$('ct').textContent='≈ '+usd(CC.tot)+' / เดือน';$('cth').textContent='≈ '+fmt(CC.tot*36)+' บาท · '+fmt(CC.dev)+' อุปกรณ์ · '+fmt(CC.msgs)+' ข้อความ/เดือน · ต่ออุปกรณ์ ≈ '+usd(CC.tot/CC.dev);
+ $('cr_run').textContent=CC.tot>0?(100/CC.tot>=1?fmt(100/CC.tot,1)+' เดือน':fmt(100/CC.tot*30,0)+' วัน'):'—';
+ bars('cBars',CC.s);
+ $('fBody').innerHTML=Array.from({length:Math.min(CFG.F,10)},(_,i)=>{const dv=devOf(CFG,i),sh=CC.tot*dv/CC.dev,ms=CC.msgs*dv/CC.dev;return `<tr><td><b>F${String(i+1).padStart(2,'0')}</b> ${FACT[i][0]}</td><td>${FACT[i][1]} · ${FACT[i][2]}</td><td class="r">${dv}</td><td class="r">${fmt(ms)}</td><td class="r">${usd(sh)}</td><td class="r">${fmt(sh*36)}</td></tr>`;}).join('')+(CFG.F>10?`<tr><td colspan="6" class="mut">แสดง 10 โรงงานแรก (ทั้งหมด ${CFG.F})</td></tr>`:'');
+ const P=[['💰 ประหยัด','ส่งทุก 30 นาที · รวม 6 ค่า · เก็บ 30 วัน',{i:30,b:6,r:30,g:true}],['⚖ มาตรฐาน','ส่งทุก 15 นาที · ไม่รวม · เก็บ 90 วัน',{i:15,b:1,r:90,g:true}],['🔬 ละเอียด','ส่งทุก 1 นาที · ไม่รวม · เก็บ 365 วัน · เชื่อมต่อทุกอุปกรณ์',{i:1,b:1,r:365,g:false}]];
+ $('presets').innerHTML=P.map(p=>{const c=costOf(Object.assign({},CFG,p[2]));const on=CFG.i===p[2].i&&CFG.b===p[2].b&&CFG.r===p[2].r&&CFG.g===p[2].g;return `<div class="pc ${on?'on':''}"><b>${p[0]}</b><div class="mut">${p[1]}</div><div class="v">${usd(c.tot)}<small style="font-size:13px;font-weight:500"> /เดือน</small></div><div class="mut">เครดิต $100 อยู่ได้ ${c.tot>0?(100/c.tot>=1?fmt(100/c.tot,1)+' เดือน':fmt(100/c.tot*30)+' วัน'):'—'}</div><button class="btn sm" data-p='${JSON.stringify(p[2])}'>ใช้แบบนี้</button></div>`;}).join('');
+ document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{Object.assign(CFG,JSON.parse(b.dataset.p));cfgToCost();$('c_i').value=Math.min(60,CFG.i);$('c_b').checked=CFG.b>1;$('c_g').checked=CFG.g;renderCost();sync();});}
+['cc_F','cc_D','cc_i','cc_b','cc_kb','cc_r','cc_v','p_iot','p_conn','p_lam','p_ddb','p_ddbgb','p_s3','p_api'].forEach(i=>$(i).oninput=readCost);$('cc_g').onchange=readCost;
+
+/* ================= system tab ================= */
+$('devgrid').innerHTML=DT.map(d=>`<div class="ac"><div class="ic">${d[0]}</div><b>${d[1]}</b><span class="mut">${d[2]}</span><div style="margin-top:4px;font-size:13px">📶 ${d[3]}</div><div class="mut">ต่อโรงงานประมาณ ${d[5]} เครื่อง</div></div>`).join('');
+$('gwgrid').innerHTML=GW.map(g=>`<div class="ac"><div class="ic">${g[0]}</div><b>${g[1]}</b><span class="mut">${g[2]}</span><div class="tipbox" style="margin:8px 0 0">✅ ${g[3]}</div></div>`).join('');
+
+/* ================= guide ================= */
+const LS=[
+ {t:'ระยะ 0 · วางรากฐานบัญชี',m:'0.5 วัน',b:'<ol><li>เปิด MFA ให้ Root และสร้างผู้ใช้ทำงานประจำวัน (IAM Identity Center)</li><li>ตั้ง <b>Budget</b> รวม และแจ้งเตือน 50/80/100% (เมนู Budgets ในหน้า Cost Management)</li><li>เลือก Region เดียวทั้งโปรเจกต์ เช่น ap-southeast-1</li><li>ตกลง <b>มาตรฐานการตั้งชื่อ</b>: โรงงาน <code>F01–F10</code> · อุปกรณ์ <code>F01-D001</code> · topic <code>coredash/F01/F01-D001/data</code></li></ol><div class="warnbox">ตั้งชื่อให้เป็นระบบตั้งแต่วันแรก — เปลี่ยนทีหลังเจ็บตัวมาก</div>'},
+ {t:'ระยะ 1 · นำร่อง 1 โรงงาน',m:'3–5 วัน',b:'<ol><li>เลือกโรงงานที่มีหน้างานง่ายที่สุด ติดมิเตอร์/เซนเซอร์ 5 ตัว + เกตเวย์ 1 ตัว</li><li>สร้าง Thing, ใบรับรอง, Policy ด้วยตนเองครั้งแรกเพื่อเรียนรู้ขั้นตอน</li><li>ส่งข้อมูลจริง 1–2 สัปดาห์ แล้วดูหน้า <b>Cost Explorer</b> ว่าบริการไหนกินเงินมากสุด</li><li>เทียบค่าจริงกับแท็บ “ค่าใช้จ่าย” ปรับราคาสมมติให้ตรง</li></ol><div class="tipbox">ผลลัพธ์ที่ต้องได้: ตัวเลข “บาท/อุปกรณ์/เดือน” ของจริง</div>'},
+ {t:'ระยะ 2 · ทำให้เป็นสคริปต์',m:'2–3 วัน',b:'<ol><li>ใช้สคริปต์สร้างอุปกรณ์ทั้งโรงงาน (ดูแท็บ “โค้ดตัวอย่าง”) แทนการคลิกมือ</li><li>ใช้ Policy ตัวเดียวที่ใช้ตัวแปร <code>factory</code> ของแต่ละ Thing</li><li>เก็บไฟล์ใบรับรองในโฟลเดอร์ที่ไม่ขึ้น Git (ใส่ใน .gitignore) และสำรองในที่ปลอดภัย</li><li>ใส่ <b>แท็ก</b> factory=F01 ให้ทรัพยากรเพื่อแยกค่าใช้จ่าย</li></ol><div class="warnbox">ห้ามอัป certs/ ขึ้น GitHub — ถ้าหลุด ให้เพิกถอนใบรับรองทันที</div>'},
+ {t:'ระยะ 3 · ขยายเป็น 3 โรงงาน',m:'1 สัปดาห์',b:'<ol><li>ติดตั้งโรงงานที่ 2–3 ด้วยสคริปต์ และตรวจว่าสิทธิ์แยกกันจริง (โรงงาน A ส่งเข้า topic ของ B ไม่ได้)</li><li>ตั้ง SNS หัวข้อแยกรายโรงงาน ส่งถึงวิศวกรของโรงงานนั้น</li><li>เพิ่ม API <code>GET /factories/{id}/meters</code> และหน้าเว็บเลือกโรงงานใน coredashtech.com</li></ol>'},
+ {t:'ระยะ 4 · ครบ 10 โรงงาน + เฝ้าระวัง',m:'1–2 สัปดาห์',b:'<ol><li>ตั้ง CloudWatch Alarm: อุปกรณ์เงียบเกิน 30 นาที, Lambda error, ค่า DynamoDB throttle</li><li>เขียน <b>Runbook</b> หน้าเดียวต่อเหตุการณ์ (ท่อรั่ว ปั๊มสั่น เกตเวย์หลุด ใบรับรองหมดอายุ) — คือเนื้อหาของภารกิจในโหมด 3 มิติ</li><li>ซ้อมเหตุการณ์ปีละ 2 ครั้ง</li></ol>'},
+ {t:'ระยะ 5 · ลดต้นทุนและดูแลระยะยาว',m:'ต่อเนื่อง',b:'<ol><li>เปิด batching ที่เกตเวย์ และส่งเมื่อค่าเปลี่ยนมาก</li><li>ตั้ง TTL และ S3 Lifecycle</li><li>ทบทวนค่าใช้จ่ายทุกสัปดาห์ในช่วง 3 เดือนแรก แล้วเป็นรายเดือน</li><li>วางแผนหมุนใบรับรองก่อนหมดอายุ และอัปเดตเฟิร์มแวร์เกตเวย์เป็นรอบ</li></ol><div class="tipbox">เมื่อโตกว่า 10 โรงงาน ให้พิจารณา AWS Organizations แยกบัญชีต่อสภาพแวดล้อม (ทดสอบ/ใช้งานจริง)</div>'}
+];
+let done=store.get('fac_lab_done',[]);
+function renderLessons(){$('lessons').innerHTML=LS.map((l,i)=>`<details class="lsn ${done.includes(i)?'done':''}" ${i===0&&!done.length?'open':''}><summary><span class="n">${done.includes(i)?'✓':i}</span>${l.t}<span class="tm2">⏱ ${l.m}</span></summary><div class="bd">${l.b}<label class="ck"><input type="checkbox" data-l="${i}" ${done.includes(i)?'checked':''}> ทำระยะนี้เสร็จแล้ว</label></div></details>`).join('');
+ document.querySelectorAll('#lessons input[data-l]').forEach(c=>c.onchange=()=>{const i=+c.dataset.l;done=done.filter(x=>x!==i);if(c.checked)done.push(i);store.set('fac_lab_done',done);const op=[...document.querySelectorAll('#lessons details')].map(d=>d.open);renderLessons();document.querySelectorAll('#lessons details').forEach((d,j)=>d.open=op[j]);});
+ const p=Math.round(done.length/LS.length*100);$('gBar').style.width=p+'%';$('gTx').textContent=`ทำแล้ว ${done.length} / ${LS.length} ระยะ (${p}%)`+(done.length===LS.length?' 🎉':'');}
+renderLessons();
+
+/* ================= code ================= */
+const CODE=[
+ {k:'topic',t:'🧭 โครงสร้างชื่อ (naming)',d:'ตกลงรูปแบบก่อนสร้างของจริง',c:['โรงงาน        : F01 … F10','อุปกรณ์        : F01-D001 … F01-D024','ชนิดอุปกรณ์     : flow | press | level | pump | temp | power','MQTT topic     : coredash/F01/F01-D001/data','แท็ก AWS       : factory=F01 , env=prod , app=coredash','ตาราง DynamoDB : PK = factoryId#deviceId , SK = ts']},
+ {k:'script',t:'🛠 สคริปต์สร้างอุปกรณ์ทั้งโรงงาน',d:'ต้องตั้ง aws configure ด้วยผู้ใช้ IAM ของคุณก่อน · รันทีละโรงงานเพื่อทดสอบ',c:['#!/usr/bin/env bash','set -euo pipefail','REGION=ap-southeast-1','F=${1:?ใส่รหัสโรงงาน เช่น F01}','COUNT=${2:-24}','mkdir -p certs','for n in $(seq -w 1 "$COUNT"); do','  T="$F-D$n"','  aws iot create-thing --thing-name "$T" --attribute-payload "attributes={factory=$F}" --region $REGION >/dev/null','  ARN=$(aws iot create-keys-and-certificate --set-as-active \\','    --certificate-pem-outfile "certs/$T.pem" --public-key-outfile "certs/$T.pub" \\','    --private-key-outfile "certs/$T.key" --region $REGION --query certificateArn --output text)','  aws iot attach-policy --policy-name coredash-device --target "$ARN" --region $REGION','  aws iot attach-thing-principal --thing-name "$T" --principal "$ARN" --region $REGION','  echo "สร้าง $T แล้ว"','done']},
+ {k:'gi',t:'🙈 .gitignore (สำคัญมาก)',d:'กันไฟล์คีย์หลุดขึ้น GitHub — วางไว้ที่รากของโปรเจกต์',c:['certs/','*.pem','*.key','*.crt','*.p12','.env','aws-credentials*']},
+ {k:'policy',t:'🔐 IoT Policy ตัวเดียวใช้ทั้ง 10 โรงงาน',d:'ใช้แอตทริบิวต์ factory ของ Thing เป็นตัวแปร — แต่ละเครื่องส่งได้เฉพาะ topic ของโรงงานตัวเอง',c:['{','  "Version": "2012-10-17",','  "Statement": [','    { "Effect": "Allow", "Action": "iot:Connect",','      "Resource": "arn:aws:iot:ap-southeast-1:ACCOUNT_ID:client/${iot:Connection.Thing.ThingName}" },','    { "Effect": "Allow", "Action": "iot:Publish",','      "Resource": "arn:aws:iot:ap-southeast-1:ACCOUNT_ID:topic/coredash/${iot:Connection.Thing.Attributes[factory]}/${iot:Connection.Thing.ThingName}/data" }','  ]','}']},
+ {k:'rule',t:'🔀 IoT Rule แยกโรงงานจากชื่อ topic',d:'topic(2) = รหัสโรงงาน, topic(3) = รหัสอุปกรณ์',c:["SELECT *, topic(2) AS factoryId, topic(3) AS deviceId,","       topic(2) + '#' + topic(3) AS pk, timestamp() AS ingestTs","FROM 'coredash/+/+/data'"]},
+ {k:'lambda',t:'λ Lambda รับข้อมูลหลายค่าพร้อมกัน (batch)',d:'รองรับข้อความที่รวมหลายค่า (readings) และเขียนลง DynamoDB ทีละ 25 รายการ',c:["import { DynamoDBClient } from '@aws-sdk/client-dynamodb';","import { DynamoDBDocumentClient, BatchWriteCommand } from '@aws-sdk/lib-dynamodb';","import { SNSClient, PublishCommand } from '@aws-sdk/client-sns';","const db = DynamoDBDocumentClient.from(new DynamoDBClient({}));","const sns = new SNSClient({});","const LIMITS = { flow: 6250, press: 2, vib: 7.1, level: 95 }; // ปรับตามอุปกรณ์จริง","","export const handler = async (e) => {","  const rows = e.readings || [e];","  const ttl = Math.floor(Date.now() / 1000) + 90 * 86400;","  const items = rows.map(r => ({ pk: e.pk, ts: r.ts, factoryId: e.factoryId, deviceId: e.deviceId, ...r, ttl }));","  for (let i = 0; i < items.length; i += 25) {","    await db.send(new BatchWriteCommand({ RequestItems: { [process.env.TABLE]: items.slice(i, i + 25).map(Item => ({ PutRequest: { Item } })) } }));","  }","  const bad = rows.filter(r => r.alarm && Object.values(r.alarm).some(Boolean));","  if (bad.length) {","    await sns.send(new PublishCommand({","      TopicArn: process.env.TOPIC_PREFIX + e.factoryId,   // หัวข้อแยกรายโรงงาน","      Subject: 'CoreDash ' + e.factoryId + ' / ' + e.deviceId + ' แจ้งเตือน',","      Message: JSON.stringify(bad[0], null, 2)","    }));","  }","  return { ok: true, n: items.length };","};"]},
+ {k:'ddb',t:'🗄 ตาราง DynamoDB หลายโรงงาน',d:'ตั้งตอนสร้างตาราง — มี GSI สำหรับดูทั้งโรงงานตามเวลา',c:['Table  : readings','PK     : pk       (String)  เช่น F01#F01-D001','SK     : ts       (Number)  epoch ms','TTL    : ttl      (เปิดใช้งาน)','GSI-1  : factoryId (PK) + ts (SK)   → ดูข้อมูลทั้งโรงงานตามเวลา','','ค่าล่าสุดของเครื่อง: Query pk = :pk, ScanIndexForward=false, Limit=1','ทั้งโรงงานล่าสุด    : Query GSI-1 factoryId = :f, ScanIndexForward=false, Limit=50']},
+ {k:'budget',t:'💸 Budget แจ้งเตือนรายโรงงาน (CLI)',d:'สร้างไฟล์ budget.json และ notify.json แล้วรันคำสั่ง — แทน F01 ด้วยโรงงานอื่นได้',c:['# budget.json','{ "BudgetName": "coredash-F01", "BudgetType": "COST", "TimeUnit": "MONTHLY",','  "BudgetLimit": { "Amount": "10", "Unit": "USD" },','  "CostFilters": { "TagKeyValue": ["user:factory$F01"] } }','','# notify.json','[ { "Notification": { "NotificationType": "ACTUAL", "ComparisonOperator": "GREATER_THAN",','    "Threshold": 80, "ThresholdType": "PERCENTAGE" },','    "Subscribers": [ { "SubscriptionType": "EMAIL", "Address": "you@example.com" } ] } ]','','aws budgets create-budget --account-id ACCOUNT_ID \\','  --budget file://budget.json --notifications-with-subscribers file://notify.json','','# หมายเหตุ: ต้องเปิดใช้ Cost Allocation Tag (factory) ใน Billing ก่อน แท็กจึงใช้กรองงบได้']},
+ {k:'web',t:'🖥 เว็บ coredashtech.com เลือกโรงงาน',d:'เรียก API ที่มีการยืนยันตัวตน — ไม่มีคีย์ AWS ในหน้าเว็บ',c:["const API = 'https://YOUR_API_ID.execute-api.ap-southeast-1.amazonaws.com';","","async function factoryLatest(factoryId, token) {","  const r = await fetch(API + '/factories/' + encodeURIComponent(factoryId) + '/latest', {","    headers: { Authorization: 'Bearer ' + token }","  });","  if (!r.ok) throw new Error('API ' + r.status);","  return r.json();   // [{ deviceId, ts, flow, battery, ... }]","}","","for (let i = 1; i <= 10; i++) {","  factoryLatest('F' + String(i).padStart(2, '0'), userToken).then(console.log);","}"]}
+];
+let ck=CODE[0].k;
+function renderCode(){$('codeTabs').innerHTML=CODE.map(c=>`<button class="chip ${c.k===ck?'on':''}" data-c="${c.k}">${c.t}</button>`).join('');const c=CODE.find(x=>x.k===ck);
+ $('codeBox').innerHTML=`<div class="card"><h2>${c.t}</h2><div class="mut">${c.d}</div><div class="pre"><button class="cp">คัดลอก</button><pre></pre></div></div>`;const pre=$('codeBox').querySelector('pre');pre.textContent=c.c.join('\n');
+ $('codeBox').querySelector('.cp').onclick=function(){const t=tr(c.c.join('\n')),ok=()=>{this.textContent='คัดลอกแล้ว ✓';setTimeout(()=>this.textContent='คัดลอก',1500);},sel=()=>{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,sel);else sel();};
+ document.querySelectorAll('#codeTabs .chip').forEach(b=>b.onclick=()=>{ck=b.dataset.c;renderCode();});}
+renderCode();
+
+/* ================= quiz ================= */
+const QZ=[
+ ['ทำไมต้องใช้ชื่อ topic และแท็กแยกรายโรงงาน?',['เพื่อความสวยงาม','เพื่อแยกสิทธิ์ ค่าใช้จ่าย และการแจ้งเตือนของแต่ละโรงงาน','เพราะ AWS บังคับ'],1,'โรงงานคือผู้เช่า (tenant) การแยกชัดเจนทำให้ดูค่าใช้จ่ายและตัดสิทธิ์รายโรงงานได้'],
+ ['ข้อใดลดค่าใช้จ่ายได้มากเมื่อมีอุปกรณ์หลายร้อยเครื่อง?',['ใช้เกตเวย์ต่อโรงงานและรวมหลายค่าเป็นข้อความเดียว','ส่งทุกวินาที','ปิด Budget alert'],0,'ค่าใช้จ่ายหลักมาจากจำนวนข้อความและการเชื่อมต่อ'],
+ ['ควรขยายจาก 1 เป็น 10 โรงงานอย่างไร?',['ติดตั้ง 10 แห่งพร้อมกันด้วยมือ','นำร่อง 1 โรงงาน วัดต้นทุนจริง แล้วทำซ้ำด้วยสคริปต์','รอให้ AWS ทำให้'],1,'ได้ตัวเลขจริงและขั้นตอนที่ทำซ้ำได้ ก่อนลงทุนเต็มรูปแบบ'],
+ ['ไฟล์ใบรับรองของอุปกรณ์ควรเก็บอย่างไร?',['ในโฟลเดอร์ certs/ ที่อยู่ใน .gitignore และสำรองในที่ปลอดภัย','อัปไว้ใน GitHub เพื่อสำรอง','ฝังไว้ในหน้าเว็บ'],0,'GitHub Pages เป็นสาธารณะ ใครได้คีย์ก็ปลอมเป็นอุปกรณ์ของคุณได้'],
+ ['เมื่อเกตเวย์โรงงานออฟไลน์ 20 นาที ควรทำอะไรก่อน?',['ตรวจซิม/สัญญาณ/ไฟเลี้ยงที่เกตเวย์แล้วรีเซ็ต','ลบใบรับรองทั้งหมด','ปิดบัญชี AWS'],0,'เริ่มจากสาเหตุที่พบบ่อยและแก้ง่ายที่สุด เช่น สัญญาณและไฟเลี้ยง'],
+ ['คำเตือนสำคัญที่สุดเรื่องเว็บบน GitHub Pages คืออะไร?',['ห้ามฝังคีย์ AWS ในหน้าเว็บ ใช้ API ที่ยืนยันตัวตนแทน','ต้องใช้สีน้ำเงินเท่านั้น','ต้องมีแค่หน้าเดียว'],0,'โค้ดหน้าเว็บทุกบรรทัดเปิดดูได้ — ใครเห็นคีย์ก็ใช้บัญชีคุณได้']
+];
+let qs=0,qa=0;
+$('quizBox').innerHTML=QZ.map((q,i)=>`<div class="q" id="q${i}"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button data-q="${i}" data-a="${j}">${o}</button>`).join('')}<div class="ex">💡 ${q[3]}</div></div>`).join('');
+document.querySelectorAll('#quizBox button').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,j=+b.dataset.a,box=$('q'+i);if(box.classList.contains('done'))return;box.classList.add('done');qa++;const ok=j===QZ[i][2];if(ok)qs++;b.classList.add(ok?'ok':'no');if(!ok)box.querySelectorAll('button')[QZ[i][2]].classList.add('ok');$('qScore').textContent=qs+' / '+qa;});
+
+/* ================= init ================= */
+resize();cfgToCost();readCost();renderIncs();renderInfo();
+log('y','พร้อมแล้ว — 10 โรงงานออนไลน์ · เหตุการณ์แรกจะมาในไม่กี่วินาที');
+const h=location.hash.slice(1);if(['sim','sys','cost','guide','code','quiz'].includes(h))tab(h);
+requestAnimationFrame(t=>{last=t;frame(t);});
+window.__lab={ST,FS,CFG,costOf,incs:()=>incs};
+if(window.__i18nBoot)window.__i18nBoot();
+})();
+</script>
+</body>
+</html>
