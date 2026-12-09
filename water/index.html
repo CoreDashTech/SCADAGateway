@@ -443,7 +443,8 @@ body.ptestpg .top .ctl{display:none}
 .tsit .b s{justify-self:start;width:max-content;margin:2px 0}.tsit .b b,.tsit .b s{grid-row:auto}
 #tsModal{z-index:99999!important}
 
-.fhhd{margin-bottom:14px}.fhctl{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:12px}.fhctl select{border:1px solid #cfc8b6;border-radius:9px;padding:9px 10px;font:inherit;min-height:42px;background:#fff;min-width:230px;max-width:100%}
+.fhhd{margin-bottom:14px}
+.fhdemo{background:#fff6e0;border:1.5px dashed #c27c12;color:#6b4a0a;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fhdemo .btn{margin-left:auto}.fhctl{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:12px}.fhctl select{border:1px solid #cfc8b6;border-radius:9px;padding:9px 10px;font:inherit;min-height:42px;background:#fff;min-width:230px;max-width:100%}
 .fhsum ul{margin:6px 0 0 18px;padding:0;display:grid;gap:6px;font-size:14.5px;line-height:1.55}
 .fhinfo,.fhtiles{margin-bottom:14px}.fhinfo .tsk b{font-size:16px;line-height:1.35}
 .fhc{position:relative}.fhtip{position:absolute;top:10px;pointer-events:none;background:rgba(19,35,63,.94);color:#fff;border-radius:9px;padding:7px 10px;font-size:12.5px;line-height:1.5;min-width:150px;max-width:260px;z-index:3}
@@ -1609,7 +1610,7 @@ function renderHelp(){const pg=$('p-help');if(!pg||!pg.classList.contains('on'))
 /* ---------- pages / controls ---------- */
 const TT0={portfolio:'ภาพรวมทุกไซต์',billing:'ออกบิลค่าน้ำ',overview:'ภาพรวมการใช้น้ำ',usage:'ช่วงเวลาที่ใช้น้ำ',meters:'มิเตอร์',map:'แผนที่และตำแหน่งมิเตอร์',report:'รายงานและส่งออกข้อมูล',help:'คู่มือและเริ่มใช้งาน',events:'เหตุการณ์และแจ้งเตือน',test:'โหมดทดสอบมิเตอร์',field:'วิเคราะห์ย้อนหลังหน้างาน',sim:'จำลองการทำงานจริงของมิเตอร์',data:'แหล่งข้อมูลและการตั้งค่า'};const TT=Object.fromEntries(Object.entries(TT0).map(([k,v])=>[k,tr(v)]));
 function simShow(){const b=$('simBox');if(!b||b.firstChild)return;try{const raw=atob($('simSrc').textContent.trim());const html=new TextDecoder().decode(Uint8Array.from(raw,c=>c.charCodeAt(0))).replace('<head>','<head><script>window.__EMBED=1;window.__LANG="'+LANG+'";<\/script>');const f=document.createElement('iframe');f.title='SMCV4 Field Monitor';f.setAttribute('loading','lazy');f.srcdoc=html;b.appendChild(f);}catch(e){b.textContent='โหลดหน้าจำลองไม่สำเร็จ';}}
-function route(){const raw=(location.hash.slice(1)||'overview');let p=raw;if(raw.indexOf('m/')===0){S.detail=decodeURIComponent(raw.slice(2));p='detail';if(DEMO)demoAdd(S.detail);}if(raw.indexOf('field/')===0){FH.id=decodeURIComponent(raw.slice(6));FH.memo=null;FH.wkey='';FH.wpts=null;FH.wst='idle';FH.sel=null;FH.zoom=null;FH.day=null;p='field';}if(p==='portfolio'&&!DEMO)p='overview';const pg=p==='detail'||TT[p]?p:'overview';document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+pg));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===(pg==='detail'?'meters':pg)));$('title').textContent=pg==='detail'?tr('มิเตอร์ ')+S.detail+(mname(S.detail)?' · '+mname(S.detail):''):TT[pg];document.body.classList.toggle('ptestpg',pg==='test'||pg==='field');document.body.classList.toggle('psimpg',pg==='sim');if(pg==='sim')simShow();window.scrollTo(0,0);requestAnimationFrame(render);}
+function route(){const raw=(location.hash.slice(1)||'overview');let p=raw;if(raw.indexOf('m/')===0){S.detail=decodeURIComponent(raw.slice(2));p='detail';if(DEMO)demoAdd(S.detail);}if(raw.indexOf('field/')===0){FH.id=decodeURIComponent(raw.slice(6));FH.memo=null;FH.wkey='';FH.wpts=null;FH.wst='idle';FH.sel=null;FH.zoom=null;FH.day=null;p='field';}if(p==='portfolio'&&!DEMO)p='overview';const pg=p==='detail'||TT[p]?p:'overview';document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+pg));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===(pg==='detail'?'meters':pg)));$('title').textContent=pg==='detail'?tr('มิเตอร์ ')+S.detail+(mname(S.detail)?' · '+mname(S.detail):''):TT[pg];document.body.classList.toggle('ptestpg',pg==='test'||pg==='field');if(pg==='field')setTimeout(renderField,0);document.body.classList.toggle('psimpg',pg==='sim');if(pg==='sim')simShow();window.scrollTo(0,0);requestAnimationFrame(render);}
 addEventListener('hashchange',route);
 $('meterSel').onchange=e=>{S.meter=e.target.value;if(/^#m\//.test(location.hash)&&e.target.value!=='ALL'){location.hash='m/'+e.target.value;return;}render();};
 document.querySelectorAll('#rangeSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#rangeSeg button').forEach(x=>x.classList.toggle('on',x===b));S.days=+b.dataset.d;render();});
@@ -2574,7 +2575,7 @@ function tsWatchOne(s){if(!S.meters[s.id])return;const B=tsAnalyze(s.id,s.t0,Inf
   if(fresh.length){store.set('talog',TS.alog.slice(-200));if(TS.notif){tsBeep();if(window.Notification&&Notification.permission==='granted')try{new Notification('CoreDash · '+s.id,{body:fresh.map(f=>TX(f.th,f.en)).join(' · ')});}catch(e){}}const nb=$('bd-test');if(nb)nb.textContent=fresh.length;}}
 
 /* ====================== วิเคราะห์ย้อนหลังหน้างาน: เหตุการณ์เป็นช่วง + สภาพอากาศ + เทียบมิเตอร์อื่น ====================== */
-const FH={id:null,days:30,cls:'all',day:null,zoom:null,sel:null,memo:null,more:60};
+const FH={demo:false,id:null,days:30,cls:'all',day:null,zoom:null,sel:null,memo:null,more:60};
 const FH_COL={common:'#7a4fb3',device:'#b83a3a',site:'#2a8f9c',maint:'#6b7385',unknown:'#c27c12'};
 const FH_CLS=()=>({common:['🌐',TX('ผิดพร้อมกันหลายตัว (ปัจจัยร่วม)','Many meters at once (common cause)')],device:['🔧',TX('น่าจะเป็นที่ตัวมิเตอร์ / DCC','Likely the meter / DCC itself')],site:['📍',TX('เหตุการณ์หน้างาน / ท่อน้ำ','Site / pipe event')],maint:['🛠',TX('ตรงกับงานบำรุงรักษา','Matches maintenance work')],unknown:['❔',TX('ยังสรุปไม่ได้','Inconclusive')]});
 const FH_T={
@@ -2638,7 +2639,7 @@ function fhAnalyze(id){
   const g=rge(id),reg=rg(id),pos=hasPos(g),instT=reg.inst?new Date(reg.inst+'T00:00:00').getTime():null;
   let from=FH.days>0?Math.max(T0all,now-FH.days*D):(FH.days===-1&&instT?Math.max(T0all,instT):T0all);const to=now;
   const rows=all.filter(r=>r.t>=from&&r.t<=to);if(!rows.length)return {id,empty:true,from,to,pos,g,reg};
-  const sig=[id,FH.days,all.length,lastT,JSON.stringify(R)].join('|');if(FH.memo&&FH.memo.sig===sig)return FH.memo.res;
+  const sig=[FH.demo?'D':'R',id,FH.days,all.length,lastT,JSON.stringify(R)].join('|');if(FH.memo&&FH.memo.sig===sig)return FH.memo.res;
   const evs=fhEpisodes(id,from,to),others=Object.keys(S.meters).filter(k=>k!==id&&S.meters[k].length);
   const oEp={};others.forEach(k=>{oEp[k]=fhEpisodes(k,from-D,to);});
   const logs=(reg.log||[]).filter(e=>e.d).map(e=>({t:new Date(e.d+'T12:00:00').getTime(),ty:e.t,n:e.n||''})),battLogs=logs.filter(e=>/แบต|batter/i.test(e.ty||'')).map(e=>e.t);if(reg.batt)battLogs.push(new Date(reg.batt+'T12:00:00').getTime());
@@ -2658,7 +2659,7 @@ function fhAnalyze(id){
     cnt:{all:evs.length,bad:evs.filter(e=>e.lv==='bad'&&e.cls!=='maint').length,common:evs.filter(e=>e.cls==='common').length,device:evs.filter(e=>e.cls==='device').length,site:evs.filter(e=>e.cls==='site').length,maint:evs.filter(e=>e.cls==='maint').length,unknown:evs.filter(e=>e.cls==='unknown').length},
     cmp:(()=>{const a=days.filter(d=>d.n>0);return a.length?a.reduce((s,d)=>s+d.cmp,0)/a.length:0;})(),nDays:days.length,nBadDays:days.filter(d=>d.worst==='bad'||d.worst==='warn').length};
   /* เก็บเหตุการณ์ไว้ถาวรในเครื่อง (ข้อมูลบนเซิร์ฟเวอร์เก็บแค่ ~62 วัน) */
-  try{const st=store.get('fev',{}),cur=st[id]||[],m=new Map(cur.map(e=>[e.k+'|'+e.t0,e]));evs.forEach(e=>{m.set(e.k+'|'+e.t0,{k:e.k,lv:e.lv,t0:e.t0,t1:e.t1,n:e.n,val:e.val,cls:e.cls,conf:e.conf,reasons:e.reasons,oth:e.oth,den:e.den});});st[id]=[...m.values()].sort((a,b)=>a.t0-b.t0).slice(-400);store.set('fev',st);
+  if(FH.demo)res.arch=[];else try{const st=store.get('fev',{}),cur=st[id]||[],m=new Map(cur.map(e=>[e.k+'|'+e.t0,e]));evs.forEach(e=>{m.set(e.k+'|'+e.t0,{k:e.k,lv:e.lv,t0:e.t0,t1:e.t1,n:e.n,val:e.val,cls:e.cls,conf:e.conf,reasons:e.reasons,oth:e.oth,den:e.den});});st[id]=[...m.values()].sort((a,b)=>a.t0-b.t0).slice(-400);store.set('fev',st);
     res.arch=st[id].filter(e=>e.t0<from).map((e,i)=>Object.assign({},e,{id,arch:1}));}catch(e){res.arch=[];}
   FH.memo={sig,res};return res;}
 /* ---- กราฟ SVG ซ้อนหลายแผง ---- */
@@ -2715,13 +2716,13 @@ function fhSummary(R){const C=FH_CLS(),c=R.cnt,out=[],D1=x=>new Date(x).toLocale
 function fhDays(R){return `<div class="fhdays">${R.days.map(d=>`<button type="button" class="fhd ${d.worst} ${FH.day===d.k?'on':''}" data-d="${d.k}" title="${d.k} · ${d.n} ${TX('ชุด','rows')} · ${d.ne} ${TX('เหตุการณ์','events')}"><i></i><em>${new Date(d.t).getDate()}${(new Date(d.t).getDate()===1||d===R.days[0])?`<small>${new Date(d.t).toLocaleDateString(LOC,{month:'short'})}</small>`:''}</em></button>`).join('')}</div>`;}
 function fhHead(R,id){const ids=allIds(Object.keys(S.meters)).filter(k=>S.meters[k]&&S.meters[k].length);
   return `<div class="card tsc fhhd"><div class="tsttl"><div><h2>🔎 ${TX('วิเคราะห์ย้อนหลังหน้างาน','Field history')}</h2><div class="sub">${TX('ดูว่าปัญหาเกิดวันไหน ช่วงไหน แล้วเทียบกับมิเตอร์ตัวอื่นและงานบำรุงรักษา เพื่อแยกว่าเป็นปัญหาของเครื่องนี้เอง หรือเกิดพร้อมกันหลายเครื่อง','See when problems happened, compared with the other meters and maintenance work, to tell a fault in this unit from a shared one')}</div></div></div>
-   <div class="fhctl"><label class="tsl">${TX('มิเตอร์','Meter')}<select id="fhSel">${ids.map(k=>`<option value="${esc(k)}" ${k===id?'selected':''}>${esc(k)}${mname(k)?' — '+esc(mname(k)):''}</option>`).join('')}</select></label>
+   <div class="fhctl">${FH.demo?'':`<button class="btn pri" data-fhdemo="1">🧪 ${TX('ดูตัวอย่างข้อมูลจำลอง','See sample data')}</button>`}<label class="tsl">${TX('มิเตอร์','Meter')}<select id="fhSel">${ids.map(k=>`<option value="${esc(k)}" ${k===id?'selected':''}>${esc(k)}${mname(k)?' — '+esc(mname(k)):''}</option>`).join('')}</select></label>
    <div class="tsrg">${[[7,TX('7 วัน','7 d')],[14,TX('14 วัน','14 d')],[30,TX('30 วัน','30 d')],[0,TX('ทั้งหมดที่มี','All data')]].concat(R&&R.instT?[[-1,TX('ตั้งแต่ติดตั้ง','Since install')]]:[]).map(p=>`<button data-fd="${p[0]}" class="${FH.days===p[0]?'on':''}">${p[1]}</button>`).join('')}</div></div></div>`;}
 function fhInfo(R){const g=R.g,reg=R.reg,lastTest=(TS.hist||[]).filter(r=>r.meter===R.id).sort((a,b)=>b.t1-a.t1)[0],dt=x=>x?new Date(x).toLocaleDateString(LOC,{day:'numeric',month:'short',year:'numeric'}):'—',vd=lastTest?TS_VD[lastTest.verdict]:null;
   return `<div class="tsks fhinfo"><div class="tsk sm"><i>📍</i><span>${TX('ตำแหน่ง','Location')}</span><b>${R.pos?(+g.lat).toFixed(4)+', '+(+g.lng).toFixed(4):'—'}</b><em>${esc(reg.site||reg.name||'')}${g&&g._dcc?' · '+TX('จาก DCC','from DCC'):''}</em></div>
    <div class="tsk sm"><i>🛠</i><span>${TX('ติดตั้ง / เปลี่ยนแบตล่าสุด','Installed / battery replaced')}</span><b>${dt(R.instT)}</b><em>${reg.batt?TX('เปลี่ยนแบต ','battery ')+esc(reg.batt):TX('ไม่มีบันทึกเปลี่ยนแบต','no battery change logged')}${R.instT?' · '+TX('ใช้งานมา ','in service ')+tsDur(Date.now()-R.instT):''}</em></div>
    <div class="tsk sm ${vd?vd[2]:''}"><i>🧪</i><span>${TX('ผลทดสอบก่อนติดตั้ง','Pre-install test')}</span><b>${vd?vd[0]+' '+vd[1]:'—'}</b><em>${lastTest?dt(lastTest.t1)+' · '+esc(lastTest.name||''):TX('ไม่พบประวัติทดสอบ','no test record')}</em></div></div>`;}
-function renderField(){
+function renderFieldReal(){
   const pg=$('p-field');if(!pg||!pg.classList.contains('on'))return;const box=$('fhBox');if(!box)return;
   const ids=Object.keys(S.meters).filter(k=>S.meters[k]&&S.meters[k].length);
   if(!ids.length){box.innerHTML=fhHead(null,null)+`<div class="card tsc tsempty"><div class="big">📭</div><h2>${TX('ยังไม่มีข้อมูลมิเตอร์','No meter data yet')}</h2></div>`;return;}
@@ -2744,6 +2745,48 @@ function renderField(){
    <details class="tsdt2" style="margin-top:12px"><summary>📅 ${TX('ตารางรายวัน','Daily table')}</summary><div class="tsrawbox"><table><thead><tr><th>${TX('วันที่','Date')}</th><th>${TX('ชุด','Rows')}</th><th>${TX('ครบ %','Compl. %')}</th><th>${TX('แบต V (ค่ากลาง)','Batt V (median)')}</th><th>${TX('ตก mV','Drop mV')}</th><th>${TX('เหตุการณ์','Events')}</th></tr></thead><tbody>${R.days.slice().reverse().map(d=>`<tr class="${d.worst==='bad'?'nr':d.worst==='warn'?'gp':''}"><td>${d.k}</td><td>${d.n}</td><td>${d.cmp.toFixed(0)}</td><td>${d.bat!=null?d.bat.toFixed(3):'—'}</td><td>${d.drop!=null?d.drop.toFixed(1):'—'}</td><td>${d.ne}</td></tr>`).join('')}</tbody></table></div></details>
    <details class="tsdt2"><summary>ℹ️ ${TX('ข้อควรรู้','Notes')}</summary><div style="padding:6px 4px" class="tsmt">${TX('“น่าจะมาจาก” คือข้อบ่งชี้จากการเทียบกับมิเตอร์ตัวอื่นในระบบและบันทึกบำรุงรักษา ไม่ใช่การพิสูจน์สาเหตุ · ยิ่งมีมิเตอร์ในระบบมาก การเทียบยิ่งแม่น · ข้อมูลดิบบนเซิร์ฟเวอร์เก็บราว 62 วัน แต่เหตุการณ์ที่ตรวจพบถูกเก็บไว้ในเครื่องนี้ถาวร (คนละเครื่องจะไม่เห็นบันทึกเก่าของกัน)','“Likely cause” is an indication from comparing with the other meters in the system and the maintenance log, not proof · the more meters in the system, the better the comparison · the server keeps raw data for ~62 days, but detected events are kept on this device permanently (other devices do not see these archived events)')}</div></details></div>`;
   box.innerHTML=h;window.scrollTo(0,y);fhBind(R);}
+/* ---- โหมดตัวอย่างจำลอง (ไม่แตะข้อมูลจริง ไม่บันทึกลงเครื่อง) ---- */
+let FH_DEMO=null;
+function fhDemoBuild(){
+  const now=Date.now(),ND=40,t0=now-ND*D;let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647-.5;};
+  const iso=d=>new Date(t0+d*D).toISOString().slice(0,10);
+  const M=[['69010001','สถานีสูบน้ำบางพูน (เครื่องที่ดูเป็นหลัก)','บางพูน'],['69010002','บ้านสวน หมู่ 3','หมู่ 3'],['69010003','โรงเรียนวัดโพธิ์','วัดโพธิ์'],['69010004','ตลาดสดเทศบาล','ตลาด'],['69010005','ปากซอยรังสิต 5','รังสิต'],['69010006','โรงงานน้ำแข็ง','โรงงาน']];
+  const inR=(d,a)=>(a||[]).some(g=>d>g[0]&&d<g[1]);
+  const mk=o=>{const rows=[];let t=t0,tot=1200;while(t<=now){const d=(t-t0)/D;
+      if(!inR(d,o.gaps)){tot+=0.35+0.1*Math.sin(d*3);
+        let b=3.13-0.0014*d+rnd()*0.008;
+        if(o.swap){if(d<o.swap){b=3.13-0.0014*d-0.007*Math.max(0,d-(o.swap-5))+rnd()*0.008;}else{b=3.13-0.0014*(d-o.swap)+rnd()*0.008;}}
+        if(inR(d,o.sags))b-=0.105;
+        if(inR(d,o.low))b=2.92+rnd()*0.01;
+        let rs=-82+rnd()*8,al=[],raw={};
+        if(inR(d,o.weak))rs=-109+rnd()*4;
+        if(inR(d,o.noread))raw={_noread:true};
+        (o.alarms||[]).forEach(a=>{if(d>a[1]&&d<a[2])al=[a[0]];});
+        rows.push({t,total:tot,flow:Math.max(0,0.004+0.003*Math.sin(((t/36e5)%24-6)/24*6.28)+rnd()*0.0008),battery:raw._noread?0:+b.toFixed(3),dccpct:92,rssi:Math.round(rs),temp:+(27+5*Math.sin(((t/36e5)%24-9)/24*6.28)+rnd()).toFixed(1),event:0,code:0,alarms:al,raw});}
+      t+=9e5;}return rows;};
+  const common=[[12.1,12.45]],weakC=[[27.0,27.35]];
+  const cfg={
+   '69010001':{gaps:common.concat([[22.0,22.3]]),weak:weakC,swap:20,sags:[[33.0,33.12]],noread:[[35.0,35.05]],alarms:[['magnet',30.0,30.05]],low:[[38.2,40]]},
+   '69010002':{gaps:common,weak:weakC,alarms:[['tamper',18.0,18.04]]},
+   '69010003':{gaps:common,weak:weakC.concat([[9.0,9.6]])},
+   '69010004':{gaps:common,weak:weakC},
+   '69010005':{gaps:common.concat([[29.0,29.25]])},
+   '69010006':{gaps:common}};
+  const meters={},reg={};
+  M.forEach(m=>{meters[m[0]]=mk(cfg[m[0]]);reg[m[0]]={name:m[1],site:m[2],lat:14.0+Math.random()*0+ (+m[0].slice(-1))*0.011,lng:100.5+(+m[0].slice(-1))*0.009,inst:iso(3)};});
+  reg['69010001'].batt=iso(20);reg['69010001'].log=[{d:iso(20),t:'เปลี่ยนแบตเตอรี่',n:'เปลี่ยนแบตหลังแรงดันตกเร็ว'}];
+  const hist=[{id:'DEMO',meter:'69010001',name:'ทดสอบก่อนติดตั้ง (ตัวอย่าง)',verdict:'pass',t0:t0-3*D,t1:t0-2*D,n:200}];
+  return {meters,reg,hist};
+}
+function renderField(){
+  if(!FH.demo){renderFieldReal();return;}
+  if(!FH_DEMO)FH_DEMO=fhDemoBuild();
+  const b={m:S.meters,r:REG.m,h:TS.hist};
+  try{S.meters=FH_DEMO.meters;REG.m=FH_DEMO.reg;TS.hist=FH_DEMO.hist;renderFieldReal();}
+  finally{S.meters=b.m;REG.m=b.r;TS.hist=b.h;}
+  const bx=$('fhBox');if(bx&&!bx.querySelector('.fhdemo'))bx.insertAdjacentHTML('afterbegin',`<div class="fhdemo">🧪 <b>${TX('นี่คือข้อมูลจำลองเพื่อดูตัวอย่างเท่านั้น','This is simulated sample data for demonstration only')}</b> — ${TX('ไม่ใช่ข้อมูลจริง และไม่ถูกบันทึกลงเครื่อง','not real data, and nothing is saved')} <button class="btn" data-fhdemo="0">${TX('ออกจากตัวอย่าง','Exit sample')}</button></div>`);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fhdemo]');if(!b)return;FH.demo=b.dataset.fhdemo==='1';FH.id=null;FH.sel=null;FH.zoom=null;FH.day=null;FH.cls='all';FH.memo=null;if(FH.demo)FH.days=0;else FH.days=30;renderField();window.scrollTo(0,0);});
 function fhSelect(n,scroll){FH.sel=n;renderField();if(scroll){const e=$('fhe'+n);if(e)e.scrollIntoView({behavior:'smooth',block:'center'});}}
 function fhBind(R){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   const sel=$('fhSel');if(sel)sel.onchange=()=>{FH.id=sel.value;FH.sel=null;FH.zoom=null;FH.day=null;FH.memo=null;renderField();};
@@ -2772,7 +2815,7 @@ function fhBind(R){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
 function fhPrintHtml(html){let el=$('tsPrint');if(!el){el=document.createElement('div');el.id='tsPrint';document.body.appendChild(el);}el.innerHTML=html;document.body.classList.add('ptest');const done=()=>{document.body.classList.remove('ptest');el.innerHTML='';window.removeEventListener('afterprint',done);};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),200);}
 function fhReportHtml(R){const C=FH_CLS(),sm=fhSummary(R),g=R.g,reg=R.reg,dt=t=>new Date(t).toLocaleString(LOC,{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),kv=(a,b)=>`<div><span>${a}</span><b>${b}</b></div>`;
   const evs=R.evs.concat(R.arch||[]).sort((a,b)=>a.t0-b.t0);
-  return `<div class="tsdoc"><div class="tsdh"><div><div class="tsdl">CoreDash Water · SMCV4 · Clamp-on DCC</div><h1>${TX('รายงานวิเคราะห์ย้อนหลังหน้างาน','Field History Report')}</h1></div><div class="tsdn"><span>${TX('พิมพ์เมื่อ','Printed')}</span><b>${new Date().toLocaleString(LOC)}</b></div></div>
+  return `<div class="tsdoc"><div class="tsdh"><div><div class="tsdl">CoreDash Water · SMCV4 · Clamp-on DCC</div><h1>${FH.demo?TX('[ตัวอย่างจำลอง] ','[SAMPLE] '):''}${TX('รายงานวิเคราะห์ย้อนหลังหน้างาน','Field History Report')}</h1></div><div class="tsdn"><span>${TX('พิมพ์เมื่อ','Printed')}</span><b>${new Date().toLocaleString(LOC)}</b></div></div>
   <div class="tsdg" style="margin-top:12px">${kv(TX('หมายเลขมิเตอร์','Meter ID'),'<span class="mono">'+esc(R.id)+'</span>')}${kv(TX('ชื่อ/ตำแหน่ง','Name'),esc(reg.name||reg.site||'—'))}${kv(TX('พิกัด','Coordinates'),R.pos?(+g.lat).toFixed(4)+', '+(+g.lng).toFixed(4):'—')}${kv(TX('วันติดตั้ง','Installed'),R.instT?dt(R.instT).split(',')[0]:'—')}${kv(TX('ช่วงที่วิเคราะห์','Period'),dt(R.from)+' → '+dt(R.to))}${kv(TX('จำนวนเหตุการณ์','Events'),R.cnt.all)}${kv(TX('ต้องแก้/ดูด่วน','Urgent'),R.cnt.bad)}${kv(TX('ข้อมูลครบถ้วนเฉลี่ย','Avg. completeness'),R.cmp.toFixed(0)+' %')}</div>
   <h3>${TX('สรุป','Summary')}</h3><ul style="margin:4px 0 0 18px;padding:0">${sm.map(x=>`<li style="margin-bottom:3px">${esc(x)}</li>`).join('')}</ul>
   <h3>${TX('ไทม์ไลน์','Timeline')}</h3>${fhChart(R,{print:1})}
