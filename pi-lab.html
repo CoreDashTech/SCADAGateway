@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreDash Pi Lab</title>
+<meta name="description" content="Raspberry Pi gateway lab: 3D board, 10 ways to connect devices, simulation to AWS and CoreDash web and phone, and step-by-step install.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f6f1;--card:#fff;--soft:#f1eee7;--line:#ddd8cc;--ink:#172033;--mut:#46536a;--ac:#946a00;--acs:#f6ecd0;--acd:#6b4c00;--acfg:#fff;
+--ok:#1b7a4b;--warn:#a85f00;--bad:#b3261e;--c-tel:#2f6fe0;--c-rd:#0b8ea6;--c-cm:#d97706;--hd1:#1b2a47;--hd2:#2c4470;--fs:17px}
+*{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;font-size:1rem}
+a{color:var(--acd)}
+button{font:inherit;color:inherit;cursor:pointer}
+header{background:linear-gradient(135deg,var(--hd1),var(--hd2));color:#fff;padding:.9rem 1.2rem 0}
+.top{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.logo{width:2.6rem;height:2.6rem;border-radius:50%;background:#f0c14b;color:#1b2a47;display:grid;place-items:center;font-weight:800;font-size:1.3rem;flex:none}
+h1{margin:0;font-size:1.35rem;line-height:1.25;font-weight:800}
+h1 small{display:block;font-size:.82rem;font-weight:500;opacity:.9}
+.sp{flex:1}
+.tools{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:#ffffff26;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#fff;padding:.25rem .8rem;border-radius:999px;font-weight:700}
+.seg button.on{background:#f0c14b;color:#1b2a47}
+.pill{border:1px solid #ffffff66;background:#ffffff14;color:#fff;border-radius:999px;padding:.28rem .8rem;text-decoration:none;font-size:.88rem;white-space:nowrap}
+.pill:hover{background:#ffffff2e}
+.pal{display:inline-flex;gap:.3rem;align-items:center;background:#ffffff1f;border-radius:999px;padding:.28rem .5rem}
+.pal i{width:1.15rem;height:1.15rem;border-radius:50%;border:2px solid #fff9;cursor:pointer;display:block}
+.pal i.on{border-color:#fff;box-shadow:0 0 0 2px #0006}
+.notice{max-width:1240px;margin:.7rem auto 0;background:#fff4d6;color:#5a3d00;border-radius:12px 12px 0 0;padding:.5rem .9rem;font-size:.9rem}
+[data-theme=dark] .notice{background:#3a3118;color:#f3dfa3}
+.tabs{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.4rem;padding:.7rem 0 .9rem}
+.tabs button{flex:none;border:1px solid #ffffff40;background:#ffffff1c;color:#fff;padding:.45rem .95rem;border-radius:999px;font-weight:700;font-size:.95rem;white-space:nowrap}
+.tabs button:hover{background:#ffffff33}
+.tabs button.on{background:#f0c14b;color:#1b2a47;border-color:#f0c14b}
+main{max-width:1240px;margin:0 auto;padding:1.1rem 1.2rem 3rem}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:1.45rem;margin:.2rem 0 .3rem;line-height:1.3}
+h3{font-size:1.15rem;margin:1.3rem 0 .4rem}
+p{margin:.35rem 0}
+.lead{font-size:1.05rem;color:var(--mut);max-width:62rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin:.8rem 0;box-shadow:0 1px 2px #0001}
+.grid{display:grid;gap:.9rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.road{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+.road button{border:1px solid var(--line);background:var(--card);padding:.35rem .8rem;border-radius:999px;font-weight:600;font-size:.9rem}
+.road button:hover{border-color:var(--ac);background:var(--acs)}
+.btn{border:0;background:var(--ac);color:var(--acfg);padding:.5rem 1rem;border-radius:10px;font-weight:700}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:.25rem .65rem;font-size:.85rem;border-radius:8px}
+.tip,.warnb,.dang{border-radius:12px;padding:.65rem .9rem;margin:.7rem 0;font-size:.97rem}
+.tip{background:#e6f4ec;color:#124d30;border:1px solid #b6dcc4}
+.warnb{background:#fff1d6;color:#5c3a00;border:1px solid #efce8a}
+.dang{background:#fde9e7;color:#6e1510;border:1px solid #f0b4af}
+[data-theme=dark] .tip{background:#12301f;color:#bfeacf;border-color:#235a3a}
+[data-theme=dark] .warnb{background:#3a3118;color:#f3dfa3;border-color:#6b5a1f}
+[data-theme=dark] .dang{background:#3a1c1c;color:#ffd0cb;border-color:#6a2f2f}
+.step{display:flex;gap:.85rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.95rem 1.05rem;margin:.8rem 0}
+.step.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--card))}
+.sn{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ac);color:var(--acfg);display:grid;place-items:center;font-weight:800}
+.sb{flex:1;min-width:0}
+.sb h3{margin:0 0 .25rem}
+.chk{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;color:var(--mut);cursor:pointer;margin-top:.4rem}
+.chk input{width:1.15rem;height:1.15rem;accent-color:var(--ok)}
+.prog{height:.7rem;border-radius:999px;background:var(--soft);overflow:hidden;border:1px solid var(--line);margin:.3rem 0 .6rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#6fcf97);transition:.3s}
+.code{margin:.6rem 0;border-radius:12px;overflow:hidden;background:#0e1a2e;border:1px solid #1d2f4d}
+.ch{display:flex;align-items:center;gap:.5rem;padding:.35rem .7rem;background:#16263f;color:#b9c8e6;font-size:.82rem;font-family:"JetBrains Mono",ui-monospace,monospace}
+.ch b{flex:1;font-weight:600}
+.ch button{border:1px solid #3a4f78;background:#223559;color:#e8f0ff;border-radius:7px;padding:.15rem .6rem;font-size:.8rem}
+.ch button.ok{background:#1f6e46;border-color:#2f9a64}
+pre{margin:0;padding:.8rem .95rem;overflow:auto;color:#e8f0ff;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.55;max-height:30rem;tab-size:2}
+pre .cm{color:#8fb0e6}
+code.i{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.05rem .35rem;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85em}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+.badge{display:inline-block;padding:.1rem .55rem;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--acs);color:var(--acd)}
+/* simulator */
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center;padding:.7rem .9rem}
+.ctl label{display:inline-flex;align-items:center;gap:.4rem;font-size:.92rem;font-weight:600}
+.ctl input[type=range]{width:8rem;accent-color:var(--ac)}
+.sw{position:relative;display:inline-block;width:2.6rem;height:1.45rem;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#98a2b3;border-radius:999px;transition:.2s;cursor:pointer}
+.sw span:before{content:"";position:absolute;width:1.1rem;height:1.1rem;left:.18rem;top:.18rem;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span:before{transform:translateX(1.15rem)}
+.lab{display:grid;grid-template-columns:minmax(250px,300px) 1fr;gap:.9rem;align-items:start}
+@media(max-width:980px){.lab{grid-template-columns:1fr}}
+.dev h3{margin:.1rem 0 .5rem}
+.sl{display:grid;grid-template-columns:1fr auto;gap:.1rem .6rem;margin:.45rem 0;font-size:.93rem}
+.sl b{font-weight:700}.sl span{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acd)}
+.sl input{grid-column:1/3;width:100%;accent-color:var(--ac)}
+.rl{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.5rem}
+.rb{display:flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:.45rem .55rem;text-align:left;font-size:.88rem;font-weight:600}
+.rb .led{width:.8rem;height:.8rem;border-radius:50%;background:#7b8394;flex:none;box-shadow:inset 0 0 0 2px #0002}
+.rb.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.rb.on .led{background:#2ad16f;box-shadow:0 0 8px #2ad16f}
+.stagebox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.5rem}
+#flow{width:100%;min-width:720px;height:auto;display:block}.fw{overflow-x:auto}
+#flow text{font-family:"Sarabun",system-ui,sans-serif}
+.nd rect{fill:var(--card);stroke:var(--line);stroke-width:2;transition:stroke .2s}
+.nd{cursor:pointer}.nd:hover rect{stroke:var(--ac)}
+.nd .nl{font-size:13px;font-weight:700;fill:var(--ink)}
+.nd .ns{font-size:10.5px;fill:var(--mut)}
+.zone{fill:none;stroke-width:1.5;stroke-dasharray:3 6;opacity:.7}
+.zt{font-size:12px;font-weight:700;opacity:.9}
+.tel{fill:none;stroke:var(--c-tel);stroke-width:2.4;stroke-dasharray:7 7;animation:dash 1s linear infinite;opacity:.85}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.rd{fill:none;stroke:var(--c-rd);stroke-width:3;stroke-linecap:round}
+.cm{fill:none;stroke:var(--c-cm);stroke-width:3;stroke-linecap:round}
+.lanebg{fill:none;stroke-width:9;opacity:.14;stroke-linecap:round}
+.lg{display:flex;gap:1rem;flex-wrap:wrap;padding:.4rem .7rem;font-size:.88rem;font-weight:600}
+.lg i{display:inline-block;width:1.7rem;height:0;border-top:3px solid;vertical-align:middle;margin-right:.35rem}
+.lg i.d{border-top-style:dashed}
+.info{padding:.6rem .85rem;border-top:1px dashed var(--line);font-size:.95rem;min-height:3.3rem}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:.9rem;margin-top:.9rem}
+.json{font-size:.78rem;max-height:11rem}
+.logb{height:9.5rem;overflow:auto;font-size:.84rem;font-family:"JetBrains Mono",ui-monospace,monospace;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem}
+.logb div{padding:.08rem 0}
+.l-r{color:var(--bad)}.l-g{color:var(--ok)}.l-c{color:var(--c-rd)}.l-o{color:var(--c-cm)}
+.views{align-items:start;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.9rem;margin-top:.9rem}
+@media(max-width:860px){.views{grid-template-columns:1fr}}
+.dash{background:#0f1b30;color:#eaf1ff;border-radius:16px;padding:.8rem;border:1px solid #223a63}
+.dash .bar{display:flex;align-items:center;gap:.5rem;font-weight:700;margin-bottom:.5rem}
+.dash .bar .dot{width:.7rem;height:.7rem;border-radius:50%;background:#2ad16f}
+.dash .bar.off .dot{background:#ff5d5d}
+.dash .bar em{font-style:normal;font-weight:500;font-size:.8rem;opacity:.75;margin-left:auto}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+@media(max-width:560px){.kp{grid-template-columns:repeat(2,1fr)}}
+.kp div{background:#182a47;border-radius:12px;padding:.45rem .6rem}
+.kp small{display:block;font-size:.74rem;opacity:.8}.kp b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.dash canvas{width:100%;height:auto;display:block;margin:.5rem 0}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+@media(max-width:560px){.tg{grid-template-columns:repeat(2,1fr)}}
+.tg button{position:relative;border:1px solid #2b4673;background:#182a47;color:#eaf1ff;border-radius:12px;padding:.5rem .4rem;font-weight:600;font-size:.88rem}
+.tg button.on{background:#17543a;border-color:#2ad16f}
+.tg button.pend:after{content:"…";position:absolute;right:.5rem;top:.25rem;color:#f0c14b;font-weight:800}
+.phone{width:min(100%,290px);margin:0 auto;background:#0b1220;border-radius:34px;padding:12px;border:3px solid #2a3550;box-shadow:0 6px 20px #0004}
+.phone .scr{background:#101c33;color:#eaf1ff;border-radius:24px;padding:.7rem .65rem 1rem;min-height:26rem}
+.phone .nt{width:36%;height:.8rem;background:#0b1220;border-radius:0 0 12px 12px;margin:-.7rem auto .5rem}
+.phone .big{font-size:2.1rem;font-weight:800;line-height:1.1}
+.phone .tg{grid-template-columns:repeat(2,1fr);margin-top:.5rem}
+.phone .mini{display:flex;gap:.5rem;font-size:.82rem;opacity:.9;margin:.3rem 0}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);padding:.55rem .8rem;border-radius:10px;margin:.35rem 0;font-size:.98rem}
+.opt:hover{border-color:var(--ac)}.opt.ok{background:#e0f3e8;border-color:var(--ok);color:#0e4a2c}.opt.no{background:#fde7e5;border-color:var(--bad);color:#6e1510}
+[data-theme=dark] .opt.ok{background:#12301f;color:#bfeacf}[data-theme=dark] .opt.no{background:#3a1c1c;color:#ffd0cb}
+input.num{width:6.5rem;padding:.3rem .5rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+footer{max-width:1240px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--mut);font-size:.88rem}
+
+/* stm32 extras */
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:.6rem;margin:.8rem 0}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.55rem .8rem}
+.res small{display:block;color:var(--mut);font-size:.82rem}.res b{font-size:1.45rem;font-variant-numeric:tabular-nums;color:var(--acd)}
+.gauge{height:.9rem;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:.3rem}.gauge i{display:block;height:100%;background:linear-gradient(90deg,#e5484d,#f0b24a 35%,#2ad16f);transition:width .4s}
+.phs{display:flex;flex-wrap:wrap;gap:.35rem;padding:.55rem .7rem;border-top:1px dashed var(--line)}
+.phs span{padding:.2rem .65rem;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:.86rem;font-weight:600;color:var(--mut)}
+.phs span.on{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+.cur{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.mem{display:flex;gap:3px;height:3.4rem;margin:.4rem 0;font-size:.78rem;font-weight:700}
+.mem div{display:grid;place-items:center;text-align:center;border-radius:8px;padding:.1rem .2rem;position:relative;overflow:hidden;line-height:1.2}
+.mem .m-b{flex:0 0 12%;background:#6b7a99;color:#fff}.mem .m-m{flex:0 0 7%;background:#b3873a;color:#fff}.mem .m-a{flex:1;background:#1b7a4b;color:#fff}.mem .m-s{flex:1;background:#4b6fb8;color:#fff}
+.mem .m-s i{position:absolute;left:0;top:0;bottom:0;background:#ffffff40;width:0}
+.pcb{width:100%;height:520px;display:block;background:radial-gradient(120% 90% at 50% 0%,var(--soft),var(--card));border:1px solid var(--line);border-radius:16px;cursor:grab;touch-action:none}.pcb:active{cursor:grabbing}
+.lockbadge{display:inline-block;background:#fde9e7;color:#6e1510;border-radius:999px;padding:.05rem .6rem;font-size:.78rem;font-weight:700}
+.schem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.4rem;overflow-x:auto}
+.schem svg{min-width:720px;width:100%;height:auto;display:block}
+.schem text{font-family:"Sarabun",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+.cats{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:.6rem 0 .3rem}
+.cat{display:flex;flex-direction:column;gap:.3rem}.cat>b{font-size:.85rem;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{border:1px solid var(--line);background:var(--card);padding:.35rem .8rem;border-radius:999px;font-weight:700;font-size:.9rem}
+.chip:hover{border-color:var(--ac)}.chip.on{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+.scn{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:.6rem 0}
+.scn .cvw{overflow-x:auto;background:linear-gradient(#eaf3fb,#f7fbff)}
+[data-theme=dark] .scn .cvw{background:linear-gradient(#0f1b30,#13233d)}
+#fcv{display:block;width:100%;min-width:720px;aspect-ratio:1000/600;cursor:pointer;touch-action:manipulation}
+.scn .bar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;padding:.6rem .9rem;border-top:1px solid var(--line)}
+.stg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:.9rem;margin-top:.9rem}
+@media(max-width:900px){.stg{grid-template-columns:1fr}}
+.sg{display:flex;justify-content:space-between;gap:.6rem;padding:.35rem .6rem;border-radius:10px;background:var(--soft);margin:.3rem 0;font-weight:600}
+.sg b{font-variant-numeric:tabular-nums}.sg.bad{background:#fde7e5;color:#6e1510}[data-theme=dark] .sg.bad{background:#3a1c1c;color:#ffd0cb}
+.tile{background:#182a47;border-radius:12px;padding:.5rem .65rem;border:2px solid transparent}
+.tile.al{border-color:#ff5d5d;animation:bl 1s infinite}@keyframes bl{50%{background:#4a2330}}
+.tile small{display:block;font-size:.76rem;opacity:.8}.tile b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.tile .tb{margin-top:.3rem;width:100%;border:1px solid #2b4673;background:#10203a;color:#eaf1ff;border-radius:8px;padding:.25rem;font-weight:700;font-size:.82rem}
+.tile .tb.on{background:#17543a;border-color:#2ad16f}.tile .tb.pend{border-color:#f0c14b}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem}
+.prow{display:flex;justify-content:space-between;align-items:center;background:#182a47;border-radius:10px;padding:.4rem .55rem;margin:.3rem 0;font-size:.85rem}
+.prow.al{background:#5a2430}.pbn{background:#5a2430;border-radius:10px;padding:.4rem .55rem;font-size:.8rem;margin-bottom:.4rem;border:1px solid #ff7a7a}
+.dual{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.9rem;margin-top:.9rem;align-items:start}
+@media(max-width:860px){.dual{grid-template-columns:1fr}}
+.pills{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .5rem;scrollbar-width:thin}.pill{flex:none;border:1px solid var(--bd,#2b4673);background:transparent;color:inherit;border-radius:999px;padding:.4rem .8rem;font-weight:700;cursor:pointer;font-size:.9rem}.pill small{opacity:.7;margin-left:.2rem}.pill.on{background:var(--ac,#2a7de1);color:#fff;border-color:transparent}
+.bnf{margin:1rem 0;border:1px solid var(--bd,#2b4673);border-radius:16px;padding:1rem 1.2rem;background:rgba(127,127,127,.06)}.bnf .tag{display:inline-block;background:#e5232b;color:#fff;border-radius:6px;padding:.1rem .5rem;font-size:.78rem;font-weight:700}.bnf .pt{font-size:1.1rem;font-weight:600;margin:.4rem 0 .8rem}.bcols{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:700px){.bcols{grid-template-columns:1fr}}.bcols h4{margin:.1rem 0 .4rem}.bcols ul{list-style:none;margin:0;padding:0}.bcols li{display:flex;justify-content:space-between;gap:.6rem;padding:.55rem .7rem;margin-bottom:.4rem;border-radius:10px;font-weight:600}.bcols li.dn{background:rgba(229,35,43,.1);border-left:4px solid #e5232b}.bcols li.up{background:rgba(31,184,106,.12);border-left:4px solid #1fb86a}.bcols li b{white-space:nowrap}.bnf .fine{font-size:.8rem;opacity:.75;margin:.5rem 0}.roi{display:flex;flex-wrap:wrap;gap:.7rem;align-items:flex-end;border-top:1px dashed rgba(127,127,127,.4);padding-top:.7rem}.roi>b{width:100%}.roi label{font-size:.82rem;display:flex;flex-direction:column;gap:.2rem}.roi input{width:9rem;padding:.35rem;border-radius:8px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;font-size:.95rem}.roi .rr{width:100%;font-size:1rem}.roi .rr b{color:#1fb86a;font-size:1.15rem}
+@media(max-width:700px){.roi label{width:100%}.roi input{width:100%;box-sizing:border-box}.bcols li{flex-wrap:wrap}.bcols li b{white-space:normal}.bnf{padding:.8rem}}.bnf,.roi{max-width:100%;box-sizing:border-box}.ins{margin:1rem 0;border:1px solid var(--bd,#2b4673);border-radius:16px;padding:.4rem 1.2rem 1rem;background:rgba(127,127,127,.05)}.ins>summary{cursor:pointer;font-weight:800;font-size:1.1rem;padding:.7rem 0}.ins h4{margin:1.1rem 0 .4rem;font-size:1.02rem}.own{background:rgba(42,125,225,.1);border-radius:12px;padding:.8rem 1rem}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:.6rem 0}.tri>div{background:rgba(127,127,127,.1);border-radius:10px;padding:.6rem}.tri i{font-style:normal;font-size:1.6rem;display:block}.tri span{display:block;font-size:.88rem;opacity:.85;margin-top:.2rem}.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:.8rem 0}.sum>div{text-align:center;border-radius:10px;padding:.6rem;background:rgba(31,184,106,.12)}.sum b{display:block;font-size:1.6rem}.sum span{font-size:.8rem}.shop{margin:.2rem 0;padding-left:1.1rem}.shop li{margin:.2rem 0}.mcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:.7rem}.mc{border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:.6rem .8rem}.mh{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.3rem}.mh .no{background:#2a7de1;color:#fff;border-radius:50%;width:1.6rem;height:1.6rem;display:grid;place-items:center;font-weight:800}.mh .nb{font-size:.78rem;opacity:.7;margin-left:auto}.ir{display:grid;grid-template-columns:5.6rem 1fr;gap:.5rem;padding:.45rem 0;border-top:1px dashed rgba(127,127,127,.35)}.chip2{display:inline-block;background:rgba(42,125,225,.18);border-radius:8px;padding:.1rem .45rem;font-weight:700;font-size:.82rem}.chip2.go{background:rgba(229,160,35,.25)}.ip{font-weight:700}.iw,.ic{font-size:.88rem;margin-top:.15rem}.wl{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.wl>div{border-radius:12px;padding:.7rem .9rem}.wl .ok{background:rgba(31,184,106,.13)}.wl .no{background:rgba(229,35,43,.1)}.wl span,.env span{display:block;font-size:.9rem;margin-top:.2rem}.envs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.6rem}.env{border-left:4px solid #e5a023;background:rgba(229,160,35,.1);border-radius:10px;padding:.6rem .8rem}.stp{padding-left:0;list-style:none;margin:0}.stp li{margin:.4rem 0;padding:.5rem .8rem;border-radius:10px;background:rgba(127,127,127,.08)}.stp li span{display:block;font-size:.9rem;margin-top:.15rem}@media(max-width:700px){.tri,.wl{grid-template-columns:1fr}.sum{grid-template-columns:1fr 1fr}.mcs,.envs{grid-template-columns:1fr}.ir{grid-template-columns:1fr}.ins{padding:.3rem .8rem .8rem}}
+.stg>*,.dual>*{min-width:0}.tw{overflow-x:auto;max-width:100%}.card{max-width:100%;box-sizing:border-box}
+.vtop{display:flex;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .8rem}.vsel{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:.55rem .9rem;cursor:pointer;font-weight:700;display:flex;gap:.5rem;align-items:center}.vsel.on{outline:3px solid var(--ac);background:var(--acs)}.vsel i{width:.7rem;height:.7rem;border-radius:50%;background:#9aa4b5;display:inline-block}.vsel i.o{background:#1fb86a;box-shadow:0 0 8px #1fb86a}.vsel i.m{background:#e5a023}
+.vgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem;align-items:start}.vapp.ph{max-width:420px;margin:0 auto;border:10px solid #111;border-radius:36px;padding:.8rem;background:var(--bg)}.vapp.ph .vgrid{grid-template-columns:1fr}
+@media(max-width:900px){.vgrid{grid-template-columns:1fr}}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;margin-bottom:1rem;min-width:0}.vcard h3{margin:0 0 .6rem;font-size:1.05rem}
+.vhero{text-align:center}.vhero svg{width:100%;max-width:520px;height:auto}.vst{font-size:1.5rem;font-weight:800;margin:.2rem 0}.vst.o{color:#1fb86a}.vst.c{color:#e5232b}.vst.m{color:#e5a023}
+.vbig{display:inline-flex;align-items:center;gap:.6rem;border:0;border-radius:999px;padding:.9rem 2.2rem;font-size:1.25rem;font-weight:800;cursor:pointer;color:#fff;margin:.6rem 0;box-shadow:0 8px 20px rgba(0,0,0,.2)}.vbig.open{background:linear-gradient(135deg,#047857,#10b981)}.vbig.close{background:linear-gradient(135deg,#b91c1c,#ef4444)}.vbig:disabled{opacity:.5;cursor:wait}
+.vtm{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin:.3rem 0}.vtm button,.vd button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:.35rem .8rem;font-weight:700;cursor:pointer}.vtm button:hover,.vd button.on{background:var(--ac);color:var(--acfg)}
+.vpipe{display:flex;gap:.3rem;justify-content:center;align-items:center;margin:.6rem 0 0;font-size:.82rem;flex-wrap:wrap}.vpipe span{padding:.25rem .6rem;border-radius:999px;background:var(--soft);border:1px solid var(--line);opacity:.5;transition:.25s}.vpipe span.on{opacity:1;background:var(--acs);border-color:var(--ac)}.vpipe span.ok{opacity:1;background:rgba(31,184,106,.18);border-color:#1fb86a}.vpipe span.er{opacity:1;background:rgba(229,35,43,.15);border-color:#e5232b}
+.vk{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.6rem}.vk div{background:var(--soft);border-radius:12px;padding:.5rem;text-align:center}.vk b{display:block;font-size:1.25rem}.vk small{color:var(--mut)}
+@media(max-width:600px){.vk{grid-template-columns:1fr 1fr}}
+.vsch{display:flex;gap:.6rem;align-items:center;padding:.5rem .6rem;border-radius:12px;background:var(--soft);margin-bottom:.4rem;flex-wrap:wrap}.vsch b{font-size:1.1rem}.vsch .dd{font-size:.8rem;color:var(--mut)}.vsch button.x{margin-left:auto;border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:1.1rem}
+.vd{display:flex;gap:.25rem;flex-wrap:wrap;margin:.3rem 0}.vd button{padding:.2rem .5rem;font-size:.8rem}
+.vf{display:flex;gap:.5rem;flex-wrap:wrap;align-items:flex-end;margin-top:.5rem}.vf label{font-size:.8rem;display:flex;flex-direction:column;gap:.15rem}.vf input,.vf select{padding:.4rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.95rem;max-width:11rem}
+.vlog{max-height:15rem;overflow:auto;font-size:.88rem}.vlog div{padding:.3rem .2rem;border-bottom:1px dashed var(--line)}.vlog .w{color:#e5a023}.vlog .b{color:#e5232b}.vlog .g{color:#1fb86a}.vlog small{color:var(--mut)}
+.vrule{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.45rem 0;border-bottom:1px dashed var(--line)}.vrule small{display:block;color:var(--mut)}
+.vtoast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:#172033;color:#fff;padding:.7rem 1.2rem;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:50;max-width:92vw;font-weight:600}.vtoast.b{background:#b91c1c}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.9rem}.opt>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem}.opt .rec{outline:3px solid #1fb86a}.opt h3{margin:.2rem 0}.opt .tg{display:inline-block;font-size:.75rem;font-weight:800;border-radius:6px;padding:.1rem .5rem;background:#1fb86a;color:#fff}.opt ul{padding-left:1.1rem;margin:.4rem 0}.opt .pro{color:#1fb86a}.opt .con{color:#e5232b}
+.dg{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}.dg text{fill:var(--ink);font-family:inherit}
+.dgb{fill:var(--soft);stroke:var(--line)}
+.d3c{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;margin-top:.8rem}.d3c .vcard{margin:0}.d3s{margin:.2rem 0 .5rem;font-size:.95rem}@keyframes vfl{to{stroke-dashoffset:-24}}.wfl{animation:vfl .6s linear infinite}
+.hst{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.5rem;margin:.4rem 0 .7rem}.hsi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.5rem .7rem;display:flex;flex-direction:column;gap:.1rem;min-width:0}.hsi small{color:var(--mut)}.hsi b{font-size:1.1rem}.hsl{background:rgba(8,16,34,.78);color:#fff;border-radius:8px;padding:.1rem .45rem;font-size:.78rem;white-space:nowrap;pointer-events:none}.hsl:empty{display:none}@media(max-width:700px){.hsl{display:none}}
+
+.wr{display:grid;grid-template-columns:minmax(6.5rem,1fr) minmax(1.5rem,1fr) minmax(8rem,2fr);gap:.4rem;align-items:center;margin:.35rem 0}
+.wl{background:#37404f;color:#fff;border-radius:8px;padding:.28rem .55rem;font-weight:700;font-size:.86rem;min-width:0;overflow-wrap:anywhere}
+.wrr{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:.28rem .55rem;font-size:.9rem;min-width:0;overflow-wrap:anywhere}.wrr.hd{background:none;border:0;font-weight:800}
+.wire{display:block;height:6px;border-radius:3px;background:var(--wc);position:relative;overflow:hidden}.wire:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(255,255,255,.75) 10px 14px);animation:wmv .8s linear infinite}@keyframes wmv{to{transform:translateX(14px)}}
+.dhd{display:flex;gap:.8rem;align-items:center;margin-bottom:.4rem}.dic{font-size:2.2rem}.tag{display:inline-block;background:var(--acs);color:var(--acd);border-radius:999px;padding:.05rem .7rem;font-size:.84rem;font-weight:700}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem}.dtl{border:2px solid var(--line);border-radius:12px;padding:.5rem .6rem;background:var(--card);min-width:0}.dtl .dh{display:flex;gap:.35rem;align-items:center;font-size:.85rem}.dtl .dh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dtl .dv{font-size:1.35rem;font-weight:800;line-height:1.2}.dtl.sm .dv{font-size:1.05rem}
+.dbar{display:flex;gap:.5rem;align-items:center;margin-bottom:.5rem}.dok{width:10px;height:10px;border-radius:50%;display:inline-block;animation:pls 1.4s infinite}@keyframes pls{50%{opacity:.35}}
+.dal{background:#fde7e5;color:#8a1c14;border:1px solid #f1a6a0;border-radius:10px;padding:.4rem .7rem;margin:.3rem 0;font-weight:800}.dal.sm{font-size:.85rem;padding:.25rem .5rem}[data-theme=dark] .dal{background:#4a1c19;color:#ffb4ad;border-color:#7a2d28}
+.dweb{border:1px solid var(--line);border-radius:12px;padding:.7rem;background:var(--soft);min-height:200px}
+.dph{width:min(100%,270px);min-height:470px;border:9px solid #1c2233;border-radius:36px;background:var(--bg);padding:.5rem .55rem;position:relative;display:flex;flex-direction:column}.pnotch{width:90px;height:18px;border-radius:0 0 12px 12px;background:#1c2233;margin:-0.5rem auto .3rem}.pbar{display:flex;justify-content:space-between;align-items:center;padding:.1rem .3rem}.dph .pl{display:grid;gap:.4rem;flex:1;align-content:start;margin-top:.4rem}.pnav{text-align:center;border-top:1px solid var(--line);padding-top:.35rem;margin-top:.5rem;letter-spacing:.8rem}
+.qb{margin:.3rem 0 0;text-align:center;background:#fff1d6;color:#5c3a00;border:1px solid #efce8a;border-radius:10px;padding:.2rem .6rem;font-weight:800}
+.lg{padding:.18rem 0;border-bottom:1px dashed var(--line);font-size:.92rem}.lg small{color:var(--mut);margin-right:.4rem}.lg.g{color:var(--ok)}.lg.w{color:var(--warn)}.lg.b{color:var(--bad)}
+.lgn{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ac);color:var(--acfg);font-weight:800;font-size:.8rem;margin-right:.4rem;flex:none}
+table.tb{width:100%;border-collapse:collapse}.tb th,.tb td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;font-size:.92rem;vertical-align:top}.tb th{color:var(--mut)}
+.fq{border-bottom:1px solid var(--line);padding:.3rem 0}.fq summary{cursor:pointer;font-weight:700}.fq p{margin:.3rem 0 .4rem}
+.vtoast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:#172033;color:#fff;border-radius:12px;padding:.6rem 1rem;z-index:50;display:none;max-width:90vw}.vtoast.b{background:#b3261e}
+#cvb{background:#0e1a30}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">C</div>
+  <h1 id="ttl">CoreDash Pi Lab<small id="sub"></small></h1>
+  <span class="sp"></span>
+  <div class="tools">
+   <div class="seg" id="langSeg"><button data-l="th">TH</button><button data-l="en">EN</button></div>
+   <button class="pill" id="themeBtn"></button>
+   <span class="pal" id="pal" title="Color"></span>
+   <span class="seg" id="fsSeg"><button data-f="-1" aria-label="smaller">A−</button><button data-f="1" aria-label="larger">A+</button></span>
+   <a class="pill" href="./" id="lkHome"></a>
+  </div>
+ </div>
+ <div class="notice" id="notice"></div>
+ <div class="tabs" id="tabs" role="tablist"></div>
+</header>
+<main id="main">
+ <section class="panel" id="p_board"></section>
+ <section class="panel" id="p_dev"></section>
+ <section class="panel" id="p_sim"></section>
+ <section class="panel" id="p_inst"></section>
+ <section class="panel" id="p_aws"></section>
+ <section class="panel" id="p_buy"></section>
+</main>
+<footer id="foot"></footer>
+
+<script>
+"use strict";
+/* ============ basics ============ */
+const $=id=>document.getElementById(id);
+const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=(new URLSearchParams(location.search).get('lang')||LS.g('cdw.lang','th'));if(lang!=='en')lang='th';
+let theme=LS.g('cdw.labtheme','soft')==='dark'?'dark':'soft';
+let palK=LS.g('cdw.esp.pal','pearl');let fsz=+LS.g('cdw.esp.fs','17');
+const T=(th,en)=>lang==='th'?th:en;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const PAL={
+pearl:{n:['ไขมุก','Pearl'],l:{bg:'#f8f6f1',card:'#ffffff',soft:'#f1eee7',line:'#ddd8cc',ac:'#946a00',acs:'#f6ecd0',acd:'#6b4c00'},d:{bg:'#14171f',card:'#1c212c',soft:'#232a37',line:'#303949',ac:'#f0c14b',acs:'#3a3118',acd:'#f0c14b'}},
+ocean:{n:['ทะเล','Ocean'],l:{bg:'#eef4fa',card:'#ffffff',soft:'#e4edf7',line:'#cbd9ea',ac:'#1d6fd6',acs:'#dbe9fb',acd:'#0f4fa0'},d:{bg:'#0e1726',card:'#162235',soft:'#1c2b43',line:'#2a3c58',ac:'#5aa2ff',acs:'#1b3354',acd:'#7db6ff'}},
+mint:{n:['มินต์','Mint'],l:{bg:'#eef7f2',card:'#ffffff',soft:'#e2f1e9',line:'#c7e0d2',ac:'#167a53',acs:'#d6efe3',acd:'#0b6a46'},d:{bg:'#0f1a17',card:'#16241f',soft:'#1c2f28',line:'#2a4439',ac:'#4fd6a0',acs:'#1b3a2e',acd:'#6ee3b3'}},
+violet:{n:['ม่วง','Violet'],l:{bg:'#f4f1fa',card:'#ffffff',soft:'#ebe6f6',line:'#d8d0ec',ac:'#6a4bd0',acs:'#e4dcf8',acd:'#4a2fa8'},d:{bg:'#15121f',card:'#1e1a2d',soft:'#262138',line:'#38314f',ac:'#a58bff',acs:'#322a55',acd:'#bda9ff'}},
+rose:{n:['กุหลาบ','Rose'],l:{bg:'#fbf1f2',card:'#ffffff',soft:'#f6e4e6',line:'#ebcdd1',ac:'#cc3d63',acs:'#f9dbe2',acd:'#a02448'},d:{bg:'#1d1216',card:'#2a1a20',soft:'#33212a',line:'#4a2f3a',ac:'#ff7a9c',acs:'#4a2230',acd:'#ff9db6'}},
+slate:{n:['เทาน้ำเงิน','Slate'],l:{bg:'#f0f2f5',card:'#ffffff',soft:'#e6e9ee',line:'#cfd5de',ac:'#3a4f75',acs:'#dde4f1',acd:'#2a3b5e'},d:{bg:'#0f1218',card:'#171b24',soft:'#1e2430',line:'#2c3445',ac:'#8fb0ee',acs:'#25324d',acd:'#a9c3f5'}}
+};
+function applyTheme(){
+ const dk=theme==='dark',p=(PAL[palK]||PAL.pearl)[dk?'d':'l'],r=document.documentElement;
+ r.dataset.theme=dk?'dark':'soft';
+ const v={'--bg':p.bg,'--card':p.card,'--soft':p.soft,'--line':p.line,'--ac':p.ac,'--acs':p.acs,'--acd':p.acd,'--acfg':dk?'#0b1220':'#ffffff','--ink':dk?'#eef3fc':'#172033','--mut':dk?'#b3c0d8':'#46536a','--ok':dk?'#4fd68f':'#1b7a4b','--warn':dk?'#f0b24a':'#a85f00','--bad':dk?'#ff8077':'#b3261e','--c-tel':dk?'#6aa2ff':'#2f6fe0','--c-rd':dk?'#4fd8ee':'#0b8ea6','--c-cm':dk?'#ffb34d':'#d97706','--fs':fsz+'px'};
+ for(const k in v)r.style.setProperty(k,v[k]);
+ $('themeBtn').textContent=dk?'🌙 '+T('มืด','Dark'):'🌤 '+T('นุ่มตา','Soft');
+ $('pal').innerHTML=Object.keys(PAL).map(k=>`<i data-p="${k}" class="${k===palK?'on':''}" style="background:${PAL[k].l.ac}" title="${PAL[k].n[lang==='th'?0:1]}"></i>`).join('');
+}
+function hl(code,k){let s=esc(code);
+ if(k==='cpp'||k==='js'||k==='sql'&&0)s=s.replace(/(\/\/.*$)/gm,'<span class="cm">$1</span>');
+ else if(k==='py'||k==='sh')s=s.replace(/(^|\s)(#.*$)/gm,'$1<span class="cm">$2</span>');
+ else if(k==='sql')s=s.replace(/(--.*$)/gm,'<span class="cm">$1</span>');
+ return s;}
+const CODE={};
+function codeText(id){const el=$(id);if(!el)return'';return el.textContent.replace(/^\n/,'').replace(/<\\\/script>/g,'<\/script>').replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g,(m,a,b)=>lang==='th'?a:b);}
+function cb(id){const el=$(id);const t=codeText(id);CODE[id]=t;const f=(el.dataset.f||'').replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g,(m,a,b)=>lang==='th'?a:b);
+ return `<div class="code"><div class="ch"><b>${esc(f)}</b><button data-copy="${id}">${T('คัดลอก','Copy')}</button></div><pre>${hl(t,el.dataset.k)}</pre></div>`;}
+/* progress (checklists) */
+let DONE={};try{DONE=JSON.parse(LS.g('cdw.fld.done','{}'))}catch(e){}
+function steps(group,arr){
+ const n=arr.filter((s,i)=>DONE[group+i]).length;
+ return `<div class="prog"><i style="width:${Math.round(n/arr.length*100)}%"></i></div><div class="lead" style="font-size:.92rem">${T('ทำแล้ว','Done')} ${n}/${arr.length}</div>`+
+ arr.map((s,i)=>`<div class="step ${DONE[group+i]?'done':''}"><div class="sn">${i+1}</div><div class="sb"><h3>${s[0]}</h3>${s[1]}<label class="chk"><input type="checkbox" data-done="${group+i}" ${DONE[group+i]?'checked':''}> ${T('ทำขั้นนี้แล้ว','I did this step')}</label></div></div>`).join('');}
+const box=(k,h)=>`<div class="${k}">${h}</div>`;
+const li=a=>'<ol style="margin:.3rem 0 .3rem 1.2rem;padding:0">'+a.map(x=>`<li>${x}</li>`).join('')+'</ol>';
+const ul=a=>'<ul style="margin:.3rem 0 .3rem 1.2rem;padding:0">'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const ci=s=>`<code class="i">${s}</code>`;
+
+
+const L=()=>lang==='th'?0:1;
+const PIN=[['3V3',''],['5V',''],['GPIO2','SDA'],['5V',''],['GPIO3','SCL'],['GND',''],['GPIO4',''],['GPIO14','TXD'],['GND',''],['GPIO15','RXD'],['GPIO17',''],['GPIO18',''],['GPIO27',''],['GND',''],['GPIO22',''],['GPIO23',''],['3V3',''],['GPIO24',''],['GPIO10','MOSI'],['GND',''],['GPIO9','MISO'],['GPIO25',''],['GPIO11','SCLK'],['GPIO8','CE0'],['GND',''],['GPIO7','CE1'],['ID_SD',''],['ID_SC',''],['GPIO5',''],['GND',''],['GPIO6',''],['GPIO12',''],['GPIO13',''],['GND',''],['GPIO19',''],['GPIO16',''],['GPIO26',''],['GPIO20',''],['GND',''],['GPIO21','']];
+const WC={red:'#e5483f',black:'#2b2f38',yellow:'#e8b923',blue:'#2f7de1',green:'#1fa463',white:'#e9edf3',orange:'#f08a24',brown:'#8b5a2b',purple:'#8a5cd6'};
+/* usb: zb | rs | lan | wifi | ble | gpio */
+const DEV=[
+{id:'zvalve',ic:'🚰',n:['วาล์วน้ำ Zigbee','Zigbee water valve'],link:'Zigbee',topic:'valve1',usb:'zb',
+ what:['วาล์วหรือตัวหมุนก้านวาล์วที่คุยด้วยสัญญาณ Zigbee สั่งเปิด-ปิดน้ำจาก CoreDash ได้','A valve or valve turner that speaks Zigbee so CoreDash can open and close water'],
+ ex:['รดน้ำสวน, เติมถัง, ตัดน้ำเมน','garden watering, tank refill, main shut-off'],
+ need:['Zigbee dongle (USB) 1 อัน ใช้ร่วมกับเซนเซอร์ Zigbee ได้หลายตัว','1 USB Zigbee dongle, shared by many Zigbee sensors'],
+ pins:[],
+ wire:[['USB','#2f7de1',['Zigbee dongle','Zigbee dongle']],['Zigbee','#8a5cd6',['วาล์ว (ไร้สาย)','Valve (wireless)']]],
+ steps:[['เสียบ Zigbee dongle เข้าพอร์ต USB 2.0 ของ Pi (ใช้สายต่อ USB ยาว 30–50 ซม. ให้ห่างตัวบอร์ด)','Plug the Zigbee dongle into a USB 2.0 port (use a 30–50 cm USB extension to keep it away from the board)'],['ลงชุดเกตเวย์ (Zigbee2MQTT) ตามแท็บ "ติดตั้งทีละขั้น"','Install the gateway stack (Zigbee2MQTT) from the Install tab'],['เปิด Permit join ใน Zigbee2MQTT แล้วกดปุ่มจับคู่ที่วาล์ว','Enable Permit join in Zigbee2MQTT and press the pairing button on the valve'],['เปลี่ยนชื่ออุปกรณ์เป็น valve1 ให้ตรงกับค่า VALVES ใน .env','Rename the device to valve1 to match VALVES in .env']],
+ sw:['Zigbee2MQTT + Mosquitto + gateway.js (อยู่ในชุด backend แล้ว)','Zigbee2MQTT + Mosquitto + gateway.js (already in the backend pack)'],
+ warn:['วาล์วใช้กับน้ำเท่านั้น ห้ามใช้เป็นระบบตัดแก๊สหรือดับเพลิง','Water only. Never as a gas shut-off or fire-fighting system.'],
+ code:{f:'sh · test',k:'sh',t:"# on the Pi: open valve1, then close it\ndocker compose exec mosquitto mosquitto_pub -t zigbee2mqtt/valve1/set -m '{\"state\":\"ON\"}'\ndocker compose exec mosquitto mosquitto_pub -t zigbee2mqtt/valve1/set -m '{\"state\":\"OFF\"}'"}},
+{id:'zleak',ic:'💧',n:['เซนเซอร์น้ำรั่ว + อุณหภูมิ Zigbee','Zigbee leak + temperature sensor'],link:'Zigbee',topic:'leak1',usb:'zb',
+ what:['เซนเซอร์ใช้แบตเตอรี่ วางบนพื้น ตรวจน้ำรั่ว บางรุ่นวัดอุณหภูมิ/ความชื้นด้วย','Battery sensor placed on the floor to detect water; some also report temperature and humidity'],
+ ex:['ใต้ซิงก์, ห้องปั๊ม, ข้างถังน้ำ','under a sink, pump room, next to a tank'],
+ need:['ใช้ Zigbee dongle ตัวเดียวกับวาล์ว','Uses the same Zigbee dongle as the valve'],
+ pins:[],
+ wire:[['USB','#2f7de1',['Zigbee dongle','Zigbee dongle']],['Zigbee','#8a5cd6',['เซนเซอร์ (ไร้สาย)','Sensor (wireless)']]],
+ steps:[['จับคู่เหมือนวาล์ว (Permit join แล้วกดปุ่มบนเซนเซอร์)','Pair it like the valve (Permit join, then press the button on the sensor)'],['ตั้งชื่อเป็น leak1 และใส่ในค่า LEAK_SENSORS ของ .env','Name it leak1 and add it to LEAK_SENSORS in .env'],['ทดสอบ: หยดน้ำที่หัวตรวจ ต้องเห็น water_leak = true ใน Zigbee2MQTT','Test: wet the probe and check water_leak = true in Zigbee2MQTT'],['กฎ "น้ำรั่วแล้วปิดวาล์ว" ทำงานที่ gateway.js โดยไม่ต้องรอ AWS','The "leak, then close valves" rule runs in gateway.js without waiting for AWS']],
+ sw:['Zigbee2MQTT + gateway.js','Zigbee2MQTT + gateway.js'],
+ warn:['เซนเซอร์ที่ใช้แบตเตอรี่ต้องเช็กแบตเป็นระยะ ตั้งแจ้งเตือนแบตต่ำ','Battery sensors need periodic checks; set a low-battery alert.'],
+ code:{f:'json · payload',k:'js',t:'// zigbee2mqtt/leak1\n{"water_leak": true, "battery": 88, "temperature": 28.4, "linkquality": 160}'}},
+{id:'mrtu',ic:'⚡',n:['มิเตอร์ไฟฟ้า Modbus RS485','Power meter (Modbus RS485)'],link:'RS485',topic:'meter1',usb:'rs',
+ what:['มิเตอร์ไฟฟ้า 1 เฟส/3 เฟส ที่มีช่อง RS485 อ่านค่า kW, kWh, V, A ผ่านโปรโตคอล Modbus RTU','Single/three-phase meter with an RS485 port; read kW, kWh, V, A over Modbus RTU'],
+ ex:['ตู้ MDB โรงงาน, ตู้ปั๊ม, แผงโซลาร์','factory MDB, pump panel, solar'],
+ need:['ตัวแปลง USB เป็น RS485 1 อัน + สายคู่บิดเกลียวมีชีลด์ + ตัวต้านทาน 120 Ω ปลายสาย (บางรุ่นมีสวิตช์ในตัว)','1 USB-to-RS485 adapter, shielded twisted pair, 120 Ω termination at the line end (some adapters have a switch)'],
+ pins:[],
+ wire:[['USB','#2f7de1',['USB-RS485 adapter','USB-RS485 adapter']],['A+ / D+','#e8b923',['มิเตอร์ ขั้ว A','Meter terminal A']],['B− / D−','#1fa463',['มิเตอร์ ขั้ว B','Meter terminal B']],['GND (ถ้ามี)','#2b2f38',['มิเตอร์ ขั้ว GND/SG','Meter GND/SG (if any)']]],
+ steps:[['ขอ "Modbus register map" จากผู้ขายมิเตอร์ ต้องรู้ที่อยู่รีจิสเตอร์ ชนิดข้อมูล และการตั้ง baud/ID','Get the "Modbus register map" from the meter vendor: register addresses, data types, baud and ID'],['ให้ช่างไฟต่อมิเตอร์เข้าไฟ ส่วนสาย A/B ต่อเข้าตัวแปลง (ไฟต่ำ)','Have an electrician wire the meter to the mains; A/B go to the adapter (low voltage)'],['ตั้ง baud, parity และ slave ID ที่หน้าจอมิเตอร์ ให้ตรงกับในโค้ด','Set baud, parity and slave ID on the meter to match the code'],['เสียบตัวแปลงเข้า Pi ดูพอร์ตด้วย ls /dev/serial/by-id/ แล้วรันสคริปต์ด้านล่าง','Plug the adapter in, find the port with ls /dev/serial/by-id/, then run the script below']],
+ sw:['Node.js + แพ็กเกจ modbus-serial + mqtt','Node.js + the modbus-serial and mqtt packages'],
+ warn:['ฝั่งมิเตอร์ต่อกับไฟ 220/380 V ให้ช่างไฟทำ สายรีจิสเตอร์ต้องตรงตามคู่มือรุ่นนั้นเท่านั้น','The meter side is mains voltage: electrician only. Registers must follow that model\'s manual.'],
+ code:{f:'meter.js',k:'js',t:"// npm i modbus-serial mqtt   (example; edit REGS from your meter's register map)\nconst ModbusRTU = require('modbus-serial');\nconst mqtt = require('mqtt');\nconst PORT = '/dev/ttyUSB0', BAUD = 9600, ID = 1;\nconst REGS = [ // name, input-register address, scale\n  { name: 'kw', addr: 0x0000, scale: 1 },\n  { name: 'voltage', addr: 0x0002, scale: 1 },\n  { name: 'current', addr: 0x0004, scale: 1 },\n  { name: 'kwh', addr: 0x0006, scale: 1 },\n];\nconst bus = new ModbusRTU();\nconst out = mqtt.connect('mqtt://127.0.0.1:1883');\nasync function poll() {\n  const data = {};\n  for (const r of REGS) {\n    const x = await bus.readInputRegisters(r.addr, 2);      // 2 words = 32-bit float\n    data[r.name] = +(x.buffer.readFloatBE(0) * r.scale).toFixed(3); // word order differs by model\n  }\n  out.publish('zigbee2mqtt/meter1', JSON.stringify(data), { qos: 1 });\n}\n(async () => {\n  await bus.connectRTUBuffered(PORT, { baudRate: BAUD, parity: 'none' });\n  bus.setID(ID); bus.setTimeout(1500);\n  setInterval(() => poll().catch(e => console.error('modbus', e.message)), 5000);\n})();"}},
+{id:'mtcp',ic:'🏭',n:['อินเวอร์เตอร์ / PLC Modbus TCP','Inverter / PLC (Modbus TCP)'],link:'LAN',topic:'inv1',usb:'lan',
+ what:['อุปกรณ์ที่มีพอร์ตแลน อ่านค่าผ่าน Modbus TCP (พอร์ต 502) เช่น ความถี่ กระแส สถานะเดิน/หยุด','A device with an Ethernet port, read over Modbus TCP (port 502): frequency, current, run/stop'],
+ ex:['อินเวอร์เตอร์ปั๊ม/พัดลม, PLC เครื่องจักร','pump or fan inverter, machine PLC'],
+ need:['สาย LAN และสวิตช์ (หรือเสียบตรง) ตั้ง IP ให้อยู่วงเดียวกับ Pi','LAN cable and a switch (or direct); give it an IP in the same subnet as the Pi'],
+ pins:[],
+ wire:[['LAN (RJ45)','#2f7de1',['พอร์ตแลนอุปกรณ์','Device LAN port']]],
+ steps:[['ตั้ง IP คงที่ให้อุปกรณ์ เช่น 192.168.1.50 และเปิด Modbus TCP ตามคู่มือ','Give the device a fixed IP such as 192.168.1.50 and enable Modbus TCP as per its manual'],['ต่อสาย LAN เข้าสวิตช์เดียวกับ Pi','Connect the LAN cable to the same switch as the Pi'],['ทดสอบด้วยคำสั่ง ping ก่อน แล้วค่อยรันสคริปต์','ping it first, then run the script'],['ถ้าต้องสั่งเขียนค่า (เช่น สั่ง Run) ให้ทำเฉพาะรีจิสเตอร์ที่คู่มือระบุ และมีสิทธิ์ตามบทบาท','If you write values (e.g. Run), use only the registers the manual lists and keep role-based rights']],
+ sw:['Node.js + modbus-serial + mqtt','Node.js + modbus-serial + mqtt'],
+ warn:['อย่าเปิดพอร์ต 502 ออกอินเทอร์เน็ต ให้ Pi อยู่ในวงแลนที่แยกหรือมีไฟร์วอลล์','Never expose port 502 to the internet; keep the Pi on a separate LAN or behind a firewall.'],
+ code:{f:'inverter.js',k:'js',t:"// npm i modbus-serial mqtt   (example; addresses come from the inverter's manual)\nconst ModbusRTU = require('modbus-serial');\nconst mqtt = require('mqtt');\nconst c = new ModbusRTU();\nconst out = mqtt.connect('mqtt://127.0.0.1:1883');\n(async () => {\n  await c.connectTCP('192.168.1.50', { port: 502 });\n  c.setID(1);\n  setInterval(async () => {\n    try {\n      const f = await c.readHoldingRegisters(0x2103, 1);   // example address\n      const a = await c.readHoldingRegisters(0x2104, 1);   // example address\n      out.publish('zigbee2mqtt/inv1', JSON.stringify({ freq_hz: f.data[0] / 100, current_a: a.data[0] / 10 }), { qos: 1 });\n    } catch (e) { console.error('modbus tcp', e.message); }\n  }, 5000);\n})();"}},
+{id:'esp32',ic:'📟',n:['บอร์ด ESP32 ส่ง MQTT ผ่าน Wi-Fi','ESP32 board over Wi-Fi (MQTT)'],link:'Wi-Fi',topic:'esp32-1',usb:'wifi',
+ what:['บอร์ดราคาประหยัดที่อ่านเซนเซอร์ได้หลายชนิด แล้วส่งข้อมูลมาที่ Pi ผ่าน Wi-Fi','A low-cost board that reads many sensors and sends data to the Pi over Wi-Fi'],
+ ex:['วัดอุณหภูมิ/ความชื้นห้อง, นับพัลส์มิเตอร์น้ำ','room temperature/humidity, water-meter pulse counting'],
+ need:['ไม่ต้องซื้อเพิ่มที่ฝั่ง Pi แต่ต้องเปิดพอร์ต 1883 ให้เครื่องในวงแลน และตั้งรหัสผ่านให้ Mosquitto','Nothing extra on the Pi side, but port 1883 must be opened to the LAN and Mosquitto needs a password'],
+ pins:[],
+ wire:[['Wi-Fi 2.4 GHz','#e8b923',['ESP32','ESP32']]],
+ steps:[['ใน docker-compose.yml เปลี่ยน ports ของ mosquitto จาก 127.0.0.1:1883 เป็น 1883:1883','In docker-compose.yml change the mosquitto ports from 127.0.0.1:1883 to 1883:1883'],['ตั้งรหัสผ่าน Mosquitto (mosquitto_passwd) และเปลี่ยน allow_anonymous เป็น false ก่อนเปิดพอร์ต','Set a Mosquitto password (mosquitto_passwd) and change allow_anonymous to false before opening the port'],['แฟลชโค้ดตัวอย่างลง ESP32 ใส่ชื่อ Wi-Fi รหัสผ่าน และ IP ของ Pi','Flash the sample sketch to the ESP32 with your Wi-Fi name, password and the Pi IP'],['ดูข้อความใน MQTT ด้วย mosquitto_sub แล้วเช็กว่าขึ้นใน AWS','Watch the messages with mosquitto_sub and confirm they reach AWS']],
+ sw:['Arduino IDE + ไลบรารี PubSubClient','Arduino IDE + the PubSubClient library'],
+ warn:['อย่าเปิดพอร์ต 1883 โดยไม่ตั้งรหัสผ่าน ตัวอย่างนี้ยังไม่ได้คอมไพล์กับบอร์ดจริง','Do not open port 1883 without a password. This sketch has not been compiled on a real board.'],
+ code:{f:'esp32.ino',k:'cpp',t:'// Arduino IDE: install "PubSubClient". Example, not compiled on hardware.\n#include <WiFi.h>\n#include <PubSubClient.h>\nconst char* SSID = "YOUR_WIFI"; const char* PASS = "YOUR_PASS";\nconst char* PI_IP = "192.168.1.20";\nWiFiClient net; PubSubClient mqtt(net);\nvoid setup() {\n  WiFi.begin(SSID, PASS);\n  while (WiFi.status() != WL_CONNECTED) delay(300);\n  mqtt.setServer(PI_IP, 1883);\n}\nvoid loop() {\n  if (!mqtt.connected()) mqtt.connect("esp32-1", "USER", "PASSWORD");\n  float t = 27.5;                       // replace with your sensor reading\n  char msg[64];\n  snprintf(msg, sizeof(msg), "{\\"temperature\\":%.1f,\\"rssi\\":%d}", t, WiFi.RSSI());\n  mqtt.publish("zigbee2mqtt/esp32-1", msg);\n  mqtt.loop();\n  delay(5000);\n}'}},
+{id:'ble',ic:'🔵',n:['เซนเซอร์ Bluetooth (BLE)','Bluetooth (BLE) sensor'],link:'BLE',topic:'ble-1',usb:'ble',
+ what:['เซนเซอร์อุณหภูมิ/ความชื้นราคาถูกที่ส่งข้อมูลทาง Bluetooth Pi 4 มี Bluetooth ในตัว','Cheap temperature/humidity sensors that broadcast over Bluetooth. The Pi 4 has Bluetooth built in'],
+ ex:['ตู้เย็น, ห้องเก็บของ, ห้องเซิร์ฟเวอร์','fridge, storeroom, server room'],
+ need:['ไม่ต้องซื้อเพิ่ม ระยะประมาณไม่กี่เมตร ผนังหนาทำให้สัญญาณอ่อน','Nothing extra. Range is a few metres and thick walls weaken it'],
+ pins:[],
+ wire:[['Bluetooth LE','#2f7de1',['เซนเซอร์ BLE','BLE sensor']]],
+ steps:[['เช็กว่ารุ่นที่ซื้อส่งข้อมูลแบบกระจาย (advertising) ที่อ่านได้โดยไม่ต้องผูกกับแอปของค่าย','Check that the model broadcasts readable advertising data without a vendor-app pairing'],['ลงไลบรารี bleak แล้วสแกนหาอุปกรณ์ด้วยโค้ดตัวอย่าง','Install bleak and scan with the sample code'],['ถอดรหัสไบต์ตามเอกสารของรุ่นนั้น (แต่ละรุ่นไม่เหมือนกัน)','Decode the bytes as per that model\'s documentation (every model differs)'],['ส่งค่าที่ถอดแล้วเข้า MQTT เหมือนอุปกรณ์อื่น','Publish the decoded values to MQTT like any other device']],
+ sw:['Python + bleak','Python + bleak'],
+ warn:['โค้ดตัวอย่างแค่สแกนหาอุปกรณ์ ยังไม่ถอดรหัสให้ เพราะแต่ละรุ่นต่างกัน','The sample only scans for devices; it does not decode because each model differs.'],
+ code:{f:'ble_scan.py',k:'py',t:'# pip install bleak   (scan only; decoding depends on the sensor model)\nimport asyncio\nfrom bleak import BleakScanner\n\nasync def main():\n    found = await BleakScanner.discover(timeout=8.0, return_adv=True)\n    for addr, (dev, adv) in found.items():\n        print(addr, dev.name, adv.rssi, dict(adv.manufacturer_data))\n\nasyncio.run(main())'}},
+{id:'ds18b20',ic:'🌡️',n:['หัววัดอุณหภูมิ DS18B20 (กันน้ำ)','DS18B20 waterproof temperature probe'],link:'GPIO 1-Wire',topic:'temp1',usb:'gpio',
+ what:['หัววัดอุณหภูมิแบบสายกันน้ำ ต่อสาย 3 เส้นเข้า GPIO ได้เลย วัดน้ำในถังหรือท่อ','A waterproof probe on a 3-wire cable straight into a GPIO: tank water, pipes, cabinets'],
+ ex:['น้ำในถัง, ตู้แช่, ห้องเครื่อง','tank water, chiller, machine room'],
+ need:['ตัวต้านทาน 4.7 kΩ 1 ตัว (ต่อระหว่างสายข้อมูลกับ 3.3 V)','One 4.7 kΩ resistor between the data wire and 3.3 V'],
+ pins:[[1,'red','3.3V (แดง)','3.3V (red)'],[9,'black','GND (ดำ)','GND (black)'],[7,'yellow','GPIO4 ข้อมูล (เหลือง)','GPIO4 data (yellow)']],
+ wire:[['3V3 (pin 1)','#e5483f',['สายแดง (VDD)','Red wire (VDD)']],['GPIO4 (pin 7)','#e8b923',['สายเหลือง (DATA) + R 4.7k ไป 3.3V','Yellow wire (DATA) + 4.7k to 3.3V']],['GND (pin 9)','#2b2f38',['สายดำ (GND)','Black wire (GND)']]],
+ steps:[['ปิดเครื่อง Pi แล้วต่อสาย แดง ไป pin 1, ดำ ไป pin 9, เหลือง ไป pin 7 และใส่ตัวต้านทาน 4.7 kΩ ระหว่าง pin 7 กับ pin 1','Power the Pi off, wire red to pin 1, black to pin 9, yellow to pin 7, and add a 4.7 kΩ resistor between pins 7 and 1'],['เพิ่มบรรทัด dtoverlay=w1-gpio ในไฟล์ /boot/firmware/config.txt แล้วรีบูต','Add the line dtoverlay=w1-gpio to /boot/firmware/config.txt and reboot'],['ดูรายการด้วย ls /sys/bus/w1/devices/ จะเห็นชื่อขึ้นต้น 28-','Run ls /sys/bus/w1/devices/ and look for a name starting with 28-'],['รันสคริปต์ด้านล่างเพื่อส่งค่าเข้า MQTT','Run the script below to publish to MQTT']],
+ sw:['Python 3 + mosquitto-clients (sudo apt install mosquitto-clients)','Python 3 + mosquitto-clients (sudo apt install mosquitto-clients)'],
+ warn:['ต่อสายตอนปิดเครื่อง ตรวจ pin ซ้ำก่อนเปิดไฟ ต่อ 5V ผิดขาจะทำให้ GPIO เสีย','Wire with the Pi off and double-check pins; 5 V on a GPIO pin can damage it.'],
+ code:{f:'temp1.py',k:'py',t:'# no extra pip packages needed\nimport glob, json, subprocess, time\n\ndef read_c():\n    f = glob.glob("/sys/bus/w1/devices/28-*/w1_slave")[0]\n    lines = open(f).read().splitlines()\n    if not lines[0].endswith("YES"):\n        return None\n    return int(lines[1].split("t=")[1]) / 1000.0\n\nwhile True:\n    t = read_c()\n    if t is not None:\n        subprocess.run(["mosquitto_pub", "-h", "127.0.0.1", "-t", "zigbee2mqtt/temp1",\n                        "-m", json.dumps({"temperature": round(t, 2)})])\n    time.sleep(10)'}},
+{id:'adc',ic:'🧭',n:['เซนเซอร์แรงดัน/ระดับ 4–20 mA ผ่าน ADS1115','4–20 mA pressure/level sensor via ADS1115'],link:'GPIO I²C',topic:'press1',usb:'gpio',
+ what:['ทรานสมิตเตอร์อุตสาหกรรมที่ส่งสัญญาณกระแส 4–20 mA ต้องมีโมดูลแปลงสัญญาณ ADS1115 เพราะ Pi อ่านสัญญาณแอนะล็อกเองไม่ได้','Industrial transmitter with a 4–20 mA output. The Pi has no analogue inputs, so an ADS1115 module is needed'],
+ ex:['แรงดันน้ำในท่อ, ระดับน้ำในถัง','pipe pressure, tank level'],
+ need:['โมดูล ADS1115 + ตัวต้านทาน 150 Ω (1%) + แหล่งจ่าย 24 V DC สำหรับลูปเซนเซอร์','ADS1115 module, a 150 Ω (1%) resistor and a 24 V DC supply for the sensor loop'],
+ pins:[[1,'red','VDD 3.3V','VDD 3.3V'],[3,'blue','SDA','SDA'],[5,'yellow','SCL','SCL'],[6,'black','GND','GND']],
+ wire:[['3V3 (pin 1)','#e5483f',['ADS1115 VDD','ADS1115 VDD']],['SDA (pin 3)','#2f7de1',['ADS1115 SDA','ADS1115 SDA']],['SCL (pin 5)','#e8b923',['ADS1115 SCL','ADS1115 SCL']],['GND (pin 6)','#2b2f38',['ADS1115 GND + ขั้ว − ของ 24V','ADS1115 GND + 24 V negative']]],
+ steps:[['เปิด I²C ด้วย sudo raspi-config → Interface Options → I2C','Enable I²C with sudo raspi-config, Interface Options, I2C'],['ต่อ ADS1115 เข้า pin 1, 3, 5, 6 ตามผัง','Wire the ADS1115 to pins 1, 3, 5, 6 as shown'],['ลูปกระแส: 24V บวก → เซนเซอร์ → ตัวต้านทาน 150 Ω → 24V ลบ จุดต่อเซนเซอร์กับตัวต้านทานเข้า A0 และต่อ 24V ลบร่วมกับ GND ของ ADS1115','Current loop: 24 V plus, sensor, 150 Ω resistor, 24 V minus. The junction goes to A0 and 24 V minus is tied to the ADS1115 GND'],['4 mA จะอ่านได้ 0.6 V และ 20 mA ได้ 3.0 V แปลงเป็นค่าแรงดันตามช่วงของเซนเซอร์','4 mA reads 0.6 V and 20 mA reads 3.0 V; scale to the sensor range']],
+ sw:['Python + ไลบรารี adafruit-circuitpython-ads1x15','Python + the adafruit-circuitpython-ads1x15 library'],
+ warn:['ถ้าต่อลูปผิด แรงดัน 24 V อาจทำให้ ADS1115 หรือ Pi เสีย ควรมีฟิวส์/ตัวป้องกัน และให้ช่างไฟตรวจ ไลบรารีเปลี่ยนเวอร์ชันบ่อย โค้ดอาจต้องปรับ','A wiring mistake can put 24 V on the ADS1115 or Pi. Add a fuse/protection and have it checked. The library changes between versions, so the code may need edits.'],
+ code:{f:'press1.py',k:'py',t:'# pip install adafruit-circuitpython-ads1x15   (API differs by version; edit if needed)\nimport json, subprocess, time\nimport board, busio\nimport adafruit_ads1x15.ads1115 as ADS\nfrom adafruit_ads1x15.analog_in import AnalogIn\n\nR_SHUNT = 150.0\nFULL_SCALE_BAR = 10.0          # sensor range 0-10 bar = 4-20 mA\nads = ADS.ADS1115(busio.I2C(board.SCL, board.SDA))\nch = AnalogIn(ads, ADS.P0)\n\nwhile True:\n    ma = ch.voltage / R_SHUNT * 1000.0\n    bar = max(0.0, (ma - 4.0) / 16.0 * FULL_SCALE_BAR)\n    fault = ma < 3.5               # below 4 mA usually means a broken wire\n    subprocess.run(["mosquitto_pub", "-h", "127.0.0.1", "-t", "zigbee2mqtt/press1",\n                    "-m", json.dumps({"current_ma": round(ma, 2), "pressure_bar": round(bar, 2), "fault": fault})])\n    time.sleep(5)'}},
+{id:'din',ic:'🛢️',n:['ลูกลอย / สวิตช์หน้าสัมผัสแห้ง','Float switch / dry contact'],link:'GPIO',topic:'tank1',usb:'gpio',
+ what:['สวิตช์ที่ปิด-เปิดวงจร เช่น ลูกลอยถัง ตัวตรวจประตู ปุ่มกด ต่อเข้า GPIO ได้ตรงๆ','A switch that opens or closes a circuit: tank float, door contact, push button, wired straight to a GPIO'],
+ ex:['ถังน้ำต่ำ/เต็ม, ประตูตู้ไฟ','tank low/full, panel door'],
+ need:['สายไฟ 2 เส้น (ไม่ต้องใช้ตัวต้านทาน ใช้ pull-up ในตัว Pi)','Two wires (no resistor needed; the Pi has internal pull-ups)'],
+ pins:[[11,'green','GPIO17 สัญญาณ','GPIO17 signal'],[9,'black','GND','GND']],
+ wire:[['GPIO17 (pin 11)','#1fa463',['ขั้วหนึ่งของสวิตช์','One terminal of the switch']],['GND (pin 9)','#2b2f38',['อีกขั้วของสวิตช์','The other terminal']]],
+ steps:[['ใช้เฉพาะหน้าสัมผัสแห้ง (ไม่มีแรงดันไฟ) ห้ามต่อสวิตช์ที่มีไฟ 12/24/220 V เข้า GPIO ตรงๆ','Use dry contacts only (no voltage). Never wire a switch carrying 12/24/220 V straight to a GPIO'],['ต่อ GPIO17 กับ GND ผ่านสวิตช์','Wire GPIO17 and GND through the switch'],['รันสคริปต์ ค่า pressed = วงจรต่อกับ GND','Run the script: pressed means the circuit is closed to GND'],['ถ้ากลัวสายยาวรับสัญญาณรบกวน ให้ใช้โมดูลแยกไฟ (opto-isolator)','For long cable runs use an opto-isolated input module']],
+ sw:['Python + gpiozero (มีใน Raspberry Pi OS)','Python + gpiozero (included in Raspberry Pi OS)'],
+ warn:['ลูกลอยเป็นตัวสำรองทางกลของระบบเติมน้ำ ห้ามใช้แทนตัวกันล้นทางกล','A float input does not replace a mechanical overflow float valve.'],
+ code:{f:'tank1.py',k:'py',t:'# gpiozero is preinstalled on Raspberry Pi OS\nimport json, subprocess, signal\nfrom gpiozero import Button\n\nsw = Button(17, pull_up=True, bounce_time=0.2)\n\ndef send():\n    subprocess.run(["mosquitto_pub", "-h", "127.0.0.1", "-t", "zigbee2mqtt/tank1",\n                    "-m", json.dumps({"tank_low": not sw.is_pressed})])\n\nsw.when_pressed = send\nsw.when_released = send\nsend()\nsignal.pause()'}},
+{id:'relay',ic:'🔌',n:['รีเลย์สั่งปั๊ม / คอนแทคเตอร์','Relay to start a pump / contactor'],link:'GPIO (สั่งงาน)',topic:'pump1',usb:'gpio',
+ what:['โมดูลรีเลย์ที่ Pi สั่งเปิด-ปิดจากคำสั่งของ CoreDash ใช้ขับคอนแทคเตอร์ของปั๊ม ไม่ต่อโหลดไฟบ้านตรงๆ','A relay module the Pi switches on a CoreDash command, used to drive a pump contactor, not a mains load directly'],
+ ex:['เปิด-ปิดปั๊มน้ำ, ไฟส่องสว่าง, พัดลม','pump, lighting, fan on/off'],
+ need:['โมดูลรีเลย์แยกไฟ (opto-isolated) ที่ทำงานกับสัญญาณ 3.3 V + คอนแทคเตอร์ + ฟิวส์','Opto-isolated relay module that accepts 3.3 V logic, a contactor and a fuse'],
+ pins:[[2,'red','5V (VCC)','5V (VCC)'],[14,'black','GND','GND'],[13,'orange','GPIO27 (IN)','GPIO27 (IN)']],
+ wire:[['5V (pin 2)','#e5483f',['รีเลย์ VCC','Relay VCC']],['GPIO27 (pin 13)','#f08a24',['รีเลย์ IN','Relay IN']],['GND (pin 14)','#2b2f38',['รีเลย์ GND','Relay GND']]],
+ steps:[['ต่อสัญญาณทั้ง 3 เส้นตามผัง ฝั่งโหลดให้ช่างไฟต่อผ่านคอนแทคเตอร์เท่านั้น','Wire the three signal lines; the load side is for an electrician through a contactor only'],['เช็กว่าโมดูลทำงานแบบ active-low หรือ active-high แล้วตั้งค่าในโค้ดให้ถูก','Check whether the module is active-low or active-high and set the code accordingly'],['รันสคริปต์ ฟังคำสั่งที่ topic zigbee2mqtt/pump1/set','Run the script; it listens on zigbee2mqtt/pump1/set'],['ทดสอบด้วยหลอดไฟก่อนต่อปั๊มจริง','Test with a lamp before the real pump']],
+ sw:['Python + gpiozero + mosquitto-clients','Python + gpiozero + mosquitto-clients'],
+ warn:['ห้ามใช้เป็นระบบหยุดฉุกเฉิน ต้องมีสวิตช์ฉุกเฉินทางกายภาพ และสคริปต์ตัวอย่างมีเวลาเปิดสูงสุดกันลืมปิด ต่อไฟแรงสูงโดยช่างไฟเท่านั้น','Not an emergency-stop. Keep a physical E-stop. The sample has a maximum run time. Mains wiring by an electrician only.'],
+ code:{f:'pump1.py',k:'py',t:'import json, subprocess, threading\nfrom gpiozero import OutputDevice\n\nrelay = OutputDevice(27, active_high=False, initial_value=False)   # False = OFF at start\nMAX_ON_S = 1800                                                      # safety: auto-off after 30 min\ntimer = None\n\ndef pub(on):\n    subprocess.run(["mosquitto_pub", "-h", "127.0.0.1", "-t", "zigbee2mqtt/pump1",\n                    "-m", json.dumps({"state": "ON" if on else "OFF"})])\n\ndef set_state(on):\n    global timer\n    if timer: timer.cancel()\n    relay.on() if on else relay.off()\n    if on:\n        timer = threading.Timer(MAX_ON_S, lambda: set_state(False)); timer.start()\n    pub(on)\n\np = subprocess.Popen(["mosquitto_sub", "-h", "127.0.0.1", "-t", "zigbee2mqtt/pump1/set"],\n                     stdout=subprocess.PIPE, text=True)\nfor line in p.stdout:\n    try:\n        cmd = json.loads(line).get("state")\n    except Exception:\n        continue\n    if cmd in ("ON", "OFF"):\n        set_state(cmd == "ON")'}}
+];
+const LEGEND=[['ethernet',['พอร์ตแลน (Gigabit)','Gigabit Ethernet'],[7.5,4.1,1.7]],['usb3',['USB 3.0 ×2 (สีน้ำเงิน)','USB 3.0 ×2 (blue)'],[7.6,2.4,1.7]],['usb2',['USB 2.0 ×2','USB 2.0 ×2'],[7.6,.9,1.7]],['usbc',['USB-C ไฟเข้า','USB-C power in'],[1.2,.3,.9]],['hdmi',['micro-HDMI ×2','micro-HDMI ×2'],[3.8,.3,.9]],['audio',['แจ็คเสียง / วิดีโอ','Audio / composite jack'],[5.6,.7,1.3]],['gpio',['GPIO 40 ขา','40-pin GPIO header'],[3.2,5.2,.95]],['wifi',['ชิป Wi-Fi + Bluetooth','Wi-Fi + Bluetooth chip'],[1.1,3.7,.45]],['cpu',['ชิปหลัก CPU','CPU'],[3.6,2.7,.5]],['ram',['หน่วยความจำ RAM','RAM'],[1.9,2.7,.4]],['sd',['ช่องการ์ด microSD (ใต้บอร์ด)','microSD slot (underside)'],[-.3,2.2,-.7]]];
+/* ---------- simulation of values ---------- */
+const S={};
+function sget(id){return S[id]||(S[id]={on:false,leak:false,bat:92,kwh:1250,low:false,hist:[],last:null});}
+function gen(id,t){const s=sget(id),w=(p,a)=>Math.sin(t/p)*a,n=a=>(Math.random()-.5)*a;
+ switch(id){
+ case 'zvalve':return{o:{state:s.on?'ON':'OFF',battery:+(s.bat).toFixed(0),linkquality:170+Math.round(n(20))},main:s.on?T('เปิด','OPEN'):T('ปิด','CLOSED'),num:s.on?1:0,bad:false};
+ case 'zleak':return{o:{water_leak:s.leak,temperature:+(28+w(40,1.2)+n(.2)).toFixed(1),battery:88},main:s.leak?T('น้ำรั่ว!','LEAK!'):T('แห้ง','DRY'),num:28+w(40,1.2),bad:s.leak};
+ case 'mrtu':{const kw=12+w(9,3.5)+n(.4),v=400+w(20,3)+n(.8),a=kw*1000/(1.732*v*.9);s.kwh+=kw/3600*5;return{o:{kw:+kw.toFixed(2),voltage:+v.toFixed(1),current:+a.toFixed(1),kwh:+s.kwh.toFixed(1)},main:kw.toFixed(1)+' kW',num:kw,bad:false};}
+ case 'mtcp':{const f=42+w(12,2.5)+n(.2),a=8.5+w(12,1.2)+n(.2);return{o:{freq_hz:+f.toFixed(1),current_a:+a.toFixed(1),run:true},main:f.toFixed(1)+' Hz',num:f,bad:false};}
+ case 'esp32':{const tt=27.5+w(30,1.6)+n(.2);return{o:{temperature:+tt.toFixed(1),rssi:-58+Math.round(n(8))},main:tt.toFixed(1)+' °C',num:tt,bad:false};}
+ case 'ble':{const tt=24.2+w(50,1.1)+n(.1);return{o:{temperature:+tt.toFixed(1),humidity:Math.round(61+w(30,4)),battery:74},main:tt.toFixed(1)+' °C',num:tt,bad:false};}
+ case 'ds18b20':{const tt=48+w(25,6)+n(.3);return{o:{temperature:+tt.toFixed(2)},main:tt.toFixed(1)+' °C',num:tt,bad:false};}
+ case 'adc':{const b=3.4+w(14,.5)+n(.04),ma=4+b/10*16;return{o:{current_ma:+ma.toFixed(2),pressure_bar:+b.toFixed(2),fault:false},main:b.toFixed(2)+' bar',num:b,bad:false};}
+ case 'din':{const lv=Math.floor((t/18)%3);s.low=lv===0;return{o:{tank_low:s.low},main:s.low?T('ถังต่ำ','LOW'):(lv===2?T('ถังเต็ม','FULL'):T('ปกติ','OK')),num:lv,bad:s.low};}
+ case 'relay':return{o:{state:s.on?'ON':'OFF'},main:s.on?T('ปั๊มเดิน','RUNNING'):T('ปั๊มหยุด','STOPPED'),num:s.on?1:0,bad:false};
+ }}
+
+/* ============ 3D board ============ */
+let selDev=LS.g('cdw.pl.dev','mrtu');if(!DEV.some(d=>d.id===selDev))selDev='mrtu';
+let CVB=null,cxb=null,QB=[],ROT=-.62,AUTO=true,DR=null,TTb=0,HIL=null,SHOWLAN=false;
+const RC=[4.25,2.8],UB=36,OXB=440-(RC[0]-RC[1])*UB*.87,OYB=360-(RC[0]+RC[1])*UB*.5;
+function shd(h,f){const n=parseInt(h.slice(1),16);const c=v=>Math.max(0,Math.min(255,v*f))|0;return `rgb(${c((n>>16)&255)},${c((n>>8)&255)},${c(n&255)})`;}
+function rot(x,y){const dx=x-RC[0],dy=y-RC[1],c=Math.cos(ROT),s=Math.sin(ROT);return[dx*c-dy*s+RC[0],dx*s+dy*c+RC[1]];}
+function PB(x,y,z){const r=rot(x,y);return[OXB+(r[0]-r[1])*UB*.87,OYB+(r[0]+r[1])*UB*.5-(z||0)*UB];}
+function polyB(pr,fill,st){cxb.beginPath();pr.forEach((p,i)=>i?cxb.lineTo(p[0],p[1]):cxb.moveTo(p[0],p[1]));cxb.closePath();cxb.fillStyle=fill;cxb.fill();if(st){cxb.strokeStyle=st;cxb.lineWidth=1;cxb.stroke();}}
+const sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],crs3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function faceB(v3,idx,n,col,f){const pts=idx.map(i=>v3[i]);const c3=crs3(sub3(pts[1],pts[0]),sub3(pts[2],pts[1]));if(dot3(c3,n)<0)idx=idx.slice().reverse();const pr=idx.map(i=>PB(v3[i][0],v3[i][1],v3[i][2]));const c=(pr[1][0]-pr[0][0])*(pr[2][1]-pr[1][1])-(pr[1][1]-pr[0][1])*(pr[2][0]-pr[1][0]);if(c>0)polyB(pr,shd(col,f));}
+function boxB(x,y,z,w,d,h,col){const v=[[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z],[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]];
+ faceB(v,[4,5,6,7],[0,0,1],col,1.12);faceB(v,[1,2,6,5],[1,0,0],col,.9);faceB(v,[2,3,7,6],[0,1,0],col,.78);faceB(v,[3,0,4,7],[-1,0,0],col,.7);faceB(v,[0,1,5,4],[0,-1,0],col,.62);}
+function qb(x,y,z,w,d,h,col,extra,dpo){const r=rot(x+w/2,y+d/2);QB.push({dp:r[0]+r[1]+z*.01+(dpo||0),f:()=>{boxB(x,y,z,w,d,h,col);if(extra)extra();}});}
+function pinXY(n){const k=(n-1)>>1;return[(8.4+2.54*k)/10,(n%2?51.23:53.77)/10];}
+function wireB(pts,col,dash){QB.push({dp:9999,f:()=>{cxb.lineJoin='round';cxb.lineCap='round';cxb.beginPath();pts.forEach((p,i)=>{const q=PB(p[0],p[1],p[2]);i?cxb.lineTo(q[0],q[1]):cxb.moveTo(q[0],q[1]);});cxb.setLineDash([]);cxb.strokeStyle='rgba(0,0,0,.35)';cxb.lineWidth=6;cxb.stroke();cxb.strokeStyle=col;cxb.lineWidth=3.6;cxb.stroke();if(dash){cxb.setLineDash([5,11]);cxb.lineDashOffset=-TTb*40;cxb.strokeStyle='rgba(255,255,255,.85)';cxb.lineWidth=1.6;cxb.stroke();cxb.setLineDash([]);}}});}
+function txB(x,y,z,s,col){QB.push({dp:9998,f:()=>{const p=PB(x,y,z);cxb.font='700 14px system-ui,sans-serif';cxb.textAlign='center';const w=cxb.measureText(s).width+14;cxb.fillStyle='rgba(8,16,34,.82)';cxb.beginPath();cxb.roundRect?cxb.roundRect(p[0]-w/2,p[1]-14,w,24,8):cxb.rect(p[0]-w/2,p[1]-14,w,24);cxb.fill();cxb.fillStyle=col||'#fff';cxb.fillText(s,p[0],p[1]+3);}});}
+function arcsB(x,y,z,col,n){QB.push({dp:9997,f:()=>{const p=PB(x,y,z);for(let i=0;i<(n||3);i++){const ph=((TTb*.9+i/(n||3))%1),r=10+ph*46;cxb.strokeStyle=col;cxb.globalAlpha=1-ph;cxb.lineWidth=2.4;cxb.beginPath();cxb.arc(p[0],p[1],r,Math.PI*1.18,Math.PI*1.82);cxb.stroke();}cxb.globalAlpha=1;}});}
+function buildBoard(){
+ const g=(x,y,z,w,d,h,c,e)=>qb(x/10,y/10,z/10,w/10,d/10,h/10,c,e);
+ QB.push({dp:-9999,f:()=>{boxB(0,0,0,8.5,5.6,.16,'#1b7d3d');}});
+ /* ports */
+ g(63.5,33,1.6,21.5,16,13.5,'#c3c9d2');                        /* ethernet */
+ g(67,17.5,1.6,18,13.1,15.6,'#3b6fd4');                        /* usb3 */
+ g(67,3,1.6,18,13.1,15.6,'#2c3038');                           /* usb2 */
+ g(7,-1.5,1.6,9,7.5,3.3,'#c9ced6');                            /* usb-c */
+ g(21,-.5,1.6,7.5,6.5,3,'#c9ced6');g(34.5,-.5,1.6,7.5,6.5,3,'#c9ced6'); /* hdmi */
+ g(48,-.5,1.6,7,15,6,'#26427f');                               /* audio */
+ /* gpio */
+ g(7.1,50.8,1.6,50.8,5.1,2.5,'#14181f');
+ for(let n=1;n<=40;n++){const [px,py]=pinXY(n);const used=(DEV.find(d=>d.id===selDev).pins||[]).some(p=>p[0]===n);qb(px-.03,py-.03,.41,.06,.06,used?.6:.35,used?'#ffd24a':'#d9b24a',null,1.2);}
+ /* chips */
+ g(27,20,1.6,15,15,1.2,'#b9c0cb');g(30,23,2.8,9,9,.1,'#8e97a5');
+ g(12,21,1.6,10,10,.9,'#23262d');
+ g(4,31,1.6,13,10,2.2,'#aeb6c2');
+ g(5,40,1.6,3,3,1,'#e03a3a');
+ QB.push({dp:-9000,f:()=>{}});
+ g(10,40,1.6,3,3,1,(Math.floor(TTb*3)%4===0)?'#35e07a':'#1b6b3a');
+ g(-1,22,-1.4,12,11,1.5,'#aeb6c2');                           /* sd slot (below) */
+ g(1,23,-1.9,10,9,.5,'#1d2a4a');
+ const dv=DEV.find(d=>d.id===selDev),H=1.0;
+ /* power cable always */
+ g(8,-8,1.6,7,6.6,3,'#1e222b');wireB([[1.15,-.6,.3],[1.15,-1.2,.3],[1.15,-2.6,.3]],'#1e222b',false);txB(1.15,-3,.5,T('ไฟ 5V 3A USB-C','5V 3A USB-C'),'#ffd24a');
+ const stick=(col,lab)=>{g(83,5.5,3,26,8,2.6,col);g(109,7.5,3,1.5,1.5,12,col);arcsB(11.1,.95,1.2,'#a98bff',3);txB(10.5,.95,2.6,lab,'#fff');};
+ if(dv.usb==='zb'){stick('#e8eaf0',T('Zigbee dongle','Zigbee dongle'));g(122,4,0,16,16,10,'#e8eaf0');txB(12.2,2,1.7,dv.id==='zvalve'?T('วาล์ว','Valve'):T('เซนเซอร์','Sensor'),'#a98bff');}
+ if(dv.usb==='rs'){g(83,5.5,3,26,8,2.6,'#1b9aaa');g(109,4,3,8,13,6,'#1fa463');wireB([[11.7,1.1,.8],[12.4,1.1,.8],[13.4,-.4,.8]],WC.yellow,true);wireB([[11.7,1.5,.8],[12.6,1.5,.8],[13.4,-.2,.8]],WC.green,true);g(135,-30,0,22,26,24,'#d7dbe3');txB(14.6,-1.7,2.8,T('มิเตอร์ไฟ','Power meter'),'#ffd24a');txB(10.4,.9,1.5,'USB-RS485','#fff');}
+ if(dv.usb==='lan'||SHOWLAN){g(84,38,6,12,6,5,'#2b3a5a');wireB([[9.6,4.1,.9],[10.6,4.1,.9],[11.6,5.2,.2],[12.8,5.2,.2]],'#2f7de1',true);if(dv.usb==='lan'){g(128,48,0,22,18,12,'#d7dbe3');txB(13.9,5.7,1.7,T('อินเวอร์เตอร์/PLC','Inverter / PLC'),'#ffd24a');}}
+ if(dv.usb==='wifi'){arcsB(1.1,3.6,.7,'#ffd24a',4);g(-45,45,0,22,15,3,'#26437a');txB(-3.4,5.4,.9,'ESP32','#ffd24a');}
+ if(dv.usb==='ble'){arcsB(1.1,3.6,.7,'#6aa2ff',4);g(-40,10,0,12,10,3,'#e8eaf0');txB(-3.4,.7,.9,T('เซนเซอร์ BLE','BLE sensor'),'#6aa2ff');}
+ if(dv.usb==='gpio'){const P=dv.pins,cl=P.map(p=>WC[p[1]]);
+  const bx=({ds18b20:[2.4,8.6],adc:[2.0,8.7],din:[4,8.6],relay:[2,8.6]})[dv.id]||[3,8.6];
+  g(bx[0]*10,bx[1]*10,0,dv.id==='adc'?30:dv.id==='relay'?36:22,12,dv.id==='ds18b20'?3:6,dv.id==='relay'?'#2b57a6':dv.id==='adc'?'#7a3fb0':'#d7dbe3');
+  txB(bx[0]+1.4,bx[1]+.7,dv.id==='ds18b20'?.9:1.3,dv.id==='ds18b20'?T('หัววัด DS18B20','DS18B20 probe'):dv.id==='adc'?'ADS1115':dv.id==='relay'?T('โมดูลรีเลย์','Relay module'):T('สวิตช์ / ลูกลอย','Switch / float'),'#ffd24a');
+  P.forEach((p,i)=>{const [px,py]=pinXY(p[0]),zh=1.9+i*.28,dx=bx[0]+.3+i*.35;wireB([[px,py,.95],[px,py,zh],[px,py+.4+i*.15,zh],[dx,bx[1]+.3,zh],[dx,bx[1]+.3,.7]],cl[i],true);
+   QB.push({dp:9996,f:()=>{const q=PB(px,py,.95);cxb.beginPath();cxb.arc(q[0],q[1],6+Math.sin(TTb*6)*1.5,0,7);cxb.fillStyle=cl[i];cxb.fill();cxb.strokeStyle='#fff';cxb.lineWidth=1.5;cxb.stroke();}});});}
+ /* legend markers */
+ LEGEND.forEach((l,i)=>{const [x,y,z]=l[2];QB.push({dp:10000,f:()=>{const p=PB(x,y,z),on=HIL===i;cxb.beginPath();cxb.arc(p[0],p[1],on?15:11,0,7);cxb.fillStyle=on?'#ffd24a':'rgba(8,16,34,.85)';cxb.fill();cxb.strokeStyle='#fff';cxb.lineWidth=2;cxb.stroke();cxb.fillStyle=on?'#0b1220':'#fff';cxb.font='800 12px system-ui,sans-serif';cxb.textAlign='center';cxb.fillText(i+1,p[0],p[1]+4);if(on){cxb.strokeStyle='rgba(255,210,74,.7)';cxb.beginPath();cxb.arc(p[0],p[1],21+Math.sin(TTb*8)*3,0,7);cxb.stroke();}}});});
+}
+function drawBoard(){if(!CVB||!document.body.contains(CVB))return;cxb=cxb||CVB.getContext('2d');cxb.setTransform(1,0,0,1,0,0);cxb.clearRect(0,0,1000,640);
+ const g=cxb.createLinearGradient(0,0,0,640);g.addColorStop(0,'#0e1a30');g.addColorStop(1,'#1a2c4a');cxb.fillStyle=g;cxb.fillRect(0,0,1000,640);
+ const sh=PB(4.25,2.8,-.2);cxb.fillStyle='rgba(0,0,0,.28)';cxb.beginPath();cxb.ellipse(sh[0],sh[1]+20,330,120,0,0,7);cxb.fill();
+ QB=[];buildBoard();QB.sort((a,b)=>a.dp-b.dp);QB.forEach(q=>q.f());}
+function tickBoard(dt){TTb+=dt;if(AUTO&&!DR)ROT+=dt*.28;drawBoard();}
+function initCvB(){CVB=$('cvb');if(!CVB)return;cxb=CVB.getContext('2d');
+ CVB.onpointerdown=e=>{DR={x:e.clientX,r:ROT};AUTO=false;syncAuto();try{CVB.setPointerCapture(e.pointerId)}catch(x){}};
+ CVB.onpointermove=e=>{if(DR)ROT=DR.r+(e.clientX-DR.x)*.011;};
+ CVB.onpointerup=CVB.onpointercancel=()=>{DR=null;};drawBoard();}
+function syncAuto(){const b=$('bAuto');if(b)b.textContent=(AUTO?'⏸ ':'▶ ')+T('หมุนอัตโนมัติ','Auto-rotate');}
+function pinSVG(){const dv=DEV.find(d=>d.id===selDev),used={};(dv.pins||[]).forEach(p=>used[p[0]]=p);
+ let s='';for(let r=0;r<20;r++){for(let c=0;c<2;c++){const n=r*2+c+1,p=PIN[n-1],u=used[n],y=22+r*26,x=c?270:190,col=u?WC[u[1]]:(p[0]==='GND'?'#2b2f38':p[0]==='5V'?'#e5483f':p[0]==='3V3'?'#f08a24':'#5b6a82');
+  s+=`<g><circle cx="${x}" cy="${y}" r="${u?10:8}" fill="${col}" stroke="${u?'#ffd24a':'none'}" stroke-width="3"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${n}</text>`;
+  const lab=p[0]+(p[1]?' ('+p[1]+')':'');s+=c?`<text x="${x+16}" y="${y+4}" font-size="13" fill="currentColor" ${u?'font-weight="800"':''}>${lab}</text>`:`<text x="${x-16}" y="${y+4}" text-anchor="end" font-size="13" fill="currentColor" ${u?'font-weight="800"':''}>${lab}</text>`;
+  if(u)s+=c?`<text x="${x+16}" y="${y+17}" font-size="11" fill="#c07a00" font-weight="700"> </text>`:'';s+='</g>';}}
+ return `<svg viewBox="0 0 470 ${22+20*26}" style="width:100%;max-width:470px;height:auto;display:block;margin:auto" role="img" aria-label="GPIO pinout">${s}</svg>`;}
+function pBOARD(){const dv=DEV.find(d=>d.id===selDev);
+ return `<h2>🧩 ${T('บอร์ด Raspberry Pi 4 แบบ 3D','Raspberry Pi 4 in 3D')}</h2>
+<p class="lead">${T('ลากซ้าย-ขวาเพื่อหมุนบอร์ด เลือกอุปกรณ์ด้านล่าง บอร์ดจะแสดงว่าต้องเสียบหรือต่อสายตรงไหน (ตัวเลขในวงกลมตรงกับตารางพอร์ต)','Drag left or right to rotate the board. Pick a device below and the board shows where to plug or wire it (numbers match the port table).')}</p>
+<div class="vtop plp" id="dvPick">${DEV.map(d=>`<button class="vsel ${d.id===selDev?'on':''}" data-pd="${d.id}">${d.ic} ${d.n[L()].split(' (')[0]}</button>`).join('')}</div>
+<div class="vcard" style="padding:.6rem"><canvas id="cvb" width="1000" height="640" style="width:100%;height:auto;border-radius:12px;display:block;touch-action:pan-y;cursor:grab" aria-label="Raspberry Pi 3D board"></canvas>
+<div class="vtm" style="margin-top:.5rem"><button id="bAuto"></button><button data-rot="-1">⟲</button><button data-rot="1">⟳</button><button id="bLan">${SHOWLAN?'☑':'☐'} ${T('แสดงสาย LAN','Show LAN cable')}</button></div></div>
+<div class="stg"><div class="vcard"><h3>${dv.ic} ${dv.n[L()]}</h3><p style="margin:.2rem 0"><b>${T('การเชื่อมต่อ','Link')}:</b> ${dv.link}</p><p style="margin:.2rem 0"><b>${T('ต้องมีเพิ่ม','You need')}:</b> ${dv.need[L()]}</p>${dv.pins.length?`<h3 style="margin-top:.7rem">${T('ขา GPIO ที่ใช้','GPIO pins used')}</h3>${ul(dv.pins.map(p=>`<b>pin ${p[0]}</b> · ${PIN[p[0]-1][0]} → ${p[L()+2]}`))}`:`<p style="margin:.5rem 0 0">${T('อุปกรณ์นี้ไม่ใช้ขา GPIO (ใช้พอร์ตหรือสัญญาณไร้สายตามที่เห็นบนบอร์ด)','This device uses no GPIO pins (it uses a port or a wireless link as shown on the board).')}</p>`}<div style="margin-top:.7rem"><button class="btn sm" data-gotab="dev">📖 ${T('ดูวิธีต่อและโค้ด','See wiring and code')}</button> <button class="btn sm ghost" data-gotab="sim">🎬 ${T('ดูตอนทำงาน','See it running')}</button></div></div>
+<div class="vcard"><h3>📌 ${T('ผังขา GPIO (มองจากด้านบน ช่อง USB อยู่ด้านขวา)','GPIO pinout (top view, USB ports on the right)')}</h3>${pinSVG()}</div></div>
+<div class="vcard"><h3>🔎 ${T('ตารางพอร์ตบนบอร์ด (กดเพื่อไฮไลต์)','Port table (tap to highlight)')}</h3><div class="mcs" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.4rem">${LEGEND.map((l,i)=>`<button class="vsel" style="justify-content:flex-start;text-align:left" data-hl="${i}"><span class="lgn">${i+1}</span> ${l[1][L()]}</button>`).join('')}</div></div>`;}
+
+/* ============ simulation: device -> Pi -> AWS -> CoreDash ============ */
+let ACT=new Set(JSON.parse(LS.g('cdw.pl.act','["zvalve","zleak","mrtu","relay"]')).filter(i=>DEV.some(d=>d.id===i)));
+let net=true,QUEUE=0,PK=[],LOGS=[],simT=0,lastVals={},HISTS={},accS=0,accP={};
+const NODE={pi:[340,165],aws:[560,165],cd:[770,165],web:[925,105],ph:[925,230]};
+const lg=(k,m)=>{LOGS.unshift({t:new Date(),k,m});LOGS.length=Math.min(LOGS.length,9);};
+function chipPos(id){const a=[...ACT],i=a.indexOf(id),n=Math.max(1,a.length),h=300,y=20+(n===1?h/2-20:i*((h-30)/(n-1)));return[70,Math.max(24,y)];}
+function route(id,up){const c=chipPos(id),r=[c,[NODE.pi[0]-70,NODE.pi[1]],[NODE.pi[0]+70,NODE.pi[1]],[NODE.aws[0]-62,NODE.aws[1]],[NODE.aws[0]+62,NODE.aws[1]],[NODE.cd[0]-62,NODE.cd[1]],[NODE.cd[0]+62,NODE.cd[1]],up===2?NODE.ph:NODE.web];return r;}
+function spawn(id,opt){opt=opt||{};PK.push({id,p:opt.at||0,down:!!opt.down,scr:opt.scr||(Math.random()<.5?1:2),cmd:opt.cmd||null,hold:false});}
+function segLen(r){const L2=[];let t=0;for(let i=1;i<r.length;i++){const l=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);L2.push(l);t+=l;}return[L2,t];}
+function posAt(r,d){const [L2,t]=segLen(r);let x=Math.max(0,Math.min(t,d));for(let i=0;i<L2.length;i++){if(x<=L2[i]){const k=L2[i]?x/L2[i]:0;return[r[i][0]+(r[i+1][0]-r[i][0])*k,r[i][1]+(r[i+1][1]-r[i][1])*k,i];}x-=L2[i];}const e=r[r.length-1];return[e[0],e[1],L2.length-1];}
+function pkStep(dt){const SP=240;
+ for(const k of PK){const r=route(k.id,k.scr);const [L2,tot]=segLen(r);
+  if(!k.down){const pi2=L2[0]+L2[1];if(!net&&!k.hold&&k.p>=pi2-4){k.hold=true;QUEUE++;k.dead=true;lg('w',T('เน็ตหลุด: เกตเวย์เก็บข้อความไว้ในคิว ('+QUEUE+')','Internet down: the gateway keeps the message in its queue ('+QUEUE+')'));continue;}
+   k.p+=SP*dt;if(k.p>=tot)k.dead=true;}
+  else{ /* downstream: from screen to device, p measured from the end */
+   if(k.p===0&&!net){k.dead=true;lg('b',T('สั่งไม่ได้: เน็ตหลุด (ปุ่มจะสั่งเมื่อเน็ตกลับมาไม่ได้ ต้องกดใหม่)','Cannot send: internet is down (press again when it is back)'));continue;}
+   k.p+=SP*dt;if(k.p>=tot){k.dead=true;if(k.cmd){const s=sget(k.cmd.id);s.on=k.cmd.on;lg('g',T('คำสั่งถึง '+DEVN(k.cmd.id)+' แล้ว: '+(k.cmd.on?'เปิด':'ปิด'),'Command reached '+DEVN(k.cmd.id)+': '+(k.cmd.on?'ON':'OFF')));if(k.cmd.id==='zvalve')toast(T('วาล์วหมุนแล้ว','Valve turned'));simTick(true);}}}}
+ PK=PK.filter(k=>!k.dead);}
+const DEVN=id=>DEV.find(d=>d.id===id).n[L()].split(' (')[0];
+function simTick(force){
+ ACT.forEach(id=>{const g=gen(id,simT),s=sget(id);if(!HISTS[id])HISTS[id]=[];HISTS[id].push(g.num);if(HISTS[id].length>36)HISTS[id].shift();lastVals[id]=g;
+  if(id==='zleak'&&s.leak&&ACT.has('zvalve')){const v=sget('zvalve');if(v.on){v.on=false;lg('g',T('กฎที่เกตเวย์: น้ำรั่ว → ปิดวาล์วทันที ไม่ต้องรอ AWS','Gateway rule: leak, valve closed at once without waiting for AWS'));toast(T('💧 น้ำรั่ว: เกตเวย์ปิดวาล์วให้แล้ว','💧 Leak: the gateway closed the valve'));}}});
+ if(tab==='sim')paintDash();}
+function paintDash(){const web=$('dWeb'),ph=$('dPh');if(!web)return;
+ const tile=(id,small)=>{const d=DEV.find(x=>x.id===id),g=lastVals[id];if(!g)return '';const col=g.bad?'#e5232b':'#1fb86a';
+  return `<div class="dtl ${small?'sm':''}" style="border-color:${g.bad?'#e5232b':'var(--line)'}"><div class="dh"><span>${d.ic}</span><b>${DEVN(id)}</b></div><div class="dv" style="color:${col}">${g.main}</div>${small?'':spark(HISTS[id]||[],col)}</div>`;};
+ const ids=[...ACT];const leak=ids.includes('zleak')&&sget('zleak').leak;
+ web.innerHTML=`<div class="dbar"><b>CoreDash</b><span class="dok" style="background:${net?'#1fb86a':'#e5a023'}"></span><small>${net?T('เชื่อมต่อ AWS แล้ว','Connected to AWS'):T('เกตเวย์ออฟไลน์ (ค่าเก่า)','Gateway offline (stale data)')}</small></div>${leak?`<div class="dal">🚨 ${T('ตรวจพบน้ำรั่ว! ระบบปิดวาล์วให้แล้ว','Leak detected! Valve closed automatically')}</div>`:''}<div class="dgrid">${ids.map(i=>tile(i)).join('')||`<p style="padding:1rem;color:var(--mut)">${T('ยังไม่ได้เลือกอุปกรณ์','No device selected')}</p>`}</div>`;
+ ph.innerHTML=`<div class="pnotch"></div><div class="pbar"><b>CoreDash</b><span class="dok" style="background:${net?'#1fb86a':'#e5a023'}"></span></div>${leak?`<div class="dal sm">🚨 ${T('น้ำรั่ว!','LEAK!')}</div>`:''}<div class="pl">${ids.map(i=>tile(i,true)).join('')}</div><div class="pnav">🏠 📈 🔔 ⚙️</div>`;
+ const t=$('simLog');if(t)t.innerHTML=LOGS.map(l=>`<div class="lg ${l.k}"><small>${l.t.toLocaleTimeString()}</small> ${esc(l.m)}</div>`).join('')||`<div class="lg"><small>—</small> ${T('รอข้อมูล…','Waiting for data…')}</div>`;
+ const q=$('qB');if(q){q.textContent=QUEUE?('📦 '+T('คิวในเกตเวย์: ','Gateway queue: ')+QUEUE):'';q.style.display=QUEUE?'block':'none';}
+ const cb=$('cmdBtns');if(cb){const have=[...ACT].filter(i=>i==='zvalve'||i==='relay');cb.innerHTML=have.map(i=>{const on=sget(i).on;return `<button class="btn sm ${on?'':'ghost'}" data-sc="${i}">${DEV.find(d=>d.id===i).ic} ${on?T('สั่งปิด','Turn off'):T('สั่งเปิด','Turn on')} ${DEVN(i)}</button>`;}).join('')||`<small style="color:var(--mut)">${T('เลือกวาล์วหรือรีเลย์ในรายการด้านบนเพื่อสั่งงาน','Select the valve or the relay above to send commands')}</small>`;}}
+function spark(a,col){if(a.length<2)return '';const mn=Math.min(...a),mx=Math.max(...a),r=(mx-mn)||1,w=140,h=34;const pts=a.map((v,i)=>`${(i/(a.length-1)*w).toFixed(1)},${(h-3-(v-mn)/r*(h-8)).toFixed(1)}`).join(' ');return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:34px"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2"/></svg>`;}
+function pipeSVG(){const ids=[...ACT];
+ const node=(p,w,h,t1,t2,col)=>`<g><rect x="${p[0]-w/2}" y="${p[1]-h/2}" width="${w}" height="${h}" rx="14" fill="var(--card)" stroke="${col}" stroke-width="3"/><text x="${p[0]}" y="${p[1]-4}" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">${t1}</text><text x="${p[0]}" y="${p[1]+17}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75">${t2}</text></g>`;
+ let s=`<defs><marker id="ar" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8896ad"/></marker></defs>`;
+ ids.forEach(id=>{const c=chipPos(id);s+=`<path d="M${c[0]+16} ${c[1]} L${NODE.pi[0]-70} ${NODE.pi[1]}" stroke="#8896ad" stroke-width="2" fill="none" opacity=".6"/>`;});
+ s+=`<path d="M${NODE.pi[0]+70} ${NODE.pi[1]} L${NODE.aws[0]-62} ${NODE.aws[1]}" stroke="${net?'#8896ad':'#e5232b'}" stroke-width="3" fill="none" marker-end="url(#ar)" ${net?'':'stroke-dasharray="6 6"'}/>`;
+ s+=`<path d="M${NODE.aws[0]+62} ${NODE.aws[1]} L${NODE.cd[0]-62} ${NODE.cd[1]}" stroke="#8896ad" stroke-width="3" fill="none" marker-end="url(#ar)"/>`;
+ s+=`<path d="M${NODE.cd[0]+62} ${NODE.cd[1]} L${NODE.web[0]-34} ${NODE.web[1]}" stroke="#8896ad" stroke-width="2" fill="none"/><path d="M${NODE.cd[0]+62} ${NODE.cd[1]} L${NODE.ph[0]-22} ${NODE.ph[1]}" stroke="#8896ad" stroke-width="2" fill="none"/>`;
+ s+=node(NODE.pi,140,92,'Raspberry Pi',T('เกตเวย์หน้างาน','On-site gateway'),'#1fb86a')+node(NODE.aws,124,92,'AWS IoT Core','MQTT · TLS','#e8903a')+node(NODE.cd,124,92,'CoreDash',T('API + ฐานข้อมูล','API + database'),'#2f7de1');
+ s+=`<g><rect x="${NODE.web[0]-34}" y="${NODE.web[1]-24}" width="68" height="44" rx="6" fill="var(--card)" stroke="#2f7de1" stroke-width="3"/><text x="${NODE.web[0]}" y="${NODE.web[1]+5}" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">${T('เว็บ','Web')}</text></g><g><rect x="${NODE.ph[0]-22}" y="${NODE.ph[1]-34}" width="44" height="68" rx="9" fill="var(--card)" stroke="#2f7de1" stroke-width="3"/><text x="${NODE.ph[0]}" y="${NODE.ph[1]+4}" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">${T('มือถือ','Phone')}</text></g>`;
+ ids.forEach(id=>{const c=chipPos(id),d=DEV.find(x=>x.id===id);s+=`<g><circle cx="${c[0]}" cy="${c[1]}" r="16" fill="var(--card)" stroke="#8896ad" stroke-width="2"/><text x="${c[0]}" y="${c[1]+6}" text-anchor="middle" font-size="17">${d.ic}</text><text x="${c[0]-22}" y="${c[1]+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".8">${d.topic}</text></g>`;});
+ s+=`<g id="pkG"></g><text x="${NODE.pi[0]}" y="${NODE.pi[1]+66}" text-anchor="middle" font-size="13" font-weight="800" fill="#c07a00" id="qSv"></text>`;
+ return `<svg id="pipeSv" viewBox="0 0 1000 320" style="width:100%;height:auto;display:block">${s}</svg>`;}
+function pkDraw(){const g=$('pkG');if(!g)return;let h='';PK.forEach(k=>{const r=route(k.id,k.scr);const [,tot]=segLen(r);const d=k.down?tot-k.p:k.p;const p=posAt(r,d);const col=k.cmd?'#e5232b':(['#1fb86a','#2f7de1','#e8903a','#a98bff','#e5483f','#14b8a6','#d97706','#8b5a2b','#ec4899','#64748b'][DEV.findIndex(x=>x.id===k.id)%10]);h+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${k.cmd?7:5.5}" fill="${col}" stroke="#fff" stroke-width="1.5"/>`;});g.innerHTML=h;const q=$('qSv');if(q)q.textContent=QUEUE?('📦 '+QUEUE):'';}
+function simFrame(dt){simT+=dt;accS+=dt;
+ ACT.forEach(id=>{accP[id]=(accP[id]||Math.random()*2)+dt;const iv=id==='zleak'?3.5:id==='din'?4:2.5+DEV.findIndex(x=>x.id===id)*.3;if(accP[id]>iv){accP[id]=0;spawn(id);}});
+ if(net&&QUEUE>0){const n=Math.min(QUEUE,3);for(let i=0;i<n;i++){const id=[...ACT][i%Math.max(1,ACT.size)];if(id){const r=route(id,1);const [L2]=segLen(r);spawn(id,{at:L2[0]+L2[1]+2});}}QUEUE-=n;if(QUEUE===0)lg('g',T('เน็ตกลับมา: ส่งข้อความที่ค้างในคิวขึ้น AWS ครบแล้ว','Internet back: all queued messages were sent to AWS'));}
+ pkStep(dt);pkDraw();if(accS>1){accS=0;simTick();}}
+function pSIM(){const ids=DEV;
+ return `<h2>🎬 ${T('จำลอง: อุปกรณ์ → Raspberry Pi → AWS → CoreDash เว็บและมือถือ','Simulation: device → Raspberry Pi → AWS → CoreDash web and phone')}</h2>
+<p class="lead">${T('เลือกอุปกรณ์ที่อยากดู จุดสีที่วิ่งคือข้อความข้อมูลแต่ละชุด ลองกดจำลองเน็ตหลุด จำลองน้ำรั่ว หรือสั่งเปิดวาล์ว/ปั๊มจากหน้า CoreDash ทั้งหมดเป็นข้อมูลสมมติ','Pick the devices you want to see. Each moving dot is one data message. Try simulating an internet loss, a leak, or turning the valve/pump on from CoreDash. All values are made up.')}</p>
+<div class="vtop" id="actPick">${ids.map(d=>`<button class="vsel ${ACT.has(d.id)?'on':''}" data-act="${d.id}">${d.ic} ${d.n[L()].split(' (')[0]}</button>`).join('')}</div>
+<div class="vtop"><button class="btn sm" id="bNetS">${net?'🌐 '+T('จำลองเน็ตหลุด','Simulate internet loss'):'✅ '+T('ต่อเน็ตกลับ','Reconnect internet')}</button><button class="btn sm" id="bLeakS">💧 ${T('จำลองน้ำรั่ว','Simulate a leak')}</button><span id="cmdBtns" style="display:contents"></span></div>
+<div class="vcard" style="padding:.6rem">${pipeSVG()}<div id="qB" class="qb" style="display:none"></div></div>
+<div class="dual"><div class="vcard"><h3>🖥 ${T('หน้าเว็บ CoreDash','CoreDash web')}</h3><div id="dWeb" class="dweb"></div></div><div><div class="vcard" style="display:flex;justify-content:center"><div id="dPh" class="dph"></div></div></div></div>
+<div class="vcard"><h3>📜 ${T('บันทึกเหตุการณ์','Event log')}</h3><div id="simLog"></div></div>`;}
+
+/* ============ guide tabs ============ */
+const CB={};let cbN=0;
+function CBK(file,k,text){const id='cb'+(cbN++);CB[id]=text;return `<div class="code"><div class="ch"><b>${esc(file)}</b><button data-copy="${id}">${T('คัดลอก','Copy')}</button></div><pre>${hl(text,k)}</pre></div>`;}
+function toast(msg,bad){let e=$('vtoast');if(!e){e=document.createElement('div');e.id='vtoast';document.body.appendChild(e);}e.className='vtoast'+(bad?' b':'');e.textContent=msg;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200);}
+function wireHTML(d){return `<div class="wr hd"><span class="wl" style="background:#1b7d3d;white-space:nowrap;overflow-wrap:normal">Raspberry Pi</span><span></span><span class="wrr hd">${T('อุปกรณ์','Device')}</span></div>`+d.wire.map(r=>`<div class="wr"><span class="wl">${r[0]}</span><i class="wire" style="--wc:${r[1]}"></i><span class="wrr">${r[2][L()]}</span></div>`).join('');}
+function pDEV(){const d=DEV.find(x=>x.id===selDev),cl='coredash/gw-001/state/'+d.topic,loc='zigbee2mqtt/'+d.topic,cmdT=(d.id==='relay'||d.id==='zvalve')?`<p style="margin:.3rem 0"><b>${T('คำสั่งจาก CoreDash','Command from CoreDash')}:</b> ${ci('coredash/gw-001/cmd/'+d.topic+'/set')} ${T('ข้อความ','message')} ${ci('{"state":"ON"}')}</p>`:'';
+ return `<h2>🔌 ${T('ต่ออุปกรณ์ 10 แบบเข้ากับ Raspberry Pi','10 ways to connect devices to the Raspberry Pi')}</h2>
+<p class="lead">${T('เลือกอุปกรณ์ แต่ละแบบมีผังต่อสาย ขั้นตอน โปรแกรมที่ใช้ และโค้ดตัวอย่างที่ส่งข้อมูลขึ้น CoreDash','Pick a device. Each has a wiring chart, steps, the software it needs and sample code that sends data up to CoreDash.')}</p>
+<div class="vtop" id="dvPick2">${DEV.map(x=>`<button class="vsel ${x.id===selDev?'on':''}" data-pd="${x.id}">${x.ic} ${x.n[L()].split(' (')[0]}</button>`).join('')}</div>
+<div class="vcard"><div class="dhd"><span class="dic">${d.ic}</span><div><h3 style="margin:0">${d.n[L()]}</h3><span class="tag">${T('การเชื่อมต่อ','Link')}: ${d.link}</span></div></div>
+<p>${d.what[L()]}</p><p style="margin:.2rem 0"><b>${T('ตัวอย่างงาน','Typical use')}:</b> ${d.ex[L()]}</p><p style="margin:.2rem 0"><b>${T('ต้องมีเพิ่ม','You need')}:</b> ${d.need[L()]}</p>
+<div style="margin-top:.6rem"><button class="btn sm" data-gotab="board">🧩 ${T('ดูบนบอร์ด 3D','See on the 3D board')}</button> <button class="btn sm ghost" data-actt="${d.id}">${ACT.has(d.id)?'✓ '+T('อยู่ในการจำลอง','In the simulation'):'🎬 '+T('เพิ่มเข้าการจำลอง','Add to the simulation')}</button></div></div>
+<div class="stg"><div class="vcard"><h3>🧵 ${T('ผังต่อสาย','Wiring chart')}</h3>${wireHTML(d)}${d.pins.length?`<p style="margin:.5rem 0 0;font-size:.9rem;color:var(--mut)">${T('เลขใน () คือหมายเลขขาจริงบนแถว GPIO ดูผังขาในแท็บบอร์ด 3D','Numbers in () are the physical pin numbers on the GPIO header; see the pinout in the 3D board tab.')}</p>`:''}</div>
+<div class="vcard"><h3>📋 ${T('ขั้นตอนทำ','Steps')}</h3>${li(d.steps.map(s=>s[L()]))}<p style="margin:.4rem 0"><b>${T('โปรแกรมที่ใช้','Software')}:</b> ${d.sw[L()]}</p><div class="warnb">⚠️ ${d.warn[L()]}</div></div></div>
+<h3 style="margin-top:1rem">💻 ${T('โค้ดตัวอย่าง (ตรวจไวยากรณ์แล้ว ยังไม่ได้ทดสอบกับอุปกรณ์จริง)','Sample code (syntax-checked, not tested on real hardware)')}</h3>${CBK(d.code.f,d.code.k,d.code.t)}
+<div class="vcard"><h3>📤 ${T('ข้อมูลที่ส่งขึ้นไปบน CoreDash','Data that goes up to CoreDash')}</h3><p style="margin:.2rem 0"><b>${T('ในเครื่อง Pi','On the Pi')}:</b> ${ci(loc)}</p><p style="margin:.2rem 0"><b>${T('บน AWS','On AWS')}:</b> ${ci(cl)}</p>${cmdT}${CBK('payload.json','js',JSON.stringify(gen(d.id,5).o,null,2))}</div>`;}
+function pINST(){const dl=(a,b)=>T(a,b);
+ const st=[
+ [dl('เตรียมของ','Get the parts'),ul([T('Raspberry Pi 4 (หรือใหม่กว่า) 1 เครื่อง','1 Raspberry Pi 4 (or newer)'),T('อะแดปเตอร์ไฟ USB-C 5 V 3 A ที่ดี (ไฟไม่พอทำให้เครื่องรีสตาร์ตเอง)','A good 5 V 3 A USB-C supply (weak power makes it restart)'),T('การ์ด microSD ยี่ห้อมีชื่อ ความจุ 16–32 GB','A branded 16–32 GB microSD card'),T('เคสพร้อมฮีตซิงก์ (ถ้าติดในตู้ร้อนให้มีพัดลม)','A case with heatsink (add a fan in a hot cabinet)'),T('Zigbee dongle + สายต่อ USB ยาว 30–50 ซม. (ถ้าจะใช้ Zigbee)','Zigbee dongle + 30–50 cm USB extension (if using Zigbee)'),T('สาย LAN (แนะนำมากกว่า Wi-Fi)','A LAN cable (preferred over Wi-Fi)')])],
+ [dl('ลงระบบปฏิบัติการลงการ์ด','Write the OS to the card'),`<p>${T('ที่คอมพิวเตอร์ ดาวน์โหลดโปรแกรม Raspberry Pi Imager (ฟรีจาก raspberrypi.com) แล้วเลือก:','On a computer, download Raspberry Pi Imager (free from raspberrypi.com) and choose:')}</p>${ul([T('อุปกรณ์: Raspberry Pi 4','Device: Raspberry Pi 4'),T('ระบบ: Raspberry Pi OS Lite (64-bit)','OS: Raspberry Pi OS Lite (64-bit)'),T('กดแก้ไขการตั้งค่า: ตั้งชื่อเครื่อง coredash-gw, ชื่อผู้ใช้และรหัสผ่าน, ชื่อ Wi-Fi (ถ้าไม่ใช้สาย LAN) และเปิด SSH','Edit settings: hostname coredash-gw, user and password, Wi-Fi (if not using LAN) and enable SSH')])}<p>${T('ถ้าซื้อจากร้าน IT ให้ขอร้านทำข้อนี้ให้ได้','A computer shop can do this step for you.')}</p>`],
+ [dl('เปิดเครื่องและเข้าไปสั่งงานจากคอมพิวเตอร์','Boot it and log in from your computer'),`<p>${T('ใส่การ์ด เสียบไฟ รอประมาณ 2 นาที แล้วที่คอมพิวเตอร์ (ใน Windows ใช้ Terminal หรือ PowerShell) พิมพ์:','Insert the card, power it on, wait about 2 minutes, then on your computer (Windows Terminal or PowerShell) type:')}</p>${CBK('terminal','sh','ssh YOUR_USER@coredash-gw.local\n# if the name is not found, look up the Pi\'s IP in your router and use: ssh YOUR_USER@192.168.1.xx')}`],
+ [dl('อัปเดตและติดตั้ง Docker','Update and install Docker'),CBK('on the Pi','sh','sudo apt update && sudo apt full-upgrade -y\nsudo apt install -y mosquitto-clients\ncurl -fsSL https://get.docker.com | sh\nsudo usermod -aG docker $USER\nsudo reboot')+`<p>${T('หลังรีบูต ล็อกอินใหม่ แล้วเช็กด้วย docker --version','After the reboot, log in again and check with docker --version.')}</p>`],
+ [dl('ลงชุดเกตเวย์ของเรา','Install our gateway stack'),`<p>${T('แตกไฟล์ coredash-valve-backend.zip ที่คอมพิวเตอร์ แล้วคัดลอกโฟลเดอร์ gateway ไปที่ Pi:','Unzip coredash-valve-backend.zip on your computer and copy the gateway folder to the Pi:')}</p>${CBK('on your computer','sh','scp -r gateway YOUR_USER@coredash-gw.local:~/')}${CBK('on the Pi','sh','cd ~/gateway\ncp .env.example .env     # edit GW_ID, IOT_ENDPOINT, VALVES, LEAK_SENSORS\n./render.sh\ndocker compose up -d\ndocker compose logs -f zigbee2mqtt')}<p>${T('รายละเอียดทุกค่าอยู่ใน README ของชุด และแท็บ "เริ่มวันแรก" ในหน้า Valve Control','Every value is explained in the pack README and in the "Day one" tab of the Valve Control page.')}</p>`],
+ [dl('ต่ออุปกรณ์','Connect your devices'),`<p>${T('ปิดเครื่องก่อนต่อสายเข้าแถว GPIO ทุกครั้ง (sudo shutdown now แล้วถอดปลั๊ก) เสร็จแล้วค่อยเปิดไฟ','Always power off before wiring the GPIO header (sudo shutdown now, then unplug), then power on again.')}</p><p><button class="btn sm" data-gotab="dev">🔌 ${T('ไปที่ต่ออุปกรณ์ 10 แบบ','Go to the 10 devices')}</button></p>`],
+ [dl('เชื่อมกับ AWS','Link it to AWS'),`<p>${T('ที่คอมพิวเตอร์ที่มี AWS CLI รันสคริปต์สร้างใบรับรองของเกตเวย์ แล้วคัดลอกใบรับรองไปไว้ที่ gateway/mosquitto/certs บน Pi:','On a computer with the AWS CLI run the script that creates the gateway certificate, then copy the certificates into gateway/mosquitto/certs on the Pi:')}</p>${CBK('on your computer','sh','./scripts/create-thing.sh gw-001')}<div class="warnb">${T('ไฟล์ private.pem.key เป็นความลับ ห้ามแชร์ ห้ามอัปโหลดขึ้น GitHub','The private.pem.key file is a secret. Never share it or upload it to GitHub.')}</div>`],
+ [dl('ให้โปรแกรมเก็บข้อมูลรันเองทุกครั้งที่เปิดเครื่อง','Make the collector scripts start by themselves'),`<p>${T('สคริปต์ของอุปกรณ์ GPIO/Modbus ควรรันเป็นบริการ จะกลับมาทำงานเองหลังไฟดับ ตัวอย่างไฟล์บริการ (เก็บเป็น /etc/systemd/system/coredash-collector@.service):','Scripts for GPIO/Modbus devices should run as a service so they come back after a power cut. Example unit file (save as /etc/systemd/system/coredash-collector@.service):')}</p>${CBK('coredash-collector@.service','sh','[Unit]\nDescription=CoreDash collector %i\nAfter=network-online.target\n\n[Service]\nUser=YOUR_USER\nExecStart=/usr/bin/python3 /home/YOUR_USER/collectors/%i.py\nRestart=always\nRestartSec=5\n\n[Install]\nWantedBy=multi-user.target')}${CBK('on the Pi','sh','sudo systemctl daemon-reload\nsudo systemctl enable --now coredash-collector@temp1\nsudo systemctl status coredash-collector@temp1')}<p>${T('สคริปต์ Node.js ให้เปลี่ยน ExecStart เป็น /usr/bin/node และชื่อไฟล์ .js','For Node.js scripts change ExecStart to /usr/bin/node and the .js file name.')}</p>`],
+ [dl('ทดสอบทีละขั้น','Test step by step'),li([T('บน Pi: mosquitto_sub -h 127.0.0.1 -t "zigbee2mqtt/#" -v ต้องเห็นข้อความจากอุปกรณ์','On the Pi: mosquitto_sub -h 127.0.0.1 -t "zigbee2mqtt/#" -v must show messages from the devices'),T('AWS Console → IoT Core → MQTT test client → Subscribe coredash/gw-001/state/# ต้องเห็นข้อความเดียวกัน','AWS Console, IoT Core, MQTT test client, subscribe to coredash/gw-001/state/#; the same messages must appear'),T('ส่งคำสั่งจาก test client ไปที่ coredash/gw-001/cmd/pump1/set ข้อความ {"state":"ON"} รีเลย์ต้องทำงาน (ทดสอบกับหลอดไฟก่อน)','Publish to coredash/gw-001/cmd/pump1/set with {"state":"ON"} from the test client; the relay must switch (test with a lamp first)'),T('ถอดสาย LAN ของ Pi 2 นาที แล้วเสียบกลับ ข้อมูลต้องไหลต่อ','Unplug the Pi LAN cable for 2 minutes and plug it back; data must resume')])]];
+ return `<h2>🛠 ${T('ติดตั้ง Raspberry Pi ทีละขั้น','Install the Raspberry Pi step by step')}</h2><p class="lead">${T('ทำครั้งเดียวต่อเครื่อง ติ๊กช่องเมื่อทำเสร็จในแต่ละข้อ ระบบจำไว้ให้ ชุดไฟล์เป็นเทมเพลต ยังไม่เคยทดสอบบน Pi และ AWS จริง ต้องทดสอบทีละขั้นก่อนใช้งาน','Once per Pi. Tick each step when done; it is remembered. The files are templates not yet tested on a real Pi and AWS, so test step by step before use.')}</p>${steps('pli',st)}`;}
+function pAWS(){
+ const rows=DEV.map(d=>`<tr><td>${d.ic} ${d.n[L()].split(' (')[0]}</td><td>${ci('zigbee2mqtt/'+d.topic)}</td><td>${ci('coredash/gw-001/state/'+d.topic)}</td></tr>`).join('');
+ return `<h2>☁️ ${T('ข้อมูลไปที่ AWS และขึ้นบน CoreDash ได้อย่างไร','How data reaches AWS and shows on CoreDash')}</h2>
+<p class="lead">${T('ทุกอุปกรณ์ใช้ทางเดียวกัน: สคริปต์หรือ Zigbee2MQTT ส่งข้อความเข้า Mosquitto บน Pi แล้ว Mosquitto ส่งต่อขึ้น AWS ให้เอง ข้อความนำหน้าด้วย zigbee2mqtt/ ในเครื่อง จะถูกเปลี่ยนเป็น coredash/ชื่อเกตเวย์/state/ บนคลาวด์','Every device takes the same route: a script or Zigbee2MQTT publishes to Mosquitto on the Pi and Mosquitto forwards it to AWS. A local topic starting with zigbee2mqtt/ becomes coredash/<gateway>/state/ in the cloud.')}</p>
+<div class="vcard"><h3>🗺 ${T('ตารางหัวข้อ (topic) ของทั้ง 10 อุปกรณ์','Topic map for the 10 devices')}</h3><div class="tw"><table class="tb"><tr><th>${T('อุปกรณ์','Device')}</th><th>${T('ในเครื่อง Pi','On the Pi')}</th><th>${T('บน AWS','On AWS')}</th></tr>${rows}</table></div></div>
+<div class="opt"><div><h3>⬆️ ${T('ขาขึ้น (ข้อมูลไป CoreDash)','Upstream (data to CoreDash)')}</h3>${li([T('อุปกรณ์ส่งค่า (JSON) เข้า Mosquitto บน Pi','The device publishes values (JSON) to Mosquitto on the Pi'),T('Mosquitto bridge ส่งต่อขึ้น AWS IoT Core ผ่าน TLS','The Mosquitto bridge forwards to AWS IoT Core over TLS'),T('กฎของ IoT Core เรียก Lambda เก็บค่าล่าสุดลง DynamoDB','An IoT Core rule calls a Lambda that stores the latest values in DynamoDB'),T('หน้าเว็บ/แอป CoreDash เรียก API แล้วแสดงผล','The CoreDash web/app calls the API and displays it')])}</div>
+<div><h3>⬇️ ${T('ขาลง (คำสั่งจาก CoreDash)','Downstream (commands from CoreDash)')}</h3>${li([T('ผู้ใช้กดปุ่มในแอป (ต้องล็อกอินและมีสิทธิ์)','The user presses a button in the app (login and rights required)'),T('API ส่งข้อความไปที่ coredash/gw-001/cmd/ชื่อ/set','The API publishes to coredash/gw-001/cmd/<name>/set'),T('Mosquitto bridge ส่งลงมาเป็น zigbee2mqtt/ชื่อ/set บน Pi','The bridge brings it down as zigbee2mqtt/<name>/set on the Pi'),T('สคริปต์หรือ Zigbee2MQTT ทำตามคำสั่ง และรายงานสถานะกลับ','The script or Zigbee2MQTT acts and reports the new state')])}</div></div>
+<h3 style="margin-top:1rem">📜 ${T('กฎของ IoT Core (รับทุกอุปกรณ์)','IoT Core rule (accepts every device)')}</h3>${CBK('rule SQL','sql',"SELECT *, topic(2) AS gw, topic(4) AS valve, timestamp() AS ts FROM 'coredash/+/state/+'")}
+<div class="warnb">⚠️ <b>${T('ข้อจำกัดของชุด backend ตอนนี้','Current limits of the backend pack')}:</b> ${T('ชุดที่ผมเขียนไว้ออกแบบมาสำหรับวาล์ว (ตัวรับข้อมูล ingest เก็บค่าล่าสุดของทุกอุปกรณ์ไว้ได้ แต่หน้าจอ API ยังจัดทุกตัวเป็นวาล์ว) ถ้าจะให้มิเตอร์และเซนเซอร์โชว์เป็นการ์ดของตัวเอง ต้องเพิ่มโค้ดใน api.mjs และหน้าเว็บอีกเล็กน้อย ส่วนหน้าจอจำลองในแท็บก่อนหน้าแสดงว่าควรออกมาหน้าตาแบบไหน','The pack I wrote targets valves: the ingest Lambda stores the latest values for any device, but the API still treats everything as a valve. For meters and sensors to show as their own cards, api.mjs and the web page need a small extension. The simulation tab shows what it should look like.')}</div>
+<div class="vcard"><h3>📱 ${T('ใช้บนมือถือ','Use it on your phone')}</h3><p>${T('เปิดหน้า CoreDash ด้วยเบราว์เซอร์มือถือ แล้วเพิ่มลงหน้าจอหลักให้ใช้งานเหมือนแอป','Open CoreDash in your phone browser and add it to the home screen to use it like an app:')}</p>${ul([T('Android (Chrome): เมนู ⋮ → เพิ่มลงในหน้าจอหลัก','Android (Chrome): menu ⋮, Add to Home screen'),T('iPhone (Safari): ปุ่มแชร์ → เพิ่มไปยังหน้าจอโฮม','iPhone (Safari): Share, Add to Home Screen')])}<p style="color:var(--mut);font-size:.92rem">${T('นี่คือเว็บแอป (PWA) ยังไม่ใช่แอปที่ลงจาก App Store หรือ Google Play','This is a web app (PWA), not an app installed from the App Store or Google Play.')}</p></div>`;}
+function pBUY(){
+ const rows=[['Raspberry Pi 4 (หรือใหม่กว่า)','Raspberry Pi 4 (or newer)','ทุกชุด','Always','มี Wi-Fi และ Bluetooth ในตัว','Wi-Fi and Bluetooth built in'],['อะแดปเตอร์ USB-C 5V 3A','USB-C 5V 3A adapter','ทุกชุด','Always','ใช้ของที่ได้มาตรฐาน','Use a proper certified one'],['การ์ด microSD 16–32 GB','microSD 16–32 GB','ทุกชุด','Always','ยี่ห้อมีชื่อ','Branded'],['เคส + ฮีตซิงก์','Case + heatsink','ทุกชุด','Always','ตู้ร้อนเพิ่มพัดลม','Add a fan if the cabinet is hot'],['Zigbee dongle + สาย USB ต่อ','Zigbee dongle + USB extension','อุปกรณ์ 1, 2','Devices 1, 2','รุ่นที่ Zigbee2MQTT รองรับ','A model Zigbee2MQTT supports'],['USB-RS485 adapter + สายคู่บิดเกลียว','USB-RS485 adapter + twisted pair','อุปกรณ์ 3','Device 3','ตัวต้านทาน 120 Ω ปลายสาย','120 Ω terminator at the end'],['สาย LAN','LAN cable','อุปกรณ์ 4 (และแนะนำทุกชุด)','Device 4 (and recommended for all)','เสถียรกว่า Wi-Fi','More stable than Wi-Fi'],['บอร์ด ESP32','ESP32 board','อุปกรณ์ 5','Device 5','แฟลชด้วย Arduino IDE','Flash with Arduino IDE'],['เซนเซอร์ BLE','BLE sensor','อุปกรณ์ 6','Device 6','เช็กว่าอ่านค่าได้โดยไม่ต้องใช้แอปค่าย','Check it is readable without the vendor app'],['DS18B20 กันน้ำ + R 4.7 kΩ','Waterproof DS18B20 + 4.7 kΩ','อุปกรณ์ 7','Device 7','','' ],['ADS1115 + R 150 Ω + แหล่งจ่าย 24V + ทรานสมิตเตอร์ 4–20 mA','ADS1115 + 150 Ω + 24 V supply + 4–20 mA transmitter','อุปกรณ์ 8','Device 8','ให้ช่างไฟตรวจ','Have it checked by an electrician'],['ลูกลอย / สวิตช์หน้าสัมผัสแห้ง','Float / dry-contact switch','อุปกรณ์ 9','Device 9','',''],['โมดูลรีเลย์แยกไฟ + คอนแทคเตอร์ + ฟิวส์','Opto-isolated relay + contactor + fuse','อุปกรณ์ 10','Device 10','ไฟแรงสูงโดยช่างไฟ','Mains by an electrician']];
+ const faq=[[T('Raspberry Pi รับ Wi-Fi ได้ไหม','Does the Pi have Wi-Fi?'),T('Pi 4 มี Wi-Fi สองย่านและ Bluetooth ในตัว แต่ถ้าเดินสาย LAN ได้ ให้ใช้สาย LAN เพราะเสถียรกว่า','The Pi 4 has dual-band Wi-Fi and Bluetooth built in, but use a LAN cable when you can: it is more stable.')],
+ [T('เกตเวย์ 1 เครื่องต่ออุปกรณ์ได้กี่ตัว','How many devices can one gateway handle?'),T('ผมยังไม่ได้ทดสอบจำนวนสูงสุด สำหรับงานขนาดเล็กหลักสิบตัวไม่น่ามีปัญหา แต่ต้องทดสอบหน้างานจริง','I have not tested the limit. Tens of devices should be fine for a small site, but test it on site.')],
+ [T('ถ้าเน็ตหลุดจะเป็นอย่างไร','What if the internet drops?'),T('กฎความปลอดภัยและตารางเวลาที่เกตเวย์ยังทำงานต่อ ส่วนข้อมูลที่ส่งไม่ได้ Mosquitto เก็บเข้าคิวไว้ได้เพราะเราตั้ง persistence ไว้ (ยังไม่ได้ทดสอบกับของจริง) แล้วส่งต่อเมื่อเน็ตกลับมา','Safety rules and schedules on the gateway keep running. Messages that cannot be sent can be queued by Mosquitto since persistence is enabled (not tested on the real thing) and are sent when the internet returns.')],
+ [T('ไฟดับแล้วการ์ด SD เสียไหม','Can a power cut corrupt the SD card?'),T('เป็นความเสี่ยงที่พบบ่อยของ Raspberry Pi ใช้อะแดปเตอร์ดี ๆ ต่อ UPS ขนาดเล็ก และสำรองไฟล์ตั้งค่าไว้ ถ้าใช้ถาวรในโรงงานให้พิจารณาบูตจาก SSD แทนการ์ด','This is a common Raspberry Pi risk. Use a good adapter, a small UPS, and keep a backup of the config files. For permanent factory use consider booting from an SSD instead of the card.')],
+ [T('ใช้ Raspberry Pi 5 ได้ไหม','Can I use a Raspberry Pi 5?'),T('คู่มือนี้เขียนอ้างอิง Pi 4 รุ่น 5 น่าจะใช้ได้แต่ผมไม่ได้ยืนยัน และขา GPIO กับวิธีตั้งค่าบางอย่างอาจต่างออกไป','This guide is written for the Pi 4. The Pi 5 will probably work but I have not confirmed it, and GPIO details and some settings may differ.')],
+ [T('ต้องเปิดพอร์ตอะไรออกอินเทอร์เน็ตไหม','Do I open any ports to the internet?'),T('ไม่ต้องเปิดเลย เกตเวย์เป็นฝ่ายต่อออกไปหา AWS อย่าเปิดพอร์ต 8080 (Zigbee2MQTT), 1883 (MQTT) หรือ 502 (Modbus) ออกอินเทอร์เน็ต','No. The gateway connects out to AWS. Never expose port 8080 (Zigbee2MQTT), 1883 (MQTT) or 502 (Modbus) to the internet.')],
+ [T('ซื้อร้าน IT ให้เขาลงให้ได้ไหม','Can a computer shop set it up?'),T('ร้านน่าจะลงระบบพื้นฐานให้ได้ (ข้อ 1–4 ของคู่มือ) แต่ชุดเกตเวย์ของเราและการเชื่อม AWS ต้องทำเอง ถามร้านก่อนว่าทำให้ไหมและคิดเท่าไร','A shop can probably do the base system (steps 1 to 4), but our gateway stack and the AWS link are yours to do. Ask the shop first whether they do it and what it costs.')]];
+ return `<h2>🛒 ${T('รายการซื้อและคำถามที่พบบ่อย','Shopping list and FAQ')}</h2><p class="lead">${T('ผมไม่ใส่ราคา เพราะเปลี่ยนบ่อยและต่างกันตามร้าน ตรวจราคาที่ร้านก่อนสั่ง','No prices here: they change often and differ by shop. Check with the shop before ordering.')}</p>
+<div class="vcard"><div class="tw"><table class="tb"><tr><th>${T('รายการ','Item')}</th><th>${T('ใช้กับ','For')}</th><th>${T('หมายเหตุ','Note')}</th></tr>${rows.map(r=>`<tr><td>${r[L()]}</td><td>${r[2+L()]}</td><td>${r[4+L()]}</td></tr>`).join('')}</table></div></div>
+<div class="vcard"><h3>❓ ${T('ถามบ่อย','FAQ')}</h3>${faq.map(f=>`<details class="fq"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>
+<div class="warnb">⚡ ${T('งานไฟ 220/380 V ให้ช่างไฟทำเสมอ · อย่าใช้ระบบนี้เป็นระบบหยุดฉุกเฉินหรือความปลอดภัยของชีวิต · วาล์วใช้กับน้ำเท่านั้น','Mains work (220/380 V) is for an electrician · never use this as an emergency-stop or life-safety system · valves are for water only')}</div>`;}
+/* ============ chrome / events ============ */
+const TABS=[['board','🧩',['บอร์ด 3D','3D board']],['dev','🔌',['ต่ออุปกรณ์ 10 แบบ','10 devices']],['sim','🎬',['จำลองการทำงาน','Simulation']],['inst','🛠',['ติดตั้งทีละขั้น','Install']],['aws','☁️',['AWS และ CoreDash','AWS and CoreDash']],['buy','🛒',['ซื้ออะไร / ถามบ่อย','Shopping / FAQ']]];
+let tab=LS.g('cdw.pl.tab','board');if(!TABS.some(t=>t[0]===tab))tab='board';
+function go(k){tab=k;LS.s('cdw.pl.tab',k);document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p_'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));if(k==='board'){initCvB();syncAuto();}if(k==='sim'){paintDash();}window.scrollTo({top:0});}
+function renderChrome(){$('sub').textContent=T('บอร์ดเกตเวย์ที่รับอุปกรณ์ได้หลายแบบ แล้วส่งขึ้น AWS และแสดงบน CoreDash','A gateway board that takes many device types, sends to AWS and shows on CoreDash');$('lkHome').textContent='← '+T('หน้าแรก CoreDash','CoreDash home');
+ $('notice').innerHTML='🧪 <b>'+T('นี่คือห้องจำลอง','This is a simulation lab')+'</b> — '+T('ข้อมูลและภาพเคลื่อนไหวเป็นของสมมติ โค้ดเป็นเทมเพลตที่ยังไม่ได้ทดสอบกับอุปกรณ์และ AWS จริง','data and animations are made up; the code is template code not yet tested on real devices or AWS');
+ $('tabs').innerHTML=TABS.map(t=>`<button role="tab" data-t="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]} ${t[2][L()]}</button>`).join('');
+ document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ $('foot').innerHTML=T('คำเตือน: งานไฟ 220/380 V ให้ช่างไฟทำ · โค้ดเป็นเทมเพลต ต้องทดสอบก่อนใช้จริง · วาล์วใช้กับน้ำเท่านั้น','Warning: mains work by an electrician · code is a template, test before real use · valves are for water only');
+ document.documentElement.lang=lang;document.title='CoreDash Pi Lab';}
+function renderAll(){applyTheme();renderChrome();$('p_board').innerHTML=pBOARD();$('p_dev').innerHTML=pDEV();$('p_sim').innerHTML=pSIM();$('p_inst').innerHTML=pINST();$('p_aws').innerHTML=pAWS();$('p_buy').innerHTML=pBUY();go(tab);simTick();}
+function reDev(){const y=window.scrollY;$('p_board').innerHTML=pBOARD();$('p_dev').innerHTML=pDEV();initCvB();syncAuto();window.scrollTo(0,y);}
+function reSim(){const y=window.scrollY;$('p_sim').innerHTML=pSIM();simTick(true);paintDash();window.scrollTo(0,y);}
+document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let x;
+ if(x=c('[data-t]'))return go(x.dataset.t);
+ if(x=c('#langSeg [data-l]')){lang=x.dataset.l;LS.s('cdw.lang',lang);return renderAll();}
+ if(c('#themeBtn')){theme=theme==='dark'?'soft':'dark';LS.s('cdw.labtheme',theme);return applyTheme();}
+ if(x=c('#pal [data-p]')){palK=x.dataset.p;LS.s('cdw.esp.pal',palK);return applyTheme();}
+ if(x=c('#fsSeg [data-f]')){fsz=Math.max(14,Math.min(22,fsz+ +x.dataset.f*1.5));LS.s('cdw.esp.fs',fsz);return applyTheme();}
+ if(x=c('[data-copy]')){const id=x.dataset.copy;try{navigator.clipboard.writeText(CB[id]);}catch(er){}x.textContent='✓';setTimeout(()=>x.textContent=T('คัดลอก','Copy'),1200);return;}
+ if(x=c('[data-pd]')){selDev=x.dataset.pd;LS.s('cdw.pl.dev',selDev);return reDev();}
+ if(x=c('[data-gotab]'))return go(x.dataset.gotab);
+ if(x=c('[data-hl]')){const i=+x.dataset.hl;HIL=HIL===i?null:i;return;}
+ if(x=c('[data-rot]')){ROT+=.5*+x.dataset.rot;AUTO=false;return syncAuto();}
+ if(c('#bAuto')){AUTO=!AUTO;return syncAuto();}
+ if(c('#bLan')){SHOWLAN=!SHOWLAN;return reDev();}
+ if(x=c('[data-actt]')){const id=x.dataset.actt;ACT.has(id)?ACT.delete(id):ACT.add(id);LS.s('cdw.pl.act',JSON.stringify([...ACT]));return reDev(),reSim();}
+ if(x=c('[data-act]')){const id=x.dataset.act;ACT.has(id)?ACT.delete(id):ACT.add(id);LS.s('cdw.pl.act',JSON.stringify([...ACT]));PK=[];return reSim();}
+ if(c('#bNetS')){net=!net;lg(net?'g':'w',net?T('อินเทอร์เน็ตกลับมา','Internet restored'):T('อินเทอร์เน็ตหลุด (เกตเวย์ทำงานต่อ)','Internet lost (the gateway keeps running)'));return reSim();}
+ if(c('#bLeakS')){['zleak','zvalve'].forEach(i=>ACT.add(i));sget('zvalve').on=true;const s=sget('zleak');s.leak=true;lg('b',T('เซนเซอร์น้ำรั่วตรวจพบน้ำ!','Leak sensor detected water!'));clearTimeout(s.tm);s.tm=setTimeout(()=>{s.leak=false;},9000);return reSim();}
+ if(x=c('[data-sc]')){const id=x.dataset.sc,s=sget(id);spawn(id,{down:true,cmd:{id,on:!s.on},scr:1});lg('g',T('สั่งจากเว็บ CoreDash: '+DEVN(id)+(s.on?' ปิด':' เปิด'),'Command from CoreDash web: '+DEVN(id)+(s.on?' off':' on')));return;}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.done!==undefined){DONE[t.dataset.done]=t.checked;LS.s('cdw.fld.done',JSON.stringify(DONE));const y=window.scrollY;$('p_inst').innerHTML=pINST();window.scrollTo(0,y);}});
+let lastT=performance.now();
+function frame(now){const dt=Math.min(.1,(now-lastT)/1000);lastT=now;if(tab==='board')tickBoard(dt);if(tab==='sim')simFrame(dt);requestAnimationFrame(frame);}
+lg('g',T('เริ่มจำลอง: เกตเวย์เชื่อมต่อ AWS แล้ว','Simulation started: the gateway is connected to AWS'));
+renderAll();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
