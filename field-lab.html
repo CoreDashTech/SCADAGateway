@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreDash Field Lab · NODE-1 ในโรงงาน บ้าน และสถานที่จริง</title>
+<meta name="description" content="See the STM32 NODE-1 board installed on machines in 5 factories, 3 homes and 5 other places, sending data to AWS and CoreDash on PC and phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f6f1;--card:#fff;--soft:#f1eee7;--line:#ddd8cc;--ink:#172033;--mut:#46536a;--ac:#946a00;--acs:#f6ecd0;--acd:#6b4c00;--acfg:#fff;
+--ok:#1b7a4b;--warn:#a85f00;--bad:#b3261e;--c-tel:#2f6fe0;--c-rd:#0b8ea6;--c-cm:#d97706;--hd1:#1b2a47;--hd2:#2c4470;--fs:17px}
+*{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;font-size:1rem}
+a{color:var(--acd)}
+button{font:inherit;color:inherit;cursor:pointer}
+header{background:linear-gradient(135deg,var(--hd1),var(--hd2));color:#fff;padding:.9rem 1.2rem 0}
+.top{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.logo{width:2.6rem;height:2.6rem;border-radius:50%;background:#f0c14b;color:#1b2a47;display:grid;place-items:center;font-weight:800;font-size:1.3rem;flex:none}
+h1{margin:0;font-size:1.35rem;line-height:1.25;font-weight:800}
+h1 small{display:block;font-size:.82rem;font-weight:500;opacity:.9}
+.sp{flex:1}
+.tools{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:#ffffff26;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#fff;padding:.25rem .8rem;border-radius:999px;font-weight:700}
+.seg button.on{background:#f0c14b;color:#1b2a47}
+.pill{border:1px solid #ffffff66;background:#ffffff14;color:#fff;border-radius:999px;padding:.28rem .8rem;text-decoration:none;font-size:.88rem;white-space:nowrap}
+.pill:hover{background:#ffffff2e}
+.pal{display:inline-flex;gap:.3rem;align-items:center;background:#ffffff1f;border-radius:999px;padding:.28rem .5rem}
+.pal i{width:1.15rem;height:1.15rem;border-radius:50%;border:2px solid #fff9;cursor:pointer;display:block}
+.pal i.on{border-color:#fff;box-shadow:0 0 0 2px #0006}
+.notice{max-width:1240px;margin:.7rem auto 0;background:#fff4d6;color:#5a3d00;border-radius:12px 12px 0 0;padding:.5rem .9rem;font-size:.9rem}
+[data-theme=dark] .notice{background:#3a3118;color:#f3dfa3}
+.tabs{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.4rem;padding:.7rem 0 .9rem}
+.tabs button{flex:none;border:1px solid #ffffff40;background:#ffffff1c;color:#fff;padding:.45rem .95rem;border-radius:999px;font-weight:700;font-size:.95rem;white-space:nowrap}
+.tabs button:hover{background:#ffffff33}
+.tabs button.on{background:#f0c14b;color:#1b2a47;border-color:#f0c14b}
+main{max-width:1240px;margin:0 auto;padding:1.1rem 1.2rem 3rem}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:1.45rem;margin:.2rem 0 .3rem;line-height:1.3}
+h3{font-size:1.15rem;margin:1.3rem 0 .4rem}
+p{margin:.35rem 0}
+.lead{font-size:1.05rem;color:var(--mut);max-width:62rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin:.8rem 0;box-shadow:0 1px 2px #0001}
+.grid{display:grid;gap:.9rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.road{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+.road button{border:1px solid var(--line);background:var(--card);padding:.35rem .8rem;border-radius:999px;font-weight:600;font-size:.9rem}
+.road button:hover{border-color:var(--ac);background:var(--acs)}
+.btn{border:0;background:var(--ac);color:var(--acfg);padding:.5rem 1rem;border-radius:10px;font-weight:700}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:.25rem .65rem;font-size:.85rem;border-radius:8px}
+.tip,.warnb,.dang{border-radius:12px;padding:.65rem .9rem;margin:.7rem 0;font-size:.97rem}
+.tip{background:#e6f4ec;color:#124d30;border:1px solid #b6dcc4}
+.warnb{background:#fff1d6;color:#5c3a00;border:1px solid #efce8a}
+.dang{background:#fde9e7;color:#6e1510;border:1px solid #f0b4af}
+[data-theme=dark] .tip{background:#12301f;color:#bfeacf;border-color:#235a3a}
+[data-theme=dark] .warnb{background:#3a3118;color:#f3dfa3;border-color:#6b5a1f}
+[data-theme=dark] .dang{background:#3a1c1c;color:#ffd0cb;border-color:#6a2f2f}
+.step{display:flex;gap:.85rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.95rem 1.05rem;margin:.8rem 0}
+.step.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--card))}
+.sn{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ac);color:var(--acfg);display:grid;place-items:center;font-weight:800}
+.sb{flex:1;min-width:0}
+.sb h3{margin:0 0 .25rem}
+.chk{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;color:var(--mut);cursor:pointer;margin-top:.4rem}
+.chk input{width:1.15rem;height:1.15rem;accent-color:var(--ok)}
+.prog{height:.7rem;border-radius:999px;background:var(--soft);overflow:hidden;border:1px solid var(--line);margin:.3rem 0 .6rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#6fcf97);transition:.3s}
+.code{margin:.6rem 0;border-radius:12px;overflow:hidden;background:#0e1a2e;border:1px solid #1d2f4d}
+.ch{display:flex;align-items:center;gap:.5rem;padding:.35rem .7rem;background:#16263f;color:#b9c8e6;font-size:.82rem;font-family:"JetBrains Mono",ui-monospace,monospace}
+.ch b{flex:1;font-weight:600}
+.ch button{border:1px solid #3a4f78;background:#223559;color:#e8f0ff;border-radius:7px;padding:.15rem .6rem;font-size:.8rem}
+.ch button.ok{background:#1f6e46;border-color:#2f9a64}
+pre{margin:0;padding:.8rem .95rem;overflow:auto;color:#e8f0ff;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.55;max-height:30rem;tab-size:2}
+pre .cm{color:#8fb0e6}
+code.i{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.05rem .35rem;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85em}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+.badge{display:inline-block;padding:.1rem .55rem;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--acs);color:var(--acd)}
+/* simulator */
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center;padding:.7rem .9rem}
+.ctl label{display:inline-flex;align-items:center;gap:.4rem;font-size:.92rem;font-weight:600}
+.ctl input[type=range]{width:8rem;accent-color:var(--ac)}
+.sw{position:relative;display:inline-block;width:2.6rem;height:1.45rem;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#98a2b3;border-radius:999px;transition:.2s;cursor:pointer}
+.sw span:before{content:"";position:absolute;width:1.1rem;height:1.1rem;left:.18rem;top:.18rem;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span:before{transform:translateX(1.15rem)}
+.lab{display:grid;grid-template-columns:minmax(250px,300px) 1fr;gap:.9rem;align-items:start}
+@media(max-width:980px){.lab{grid-template-columns:1fr}}
+.dev h3{margin:.1rem 0 .5rem}
+.sl{display:grid;grid-template-columns:1fr auto;gap:.1rem .6rem;margin:.45rem 0;font-size:.93rem}
+.sl b{font-weight:700}.sl span{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acd)}
+.sl input{grid-column:1/3;width:100%;accent-color:var(--ac)}
+.rl{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.5rem}
+.rb{display:flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:.45rem .55rem;text-align:left;font-size:.88rem;font-weight:600}
+.rb .led{width:.8rem;height:.8rem;border-radius:50%;background:#7b8394;flex:none;box-shadow:inset 0 0 0 2px #0002}
+.rb.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.rb.on .led{background:#2ad16f;box-shadow:0 0 8px #2ad16f}
+.stagebox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.5rem}
+#flow{width:100%;min-width:720px;height:auto;display:block}.fw{overflow-x:auto}
+#flow text{font-family:"Sarabun",system-ui,sans-serif}
+.nd rect{fill:var(--card);stroke:var(--line);stroke-width:2;transition:stroke .2s}
+.nd{cursor:pointer}.nd:hover rect{stroke:var(--ac)}
+.nd .nl{font-size:13px;font-weight:700;fill:var(--ink)}
+.nd .ns{font-size:10.5px;fill:var(--mut)}
+.zone{fill:none;stroke-width:1.5;stroke-dasharray:3 6;opacity:.7}
+.zt{font-size:12px;font-weight:700;opacity:.9}
+.tel{fill:none;stroke:var(--c-tel);stroke-width:2.4;stroke-dasharray:7 7;animation:dash 1s linear infinite;opacity:.85}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.rd{fill:none;stroke:var(--c-rd);stroke-width:3;stroke-linecap:round}
+.cm{fill:none;stroke:var(--c-cm);stroke-width:3;stroke-linecap:round}
+.lanebg{fill:none;stroke-width:9;opacity:.14;stroke-linecap:round}
+.lg{display:flex;gap:1rem;flex-wrap:wrap;padding:.4rem .7rem;font-size:.88rem;font-weight:600}
+.lg i{display:inline-block;width:1.7rem;height:0;border-top:3px solid;vertical-align:middle;margin-right:.35rem}
+.lg i.d{border-top-style:dashed}
+.info{padding:.6rem .85rem;border-top:1px dashed var(--line);font-size:.95rem;min-height:3.3rem}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:.9rem;margin-top:.9rem}
+.json{font-size:.78rem;max-height:11rem}
+.logb{height:9.5rem;overflow:auto;font-size:.84rem;font-family:"JetBrains Mono",ui-monospace,monospace;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem}
+.logb div{padding:.08rem 0}
+.l-r{color:var(--bad)}.l-g{color:var(--ok)}.l-c{color:var(--c-rd)}.l-o{color:var(--c-cm)}
+.views{align-items:start;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.9rem;margin-top:.9rem}
+@media(max-width:860px){.views{grid-template-columns:1fr}}
+.dash{background:#0f1b30;color:#eaf1ff;border-radius:16px;padding:.8rem;border:1px solid #223a63}
+.dash .bar{display:flex;align-items:center;gap:.5rem;font-weight:700;margin-bottom:.5rem}
+.dash .bar .dot{width:.7rem;height:.7rem;border-radius:50%;background:#2ad16f}
+.dash .bar.off .dot{background:#ff5d5d}
+.dash .bar em{font-style:normal;font-weight:500;font-size:.8rem;opacity:.75;margin-left:auto}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+@media(max-width:560px){.kp{grid-template-columns:repeat(2,1fr)}}
+.kp div{background:#182a47;border-radius:12px;padding:.45rem .6rem}
+.kp small{display:block;font-size:.74rem;opacity:.8}.kp b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.dash canvas{width:100%;height:auto;display:block;margin:.5rem 0}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+@media(max-width:560px){.tg{grid-template-columns:repeat(2,1fr)}}
+.tg button{position:relative;border:1px solid #2b4673;background:#182a47;color:#eaf1ff;border-radius:12px;padding:.5rem .4rem;font-weight:600;font-size:.88rem}
+.tg button.on{background:#17543a;border-color:#2ad16f}
+.tg button.pend:after{content:"…";position:absolute;right:.5rem;top:.25rem;color:#f0c14b;font-weight:800}
+.phone{width:min(100%,290px);margin:0 auto;background:#0b1220;border-radius:34px;padding:12px;border:3px solid #2a3550;box-shadow:0 6px 20px #0004}
+.phone .scr{background:#101c33;color:#eaf1ff;border-radius:24px;padding:.7rem .65rem 1rem;min-height:26rem}
+.phone .nt{width:36%;height:.8rem;background:#0b1220;border-radius:0 0 12px 12px;margin:-.7rem auto .5rem}
+.phone .big{font-size:2.1rem;font-weight:800;line-height:1.1}
+.phone .tg{grid-template-columns:repeat(2,1fr);margin-top:.5rem}
+.phone .mini{display:flex;gap:.5rem;font-size:.82rem;opacity:.9;margin:.3rem 0}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);padding:.55rem .8rem;border-radius:10px;margin:.35rem 0;font-size:.98rem}
+.opt:hover{border-color:var(--ac)}.opt.ok{background:#e0f3e8;border-color:var(--ok);color:#0e4a2c}.opt.no{background:#fde7e5;border-color:var(--bad);color:#6e1510}
+[data-theme=dark] .opt.ok{background:#12301f;color:#bfeacf}[data-theme=dark] .opt.no{background:#3a1c1c;color:#ffd0cb}
+input.num{width:6.5rem;padding:.3rem .5rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+footer{max-width:1240px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--mut);font-size:.88rem}
+
+/* stm32 extras */
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:.6rem;margin:.8rem 0}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.55rem .8rem}
+.res small{display:block;color:var(--mut);font-size:.82rem}.res b{font-size:1.45rem;font-variant-numeric:tabular-nums;color:var(--acd)}
+.gauge{height:.9rem;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:.3rem}.gauge i{display:block;height:100%;background:linear-gradient(90deg,#e5484d,#f0b24a 35%,#2ad16f);transition:width .4s}
+.phs{display:flex;flex-wrap:wrap;gap:.35rem;padding:.55rem .7rem;border-top:1px dashed var(--line)}
+.phs span{padding:.2rem .65rem;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:.86rem;font-weight:600;color:var(--mut)}
+.phs span.on{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+.cur{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.mem{display:flex;gap:3px;height:3.4rem;margin:.4rem 0;font-size:.78rem;font-weight:700}
+.mem div{display:grid;place-items:center;text-align:center;border-radius:8px;padding:.1rem .2rem;position:relative;overflow:hidden;line-height:1.2}
+.mem .m-b{flex:0 0 12%;background:#6b7a99;color:#fff}.mem .m-m{flex:0 0 7%;background:#b3873a;color:#fff}.mem .m-a{flex:1;background:#1b7a4b;color:#fff}.mem .m-s{flex:1;background:#4b6fb8;color:#fff}
+.mem .m-s i{position:absolute;left:0;top:0;bottom:0;background:#ffffff40;width:0}
+.pcb{width:100%;height:520px;display:block;background:radial-gradient(120% 90% at 50% 0%,var(--soft),var(--card));border:1px solid var(--line);border-radius:16px;cursor:grab;touch-action:none}.pcb:active{cursor:grabbing}
+.lockbadge{display:inline-block;background:#fde9e7;color:#6e1510;border-radius:999px;padding:.05rem .6rem;font-size:.78rem;font-weight:700}
+.schem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.4rem;overflow-x:auto}
+.schem svg{min-width:720px;width:100%;height:auto;display:block}
+.schem text{font-family:"Sarabun",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+.cats{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:.6rem 0 .3rem}
+.cat{display:flex;flex-direction:column;gap:.3rem}.cat>b{font-size:.85rem;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{border:1px solid var(--line);background:var(--card);padding:.35rem .8rem;border-radius:999px;font-weight:700;font-size:.9rem}
+.chip:hover{border-color:var(--ac)}.chip.on{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+.scn{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:.6rem 0}
+.scn .cvw{overflow-x:auto;background:linear-gradient(#eaf3fb,#f7fbff)}
+[data-theme=dark] .scn .cvw{background:linear-gradient(#0f1b30,#13233d)}
+#fcv{display:block;width:100%;min-width:720px;aspect-ratio:1000/600;cursor:pointer;touch-action:manipulation}
+.scn .bar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;padding:.6rem .9rem;border-top:1px solid var(--line)}
+.stg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:.9rem;margin-top:.9rem}
+@media(max-width:900px){.stg{grid-template-columns:1fr}}
+.sg{display:flex;justify-content:space-between;gap:.6rem;padding:.35rem .6rem;border-radius:10px;background:var(--soft);margin:.3rem 0;font-weight:600}
+.sg b{font-variant-numeric:tabular-nums}.sg.bad{background:#fde7e5;color:#6e1510}[data-theme=dark] .sg.bad{background:#3a1c1c;color:#ffd0cb}
+.tile{background:#182a47;border-radius:12px;padding:.5rem .65rem;border:2px solid transparent}
+.tile.al{border-color:#ff5d5d;animation:bl 1s infinite}@keyframes bl{50%{background:#4a2330}}
+.tile small{display:block;font-size:.76rem;opacity:.8}.tile b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.tile .tb{margin-top:.3rem;width:100%;border:1px solid #2b4673;background:#10203a;color:#eaf1ff;border-radius:8px;padding:.25rem;font-weight:700;font-size:.82rem}
+.tile .tb.on{background:#17543a;border-color:#2ad16f}.tile .tb.pend{border-color:#f0c14b}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem}
+.prow{display:flex;justify-content:space-between;align-items:center;background:#182a47;border-radius:10px;padding:.4rem .55rem;margin:.3rem 0;font-size:.85rem}
+.prow.al{background:#5a2430}.pbn{background:#5a2430;border-radius:10px;padding:.4rem .55rem;font-size:.8rem;margin-bottom:.4rem;border:1px solid #ff7a7a}
+.dual{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.9rem;margin-top:.9rem;align-items:start}
+@media(max-width:860px){.dual{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">C</div>
+  <h1 id="ttl">CoreDash Field Lab<small id="sub"></small></h1>
+  <span class="sp"></span>
+  <div class="tools">
+   <div class="seg" id="langSeg"><button data-l="th">TH</button><button data-l="en">EN</button></div>
+   <button class="pill" id="themeBtn"></button>
+   <span class="pal" id="pal" title="Color"></span>
+   <span class="seg" id="fsSeg"><button data-f="-1" aria-label="smaller">A−</button><button data-f="1" aria-label="larger">A+</button></span>
+   <a class="pill" href="./" id="lkHome"></a>
+  </div>
+ </div>
+ <div class="notice" id="notice"></div>
+ <div class="tabs" id="tabs" role="tablist"></div>
+</header>
+<main id="main">
+ <section class="panel" id="p_scn"></section>
+ <section class="panel" id="p_how"></section>
+ <section class="panel" id="p_parts"></section>
+</main>
+<footer id="foot"></footer>
+<script>
+"use strict";
+/* ============ basics ============ */
+const $=id=>document.getElementById(id);
+const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=(new URLSearchParams(location.search).get('lang')||LS.g('cdw.lang','th'));if(lang!=='en')lang='th';
+let theme=LS.g('cdw.labtheme','soft')==='dark'?'dark':'soft';
+let palK=LS.g('cdw.esp.pal','pearl');let fsz=+LS.g('cdw.esp.fs','17');
+const T=(th,en)=>lang==='th'?th:en;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const PAL={
+pearl:{n:['ไขมุก','Pearl'],l:{bg:'#f8f6f1',card:'#ffffff',soft:'#f1eee7',line:'#ddd8cc',ac:'#946a00',acs:'#f6ecd0',acd:'#6b4c00'},d:{bg:'#14171f',card:'#1c212c',soft:'#232a37',line:'#303949',ac:'#f0c14b',acs:'#3a3118',acd:'#f0c14b'}},
+ocean:{n:['ทะเล','Ocean'],l:{bg:'#eef4fa',card:'#ffffff',soft:'#e4edf7',line:'#cbd9ea',ac:'#1d6fd6',acs:'#dbe9fb',acd:'#0f4fa0'},d:{bg:'#0e1726',card:'#162235',soft:'#1c2b43',line:'#2a3c58',ac:'#5aa2ff',acs:'#1b3354',acd:'#7db6ff'}},
+mint:{n:['มินต์','Mint'],l:{bg:'#eef7f2',card:'#ffffff',soft:'#e2f1e9',line:'#c7e0d2',ac:'#167a53',acs:'#d6efe3',acd:'#0b6a46'},d:{bg:'#0f1a17',card:'#16241f',soft:'#1c2f28',line:'#2a4439',ac:'#4fd6a0',acs:'#1b3a2e',acd:'#6ee3b3'}},
+violet:{n:['ม่วง','Violet'],l:{bg:'#f4f1fa',card:'#ffffff',soft:'#ebe6f6',line:'#d8d0ec',ac:'#6a4bd0',acs:'#e4dcf8',acd:'#4a2fa8'},d:{bg:'#15121f',card:'#1e1a2d',soft:'#262138',line:'#38314f',ac:'#a58bff',acs:'#322a55',acd:'#bda9ff'}},
+rose:{n:['กุหลาบ','Rose'],l:{bg:'#fbf1f2',card:'#ffffff',soft:'#f6e4e6',line:'#ebcdd1',ac:'#cc3d63',acs:'#f9dbe2',acd:'#a02448'},d:{bg:'#1d1216',card:'#2a1a20',soft:'#33212a',line:'#4a2f3a',ac:'#ff7a9c',acs:'#4a2230',acd:'#ff9db6'}},
+slate:{n:['เทาน้ำเงิน','Slate'],l:{bg:'#f0f2f5',card:'#ffffff',soft:'#e6e9ee',line:'#cfd5de',ac:'#3a4f75',acs:'#dde4f1',acd:'#2a3b5e'},d:{bg:'#0f1218',card:'#171b24',soft:'#1e2430',line:'#2c3445',ac:'#8fb0ee',acs:'#25324d',acd:'#a9c3f5'}}
+};
+function applyTheme(){
+ const dk=theme==='dark',p=(PAL[palK]||PAL.pearl)[dk?'d':'l'],r=document.documentElement;
+ r.dataset.theme=dk?'dark':'soft';
+ const v={'--bg':p.bg,'--card':p.card,'--soft':p.soft,'--line':p.line,'--ac':p.ac,'--acs':p.acs,'--acd':p.acd,'--acfg':dk?'#0b1220':'#ffffff','--ink':dk?'#eef3fc':'#172033','--mut':dk?'#b3c0d8':'#46536a','--ok':dk?'#4fd68f':'#1b7a4b','--warn':dk?'#f0b24a':'#a85f00','--bad':dk?'#ff8077':'#b3261e','--c-tel':dk?'#6aa2ff':'#2f6fe0','--c-rd':dk?'#4fd8ee':'#0b8ea6','--c-cm':dk?'#ffb34d':'#d97706','--fs':fsz+'px'};
+ for(const k in v)r.style.setProperty(k,v[k]);
+ $('themeBtn').textContent=dk?'🌙 '+T('มืด','Dark'):'🌤 '+T('นุ่มตา','Soft');
+ $('pal').innerHTML=Object.keys(PAL).map(k=>`<i data-p="${k}" class="${k===palK?'on':''}" style="background:${PAL[k].l.ac}" title="${PAL[k].n[lang==='th'?0:1]}"></i>`).join('');
+}
+function hl(code,k){let s=esc(code);
+ if(k==='cpp'||k==='js'||k==='sql'&&0)s=s.replace(/(\/\/.*$)/gm,'<span class="cm">$1</span>');
+ else if(k==='py'||k==='sh')s=s.replace(/(^|\s)(#.*$)/gm,'$1<span class="cm">$2</span>');
+ else if(k==='sql')s=s.replace(/(--.*$)/gm,'<span class="cm">$1</span>');
+ return s;}
+const CODE={};
+function codeText(id){const el=$(id);if(!el)return'';return el.textContent.replace(/^\n/,'').replace(/<\\\/script>/g,'<\/script>').replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g,(m,a,b)=>lang==='th'?a:b);}
+function cb(id){const el=$(id);const t=codeText(id);CODE[id]=t;const f=(el.dataset.f||'').replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g,(m,a,b)=>lang==='th'?a:b);
+ return `<div class="code"><div class="ch"><b>${esc(f)}</b><button data-copy="${id}">${T('คัดลอก','Copy')}</button></div><pre>${hl(t,el.dataset.k)}</pre></div>`;}
+/* progress (checklists) */
+let DONE={};try{DONE=JSON.parse(LS.g('cdw.fld.done','{}'))}catch(e){}
+function steps(group,arr){
+ const n=arr.filter((s,i)=>DONE[group+i]).length;
+ return `<div class="prog"><i style="width:${Math.round(n/arr.length*100)}%"></i></div><div class="lead" style="font-size:.92rem">${T('ทำแล้ว','Done')} ${n}/${arr.length}</div>`+
+ arr.map((s,i)=>`<div class="step ${DONE[group+i]?'done':''}"><div class="sn">${i+1}</div><div class="sb"><h3>${s[0]}</h3>${s[1]}<label class="chk"><input type="checkbox" data-done="${group+i}" ${DONE[group+i]?'checked':''}> ${T('ทำขั้นนี้แล้ว','I did this step')}</label></div></div>`).join('');}
+const box=(k,h)=>`<div class="${k}">${h}</div>`;
+const li=a=>'<ol style="margin:.3rem 0 .3rem 1.2rem;padding:0">'+a.map(x=>`<li>${x}</li>`).join('')+'</ol>';
+const ul=a=>'<ul style="margin:.3rem 0 .3rem 1.2rem;padding:0">'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const ci=s=>`<code class="i">${s}</code>`;
+
+
+/* ============ isometric engine ============ */
+let CV=null,cx=null,U=36,OX=330,OY=190;
+const CW=1000,CHH=600;
+const P=(x,y,z)=>[OX+(x-y)*U*.87,OY+(x+y)*U*.5-(z||0)*U];
+function shade(hex,k){const n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255,m=v=>Math.max(0,Math.min(255,Math.round(v*k)));return`rgb(${m(r)},${m(g)},${m(b)})`;}
+function poly(pts,f,s,lw){cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();if(f){cx.fillStyle=f;cx.fill();}if(s){cx.strokeStyle=s;cx.lineWidth=lw||1;cx.stroke();}}
+const EDGE='rgba(0,0,0,.2)';
+function bx(x,y,z,w,d,h,c){poly([P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)],shade(c,.82),EDGE,.8);poly([P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)],shade(c,.6),EDGE,.8);poly([P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)],shade(c,1.1),EDGE,.8);}
+function lf(x,y,z,u0,u1,z0,z1,c){poly([P(x+u0,y,z+z0),P(x+u1,y,z+z0),P(x+u1,y,z+z1),P(x+u0,y,z+z1)],c);}   /* rect on a y=const plane (left face) */
+function rf(x,y,z,v0,v1,z0,z1,c){poly([P(x,y+v0,z+z0),P(x,y+v1,z+z0),P(x,y+v1,z+z1),P(x,y+v0,z+z1)],c);}   /* rect on an x=const plane (right face) */
+function cyl(x,y,z,r,h,c,top){const T=P(x,y,z+h),B=P(x,y,z),rx=r*U*1.23,ry=r*U*.707;const g=cx.createLinearGradient(B[0]-rx,0,B[0]+rx,0);g.addColorStop(0,shade(c,.92));g.addColorStop(.42,shade(c,1.14));g.addColorStop(1,shade(c,.55));
+ cx.beginPath();cx.moveTo(T[0]-rx,T[1]);cx.lineTo(B[0]-rx,B[1]);cx.ellipse(B[0],B[1],rx,ry,0,Math.PI,0,true);cx.lineTo(T[0]+rx,T[1]);cx.ellipse(T[0],T[1],rx,ry,0,0,Math.PI,true);cx.closePath();cx.fillStyle=g;cx.fill();cx.strokeStyle=EDGE;cx.lineWidth=.8;cx.stroke();
+ cx.beginPath();cx.ellipse(T[0],T[1],rx,ry,0,0,Math.PI*2);cx.fillStyle=top||shade(c,1.18);cx.fill();cx.stroke();}
+function disc(x,y,z,r,c,a){const p=P(x,y,z);cx.beginPath();cx.ellipse(p[0],p[1],r*U*1.23,r*U*.707,0,0,Math.PI*2);cx.fillStyle=c;if(a!=null)cx.globalAlpha=a;cx.fill();cx.globalAlpha=1;}
+function dot(x,y,z,rad,c,glow){const p=P(x,y,z);if(glow){const g=cx.createRadialGradient(p[0],p[1],0,p[0],p[1],rad*4);g.addColorStop(0,c);g.addColorStop(1,'rgba(255,255,255,0)');cx.globalAlpha=.55;cx.fillStyle=g;cx.beginPath();cx.arc(p[0],p[1],rad*4,0,7);cx.fill();cx.globalAlpha=1;}cx.beginPath();cx.arc(p[0],p[1],rad,0,7);cx.fillStyle=c;cx.fill();}
+function line3(a,b,c,w){const p=P(a[0],a[1],a[2]),q=P(b[0],b[1],b[2]);cx.strokeStyle=c;cx.lineWidth=w;cx.lineCap='round';cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.stroke();}
+function shadow(m){const x=m.x,y=m.y,w=m.w,d=m.d;poly([P(x+.1,y+.1,0),P(x+w+.35,y+.1,0),P(x+w+.35,y+d+.35,0),P(x+.1,y+d+.35,0)],'rgba(20,30,50,.16)');}
+function seed(n){let s=n*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280;};}
+/* ---------- machines ---------- */
+const M={};
+M.tank=(m,t)=>{const r=Math.min(m.w,m.d)/2,cxx=m.x+m.w/2,cyy=m.y+m.d/2,z=m.z||0,lv=m.lv==null?.7:m.lv;
+ cyl(cxx,cyy,z,r,m.h,'#cfd8e3','rgba(220,235,250,.9)');cx.globalAlpha=.9;cyl(cxx,cyy,z+.05,r*.86,Math.max(.05,(m.h-.1)*lv),'#3ba3ea','#74c0f5');cx.globalAlpha=.28;cyl(cxx,cyy,z,r,m.h,'#e8f0f8','rgba(255,255,255,.5)');cx.globalAlpha=1;
+ const p=P(cxx,cyy,z+m.h+.02);cx.strokeStyle='#8a99ab';cx.lineWidth=2;cx.beginPath();cx.ellipse(p[0],p[1],r*U*1.23,r*U*.707,0,0,7);cx.stroke();
+ bx(cxx+r*.1,cyy+r-.08,z,.18,.18,m.h,'#7f8ea1');};
+M.pump=(m,t)=>{const x=m.x,y=m.y,z=m.z||0;bx(x,y,z,m.w,m.d,.18,'#5b6676');cyl(x+m.w*.32,y+m.d*.5,z+.18,.3,.5,'#2f6fb8');cyl(x+m.w*.72,y+m.d*.5,z+.18,.26,.38,'#7b8696');
+ const a=t*9*m.r,p=P(x+m.w*.32,y+m.d*.5,z+.7);cx.strokeStyle='#f6f9ff';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(p[0]-Math.cos(a)*7,p[1]-Math.sin(a)*4);cx.lineTo(p[0]+Math.cos(a)*7,p[1]+Math.sin(a)*4);cx.stroke();
+ if(m.r>.3){cx.strokeStyle='rgba(80,170,240,.6)';cx.lineWidth=3;const q=P(x+m.w*.72,y+m.d*.5,z+.4),w=P(x+m.w+.8,y+m.d*.5,z+.4);cx.setLineDash([6,6]);cx.lineDashOffset=-t*30;cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(w[0],w[1]);cx.stroke();cx.setLineDash([]);}};
+M.conveyor=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,h=m.h||.55;[x+.2,x+m.w-.3].forEach(lx=>[y+.1,y+m.d-.2].forEach(ly=>bx(lx,ly,z,.12,.12,h-.28,'#59626f')));
+ bx(x,y,z+h-.28,m.w,m.d,.28,'#3b4350');const gap=.7,off=(t*.9*m.r)%gap;
+ for(let u=-gap+off;u<m.w;u+=gap){if(u<0)continue;poly([P(x+u,y+.05,z+h),P(x+u+.1,y+.05,z+h),P(x+u+.1,y+m.d-.05,z+h),P(x+u,y+m.d-.05,z+h)],'#6b7686');}
+ const rnd=seed(7),n=Math.floor(m.w/.85);for(let i=0;i<n;i++){const u=((t*.9*m.r+i*.85)%m.w);const ix=x+u,iy=y+m.d/2;
+  if(m.item==='bottle'){cyl(ix,iy,z+h,.14,.4,'#4fb3f0','#9bd8ff');cyl(ix,iy,z+h+.4,.06,.12,'#e5484d');}else if(m.item==='bag'){bx(ix-.2,iy-.25,z+h,.4,.5,.22,'#e8b04a');}else{bx(ix-.22,iy-.22,z+h,.44,.44,.4,'#c89b62');}}};
+M.motor=(m,t)=>{const cxx=m.x+m.w/2,cyy=m.y+m.d/2,z=m.z||0;bx(cxx-.45,cyy-.35,z,.9,.7,.15,'#4a5361');cyl(cxx,cyy,z+.15,.34,.62,m.c||'#2a7de1');
+ for(let i=0;i<4;i++)disc(cxx,cyy,z+.25+i*.13,.37,'rgba(0,0,0,.22)');const a=t*10*m.r;const p=P(cxx,cyy,z+.95);cx.strokeStyle='#cbd5e3';cx.lineWidth=3;for(let k=0;k<3;k++){const b=a+k*2.094;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]+Math.cos(b)*14,p[1]+Math.sin(b)*8);cx.stroke();}cyl(cxx,cyy,z+.77,.1,.2,'#8d99aa');};
+M.press=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,h=m.h;bx(x,y,z,m.w,m.d,.3,'#47505e');[[x+.1,y+.1],[x+m.w-.3,y+.1],[x+.1,y+m.d-.3],[x+m.w-.3,y+m.d-.3]].forEach(q=>bx(q[0],q[1],z+.3,.2,.2,h-.6,'#8794a8'));
+ const s=.5+.5*Math.sin(t*3.2*m.r),hz=z+.45+(h-1.4)*s;bx(x+m.w*.3,y+m.d*.3,hz,m.w*.4,m.d*.4,.5,m.c||'#d9902c');bx(x+m.w*.4,y+m.d*.4,hz+.5,m.w*.2,m.d*.2,h-.3-(hz+.5-z),'#aab4c3');
+ bx(x,y,z+h-.4,m.w,m.d,.4,'#2d6fd1');bx(x+m.w*.25,y+m.d*.25,z+.3,m.w*.5,m.d*.5,.12,'#c8cfda');};
+M.cnc=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,h=m.h;bx(x,y,z,m.w,m.d,h*.78,m.c||'#e6e9ee');bx(x,y,z+h*.78,m.w,m.d,.2,'#4a5361');
+ const glow=m.r>.3?(.55+.25*Math.sin(t*9)):0;lf(x,y+m.d,z,m.w*.12,m.w*.7,h*.22,h*.62,glow?`rgba(255,${190+glow*40|0},90,${.5+glow*.4})`:'#24303f');
+ lf(x,y+m.d,z,m.w*.74,m.w*.9,h*.22,h*.62,'#2c3a4d');dot(x+m.w*.82,y+m.d,z+h*.5,2.2,m.r>.3?'#35d07f':'#788496',m.r>.3);
+ const tl=m.al?'#ff4d4d':m.r>.3?'#35d07f':'#f0b24a';cyl(x+m.w*.9,y+m.d*.15,z+h*.98,.06,.5,'#9aa5b5');dot(x+m.w*.9,y+m.d*.15,z+h*.98+.55,4,tl,true);};
+M.boiler=(m,t)=>{const cxx=m.x+m.w/2,cyy=m.y+m.d/2,z=m.z||0,r=Math.min(m.w,m.d)/2;bx(cxx-r*.9,cyy-r*.9,z,r*1.8,r*1.8,.3,'#555f6e');cyl(cxx,cyy,z+.3,r*.8,m.h-.3,m.c||'#d8621f');disc(cxx,cyy,z+m.h*.5,r*.82,'rgba(0,0,0,.2)');
+ cyl(cxx+r*.35,cyy-r*.3,z+m.h,.18,.9,'#6b7482');const g=m.r>.3?.5+.3*Math.sin(t*7):0;if(g)lf(cxx-r*.35,cyy+r*.78,z,0,r*.7,.35,.8,`rgba(255,180,60,${.6+g*.5})`);
+ if(m.r>.2)for(let i=0;i<5;i++){const u=(t*.32+i/5)%1;const p=P(cxx+r*.35+u*.6,cyy-r*.3-u*.2,z+m.h+.9+u*1.8);cx.globalAlpha=.5*(1-u)*m.r;cx.fillStyle='#d5dbe4';cx.beginPath();cx.arc(p[0],p[1],(.14+.32*u)*U,0,7);cx.fill();cx.globalAlpha=1;}};
+M.fan=(m,t)=>{const cxx=m.x+m.w/2,cyy=m.y+m.d/2,z=m.z||0;cyl(cxx,cyy,z,.12,m.h,'#8d98a8');cyl(cxx,cyy,z,.35,.12,'#59626f');const p=P(cxx,cyy,z+m.h+.1),a=t*8*m.r;cx.fillStyle='#4a90e2';for(let k=0;k<4;k++){const b=a+k*Math.PI/2;cx.save();cx.translate(p[0]+Math.cos(b)*U*.45,p[1]+Math.sin(b)*U*.45);cx.rotate(b);cx.beginPath();cx.ellipse(0,0,U*.5,U*.15,0,0,7);cx.globalAlpha=.9;cx.fill();cx.restore();}cx.globalAlpha=1;dot(cxx,cyy,z+m.h+.1,5,'#d9e3f1');};
+M.freezer=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,h=m.h;bx(x,y,z,m.w,m.d,h,m.c||'#dff1fb');bx(x,y,z,m.w,m.d,.12,'#7d8da0');
+ const o=m.o||0;lf(x,y+m.d,z,m.w*.08,m.w*.92,h*.1,h*.9,o>.3?'#f4fbff':'#b6dcf0');if(o>.3){lf(x,y+m.d,z,m.w*.08,m.w*.92,h*.1,h*.9,'rgba(255,255,255,.85)');}
+ lf(x,y+m.d,z,m.w*.84,m.w*.88,h*.3,h*.7,'#6c7b8e');dot(x+m.w*.5,y+m.d,z+h*.93,2.6,m.al?'#ff4d4d':'#4be0ff',true);
+ if(m.r>.3){cx.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<4;i++){const u=(t*.4+i*.27)%1,p=P(x+m.w*(.2+.18*i),y+m.d,z+h*(.2+.6*u));cx.beginPath();cx.arc(p[0],p[1],1.6,0,7);cx.fill();}}};
+M.loom=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,h=m.h;bx(x,y,z,m.w,m.d,.35,'#505a68');[[x+.08,y+.08],[x+m.w-.2,y+.08],[x+.08,y+m.d-.2],[x+m.w-.2,y+m.d-.2]].forEach(q=>bx(q[0],q[1],z+.35,.12,.12,h-.5,'#9aa6b8'));bx(x,y,z+h-.2,m.w,m.d,.2,m.c||'#2a7de1');
+ const s=.5+.5*Math.sin(t*4.2*m.r),by=y+.2+(m.d-.5)*s;const cols=['#e5484d','#f0b24a','#4fb3f0','#35d07f'];for(let i=0;i<8;i++){const lx=x+.15+i*(m.w-.3)/7;line3([lx,y+.15,z+h-.2],[lx,by,z+.9],cols[i%4],1.6);}
+ bx(x+.1,by,z+.8,m.w-.2,.14,.22,'#e8edf5');bx(x+m.w*.2,y+m.d*.25,z+.35,m.w*.6,m.d*.5,.25,'#e9d9b8');};
+M.injection=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,h=m.h;bx(x,y,z,m.w,m.d,h*.5,m.c||'#2f6fd1');bx(x+m.w*.05,y+m.d*.1,z+h*.5,m.w*.62,m.d*.8,.14,'#c6ced9');bx(x+m.w*.12,y+m.d*.3,z+h*.5+.14,m.w*.5,m.d*.4,.3,'#d65b2a');
+ for(let i=0;i<3;i++)bx(x+m.w*(.14+.15*i),y+m.d*.28,z+h*.5+.4,.12,m.d*.44,.06,m.r>.3?'#ffb347':'#8a8f98');cyl(x+m.w*.3,y+m.d*.5,z+h*.5+.44,.28,.5,'#e8edf5');
+ const s=.5+.5*Math.sin(t*2.6*m.r);bx(x+m.w*(.72+.08*s),y+m.d*.1,z+h*.5+.05,m.w*.2,m.d*.8,.8,'#8794a8');bx(x+m.w*.88,y+m.d*.15,z+h*.5+.05,.3,m.d*.7,.9,'#6a7686');};
+M.robot=(m,t)=>{const cxx=m.x+m.w/2,cyy=m.y+m.d/2,z=m.z||0;bx(cxx-.4,cyy-.4,z,.8,.8,.25,'#4a5361');cyl(cxx,cyy,z+.25,.28,.4,'#e6e9ee');
+ const k=m.r,az=Math.sin(t*1.1*k)*1.1+.8,e1=1.0+.35*Math.sin(t*1.7*k),e2=-.25+.5*Math.sin(t*1.7*k+1);
+ const j0=[cxx,cyy,z+.7],j1=[j0[0]+Math.cos(az)*Math.cos(e1)*1.3,j0[1]+Math.sin(az)*Math.cos(e1)*1.3,j0[2]+Math.sin(e1)*1.3],j2=[j1[0]+Math.cos(az)*Math.cos(e2)*1.1,j1[1]+Math.sin(az)*Math.cos(e2)*1.1,j1[2]+Math.sin(e2)*1.1];
+ line3(j0,j1,'#d8621f',9);line3(j1,j2,'#e8793a',7);dot(j0[0],j0[1],j0[2],6,'#444d5a');dot(j1[0],j1[1],j1[2],5,'#444d5a');bx(j2[0]-.12,j2[1]-.12,j2[2]-.18,.24,.24,.2,'#2c3642');dot(j2[0],j2[1],j2[2]-.2,2.6,m.r>.3?'#35d07f':'#8a95a5',m.r>.3);};
+M.ac=(m,t)=>{const x=m.x,y=m.y,z=m.z||0;if(m.v==='out'){bx(x,y,z,m.w,m.d,m.h,'#e6e9ee');const p=P(x+m.w/2,y+m.d/2,z+m.h+.01),a=t*9*m.r;cx.beginPath();cx.ellipse(p[0],p[1],m.w*U*.55,m.d*U*.32,0,0,7);cx.fillStyle='#39414d';cx.fill();cx.strokeStyle='#aab4c3';cx.lineWidth=2;for(let k=0;k<3;k++){const b=a+k*2.094;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]+Math.cos(b)*m.w*U*.5,p[1]+Math.sin(b)*m.d*U*.28);cx.stroke();}return;}
+ bx(x,y,z,m.w,m.d,m.h,'#f3f6fa');lf(x,y+m.d,z,m.w*.08,m.w*.92,m.h*.15,m.h*.4,'#cfd7e3');for(let i=0;i<4;i++)lf(x,y+m.d,z,m.w*.1,m.w*.9,m.h*(.48+i*.1),m.h*(.52+i*.1),'#b6c0cf');dot(x+m.w*.86,y+m.d,z+m.h*.82,2,m.r>.3?'#35d07f':'#7d8898',m.r>.3);
+ if(m.r>.3){cx.strokeStyle='rgba(90,180,255,.7)';cx.lineWidth=2.4;cx.setLineDash([5,7]);cx.lineDashOffset=-t*26;for(let i=0;i<4;i++){const a=P(x+m.w*(.2+.2*i),y+m.d+.1,z+.1),b=P(x+m.w*(.2+.2*i)+.2,y+m.d+1.1,z-.9);cx.beginPath();cx.moveTo(a[0],a[1]);cx.quadraticCurveTo(a[0]+4,a[1]+22,b[0]+6,b[1]+20);cx.stroke();}cx.setLineDash([]);}};
+M.lamp=(m,t)=>{const cxx=m.x+m.w/2,cyy=m.y+m.d/2,z=m.z||0;cyl(cxx,cyy,z,.18,.12,'#4a5361');cyl(cxx,cyy,z,.05,m.h,'#8d98a8');const on=m.r>.5;dot(cxx,cyy,z+m.h+.2,9,on?'#ffe07a':'#cdd3dc',on);if(on){cx.globalAlpha=.16+.04*Math.sin(t*3);disc(cxx,cyy,z,1.4,'#ffe07a');cx.globalAlpha=1;}};
+M.door=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,h=m.h,o=m.o||0;bx(x,y,z,m.w,.2,h,'#59626f');lf(x,y+.2,z,.1,m.w-.1,0,h-.1,'#1e2733');
+ const wv=(m.w-.2)*(1-o*.8);lf(x,y+.2,z,.1,.1+wv,0,h-.1,m.c||'#b98a56');lf(x,y+.2,z,.1+wv-.12,.1+wv-.06,h*.45,h*.55,'#e8e0cf');
+ dot(x+m.w+.05,y+.2,z+h*.62,3,o>.4?'#ff4d4d':'#35d07f',true);};
+M.solar=(m,t)=>{const x=m.x,y=m.y,z=m.z||0;const A=P(x,y+m.d,z+.5),B=P(x+m.w,y+m.d,z+.5),C=P(x+m.w,y,z+m.h),D=P(x,y,z+m.h);bx(x+.1,y+.2,z,.1,.1,.8,'#7a8594');bx(x+m.w-.2,y+.2,z,.1,.1,.8,'#7a8594');
+ poly([A,B,C,D],'#1f4f9a','#c8d6ea',1.5);const cols=Math.round(m.w*2),rows=3;cx.strokeStyle='rgba(200,220,250,.45)';cx.lineWidth=1;for(let i=1;i<cols;i++){const u=i/cols;cx.beginPath();cx.moveTo(A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u);cx.lineTo(D[0]+(C[0]-D[0])*u,D[1]+(C[1]-D[1])*u);cx.stroke();}for(let j=1;j<rows;j++){const v=j/rows;cx.beginPath();cx.moveTo(A[0]+(D[0]-A[0])*v,A[1]+(D[1]-A[1])*v);cx.lineTo(B[0]+(C[0]-B[0])*v,B[1]+(C[1]-B[1])*v);cx.stroke();}
+ const s=(t*.35)%1.6-.3;cx.save();cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.lineTo(C[0],C[1]);cx.lineTo(D[0],D[1]);cx.closePath();cx.clip();const gx=A[0]+(B[0]-A[0])*s,gy=A[1]+(B[1]-A[1])*s;const g=cx.createLinearGradient(gx-30,gy,gx+30,gy-20);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=g;cx.fillRect(A[0]-10,C[1]-10,(B[0]-A[0])+20,(A[1]-C[1])+20);cx.restore();};
+M.battery=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,lv=m.lv==null?.7:m.lv;bx(x,y,z,m.w,m.d,m.h,'#3a4351');lf(x,y+m.d,z,m.w*.1,m.w*.9,m.h*.12,m.h*.88,'#1b232e');for(let i=0;i<5;i++){const on=i/5<lv;lf(x,y+m.d,z,m.w*.16,m.w*.84,m.h*(.18+i*.13),m.h*(.27+i*.13),on?(lv<.3?'#ff5d5d':'#35d07f'):'#2b3544');}dot(x+m.w*.5,y+m.d,z+m.h*.95,2,m.r>.3?'#4be0ff':'#7d8898',true);};
+M.meter=(m,t)=>{const x=m.x,y=m.y,z=m.z||0;cyl(x+m.w/2,y+m.d/2,z,.07,.4,'#7d8898');bx(x,y,z+.4,m.w,m.d,m.h,m.c||'#f1f4f8');const ox=x+m.w*.5,p=P(ox,y+m.d,z+.4+m.h*.55);cx.beginPath();cx.arc(p[0],p[1],U*.3,0,7);cx.fillStyle='#fff';cx.fill();cx.strokeStyle='#59626f';cx.lineWidth=2;cx.stroke();const a=-2.4+Math.min(1,(m.lv||.5))*2.2+Math.sin(t*3)*.05;cx.strokeStyle='#e5484d';cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]+Math.cos(a)*U*.26,p[1]+Math.sin(a)*U*.26);cx.stroke();
+ lf(x,y+m.d,z+.4,m.w*.2,m.w*.8,m.h*.12,m.h*.3,'#243242');dot(x+m.w*.85,y+m.d,z+.4+m.h*.88,2,'#35d07f',true);};
+M.bed=(m,t)=>{const x=m.x,y=m.y,z=m.z||0;bx(x,y,z,m.w,m.d,.38,'#7a5638');poly([P(x+.1,y+.1,z+.38),P(x+m.w-.1,y+.1,z+.38),P(x+m.w-.1,y+m.d-.1,z+.38),P(x+.1,y+m.d-.1,z+.38)],'#4b3422');const rnd=seed(Math.round(x*7+y)),nx=Math.round(m.w*1.6),ny=Math.max(2,Math.round(m.d*1.4));
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const px=x+.25+i*(m.w-.5)/(nx-1||1),py=y+.25+j*(m.d-.5)/(ny-1||1),sw=Math.sin(t*1.4+i+j)*.04,hh=.45+.25*rnd();const a=P(px,py,z+.38),b=P(px+sw,py,z+.38+hh);cx.strokeStyle='#2f9e44';cx.lineWidth=3;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();cx.fillStyle=(i+j)%3?'#52c460':'#8fe08a';cx.beginPath();cx.ellipse(b[0],b[1]-2,U*.14,U*.08,0,0,7);cx.fill();}
+ if(m.r>.3){cx.fillStyle='rgba(120,200,255,.8)';for(let i=0;i<14;i++){const u=(t*.9+i*.37)%1,px=x+((i*.61)%1)*m.w,p=P(px,y+m.d*.5,z+1.8-u*1.5);cx.beginPath();cx.arc(p[0],p[1],1.8,0,7);cx.fill();}line3([x+.1,y+m.d*.5,z+1.85],[x+m.w-.1,y+m.d*.5,z+1.85],'#5fa8e8',2.4);}};
+M.pond=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,w=m.w,d=m.d;bx(x-.2,y-.2,z,w+.4,d+.4,.18,'#b79a6a');poly([P(x,y,z+.18),P(x+w,y,z+.18),P(x+w,y+d,z+.18),P(x,y+d,z+.18)],'#2b86c5');
+ const g=cx.createLinearGradient(P(x,y,0)[0],P(x,y,0)[1],P(x+w,y+d,0)[0],P(x+w,y+d,0)[1]);g.addColorStop(0,'rgba(120,210,255,.35)');g.addColorStop(1,'rgba(10,70,130,.25)');poly([P(x,y,z+.18),P(x+w,y,z+.18),P(x+w,y+d,z+.18),P(x,y+d,z+.18)],g);
+ cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=1.6;for(let i=0;i<3;i++){const u=(t*.3+i/3)%1,p=P(x+w*(.3+.4*((i*.37)%1)),y+d*(.3+.4*((i*.53)%1)),z+.2);cx.globalAlpha=1-u;cx.beginPath();cx.ellipse(p[0],p[1],u*U*1.2,u*U*.7,0,0,7);cx.stroke();cx.globalAlpha=1;}
+ for(let i=0;i<3;i++){const u=t*.25+i*2.1,fx=x+w*(.5+.38*Math.sin(u+i)),fy=y+d*(.5+.34*Math.cos(u*1.3+i)),p=P(fx,fy,z+.16);cx.fillStyle=['#ffb347','#ff8a5c','#ffd27a'][i];cx.globalAlpha=.85;cx.beginPath();cx.ellipse(p[0],p[1],U*.22,U*.1,Math.cos(u)*.5,0,7);cx.fill();cx.globalAlpha=1;}
+ if(m.aer){const ax=x+w*.5,ay=y+d*.5,a=t*8*m.r2;bx(ax-.15,ay-.15,z+.18,.3,.3,.35,'#e6e9ee');for(let k=0;k<4;k++){const b=a+k*Math.PI/2,p=P(ax+Math.cos(b)*.5,ay+Math.sin(b)*.5,z+.55);cx.fillStyle='#4a5361';cx.fillRect(p[0]-3,p[1]-3,6,6);}}};
+M.fridge=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,h=m.h,o=m.o||0;bx(x,y,z,m.w,m.d,h,'#eef3f8');lf(x,y+m.d,z,m.w*.08,m.w*.92,h*.06,h*.94,o>.3?'#f8fdff':'rgba(120,200,235,.75)');
+ for(let i=0;i<3;i++){const sz=h*(.2+i*.26);lf(x,y+m.d,z,m.w*.1,m.w*.9,sz,sz+.04,'#dbe6f0');const c=['#e5484d','#4fb3f0','#f0b24a'];for(let k=0;k<4;k++)lf(x,y+m.d,z,m.w*(.15+k*.2),m.w*(.25+k*.2),sz+.04,sz+.3,c[(i+k)%3]);}
+ lf(x,y+m.d,z,m.w*.86,m.w*.9,h*.3,h*.7,'#6c7b8e');dot(x+m.w*.5,y+m.d,z+h*.96,2.5,m.al?'#ff4d4d':'#35d07f',true);};
+M.shelf=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,h=m.h,rnd=seed(Math.round(x*13+y*7));bx(x,y,z,m.w,m.d,h,'#5a6575');for(let l=0;l<3;l++){const sz=.12+l*(h-.3)/3;lf(x,y+m.d,z,.05,m.w-.05,sz+.1,sz+.12,'#9aa6b8');const n=Math.round(m.w*2.2);for(let k=0;k<n;k++){const c=['#e5484d','#4fb3f0','#f0b24a','#35d07f','#a78bfa'][Math.floor(rnd()*5)];lf(x,y+m.d,z,.12+k*(m.w-.2)/n,.12+k*(m.w-.2)/n+(m.w-.2)/n*.7,sz+.12,sz+.12+.28+rnd()*.12,c);}}};
+M.house=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,w=m.w,d=m.d,h=m.h,rise=m.flat?0:1.4;bx(x,y,z,w,d,h,m.c||'#f4e9d6');
+ const n=Math.max(2,Math.round(w/1.4));for(let i=0;i<n;i++){const u=.4+i*(w-.9)/n;lf(x,y+d,z,u,u+.55,h*.5,h*.82,'#7fb7e0');if(m.floors>1)lf(x,y+d,z,u,u+.55,h*.12,h*.4,'#7fb7e0');}
+ lf(x,y+d,z,w*.12,w*.12+.6,0,.95,'#8a5a36');rf(x+w,y,z,d*.2,d*.2+.6,h*.5,h*.82,'#6fa3cc');rf(x+w,y,z,d*.6,d*.6+.6,h*.5,h*.82,'#6fa3cc');
+ if(m.flat){bx(x-.1,y-.1,z+h,w+.2,d+.2,.18,'#9aa6b8');return;}
+ poly([P(x-.25,y+d/2,z+h+rise),P(x+w+.25,y+d/2,z+h+rise),P(x+w+.25,y-.25,z+h),P(x-.25,y-.25,z+h)],'#8a4b3a',EDGE,.8);
+ poly([P(x+w,y,z+h),P(x+w,y+d,z+h),P(x+w,y+d/2,z+h+rise)],shade(m.c||'#f4e9d6',.6),EDGE,.8);
+ const A=P(x-.25,y+d+.25,z+h),B=P(x+w+.25,y+d+.25,z+h),C=P(x+w+.25,y+d/2,z+h+rise),D=P(x-.25,y+d/2,z+h+rise);poly([A,B,C,D],'#b25b45',EDGE,.8);
+ if(m.solar){const lerp=(p,q,u)=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u];const cols=4,rows=2;for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const u0=.1+i*.2,u1=u0+.18,v0=.14+j*.4,v1=v0+.36;const a=lerp(lerp(A,B,u0),lerp(D,C,u0),v0),b=lerp(lerp(A,B,u1),lerp(D,C,u1),v0),c=lerp(lerp(A,B,u1),lerp(D,C,u1),v1),dd=lerp(lerp(A,B,u0),lerp(D,C,u0),v1);poly([a,b,c,dd],'#1d4c94','#cfe0f5',1.2);}
+  const s=(t*.4)%1.4-.2;const g=lerp(A,B,s);cx.fillStyle='rgba(255,255,255,.35)';cx.beginPath();cx.arc(g[0],g[1]-14,18,0,7);cx.fill();}};
+M.tree=(m,t)=>{const cxx=m.x,cyy=m.y,sw=Math.sin(t*1+cxx)*.03;cyl(cxx,cyy,0,.1,.7,'#7a5638');[0,.5,.95].forEach((o,i)=>{const p=P(cxx+sw*i,cyy,.55+o),r=(1-i*.22)*U*.7;cx.beginPath();cx.moveTo(p[0],p[1]-r*1.1);cx.lineTo(p[0]+r,p[1]+r*.25);cx.lineTo(p[0]-r,p[1]+r*.25);cx.closePath();cx.fillStyle=['#2f8f4e','#37a35a','#43b866'][i];cx.fill();cx.strokeStyle=EDGE;cx.stroke();});};
+M.crate=(m,t)=>{bx(m.x,m.y,m.z||0,m.w||.8,m.d||.8,m.h||.7,m.c||'#c89b62');};
+M.sofa=(m,t)=>{bx(m.x,m.y,0,m.w,m.d,.45,m.c||'#7a8fd1');bx(m.x,m.y,.45,m.w,.28,.5,m.c||'#6a7fc4');bx(m.x,m.y,.45,.25,m.d,.3,'#6a7fc4');bx(m.x+m.w-.25,m.y,.45,.25,m.d,.3,'#6a7fc4');};
+M.tv=(m,t)=>{bx(m.x,m.y,0,m.w,.3,.5,'#7a5638');bx(m.x+.1,m.y+.05,.5,m.w-.2,.12,.8,'#1c2430');lf(m.x+.1,m.y+.17,.5,.05,m.w-.25,.06,.74,`hsl(${(t*30)%360},70%,45%)`);};
+M.plant=(m,t)=>{cyl(m.x,m.y,0,.2,.35,'#c8734a');for(let i=0;i<5;i++){const a=i*1.3+Math.sin(t+i)*.1,p=P(m.x+Math.cos(a)*.15,m.y+Math.sin(a)*.15,.9+i*.07);cx.fillStyle=i%2?'#3fae5a':'#2f9e44';cx.beginPath();cx.ellipse(p[0],p[1],U*.28,U*.11,a,0,7);cx.fill();}};
+M.pipe=(m,t)=>{line3([m.x,m.y,m.z||.3],[m.x+m.w,m.y+m.d,m.z||.3],'#7f8ea1',5);};
+
+/* ============ signals, wiring, scenes ============ */
+const SIG={temp:[['อุณหภูมิ','Temperature'],'°C',1],cur:[['กระแสมอเตอร์','Motor current'],'A',1],vib:[['สั่นสะเทือน','Vibration'],'mm/s',1],lvl:[['ระดับน้ำ','Water level'],'%',0],pres:[['แรงดัน','Pressure'],'bar',1],hum:[['ความชื้น','Humidity'],'%',0],cnt:[['ผลผลิต','Output'],'/min',0],door:[['ประตู','Door'],'',0],soil:[['ความชื้นดิน','Soil moisture'],'%',0],do:[['ออกซิเจนละลาย','Dissolved O₂'],'mg/L',1],pow:[['กำลังไฟ','Power'],'kW',1],flow:[['อัตราไหล','Flow'],'L/min',0],bat:[['แบตเตอรี่','Battery'],'%',0],volt:[['แรงดันแบต','Battery'],'V',1],run:[['รอบการทำงาน','Cycles'],'/min',0]};
+const TERM={
+ temp:{part:['เซนเซอร์ PT100/NTC + ตัวแปลง 4-20 mA หรือโมดูล DS18B20','PT100/NTC probe + 4-20 mA converter or DS18B20 module'],term:'J3-3',how:['สัญญาณอนาล็อก 0–3 V (ผ่านตัวต้านทานชันท์ 150 Ω)','analog 0–3 V (through a 150 Ω shunt)']},
+ cur:{part:['คลิปวัดกระแส CT (เช่น SCT-013) + วงจรแปลงเป็น 0–3 V','CT current clamp (e.g. SCT-013) + conditioning to 0–3 V'],term:'J3-3',how:['คล้องสายเฟสเดียว ไม่ต้องตัดสาย — ปลอดภัยที่สุด','clamp one phase wire, no cutting — the safest way']},
+ vib:{part:['โมดูลวัดความสั่น ADXL / เซนเซอร์เพียโซ','ADXL vibration module / piezo sensor'],term:'J3-3 / I²C',how:['ยึดด้วยแม่เหล็กหรือสกรูที่ฐานมอเตอร์','magnet or screw on the motor base']},
+ lvl:{part:['ทรานสมิตเตอร์ระดับ 4-20 mA หรือสวิตช์ลูกลอย','4-20 mA level transmitter or float switch'],term:'J3-3 / J3-1',how:['4-20 mA ผ่านตัวต้านทาน 150 Ω · ลูกลอยต่อเป็นหน้าสัมผัสแห้ง','4-20 mA through 150 Ω · float switch as a dry contact']},
+ pres:{part:['ทรานสดิวเซอร์แรงดัน 0.5–4.5 V หรือ 4-20 mA','pressure transducer 0.5–4.5 V or 4-20 mA'],term:'J3-3',how:['ผ่านวงจรแบ่งแรงดันให้ไม่เกิน 3 V','through a divider so it never exceeds 3 V']},
+ hum:{part:['SHT40 บนบอร์ด หรือโพรบ SHT ภายนอกต่อ I²C','on-board SHT40 or an external SHT probe on I²C'],term:'I²C',how:['ใช้เซนเซอร์บนบอร์ดได้เลย ไม่ต้องเดินสาย','use the on-board sensor, no wiring']},
+ cnt:{part:['พร็อกซิมิตี้เซนเซอร์ (NPN) หรือโฟโต้เซนเซอร์','proximity (NPN) or photo sensor'],term:'J3-1',how:['ผ่านออปโต/ทรานซิสเตอร์เป็นหน้าสัมผัสแห้ง บอร์ดนับพัลส์','through an opto/transistor as a dry contact; the board counts pulses']},
+ door:{part:['รีดสวิตช์แม่เหล็กติดประตู','magnetic reed switch on the door'],term:'J3-1',how:['หน้าสัมผัสแห้ง ปลุกบอร์ดทันทีเมื่อเปิด','dry contact, wakes the board instantly']},
+ soil:{part:['เซนเซอร์ความชื้นดินแบบ capacitive','capacitive soil-moisture sensor'],term:'J3-3',how:['ไฟเซนเซอร์จากขั้ว J3-2 (เปิดเฉพาะตอนวัด)','powered from J3-2 (on only while measuring)']},
+ do:{part:['หัววัดออกซิเจนละลายน้ำ (DO probe) + ตัวแปลง 4-20 mA','DO probe + 4-20 mA transmitter'],term:'J3-3',how:['จุ่มในบ่อ ต่อผ่านตัวแปลงสัญญาณ','submerged in the pond via the transmitter']},
+ pow:{part:['มิเตอร์ไฟฟ้า (Modbus/พัลส์) หรือ CT + แรงดัน','energy meter (Modbus/pulse) or CT + voltage'],term:'J3-1 / UART',how:['อ่านพัลส์ kWh จากมิเตอร์ ไม่ต้องแตะสายไฟ','read the kWh pulse output; no mains wiring']},
+ flow:{part:['โฟลว์มิเตอร์แบบพัลส์ (Hall effect)','pulse flow meter (Hall effect)'],term:'J3-1',how:['นับพัลส์ต่อวินาทีแปลงเป็น L/min','count pulses per second → L/min']},
+ bat:{part:['วัดแรงดันแบตเตอรี่ผ่านวงจรแบ่งแรงดัน','battery voltage through a divider'],term:'J3-3',how:['ผ่านตัวต้านทานแบ่ง 1:10 หรืออ่านจาก BMS','1:10 divider or read it from the BMS']},
+ volt:{part:['วัดแรงดันแบตเตอรี่ผ่านวงจรแบ่งแรงดัน','battery voltage through a divider'],term:'J3-3',how:['ผ่านตัวต้านทานแบ่ง 1:20 หรืออ่านจาก BMS','1:20 divider or read it from the BMS']},
+ run:{part:['พร็อกซิมิตี้นับรอบ หรือหน้าสัมผัสช่วยของคอนแทคเตอร์','proximity counter or a contactor auxiliary contact'],term:'J3-1',how:['หน้าสัมผัสแห้ง นับรอบการทำงาน','dry contact counting cycles']}};
+/* helper: station = [x,y,w,d,h]; sig spec = [key, base, amp, warn, idle, kind] */
+const SCENES=[
+{id:'f1',cat:'f',ic:'💧',n:['โรงงานน้ำดื่มบรรจุขวด','Bottled-water plant'],s:['ถังน้ำ ปั๊ม สายพาน เครื่องปิดฝา','Tank, pump, conveyor, capper'],W:10,D:8,u:35,ox:330,oy:175,floor:['#e9eef5','#dfe6ef'],walls:'#cfd9e6',
+ items:[
+ {k:'tank',x:1,y:1,w:1.6,d:1.6,h:2.8,n:['ถังน้ำ RO','RO water tank'],s:[['lvl',70,16,28,40,'lo']]},
+ {k:'pump',x:3.4,y:1.3,w:1.2,d:1,h:.8,n:['ปั๊มส่งน้ำ','Transfer pump'],s:[['cur',6.5,.9,9,.3]],out:['ปั๊มน้ำ','Pump'],nd:[1.4,.1]},
+ {k:'conveyor',x:2,y:4.4,w:6.4,d:1,h:.62,item:'bottle',n:['สายพานขวด','Bottle conveyor'],s:[['cnt',120,14,45,0,'lo']],out:['สายพาน','Conveyor'],nd:[.2,1.3]},
+ {k:'press',x:7,y:1.3,w:1.4,d:1.4,h:2.3,c:'#3b8be0',n:['เครื่องปิดฝา','Capping machine'],s:[['vib',2.4,.6,4.6,.2]],nd:[1.7,.2]},
+ {k:'crate',x:8.4,y:6.2,w:.9,d:.9,h:.8},{k:'crate',x:9,y:6.9,w:.8,d:.8,h:.7,c:'#4fb3f0'}]},
+{id:'f2',cat:'f',ic:'⚙️',n:['โรงงานชิ้นส่วนโลหะ','Metal-parts factory'],s:['เครื่องปั๊ม CNC คอมเพรสเซอร์ หุ่นยนต์','Press, CNC, compressor, robot'],W:10,D:8,u:35,ox:330,oy:175,floor:['#e8e8ec','#dcdce2'],walls:'#d2d6df',
+ items:[
+ {k:'press',x:1,y:1,w:1.7,d:1.5,h:2.8,n:['เครื่องปั๊มขึ้นรูป','Stamping press'],s:[['vib',3.1,.8,5.5,.2],['cur',22,3,32,1]],nd:[2,.2]},
+ {k:'cnc',x:4,y:1,w:2.2,d:1.8,h:2.2,n:['เครื่อง CNC','CNC machine'],s:[['temp',48,5,70,30]],out:['สปินเดิล','Spindle'],nd:[2.5,.4]},
+ {k:'tank',x:8,y:1.2,w:1.3,d:1.3,h:1.9,c:'#d65b2a',n:['คอมเพรสเซอร์ลม','Air compressor'],s:[['pres',7.2,.5,8.6,0]],nd:[1.5,.1]},
+ {k:'robot',x:6,y:4.8,w:1.4,d:1.4,h:2,n:['หุ่นยนต์หยิบชิ้นงาน','Pick-and-place robot'],s:[['run',24,3,0,0,'none']],out:['หุ่นยนต์','Robot'],nd:[1.7,.2]},
+ {k:'conveyor',x:1,y:5.2,w:4.2,d:.9,h:.6,item:'box',n:['สายพานชิ้นงาน','Part conveyor'],s:[['cnt',38,4,10,0,'none']],nd:[-.6,.3]},
+ {k:'crate',x:8.3,y:5.8,w:.9,d:.9,h:.8,c:'#9aa6b8'}]},
+{id:'f3',cat:'f',ic:'🧊',n:['โรงงานอาหารแช่แข็ง','Frozen-food plant'],s:['ตู้แช่แข็ง ห้องเย็น สายพานแพ็ก','Freezers, chiller, packing line'],W:10,D:8,u:35,ox:330,oy:175,floor:['#e8f3f8','#dcebf2'],walls:'#cfe3ee',
+ items:[
+ {k:'freezer',x:1,y:1,w:2,d:1.8,h:2.3,n:['ตู้แช่แข็ง A','Freezer A'],s:[['temp',-18,1.4,-12,-5],['door',0,0,0,0,'bool']],nd:[2.2,.2]},
+ {k:'freezer',x:3.8,y:1,w:2,d:1.8,h:2.3,n:['ตู้แช่แข็ง B','Freezer B'],s:[['temp',-20,1.2,-12,-5]],nd:[2.2,.2]},
+ {k:'ac',v:'out',x:7.4,y:1.2,w:1.7,d:1.4,h:1.3,n:['ชิลเลอร์','Chiller'],s:[['cur',12,1.2,17,.5]],out:['ชิลเลอร์','Chiller'],nd:[1.9,.2]},
+ {k:'conveyor',x:2,y:5,w:5.5,d:1,h:.62,item:'bag',n:['สายพานแพ็ก','Packing conveyor'],s:[['cnt',64,8,20,0,'lo']],out:['สายพาน','Conveyor'],nd:[.2,1.3]}]},
+{id:'f4',cat:'f',ic:'🧵',n:['โรงงานทอผ้า','Textile mill'],s:['เครื่องทอ หม้อต้มไอน้ำ ความชื้นห้อง','Looms, boiler, room humidity'],W:10,D:8,u:35,ox:330,oy:175,floor:['#f1ece2','#e8e1d3'],walls:'#e0d6c3',
+ items:[
+ {k:'loom',x:1,y:1,w:2,d:1.8,h:2.2,c:'#e0794a',n:['เครื่องทอ 1','Loom 1'],s:[['vib',1.8,.4,3.6,.1]],nd:[2.2,.1]},
+ {k:'loom',x:3.6,y:1,w:2,d:1.8,h:2.2,c:'#2a7de1',n:['เครื่องทอ 2','Loom 2'],s:[['vib',1.9,.4,3.6,.1]],nd:[2.2,.1]},
+ {k:'loom',x:6.2,y:1,w:2,d:1.8,h:2.2,c:'#35a86a',n:['เครื่องทอ 3','Loom 3'],s:[['vib',1.7,.4,3.6,.1]],nd:[2.2,.1]},
+ {k:'boiler',x:7.4,y:4.6,w:1.8,d:1.8,h:2.5,n:['หม้อต้มไอน้ำ','Steam boiler'],s:[['temp',165,6,186,30],['pres',8,.5,10,0]],out:['เตา','Burner'],nd:[2,.3]},
+ {k:'ac',x:1.2,y:5.2,w:1.8,d:.7,h:.9,n:['เครื่องเพิ่มความชื้น','Humidifier'],s:[['hum',62,4,42,40,'lo']],out:['ความชื้น','Humidify'],nd:[2.1,.1]}]},
+{id:'f5',cat:'f',ic:'🧴',n:['โรงงานฉีดพลาสติก','Plastic-injection plant'],s:['เครื่องฉีด ชิลเลอร์ หุ่นยนต์หยิบ','Injection machines, chiller, take-out robot'],W:10,D:8,u:35,ox:330,oy:175,floor:['#e6ecf4','#dbe3ee'],walls:'#cdd7e6',
+ items:[
+ {k:'injection',x:1,y:1,w:4.2,d:1.5,h:2.2,n:['เครื่องฉีด 1','Injection machine 1'],s:[['temp',220,6,245,30],['run',14,2,0,0,'none']],out:['เครื่องฉีด','Machine'],nd:[.2,1.8]},
+ {k:'injection',x:1,y:4,w:4.2,d:1.5,h:2.2,c:'#e0794a',n:['เครื่องฉีด 2','Injection machine 2'],s:[['temp',215,6,245,30]],nd:[.2,1.8]},
+ {k:'ac',v:'out',x:7.2,y:1.2,w:1.7,d:1.4,h:1.2,n:['ชิลเลอร์น้ำ','Water chiller'],s:[['temp',12,1.2,17,22],['flow',48,4,30,0,'lo']],out:['ชิลเลอร์','Chiller'],nd:[1.9,.2]},
+ {k:'robot',x:6.3,y:4.6,w:1.4,d:1.4,h:2,n:['หุ่นยนต์หยิบชิ้นงาน','Take-out robot'],s:[['run',18,2,0,0,'none']],nd:[1.7,.2]},
+ {k:'crate',x:8.5,y:5.4,w:.9,d:.9,h:.8,c:'#4fb3f0'}]},
+{id:'h1',cat:'h',ic:'🏠',n:['บ้านอัจฉริยะ (ภายใน)','Smart home (interior)'],s:['แอร์ ไฟ ประตู พัดลม ปั๊มน้ำ','AC, lights, door, fan, water pump'],W:9,D:7,u:40,ox:310,oy:175,floor:['#e9d3b0','#e0c79f'],walls:'#f1ebe0',
+ items:[
+ {k:'ac',x:2,y:.08,w:1.8,d:.45,h:.7,z:1.6,n:['แอร์ห้องนั่งเล่น','Living-room AC'],s:[['temp',26,1.2,31,32],['cur',5,.6,8,.1]],out:['แอร์','AC'],nd:[2,.1]},
+ {k:'lamp',x:5,y:2.6,w:.5,d:.5,h:1.7,n:['ไฟโคมสูง','Floor lamp'],s:[['pow',.06,.01,0,0,'none']],out:['ไฟ','Light'],nd:[.5,.3]},
+ {k:'door',x:6.2,y:.05,w:1.5,d:.2,h:2.3,n:['ประตูบ้าน','Front door'],s:[['door',0,0,0,0,'bool']],nd:[1.7,.2]},
+ {k:'fan',x:1.5,y:4.2,w:.8,d:.8,h:1.1,n:['พัดลมตั้งพื้น','Standing fan'],s:[['cur',.4,.05,1,0]],out:['พัดลม','Fan'],nd:[.7,.2]},
+ {k:'tank',x:7.2,y:4.4,w:1.2,d:1.2,h:1.9,n:['ถังน้ำสำรอง','Water tank'],s:[['lvl',72,14,25,40,'lo']],nd:[1.4,.1]},
+ {k:'pump',x:7.2,y:2.6,w:1,d:.8,h:.7,n:['ปั๊มน้ำบ้าน','House pump'],s:[['cur',2.2,.3,4,.1]],out:['ปั๊มน้ำ','Pump'],nd:[1.2,.1]}],
+ decor:[{k:'sofa',x:3,y:4.4,w:2.4,d:.9},{k:'tv',x:3.4,y:1.2,w:1.6,d:.4},{k:'plant',x:.9,y:1.2}]},
+{id:'h2',cat:'h',ic:'☀️',n:['บ้านโซลาร์เซลล์','Solar-powered home'],s:['แผงโซลาร์ แบตเตอรี่ ที่ชาร์จรถ EV','PV panels, battery, EV charger'],W:10,D:8,u:35,ox:330,oy:195,ground:['#9fd68d','#94cd82'],
+ items:[
+ {k:'house',x:1.5,y:1.2,w:5,d:3.2,h:2.2,solar:true,n:['บ้าน','House']},
+ {k:'meter',x:7.4,y:1.4,w:.9,d:.5,h:1.1,n:['มิเตอร์โซลาร์','PV meter'],s:[['pow',4.2,1.4,0,0,'none']],nd:[1.1,.1]},
+ {k:'battery',x:7.4,y:3.2,w:1.4,d:.8,h:1.6,n:['แบตเตอรี่เก็บไฟ','Battery storage'],s:[['bat',72,12,25,50,'lo']],nd:[1.6,.1]},
+ {k:'meter',x:7.2,y:5.6,w:.8,d:.5,h:1.4,c:'#35d07f',n:['ที่ชาร์จรถ EV','EV charger'],s:[['pow',3.2,.9,7.4,0]],out:['ชาร์จรถ','Charging'],nd:[1,.1]},
+ {k:'ac',v:'out',x:3.2,y:5.4,w:1.4,d:1.1,h:1,n:['แอร์ (คอยล์ร้อน)','AC outdoor unit'],s:[['cur',5.5,.7,9,.2]],out:['แอร์','AC'],nd:[1.6,.1]}],
+ decor:[{k:'tree',x:.6,y:6.4},{k:'tree',x:9.2,y:7},{k:'tree',x:.8,y:.6}]},
+{id:'h3',cat:'h',ic:'🏘️',n:['ทาวน์เฮาส์ น้ำ-ไฟ-ประตู','Townhouse: water, power, gate'],s:['ถังน้ำดาดฟ้า ปั๊ม มิเตอร์ ประตูรั้ว','Roof tank, pump, meter, gate'],W:10,D:8,u:35,ox:330,oy:195,ground:['#b9d99a','#aed08f'],
+ items:[
+ {k:'house',x:1.5,y:1.2,w:4.2,d:3,h:3.4,flat:true,floors:2,c:'#f0dfc4',n:['ทาวน์เฮาส์','Townhouse']},
+ {k:'tank',x:2.4,y:1.9,w:1.2,d:1.2,h:1.3,z:3.58,c:'#2f6fb8',n:['ถังน้ำดาดฟ้า','Roof water tank'],s:[['lvl',68,16,25,40,'lo']],nd:[1.4,.1]},
+ {k:'pump',x:6.2,y:2,w:1.1,d:.9,h:.8,n:['ปั๊มน้ำ','Water pump'],s:[['cur',3.1,.4,5.2,.1]],out:['ปั๊มน้ำ','Pump'],nd:[1.3,.1]},
+ {k:'meter',x:6.4,y:3.8,w:.8,d:.5,h:1.2,n:['มิเตอร์ไฟ','Power meter'],s:[['pow',1.1,.5,3.8,.2]],nd:[1,.1]},
+ {k:'door',x:1.4,y:5.4,w:2.6,d:.2,h:1.5,c:'#4b88c9',n:['ประตูรั้ว','Gate'],s:[['door',0,0,0,0,'bool']],nd:[2.8,.1]}],
+ decor:[{k:'tree',x:7.9,y:6.2},{k:'tree',x:.7,y:6.8}]},
+{id:'o1',cat:'o',ic:'🥬',n:['โรงเรือนปลูกผัก','Vegetable greenhouse'],s:['ความชื้นดิน ให้น้ำ พัดลม ถังน้ำ','Soil moisture, irrigation, fan, tank'],W:10,D:8,u:35,ox:330,oy:185,ground:['#a6d98a','#9bd07f'],
+ items:[
+ {k:'bed',x:1,y:1,w:5.2,d:1.4,n:['แปลงผัก A','Bed A'],s:[['soil',55,7,32,70,'lo']],out:['วาล์วน้ำ','Valve'],nd:[5.4,.2]},
+ {k:'bed',x:1,y:3.2,w:5.2,d:1.4,n:['แปลงผัก B','Bed B'],s:[['soil',52,7,32,70,'lo']],out:['วาล์วน้ำ','Valve'],nd:[5.4,.2]},
+ {k:'fan',x:7.6,y:1.4,w:.8,d:.8,h:1.5,n:['พัดลมระบายอากาศ','Ventilation fan'],s:[['temp',30,2.4,37,26],['hum',72,6,40,50,'lo']],out:['พัดลม','Fan'],nd:[.9,.2]},
+ {k:'tank',x:7.6,y:4.6,w:1.4,d:1.4,h:2.2,n:['ถังน้ำรดผัก','Irrigation tank'],s:[['lvl',64,14,22,40,'lo']],nd:[1.6,.1]}],
+ decor:[{k:'tree',x:.5,y:6.5},{k:'tree',x:9.3,y:7}]},
+{id:'o2',cat:'o',ic:'🦐',n:['ฟาร์มกุ้ง-ปลา','Shrimp & fish farm'],s:['ออกซิเจนในบ่อ เครื่องตีน้ำ อุณหภูมิน้ำ','Pond oxygen, aerator, water temperature'],W:10,D:8,u:35,ox:330,oy:185,ground:['#b5d98f','#aad085'],
+ items:[
+ {k:'pond',x:1,y:1,w:5,d:3,aer:true,n:['บ่อที่ 1','Pond 1'],s:[['do',5.8,.7,3.6,6.5,'lo'],['temp',30,1.2,34,28]],nd:[5.3,.2]},
+ {k:'pond',x:1,y:4.8,w:5,d:2.6,n:['บ่อที่ 2','Pond 2'],s:[['do',5.5,.7,3.6,6.5,'lo']],nd:[5.3,.2]},
+ {k:'motor',x:7.2,y:1.8,w:1,d:1,c:'#2a7de1',n:['มอเตอร์ตีน้ำ','Aerator motor'],s:[['cur',3.4,.5,5.4,.1]],out:['ตีน้ำ','Aerator'],nd:[1.2,.1]},
+ {k:'meter',x:7.4,y:4.8,w:.9,d:.5,h:1.1,n:['มิเตอร์ไฟฟาร์ม','Farm meter'],s:[['pow',2.1,.6,5,.1]],nd:[1.1,.1]}],
+ decor:[{k:'tree',x:9.2,y:7.1},{k:'tree',x:.5,y:.5}]},
+{id:'o3',cat:'o',ic:'💉',n:['ตู้เย็นเก็บวัคซีน','Vaccine cold room'],s:['ตู้เย็น 3 ตู้ ประตู ไฟสำรอง','3 fridges, doors, backup power'],W:9,D:7,u:40,ox:320,oy:175,floor:['#e6f4f2','#dcefec'],walls:'#d4ebe8',
+ items:[
+ {k:'fridge',x:1,y:1,w:1.6,d:1.4,h:2.4,n:['ตู้วัคซีน 1','Vaccine fridge 1'],s:[['temp',4.5,.5,8,12],['door',0,0,0,0,'bool']],nd:[1.8,.2]},
+ {k:'fridge',x:3.2,y:1,w:1.6,d:1.4,h:2.4,n:['ตู้วัคซีน 2','Vaccine fridge 2'],s:[['temp',4.2,.5,8,12]],nd:[1.8,.2]},
+ {k:'fridge',x:5.4,y:1,w:1.6,d:1.4,h:2.4,n:['ตู้วัคซีน 3','Vaccine fridge 3'],s:[['temp',4.8,.5,8,12]],nd:[1.8,.2]},
+ {k:'battery',x:1.5,y:4.2,w:1.6,d:.9,h:1.7,n:['ไฟสำรอง UPS','Backup UPS'],s:[['bat',88,6,30,50,'lo']],nd:[1.8,.1]}]},
+{id:'o4',cat:'o',ic:'🏪',n:['ร้านสะดวกซื้อ','Convenience store'],s:['ตู้แช่ แอร์ ประตู ไฟฟ้า','Coolers, AC, door, power'],W:10,D:7.5,u:36,ox:320,oy:175,floor:['#f3efe6','#e9e3d4'],walls:'#e8f1f7',
+ items:[
+ {k:'freezer',x:1,y:1,w:2.6,d:1.4,h:2.1,c:'#e9f6ff',n:['ตู้แช่เครื่องดื่ม','Drinks cooler'],s:[['temp',4,.8,9,15],['door',0,0,0,0,'bool']],nd:[2.8,.2]},
+ {k:'shelf',x:4.4,y:1,w:3,d:1,h:2,n:['ชั้นสินค้า','Shelf']},
+ {k:'ac',x:1.2,y:.08,w:1.8,d:.45,h:.7,z:1.9,s:[],n:['แอร์','AC']},
+ {k:'door',x:7.6,y:.05,w:1.6,d:.2,h:2.2,c:'#6fb0e8',n:['ประตูร้าน','Store door'],s:[['door',0,0,0,0,'bool']],nd:[1.8,.2]},
+ {k:'meter',x:8.6,y:3.2,w:.8,d:.5,h:1.3,n:['มิเตอร์ไฟร้าน','Store meter'],s:[['pow',3.4,.8,6.5,.5]],out:['แอร์','AC'],nd:[1,.1]},
+ {k:'shelf',x:4.2,y:4.2,w:3,d:1,h:1.7}]},
+{id:'o5',cat:'o',ic:'🚰',n:['สถานีสูบน้ำชุมชน','Community water station'],s:['ถังน้ำ ปั๊ม 2 ตัว แรงดัน อัตราไหล','Tank, 2 pumps, pressure, flow'],W:10,D:8,u:35,ox:330,oy:185,ground:['#b4d98e','#a9d083'],
+ items:[
+ {k:'tank',x:1,y:1,w:1.9,d:1.9,h:3.4,c:'#cfd8e3',n:['ถังน้ำสูง','Elevated tank'],s:[['lvl',66,14,22,40,'lo']],nd:[2.1,.2]},
+ {k:'pump',x:3.6,y:1.4,w:1.3,d:1,h:.8,n:['ปั๊ม 1','Pump 1'],s:[['cur',9,1,13,.3],['pres',3.1,.3,1.6,0,'lo']],out:['ปั๊ม 1','Pump 1'],nd:[1.5,.1]},
+ {k:'pump',x:3.6,y:3.4,w:1.3,d:1,h:.8,n:['ปั๊ม 2','Pump 2'],s:[['cur',8.6,1,13,.3]],out:['ปั๊ม 2','Pump 2'],nd:[1.5,.1]},
+ {k:'meter',x:6.6,y:1.6,w:.9,d:.5,h:1.2,n:['มิเตอร์น้ำจ่าย','Flow meter'],s:[['flow',220,30,80,0,'lo']],nd:[1.1,.1]},
+ {k:'solar',x:6.4,y:4.4,w:2.4,d:1.4,h:1.2,n:['โซลาร์สถานี','Station solar'],s:[['pow',1.6,.5,0,0,'none']],nd:[2.6,.1]}],
+ decor:[{k:'tree',x:.6,y:6.8},{k:'tree',x:9.3,y:6.8}]}
+];
+const CATS=[['f',['🏭 โรงงาน 5 แห่ง','🏭 5 factories']],['h',['🏠 บ้าน 3 หลัง','🏠 3 homes']],['o',['📍 สถานที่อื่น 5 แห่ง','📍 5 other places']]];
+
+/* ============ simulation state ============ */
+const TABS=[['scn','🌐',['ภาพสถานที่จริง','Real places']],['how','🛠',['ติดตั้งทีละขั้น','Install step by step']],['parts','🧰',['เซนเซอร์ & การต่อสาย','Sensors & wiring']]];
+let tab=LS.g('cdw.fld.tab','scn');if(!TABS.some(t=>t[0]===tab))tab='scn';
+let SC=null,ST=[],DEC=[],DRAW=[],sel=0,PK=[],tm=0,PUL={},BANNER=null,LOGS=[],autoStop=true,run=true,spd=1,dashDirty=true,INK='#172033',inkT=0;
+const CLOUD=[880,92],PCP=[858,300],PHP=[935,478];
+const L=()=>lang==='th'?0:1;
+function go(k){tab=k;LS.s('cdw.fld.tab',k);document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p_'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));window.scrollTo({top:0});}
+function renderChrome(){
+ $('sub').textContent=T('บอร์ด NODE-1 ติดกับเครื่องจักรจริง → AWS → CoreDash บนคอมและมือถือ','NODE-1 board on real machines → AWS → CoreDash on PC and phone');
+ $('lkHome').textContent='← '+T('หน้าแรก CoreDash','CoreDash home');
+ $('notice').innerHTML='📐 <b>'+T('ภาพประกอบเพื่อการเรียนรู้','Learning illustration')+'</b> — '+T('ข้อมูลทั้งหมดเป็นการจำลอง ไม่ได้เชื่อมต่อ AWS จริง · กดที่เครื่องในภาพเพื่อดูว่าบอร์ดต่ออะไรบ้าง','All data is simulated and not connected to real AWS · click a machine in the picture to see what the board connects to');
+ $('tabs').innerHTML=TABS.map(t=>`<button role="tab" data-t="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]} ${t[2][L()]}</button>`).join('');
+ document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ $('foot').innerHTML=T('คำเตือน: งานที่เกี่ยวกับไฟบ้าน/ไฟโรงงาน 220–380 V ต้องทำโดยช่างไฟ · เริ่มจากอ่านค่าอย่างเดียว อย่าต่อเข้าวงจรหยุดฉุกเฉินหรือวงจรความปลอดภัย · ภาพและตัวเลขเป็นตัวอย่าง','Warning: anything touching 220–380 V mains must be done by an electrician · start with read-only monitoring and never tap into e-stop or safety circuits · pictures and numbers are examples');
+ document.documentElement.lang=lang;document.title='CoreDash Field Lab · NODE-1';}
+/* ---------- scene loading ---------- */
+function loadScene(id){SC=SCENES.find(s=>s.id===id)||SCENES[0];LS.s('cdw.fld.sc',SC.id);{const sum=SC.W+SC.D;U=Math.min(700/(sum*.87),470/(sum*.5+3));OX=40+SC.D*.87*U;OY=44+3.3*U;}ST=[];DEC=[];PK=[];PUL={};BANNER=null;LOGS=[];sel=0;
+ DRAW=[];(SC.decor||[]).forEach(d=>{const m=Object.assign({r:0,o:0},d);DRAW.push({m,st:null,key:m.x+m.y+.2});});
+ SC.items.forEach((it,i)=>{const m=Object.assign({r:0,o:0,lv:.7,al:0,r2:0,z:0},it);let st=null;if(it.s&&it.s.length){st={m,spec:it.s,on:true,r:1,vals:[],ph:ST.length*1.9+.7,fault:0,al:false,alPrev:false,rep:.6+ST.length*.7,dv:[],dal:false,don:true,hist:[],pend:null,out:it.out||null,led:0,rulePend:false};ST.push(st);}
+  DRAW.push({m,st,key:m.x+m.y+(m.w+m.d)/2+(m.z||0)*.5});});
+ DRAW.sort((a,b)=>a.key-b.key);
+ ST.forEach(st=>{for(let k=0;k<14;k++){tm=k*.4;calc(st);st.hist.push(st.vals[0]);}tm=0;calc(st);st.dv=st.vals.slice();st.dal=false;st.don=true;});
+ dashDirty=true;}
+function calc(st){const t=tm;let al=false;st.spec.forEach((sp,i)=>{const[k,b,a,w,idle,kind]=sp;let v;
+  if(kind==='bool')v=((t*.9+st.ph*3)%24)<3.4?1:0;
+  else{const id=idle==null?b*.2:idle;const live=b+a*(Math.sin(t*.8+st.ph+i)*.7+Math.sin(t*2.1+st.ph*3+i)*.3);v=id+(live-id)*st.r;
+   if(st.fault>0&&i===0&&kind!=='none')v=kind==='lo'?w-Math.abs(b-w)*.35:w+Math.abs(w-b)*.35+Math.abs(a);
+   if(kind==='lo'){if(v<w)al=true;}else if(kind!=='none'&&k!=='door'){if(v>w)al=true;}}
+  st.vals[i]=v;});st.al=al;
+ const m=st.m,s0=st.spec[0],v0=st.vals[0];m.r=st.r;m.r2=st.r;m.al=st.al;const di=st.spec.findIndex(s=>s[0]==='door');if(di>=0)m.o+=((st.vals[di]?1:0)-m.o)*.12;
+ m.lv=(s0[0]==='lvl'||s0[0]==='bat')?Math.max(0,Math.min(1,v0/100)):Math.max(.05,Math.min(1,v0/((s0[1]||1)*1.8)));}
+const fv=(k,v)=>{if(k==='door')return v?T('เปิด','OPEN'):T('ปิด','closed');const d=SIG[k][2];return(+v).toFixed(d)+(SIG[k][1]?(SIG[k][1]==='%'||SIG[k][1]==='°C'?SIG[k][1]:' '+SIG[k][1]):'');};
+const nm=st=>st.m.n[L()];
+const sg=(k)=>SIG[k][0][L()];
+function nodePos(st){const m=st.m,nd=m.nd||[m.w+.2,m.d*.5-.1];return[m.x+nd[0],m.y+nd[1],(m.z||0)];}
+function nodeScreen(st){const n=nodePos(st);return P(n[0]+.2,n[1]+.17,n[2]+.62);}
+/* ---------- packets ---------- */
+const bz=(s,u)=>{const a=s.a,b=s.b,c=s.c,v=1-u;return[v*v*a[0]+2*v*u*c[0]+u*u*b[0],v*v*a[1]+2*v*u*c[1]+u*u*b[1]];};
+function seg(a,b,lift){return{a,b,c:[(a[0]+b[0])/2,Math.min(a[1],b[1])-(lift==null?110:lift)],len:Math.hypot(a[0]-b[0],a[1]-b[1])*1.15};}
+function pk(kind,segs,cbs,data){PK.push({kind,segs,i:0,u:0,cbs:cbs||{},data});}
+function pulse(id){PUL[id]=1;}
+function addLog(c,t){const d=new Date();LOGS.push([c,t,d.toTimeString().slice(0,8)]);if(LOGS.length>40)LOGS.shift();}
+function report(st,force){const pay={vals:st.vals.slice(),al:st.al,on:st.on,t:tm};st.rep=3+Math.random()*1.2;st.led=1;
+ pk(pay.al?'al':'tel',[seg(nodeScreen(st),CLOUD,150)],{0:()=>{pulse('cloud');
+  if(pay.al){addLog('r',T(`${nm(st)}: ${sg(st.spec[0][0])} ผิดปกติ → แจ้งเตือน`,`${nm(st)}: ${sg(st.spec[0][0])} abnormal → alert`));
+   if(autoStop&&st.out&&st.on&&!st.rulePend){st.rulePend=true;addLog('o',T(`กฎอัตโนมัติ: หยุด ${st.out[0]} ของ ${nm(st)}`,`Auto rule: stop ${st.out[1]} of ${nm(st)}`));pk('cm',[seg(CLOUD,nodeScreen(st),150)],{0:()=>{st.on=false;pulse('node'+ST.indexOf(st));st.rep=.2;}});}}
+  [['pc',PCP],['ph',PHP]].forEach(([id,pt],j)=>pk('rd',[seg(CLOUD,pt,30)],{0:()=>{pulse(id);if(j===0){st.dv=pay.vals;st.dal=pay.al;st.don=pay.on;st.hist.push(pay.vals[0]);if(st.hist.length>30)st.hist.shift();if(st.pend&&st.pend.on===pay.on)st.pend=null;if(!pay.al)st.rulePend=false;}
+   if(j===1&&pay.al&&!st.alBanned){BANNER={t:tm,txt:`⚠ ${nm(st)} — ${sg(st.spec[0][0])} ${fv(st.spec[0][0],pay.vals[0])}`};}dashDirty=true;}}));}});}
+function toggleOut(i,who){const st=ST[i];if(!st||!st.out||st.pend)return;const want=!st.don;st.pend={on:want};addLog('o',T(`${who==='pc'?'CoreDash PC':'แอปมือถือ'}: สั่ง ${st.out[0]} ${want?'เปิด':'ปิด'}`,`${who==='pc'?'CoreDash PC':'Phone app'}: command ${st.out[1]} ${want?'ON':'OFF'}`));dashDirty=true;
+ const from=who==='pc'?PCP:PHP;pk('cm',[seg(from,CLOUD,30),seg(CLOUD,nodeScreen(st),150)],{0:()=>pulse('cloud'),1:()=>{st.on=want;st.rulePend=false;pulse('node'+i);st.rep=.15;}});}
+function injectFault(){let st=ST[sel];const ok=s=>s.spec[0][5]!=='none'&&s.spec[0][5]!=='bool'&&s.spec[0][0]!=='door';if(!st||!ok(st))st=ST.find(ok);if(!st)return;sel=ST.indexOf(st);st.fault=11;st.alBanned=false;addLog('r',T(`จำลองเหตุผิดปกติที่ ${nm(st)}`,`Simulated fault on ${nm(st)}`));}
+/* ---------- drawing ---------- */
+function drawFloor(){const W=SC.W,D=SC.D;
+ if(SC.ground){poly([P(-.6,-.6,0),P(W+.6,-.6,0),P(W+.6,D+.6,0),P(-.6,D+.6,0)],SC.ground[0]);for(let i=0;i<W+1;i++)for(let j=0;j<D+1;j++)if((i+j)%2===0)poly([P(i-.6,j-.6,0),P(i+.4,j-.6,0),P(i+.4,j+.4,0),P(i-.6,j+.4,0)],SC.ground[1]);
+  poly([P(-.6,D+.6,-.3),P(W+.6,D+.6,-.3),P(W+.6,D+.6,0),P(-.6,D+.6,0)],'#7b6a4a');poly([P(W+.6,-.6,-.3),P(W+.6,D+.6,-.3),P(W+.6,D+.6,0),P(W+.6,-.6,0)],'#5e5038');return;}
+ for(let i=0;i<W;i++)for(let j=0;j<D;j++)poly([P(i,j,0),P(i+1,j,0),P(i+1,j+1,0),P(i,j+1,0)],SC.floor[(i+j)%2]);
+ poly([P(0,D,-.3),P(W,D,-.3),P(W,D,0),P(0,D,0)],shade(SC.floor[0],.7));poly([P(W,0,-.3),P(W,D,-.3),P(W,D,0),P(W,0,0)],shade(SC.floor[0],.5));
+ const wc=SC.walls,H=2.8;bx(0,-.25,0,W,.25,H,wc);bx(-.25,0,0,.25,D,H,wc);
+ for(let u=1;u<W-1;u+=2.4)lf(0,0,0,u,u+1.3,1.2,2.3,'rgba(150,205,240,.92)');for(let v=1;v<D-1;v+=2.4)rf(0,0,0,v,v+1.3,1.2,2.3,'rgba(150,205,240,.92)');
+ for(let u=0;u<W;u+=1.6)lf(0,0,0,u,u+.06,0,H,'rgba(0,0,0,.06)');}
+function drawNodeBox(st,i){const n=nodePos(st),m=st.m,mx=m.x+m.w/2,my=m.y+m.d/2;line3([n[0]+.2,n[1]+.17,n[2]+.1],[mx,my,n[2]+Math.min(.6,m.h*.5)],'#f0b24a',1.8);
+ bx(n[0],n[1],n[2],.4,.34,.56,'#cfd5de');lf(n[0],n[1]+.34,n[2],.07,.33,.14,.36,'#1b7a4b');lf(n[0],n[1]+.34,n[2],.09,.31,.38,.43,'#e8edf5');
+ const blink=(Math.sin(tm*5+i)>0),c=st.al?(blink?'#ff3b3b':'#7a1f1f'):!st.on?'#f0b24a':(st.led>0?'#4be0ff':'#35d07f');dot(n[0]+.2,n[1]+.17,n[2]+.62,3.2,c,st.al||st.led>0);
+ if(sel===i){const p=P(n[0]+.2,n[1]+.17,n[2]+.62);cx.strokeStyle='#ffb020';cx.lineWidth=2;cx.beginPath();cx.arc(p[0],p[1],10+Math.sin(tm*6)*2,0,7);cx.stroke();}}
+let LR=[];function drawLabel(st,i){const m=st.m,p=P(m.x+m.w/2,m.y+m.d/2,(m.z||0)+m.h+.75);const t=nm(st)+' · '+fv(st.spec[0][0],st.vals[0]);cx.font='700 12.5px Sarabun,system-ui,sans-serif';const w=cx.measureText(t).width+22,h=22,x=p[0]-w/2;let y=p[1]-h;for(let k=0;k<8;k++){if(LR.some(r=>x<r[0]+r[2]&&x+w>r[0]&&y<r[1]+r[3]&&y+h>r[1]))y-=h+3;else break;}LR.push([x,y,w,h]);
+ cx.fillStyle=st.al?'rgba(200,35,35,.94)':!st.on?'rgba(110,100,60,.92)':'rgba(15,27,48,.88)';cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,11):cx.rect(x,y,w,h);cx.fill();
+ if(sel===i){cx.strokeStyle='#ffb020';cx.lineWidth=2.5;cx.stroke();}cx.fillStyle=st.al?'#ff6b6b':st.on?'#35d07f':'#f0b24a';cx.beginPath();cx.arc(x+10,y+h/2,3.6,0,7);cx.fill();cx.fillStyle='#fff';cx.textAlign='left';cx.fillText(t,x+18,y+15.5);
+ cx.beginPath();cx.moveTo(p[0]-4,y+h);cx.lineTo(p[0]+4,y+h);cx.lineTo(p[0],y+h+5);cx.closePath();cx.fillStyle=cx.fillStyle;}
+function cloudIcon(x,y,k){cx.save();cx.translate(x,y);if(k>0){cx.shadowColor='#4aa3ff';cx.shadowBlur=22*k;}cx.fillStyle='#fff';cx.strokeStyle='#d9892b';cx.lineWidth=3;cx.beginPath();cx.arc(-26,6,20,Math.PI*.5,Math.PI*1.5);cx.arc(-6,-14,26,Math.PI,Math.PI*1.9);cx.arc(26,0,22,Math.PI*1.45,Math.PI*.5);cx.closePath();cx.fill();cx.stroke();cx.shadowBlur=0;cx.fillStyle='#d9892b';cx.font='800 17px Sarabun,sans-serif';cx.textAlign='center';cx.fillText('AWS',0,6);cx.restore();}
+function endpoints(){const k=id=>PUL[id]||0;cloudIcon(CLOUD[0],CLOUD[1],k('cloud'));cx.fillStyle=INK;cx.font='700 12px Sarabun,sans-serif';cx.textAlign='center';cx.fillText('AWS IoT Core · DynamoDB · API',CLOUD[0],CLOUD[1]+48);
+ /* PC */cx.save();cx.translate(PCP[0],PCP[1]);if(k('pc')>0){cx.shadowColor='#14b8a6';cx.shadowBlur=20*k('pc');}cx.fillStyle='#16233d';cx.strokeStyle='#8aa0c4';cx.lineWidth=2.5;cx.beginPath();cx.roundRect(-52,-34,104,66,7);cx.fill();cx.stroke();cx.shadowBlur=0;cx.fillStyle='#0d1830';cx.fillRect(-46,-28,92,54);
+ cx.strokeStyle='#f0c14b';cx.lineWidth=2;cx.beginPath();for(let i=0;i<=10;i++){const px=-42+i*8.4,py=10-Math.sin(tm*1.5+i*.7)*8-i*.4;i?cx.lineTo(px,py):cx.moveTo(px,py);}cx.stroke();ST.slice(0,3).forEach((s,i)=>{cx.fillStyle=s.dal?'#ff5d5d':'#35d07f';cx.fillRect(-42+i*16,-22,12,6);});cx.fillStyle='#8aa0c4';cx.fillRect(-6,32,12,10);cx.fillRect(-22,42,44,5);cx.restore();
+ cx.fillStyle=INK;cx.fillText(T('CoreDash บนคอม','CoreDash on PC'),PCP[0],PCP[1]+66);
+ /* phone */cx.save();cx.translate(PHP[0],PHP[1]);if(k('ph')>0){cx.shadowColor='#14b8a6';cx.shadowBlur=20*k('ph');}cx.fillStyle='#16233d';cx.strokeStyle='#8aa0c4';cx.lineWidth=2.5;cx.beginPath();cx.roundRect(-24,-42,48,84,9);cx.fill();cx.stroke();cx.shadowBlur=0;cx.fillStyle='#0d1830';cx.fillRect(-20,-34,40,68);ST.slice(0,4).forEach((s,i)=>{cx.fillStyle=s.dal?'#ff5d5d':'#26456f';cx.fillRect(-17,-30+i*15,34,11);});cx.restore();
+ cx.fillStyle=INK;cx.fillText(T('แอปมือถือ','Phone app'),PHP[0],PHP[1]+62);
+ cx.font='700 11px Sarabun,sans-serif';cx.fillStyle='#d97706';cx.fillText(T('⬆ คำสั่งกลับ','⬆ commands back'),(CLOUD[0]+PCP[0])/2+34,(CLOUD[1]+PCP[1])/2);}
+function lanes(){cx.lineWidth=2;ST.forEach(st=>{const s=seg(nodeScreen(st),CLOUD,150);cx.strokeStyle='rgba(47,111,224,.28)';cx.setLineDash([5,6]);cx.lineDashOffset=-tm*18;cx.beginPath();cx.moveTo(s.a[0],s.a[1]);cx.quadraticCurveTo(s.c[0],s.c[1],s.b[0],s.b[1]);cx.stroke();});cx.setLineDash([]);
+ [[PCP,-34],[PHP,-42]].forEach(([pt,o],j)=>{const s=seg(CLOUD,[pt[0],pt[1]+o],30);cx.strokeStyle='rgba(11,142,166,.5)';cx.lineWidth=3;cx.setLineDash([]);cx.beginPath();cx.moveTo(s.a[0]-6+j*10,s.a[1]+30);cx.quadraticCurveTo(s.c[0]+22,s.c[1]+50,s.b[0]-6+j*10,s.b[1]);cx.stroke();
+  for(let i=0;i<4;i++){const u=(tm*.22+i/4)%1,q=bz({a:[s.a[0]-6+j*10,s.a[1]+30],b:[s.b[0]-6+j*10,s.b[1]],c:[s.c[0]+22,s.c[1]+50]},u),q2=bz({a:[s.a[0]-6+j*10,s.a[1]+30],b:[s.b[0]-6+j*10,s.b[1]],c:[s.c[0]+22,s.c[1]+50]},Math.min(1,u+.02));const ang=Math.atan2(q2[1]-q[1],q2[0]-q[0]);cx.save();cx.translate(q[0],q[1]);cx.rotate(ang);cx.fillStyle='#0b8ea6';cx.beginPath();cx.moveTo(-6,-5);cx.lineTo(4,0);cx.lineTo(-6,5);cx.closePath();cx.fill();cx.restore();}
+  cx.strokeStyle='rgba(217,119,6,.55)';cx.lineWidth=2;cx.setLineDash([4,6]);cx.lineDashOffset=tm*16;cx.beginPath();cx.moveTo(s.a[0]+8+j*10,s.a[1]+30);cx.quadraticCurveTo(s.c[0]-18,s.c[1]+40,s.b[0]+8+j*10,s.b[1]);cx.stroke();cx.setLineDash([]);});}
+function drawPk(){PK.forEach(p=>{const s=p.segs[p.i],q=bz(s,Math.min(1,p.u));const col={tel:'#2f6fe0',rd:'#0b8ea6',cm:'#d97706',al:'#e5232b'}[p.kind];cx.globalAlpha=.35;cx.fillStyle=col;cx.beginPath();cx.arc(q[0],q[1],13,0,7);cx.fill();cx.globalAlpha=1;cx.fillStyle=col;cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.arc(q[0],q[1],7,0,7);cx.fill();cx.stroke();});}
+function render(){if(!CV||!SC)return;const rect=CV.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);if(!rect.width)return;const w=Math.round(rect.width*dpr);if(CV.width!==w){CV.width=w;CV.height=Math.round(w*CHH/CW);}
+ const sc=CV.width/CW;cx.setTransform(sc,0,0,sc,0,0);cx.clearRect(0,0,CW,CHH);
+ drawFloor();lanes();
+ DRAW.forEach(o=>{const m=o.m;if(m.k==='tree'||m.k==='crate'||m.k==='sofa'||m.k==='tv'||m.k==='plant'){M[m.k](m,tm);return;}shadow(m);(M[m.k]||M.crate)(m,tm);if(o.st)drawNodeBox(o.st,ST.indexOf(o.st));});
+ if(sel>=0&&ST[sel]){const m=ST[sel].m,z=m.z||0,a=.45+.25*Math.sin(tm*5);poly([P(m.x-.15,m.y-.15,z),P(m.x+m.w+.15,m.y-.15,z),P(m.x+m.w+.15,m.y+m.d+.15,z),P(m.x-.15,m.y+m.d+.15,z)],null,`rgba(255,176,32,${a+.4})`,3);}
+ LR=[];ST.forEach((st,i)=>drawLabel(st,i));endpoints();drawPk();}
+/* ---------- update ---------- */
+function update(dt){if(!run)return;dt*=spd;tm+=dt;
+ ST.forEach((st,i)=>{st.r+=((st.on?1:0)-st.r)*Math.min(1,dt*2);if(st.fault>0){st.fault-=dt;if(st.fault<=0){st.alBanned=false;}}calc(st);st.led=Math.max(0,st.led-dt*2);
+  st.rep-=dt;if(st.rep<=0||st.al!==st.alPrev){st.alPrev=st.al;report(st);}});
+ PK.forEach(p=>{const s=p.segs[p.i];p.u+=dt*(p.kind==='rd'?260:300)/s.len;if(p.u>=1){const cb=p.cbs[p.i];p.i++;p.u=0;if(cb)cb();if(p.i>=p.segs.length)p.dead=true;}});PK=PK.filter(p=>!p.dead);
+ for(const k in PUL){PUL[k]-=dt*1.6;if(PUL[k]<=0)delete PUL[k];}if(BANNER&&tm-BANNER.t>7){BANNER=null;dashDirty=true;}}
+/* ---------- dashboards ---------- */
+function spark(h){if(h.length<2)return'';const mn=Math.min(...h),mx=Math.max(...h),r=(mx-mn)||1;return`<svg viewBox="0 0 100 22" width="100%" height="22" preserveAspectRatio="none"><polyline fill="none" stroke="#f0c14b" stroke-width="2" points="${h.map((v,i)=>`${(i/(h.length-1)*100).toFixed(1)},${(20-(v-mn)/r*18).toFixed(1)}`).join(' ')}"/></svg>`;}
+function renderDash(){const pc=$('pcTiles'),ph=$('phRows');if(!pc||!SC)return;
+ pc.innerHTML=ST.map((st,i)=>{const k=st.spec[0][0];const sub=st.spec.slice(1).map((s,j)=>sg(s[0])+' '+fv(s[0],st.dv[j+1])).join(' · ');
+  return`<div class="tile ${st.dal?'al':''}"><small>${esc(nm(st))}</small><b>${fv(k,st.dv[0])}</b><small>${sg(k)}${sub?' · '+esc(sub):''}</small>${spark(st.hist)}${st.out?`<button class="tb ${st.don?'on':''} ${st.pend?'pend':''}" data-out="${i}:pc">${st.pend?'… '+T('กำลังสั่ง','sending'):(st.don?'● ':'○ ')+st.out[L()]+' '+(st.don?'ON':'OFF')}</button>`:''}</div>`;}).join('');
+ ph.innerHTML=(BANNER?`<div class="pbn">${esc(BANNER.txt)}</div>`:'')+ST.map((st,i)=>`<div class="prow ${st.dal?'al':''}"><span>${esc(nm(st))}</span><b>${fv(st.spec[0][0],st.dv[0])}</b>${st.out?`<button class="tb ${st.don?'on':''} ${st.pend?'pend':''}" data-out="${i}:ph" style="width:auto;margin:0 0 0 .4rem;padding:.15rem .5rem;border:1px solid #2b4673;background:#10203a;color:#eaf1ff;border-radius:8px;font-size:.75rem">${st.pend?'…':(st.don?'ON':'OFF')}</button>`:''}</div>`).join('');
+ $('pcBar').classList.toggle('off',ST.some(s=>s.dal));$('pcSt').textContent=ST.some(s=>s.dal)?T('⚠ มีการแจ้งเตือน','⚠ alerts active'):T('ทุกอย่างปกติ','All normal');dashDirty=false;}
+function renderInfo(){const el=$('infoCard');if(!el||!ST[sel])return;const st=ST[sel],m=st.m;
+ const rows=st.spec.map((s,i)=>`<div class="sg ${(s[5]==='lo'?st.vals[i]<s[3]:(s[5]==='none'||s[5]==='bool')?false:st.vals[i]>s[3])?'bad':''}"><span>${sg(s[0])}</span><b>${fv(s[0],st.vals[i])}</b></div>`).join('');
+ const wiring=st.spec.map(s=>{const t=TERM[s[0]];return`<tr><td><b>${sg(s[0])}</b></td><td>${t.part[L()]}</td><td><code class="i">${t.term}</code></td><td>${t.how[L()]}</td></tr>`;}).join('')+(st.out?`<tr><td><b>${st.out[L()]}</b></td><td>${T('รีเลย์ล็อกบนบอร์ด (K1) → คอนแทคเตอร์/โซลินอยด์','on-board latching relay (K1) → contactor/solenoid')}</td><td><code class="i">J4</code></td><td>${T('ต่อ COM/NO เข้ากับคอยล์คอนแทคเตอร์ ห้ามต่อโหลดไฟบ้านตรง ๆ','COM/NO to the contactor coil; never switch mains loads directly')}</td></tr>`:'');
+ el.innerHTML=`<h3 style="margin-top:0">🔎 ${esc(nm(st))}</h3><div style="font-size:.9rem;color:var(--mut);margin-bottom:.3rem">${T('ค่าที่บอร์ดวัดตอนนี้','Live readings on the board')} ${st.on?'':'· <b>'+T('เครื่องหยุดอยู่','machine stopped')+'</b>'}</div>${rows}
+ <div class="tw" style="margin-top:.6rem"><table><tr><th>${T('สัญญาณ','Signal')}</th><th>${T('เซนเซอร์','Sensor')}</th><th>${T('ขั้ว','Terminal')}</th><th>${T('วิธีต่อ','How')}</th></tr>${wiring}</table></div>
+ <p style="font-size:.88rem;color:var(--mut);margin-top:.5rem">${T('เริ่มจาก "อ่านค่าอย่างเดียว" ก่อน แล้วค่อยเพิ่มการสั่งงานเมื่อมั่นใจ','Start with read-only monitoring, add control only when you are confident.')}</p>`;}
+/* ---------- panels ---------- */
+function pSCN(){
+ return `<h2>🌐 ${T('บอร์ด NODE-1 ติดกับเครื่องจริง','NODE-1 on real machines')}</h2>
+<p class="lead">${T('เลือกสถานที่ แล้วดูว่าบอร์ด STM32 (กล่องเทาข้างเครื่อง) อ่านค่าจากเครื่องจักร ส่งขึ้น AWS แล้วไปโชว์บนคอมและมือถือ · กดที่เครื่องเพื่อดูว่าต่อสายอะไร · ลองกด "จำลองเหตุผิดปกติ"','Pick a place and watch the STM32 board (grey box beside each machine) read the machine, send to AWS and show it on PC and phone · click a machine to see its wiring · try "Simulate a fault"')}</p>
+<div class="cats">${CATS.map(c=>`<div class="cat"><b>${c[1][L()]}</b><div class="chips">${SCENES.filter(s=>s.cat===c[0]).map(s=>`<button class="chip ${SC&&SC.id===s.id?'on':''}" data-sc="${s.id}">${s.ic} ${s.n[L()]}</button>`).join('')}</div></div>`).join('')}</div>
+<div class="scn"><div class="cvw"><canvas id="fcv" aria-label="scene"></canvas></div>
+ <div class="bar"><b id="scT"></b><span style="color:var(--mut);font-size:.9rem" id="scS"></span><span class="sp"></span>
+  <label style="display:inline-flex;gap:.4rem;align-items:center;font-weight:600"><span class="sw"><input type="checkbox" id="c_run" ${run?'checked':''}><span></span></span> ▶ ${T('เดินเวลา','Run')}</label>
+  <label style="font-weight:600">${T('ความเร็ว','Speed')} <input type="range" id="c_spd" min="0.5" max="3" step="0.5" value="${spd}" style="width:7rem;accent-color:var(--ac)"></label>
+  <label style="display:inline-flex;gap:.4rem;align-items:center;font-weight:600"><span class="sw"><input type="checkbox" id="c_auto" ${autoStop?'checked':''}><span></span></span> ${T('หยุดเครื่องอัตโนมัติเมื่อผิดปกติ','Auto-stop on fault')}</label>
+  <button class="btn sm" id="bFault">⚠ ${T('จำลองเหตุผิดปกติ','Simulate a fault')}</button></div>
+ <div class="lg"><span><i class="d" style="border-color:var(--c-tel)"></i>${T('ข้อมูลจากบอร์ดขึ้น AWS','Board data to AWS')}</span><span><i style="border-color:var(--c-rd)"></i>${T('ส่งไปแสดงบนคอม/มือถือ','To PC/phone')}</span><span><i style="border-color:var(--c-cm)"></i>${T('คำสั่งกลับลงเครื่อง','Command back to machine')}</span><span><i style="border-color:#e5232b"></i>${T('แจ้งเตือนผิดปกติ','Alert')}</span></div></div>
+<div class="stg"><div class="card" id="infoCard"></div><div class="card"><h3 style="margin-top:0">📜 ${T('บันทึกเหตุการณ์','Event log')}</h3><div class="logb" id="logb" style="height:20rem"></div></div></div>
+<div class="dual"><div class="dash"><div class="bar" id="pcBar"><span class="dot"></span><span id="pcSt">…</span><em>coredashtech.com/field</em></div><div class="tiles" id="pcTiles"></div></div>
+<div class="phone"><div class="scr"><div class="nt"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem"><b>CoreDash</b><span style="font-size:.8rem;color:#2ad16f">● ${T('ออนไลน์','online')}</span></div><div id="phRows"></div></div></div></div>`;}
+function pHOW(){const S=[
+[T('สำรวจเครื่องและเลือกสัญญาณ','Survey the machine and choose signals'),'<p>'+T('ถามช่างหน้างานว่า "ถ้าเครื่องนี้พัง จะรู้ได้จากอะไรก่อน" มักเป็นกระแสมอเตอร์ อุณหภูมิ การสั่น หรือจำนวนชิ้นงาน เลือก 2–3 อย่างก่อน อย่าเริ่มด้วยทุกอย่าง','Ask the technician "what tells us first when this machine is about to fail?" It is usually motor current, temperature, vibration or output count. Pick 2–3 signals, not everything.')+'</p>'],
+[T('เตรียมไฟเลี้ยงบอร์ด','Plan the board power'),'<p>'+T('บอร์ด NODE-1 ออกแบบให้ใช้แบตเตอรี่ 3 V ถ้าติดกับเครื่องที่มีไฟตลอด ให้ใช้อะแดปเตอร์ที่ให้ <b>3.3 V คงที่</b> ป้อนแทนแบตเตอรี่','NODE-1 is designed for a 3 V battery. For machines with permanent power, use an adapter delivering a <b>fixed 3.3 V</b> in place of the battery.')+'</p>'+box('warnb','⚠️ '+T('ห้ามป้อน 5 V หรือ 12/24 V เข้าราง VBAT โดยตรง STM32 รับได้ไม่เกิน 3.6 V — ใช้โมดูลแปลงไฟ 3.3 V ที่ได้มาตรฐานและมีฟิวส์','Never feed 5 V or 12/24 V straight into the VBAT rail; the STM32 tolerates 3.6 V maximum. Use a certified 3.3 V converter module with a fuse.'))],
+[T('ติดบอร์ดในกล่องกันน้ำ','Mount the board in a sealed box'),'<p>'+T('ใส่บอร์ดในกล่อง IP65 ใกล้เครื่อง ยึดด้วยสกรูหรือเทปกาวหนาสองหน้า เจาะรูร้อยสายด้วยกลันด์กันน้ำ เว้นพื้นที่เสาอากาศ Wi-Fi ให้โล่ง (ห้ามใช้กล่องเหล็ก)','Place the board in an IP65 box near the machine, fixed with screws or heavy double-sided tape; use cable glands, and keep the Wi-Fi antenna area clear (never a metal box).')+'</p>'],
+[T('ต่อเซนเซอร์ (เริ่มแบบอ่านอย่างเดียว)','Connect sensors (read-only first)'),'<p>'+T('ดูตารางในแท็บ "เซนเซอร์ & การต่อสาย" เช่น คลิป CT คล้องสายมอเตอร์ → ขั้ว J3-3, พร็อกซิมิตี้นับชิ้นงาน → J3-1','See the table in the "Sensors & wiring" tab: e.g. a CT clamp on the motor lead → terminal J3-3, a proximity sensor counting parts → J3-1.')+'</p>'+box('tip','💡 '+T('เซนเซอร์แบบคล้อง/แม่เหล็ก/ติดภายนอกไม่ต้องตัดสายหรือแก้ตู้คอนโทรล ปลอดภัยและไม่กระทบประกันเครื่อง','Clamp-on, magnetic and surface-mount sensors need no cutting or panel changes — safer and keep the machine warranty intact.'))],
+[T('ใส่ชื่อ Thing และใบรับรองให้บอร์ดนี้','Provision this board: Thing and certificate'),'<p>'+T('รัน provision.py (ในแท็บ "บอร์ดผลิตภัณฑ์" ของ STM32 Lab) เพื่อสร้าง Thing เช่น ','Run provision.py (from the STM32 Lab "Product board" tab) to create a Thing such as ')+ci('factory1-press-01')+' '+T('แล้วเขียนใบรับรองลงโมดูล Wi-Fi','and write the certificate into the Wi-Fi module.')+'</p>'],
+[T('ตั้งชื่อช่องและเกณฑ์เตือนจาก CoreDash','Name the channels and set alert limits in CoreDash'),'<p>'+T('ส่งค่า cfg ผ่าน Device Shadow เช่น ช่อง 1 = "กระแสปั๊ม" ช่อง OUT1 = "ปั๊ม" แล้วตั้งเกณฑ์ เช่น กระแส > 9 A เตือนทันที','Send cfg through the Device Shadow, e.g. channel 1 = "pump current", OUT1 = "pump", then set limits such as current > 9 A alerts at once.')+'</p>'],
+[T('ทดสอบและส่งมอบ','Test and hand over'),li([T('เปิด-ปิดเครื่อง ดูว่าค่าเปลี่ยนจริงบนมือถือ','switch the machine on/off and see the value change on the phone'),T('จำลองเหตุผิดปกติ (ถอดเซนเซอร์/ปรับเกณฑ์) ดูว่าแจ้งเตือนเข้า','simulate a fault (unplug sensor / lower the limit) and check the alert arrives'),T('วัดกระแสหลับ/กระแสรวมของบอร์ดและบันทึกไว้','record the board\'s sleep and average current'),T('ส่งมอบคู่มือสั้น ๆ + ชื่อ Thing ให้ลูกค้า','hand over a one-page guide and the Thing names')])]];
+return `<h2>🛠 ${T('ติดตั้งจริงทีละขั้น','Real installation, step by step')}</h2><p class="lead">${T('ขั้นตอนเดียวใช้ได้กับโรงงาน บ้าน และสถานที่อื่น เริ่มจากเครื่อง 1 เครื่องก่อน แล้วขยาย','One routine for factories, homes and other places. Start with one machine, then expand.')}</p>${steps('fl',S)}`;}
+function pPARTS(){const keys=Object.keys(TERM);
+ return `<h2>🧰 ${T('เซนเซอร์ & การต่อสาย','Sensors & wiring')}</h2><p class="lead">${T('ตารางรวมว่าจะวัดอะไรด้วยอะไร และต่อเข้าขั้วไหนของบอร์ด NODE-1','What to measure with what, and which NODE-1 terminal it goes to.')}</p>
+<div class="card"><div class="tw"><table><tr><th>${T('วัดอะไร','Measure')}</th><th>${T('เซนเซอร์','Sensor')}</th><th>${T('ขั้ว','Terminal')}</th><th>${T('วิธีต่อ','How')}</th></tr>${keys.filter(k=>k!=='volt').map(k=>`<tr><td><b>${sg(k)}</b></td><td>${TERM[k].part[L()]}</td><td><code class="i">${TERM[k].term}</code></td><td>${TERM[k].how[L()]}</td></tr>`).join('')}</table></div></div>
+<h3>🔌 ${T('ด้านสั่งงาน (เอาต์พุต)','Outputs (control side)')}</h3><div class="grid g2"><div class="card"><b>K1 ${T('รีเลย์ล็อก 3 V (J4)','3 V latching relay (J4)')}</b><p>${T('ใช้เปิด/ปิดคอยล์ของคอนแทคเตอร์หรือโซลินอยด์ที่กินไฟเฉพาะตอนสลับ เหมาะกับบอร์ดแบตเตอรี่','Switches a contactor coil or solenoid; draws power only while changing state, ideal for battery boards.')}</p></div><div class="card"><b>Q2 MOSFET (J3-4)</b><p>${T('ขับ LED โซลินอยด์เล็ก หรืออินพุตของรีเลย์โซลิดสเตต ไม่เกินพิกัดกระแสของ MOSFET','Drives an LED, a small solenoid or an SSR input, within the MOSFET current rating.')}</p></div></div>
+${box('warnb','⚠️ '+T('โหลดไฟบ้าน 220 V หรือไฟโรงงาน 380 V ให้ผ่านคอนแทคเตอร์ที่ช่างไฟติดตั้งเสมอ และห้ามต่อเข้าวงจรหยุดฉุกเฉิน','Mains 220 V or factory 380 V loads must always go through a contactor installed by an electrician; never connect to an emergency-stop circuit.'))}`;}
+/* ---------- render + events ---------- */
+function renderAll(){applyTheme();renderChrome();if(!SC)loadScene(LS.g('cdw.fld.sc','f1'));$('p_scn').innerHTML=pSCN();$('p_how').innerHTML=pHOW();$('p_parts').innerHTML=pPARTS();
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p_'+tab));
+ CV=$('fcv');cx=CV.getContext('2d');$('scT').textContent=SC.ic+' '+SC.n[L()];$('scS').textContent=SC.s[L()];renderInfo();renderDash();CV.addEventListener('click',onCv);}
+function onCv(e){const r=CV.getBoundingClientRect(),X=(e.clientX-r.left)*CW/r.width,Y=(e.clientY-r.top)*CHH/r.height;let best=-1,bk=-1;
+ ST.forEach((st,i)=>{const m=st.m,z=m.z||0,pts=[P(m.x,m.y,z),P(m.x+m.w,m.y,z),P(m.x+m.w,m.y+m.d,z),P(m.x,m.y+m.d,z),P(m.x,m.y,z+m.h),P(m.x+m.w,m.y+m.d,z+m.h)];const n=nodeScreen(st);pts.push([n[0]-12,n[1]-12],[n[0]+12,n[1]+14]);
+  const x0=Math.min(...pts.map(p=>p[0]))-6,x1=Math.max(...pts.map(p=>p[0]))+6,y0=Math.min(...pts.map(p=>p[1]))-6,y1=Math.max(...pts.map(p=>p[1]))+6;const lp=P(m.x+m.w/2,m.y+m.d/2,z+m.h+.75);
+  const inLab=Math.abs(X-lp[0])<80&&Y>lp[1]-26&&Y<lp[1];if((X>=x0&&X<=x1&&Y>=y0&&Y<=y1)||inLab){const k=m.x+m.y;if(k>bk){bk=k;best=i;}}});
+ if(best>=0){sel=best;renderInfo();}}
+document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let x;
+ if(x=c('[data-t]'))return go(x.dataset.t);
+ if(x=c('#langSeg [data-l]')){lang=x.dataset.l;LS.s('cdw.lang',lang);return renderAll();}
+ if(c('#themeBtn')){theme=theme==='dark'?'soft':'dark';LS.s('cdw.labtheme',theme);applyTheme();inkT=0;return;}
+ if(x=c('#pal [data-p]')){palK=x.dataset.p;LS.s('cdw.esp.pal',palK);applyTheme();inkT=0;return;}
+ if(x=c('#fsSeg [data-f]')){fsz=Math.max(14,Math.min(22,fsz+ +x.dataset.f*1.5));LS.s('cdw.esp.fs',fsz);return applyTheme();}
+ if(x=c('[data-sc]')){loadScene(x.dataset.sc);const y=window.scrollY;renderAll();window.scrollTo(0,y);return;}
+ if(x=c('[data-out]')){const[i,w]=x.dataset.out.split(':');return toggleOut(+i,w);}
+ if(c('#bFault'))return injectFault();
+});
+document.addEventListener('change',e=>{const t=e.target,id=t.id;
+ if(t.dataset&&t.dataset.done){DONE[t.dataset.done]=t.checked;LS.s('cdw.fld.done',JSON.stringify(DONE));const y=window.scrollY;$('p_how').innerHTML=pHOW();window.scrollTo(0,y);return;}
+ if(id==='c_run')run=t.checked;else if(id==='c_auto')autoStop=t.checked;});
+document.addEventListener('input',e=>{if(e.target.id==='c_spd')spd=+e.target.value;});
+let lastT=performance.now(),uiAcc=0;
+function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+ if(tab==='scn'){if(now-inkT>800){INK=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||INK;inkT=now;}update(dt);render();uiAcc+=dt;
+  if(dashDirty)renderDash();if(uiAcc>.25){uiAcc=0;renderInfo();const lb=$('logb');if(lb){lb.innerHTML=LOGS.slice(-30).map(l=>`<div class="l-${l[0]}">${l[2]} ${esc(l[1])}</div>`).join('');}}}
+ requestAnimationFrame(frame);}
+renderAll();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
