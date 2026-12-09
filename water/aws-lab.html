@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreDash AWS Lab · เรียนรู้ส่งข้อมูลมิเตอร์ขึ้น AWS (โหมดจำลอง)</title>
+<style>
+:root{--navy:#0f1b33;--navy2:#1a2b4d;--gold:#f0c14b;--cream:#f6f1e3;--paper:#fbf8f0;--ink:#13233f;--mut:#6b7385;--ok:#2f8a5b;--warn:#c27c12;--bad:#b83a3a;--blue:#1f6fb2;--line:#e4ddc9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Sarabun","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+a{color:var(--blue)}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 20px 0}
+.hw{max-width:1180px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.top h1{margin:0;font-size:22px;line-height:1.2}.top small{display:block;color:#b8c3da;font-weight:400;font-size:13px}
+.top .sp{flex:1}.back{color:#cdd8ee;text-decoration:none;font-size:14px;border:1px solid #3a4d78;border-radius:999px;padding:6px 14px}
+.back:hover{background:#ffffff14}
+.sim{margin:12px 0 0;background:#fff6e0;color:#6b4a0a;border-radius:10px 10px 0 0;padding:8px 14px;font-size:13.5px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:14px}
+nav.tabs button{border:0;background:transparent;color:#b8c3da;font:inherit;font-weight:600;padding:11px 16px;border-radius:12px 12px 0 0;cursor:pointer;white-space:nowrap}
+nav.tabs button.on{background:var(--cream);color:var(--navy)}
+nav.tabs button:hover:not(.on){background:#ffffff14;color:#fff}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+section.pg{display:none}section.pg.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 0 #0001}
+.card h2{margin:0 0 6px;font-size:19px}.card h3{margin:14px 0 4px;font-size:16px}
+.mut{color:var(--mut);font-size:13.5px}
+.btn{border:1.5px solid #cfc7b2;background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--navy)}.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.sm{padding:5px 12px;font-size:13px}
+.chip{border:1.5px solid #d8d2c4;background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* 3D */
+.stage{position:relative;background:radial-gradient(120% 90% at 50% 0%,#1b2f58 0%,#0d1830 70%);border-radius:16px;overflow:hidden;border:1px solid #0b1429}
+#cv{display:block;width:100%;height:520px;touch-action:none;cursor:grab}
+#cv:active{cursor:grabbing}
+.hud{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 20px)}
+.hud .pill{background:#0b1429cc;color:#dbe5fa;border:1px solid #2a3d68;border-radius:999px;padding:4px 11px;font-size:12.5px;backdrop-filter:blur(4px)}
+.hud .pill b{color:var(--gold)}
+.hint{position:absolute;right:10px;bottom:8px;color:#8fa2cc;font-size:12px}
+.views{position:absolute;right:10px;top:10px;display:flex;gap:5px}
+.views button{background:#0b1429cc;color:#dbe5fa;border:1px solid #2a3d68;border-radius:8px;padding:4px 9px;font-size:12.5px;cursor:pointer}
+.views button:hover{background:#1c2f55}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.ctl label{font-size:14px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}#cv{height:430px}}
+@media(max-width:700px){.hud{position:static;padding:8px 8px 0;max-width:none}.views{position:static;padding:6px 8px 0;justify-content:flex-end}.hint{position:static;padding:0 10px 8px;text-align:right}}
+pre{background:#0f1b33;color:#dbe5fa;border-radius:12px;padding:12px 14px;overflow:auto;font-size:12.8px;line-height:1.5;margin:6px 0;font-family:ui-monospace,Consolas,Menlo,monospace}
+.pre{position:relative}.pre .cp{position:absolute;right:8px;top:8px;background:#ffffff1a;color:#dbe5fa;border:1px solid #ffffff33;border-radius:8px;font-size:12px;padding:3px 9px;cursor:pointer}
+.pre .cp:hover{background:#ffffff33}
+#log{height:190px;overflow:auto;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace;background:#0f1b33;color:#b9c8e6;border-radius:12px;padding:10px 12px}
+#log div{margin-bottom:2px}#log .t{color:#6f84b3}#log .g{color:#7be0a4}#log .r{color:#ff8f8f}#log .y{color:var(--gold)}#log .c{color:#7fd3ff}
+.info h2{display:flex;gap:8px;align-items:center}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;border:1.5px solid currentColor}
+.tag.free{color:var(--ok)}.tag.warn{color:var(--warn)}.tag.paid{color:var(--bad)}
+/* lessons */
+.lsn{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff;overflow:hidden}
+.lsn>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;gap:12px;align-items:center;font-weight:700}
+.lsn>summary::-webkit-details-marker{display:none}
+.lsn .n{width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;flex:none}
+.lsn.done .n{background:var(--ok);color:#fff}
+.lsn .tm{margin-left:auto;font-weight:500;color:var(--mut);font-size:13px;white-space:nowrap}
+.lsn .bd{padding:2px 18px 16px 58px}
+.lsn ol,.lsn ul{margin:6px 0 6px 18px;padding:0}.lsn li{margin-bottom:4px}
+.lsn label.ck{display:inline-flex;gap:8px;align-items:center;margin-top:8px;font-weight:600;cursor:pointer}
+.prog{height:12px;border-radius:999px;background:#e9e2cf;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#6fcf97);transition:.3s}
+.warnbox{background:#fff1ef;border:1px solid #f1c3be;border-left:5px solid var(--bad);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px}
+.tipbox{background:#eef7f1;border:1px solid #b9dcc5;border-left:5px solid var(--ok);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px}
+/* arch grid */
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ac{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}.ac .ic{font-size:26px}.ac b{display:block}
+table.cal{width:100%;border-collapse:collapse;font-size:14px}table.cal th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px}table.cal td{padding:8px 10px;border-bottom:1px solid var(--line)}
+table.cal td.r{text-align:right;font-variant-numeric:tabular-nums}
+input[type=number],select{border:1px solid #d8d2c4;border-radius:8px;padding:6px 8px;font:inherit;width:120px;background:#fff}
+.tot{font-size:30px;font-weight:800}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}.q b{display:block;margin-bottom:6px}
+.q button{display:block;width:100%;text-align:left;margin:4px 0;border:1.5px solid #d8d2c4;background:#fff;border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
+.q button.ok{background:#e8f5ec;border-color:var(--ok)}.q button.no{background:#fdeceb;border-color:var(--bad)}
+.q .ex{font-size:13.5px;color:var(--mut);margin-top:4px;display:none}.q.done .ex{display:block}
+</style>
+</head>
+<body>
+<header><div class="hw">
+  <div class="top"><div class="logo">C</div><h1>CoreDash AWS Lab<small>เรียนรู้ส่งข้อมูลมิเตอร์ SMCV4 ขึ้น AWS · ดูเป็นภาพ 3 มิติ</small></h1><span class="sp"></span><a class="back" href="./">← กลับ CoreDash Water</a></div>
+  <div class="sim">🧪 <b>โหมดจำลองเพื่อการเรียนรู้</b> — หน้านี้ไม่ได้เชื่อมต่อ AWS จริงและไม่ใช้บัญชีของคุณ ไม่มีค่าใช้จ่าย · ใช้ดูภาพรวมก่อนลงมือทำจริง</div>
+  <nav class="tabs" id="tabs">
+    <button data-t="sim" class="on">🧊 จำลอง 3 มิติ</button><button data-t="guide">📘 คู่มือทีละขั้น</button><button data-t="code">💻 โค้ดตัวอย่าง</button><button data-t="cost">💰 คำนวณค่าใช้จ่าย</button><button data-t="quiz">🎯 ทดสอบความเข้าใจ</button>
+  </nav>
+</div></header>
+<main>
+
+<!-- ============ 3D ============ -->
+<section class="pg on" id="pg-sim">
+  <div class="card" style="padding:12px 14px">
+    <b>เลือกสถานการณ์</b> <span class="mut">— แล้วกด “ส่งข้อมูล” ดูว่าข้อมูลวิ่งผ่านบริการ AWS อะไรบ้าง</span>
+    <div class="ctl" id="scn"></div>
+  </div>
+  <div class="stage"><canvas id="cv"></canvas>
+    <div class="hud"><span class="pill">📤 ส่งแล้ว <b id="s_sent">0</b></span><span class="pill">📥 IoT Core รับ <b id="s_rx">0</b></span><span class="pill">🗄 บันทึก DB <b id="s_db">0</b></span><span class="pill">📦 เก็บ S3 <b id="s_s3">0</b></span><span class="pill">🔔 แจ้งเตือน <b id="s_al">0</b></span><span class="pill">🚫 ปฏิเสธ <b id="s_rej">0</b></span><span class="pill" id="p_q" style="display:none">⏳ ค้างในเครื่อง <b id="s_q">0</b></span></div>
+    <div class="views"><button data-v="iso">เฉียง</button><button data-v="front">หน้า</button><button data-v="top">บน</button></div>
+    <div class="hint">ลากเพื่อหมุน · ล้อเมาส์/บีบนิ้วเพื่อซูม · แตะกล่องเพื่ออ่านคำอธิบาย</div>
+  </div>
+  <div class="ctl">
+    <button class="btn pri" id="bSend">📤 ส่งข้อมูล 1 ชุด</button>
+    <button class="btn" id="bBurst">⚡ ส่งรัว 10 ชุด</button>
+    <button class="btn gold" id="bFlush" style="display:none">📶 กลับมาออนไลน์ (ส่งที่ค้าง)</button>
+    <button class="btn" id="bUser">👤 เปิดแดชบอร์ด (ดึงข้อมูล)</button>
+    <label><input type="checkbox" id="auto"> ส่งอัตโนมัติ</label>
+    <label>ความเร็ว <input type="range" id="spd" min="0.5" max="2.5" step="0.1" value="1"></label>
+    <button class="btn sm" id="bReset">↺ รีเซ็ตตัวนับ</button>
+  </div>
+  <div class="grid2">
+    <div>
+      <div class="card info" id="info"></div>
+      <div class="card"><h2>📨 ข้อมูลที่มิเตอร์ส่ง (MQTT payload ล่าสุด)</h2><div class="mut" id="topic"></div><pre id="payload">กด “ส่งข้อมูล” เพื่อดูตัวอย่าง</pre></div>
+    </div>
+    <div>
+      <div class="card"><h2>📜 บันทึกเหตุการณ์</h2><div id="log"></div></div>
+      <div class="card"><h2>🧭 สรุป: ทำไมต้องมีแต่ละกล่อง</h2>
+        <div class="mut">แตะกล่องในโมเดลเพื่อดูรายละเอียด · ข้อมูลไหลจากซ้ายไปขวา</div>
+        <ol style="margin:8px 0 0 18px;padding:0">
+          <li><b>มิเตอร์ + DCC</b> วัดน้ำ แล้วส่งผ่านมือถือ (MQTT)</li>
+          <li><b>IoT Core</b> ตรวจใบรับรองว่าเป็นเครื่องจริง แล้วรับข้อความ</li>
+          <li><b>IoT Rule</b> กฎคัดแยกว่าข้อมูลนี้ต้องไปไหนต่อ</li>
+          <li><b>Lambda</b> โค้ดเล็ก ๆ ตรวจค่า ตัดสินใจเตือน</li>
+          <li><b>DynamoDB / S3</b> เก็บข้อมูลล่าสุด / เก็บถาวรราคาถูก</li>
+          <li><b>API Gateway</b> เปิดทางให้เว็บ coredashtech.com ดึงข้อมูล</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUIDE ============ -->
+<section class="pg" id="pg-guide">
+  <div class="card"><h2>📘 เส้นทางเรียนรู้ 9 ขั้น — จากบัญชีใหม่ จนข้อมูลมิเตอร์ขึ้นเว็บ</h2>
+    <div class="mut">ติ๊กเมื่อทำแต่ละขั้นเสร็จ ระบบจำความคืบหน้าไว้ในเบราว์เซอร์ของคุณ · ใช้เวลารวมประมาณ 1–2 วันแบบสบาย ๆ</div>
+    <div class="prog"><i id="progBar" style="width:0"></i></div><div class="mut" id="progTx"></div>
+    <div class="tipbox">💡 บัญชีแบบ <b>Free plan</b> ที่คุณเห็นในหน้า Free Tier ใช้เครดิตครอบค่าบริการอยู่ และจะไม่ถูกตัดเงินจนกว่าจะอัปเกรดแผน — แต่ก็ควรตั้งการแจ้งเตือนงบไว้ก่อนทุกครั้ง (ขั้นที่ 2)</div>
+  </div>
+  <div id="lessons"></div>
+  <div class="card"><h2>🏗 ภาพรวมบริการที่จะได้ใช้</h2><div class="arch" id="archgrid"></div></div>
+</section>
+
+<!-- ============ CODE ============ -->
+<section class="pg" id="pg-code">
+  <div class="card"><h2>💻 โค้ดตัวอย่างพร้อมคัดลอก</h2><div class="mut">ทั้งหมดเป็นตัวอย่างเพื่อเรียนรู้ — แก้ชื่อ ID, Region และ ARN ให้ตรงกับบัญชีของคุณก่อนใช้ ห้ามใส่คีย์ลับ (Access Key) ลงในไฟล์หน้าเว็บหรือใน GitHub เด็ดขาด</div>
+    <div class="ctl" id="codeTabs"></div></div>
+  <div id="codeBox"></div>
+</section>
+
+<!-- ============ COST ============ -->
+<section class="pg" id="pg-cost">
+  <div class="card"><h2>💰 คำนวณค่าใช้จ่ายโดยประมาณต่อเดือน</h2>
+    <div class="warnbox">⚠ ราคาต่อหน่วยด้านล่างเป็น <b>ค่าสมมติสำหรับเรียนรู้</b> แก้ไขได้ — ราคาจริงเปลี่ยนตามภูมิภาคและเวลา ให้ตรวจที่ aws.amazon.com/pricing และใช้ AWS Pricing Calculator ก่อนตัดสินใจเสมอ</div>
+    <div class="ctl">
+      <label>จำนวนมิเตอร์ <input type="number" id="c_n" value="1000" min="1"></label>
+      <label>ส่งทุก (นาที) <input type="number" id="c_i" value="15" min="1"></label>
+      <label>ขนาดข้อความ (KB) <input type="number" id="c_kb" value="0.5" step="0.1" min="0.1"></label>
+      <label>เก็บ DB (วัน) <input type="number" id="c_ret" value="90" min="1"></label>
+    </div>
+    <div class="ctl">
+      <label>IoT Core $/ล้านข้อความ <input type="number" id="p_iot" value="1" step="0.05"></label>
+      <label>Lambda $/ล้านครั้ง <input type="number" id="p_lam" value="0.2" step="0.05"></label>
+      <label>DynamoDB $/ล้านการเขียน <input type="number" id="p_ddb" value="0.625" step="0.025"></label>
+      <label>S3 $/GB-เดือน <input type="number" id="p_s3" value="0.025" step="0.005"></label>
+    </div>
+    <table class="cal"><thead><tr><th>รายการ</th><th class="r">ปริมาณ/เดือน</th><th class="r">ประมาณ (USD)</th></tr></thead><tbody id="calBody"></tbody></table>
+    <div style="margin-top:12px"><span class="mut">รวมโดยประมาณ</span><div class="tot" id="calTot">—</div><div class="mut" id="calTh"></div></div>
+    <h3>ทำอย่างไรให้ประหยัด</h3>
+    <ul><li>ส่งข้อมูลรวมเป็นชุด (batch) เช่น ทุก 15 นาที แทนทุกนาที — ค่าใช้จ่ายส่วนใหญ่มาจากจำนวนข้อความ</li><li>ตั้ง <b>TTL</b> ใน DynamoDB ให้ลบข้อมูลเก่าเอง และย้ายข้อมูลเก่าไป S3</li><li>ตั้ง Budget แจ้งเตือนที่ 50% / 80% / 100% ของงบ</li><li>ลบทรัพยากรที่ทดลองเสร็จแล้วทุกครั้ง</li></ul>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="pg" id="pg-quiz">
+  <div class="card"><h2>🎯 ทดสอบความเข้าใจ <span class="tag free" id="qScore">0 / 0</span></h2><div class="mut">เลือกคำตอบแล้วจะแสดงเฉลยทันที</div></div>
+  <div id="quizBox"></div>
+</section>
+
+</main>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+
+/* ---------- tabs ---------- */
+function tab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('section.pg').forEach(s=>s.classList.toggle('on',s.id==='pg-'+t));if(t==='sim')resize();history.replaceState(null,'','#'+t);}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+/* ---------- node data ---------- */
+const N={
+ m1:{n:'มิเตอร์ #1',x:-7.6,z:-1.8,w:.5,h:.7,d:.5,c:'#1f6fb2',ic:'💧',meter:1},
+ m2:{n:'มิเตอร์ #2',x:-7.6,z:0,w:.5,h:.7,d:.5,c:'#1f6fb2',ic:'💧',meter:1},
+ m3:{n:'มิเตอร์ #3',x:-7.6,z:1.8,w:.5,h:.7,d:.5,c:'#1f6fb2',ic:'💧',meter:1},
+ dcc:{n:'DCC (ตัวส่งสัญญาณ)',x:-5.3,z:0,w:.55,h:.55,d:.55,c:'#2f8a8a',ic:'📡'},
+ iot:{n:'AWS IoT Core',x:-3,z:0,w:.9,h:1.3,d:.9,c:'#5b9b2f',ic:'☁️'},
+ rule:{n:'IoT Rule',x:-.7,z:0,w:.7,h:.6,d:.7,c:'#c27c12',ic:'🔀'},
+ lam:{n:'Lambda',x:1.6,z:-1.5,w:.7,h:.8,d:.7,c:'#e07b24',ic:'λ'},
+ ddb:{n:'DynamoDB',x:4,z:-2.7,w:.8,h:.7,d:.8,c:'#3b6fd4',ic:'🗄'},
+ s3:{n:'S3',x:4,z:-.5,w:.8,h:.6,d:.8,c:'#4f9a3d',ic:'📦'},
+ sns:{n:'SNS',x:1.6,z:1.9,w:.6,h:.6,d:.6,c:'#d4447c',ic:'🔔'},
+ ntf:{n:'LINE / อีเมล',x:4,z:2,w:.6,h:.6,d:.6,c:'#8a5cc2',ic:'📲'},
+ api:{n:'API Gateway',x:6.4,z:-1.6,w:.7,h:.9,d:.7,c:'#b83a8f',ic:'🚪'},
+ web:{n:'coredashtech.com',x:8.7,z:-1.6,w:1,h:.8,d:.8,c:'#17284a',ic:'🖥',gold:1}
+};
+const LINKS=[['m1','dcc'],['m2','dcc'],['m3','dcc'],['dcc','iot'],['iot','rule'],['rule','lam'],['rule','s3'],['lam','ddb'],['lam','sns'],['sns','ntf'],['ddb','api'],['api','web']];
+const INFO={
+ m:['มิเตอร์น้ำ SMCV4','มิเตอร์ดิจิทัลที่วัดปริมาตรและอัตราการไหล พร้อมแรงดันแบตเตอรี่ ส่งค่าออกทางสายสัญญาณไปยัง DCC','free','อยู่ที่หน้างาน — ไม่ใช่บริการ AWS','เก็บเลข ID มิเตอร์ไว้ ใช้เป็นชื่อ “Thing” ใน IoT Core'],
+ dcc:['DCC · ตัวส่งสัญญาณมือถือ','รวบรวมค่าจากมิเตอร์ แล้วส่งข้อความ MQTT ผ่านเครือข่ายมือถือ (4G/NB-IoT) ด้วยใบรับรองประจำเครื่อง','free','อยู่ที่หน้างาน','ถ้าสัญญาณหาย DCC เก็บข้อมูลค้างไว้ในเครื่อง แล้วส่งรวดเมื่อกลับมาออนไลน์ (ลองสถานการณ์ “ออฟไลน์”)'],
+ iot:['AWS IoT Core','ประตูหน้าของระบบ: ตรวจใบรับรอง (X.509) ของอุปกรณ์ทุกเครื่องก่อนรับข้อความ ใครไม่มีใบรับรอง/สิทธิ์ ถูกปฏิเสธทันที','warn','คิดเงินตามจำนวนข้อความ — ดูตารางราคาล่าสุดของ AWS','สร้าง Thing + Certificate + Policy แยกต่อเครื่อง และให้สิทธิ์ publish เฉพาะ topic ของตัวเอง'],
+ rule:['IoT Rule (กฎคัดแยก)','เขียนด้วยภาษาคล้าย SQL เช่น SELECT * FROM \'coredash/water/+/data\' แล้วสั่งส่งข้อมูลไปบริการอื่นอัตโนมัติ ไม่ต้องมีเซิร์ฟเวอร์','warn','ค่าใช้จ่ายเล็กน้อยต่อการประมวลผลกฎ','เริ่มจากกฎง่าย ๆ ส่งตรงเข้า DynamoDB ก่อน แล้วค่อยเพิ่ม Lambda'],
+ lam:['AWS Lambda','โค้ดสั้น ๆ ที่ทำงานเมื่อมีข้อมูลเข้า — เช็คแบตต่ำ น้ำรั่ว ท่อแตก แล้วตัดสินใจว่าต้องเตือนหรือไม่ ไม่ต้องเช่าเซิร์ฟเวอร์','free','มีโควต้าฟรีรายเดือนค่อนข้างมาก (ตรวจเงื่อนไขล่าสุด)','เขียนให้ตอบกลับเร็ว ตั้ง timeout สั้น และไม่เก็บข้อมูลลับไว้ในโค้ด'],
+ ddb:['Amazon DynamoDB','ฐานข้อมูลที่ตอบเร็ว เหมาะเก็บ “ค่าล่าสุดและย้อนหลังสั้น ๆ” ของแต่ละมิเตอร์ ใช้ meterId เป็นคีย์หลัก และ timestamp เป็นคีย์เรียง','free','มีส่วนฟรีถาวรระดับหนึ่ง (ตรวจเงื่อนไขล่าสุด)','ตั้ง TTL ให้ลบข้อมูลเก่าอัตโนมัติ เพื่อคุมค่าเก็บข้อมูล'],
+ s3:['Amazon S3','ที่เก็บไฟล์ราคาถูก เหมาะเก็บข้อมูลดิบถาวร (เช่น ไฟล์ JSON รายวัน) ไว้ย้อนดูหรือวิเคราะห์ทีหลัง','free','ค่าเก็บต่อ GB ต่ำ มีโควต้าฟรีช่วงแรก','เปิด Block Public Access ทุกครั้ง ข้อมูลมิเตอร์ไม่ควรเปิดสาธารณะ'],
+ sns:['Amazon SNS','ระบบกระจายการแจ้งเตือน — Lambda ส่งข้อความเข้า “หัวข้อ” แล้ว SNS ส่งต่อไปยังอีเมล/SMS/เว็บฮุกได้หลายช่องทาง','free','อีเมลมีโควต้าฟรี SMS คิดเงินแยกตามประเทศ','เริ่มจากอีเมลก่อน ฟรีและทดสอบง่าย'],
+ ntf:['ช่องทางแจ้งเตือน','ปลายทางที่คนได้รับข้อความ เช่น อีเมลทีมซ่อม หรือส่งต่อเข้า LINE ผ่านเว็บฮุก (ต้องมีตัวกลางแปลงรูปแบบ)','free','ขึ้นกับช่องทางที่เลือก','แจ้งเฉพาะเหตุสำคัญ (ท่อแตก/น้ำรั่ว/แบตต่ำ) เพื่อไม่ให้ทีมเมินข้อความ'],
+ api:['Amazon API Gateway','ประตูให้เว็บเรียกขอข้อมูล: เว็บส่งคำขอ GET แล้ว API Gateway เรียก Lambda อ่าน DynamoDB กลับมา โดยตรวจสิทธิ์ก่อน','warn','คิดเงินตามจำนวนคำขอ — ใช้แบบ HTTP API จะถูกกว่า','เปิด CORS เฉพาะโดเมน coredashtech.com และต้องมีการยืนยันตัวตน'],
+ web:['เว็บ CoreDash (GitHub Pages)','หน้าเว็บของคุณที่โฮสต์บน GitHub เปิดให้ผู้ใช้ดูแดชบอร์ด โดยเรียก API ของ AWS ผ่านเบราว์เซอร์','free','GitHub Pages ฟรีสำหรับเว็บคงที่','ห้ามฝังคีย์ AWS ลงในหน้าเว็บ — เว็บเป็นสาธารณะ ใครก็เปิดดูโค้ดได้']
+};
+let sel='iot';
+function showInfo(id){sel=id;const k=N[id].meter?'m':id,i=INFO[k],nm=N[id].n;const tg={free:'ฟรี/โควต้าฟรี',warn:'ระวังค่าใช้จ่าย',paid:'เสียเงิน'}[i[2]];
+ $('info').innerHTML=`<h2><span style="font-size:26px">${N[id].ic}</span> ${i[0]} <span class="tag ${i[2]}">${tg}</span></h2><div>${i[1]}</div><h3>💸 ค่าใช้จ่าย</h3><div class="mut">${i[3]}</div><h3>✅ เคล็ดลับ</h3><div>${i[4]}</div>`;}
+
+/* ---------- scenarios ---------- */
+const SC=[
+ {k:'ok',t:'✅ ปกติ',d:'ส่งข้อมูลปกติทุกชุด'},
+ {k:'leak',t:'💧 น้ำรั่ว',d:'น้ำไหลต่อเนื่องกลางคืน → เตือน'},
+ {k:'low',t:'🔋 แบตต่ำ',d:'แรงดันต่ำกว่าเกณฑ์ → เตือน'},
+ {k:'burst',t:'💥 ท่อแตก',d:'อัตราไหลพุ่ง → เตือนด่วน'},
+ {k:'off',t:'📴 ออฟไลน์แล้วส่งรวด',d:'สัญญาณหาย ข้อมูลค้าง แล้วส่งพร้อมกัน'},
+ {k:'fake',t:'🚫 อุปกรณ์ปลอม',d:'ไม่มีใบรับรอง → IoT Core ปฏิเสธ'}
+];
+let scn='ok';
+$('scn').innerHTML=SC.map(s=>`<button class="chip ${s.k===scn?'on':''}" data-s="${s.k}" title="${s.d}">${s.t}</button>`).join('');
+const S={sent:0,rx:0,db:0,s3:0,al:0,rej:0,q:0};
+function stats(){['sent','rx','db','s3','al','rej','q'].forEach(k=>$('s_'+k).textContent=S[k]);$('p_q').style.display=scn==='off'||S.q?'':'none';$('bFlush').style.display=scn==='off'?'':'none';}
+document.querySelectorAll('#scn .chip').forEach(b=>b.onclick=()=>{scn=b.dataset.s;document.querySelectorAll('#scn .chip').forEach(x=>x.classList.toggle('on',x===b));log('y','เลือกสถานการณ์: '+SC.find(s=>s.k===scn).d);stats();});
+
+const logEl=$('log');
+function log(c,m){const d=document.createElement('div');const t=new Date().toLocaleTimeString('th-TH');d.innerHTML=`<span class="t">${t}</span> <span class="${c}"></span>`;d.lastChild.textContent=m;logEl.appendChild(d);while(logEl.children.length>60)logEl.removeChild(logEl.firstChild);logEl.scrollTop=logEl.scrollHeight;}
+
+/* ---------- projection ---------- */
+const cv=$('cv'),cx=cv.getContext('2d');
+let W=900,H=520,DPR=1;
+const MOB=window.innerWidth<700;
+const cam={yaw:MOB?-1.2:-.55,pitch:MOB?.7:.5,zoom:1,ty:0,tyaw:MOB?-1.2:-.55,tpitch:MOB?.7:.5};
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);const r=cv.getBoundingClientRect();W=r.width||900;H=r.height||520;cv.width=W*DPR;cv.height=H*DPR;}
+window.addEventListener('resize',resize);
+function proj(x,y,z){const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
+ const x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*cp-z1*sp,z2=y*sp+z1*cp;
+ const sc=(W<700?Math.min(W/9,H/15):Math.min(W/19,H/8.5))*cam.zoom,p=1/(1+z2*.035);
+ return {x:W/2+x1*sc*p,y:H*.58-(y1-.4)*sc*p,z:z2,s:sc*p};}
+const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.min(255,r*f)|0;g=Math.min(255,g*f)|0;b=Math.min(255,b*f)|0;return `rgb(${r},${g},${b})`;};
+const FACES=[[4,5,7,6,1],[1,0,2,3,.78],[5,1,3,7,.88],[0,4,6,2,.7],[6,7,3,2,1.18]];
+
+const FF=[1,.78,.88,.7,1.18];
+function drawBox(nd,glow){const hw=nd.w/2,hd=nd.d/2,V=[];for(let i=0;i<8;i++)V.push(proj(nd.x+(i&1?hw:-hw),(i&2?nd.h:0),nd.z+(i&4?hd:-hd)));
+ let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;V.forEach(v=>{mnx=Math.min(mnx,v.x);mxx=Math.max(mxx,v.x);mny=Math.min(mny,v.y);mxy=Math.max(mxy,v.y);});nd.bb=[mnx,mny,mxx,mxy];
+ const fl=[];FACES.forEach((f,fi)=>{const p=f.slice(0,4).map(i=>V[i]);let a=0;for(let i=0;i<4;i++){const q=p[(i+1)%4];a+=p[i].x*q.y-q.x*p[i].y;}if(a<0)fl.push({p,a,fi,z:(p[0].z+p[1].z+p[2].z+p[3].z)/4});});
+ cx.save();if(glow>0){cx.shadowColor=nd.gold?'#f0c14b':nd.c;cx.shadowBlur=30*glow;}
+ fl.sort((a,b)=>b.z-a.z).forEach(o=>{cx.beginPath();o.p.forEach((q,i)=>i?cx.lineTo(q.x,q.y):cx.moveTo(q.x,q.y));cx.closePath();cx.fillStyle=shade(nd.c,FF[o.fi]);cx.fill();cx.strokeStyle='#ffffff2a';cx.lineWidth=1;cx.stroke();});
+ cx.restore();
+ const top=proj(nd.x,nd.h,nd.z);nd.top=top;}
+
+/* ---------- packets ---------- */
+let packets=[],pulses={},t0=performance.now(),lastAuto=0,flushQ=[];
+const spd=()=>+$('spd').value;
+const pos=id=>N[id]?[N[id].x,N[id].h*.55,N[id].z]:null;
+function mk(path,col,o={}){packets.push(Object.assign({path,seg:0,t:0,col,wait:0,trail:[],then:[],kind:'d'},o));}
+function pulse(id,c){pulses[id]={t:1,c:c||'#fff'};}
+function payload(meterIdx){const id='6911'+String(1000+meterIdx*7).padStart(4,'0')+'0';let p={meterId:id,ts:new Date().toISOString(),total:+(1234.5+Math.random()*50).toFixed(2),flow:+(.4+Math.random()*2.2).toFixed(3),battery:+(3.12+Math.random()*.07).toFixed(2),rssi:-Math.round(70+Math.random()*25),alarm:{}};
+ if(scn==='leak'){p.flow=+(.35+Math.random()*.05).toFixed(3);p.alarm.leak=true;}
+ if(scn==='low'){p.battery=+(2.88+Math.random()*.05).toFixed(2);p.alarm.lowBattery=true;}
+ if(scn==='burst'){p.flow=+(55+Math.random()*20).toFixed(1);p.alarm.burst=true;}
+ return p;}
+function alarmOf(p){return p.alarm.leak?'น้ำรั่ว':p.alarm.lowBattery?'แบตต่ำ':p.alarm.burst?'ท่อแตก':null;}
+function sendOne(opts={}){const mi=Math.floor(Math.random()*3)+1,mid='m'+mi,p=payload(mi);
+ if(scn==='off'&&!opts.flush){S.q++;stats();log('y',`${mid.toUpperCase()}: ไม่มีสัญญาณ — เก็บชุดที่ ${S.q} ไว้ในเครื่อง`);flushQ.push(mi);$('payload').textContent=JSON.stringify(p,null,2);$('topic').textContent='ยังไม่ได้ส่ง — ค้างอยู่ในหน่วยความจำของ DCC';return;}
+ S.sent++;const fake=scn==='fake',al=alarmOf(p);
+ $('payload').textContent=JSON.stringify(p,null,2)+(fake?'\n// ⚠ ไม่มีใบรับรองที่ถูกต้อง':'');
+ $('topic').textContent='topic: coredash/water/'+p.meterId+'/data  ·  QoS 1  ·  TLS 1.2 (พอร์ต 8883)';
+ const m=packets.length;
+ const pk={path:[mid,'dcc','iot'],seg:0,t:0,col:fake?'#ff6b6b':(al?'#ffb347':'#7fd3ff'),wait:0,trail:[],kind:'d',p,fake,al,then:[]};packets.push(pk);
+ stats();log('c',`ส่ง MQTT จาก ${mid.toUpperCase()} (${p.meterId}) flow=${p.flow} m³/h battery=${p.battery}V`);}
+function arrive(pk,id){pulse(id,pk.col);
+ if(id==='iot'&&pk.kind==='d'){if(pk.fake){pk.dead=1;S.rej++;pulses.iot={t:1.4,c:'#ff4d4d'};log('r','IoT Core: ✕ ปฏิเสธการเชื่อมต่อ (ไม่มีใบรับรอง/สิทธิ์) — ข้อมูลไม่ถูกบันทึก');stats();bounce(pk);return;}
+  S.rx++;stats();log('g','IoT Core: ตรวจใบรับรองผ่าน ✓ รับข้อความ');pk.path=['iot','rule'];pk.seg=0;pk.t=0;pk.kind='d2';return;}
+ if(id==='rule'&&pk.kind==='d2'){log('y','IoT Rule: คัดแยก → Lambda + เก็บสำเนาลง S3');
+  mk(['rule','s3'],'#7be0a4',{kind:'s3'});pk.path=['rule','lam'];pk.seg=0;pk.t=0;pk.kind='d3';return;}
+ if(id==='lam'&&pk.kind==='d3'){const a=pk.al;log('y','Lambda: ตรวจค่า'+(a?' → พบ “'+a+'” ต้องเตือน':' → ปกติ'));
+  mk(['lam','ddb'],'#8fb2ff',{kind:'ddb'});if(a){mk(['lam','sns','ntf'],'#ff7aa8',{kind:'al',a});}pk.dead=1;return;}
+ if(id==='ddb'&&pk.kind==='ddb'){S.db++;stats();log('g','DynamoDB: บันทึกแถวใหม่แล้ว');pk.dead=1;return;}
+ if(id==='s3'&&pk.kind==='s3'){S.s3++;stats();log('g','S3: เก็บสำเนาดิบแล้ว');pk.dead=1;return;}
+ if(id==='ntf'&&pk.kind==='al'){S.al++;stats();log('r','🔔 ส่งแจ้งเตือน “'+pk.a+'” ถึงทีมซ่อมแล้ว');pk.dead=1;return;}
+ if(pk.kind==='q1'&&id==='web'){log('g','เว็บ: แสดงกราฟและตารางบนแดชบอร์ดแล้ว');pk.dead=1;return;}
+ if(pk.kind==='u'&&id==='ddb'){log('c','DynamoDB: อ่านข้อมูลล่าสุดส่งกลับ');mk(['ddb','api','web'],'#6fe3ff',{kind:'q1'});pk.dead=1;return;}
+}
+function bounce(pk){pk.back=1;pk.path=['iot','dcc'];pk.seg=0;pk.t=0;pk.dead=0;pk.kind='x';pk.life=1;}
+function step(dt){const sp=spd();
+ packets.forEach(pk=>{if(pk.dead)return;if(pk.wait>0){pk.wait-=dt;return;}
+  const a=pos(pk.path[pk.seg]),b=pos(pk.path[pk.seg+1]);if(!a||!b){pk.dead=1;return;}
+  const dx=b[0]-a[0],dz=b[2]-a[2],len=Math.hypot(dx,dz)||1;pk.t+=dt*sp*2.6/len;
+  if(pk.kind==='x'){pk.life-=dt*sp*.9;if(pk.life<=0){pk.dead=1;return;}}
+  if(pk.t>=1){const id=pk.path[pk.seg+1];pk.seg++;pk.t=0;if(pk.kind!=='x'){arrive(pk,id);}if(pk.dead)return;pk.wait=.08/sp;if(pk.seg>=pk.path.length-1&&pk.kind!=='d'&&pk.kind!=='d2'&&pk.kind!=='d3'&&pk.kind!=='x'){if(!pk.dead)pk.dead=1;}}
+  const e=pk.t<.5?2*pk.t*pk.t:1-Math.pow(-2*pk.t+2,2)/2,q=pk.path[pk.seg+1]?pos(pk.path[pk.seg+1]):b;
+  pk.x=a[0]+(q[0]-a[0])*e;pk.y=a[1]+Math.sin(pk.t*Math.PI)*.35+.1;pk.z=a[2]+(q[2]-a[2])*e;
+  pk.trail.push([pk.x,pk.y,pk.z]);if(pk.trail.length>14)pk.trail.shift();});
+ packets=packets.filter(p=>!p.dead);for(const k in pulses){pulses[k].t-=dt*1.5;if(pulses[k].t<=0)delete pulses[k];}}
+
+/* ---------- draw ---------- */
+const ORDER=Object.keys(N);
+function frame(now){const dt=Math.min(.05,(now-t0)/1000);t0=now;
+ if(!drag){cam.yaw+=(cam.tyaw-cam.yaw)*.1;cam.pitch+=(cam.tpitch-cam.pitch)*.1;}
+ if($('auto').checked&&now-lastAuto>1400/spd()){lastAuto=now;sendOne();}
+ step(dt);
+ cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
+ /* grid */
+ cx.lineWidth=1;for(let i=-10;i<=10;i++){let a=proj(i,0,-4),b=proj(i,0,4);cx.strokeStyle='#ffffff10';cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}
+ for(let j=-4;j<=4;j++){let a=proj(-10,0,j),b=proj(10,0,j);cx.strokeStyle='#ffffff10';cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}
+ /* links */
+ LINKS.forEach(([a,b])=>{const A=proj(N[a].x,.05,N[a].z),B=proj(N[b].x,.05,N[b].z);cx.strokeStyle='#4a6aa8';cx.lineWidth=2.2;cx.setLineDash([6,6]);cx.beginPath();cx.moveTo(A.x,A.y);cx.lineTo(B.x,B.y);cx.stroke();cx.setLineDash([]);});
+ /* zones */
+ zone('หน้างาน',-8.4,-4.6,'#2f8a8a');zone('AWS Cloud',-3.6,5,'#e0902a');zone('เว็บไซต์',5.6,9.4,'#f0c14b');
+ /* boxes sorted */
+ const list=ORDER.map(k=>({k,n:N[k],z:proj(N[k].x,0,N[k].z).z})).sort((a,b)=>b.z-a.z);
+ list.forEach(o=>{const pu=pulses[o.k];drawBox(o.n,(pu?pu.t:0)+(o.k===sel?.35:0));});
+ /* queued stack at meters */
+ if(S.q>0){['m1','m2','m3'].forEach((k,i)=>{const n=Math.min(6,Math.ceil(S.q/3));for(let j=0;j<n;j++){const p=proj(N[k].x-.45-j*.12,.12+j*.1,N[k].z);cx.fillStyle='#ffb347';cx.beginPath();cx.arc(p.x,p.y,Math.max(3,p.s*.09),0,7);cx.fill();}});}
+ /* packets */
+ packets.forEach(pk=>{if(pk.x==null)return;pk.trail.forEach((t,i)=>{const p=proj(t[0],t[1],t[2]);cx.globalAlpha=i/pk.trail.length*.45;cx.fillStyle=pk.col;cx.beginPath();cx.arc(p.x,p.y,Math.max(1.5,p.s*.06*(i/pk.trail.length)),0,7);cx.fill();});cx.globalAlpha=1;
+  const p=proj(pk.x,pk.y,pk.z);cx.save();cx.shadowColor=pk.col;cx.shadowBlur=18;cx.fillStyle=pk.kind==='x'?'#ff5a5a':pk.col;cx.beginPath();cx.arc(p.x,p.y,Math.max(4,p.s*.11),0,7);cx.fill();cx.restore();
+  cx.fillStyle='#fff';cx.beginPath();cx.arc(p.x,p.y,Math.max(1.5,p.s*.04),0,7);cx.fill();});
+ /* labels */
+ cx.textAlign='center';list.slice().reverse().forEach(o=>{const n=o.n;if(!n.top)return;const sz=Math.max(11,Math.min(15,n.top.s*.26));cx.font=`700 ${sz}px Sarabun,system-ui,sans-serif`;
+  const y=n.top.y-8,txt=n.n;const w=cx.measureText(txt).width+14;cx.fillStyle=o.k===sel?'#f0c14b':'#0b1429dd';rr(n.top.x-w/2,y-sz-4,w,sz+8,8);cx.fill();cx.fillStyle=o.k===sel?'#0f1b33':'#e6eeff';cx.fillText(txt,n.top.x,y);
+  cx.font=`${sz*1.5}px system-ui`;cx.fillText(n.ic,n.top.x,n.top.y+n.h*n.top.s*.45+0);});
+ requestAnimationFrame(frame);}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();}
+function zone(t,x0,x1,c){const a=proj(x0,.02,-3.9),b=proj(x1,.02,-3.9),c2=proj(x1,.02,3.9),d=proj(x0,.02,3.9);cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.lineTo(c2.x,c2.y);cx.lineTo(d.x,d.y);cx.closePath();cx.fillStyle=c+'14';cx.fill();cx.strokeStyle=c+'66';cx.lineWidth=1.2;cx.stroke();cx.fillStyle=c;cx.font='700 12px Sarabun,system-ui,sans-serif';cx.textAlign='left';cx.fillText(t,d.x+6,d.y-6);cx.textAlign='center';}
+
+/* ---------- interaction ---------- */
+let drag=false,dx0=0,dy0=0,moved=0,pts=new Map(),pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=true;dx0=e.clientX;dy0=e.clientY;moved=0;if(pts.size===2){const v=[...pts.values()];pinch=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);}});
+cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===2){const v=[...pts.values()],d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);if(pinch)cam.zoom=Math.max(.5,Math.min(2.5,cam.zoom*d/pinch));pinch=d;moved=99;return;}
+ const mx=e.clientX-o[0],my=e.clientY-o[1];moved+=Math.abs(mx)+Math.abs(my);cam.yaw+=mx*.006;cam.pitch=Math.max(.08,Math.min(1.45,cam.pitch+my*.006));cam.tyaw=cam.yaw;cam.tpitch=cam.pitch;});
+cv.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!pts.size){drag=false;if(moved<6){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null;ORDER.forEach(k=>{const b=N[k].bb;if(b&&x>=b[0]-6&&x<=b[2]+6&&y>=b[1]-22&&y<=b[3]+6){if(!best||N[k].top&&best.top&&N[k].top.z<best.top.z)best=N[k];best.id=k;}});if(best){const k=ORDER.find(i=>N[i]===best);showInfo(k);}}}});
+cv.addEventListener('wheel',e=>{e.preventDefault();cam.zoom=Math.max(.5,Math.min(2.5,cam.zoom*(e.deltaY<0?1.08:.92)));},{passive:false});
+document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;cam.tyaw=v==='iso'?(MOB?-1.2:-.55):0;cam.tpitch=v==='iso'?(MOB?.7:.5):v==='front'?.08:1.4;cam.zoom=1;});
+$('bSend').onclick=()=>sendOne();
+$('bBurst').onclick=()=>{for(let i=0;i<10;i++)setTimeout(()=>sendOne(),i*160/spd());};
+$('bFlush').onclick=()=>{if(!flushQ.length){log('y','ไม่มีข้อมูลค้างให้ส่ง');return;}const n=flushQ.length;log('g','📶 DCC กลับมาออนไลน์ — ส่งข้อมูลที่ค้าง '+n+' ชุดพร้อมกัน');flushQ.forEach((mi,i)=>setTimeout(()=>{S.q=Math.max(0,S.q-1);sendOne({flush:1});stats();},i*140/spd()));flushQ=[];setTimeout(()=>{S.q=0;stats();},n*140/spd()+50);};
+$('bUser').onclick=()=>{log('c','ผู้ใช้เปิดแดชบอร์ด → เว็บเรียก API');mk(['web','api','lam','ddb'],'#6fe3ff',{kind:'u'});pulse('web','#6fe3ff');};
+$('bReset').onclick=()=>{for(const k in S)S[k]=0;flushQ=[];packets=[];stats();logEl.innerHTML='';};
+
+/* ---------- lessons ---------- */
+const LS=[
+ {t:'ทำให้บัญชีปลอดภัยก่อน',m:'15 นาที',b:'<ol><li>เข้าบัญชีด้วยอีเมลที่สมัคร (Root user) แล้วเปิด <b>MFA</b> (แอปยืนยันตัวตน) ที่เมนู Security credentials</li><li>สร้างผู้ใช้สำหรับทำงานประจำวันด้วย <b>IAM Identity Center</b> หรือ IAM user แล้วใช้ผู้ใช้นี้แทน Root</li><li>เก็บรหัสผ่านใน Password manager ไม่จดลงไฟล์</li></ol><div class="warnbox">ห้ามใช้ Root user ทำงานประจำ และห้ามสร้าง Access Key ให้ Root</div>'},
+ {t:'ตั้งงบและแจ้งเตือนค่าใช้จ่าย',m:'10 นาที',b:'<ol><li>ที่เมนูซ้ายของหน้า Cost Management (ตามภาพที่คุณส่งมา) เลือก <b>Budgets</b> → Create budget</li><li>เลือก Monthly cost budget ใส่จำนวนเงินเล็ก ๆ เช่น 5 USD</li><li>ใส่อีเมลรับแจ้งเตือนที่ 50% / 80% / 100%</li><li>เปิดดูหน้า Free Tier สัปดาห์ละครั้งเพื่อดูว่าบริการไหนใกล้เต็มโควต้า</li></ol><div class="tipbox">แผน Free plan ใช้เครดิตครอบค่าบริการ แต่การตั้งงบคือเข็มขัดนิรภัยที่ดีที่สุด</div>'},
+ {t:'เลือก Region และทำความรู้จัก Console',m:'10 นาที',b:'<ol><li>มุมขวาบนของ Console เลือก Region ให้ใกล้ผู้ใช้ เช่น <b>Asia Pacific (Singapore) ap-southeast-1</b></li><li>บริการ IoT, Lambda, DynamoDB ต้องอยู่ <b>Region เดียวกัน</b> ไม่เช่นนั้นจะมองไม่เห็นกัน</li><li>ใช้ช่อง Search ค้นหา “IoT Core” แล้วปักหมุดบริการที่ใช้บ่อย</li></ol><div class="mut">ภาพที่คุณส่งมาอยู่ที่ us-east-1 — ใช้ได้เช่นกัน แต่ต้องใช้ Region เดิมตลอดทั้งโปรเจกต์</div>'},
+ {t:'สร้าง “Thing” + ใบรับรอง + สิทธิ์ ใน IoT Core',m:'30 นาที',b:'<ol><li>IoT Core → Manage → Things → Create thing ตั้งชื่อเป็นเลข ID มิเตอร์ เช่น <code>691100100</code></li><li>เลือก Auto-generate certificate แล้ว <b>ดาวน์โหลดไฟล์ทั้งหมด</b> (cert, private key, AmazonRootCA1) — ดาวน์โหลดคีย์ได้ครั้งเดียว</li><li>สร้าง Policy ให้ publish ได้เฉพาะ topic ของเครื่องตัวเอง (ดูแท็บ “โค้ดตัวอย่าง”)</li><li>Activate ใบรับรอง แล้วจดค่า Endpoint จาก Settings</li></ol><div class="warnbox">ไฟล์ private key เปรียบเหมือนกุญแจบ้าน — เก็บในเครื่องมิเตอร์/โฟลเดอร์ส่วนตัวเท่านั้น <b>ห้ามอัปขึ้น GitHub</b></div>'},
+ {t:'ทดสอบส่งข้อความ MQTT',m:'20 นาที',b:'<ol><li>IoT Core → MQTT test client → Subscribe หัวข้อ <code>coredash/water/+/data</code></li><li>กด Publish ข้อความตัวอย่างจากหน้าเดียวกัน แล้วดูว่าข้อความโผล่ในช่อง Subscribe</li><li>ลองส่งจากเครื่องคอมด้วยคำสั่ง mosquitto_pub หรือ Node script (ดูแท็บโค้ด)</li></ol><div class="tipbox">ถ้าเห็นข้อความโผล่ แปลว่า “ด่านหน้า” ใช้งานได้แล้ว ขั้นต่อไปคือเก็บมันลงฐานข้อมูล</div>'},
+ {t:'สร้าง IoT Rule เก็บเข้า DynamoDB',m:'30 นาที',b:'<ol><li>DynamoDB → Create table ชื่อ <code>meter_readings</code> คีย์หลัก <code>meterId</code> (String) และคีย์เรียง <code>ts</code> (Number)</li><li>IoT Core → Message routing → Rules → Create rule ใส่ SQL จากแท็บโค้ด</li><li>Action: ส่งเข้า DynamoDB (ให้ระบบสร้าง IAM role ให้)</li><li>ส่งข้อความทดสอบอีกครั้ง แล้วเปิด Explore items ดูแถวใหม่</li></ol>'},
+ {t:'ใส่ Lambda ตรวจค่า + แจ้งเตือน SNS',m:'45 นาที',b:'<ol><li>SNS → Create topic ชื่อ <code>coredash-alerts</code> แล้ว Subscribe ด้วยอีเมลของคุณ และกดยืนยันในอีเมล</li><li>Lambda → Create function (Node.js 20) วางโค้ดจากแท็บโค้ด</li><li>ให้ Lambda มีสิทธิ์เขียน DynamoDB และ Publish SNS เท่าที่จำเป็น</li><li>เปลี่ยน Action ของ Rule ให้เรียก Lambda แล้วลองสถานการณ์ “น้ำรั่ว” ดูว่าอีเมลมาไหม</li></ol>'},
+ {t:'เปิด API ให้เว็บ coredashtech.com ดึงข้อมูล',m:'45 นาที',b:'<ol><li>สร้าง Lambda ตัวอ่านข้อมูล (query DynamoDB ตาม meterId)</li><li>API Gateway → สร้าง <b>HTTP API</b> เชื่อมกับ Lambda เส้นทาง <code>GET /meters/{id}/latest</code></li><li>เปิด CORS ให้เฉพาะ <code>https://www.coredashtech.com</code></li><li>ใส่การยืนยันตัวตน (JWT / Cognito) — อย่าเปิด API สาธารณะโดยไม่มีล็อก</li><li>ในหน้าเว็บเรียกด้วย <code>fetch()</code> (ดูแท็บโค้ด)</li></ol><div class="warnbox">เว็บบน GitHub Pages เป็นสาธารณะ — ห้ามฝังคีย์ AWS ในหน้า ใช้ API + การยืนยันตัวตนเท่านั้น</div>'},
+ {t:'เฝ้าระวัง ทำความสะอาด และทบทวนค่าใช้จ่าย',m:'20 นาที',b:'<ol><li>CloudWatch → ตั้ง Alarm เมื่อ Lambda error สูงผิดปกติ</li><li>ตั้ง TTL ให้ตาราง DynamoDB ลบข้อมูลเก่าเอง</li><li>ลบ Thing/Rule/Lambda ที่ทดลองเสร็จแล้ว</li><li>ดู Cost Explorer ทุกสัปดาห์ ช่วงแรกของการทดลอง</li></ol><div class="tipbox">ตัดสินใจเรื่องขยายเป็นหลายร้อยมิเตอร์ ให้ใช้แท็บ “คำนวณค่าใช้จ่าย” ประเมินก่อน</div>'}
+];
+let done=store.get('aws_lab_done',[]);
+function renderLessons(){$('lessons').innerHTML=LS.map((l,i)=>`<details class="lsn ${done.includes(i)?'done':''}" ${i===0&&!done.length?'open':''}><summary><span class="n">${done.includes(i)?'✓':i+1}</span>${l.t}<span class="tm">⏱ ${l.m}</span></summary><div class="bd">${l.b}<label class="ck"><input type="checkbox" data-l="${i}" ${done.includes(i)?'checked':''}> ทำขั้นนี้เสร็จแล้ว</label></div></details>`).join('');
+ document.querySelectorAll('#lessons input[data-l]').forEach(c=>c.onchange=()=>{const i=+c.dataset.l;done=done.filter(x=>x!==i);if(c.checked)done.push(i);store.set('aws_lab_done',done);const op=[...document.querySelectorAll('#lessons details')].map(d=>d.open);renderLessons();document.querySelectorAll('#lessons details').forEach((d,j)=>d.open=op[j]);});
+ const p=Math.round(done.length/LS.length*100);$('progBar').style.width=p+'%';$('progTx').textContent=`ทำแล้ว ${done.length} / ${LS.length} ขั้น (${p}%)`+(done.length===LS.length?' 🎉 เยี่ยมมาก!':'');}
+renderLessons();
+$('archgrid').innerHTML=[['☁️','AWS IoT Core','รับข้อมูลมิเตอร์อย่างปลอดภัย'],['🔀','IoT Rules','คัดแยกข้อมูลไปปลายทาง'],['λ','Lambda','ตรวจค่า ตัดสินใจเตือน'],['🗄','DynamoDB','เก็บค่าล่าสุด/ย้อนหลังสั้น'],['📦','S3','เก็บข้อมูลดิบถาวร'],['🔔','SNS','แจ้งเตือนอีเมล/SMS'],['🚪','API Gateway','ให้เว็บดึงข้อมูล'],['📈','CloudWatch','เฝ้าดูระบบและตั้งสัญญาณเตือน'],['🔐','IAM','ควบคุมว่าใครทำอะไรได้']].map(a=>`<div class="ac"><div class="ic">${a[0]}</div><b>${a[1]}</b><span class="mut">${a[2]}</span></div>`).join('');
+
+/* ---------- code ---------- */
+const CODE=[
+ {k:'payload',t:'📨 ข้อความมิเตอร์ (JSON)',d:'รูปแบบข้อมูลที่ DCC ส่งขึ้น topic coredash/water/{meterId}/data',c:['{','  "meterId": "691100100",','  "ts": 1765240800000,','  "total": 1234.56,','  "flow": 1.275,','  "battery": 3.14,','  "rssi": -82,','  "alarm": { "leak": false, "burst": false, "lowBattery": false }','}']},
+ {k:'policy',t:'🔐 IoT Policy (สิทธิ์น้อยที่สุด)',d:'ให้เครื่องเชื่อมต่อและส่งได้เฉพาะ topic ของตัวเอง ใช้ตัวแปรชื่อ Thing',c:['{','  "Version": "2012-10-17",','  "Statement": [','    { "Effect": "Allow", "Action": "iot:Connect",','      "Resource": "arn:aws:iot:ap-southeast-1:ACCOUNT_ID:client/${iot:Connection.Thing.ThingName}" },','    { "Effect": "Allow", "Action": "iot:Publish",','      "Resource": "arn:aws:iot:ap-southeast-1:ACCOUNT_ID:topic/coredash/water/${iot:Connection.Thing.ThingName}/data" }','  ]','}']},
+ {k:'rule',t:'🔀 IoT Rule (SQL)',d:'ดึง meterId จากชื่อ topic และใส่เวลาของเซิร์ฟเวอร์ แล้วส่งต่อให้ Lambda / DynamoDB',c:["SELECT *, topic(3) AS meterId, timestamp() AS ts","FROM 'coredash/water/+/data'"]},
+ {k:'lambda',t:'λ Lambda ตรวจค่าและแจ้งเตือน',d:'Node.js 20 · AWS SDK v3 · ตั้งตัวแปรสภาพแวดล้อม TABLE และ TOPIC_ARN',c:["import { DynamoDBClient } from '@aws-sdk/client-dynamodb';","import { DynamoDBDocumentClient, PutCommand } from '@aws-sdk/lib-dynamodb';","import { SNSClient, PublishCommand } from '@aws-sdk/client-sns';","","const db = DynamoDBDocumentClient.from(new DynamoDBClient({}));","const sns = new SNSClient({});","","export const handler = async (e) => {","  const a = e.alarm || {};","  const ttl = Math.floor(Date.now() / 1000) + 90 * 86400; // ลบเองหลัง 90 วัน","  await db.send(new PutCommand({","    TableName: process.env.TABLE,","    Item: { meterId: e.meterId, ts: e.ts, total: e.total, flow: e.flow, battery: e.battery, rssi: e.rssi, alarm: a, ttl }","  }));","","  const reasons = [];","  if (a.burst) reasons.push('ท่อแตก');","  if (a.leak) reasons.push('น้ำรั่ว');","  if (a.lowBattery || e.battery < 3.0) reasons.push('แบตต่ำ');","","  if (reasons.length) {","    await sns.send(new PublishCommand({","      TopicArn: process.env.TOPIC_ARN,","      Subject: 'CoreDash: มิเตอร์ ' + e.meterId + ' ' + reasons.join(', '),","      Message: JSON.stringify(e, null, 2)","    }));","  }","  return { ok: true };","};"]},
+ {k:'table',t:'🗄 ออกแบบตาราง DynamoDB',d:'ตั้งค่าตอนสร้างตาราง — คีย์ดีทำให้ดึงค่าล่าสุดเร็วและถูก',c:['Table name : meter_readings','Partition key : meterId (String)','Sort key      : ts (Number, epoch ms)','TTL attribute : ttl   (เปิดใช้งานใน Additional settings)','','ดึงค่าล่าสุด: Query meterId = :id, ScanIndexForward = false, Limit = 1']},
+ {k:'cli',t:'⌨ ทดสอบส่งด้วย AWS CLI',d:'ใช้ทดสอบส่งข้อความโดยไม่ต้องมีมิเตอร์ (ต้องตั้ง aws configure ด้วยผู้ใช้ IAM ของคุณก่อน)',c:['aws iot-data publish \\','  --region ap-southeast-1 \\','  --topic "coredash/water/691100100/data" \\','  --cli-binary-format raw-in-base64-out \\','  --payload \'{"meterId":"691100100","total":1234.5,"flow":1.2,"battery":3.14,"rssi":-80,"alarm":{}}\'']},
+ {k:'mqtt',t:'📟 ส่งแบบเครื่องจริงด้วย mosquitto_pub',d:'จำลองการทำงานของ DCC ด้วยใบรับรองของ Thing (แก้ endpoint ให้ตรงของคุณ)',c:['mosquitto_pub \\','  -h xxxxxxxxxxxx-ats.iot.ap-southeast-1.amazonaws.com -p 8883 \\','  --cafile AmazonRootCA1.pem --cert device.pem.crt --key private.pem.key \\','  -q 1 -t "coredash/water/691100100/data" \\','  -m \'{"meterId":"691100100","total":1234.5,"flow":1.2,"battery":3.14,"rssi":-80,"alarm":{}}\'']},
+ {k:'web',t:'🖥 ดึงข้อมูลจากหน้าเว็บ (coredashtech.com)',d:'เรียก API ที่คุณสร้าง — ไม่มีคีย์ AWS ในหน้าเว็บ ใช้โทเคนที่ได้จากการล็อกอิน',c:["const API = 'https://YOUR_API_ID.execute-api.ap-southeast-1.amazonaws.com';","","async function latest(meterId, token) {","  const r = await fetch(API + '/meters/' + encodeURIComponent(meterId) + '/latest', {","    headers: { Authorization: 'Bearer ' + token }","  });","  if (!r.ok) throw new Error('API ' + r.status);","  return r.json();   // { meterId, ts, total, flow, battery, ... }","}","","latest('691100100', userToken).then(d => console.log(d));"]},
+ {k:'lambdaR',t:'λ Lambda ตัวอ่านข้อมูล (สำหรับ API)',d:'คืนค่าล่าสุดของมิเตอร์ที่ร้องขอ',c:["import { DynamoDBClient } from '@aws-sdk/client-dynamodb';","import { DynamoDBDocumentClient, QueryCommand } from '@aws-sdk/lib-dynamodb';","const db = DynamoDBDocumentClient.from(new DynamoDBClient({}));","","export const handler = async (e) => {","  const id = e.pathParameters && e.pathParameters.id;","  if (!id || !/^[0-9]{6,12}$/.test(id)) return { statusCode: 400, body: 'bad id' };","  const r = await db.send(new QueryCommand({","    TableName: process.env.TABLE,","    KeyConditionExpression: 'meterId = :m',","    ExpressionAttributeValues: { ':m': id },","    ScanIndexForward: false, Limit: 1","  }));","  return { statusCode: 200, headers: { 'content-type': 'application/json' }, body: JSON.stringify(r.Items[0] || null) };","};"]}
+];
+let ck=CODE[0].k;
+function renderCode(){$('codeTabs').innerHTML=CODE.map(c=>`<button class="chip ${c.k===ck?'on':''}" data-c="${c.k}">${c.t}</button>`).join('');
+ const c=CODE.find(x=>x.k===ck);$('codeBox').innerHTML=`<div class="card"><h2>${c.t}</h2><div class="mut">${c.d}</div><div class="pre"><button class="cp">คัดลอก</button><pre></pre></div></div>`;
+ const pre=$('codeBox').querySelector('pre');pre.textContent=c.c.join('\n');
+ $('codeBox').querySelector('.cp').onclick=function(){const t=c.c.join('\n');const done=()=>{this.textContent='คัดลอกแล้ว ✓';setTimeout(()=>this.textContent='คัดลอก',1500);};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{sel2(pre);});else sel2(pre);};
+ document.querySelectorAll('#codeTabs .chip').forEach(b=>b.onclick=()=>{ck=b.dataset.c;renderCode();});}
+function sel2(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);}
+renderCode();
+
+/* ---------- cost ---------- */
+function calc(){const v=id=>Math.max(0,+$(id).value||0),n=v('c_n'),iv=Math.max(1,v('c_i')),kb=v('c_kb'),ret=v('c_ret');
+ const msgs=n*(43200/iv),units=Math.ceil(kb/5),iotMsgs=msgs*Math.max(1,units),
+  gbS3=msgs*kb/1048576,gbDdb=msgs*(ret/30)*kb/1048576;
+ const rows=[['IoT Core — ข้อความ',iotMsgs,iotMsgs/1e6*v('p_iot'),'ข้อความ'],['Lambda — การเรียกใช้',msgs,msgs/1e6*v('p_lam'),'ครั้ง'],['DynamoDB — การเขียน',msgs,msgs/1e6*v('p_ddb'),'ครั้ง'],['S3 — เก็บข้อมูลดิบ (สะสม 1 เดือน)',gbS3,gbS3*v('p_s3'),'GB']];
+ let tot=0;$('calBody').innerHTML=rows.map(r=>{tot+=r[2];return `<tr><td>${r[0]}</td><td class="r">${r[1]>=1000?Math.round(r[1]).toLocaleString('th-TH'):r[1].toFixed(2)} ${r[3]}</td><td class="r">$${r[2].toFixed(2)}</td></tr>`;}).join('')+`<tr><td colspan="3" class="mut">ยังไม่รวม: API Gateway, SNS, การรับส่งข้อมูล, CloudWatch Logs และค่าเก็บ DynamoDB (ประมาณ ${gbDdb.toFixed(2)} GB) — ตรวจจริงใน Pricing Calculator</td></tr>`;
+ $('calTot').textContent='≈ $'+tot.toFixed(2)+' / เดือน';$('calTh').textContent='ประมาณ '+Math.round(tot*36).toLocaleString('th-TH')+' บาท (สมมติ 36 บาท/ดอลลาร์) · '+Math.round(msgs).toLocaleString('th-TH')+' ข้อความต่อเดือน · ต่อมิเตอร์ ≈ $'+(n?tot/n:0).toFixed(3)+' / เดือน';}
+['c_n','c_i','c_kb','c_ret','p_iot','p_lam','p_ddb','p_s3'].forEach(i=>$(i).oninput=calc);calc();
+
+/* ---------- quiz ---------- */
+const QZ=[
+ ['ข้อมูลจากมิเตอร์ต้องผ่านด่านไหนก่อน เพื่อพิสูจน์ว่าเป็นเครื่องจริง?',['API Gateway','AWS IoT Core (ตรวจใบรับรอง)','S3'],1,'IoT Core ตรวจใบรับรอง X.509 ของอุปกรณ์ก่อนรับข้อความ ใครไม่มีสิทธิ์จะถูกปฏิเสธ'],
+ ['ไฟล์ private key ของมิเตอร์ ควรทำอย่างไร?',['อัปขึ้น GitHub เพื่อสำรอง','ฝังไว้ในหน้าเว็บ','เก็บลับเฉพาะในเครื่องมิเตอร์ ห้ามขึ้น GitHub'],2,'GitHub Pages เป็นสาธารณะ ใครได้ key ไปก็ปลอมเป็นมิเตอร์ของคุณได้'],
+ ['ทำไมต้องใช้ Region เดียวกันทั้งโปรเจกต์?',['เพื่อความสวยงาม','เพราะ IoT, Lambda, DynamoDB อยู่แยกกันตาม Region ถ้าต่างกันจะมองไม่เห็นกัน','เพราะ Region เดียวฟรีทุกบริการ'],1,'ทรัพยากรของ AWS ผูกกับ Region เมื่อสร้างไว้คนละที่ ต้องตั้งค่าข้ามภูมิภาคเพิ่ม'],
+ ['ข้อใดช่วยลดค่าใช้จ่ายได้มากที่สุดเมื่อมีมิเตอร์เป็นพันเครื่อง?',['ส่งข้อมูลถี่ขึ้นเป็นทุกวินาที','ส่งเป็นชุดทุก 15 นาที และตั้ง TTL ลบข้อมูลเก่า','ปิด Budget alert'],1,'ค่าใช้จ่ายหลักมาจากจำนวนข้อความ ลดความถี่และลบข้อมูลเก่าอัตโนมัติ'],
+ ['เว็บ coredashtech.com ควรดึงข้อมูลจาก AWS อย่างไรให้ปลอดภัย?',['ฝัง Access Key ในหน้าเว็บ','เรียก API Gateway ที่มีการยืนยันตัวตน และเปิด CORS เฉพาะโดเมน','เปิด DynamoDB เป็นสาธารณะ'],1,'อย่าฝังคีย์ในหน้าเว็บ ให้ผ่าน API ที่ตรวจสิทธิ์ทุกคำขอ'],
+ ['ในโหมดจำลอง สถานการณ์ “ออฟไลน์แล้วส่งรวด” สอนเรื่องอะไร?',['DCC เก็บข้อมูลค้างไว้ แล้วส่งรวดเมื่อสัญญาณกลับ ดังนั้นระบบต้องรับข้อมูลที่มาพร้อมกันและเวลาย้อนหลังได้','ข้อมูลที่ค้างจะหายไปเอง','IoT Core จะปิดตัวลง'],0,'ควรใช้เวลาจากตัวมิเตอร์ (ts) ไม่ใช่เวลาที่เซิร์ฟเวอร์ได้รับ เพื่อเรียงกราฟให้ถูกต้อง']
+];
+let qs=0,qa=0;
+function renderQuiz(){$('quizBox').innerHTML=QZ.map((q,i)=>`<div class="q" id="q${i}"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button data-q="${i}" data-a="${j}">${o}</button>`).join('')}<div class="ex">💡 ${q[3]}</div></div>`).join('');
+ document.querySelectorAll('#quizBox button').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,j=+b.dataset.a,box=$('q'+i);if(box.classList.contains('done'))return;box.classList.add('done');qa++;const ok=j===QZ[i][2];if(ok)qs++;b.classList.add(ok?'ok':'no');if(!ok)box.querySelectorAll('button')[QZ[i][2]].classList.add('ok');$('qScore').textContent=qs+' / '+qa;});}
+renderQuiz();
+
+/* ---------- init ---------- */
+showInfo('iot');stats();resize();
+const h=location.hash.slice(1);if(['sim','guide','code','cost','quiz'].includes(h))tab(h);
+log('y','พร้อมแล้ว — เลือกสถานการณ์แล้วกด “ส่งข้อมูล”');
+requestAnimationFrame(t=>{t0=t;frame(t);});
+})();
+</script>
+</body>
+</html>
