@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreDash Gateway Lab</title>
+<meta name="description" content="Raspberry Pi gateway lab: 3D board, 10 ways to connect devices, simulation to AWS and CoreDash web and phone, and step-by-step install.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f6f1;--card:#fff;--soft:#f1eee7;--line:#ddd8cc;--ink:#172033;--mut:#46536a;--ac:#946a00;--acs:#f6ecd0;--acd:#6b4c00;--acfg:#fff;
+--ok:#1b7a4b;--warn:#a85f00;--bad:#b3261e;--c-tel:#2f6fe0;--c-rd:#0b8ea6;--c-cm:#d97706;--hd1:#1b2a47;--hd2:#2c4470;--fs:17px}
+*{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;font-size:1rem}
+a{color:var(--acd)}
+button{font:inherit;color:inherit;cursor:pointer}
+header{background:linear-gradient(135deg,var(--hd1),var(--hd2));color:#fff;padding:.9rem 1.2rem 0}
+.top{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.logo{width:2.6rem;height:2.6rem;border-radius:50%;background:#f0c14b;color:#1b2a47;display:grid;place-items:center;font-weight:800;font-size:1.3rem;flex:none}
+h1{margin:0;font-size:1.35rem;line-height:1.25;font-weight:800}
+h1 small{display:block;font-size:.82rem;font-weight:500;opacity:.9}
+.sp{flex:1}
+.tools{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:#ffffff26;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#fff;padding:.25rem .8rem;border-radius:999px;font-weight:700}
+.seg button.on{background:#f0c14b;color:#1b2a47}
+.pill{border:1px solid #ffffff66;background:#ffffff14;color:#fff;border-radius:999px;padding:.28rem .8rem;text-decoration:none;font-size:.88rem;white-space:nowrap}
+.pill:hover{background:#ffffff2e}
+.pal{display:inline-flex;gap:.3rem;align-items:center;background:#ffffff1f;border-radius:999px;padding:.28rem .5rem}
+.pal i{width:1.15rem;height:1.15rem;border-radius:50%;border:2px solid #fff9;cursor:pointer;display:block}
+.pal i.on{border-color:#fff;box-shadow:0 0 0 2px #0006}
+.notice{max-width:1240px;margin:.7rem auto 0;background:#fff4d6;color:#5a3d00;border-radius:12px 12px 0 0;padding:.5rem .9rem;font-size:.9rem}
+[data-theme=dark] .notice{background:#3a3118;color:#f3dfa3}
+.tabs{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.4rem;padding:.7rem 0 .9rem}
+.tabs button{flex:none;border:1px solid #ffffff40;background:#ffffff1c;color:#fff;padding:.45rem .95rem;border-radius:999px;font-weight:700;font-size:.95rem;white-space:nowrap}
+.tabs button:hover{background:#ffffff33}
+.tabs button.on{background:#f0c14b;color:#1b2a47;border-color:#f0c14b}
+main{max-width:1240px;margin:0 auto;padding:1.1rem 1.2rem 3rem}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:1.45rem;margin:.2rem 0 .3rem;line-height:1.3}
+h3{font-size:1.15rem;margin:1.3rem 0 .4rem}
+p{margin:.35rem 0}
+.lead{font-size:1.05rem;color:var(--mut);max-width:62rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin:.8rem 0;box-shadow:0 1px 2px #0001}
+.grid{display:grid;gap:.9rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.road{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+.road button{border:1px solid var(--line);background:var(--card);padding:.35rem .8rem;border-radius:999px;font-weight:600;font-size:.9rem}
+.road button:hover{border-color:var(--ac);background:var(--acs)}
+.btn{border:0;background:var(--ac);color:var(--acfg);padding:.5rem 1rem;border-radius:10px;font-weight:700}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:.25rem .65rem;font-size:.85rem;border-radius:8px}
+.tip,.warnb,.dang{border-radius:12px;padding:.65rem .9rem;margin:.7rem 0;font-size:.97rem}
+.tip{background:#e6f4ec;color:#124d30;border:1px solid #b6dcc4}
+.warnb{background:#fff1d6;color:#5c3a00;border:1px solid #efce8a}
+.dang{background:#fde9e7;color:#6e1510;border:1px solid #f0b4af}
+[data-theme=dark] .tip{background:#12301f;color:#bfeacf;border-color:#235a3a}
+[data-theme=dark] .warnb{background:#3a3118;color:#f3dfa3;border-color:#6b5a1f}
+[data-theme=dark] .dang{background:#3a1c1c;color:#ffd0cb;border-color:#6a2f2f}
+.step{display:flex;gap:.85rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.95rem 1.05rem;margin:.8rem 0}
+.step.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--card))}
+.sn{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ac);color:var(--acfg);display:grid;place-items:center;font-weight:800}
+.sb{flex:1;min-width:0}
+.sb h3{margin:0 0 .25rem}
+.chk{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;color:var(--mut);cursor:pointer;margin-top:.4rem}
+.chk input{width:1.15rem;height:1.15rem;accent-color:var(--ok)}
+.prog{height:.7rem;border-radius:999px;background:var(--soft);overflow:hidden;border:1px solid var(--line);margin:.3rem 0 .6rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#6fcf97);transition:.3s}
+.code{margin:.6rem 0;border-radius:12px;overflow:hidden;background:#0e1a2e;border:1px solid #1d2f4d}
+.ch{display:flex;align-items:center;gap:.5rem;padding:.35rem .7rem;background:#16263f;color:#b9c8e6;font-size:.82rem;font-family:"JetBrains Mono",ui-monospace,monospace}
+.ch b{flex:1;font-weight:600}
+.ch button{border:1px solid #3a4f78;background:#223559;color:#e8f0ff;border-radius:7px;padding:.15rem .6rem;font-size:.8rem}
+.ch button.ok{background:#1f6e46;border-color:#2f9a64}
+pre{margin:0;padding:.8rem .95rem;overflow:auto;color:#e8f0ff;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.55;max-height:30rem;tab-size:2}
+pre .cm{color:#8fb0e6}
+code.i{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.05rem .35rem;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85em}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+.badge{display:inline-block;padding:.1rem .55rem;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--acs);color:var(--acd)}
+/* simulator */
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center;padding:.7rem .9rem}
+.ctl label{display:inline-flex;align-items:center;gap:.4rem;font-size:.92rem;font-weight:600}
+.ctl input[type=range]{width:8rem;accent-color:var(--ac)}
+.sw{position:relative;display:inline-block;width:2.6rem;height:1.45rem;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#98a2b3;border-radius:999px;transition:.2s;cursor:pointer}
+.sw span:before{content:"";position:absolute;width:1.1rem;height:1.1rem;left:.18rem;top:.18rem;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span:before{transform:translateX(1.15rem)}
+.lab{display:grid;grid-template-columns:minmax(250px,300px) 1fr;gap:.9rem;align-items:start}
+@media(max-width:980px){.lab{grid-template-columns:1fr}}
+.dev h3{margin:.1rem 0 .5rem}
+.sl{display:grid;grid-template-columns:1fr auto;gap:.1rem .6rem;margin:.45rem 0;font-size:.93rem}
+.sl b{font-weight:700}.sl span{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acd)}
+.sl input{grid-column:1/3;width:100%;accent-color:var(--ac)}
+.rl{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.5rem}
+.rb{display:flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:.45rem .55rem;text-align:left;font-size:.88rem;font-weight:600}
+.rb .led{width:.8rem;height:.8rem;border-radius:50%;background:#7b8394;flex:none;box-shadow:inset 0 0 0 2px #0002}
+.rb.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.rb.on .led{background:#2ad16f;box-shadow:0 0 8px #2ad16f}
+.stagebox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.5rem}
+#flow{width:100%;min-width:720px;height:auto;display:block}.fw{overflow-x:auto}
+#flow text{font-family:"Sarabun",system-ui,sans-serif}
+.nd rect{fill:var(--card);stroke:var(--line);stroke-width:2;transition:stroke .2s}
+.nd{cursor:pointer}.nd:hover rect{stroke:var(--ac)}
+.nd .nl{font-size:13px;font-weight:700;fill:var(--ink)}
+.nd .ns{font-size:10.5px;fill:var(--mut)}
+.zone{fill:none;stroke-width:1.5;stroke-dasharray:3 6;opacity:.7}
+.zt{font-size:12px;font-weight:700;opacity:.9}
+.tel{fill:none;stroke:var(--c-tel);stroke-width:2.4;stroke-dasharray:7 7;animation:dash 1s linear infinite;opacity:.85}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.rd{fill:none;stroke:var(--c-rd);stroke-width:3;stroke-linecap:round}
+.cm{fill:none;stroke:var(--c-cm);stroke-width:3;stroke-linecap:round}
+.lanebg{fill:none;stroke-width:9;opacity:.14;stroke-linecap:round}
+.lg{display:flex;gap:1rem;flex-wrap:wrap;padding:.4rem .7rem;font-size:.88rem;font-weight:600}
+.lg i{display:inline-block;width:1.7rem;height:0;border-top:3px solid;vertical-align:middle;margin-right:.35rem}
+.lg i.d{border-top-style:dashed}
+.info{padding:.6rem .85rem;border-top:1px dashed var(--line);font-size:.95rem;min-height:3.3rem}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:.9rem;margin-top:.9rem}
+.json{font-size:.78rem;max-height:11rem}
+.logb{height:9.5rem;overflow:auto;font-size:.84rem;font-family:"JetBrains Mono",ui-monospace,monospace;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem}
+.logb div{padding:.08rem 0}
+.l-r{color:var(--bad)}.l-g{color:var(--ok)}.l-c{color:var(--c-rd)}.l-o{color:var(--c-cm)}
+.views{align-items:start;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.9rem;margin-top:.9rem}
+@media(max-width:860px){.views{grid-template-columns:1fr}}
+.dash{background:#0f1b30;color:#eaf1ff;border-radius:16px;padding:.8rem;border:1px solid #223a63}
+.dash .bar{display:flex;align-items:center;gap:.5rem;font-weight:700;margin-bottom:.5rem}
+.dash .bar .dot{width:.7rem;height:.7rem;border-radius:50%;background:#2ad16f}
+.dash .bar.off .dot{background:#ff5d5d}
+.dash .bar em{font-style:normal;font-weight:500;font-size:.8rem;opacity:.75;margin-left:auto}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+@media(max-width:560px){.kp{grid-template-columns:repeat(2,1fr)}}
+.kp div{background:#182a47;border-radius:12px;padding:.45rem .6rem}
+.kp small{display:block;font-size:.74rem;opacity:.8}.kp b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.dash canvas{width:100%;height:auto;display:block;margin:.5rem 0}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+@media(max-width:560px){.tg{grid-template-columns:repeat(2,1fr)}}
+.tg button{position:relative;border:1px solid #2b4673;background:#182a47;color:#eaf1ff;border-radius:12px;padding:.5rem .4rem;font-weight:600;font-size:.88rem}
+.tg button.on{background:#17543a;border-color:#2ad16f}
+.tg button.pend:after{content:"…";position:absolute;right:.5rem;top:.25rem;color:#f0c14b;font-weight:800}
+.phone{width:min(100%,290px);margin:0 auto;background:#0b1220;border-radius:34px;padding:12px;border:3px solid #2a3550;box-shadow:0 6px 20px #0004}
+.phone .scr{background:#101c33;color:#eaf1ff;border-radius:24px;padding:.7rem .65rem 1rem;min-height:26rem}
+.phone .nt{width:36%;height:.8rem;background:#0b1220;border-radius:0 0 12px 12px;margin:-.7rem auto .5rem}
+.phone .big{font-size:2.1rem;font-weight:800;line-height:1.1}
+.phone .tg{grid-template-columns:repeat(2,1fr);margin-top:.5rem}
+.phone .mini{display:flex;gap:.5rem;font-size:.82rem;opacity:.9;margin:.3rem 0}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);padding:.55rem .8rem;border-radius:10px;margin:.35rem 0;font-size:.98rem}
+.opt:hover{border-color:var(--ac)}.opt.ok{background:#e0f3e8;border-color:var(--ok);color:#0e4a2c}.opt.no{background:#fde7e5;border-color:var(--bad);color:#6e1510}
+[data-theme=dark] .opt.ok{background:#12301f;color:#bfeacf}[data-theme=dark] .opt.no{background:#3a1c1c;color:#ffd0cb}
+input.num{width:6.5rem;padding:.3rem .5rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+footer{max-width:1240px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--mut);font-size:.88rem}
+
+/* stm32 extras */
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:.6rem;margin:.8rem 0}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.55rem .8rem}
+.res small{display:block;color:var(--mut);font-size:.82rem}.res b{font-size:1.45rem;font-variant-numeric:tabular-nums;color:var(--acd)}
+.gauge{height:.9rem;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:.3rem}.gauge i{display:block;height:100%;background:linear-gradient(90deg,#e5484d,#f0b24a 35%,#2ad16f);transition:width .4s}
+.phs{display:flex;flex-wrap:wrap;gap:.35rem;padding:.55rem .7rem;border-top:1px dashed var(--line)}
+.phs span{padding:.2rem .65rem;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:.86rem;font-weight:600;color:var(--mut)}
+.phs span.on{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+.cur{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.mem{display:flex;gap:3px;height:3.4rem;margin:.4rem 0;font-size:.78rem;font-weight:700}
+.mem div{display:grid;place-items:center;text-align:center;border-radius:8px;padding:.1rem .2rem;position:relative;overflow:hidden;line-height:1.2}
+.mem .m-b{flex:0 0 12%;background:#6b7a99;color:#fff}.mem .m-m{flex:0 0 7%;background:#b3873a;color:#fff}.mem .m-a{flex:1;background:#1b7a4b;color:#fff}.mem .m-s{flex:1;background:#4b6fb8;color:#fff}
+.mem .m-s i{position:absolute;left:0;top:0;bottom:0;background:#ffffff40;width:0}
+.pcb{width:100%;height:520px;display:block;background:radial-gradient(120% 90% at 50% 0%,var(--soft),var(--card));border:1px solid var(--line);border-radius:16px;cursor:grab;touch-action:none}.pcb:active{cursor:grabbing}
+.lockbadge{display:inline-block;background:#fde9e7;color:#6e1510;border-radius:999px;padding:.05rem .6rem;font-size:.78rem;font-weight:700}
+.schem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.4rem;overflow-x:auto}
+.schem svg{min-width:720px;width:100%;height:auto;display:block}
+.schem text{font-family:"Sarabun",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+.cats{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:.6rem 0 .3rem}
+.cat{display:flex;flex-direction:column;gap:.3rem}.cat>b{font-size:.85rem;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{border:1px solid var(--line);background:var(--card);padding:.35rem .8rem;border-radius:999px;font-weight:700;font-size:.9rem}
+.chip:hover{border-color:var(--ac)}.chip.on{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+.scn{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:.6rem 0}
+.scn .cvw{overflow-x:auto;background:linear-gradient(#eaf3fb,#f7fbff)}
+[data-theme=dark] .scn .cvw{background:linear-gradient(#0f1b30,#13233d)}
+#fcv{display:block;width:100%;min-width:720px;aspect-ratio:1000/600;cursor:pointer;touch-action:manipulation}
+.scn .bar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;padding:.6rem .9rem;border-top:1px solid var(--line)}
+.stg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:.9rem;margin-top:.9rem}
+@media(max-width:900px){.stg{grid-template-columns:1fr}}
+.sg{display:flex;justify-content:space-between;gap:.6rem;padding:.35rem .6rem;border-radius:10px;background:var(--soft);margin:.3rem 0;font-weight:600}
+.sg b{font-variant-numeric:tabular-nums}.sg.bad{background:#fde7e5;color:#6e1510}[data-theme=dark] .sg.bad{background:#3a1c1c;color:#ffd0cb}
+.tile{background:#182a47;border-radius:12px;padding:.5rem .65rem;border:2px solid transparent}
+.tile.al{border-color:#ff5d5d;animation:bl 1s infinite}@keyframes bl{50%{background:#4a2330}}
+.tile small{display:block;font-size:.76rem;opacity:.8}.tile b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.tile .tb{margin-top:.3rem;width:100%;border:1px solid #2b4673;background:#10203a;color:#eaf1ff;border-radius:8px;padding:.25rem;font-weight:700;font-size:.82rem}
+.tile .tb.on{background:#17543a;border-color:#2ad16f}.tile .tb.pend{border-color:#f0c14b}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem}
+.prow{display:flex;justify-content:space-between;align-items:center;background:#182a47;border-radius:10px;padding:.4rem .55rem;margin:.3rem 0;font-size:.85rem}
+.prow.al{background:#5a2430}.pbn{background:#5a2430;border-radius:10px;padding:.4rem .55rem;font-size:.8rem;margin-bottom:.4rem;border:1px solid #ff7a7a}
+.dual{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.9rem;margin-top:.9rem;align-items:start}
+@media(max-width:860px){.dual{grid-template-columns:1fr}}
+.pills{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .5rem;scrollbar-width:thin}.pill{flex:none;border:1px solid var(--bd,#2b4673);background:transparent;color:inherit;border-radius:999px;padding:.4rem .8rem;font-weight:700;cursor:pointer;font-size:.9rem}.pill small{opacity:.7;margin-left:.2rem}.pill.on{background:var(--ac,#2a7de1);color:#fff;border-color:transparent}
+.bnf{margin:1rem 0;border:1px solid var(--bd,#2b4673);border-radius:16px;padding:1rem 1.2rem;background:rgba(127,127,127,.06)}.bnf .tag{display:inline-block;background:#e5232b;color:#fff;border-radius:6px;padding:.1rem .5rem;font-size:.78rem;font-weight:700}.bnf .pt{font-size:1.1rem;font-weight:600;margin:.4rem 0 .8rem}.bcols{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:700px){.bcols{grid-template-columns:1fr}}.bcols h4{margin:.1rem 0 .4rem}.bcols ul{list-style:none;margin:0;padding:0}.bcols li{display:flex;justify-content:space-between;gap:.6rem;padding:.55rem .7rem;margin-bottom:.4rem;border-radius:10px;font-weight:600}.bcols li.dn{background:rgba(229,35,43,.1);border-left:4px solid #e5232b}.bcols li.up{background:rgba(31,184,106,.12);border-left:4px solid #1fb86a}.bcols li b{white-space:nowrap}.bnf .fine{font-size:.8rem;opacity:.75;margin:.5rem 0}.roi{display:flex;flex-wrap:wrap;gap:.7rem;align-items:flex-end;border-top:1px dashed rgba(127,127,127,.4);padding-top:.7rem}.roi>b{width:100%}.roi label{font-size:.82rem;display:flex;flex-direction:column;gap:.2rem}.roi input{width:9rem;padding:.35rem;border-radius:8px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;font-size:.95rem}.roi .rr{width:100%;font-size:1rem}.roi .rr b{color:#1fb86a;font-size:1.15rem}
+@media(max-width:700px){.roi label{width:100%}.roi input{width:100%;box-sizing:border-box}.bcols li{flex-wrap:wrap}.bcols li b{white-space:normal}.bnf{padding:.8rem}}.bnf,.roi{max-width:100%;box-sizing:border-box}.ins{margin:1rem 0;border:1px solid var(--bd,#2b4673);border-radius:16px;padding:.4rem 1.2rem 1rem;background:rgba(127,127,127,.05)}.ins>summary{cursor:pointer;font-weight:800;font-size:1.1rem;padding:.7rem 0}.ins h4{margin:1.1rem 0 .4rem;font-size:1.02rem}.own{background:rgba(42,125,225,.1);border-radius:12px;padding:.8rem 1rem}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:.6rem 0}.tri>div{background:rgba(127,127,127,.1);border-radius:10px;padding:.6rem}.tri i{font-style:normal;font-size:1.6rem;display:block}.tri span{display:block;font-size:.88rem;opacity:.85;margin-top:.2rem}.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:.8rem 0}.sum>div{text-align:center;border-radius:10px;padding:.6rem;background:rgba(31,184,106,.12)}.sum b{display:block;font-size:1.6rem}.sum span{font-size:.8rem}.shop{margin:.2rem 0;padding-left:1.1rem}.shop li{margin:.2rem 0}.mcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:.7rem}.mc{border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:.6rem .8rem}.mh{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.3rem}.mh .no{background:#2a7de1;color:#fff;border-radius:50%;width:1.6rem;height:1.6rem;display:grid;place-items:center;font-weight:800}.mh .nb{font-size:.78rem;opacity:.7;margin-left:auto}.ir{display:grid;grid-template-columns:5.6rem 1fr;gap:.5rem;padding:.45rem 0;border-top:1px dashed rgba(127,127,127,.35)}.chip2{display:inline-block;background:rgba(42,125,225,.18);border-radius:8px;padding:.1rem .45rem;font-weight:700;font-size:.82rem}.chip2.go{background:rgba(229,160,35,.25)}.ip{font-weight:700}.iw,.ic{font-size:.88rem;margin-top:.15rem}.wl{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.wl>div{border-radius:12px;padding:.7rem .9rem}.wl .ok{background:rgba(31,184,106,.13)}.wl .no{background:rgba(229,35,43,.1)}.wl span,.env span{display:block;font-size:.9rem;margin-top:.2rem}.envs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.6rem}.env{border-left:4px solid #e5a023;background:rgba(229,160,35,.1);border-radius:10px;padding:.6rem .8rem}.stp{padding-left:0;list-style:none;margin:0}.stp li{margin:.4rem 0;padding:.5rem .8rem;border-radius:10px;background:rgba(127,127,127,.08)}.stp li span{display:block;font-size:.9rem;margin-top:.15rem}@media(max-width:700px){.tri,.wl{grid-template-columns:1fr}.sum{grid-template-columns:1fr 1fr}.mcs,.envs{grid-template-columns:1fr}.ir{grid-template-columns:1fr}.ins{padding:.3rem .8rem .8rem}}
+.stg>*,.dual>*{min-width:0}.tw{overflow-x:auto;max-width:100%}.card{max-width:100%;box-sizing:border-box}
+.vtop{display:flex;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .8rem}.vsel{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:.55rem .9rem;cursor:pointer;font-weight:700;display:flex;gap:.5rem;align-items:center}.vsel.on{outline:3px solid var(--ac);background:var(--acs)}.vsel i{width:.7rem;height:.7rem;border-radius:50%;background:#9aa4b5;display:inline-block}.vsel i.o{background:#1fb86a;box-shadow:0 0 8px #1fb86a}.vsel i.m{background:#e5a023}
+.vgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem;align-items:start}.vapp.ph{max-width:420px;margin:0 auto;border:10px solid #111;border-radius:36px;padding:.8rem;background:var(--bg)}.vapp.ph .vgrid{grid-template-columns:1fr}
+@media(max-width:900px){.vgrid{grid-template-columns:1fr}}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;margin-bottom:1rem;min-width:0}.vcard h3{margin:0 0 .6rem;font-size:1.05rem}
+.vhero{text-align:center}.vhero svg{width:100%;max-width:520px;height:auto}.vst{font-size:1.5rem;font-weight:800;margin:.2rem 0}.vst.o{color:#1fb86a}.vst.c{color:#e5232b}.vst.m{color:#e5a023}
+.vbig{display:inline-flex;align-items:center;gap:.6rem;border:0;border-radius:999px;padding:.9rem 2.2rem;font-size:1.25rem;font-weight:800;cursor:pointer;color:#fff;margin:.6rem 0;box-shadow:0 8px 20px rgba(0,0,0,.2)}.vbig.open{background:linear-gradient(135deg,#047857,#10b981)}.vbig.close{background:linear-gradient(135deg,#b91c1c,#ef4444)}.vbig:disabled{opacity:.5;cursor:wait}
+.vtm{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin:.3rem 0}.vtm button,.vd button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:.35rem .8rem;font-weight:700;cursor:pointer}.vtm button:hover,.vd button.on{background:var(--ac);color:var(--acfg)}
+.vpipe{display:flex;gap:.3rem;justify-content:center;align-items:center;margin:.6rem 0 0;font-size:.82rem;flex-wrap:wrap}.vpipe span{padding:.25rem .6rem;border-radius:999px;background:var(--soft);border:1px solid var(--line);opacity:.5;transition:.25s}.vpipe span.on{opacity:1;background:var(--acs);border-color:var(--ac)}.vpipe span.ok{opacity:1;background:rgba(31,184,106,.18);border-color:#1fb86a}.vpipe span.er{opacity:1;background:rgba(229,35,43,.15);border-color:#e5232b}
+.vk{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.6rem}.vk div{background:var(--soft);border-radius:12px;padding:.5rem;text-align:center}.vk b{display:block;font-size:1.25rem}.vk small{color:var(--mut)}
+@media(max-width:600px){.vk{grid-template-columns:1fr 1fr}}
+.vsch{display:flex;gap:.6rem;align-items:center;padding:.5rem .6rem;border-radius:12px;background:var(--soft);margin-bottom:.4rem;flex-wrap:wrap}.vsch b{font-size:1.1rem}.vsch .dd{font-size:.8rem;color:var(--mut)}.vsch button.x{margin-left:auto;border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:1.1rem}
+.vd{display:flex;gap:.25rem;flex-wrap:wrap;margin:.3rem 0}.vd button{padding:.2rem .5rem;font-size:.8rem}
+.vf{display:flex;gap:.5rem;flex-wrap:wrap;align-items:flex-end;margin-top:.5rem}.vf label{font-size:.8rem;display:flex;flex-direction:column;gap:.15rem}.vf input,.vf select{padding:.4rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.95rem;max-width:11rem}
+.vlog{max-height:15rem;overflow:auto;font-size:.88rem}.vlog div{padding:.3rem .2rem;border-bottom:1px dashed var(--line)}.vlog .w{color:#e5a023}.vlog .b{color:#e5232b}.vlog .g{color:#1fb86a}.vlog small{color:var(--mut)}
+.vrule{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.45rem 0;border-bottom:1px dashed var(--line)}.vrule small{display:block;color:var(--mut)}
+.vtoast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:#172033;color:#fff;padding:.7rem 1.2rem;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:50;max-width:92vw;font-weight:600}.vtoast.b{background:#b91c1c}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.9rem}.opt>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem}.opt .rec{outline:3px solid #1fb86a}.opt h3{margin:.2rem 0}.opt .tg{display:inline-block;font-size:.75rem;font-weight:800;border-radius:6px;padding:.1rem .5rem;background:#1fb86a;color:#fff}.opt ul{padding-left:1.1rem;margin:.4rem 0}.opt .pro{color:#1fb86a}.opt .con{color:#e5232b}
+.dg{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}.dg text{fill:var(--ink);font-family:inherit}
+.dgb{fill:var(--soft);stroke:var(--line)}
+.d3c{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;margin-top:.8rem}.d3c .vcard{margin:0}.d3s{margin:.2rem 0 .5rem;font-size:.95rem}@keyframes vfl{to{stroke-dashoffset:-24}}.wfl{animation:vfl .6s linear infinite}
+.hst{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.5rem;margin:.4rem 0 .7rem}.hsi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.5rem .7rem;display:flex;flex-direction:column;gap:.1rem;min-width:0}.hsi small{color:var(--mut)}.hsi b{font-size:1.1rem}.hsl{background:rgba(8,16,34,.78);color:#fff;border-radius:8px;padding:.1rem .45rem;font-size:.78rem;white-space:nowrap;pointer-events:none}.hsl:empty{display:none}@media(max-width:700px){.hsl{display:none}}
+
+.wr{display:grid;grid-template-columns:minmax(6.5rem,1fr) minmax(1.5rem,1fr) minmax(8rem,2fr);gap:.4rem;align-items:center;margin:.35rem 0}
+.wl{background:#37404f;color:#fff;border-radius:8px;padding:.28rem .55rem;font-weight:700;font-size:.86rem;min-width:0;overflow-wrap:anywhere}
+.wrr{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:.28rem .55rem;font-size:.9rem;min-width:0;overflow-wrap:anywhere}.wrr.hd{background:none;border:0;font-weight:800}
+.wire{display:block;height:6px;border-radius:3px;background:var(--wc);position:relative;overflow:hidden}.wire:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(255,255,255,.75) 10px 14px);animation:wmv .8s linear infinite}@keyframes wmv{to{transform:translateX(14px)}}
+.dhd{display:flex;gap:.8rem;align-items:center;margin-bottom:.4rem}.dic{font-size:2.2rem}.tag{display:inline-block;background:var(--acs);color:var(--acd);border-radius:999px;padding:.05rem .7rem;font-size:.84rem;font-weight:700}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem}.dtl{border:2px solid var(--line);border-radius:12px;padding:.5rem .6rem;background:var(--card);min-width:0}.dtl .dh{display:flex;gap:.35rem;align-items:center;font-size:.85rem}.dtl .dh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dtl .dv{font-size:1.35rem;font-weight:800;line-height:1.2}.dtl.sm .dv{font-size:1.05rem}
+.dbar{display:flex;gap:.5rem;align-items:center;margin-bottom:.5rem}.dok{width:10px;height:10px;border-radius:50%;display:inline-block;animation:pls 1.4s infinite}@keyframes pls{50%{opacity:.35}}
+.dal{background:#fde7e5;color:#8a1c14;border:1px solid #f1a6a0;border-radius:10px;padding:.4rem .7rem;margin:.3rem 0;font-weight:800}.dal.sm{font-size:.85rem;padding:.25rem .5rem}[data-theme=dark] .dal{background:#4a1c19;color:#ffb4ad;border-color:#7a2d28}
+.dweb{border:1px solid var(--line);border-radius:12px;padding:.7rem;background:var(--soft);min-height:200px}
+.dph{width:min(100%,270px);min-height:470px;border:9px solid #1c2233;border-radius:36px;background:var(--bg);padding:.5rem .55rem;position:relative;display:flex;flex-direction:column}.pnotch{width:90px;height:18px;border-radius:0 0 12px 12px;background:#1c2233;margin:-0.5rem auto .3rem}.pbar{display:flex;justify-content:space-between;align-items:center;padding:.1rem .3rem}.dph .pl{display:grid;gap:.4rem;flex:1;align-content:start;margin-top:.4rem}.pnav{text-align:center;border-top:1px solid var(--line);padding-top:.35rem;margin-top:.5rem;letter-spacing:.8rem}
+.qb{margin:.3rem 0 0;text-align:center;background:#fff1d6;color:#5c3a00;border:1px solid #efce8a;border-radius:10px;padding:.2rem .6rem;font-weight:800}
+.lg{padding:.18rem 0;border-bottom:1px dashed var(--line);font-size:.92rem}.lg small{color:var(--mut);margin-right:.4rem}.lg.g{color:var(--ok)}.lg.w{color:var(--warn)}.lg.b{color:var(--bad)}
+.lgn{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ac);color:var(--acfg);font-weight:800;font-size:.8rem;margin-right:.4rem;flex:none}
+table.tb{width:100%;border-collapse:collapse}.tb th,.tb td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;font-size:.92rem;vertical-align:top}.tb th{color:var(--mut)}
+.fq{border-bottom:1px solid var(--line);padding:.3rem 0}.fq summary{cursor:pointer;font-weight:700}.fq p{margin:.3rem 0 .4rem}
+.vtoast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:#172033;color:#fff;border-radius:12px;padding:.6rem 1rem;z-index:50;display:none;max-width:90vw}.vtoast.b{background:#b3261e}
+#cvb{background:#0e1a30}
+</style>
+<style>
+.fqr{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}.fqc{display:inline-flex;gap:.35rem;align-items:center;padding:.35rem .6rem;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.fqs{display:inline-flex;flex-wrap:wrap;gap:.35rem}.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.8rem}.cnd.top{outline:3px solid #f0b429}.cnd.nope{opacity:.55}
+.mini{margin:.3rem 0 .3rem 0;padding:0;list-style:none;font-size:.93rem}.mini li{margin:.25rem 0}.why{font-size:.88rem;color:var(--mut);margin:.3rem 0}
+.bar{height:18px;border-radius:9px;background:var(--soft);overflow:hidden;margin:.2rem 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2fbf71,#f0b429)}
+.wr{grid-template-columns:minmax(0,1.2fr) minmax(1rem,.5fr) minmax(0,2fr)}.wl{min-width:0;overflow-wrap:anywhere;white-space:normal!important}.wrr{min-width:0;overflow-wrap:anywhere}.cr{display:grid;grid-template-columns:minmax(110px,170px) 1fr 90px;gap:.5rem;align-items:center;font-size:.92rem}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">C</div>
+  <h1 id="ttl">CoreDash Gateway Lab<small id="sub"></small></h1>
+  <span class="sp"></span>
+  <div class="tools">
+   <div class="seg" id="langSeg"><button data-l="th">TH</button><button data-l="en">EN</button></div>
+   <button class="pill" id="themeBtn"></button>
+   <span class="pal" id="pal" title="Color"></span>
+   <span class="seg" id="fsSeg"><button data-f="-1" aria-label="smaller">A−</button><button data-f="1" aria-label="larger">A+</button></span>
+   <a class="pill" href="./" id="lkHome"></a>
+  </div>
+ </div>
+ <div class="notice" id="notice"></div>
+ <div class="tabs" id="tabs" role="tablist"></div>
+</header>
+<main id="main">
+ <section class="panel" id="p_find"></section>
+ <section class="panel" id="p_3d"></section>
+ <section class="panel" id="p_diy"></section>
+ <section class="panel" id="p_calc"></section>
+ <section class="panel" id="p_path"></section>
+ <section class="panel" id="p_buy"></section>
+</main>
+<footer id="foot"></footer>
+<script>
+"use strict";
+/* ============ basics ============ */
+const $=id=>document.getElementById(id);
+const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=(new URLSearchParams(location.search).get('lang')||LS.g('cdw.lang','th'));if(lang!=='en')lang='th';
+let theme=LS.g('cdw.labtheme','soft')==='dark'?'dark':'soft';
+let palK=LS.g('cdw.esp.pal','pearl');let fsz=+LS.g('cdw.esp.fs','17');
+const T=(th,en)=>lang==='th'?th:en;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const PAL={
+pearl:{n:['ไขมุก','Pearl'],l:{bg:'#f8f6f1',card:'#ffffff',soft:'#f1eee7',line:'#ddd8cc',ac:'#946a00',acs:'#f6ecd0',acd:'#6b4c00'},d:{bg:'#14171f',card:'#1c212c',soft:'#232a37',line:'#303949',ac:'#f0c14b',acs:'#3a3118',acd:'#f0c14b'}},
+ocean:{n:['ทะเล','Ocean'],l:{bg:'#eef4fa',card:'#ffffff',soft:'#e4edf7',line:'#cbd9ea',ac:'#1d6fd6',acs:'#dbe9fb',acd:'#0f4fa0'},d:{bg:'#0e1726',card:'#162235',soft:'#1c2b43',line:'#2a3c58',ac:'#5aa2ff',acs:'#1b3354',acd:'#7db6ff'}},
+mint:{n:['มินต์','Mint'],l:{bg:'#eef7f2',card:'#ffffff',soft:'#e2f1e9',line:'#c7e0d2',ac:'#167a53',acs:'#d6efe3',acd:'#0b6a46'},d:{bg:'#0f1a17',card:'#16241f',soft:'#1c2f28',line:'#2a4439',ac:'#4fd6a0',acs:'#1b3a2e',acd:'#6ee3b3'}},
+violet:{n:['ม่วง','Violet'],l:{bg:'#f4f1fa',card:'#ffffff',soft:'#ebe6f6',line:'#d8d0ec',ac:'#6a4bd0',acs:'#e4dcf8',acd:'#4a2fa8'},d:{bg:'#15121f',card:'#1e1a2d',soft:'#262138',line:'#38314f',ac:'#a58bff',acs:'#322a55',acd:'#bda9ff'}},
+rose:{n:['กุหลาบ','Rose'],l:{bg:'#fbf1f2',card:'#ffffff',soft:'#f6e4e6',line:'#ebcdd1',ac:'#cc3d63',acs:'#f9dbe2',acd:'#a02448'},d:{bg:'#1d1216',card:'#2a1a20',soft:'#33212a',line:'#4a2f3a',ac:'#ff7a9c',acs:'#4a2230',acd:'#ff9db6'}},
+slate:{n:['เทาน้ำเงิน','Slate'],l:{bg:'#f0f2f5',card:'#ffffff',soft:'#e6e9ee',line:'#cfd5de',ac:'#3a4f75',acs:'#dde4f1',acd:'#2a3b5e'},d:{bg:'#0f1218',card:'#171b24',soft:'#1e2430',line:'#2c3445',ac:'#8fb0ee',acs:'#25324d',acd:'#a9c3f5'}}
+};
+function applyTheme(){
+ const dk=theme==='dark',p=(PAL[palK]||PAL.pearl)[dk?'d':'l'],r=document.documentElement;
+ r.dataset.theme=dk?'dark':'soft';
+ const v={'--bg':p.bg,'--card':p.card,'--soft':p.soft,'--line':p.line,'--ac':p.ac,'--acs':p.acs,'--acd':p.acd,'--acfg':dk?'#0b1220':'#ffffff','--ink':dk?'#eef3fc':'#172033','--mut':dk?'#b3c0d8':'#46536a','--ok':dk?'#4fd68f':'#1b7a4b','--warn':dk?'#f0b24a':'#a85f00','--bad':dk?'#ff8077':'#b3261e','--c-tel':dk?'#6aa2ff':'#2f6fe0','--c-rd':dk?'#4fd8ee':'#0b8ea6','--c-cm':dk?'#ffb34d':'#d97706','--fs':fsz+'px'};
+ for(const k in v)r.style.setProperty(k,v[k]);
+ $('themeBtn').textContent=dk?'🌙 '+T('มืด','Dark'):'🌤 '+T('นุ่มตา','Soft');
+ $('pal').innerHTML=Object.keys(PAL).map(k=>`<i data-p="${k}" class="${k===palK?'on':''}" style="background:${PAL[k].l.ac}" title="${PAL[k].n[lang==='th'?0:1]}"></i>`).join('');
+}
+function hl(code,k){let s=esc(code);
+ if(k==='cpp'||k==='js'||k==='sql'&&0)s=s.replace(/(\/\/.*$)/gm,'<span class="cm">$1</span>');
+ else if(k==='py'||k==='sh')s=s.replace(/(^|\s)(#.*$)/gm,'$1<span class="cm">$2</span>');
+ else if(k==='sql')s=s.replace(/(--.*$)/gm,'<span class="cm">$1</span>');
+ return s;}
+const CODE={};
+function codeText(id){const el=$(id);if(!el)return'';return el.textContent.replace(/^\n/,'').replace(/<\\\/script>/g,'<\/script>').replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g,(m,a,b)=>lang==='th'?a:b);}
+function cb(id){const el=$(id);const t=codeText(id);CODE[id]=t;const f=(el.dataset.f||'').replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g,(m,a,b)=>lang==='th'?a:b);
+ return `<div class="code"><div class="ch"><b>${esc(f)}</b><button data-copy="${id}">${T('คัดลอก','Copy')}</button></div><pre>${hl(t,el.dataset.k)}</pre></div>`;}
+/* progress (checklists) */
+let DONE={};try{DONE=JSON.parse(LS.g('cdw.fld.done','{}'))}catch(e){}
+function steps(group,arr){
+ const n=arr.filter((s,i)=>DONE[group+i]).length;
+ return `<div class="prog"><i style="width:${Math.round(n/arr.length*100)}%"></i></div><div class="lead" style="font-size:.92rem">${T('ทำแล้ว','Done')} ${n}/${arr.length}</div>`+
+ arr.map((s,i)=>`<div class="step ${DONE[group+i]?'done':''}"><div class="sn">${i+1}</div><div class="sb"><h3>${s[0]}</h3>${s[1]}<label class="chk"><input type="checkbox" data-done="${group+i}" ${DONE[group+i]?'checked':''}> ${T('ทำขั้นนี้แล้ว','I did this step')}</label></div></div>`).join('');}
+const box=(k,h)=>`<div class="${k}">${h}</div>`;
+const li=a=>'<ol style="margin:.3rem 0 .3rem 1.2rem;padding:0">'+a.map(x=>`<li>${x}</li>`).join('')+'</ol>';
+const ul=a=>'<ul style="margin:.3rem 0 .3rem 1.2rem;padding:0">'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const ci=s=>`<code class="i">${s}</code>`;
+
+const L=()=>lang==='th'?0:1;
+/* ---------- candidates ---------- */
+const CAND=[
+{id:'pi4',ic:'🍓',n:['Raspberry Pi 4 / 5','Raspberry Pi 4 / 5'],k:{zig:2,mod:2,cap:3,low:1,easy:3,cost:1,poe:0},w:3.0,
+ sum:['เกตเวย์มาตรฐานที่เราทำชุดไว้ให้แล้ว ลง Docker ได้ ต่อได้ทุกระบบ','The standard gateway our pack already supports. Runs Docker and speaks every protocol'],
+ pro:['ใช้ชุด Zigbee2MQTT + Mosquitto ของเราได้ทันที','Works with our Zigbee2MQTT + Mosquitto pack out of the box'],
+ con:['กินไฟมากกว่าตัวเล็ก ต้องใช้อะแดปเตอร์ดีๆ และการ์ด SD เสี่ยงเสียเมื่อไฟดับ','Uses more power than the small boards; needs a good adapter and an SD card that can corrupt on power cuts'],
+ pw:['ไฟโดยประมาณ 3 W (ตัวเลขประมาณ ต้องวัดจริง)','About 3 W (estimate, measure it)'],aws:['ผ่าน Mosquitto bridge ไป AWS IoT Core','Mosquitto bridge to AWS IoT Core']},
+{id:'zero2',ic:'🫐',n:['Raspberry Pi Zero 2 W','Raspberry Pi Zero 2 W'],k:{zig:1,mod:2,cap:2,low:2,easy:2,cost:2,poe:0},w:.6,
+ sum:['Pi ตัวเล็ก ราคาถูก มี Wi-Fi ในตัว กินไฟน้อยกว่า Pi 4 มาก','A tiny cheap Pi with Wi-Fi built in; uses far less power than a Pi 4'],
+ pro:['ใช้ระบบ Linux และโค้ดชุดเดียวกับ Pi 4','Same Linux and similar code as the Pi 4'],
+ con:['RAM 512 MB แน่นถ้ารัน Zigbee2MQTT ใน Docker ต้องทดสอบก่อน และมีพอร์ต USB เดียว (ต้องใช้สายแปลง OTG)','512 MB RAM is tight for Zigbee2MQTT in Docker, so test first; one USB port only (needs an OTG adapter)'],
+ pw:['ว่างประมาณ 0.6 W (ผู้ทดสอบวัดได้ราว 120 mA ที่ 5 V)','About 0.6 W idle (a reviewer measured about 120 mA at 5 V)'],aws:['ผ่าน Mosquitto bridge เหมือน Pi 4','Mosquitto bridge like the Pi 4']},
+{id:'mini',ic:'🖥️',n:['มินิพีซี Intel N100','Intel N100 mini PC'],k:{zig:2,mod:2,cap:3,low:0,easy:3,cost:1,poe:0},w:9,
+ sum:['คอมพิวเตอร์ขนาดเล็กใช้ SSD เหมาะกับหน้างานใหญ่ที่ต้องการความเสถียร','A small computer with an SSD, good for larger sites that need reliability'],
+ pro:['แรงและมี SSD ไม่เสี่ยงเรื่องการ์ด SD รันหลายโปรแกรมได้สบาย','Fast, with an SSD instead of an SD card, and runs many programs easily'],
+ con:['กินไฟมากที่สุดในกลุ่มนี้ และใหญ่กว่า','The highest power use here and larger'],
+ pw:['ว่างประมาณ 6–12 W ตามที่ผู้ทดสอบวัด','About 6–12 W idle as measured by reviewers'],aws:['ผ่าน Mosquitto bridge เหมือน Pi','Mosquitto bridge like the Pi']},
+{id:'esp32',ic:'📟',n:['ESP32 ทำเองส่งตรงเข้า AWS (Wi-Fi)','DIY ESP32 straight to AWS (Wi-Fi)'],k:{zig:0,mod:2,cap:1,low:3,easy:1,cost:3,poe:0},w:.5,
+ sum:['บอร์ดเล็กราคาประหยัดที่อ่านมิเตอร์ Modbus แล้วส่งขึ้น AWS เองโดยไม่ต้องมี Pi','A small cheap board that reads a Modbus meter and sends to AWS itself, no Pi needed'],
+ pro:['ถูก กินไฟน้อย เล็ก ทำเองได้ (มีคู่มือในแท็บ "ทำเอง")','Cheap, low power, small and DIY-friendly (see the DIY tab)'],
+ con:['ต้องเขียนโค้ด ไม่มี Zigbee ไม่เหมาะกับอุปกรณ์จำนวนมาก และตัวอย่างของผมยังไม่ได้ทดสอบกับบอร์ดจริง','Needs coding, no Zigbee, not suited to many devices, and my sample is untested on a real board'],
+ pw:['Wi-Fi ส่งข้อมูลได้ถึงราว 240 mA ชั่วคราว แต่หลับลึกได้ถึง 10 µA ตามเอกสารผู้ผลิตชิป (ตัวบอร์ดจริงกินมากกว่านี้)','Up to about 240 mA while transmitting but 10 µA in deep sleep per the chip datasheet (a real board draws more)'],aws:['MQTT ผ่าน TLS ตรงเข้า AWS IoT Core ด้วยใบรับรองของบอร์ดเอง','MQTT over TLS straight to AWS IoT Core with its own certificate']},
+{id:'esp32eth',ic:'🔌',n:['ESP32 มีสาย LAN + PoE (เช่น Olimex ESP32-POE)','ESP32 with Ethernet + PoE (e.g. Olimex ESP32-POE)'],k:{zig:0,mod:2,cap:1,low:2,easy:1,cost:2,poe:1},w:1.2,
+ sum:['ESP32 รุ่นมีพอร์ต LAN และรับไฟผ่านสาย LAN ได้ ไม่ต้องพึ่ง Wi-Fi','An ESP32 with an Ethernet port that can take power over the network cable, no Wi-Fi needed'],
+ pro:['เสถียรกว่า Wi-Fi และเดินสายเส้นเดียวได้ทั้งไฟและข้อมูล','More stable than Wi-Fi, one cable for power and data'],
+ con:['ราคาสูงกว่า ESP32 ทั่วไป ยังต้องเขียนโค้ดเอง และต้องมีสวิตช์ PoE','Costs more than a plain ESP32, still needs your own code, and a PoE switch'],
+ pw:['ผู้ผลิตระบุว่าวงจร PoE จ่ายไฟรวมได้ปลอดภัยถึง 4 W (รุ่นเดิม)','The maker says the PoE circuit can safely supply up to 4 W in total (original model)'],aws:['MQTT ผ่าน TLS ตรงเข้า AWS IoT Core ทางสาย LAN','MQTT over TLS straight to AWS IoT Core over Ethernet']},
+{id:'espzb',ic:'🐝',n:['ESP32-S3 + ESP32-H2 เกตเวย์ Zigbee (ระดับสูง)','ESP32-S3 + ESP32-H2 Zigbee gateway (advanced)'],k:{zig:1,mod:1,cap:2,low:2,easy:0,cost:3,poe:0},w:.8,
+ sum:['สร้างเกตเวย์ Zigbee จากชิป ESP32 สองตัวเอง ใช้ชุดพัฒนาของ Espressif ไม่ใช่ Zigbee2MQTT','Build your own Zigbee gateway from two ESP32 chips using Espressif\'s SDK, not Zigbee2MQTT'],
+ pro:['ราคาถูก กินไฟน้อย ไม่ต้องมี Linux','Cheap, low power and no Linux needed'],
+ con:['งานยากที่สุด ต้องเขียนด้วย ESP-IDF และต่อ AWS เอง ชุดของเราไม่รองรับ ต้องพัฒนาเพิ่มเอง ผมยังไม่ได้ทดสอบ','The hardest option: ESP-IDF coding and your own AWS link; our pack does not cover it and I have not tested it'],
+ pw:['ไม่มีตัวเลขที่ผมตรวจสอบแล้ว ต้องวัดเอง','No figure I have verified; measure it'],aws:['เขียนโค้ดเอง (MQTT ผ่าน TLS)','Your own code (MQTT over TLS)']}
+];
+const FQ={zig:false,mod:false,cap:1,pwr:'plug',lan:true,skill:'low'};
+function score(c){const k=c.k;let s=0,why=[];
+ if(FQ.zig){if(k.zig===0)return{s:-1,why:[T('ไม่มี Zigbee','No Zigbee')]};s+=k.zig*3;if(k.zig===2)why.push(T('รองรับ Zigbee ครบ','Full Zigbee support'));else why.push(T('Zigbee ทำได้แต่ยาก','Zigbee possible but hard'));}
+ if(FQ.mod){if(k.mod===0)return{s:-1,why:[T('ไม่รองรับ Modbus','No Modbus')]};s+=k.mod*2;}
+ if(FQ.cap>k.cap){s-=4*(FQ.cap-k.cap);why.push(T('อุปกรณ์เยอะเกินกำลัง','Too many devices for it'));}else s+=k.cap-FQ.cap+1;
+ if(FQ.pwr==='battery'){s+=k.low*4;if(k.low>=3)why.push(T('ประหยัดไฟมาก','Very low power'));if(k.low===0)s-=6;}else s+=k.low;
+ if(FQ.lan&&FQ.pwr!=='battery'){if(k.poe)s+=3,why.push(T('ใช้ PoE เส้นเดียวได้','One PoE cable'));}
+ s+=(FQ.skill==='low'?k.easy*3:k.easy)+k.cost*(FQ.pwr==='battery'?1:2);
+ if(FQ.skill==='low'&&k.easy<=1)why.push(T('ต้องเขียนโค้ดเอง','Needs your own code'));
+ return{s,why};}
+function pFIND(){
+ const rk=CAND.map(c=>({c,r:score(c)})).sort((a,b)=>b.r.s-a.r.s);
+ const chk=(k,l)=>`<label class="fqc"><input type="checkbox" data-fq="${k}" ${FQ[k]?'checked':''}> ${l}</label>`;
+ const sel=(k,opts)=>`<span class="fqs">${opts.map(o=>`<button class="vsel ${FQ[k]===o[0]?'on':''}" data-fqs="${k}:${o[0]}">${o[1]}</button>`).join('')}</span>`;
+ return `<h2>🧭 ${T('ทางเลือกอื่นนอกจาก Raspberry Pi 4','Alternatives to the Raspberry Pi 4')}</h2>
+<p class="lead">${T('ตอบคำถามสั้นๆ ระบบจะจัดอันดับเกตเวย์ให้ คะแนนมาจากการประเมินของผม ไม่ใช่ผลทดสอบจริง ใช้เป็นแนวทางเริ่มต้น','Answer a few short questions and the lab ranks the gateways. Scores are my own assessment, not test results; use them as a starting point.')}</p>
+<div class="vcard"><h3>❓ ${T('หน้างานของคุณเป็นแบบไหน','What is your site like?')}</h3>
+<div class="fqr">${chk('zig',T('มีอุปกรณ์ Zigbee (วาล์ว เซนเซอร์น้ำรั่ว)','I have Zigbee devices (valves, leak sensors)'))}${chk('mod',T('มีมิเตอร์/เครื่องจักรแบบ Modbus','I have Modbus meters / machines'))}${chk('lan',T('เดินสาย LAN/PoE ได้','I can run LAN/PoE cable'))}</div>
+<div class="fqr"><b>${T('จำนวนอุปกรณ์','Number of devices')}:</b> ${sel('cap',[[1,T('1–3 ตัว','1–3')],[2,T('4–20 ตัว','4–20')],[3,T('มากกว่า 20','20+')]])}</div>
+<div class="fqr"><b>${T('แหล่งไฟ','Power')}:</b> ${sel('pwr',[['plug',T('ปลั๊กไฟ','Mains')],['battery',T('แบตเตอรี่/โซลาร์','Battery / solar')]])}</div>
+<div class="fqr"><b>${T('ความถนัด','Skill')}:</b> ${sel('skill',[['low',T('ไม่ถนัดเขียนโค้ด','Not into coding')],['high',T('เขียนโค้ดเองได้','Happy to code')]])}</div></div>
+<h3 style="margin-top:1rem">🏆 ${T('อันดับที่เหมาะกับคุณ','Best matches for you')}</h3>
+<div class="cgrid">${rk.map((x,i)=>{const c=x.c,bad=x.r.s<0;return `<div class="vcard cnd ${i===0&&!bad?'top':''} ${bad?'nope':''}"><div class="dhd"><span class="dic">${c.ic}</span><div><h3 style="margin:0">${i===0&&!bad?'🥇 ':''}${c.n[L()]}</h3>${bad?`<span class="tag" style="background:#fde7e5;color:#8a1c14">${x.r.why[0]}</span>`:`<span class="tag">${T('คะแนน','Score')} ${x.r.s}</span>`}</div></div><p style="margin:.3rem 0">${c.sum[L()]}</p>${bad?'':`<ul class="mini"><li>✅ ${c.pro[L()]}</li><li>⚠️ ${c.con[L()]}</li><li>⚡ ${c.pw[L()]}</li><li>☁️ ${c.aws[L()]}</li></ul>${x.r.why.length?`<p class="why">${x.r.why.join(' · ')}</p>`:''}<div style="margin-top:.4rem"><button class="btn sm ghost" data-view="${c.id}">🧊 ${T('ดูแบบ 3D','View in 3D')}</button></div>`}</div>`;}).join('')}</div>
+<div class="warnb">ℹ️ ${T('ตัวเลขกำลังไฟมาจากเอกสารผู้ผลิตหรือผู้ทดสอบ (ดูที่มาท้ายหน้า) บอร์ดจริงและวงจรรอบๆ กินไฟต่างกัน ควรวัดเอง และผมยังไม่ได้ทดสอบบอร์ดใดๆ ด้วยตัวเอง','Power figures come from maker or reviewer documents (see sources at the bottom). Real boards and their circuits differ, so measure yours; I have not tested any board myself.')}</div>
+<div class="vcard"><h3>📚 ${T('ที่มาของตัวเลข','Sources')}</h3>${ul([`<a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf" target="_blank" rel="noopener">Espressif ESP32 datasheet</a> (${T('หลับลึก 10 µA','deep sleep 10 µA')})`,`<a href="https://jlcpcb.com/blog/esp32-power-consumption-explained" target="_blank" rel="noopener">JLCPCB: ESP32 power consumption</a> (${T('ส่ง Wi-Fi ราว 240 mA บอร์ดพัฒนากินมากกว่าชิป','about 240 mA transmitting; dev boards draw more than the chip')})`,`<a href="https://www.cnx-software.com/2021/12/09/raspberry-pi-zero-2-w-power-consumption/" target="_blank" rel="noopener">CNX Software: Pi Zero 2 W power</a>`,`<a href="https://www.hackster.io/news/raspberry-pi-zero-2-w-review-hands-on-with-the-fastest-zero-ever-b85b155905a5" target="_blank" rel="noopener">Hackster: Pi Zero 2 W review</a> (${T('ราคาเปิดตัว 15 ดอลลาร์ RAM 512 MB','$15 launch price, 512 MB RAM')})`,`<a href="https://www.starryhope.com/minipcs/processor/intel-processor-n100/" target="_blank" rel="noopener">Starry Hope: N100 mini PCs</a> / <a href="https://servethehome.com/fanless-intel-n100-firewall-and-virtualization-appliance-review/4" target="_blank" rel="noopener">ServeTheHome</a>`,`<a href="https://olimex.com/Products/IoT/ESP32/ESP32-POE" target="_blank" rel="noopener">Olimex ESP32-POE</a>`,`<a href="https://docs.espressif.com/projects/esp-zigbee-sdk/en/latest/esp32h2/introduction.html" target="_blank" rel="noopener">Espressif Zigbee SDK</a>`])}</div>`;}
+let CVB=null,cxb=null,QB=[],ROT=-.62,AUTO=true,DR=null,TTb=0,HIL=null,SHOWLAN=false;
+const RC=[4.25,2.8],UB=36,OXB=440-(RC[0]-RC[1])*UB*.87,OYB=360-(RC[0]+RC[1])*UB*.5;
+function shd(h,f){const n=parseInt(h.slice(1),16);const c=v=>Math.max(0,Math.min(255,v*f))|0;return `rgb(${c((n>>16)&255)},${c((n>>8)&255)},${c(n&255)})`;}
+function rot(x,y){const dx=x-RC[0],dy=y-RC[1],c=Math.cos(ROT),s=Math.sin(ROT);return[dx*c-dy*s+RC[0],dx*s+dy*c+RC[1]];}
+function PB(x,y,z){const r=rot(x,y);return[OXB+(r[0]-r[1])*UB*.87,OYB+(r[0]+r[1])*UB*.5-(z||0)*UB];}
+function polyB(pr,fill,st){cxb.beginPath();pr.forEach((p,i)=>i?cxb.lineTo(p[0],p[1]):cxb.moveTo(p[0],p[1]));cxb.closePath();cxb.fillStyle=fill;cxb.fill();if(st){cxb.strokeStyle=st;cxb.lineWidth=1;cxb.stroke();}}
+const sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],crs3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function faceB(v3,idx,n,col,f){const pts=idx.map(i=>v3[i]);const c3=crs3(sub3(pts[1],pts[0]),sub3(pts[2],pts[1]));if(dot3(c3,n)<0)idx=idx.slice().reverse();const pr=idx.map(i=>PB(v3[i][0],v3[i][1],v3[i][2]));const c=(pr[1][0]-pr[0][0])*(pr[2][1]-pr[1][1])-(pr[1][1]-pr[0][1])*(pr[2][0]-pr[1][0]);if(c>0)polyB(pr,shd(col,f));}
+function boxB(x,y,z,w,d,h,col){const v=[[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z],[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]];
+ faceB(v,[4,5,6,7],[0,0,1],col,1.12);faceB(v,[1,2,6,5],[1,0,0],col,.9);faceB(v,[2,3,7,6],[0,1,0],col,.78);faceB(v,[3,0,4,7],[-1,0,0],col,.7);faceB(v,[0,1,5,4],[0,-1,0],col,.62);}
+function qb(x,y,z,w,d,h,col,extra,dpo){const r=rot(x+w/2,y+d/2);QB.push({dp:r[0]+r[1]+z*.01+(dpo||0),f:()=>{boxB(x,y,z,w,d,h,col);if(extra)extra();}});}
+function pinXY(n){const k=(n-1)>>1;return[(8.4+2.54*k)/10,(n%2?51.23:53.77)/10];}
+function wireB(pts,col,dash){QB.push({dp:9999,f:()=>{cxb.lineJoin='round';cxb.lineCap='round';cxb.beginPath();pts.forEach((p,i)=>{const q=PB(p[0],p[1],p[2]);i?cxb.lineTo(q[0],q[1]):cxb.moveTo(q[0],q[1]);});cxb.setLineDash([]);cxb.strokeStyle='rgba(0,0,0,.35)';cxb.lineWidth=6;cxb.stroke();cxb.strokeStyle=col;cxb.lineWidth=3.6;cxb.stroke();if(dash){cxb.setLineDash([5,11]);cxb.lineDashOffset=-TTb*40;cxb.strokeStyle='rgba(255,255,255,.85)';cxb.lineWidth=1.6;cxb.stroke();cxb.setLineDash([]);}}});}
+function txB(x,y,z,s,col){QB.push({dp:9998,f:()=>{const p=PB(x,y,z);cxb.font='700 14px system-ui,sans-serif';cxb.textAlign='center';const w=cxb.measureText(s).width+14;cxb.fillStyle='rgba(8,16,34,.82)';cxb.beginPath();cxb.roundRect?cxb.roundRect(p[0]-w/2,p[1]-14,w,24,8):cxb.rect(p[0]-w/2,p[1]-14,w,24);cxb.fill();cxb.fillStyle=col||'#fff';cxb.fillText(s,p[0],p[1]+3);}});}
+function arcsB(x,y,z,col,n){QB.push({dp:9997,f:()=>{const p=PB(x,y,z);for(let i=0;i<(n||3);i++){const ph=((TTb*.9+i/(n||3))%1),r=10+ph*46;cxb.strokeStyle=col;cxb.globalAlpha=1-ph;cxb.lineWidth=2.4;cxb.beginPath();cxb.arc(p[0],p[1],r,Math.PI*1.18,Math.PI*1.82);cxb.stroke();}cxb.globalAlpha=1;}});}
+let selC=LS.g('cdw.gl.c','pi4');if(!CAND.some(c=>c.id===selC))selC='pi4';
+function buildScene(){
+ const g=(x,y,z,w,d,h,c,e)=>qb(x/10,y/10,z/10,w/10,d/10,h/10,c,e);
+ const id=selC,P=TTb;
+ const wifi=(x,y,z,col)=>arcsB(x,y,z,col||'#ffd24a',4);
+ const cloud=(x,y,z)=>{txB(x,y,z,'☁ AWS','#7fd0ff');};
+ const dot=(pts,col)=>QB.push({dp:9990,f:()=>{const ph=(TTb*.5)%1,n=pts.length-1,k=Math.min(n-1,Math.floor(ph*n)),f=ph*n-k,a=pts[k],b=pts[k+1],q=PB(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f);cxb.beginPath();cxb.arc(q[0],q[1],7,0,7);cxb.fillStyle=col;cxb.fill();cxb.strokeStyle='#fff';cxb.lineWidth=2;cxb.stroke();}});
+ const led=(x,y,z,c1,c2,sp)=>g(x,y,z,3,3,1,(Math.floor(TTb*(sp||3))%2===0)?c1:c2);
+ if(id==='pi4'){
+  QB.push({dp:-9999,f:()=>{boxB(0,0,0,8.5,5.6,.16,'#1b7d3d');}});
+  g(63.5,33,1.6,21.5,16,13.5,'#c3c9d2');g(67,17.5,1.6,18,13.1,15.6,'#3b6fd4');g(67,3,1.6,18,13.1,15.6,'#2c3038');g(7,-1.5,1.6,9,7.5,3.3,'#c9ced6');
+  g(7.1,50.8,1.6,50.8,5.1,2.5,'#14181f');g(27,20,1.6,15,15,1.2,'#b9c0cb');g(12,21,1.6,10,10,.9,'#23262d');led(10,40,1.6,'#35e07a','#1b6b3a');
+  wifi(4.2,2.8,.9);wireB([[8.5,4.1,1],[9.6,4.1,1],[10.6,4.1,.3]],'#2f7de1',true);dot([[8.5,4.1,1],[9.6,4.1,1],[10.6,4.1,.3],[11.6,4.1,3]],'#7fd0ff');
+  txB(4.25,2.8,2.4,'Pi 4 · ~3 W','#fff');cloud(11.6,4.1,3.4);
+ }
+ if(id==='zero2'){
+  QB.push({dp:-9999,f:()=>{boxB(1.05,1.35,0,6.5,3,.16,'#1b7d3d');}});
+  g(52,28,1.6,12,12,1,'#b9c0cb');g(34,22,1.6,8,8,.9,'#23262d');g(12,13,1.6,8,6,2.3,'#c9ced6');g(30,12,1.6,6,4,1.6,'#c9ced6');g(52,12,1.6,6,4,1.6,'#c9ced6');
+  g(10,14,1.7,2,15,.8,'#14181f');led(15,40,1.6,'#35e07a','#1b6b3a',2);g(14,40,1.6,1,1,.4,'#e03a3a');
+  wifi(4.3,2.85,1.2);txB(4.3,2.85,2.7,'Zero 2 W · ~0.6 W','#fff');wifi(4.3,2.85,1.2,'#7fd0ff');cloud(8.8,2.85,3.5);dot([[4.3,2.85,1.5],[6.5,2.85,2.6],[8.8,2.85,3.2]],'#7fd0ff');
+ }
+ if(id==='mini'){
+  g(0,-4,0,80,70,30,'#2a2f3a');g(0,-4,30,80,70,1.4,'#3a4152');
+  for(let i=0;i<5;i++)g(6+i*13,-4,22,8,.8,1.2,'#14181f');
+  led(66,-4.4,16,'#35e07a','#14502c',2);g(8,-4.5,8,22,.6,6,'#14181f');
+  g(80,10,12,22,10,8,'#c3c9d2');wireB([[8,1,1.4],[9.4,1,1],[10.6,1,.3]],'#2f7de1',true);
+  wifi(4,3,3.6,'#7fd0ff');txB(4,3,4.9,'N100 · ~6–12 W','#fff');dot([[8,1,1.4],[9.4,1,1],[10.6,1,.3],[11.6,1,3]],'#7fd0ff');cloud(11.6,1,3.4);
+ }
+ if(id==='esp32'||id==='esp32eth'){
+  const eth=id==='esp32eth',W=eth?70:51;
+  QB.push({dp:-9999,f:()=>{boxB(1,1.5,0,W/10,2.8,.16,'#1d2a55');}});
+  g(10+10,15+0,1.6,25,25,3,'#2b3350');g(24,18,4.6,16,19,1.4,'#c9ced6');g(10,12,1.6,2.3,26,.3,'#e2b64a');
+  g(10+W-12,15,1.6,8,6,2.6,'#c9ced6');led(26,40,3,'#ffd24a','#6a5518',5);
+  if(eth){g(W+10-26,30,1.6,16,15,13,'#c3c9d2');wireB([[8.8,4.2,1.2],[9.8,4.2,.8],[11,4.2,.3]],'#2f7de1',true);g(112,25,0,16,16,8,'#3a4152');txB(11.8,3.3,1.6,'PoE switch','#fff');dot([[8.8,4.2,1.2],[9.8,4.2,.8],[11,4.2,.3],[11.6,3.4,2.4]],'#7fd0ff');}
+  else wifi(3.9,2.9,1.9);
+  g(-45,45,0,22,12,6,'#1fa463');wireB([[0,3.4,.4],[1.2,3.4,.4],[1.5,3.4,.2]],'#f0b429',true);txB(-3.4,5,.9,'RS485','#fff');
+  txB(4,1.4,3.4,eth?'ESP32-POE · ~1–4 W':'ESP32 · '+T('หลับลึกได้','deep sleep'),'#fff');cloud(eth?11.6:8,eth?3.3:3,3.6);
+  if(!eth)dot([[3.9,2.9,1.9],[6,2.9,3],[8,3,3.4]],'#7fd0ff');
+ }
+ if(id==='espzb'){
+  QB.push({dp:-9999,f:()=>{boxB(.5,1.5,0,5,2.6,.16,'#1d2a55');boxB(7,1.5,0,4,2.6,.16,'#1d2a55');}});
+  g(10,22,1.6,18,18,2.4,'#c9ced6');g(76,24,1.6,14,14,2.4,'#c9ced6');g(5,20,1.6,2,22,.3,'#e2b64a');
+  wireB([[5.4,2.2,.4],[6.2,2.2,.8],[7.4,2.2,.4]],'#ffd24a',true);wireB([[5.4,3.1,.4],[6.2,3.1,.8],[7.4,3.1,.4]],'#35e07a',true);wireB([[5.4,3.7,.4],[6.2,3.7,.8],[7.4,3.7,.4]],'#888',true);
+  txB(2.8,1.2,1.6,'ESP32-S3 (Wi-Fi)','#fff');txB(9,1.2,1.6,'ESP32-H2 (Zigbee)','#fff');
+  arcsB(9,2.8,1.2,'#a98bff',3);wifi(2.8,2.8,1.4,'#7fd0ff');cloud(2.8,.2,3);dot([[7.4,2.2,.8],[5.4,2.2,.8],[2.8,2.8,2]],'#a98bff');
+ }
+}
+function drawScene(){if(!CVB||!document.body.contains(CVB))return;cxb=cxb||CVB.getContext('2d');cxb.setTransform(1,0,0,1,0,0);cxb.clearRect(0,0,1000,640);
+ const g=cxb.createLinearGradient(0,0,0,640);g.addColorStop(0,'#0e1a30');g.addColorStop(1,'#1a2c4a');cxb.fillStyle=g;cxb.fillRect(0,0,1000,640);
+ const sh=PB(4.25,2.8,-.2);cxb.fillStyle='rgba(0,0,0,.28)';cxb.beginPath();cxb.ellipse(sh[0],sh[1]+20,330,120,0,0,7);cxb.fill();
+ QB=[];buildScene();QB.sort((a,b)=>a.dp-b.dp);QB.forEach(q=>q.f());}
+function tickScene(dt){TTb+=dt;if(AUTO&&!DR)ROT+=dt*.28;drawScene();}
+function initCv(){CVB=$('cvb');if(!CVB)return;cxb=CVB.getContext('2d');
+ CVB.onpointerdown=e=>{DR={x:e.clientX,r:ROT};AUTO=false;syncAuto();try{CVB.setPointerCapture(e.pointerId)}catch(x){}};
+ CVB.onpointermove=e=>{if(DR)ROT=DR.r+(e.clientX-DR.x)*.011;};
+ CVB.onpointerup=CVB.onpointercancel=()=>{DR=null;};drawScene();}
+function syncAuto(){const b=$('bAuto');if(b)b.textContent=(AUTO?'⏸ ':'▶ ')+T('หมุนอัตโนมัติ','Auto-rotate');}
+function p3D(){const c=CAND.find(x=>x.id===selC);
+ return `<h2>🧊 ${T('ดูเกตเวย์แต่ละแบบเป็น 3D','Each gateway in 3D')}</h2>
+<p class="lead">${T('ลากซ้าย-ขวาเพื่อหมุน ภาพเป็นแบบจำลองอย่างง่ายเพื่อให้เห็นรูปร่างและการต่อสาย ไม่ใช่ขนาดจริงเป๊ะ','Drag left/right to rotate. These are simplified models to show shape and wiring, not exact scale.')}</p>
+<div class="vtop">${CAND.map(x=>`<button class="vsel ${x.id===selC?'on':''}" data-pc="${x.id}">${x.ic} ${x.n[L()].split(' (')[0]}</button>`).join('')}</div>
+<div class="vcard" style="padding:.6rem"><canvas id="cvb" width="1000" height="640" style="width:100%;height:auto;border-radius:12px;display:block;touch-action:pan-y;cursor:grab" aria-label="3D gateway"></canvas>
+<div class="vtm" style="margin-top:.5rem"><button id="bAuto"></button><button data-rot="-1">⟲</button><button data-rot="1">⟳</button></div></div>
+<div class="vcard"><h3>${c.ic} ${c.n[L()]}</h3><p>${c.sum[L()]}</p><ul class="mini"><li>✅ ${c.pro[L()]}</li><li>⚠️ ${c.con[L()]}</li><li>⚡ ${c.pw[L()]}</li><li>☁️ ${c.aws[L()]}</li></ul></div>`;}
+const CB={};let cbN=0;
+function CBK(file,k,text){const id='cb'+(cbN++);CB[id]=text;return `<div class="code"><div class="ch"><b>${esc(file)}</b><button data-copy="${id}">${T('คัดลอก','Copy')}</button></div><pre>${hl(text,k)}</pre></div>`;}
+const ESPCODE=`// ESP32 + โมดูล MAX485 -> มิเตอร์ Modbus -> AWS IoT Core
+// เทมเพลต: ตรวจ syntax แล้ว แต่ยังไม่ได้ทดสอบกับบอร์ดและ AWS จริง
+// ไลบรารีที่ต้องติดตั้งใน Arduino IDE: PubSubClient, ModbusMaster
+#include <WiFi.h>
+#include <WiFiClientSecure.h>
+#include <PubSubClient.h>
+#include <ModbusMaster.h>
+#include <time.h>
+
+const char* WIFI_SSID    = "YOUR_WIFI";
+const char* WIFI_PASS    = "YOUR_PASSWORD";
+const char* AWS_ENDPOINT = "xxxxxxxx-ats.iot.ap-southeast-1.amazonaws.com"; // จาก create-thing.sh
+const char* GW           = "gw-esp-01";                  // ต้องตรงกับชื่อ Thing
+const char* TOPIC        = "coredash/gw-esp-01/state/meter1";
+
+// วางเนื้อไฟล์ AmazonRootCA1.pem / device.pem.crt / private.pem.key ลงตรงนี้
+// ห้ามแชร์หรืออัปโหลด private key ขึ้น GitHub
+const char ROOT_CA[] PROGMEM = R"EOF(
+-----BEGIN CERTIFICATE-----
+...
+-----END CERTIFICATE-----
+)EOF";
+const char DEV_CERT[] PROGMEM = R"EOF(
+-----BEGIN CERTIFICATE-----
+...
+-----END CERTIFICATE-----
+)EOF";
+const char DEV_KEY[] PROGMEM = R"EOF(
+-----BEGIN RSA PRIVATE KEY-----
+...
+-----END RSA PRIVATE KEY-----
+)EOF";
+
+#define PIN_RX2 16
+#define PIN_TX2 17
+#define PIN_DE_RE 4            // ต่อ DE และ RE ของ MAX485 เข้าด้วยกัน
+
+ModbusMaster node;
+WiFiClientSecure net;
+PubSubClient mqtt(net);
+
+void preTx()  { digitalWrite(PIN_DE_RE, HIGH); }
+void postTx() { digitalWrite(PIN_DE_RE, LOW);  }
+
+void wifiUp() {
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+  while (WiFi.status() != WL_CONNECTED) delay(500);
+  configTime(7 * 3600, 0, "pool.ntp.org");   // AWS ต้องการเวลาที่ถูกต้อง
+  while (time(nullptr) < 1700000000) delay(500);
+}
+
+void awsUp() {
+  while (!mqtt.connected()) {
+    if (!mqtt.connect(GW)) delay(3000);      // client id = ชื่อ Thing
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PIN_DE_RE, OUTPUT);
+  postTx();
+  Serial2.begin(9600, SERIAL_8N1, PIN_RX2, PIN_TX2);  // ดูค่า baud ในคู่มือมิเตอร์
+  node.begin(1, Serial2);                              // Modbus address ของมิเตอร์
+  node.preTransmission(preTx);
+  node.postTransmission(postTx);
+  wifiUp();
+  net.setCACert(ROOT_CA);
+  net.setCertificate(DEV_CERT);
+  net.setPrivateKey(DEV_KEY);
+  mqtt.setServer(AWS_ENDPOINT, 8883);
+}
+
+void loop() {
+  if (WiFi.status() != WL_CONNECTED) wifiUp();
+  awsUp();
+  // แก้เลขรีจิสเตอร์ให้ตรงกับคู่มือมิเตอร์ของคุณ (ตัวอย่างนี้อ่าน float 32 บิต 2 รีจิสเตอร์)
+  uint8_t r = node.readInputRegisters(0x0000, 2);
+  if (r == node.ku8MBSuccess) {
+    uint32_t raw = ((uint32_t)node.getResponseBuffer(0) << 16) | node.getResponseBuffer(1);
+    float v; memcpy(&v, &raw, 4);
+    char msg[96];
+    snprintf(msg, sizeof(msg), "{\\"voltage\\":%.1f}", v);
+    mqtt.publish(TOPIC, msg);
+  }
+  for (int i = 0; i < 100; i++) { mqtt.loop(); delay(100); }  // ส่งทุก ~10 วินาที
+}
+`;
+const WIREF=()=>[['ESP32 GPIO17 (TX2)','#f0b429','MAX485 DI'],['ESP32 GPIO16 (RX2)','#35e07a','MAX485 RO'],['ESP32 GPIO4','#a98bff',T('MAX485 DE และ RE (ต่อสองขานี้เข้าด้วยกัน)','MAX485 DE and RE (tie both together)')],['ESP32 3V3 / 5V','#e5483f',T('MAX485 VCC (ดูว่าโมดูลของคุณใช้ 3.3 V หรือ 5 V)','MAX485 VCC (check whether your module is 3.3 V or 5 V)')],['ESP32 GND','#888','MAX485 GND'],['MAX485 A','#2f7de1',T('มิเตอร์ A (หรือ D+)','Meter A (or D+)')],['MAX485 B','#6aa2ff',T('มิเตอร์ B (หรือ D−)','Meter B (or D−)')]];
+function wireTbl(){return `<div class="wr hd"><span class="wl" style="background:#1d2a55;white-space:nowrap;overflow-wrap:normal">ESP32</span><span></span><span class="wrr hd">${T('ปลายทาง','To')}</span></div>`+WIREF().map(r=>`<div class="wr"><span class="wl">${r[0]}</span><i class="wire" style="--wc:${r[1]}"></i><span class="wrr">${r[2]}</span></div>`).join('');}
+function pDIY(){
+ const S=[
+ [T('เตรียมของ','Gather parts'),`<p>${T('บอร์ด ESP32 (ตัวพัฒนา), โมดูลแปลง TTL เป็น RS485 (MAX485), สายจั๊มเปอร์, อะแดปเตอร์ 5 V, และมิเตอร์หรือเครื่องจักรที่พูด Modbus RTU','An ESP32 dev board, a TTL-to-RS485 (MAX485) module, jumper wires, a 5 V adapter, and a meter or machine that speaks Modbus RTU')}</p>`],
+ [T('สร้าง "ตัวตน" ใน AWS','Create the identity in AWS'),`<p>${T('ใช้สคริปต์เดิมจากชุด Valve Backend ตั้งชื่อใหม่ เช่น','Use the same script from the Valve Backend pack with a new name, for example')} ${ci('./scripts/create-thing.sh gw-esp-01')}. ${T('สคริปต์จะสร้าง Thing, ใบรับรอง และนโยบายที่ให้ส่งได้เฉพาะหัวข้อ coredash/gw-esp-01/state/* เท่านั้น และพิมพ์ endpoint ให้','It creates the Thing, certificate and a policy that only lets this device publish to coredash/gw-esp-01/state/*, and prints your endpoint.')}</p>${box('dang','🔑 '+T('ไฟล์ private.pem.key เป็นกุญแจลับ ห้ามส่งให้ใคร ห้ามอัปโหลดขึ้น GitHub','private.pem.key is a secret. Never share it or upload it to GitHub.'))}`],
+ [T('ต่อสาย','Wire it up'),`<div class="vcard">${wireTbl()}</div>${box('warnb','⚠️ '+T('ต่อ A/B ผิดข้างจะอ่านไม่ได้ ให้สลับสองเส้นแล้วลองใหม่ มิเตอร์ที่ต่อไฟบ้านให้ช่างไฟดูแลฝั่งไฟ 220 V','If A/B are swapped you get no reply; swap the two wires and retry. Leave any 220 V wiring to an electrician.'))}`],
+ [T('ติดตั้ง Arduino IDE และไลบรารี','Install Arduino IDE and libraries'),`<p>${T('เพิ่มบอร์ด "esp32" ใน Boards Manager แล้วติดตั้งไลบรารี PubSubClient และ ModbusMaster จาก Library Manager','Add the "esp32" boards package in Boards Manager, then install PubSubClient and ModbusMaster from Library Manager.')}</p>`],
+ [T('วางโค้ดและใบรับรอง','Paste the code and certificates'),`<p>${T('แก้ชื่อ Wi-Fi, endpoint, และวางเนื้อไฟล์ใบรับรองสามไฟล์ แล้วกดอัปโหลด เปิด Serial Monitor ที่ 115200 ดูผล','Edit the Wi-Fi name and endpoint, paste the three certificate files, upload, and watch the Serial Monitor at 115200.')}</p>${CBK('esp32-meter.ino','cpp',ESPCODE)}`],
+ [T('ดูข้อมูลขึ้นที่ AWS','See data arrive in AWS'),`<p>${T('ในคอนโซล AWS IoT Core เปิด MQTT test client สมัครรับหัวข้อ','In the AWS IoT Core console open the MQTT test client and subscribe to')} ${ci('coredash/gw-esp-01/state/#')}. ${T('ควรเห็นข้อความ JSON ทุก ~10 วินาที','You should see a JSON message about every 10 seconds.')}</p>${box('warnb','ℹ️ '+T('ระบบหลังบ้านปัจจุบันเก็บข้อความนี้ลง StateTable ได้ แต่หน้าเว็บ CoreDash แสดงทุกอย่างเป็นการ์ดวาล์ว หากต้องการการ์ดมิเตอร์โดยเฉพาะ ต้องขยาย api และหน้าเว็บเพิ่ม','The current backend stores this message in StateTable, but the CoreDash page shows everything as a valve card. A dedicated meter card needs an api and UI extension.'))}`]];
+ return `<h2>🛠 ${T('ทำเอง: ESP32 อ่านมิเตอร์ Modbus ส่งเข้า AWS','DIY: ESP32 reads a Modbus meter and sends to AWS')}</h2>
+<p class="lead">${T('ไม่ต้องมี Raspberry Pi บอร์ดเดียวอ่านมิเตอร์แล้วส่งตรงเข้า AWS IoT Core ผ่านใบรับรองของตัวเอง เหมาะกับมิเตอร์ 1–3 ตัว','No Raspberry Pi: one board reads the meter and sends straight to AWS IoT Core with its own certificate. Good for 1–3 meters.')}</p>
+${box('warnb','🧪 '+T('โค้ดและขั้นตอนนี้เป็นเทมเพลต ผมยังไม่ได้ทดสอบกับบอร์ด มิเตอร์ และ AWS จริง เลขรีจิสเตอร์และค่า baud ต้องดูจากคู่มือมิเตอร์ของคุณ','This code and procedure is a template. I have not tested it with a real board, meter or AWS. Register numbers and baud rate come from your meter manual.'))}
+${steps('gld',S)}`;}
+/* ---- calculator ---- */
+let CS={c:'pi4',price:4.5,act:5,I:150,Is:1,per:10,mah:3000};try{Object.assign(CS,JSON.parse(LS.g('cdw.gl.cs','{}')))}catch(e){}
+function calcOut(){const c=CAND.find(x=>x.id===CS.c),kwh=c.w*24*365/1000,thb=kwh*CS.price;
+ const T0=CS.per*60,avg=(CS.act*CS.I+Math.max(0,T0-CS.act)*CS.Is)/T0,days=CS.mah*.7/avg/24;
+ const mx=Math.max(...CAND.map(x=>x.w));
+ return `<div class="vcard"><h3>⚡ ${T('ค่าไฟต่อปี (เสียบปลั๊กตลอด)','Yearly electricity (always plugged in)')}</h3>`+CAND.map(x=>{const k=x.w*24*365/1000;return `<div class="cr"><span>${x.ic} ${x.n[L()].split(' (')[0].slice(0,22)}</span><div class="bar"><i style="width:${Math.max(3,x.w/mx*100)}%"></i></div><b>${k.toFixed(1)} kWh</b></div>`}).join('')+
+ `<p style="margin-top:.6rem"><b>${c.n[L()].split(' (')[0]}</b>: ${c.w} W → <b>${kwh.toFixed(1)} kWh</b> ≈ <b>${thb.toFixed(0)} ${T('บาท/ปี','THB/year')}</b> (${T('ที่ราคา','at')} ${CS.price} ${T('บาท/หน่วย','THB/kWh')})</p></div>
+ <div class="vcard"><h3>🔋 ${T('ESP32 ใช้แบตเตอรี่ได้กี่วัน (ประมาณการ)','ESP32 on battery: how many days (estimate)')}</h3><p style="font-size:1.1rem"><b>${avg.toFixed(2)} mA</b> ${T('เฉลี่ย','average')} → ${T('ประมาณ','about')} <b>${days.toFixed(0)} ${T('วัน','days')}</b> (${(days/30).toFixed(1)} ${T('เดือน','months')})</p><p class="why">${T('คิดที่ประสิทธิภาพแบตเตอรี่ 70% ไม่รวมการคายประจุเอง อุณหภูมิ และการเชื่อมต่อ Wi-Fi ที่ช้ากว่าที่คิด','Assumes 70% usable battery and ignores self-discharge, temperature and slow Wi-Fi connects.')}</p></div>`;}
+function pCALC(){const n=(k,l,st,u)=>`<label class="fqc">${l} <input type="number" data-cs="${k}" value="${CS[k]}" step="${st}" style="width:5.5rem"> ${u||''}</label>`;
+ return `<h2>🔋 ${T('เครื่องคำนวณไฟและแบตเตอรี่','Power and battery calculator')}</h2>
+<p class="lead">${T('ค่ากำลังไฟของแต่ละตัวเป็นค่าโดยประมาณจากเอกสารผู้ผลิตและผู้ทดสอบ แก้ตัวเลขให้ตรงกับของคุณได้','Each board uses an approximate figure from maker or reviewer documents. Edit the numbers to match yours.')}</p>
+<div class="vcard"><div class="fqr"><b>${T('เลือกเกตเวย์','Gateway')}:</b><select id="calcC">${CAND.map(x=>`<option value="${x.id}" ${x.id===CS.c?'selected':''}>${x.n[L()]}</option>`).join('')}</select>${n('price',T('ค่าไฟ','Price'),.1,T('บาท/หน่วย','THB/kWh'))}</div>
+<div class="fqr"><b>${T('โหมดแบตเตอรี่ ESP32','ESP32 battery mode')}:</b>${n('mah',T('แบต','Battery'),100,'mAh')}${n('per',T('ส่งทุก','Report every'),1,T('นาที','min'))}${n('act',T('ตื่นนาน','Awake for'),1,T('วินาที','s'))}${n('I',T('กระแสตอนส่ง','Active current'),10,'mA')}${n('Is',T('กระแสตอนหลับ','Sleep current'),.1,'mA')}</div></div>
+<div id="calcOut">${calcOut()}</div>
+<div class="warnb">ℹ️ ${T('ชิป ESP32 หลับลึกได้ 10 µA ตามเอกสาร แต่บอร์ดพัฒนาทั่วไปมีตัวแปลงไฟและชิป USB ที่กินไฟตลอด ค่ากระแสตอนหลับที่ตั้งไว้ 1 mA จึงเป็นค่าสมมติ ให้วัดของจริง','The ESP32 chip can deep-sleep at 10 µA per its datasheet, but common dev boards have a regulator and USB chip that keep drawing power. The 1 mA sleep default is an assumption; measure yours.')}</div>`;}
+/* ---- path ---- */
+function pPATH(){const node=(a,b,c)=>`<div class="vcard" style="flex:1;min-width:150px;text-align:center"><div style="font-size:1.8rem">${a}</div><b>${b}</b><div class="why">${c||''}</div></div>`,ar=`<div style="align-self:center;font-size:1.5rem">➜</div>`;
+ const row=(t,items)=>`<h3 style="margin-top:1rem">${t}</h3><div style="display:flex;flex-wrap:wrap;gap:.4rem">${items.join(ar)}</div>`;
+ return `<h2>☁️ ${T('แต่ละแบบเข้า AWS และ CoreDash อย่างไร','How each option reaches AWS and CoreDash')}</h2>
+<p class="lead">${T('ปลายทางเหมือนกันทุกแบบ คือ AWS IoT Core หัวข้อ coredash/<ชื่อเกตเวย์>/state/<ชื่ออุปกรณ์> ต่างกันแค่ว่าใครเป็นคนส่ง','Every option ends the same way, at AWS IoT Core on coredash/<gateway>/state/<device>. Only the sender differs.')}</p>
+${row('🍓🫐🖥️ Pi / Zero 2 W / N100',[node('📡','Zigbee2MQTT',T('หรือสคริปต์อ่าน Modbus','or a Modbus script')),node('🦟','Mosquitto',T('ในเครื่อง','local broker')),node('🔁','Bridge',T('ส่งต่อขึ้น AWS','forwards to AWS')),node('☁️','AWS IoT Core','')])}
+${row('📟🔌 ESP32 / ESP32-POE',[node('📏',T('มิเตอร์ Modbus','Modbus meter'),'RS485'),node('📟','ESP32',T('ใบรับรองของตัวเอง','own certificate')),node('🔐','MQTT + TLS 8883',T('ต้องมีเวลาที่ถูกต้อง','needs correct time')),node('☁️','AWS IoT Core','')])}
+${row('🌐 '+T('หลังจาก AWS (เหมือนกันหมด)','After AWS (same for all)'),[node('📜','IoT Rule',''),node('λ','Lambda',''),node('🗄','DynamoDB',''),node('📱','CoreDash',T('เว็บ / แอป','web / app'))])}
+<div class="stg"><div class="vcard"><h3>🧱 ${T('ข้อควรรู้','Good to know')}</h3>${ul([T('ESP32 ต่อ AWS IoT Core ด้วย MQTT ผ่าน TLS โดยใช้ใบรับรองและกุญแจของบอร์ดเอง และเวลาของบอร์ดต้องถูกต้อง','An ESP32 talks to AWS IoT Core over MQTT with TLS, using its own certificate and private key, and the board clock must be correct.'),T('ESP32 ไม่มี Zigbee ในตัว ถ้าต้องใช้ Zigbee ให้ใช้ Pi หรือบอร์ดที่มีชิป ESP32-H2/C6','The classic ESP32 has no Zigbee; use a Pi or a board with an ESP32-H2/C6 chip.'),T('ถ้าอยากให้ ESP32 คุยกับ Mosquitto บน Pi ผ่าน Wi-Fi ต้องเปิดพอร์ต 1883 พร้อมรหัสผ่านก่อน (ชุดตอนนี้เปิดเฉพาะในเครื่อง)','To let an ESP32 talk to Mosquitto on a Pi over Wi-Fi you must open port 1883 with a password first (the current pack is local-only).')])}</div>
+<div class="vcard"><h3>🔒 ${T('ความปลอดภัย','Security')}</h3>${ul([T('หนึ่งอุปกรณ์ต่อหนึ่งใบรับรอง และนโยบายจำกัดเฉพาะหัวข้อของตัวเอง','One certificate per device with a policy limited to its own topics.'),T('ห้ามเปิดพอร์ต 8080 / 1883 / 502 ออกอินเทอร์เน็ต','Never expose ports 8080 / 1883 / 502 to the internet.'),T('กุญแจลับห้ามขึ้น GitHub','Never put private keys on GitHub.')])}</div></div>`;}
+/* ---- buy ---- */
+function pBUY(){const faq=[[T('ควรเริ่มจากตัวไหน','Which one should I start with?'),T('ถ้ามี Zigbee หรืออุปกรณ์หลายตัว เริ่มจาก Pi 4 หรือ Pi Zero 2 W ถ้าอ่านมิเตอร์ Modbus 1–3 ตัวและพอเขียนโค้ดได้ ESP32 ถูกและกินไฟน้อยที่สุด','With Zigbee or many devices start with a Pi 4 or Pi Zero 2 W. For 1–3 Modbus meters and a bit of coding, an ESP32 is the cheapest and lowest power.')],[T('ESP32 ทำ Zigbee ได้ไหม','Can an ESP32 do Zigbee?'),T('รุ่นคลาสสิกไม่ได้ ต้องใช้ชิปที่มีวิทยุ 802.15.4 เช่น ESP32-H2 หรือ C6 เกตเวย์ Zigbee แบบ ESP32 ทำได้แต่ใช้ชุดพัฒนาของ Espressif ไม่ใช่ Zigbee2MQTT และชุดของเราไม่รองรับ','Not the classic ESP32; you need a chip with an 802.15.4 radio such as the ESP32-H2 or C6. A Zigbee gateway on ESP32 is possible but uses Espressif’s SDK, not Zigbee2MQTT, and our pack does not cover it.')],[T('ทำไมไม่ใช้ Pi Zero 2 W ทุกงาน','Why not a Pi Zero 2 W everywhere?'),T('RAM 512 MB แน่นถ้ารัน Docker หลายตัว และมีพอร์ต USB เดียว ต้องทดสอบก่อนใช้จริง','512 MB RAM is tight with several Docker containers and it has a single USB port, so test first.')],[T('ราคาเท่าไร','What do they cost?'),T('ราคาเปลี่ยนตามร้านและช่วงเวลา ให้เช็คที่ร้านก่อนซื้อ อ้างอิงเท่าที่ค้นเจอ: Pi Zero 2 W เปิดตัวที่ 15 ดอลลาร์ และ Olimex ESP32-POE รุ่นเดิมเปิดตัวที่ 17.50 ยูโร','Prices vary by shop and time, so check before buying. For reference: the Pi Zero 2 W launched at $15 and the original Olimex ESP32-POE at 17.50 EUR.')],[T('ESP32 ต้องมีใบรับรอง AWS จริงไหม','Does an ESP32 need a real AWS certificate?'),T('ต้อง เป็นการยืนยันตัวตนสองทาง (mutual TLS) ด้วยใบรับรอง กุญแจ และใบรับรองหลักของ Amazon','Yes. AWS uses mutual TLS with a device certificate, a private key and the Amazon root CA.')]];
+ return `<h2>🛒 ${T('ซื้ออะไร / ถามบ่อย','What to buy / FAQ')}</h2>
+<div class="vcard"><h3>📋 ${T('ชุดทำเอง ESP32 + RS485','DIY ESP32 + RS485 kit')}</h3>${ul([T('บอร์ด ESP32 พัฒนา 1 ตัว (หรือ ESP32-POE ถ้าต้องการสาย LAN)','1 ESP32 dev board (or an ESP32-POE if you want Ethernet)'),T('โมดูล TTL เป็น RS485 แบบ MAX485 1 ตัว','1 MAX485 TTL-to-RS485 module'),T('อะแดปเตอร์ 5 V และสาย USB','A 5 V adapter and USB cable'),T('กล่องพลาสติกและขั้วต่อสาย','A plastic enclosure and terminals'),T('สายคู่บิดเกลียวสำหรับ RS485','Twisted-pair cable for RS485')])}</div>
+${faq.map(f=>`<details class="fq vcard"><summary><b>${f[0]}</b></summary><p>${f[1]}</p></details>`).join('')}`;}
+const TABS=[['find','🧭',['เลือกให้ตรงงาน','Find yours']],['3d','🧊',['3D เคลื่อนไหว','3D']],['diy','🛠',['ทำเอง ESP32','DIY ESP32']],['calc','🔋',['ไฟ/แบตเตอรี่','Power']],['path','☁️',['เข้า AWS อย่างไร','Path to AWS']],['buy','🛒',['ซื้ออะไร / ถามบ่อย','Shop / FAQ']]];
+let tab=LS.g('cdw.gl.tab','find');if(!TABS.some(t=>t[0]===tab))tab='find';
+function go(k){tab=k;LS.s('cdw.gl.tab',k);document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p_'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));if(k==='3d'){initCv();syncAuto();}window.scrollTo({top:0});}
+function renderChrome(){$('sub').textContent=T('ทางเลือกอื่นนอกจาก Raspberry Pi ที่ราคาไม่แพงและประหยัดไฟ','Cheaper, lower-power alternatives to the Raspberry Pi');$('lkHome').textContent='← '+T('หน้าแรก CoreDash','CoreDash home');
+ $('notice').innerHTML='🧪 <b>'+T('นี่คือห้องแนะนำ','This is a guidance lab')+'</b> — '+T('คะแนนเป็นการประเมินของผม ตัวเลขไฟเป็นค่าโดยประมาณจากเอกสารผู้ผลิต โค้ดเป็นเทมเพลตที่ยังไม่ได้ทดสอบกับบอร์ดและ AWS จริง','scores are my own assessment, power figures are approximate maker numbers, and code is a template not yet tested on a real board or AWS');
+ $('tabs').innerHTML=TABS.map(t=>`<button role="tab" data-t="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]} ${t[2][L()]}</button>`).join('');
+ document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ $('foot').innerHTML=T('คำเตือน: งานไฟ 220/380 V ให้ช่างไฟทำ · โค้ดเป็นเทมเพลต ต้องทดสอบก่อนใช้จริง · ห้ามเปิดพอร์ต 8080/1883/502 ออกอินเทอร์เน็ต','Warning: mains work by an electrician · code is a template, test before real use · never expose ports 8080/1883/502');
+ document.documentElement.lang=lang;document.title='CoreDash Gateway Lab';}
+function renderAll(){applyTheme();renderChrome();cbN=0;$('p_find').innerHTML=pFIND();$('p_3d').innerHTML=p3D();$('p_diy').innerHTML=pDIY();$('p_calc').innerHTML=pCALC();$('p_path').innerHTML=pPATH();$('p_buy').innerHTML=pBUY();go(tab);}
+function re(id,fn){const y=window.scrollY;$(id).innerHTML=fn();window.scrollTo(0,y);}
+document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let x;
+ if(x=c('[data-t]'))return go(x.dataset.t);
+ if(x=c('#langSeg [data-l]')){lang=x.dataset.l;LS.s('cdw.lang',lang);return renderAll();}
+ if(c('#themeBtn')){theme=theme==='dark'?'soft':'dark';LS.s('cdw.labtheme',theme);return applyTheme();}
+ if(x=c('#pal [data-p]')){palK=x.dataset.p;LS.s('cdw.esp.pal',palK);return applyTheme();}
+ if(x=c('#fsSeg [data-f]')){fsz=Math.max(14,Math.min(22,fsz+ +x.dataset.f*1.5));LS.s('cdw.esp.fs',fsz);return applyTheme();}
+ if(x=c('[data-copy]')){const id=x.dataset.copy;try{navigator.clipboard.writeText(CB[id]);}catch(er){}x.textContent='✓';setTimeout(()=>x.textContent=T('คัดลอก','Copy'),1200);return;}
+ if(x=c('[data-view]')){selC=x.dataset.view;LS.s('cdw.gl.c',selC);re('p_3d',p3D);return go('3d');}
+ if(x=c('[data-pc]')){selC=x.dataset.pc;LS.s('cdw.gl.c',selC);re('p_3d',p3D);initCv();return syncAuto();}
+ if(x=c('[data-fqs]')){const [k,v]=x.dataset.fqs.split(':');FQ[k]=(k==='cap')?+v:v;return re('p_find',pFIND);}
+ if(x=c('[data-rot]')){ROT+=.5*+x.dataset.rot;AUTO=false;return syncAuto();}
+ if(c('#bAuto')){AUTO=!AUTO;return syncAuto();}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset&&t.dataset.done!==undefined){DONE[t.dataset.done]=t.checked;LS.s('cdw.fld.done',JSON.stringify(DONE));return re('p_diy',pDIY);}
+ if(t.dataset&&t.dataset.fq){FQ[t.dataset.fq]=t.checked;return re('p_find',pFIND);}
+ if(t.id==='calcC'){CS.c=t.value;LS.s('cdw.gl.cs',JSON.stringify(CS));return re('p_calc',pCALC);}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.cs){const v=parseFloat(t.value);CS[t.dataset.cs]=isFinite(v)&&v>0?v:CS[t.dataset.cs];LS.s('cdw.gl.cs',JSON.stringify(CS));$('calcOut').innerHTML=calcOut();}});
+let lastT=performance.now();
+function frame(now){const dt=Math.min(.1,(now-lastT)/1000);lastT=now;if(tab==='3d')tickScene(dt);requestAnimationFrame(frame);}
+renderAll();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
