@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreDash ESP32 Lab · ESP32 → AWS → CoreDash</title>
+<meta name="description" content="Learn to send sensor data and control relays with ESP32, MQTT, AWS IoT Core, the CoreDash web app and a phone app. Step by step, TH/EN.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f6f1;--card:#fff;--soft:#f1eee7;--line:#ddd8cc;--ink:#172033;--mut:#46536a;--ac:#946a00;--acs:#f6ecd0;--acd:#6b4c00;--acfg:#fff;
+--ok:#1b7a4b;--warn:#a85f00;--bad:#b3261e;--c-tel:#2f6fe0;--c-rd:#0b8ea6;--c-cm:#d97706;--hd1:#1b2a47;--hd2:#2c4470;--fs:17px}
+*{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;font-size:1rem}
+a{color:var(--acd)}
+button{font:inherit;color:inherit;cursor:pointer}
+header{background:linear-gradient(135deg,var(--hd1),var(--hd2));color:#fff;padding:.9rem 1.2rem 0}
+.top{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.logo{width:2.6rem;height:2.6rem;border-radius:50%;background:#f0c14b;color:#1b2a47;display:grid;place-items:center;font-weight:800;font-size:1.3rem;flex:none}
+h1{margin:0;font-size:1.35rem;line-height:1.25;font-weight:800}
+h1 small{display:block;font-size:.82rem;font-weight:500;opacity:.9}
+.sp{flex:1}
+.tools{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:#ffffff26;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#fff;padding:.25rem .8rem;border-radius:999px;font-weight:700}
+.seg button.on{background:#f0c14b;color:#1b2a47}
+.pill{border:1px solid #ffffff66;background:#ffffff14;color:#fff;border-radius:999px;padding:.28rem .8rem;text-decoration:none;font-size:.88rem;white-space:nowrap}
+.pill:hover{background:#ffffff2e}
+.pal{display:inline-flex;gap:.3rem;align-items:center;background:#ffffff1f;border-radius:999px;padding:.28rem .5rem}
+.pal i{width:1.15rem;height:1.15rem;border-radius:50%;border:2px solid #fff9;cursor:pointer;display:block}
+.pal i.on{border-color:#fff;box-shadow:0 0 0 2px #0006}
+.notice{max-width:1240px;margin:.7rem auto 0;background:#fff4d6;color:#5a3d00;border-radius:12px 12px 0 0;padding:.5rem .9rem;font-size:.9rem}
+[data-theme=dark] .notice{background:#3a3118;color:#f3dfa3}
+.tabs{max-width:1240px;margin:0 auto;display:flex;gap:.25rem;overflow-x:auto;padding-top:.5rem;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:#ffffff1c;color:#fff;padding:.6rem 1rem;border-radius:12px 12px 0 0;font-weight:700;font-size:.95rem}
+.tabs button.on{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:1.1rem 1.2rem 3rem}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:1.45rem;margin:.2rem 0 .3rem;line-height:1.3}
+h3{font-size:1.15rem;margin:1.3rem 0 .4rem}
+p{margin:.35rem 0}
+.lead{font-size:1.05rem;color:var(--mut);max-width:62rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin:.8rem 0;box-shadow:0 1px 2px #0001}
+.grid{display:grid;gap:.9rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.road{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+.road button{border:1px solid var(--line);background:var(--card);padding:.35rem .8rem;border-radius:999px;font-weight:600;font-size:.9rem}
+.road button:hover{border-color:var(--ac);background:var(--acs)}
+.btn{border:0;background:var(--ac);color:var(--acfg);padding:.5rem 1rem;border-radius:10px;font-weight:700}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:.25rem .65rem;font-size:.85rem;border-radius:8px}
+.tip,.warnb,.dang{border-radius:12px;padding:.65rem .9rem;margin:.7rem 0;font-size:.97rem}
+.tip{background:#e6f4ec;color:#124d30;border:1px solid #b6dcc4}
+.warnb{background:#fff1d6;color:#5c3a00;border:1px solid #efce8a}
+.dang{background:#fde9e7;color:#6e1510;border:1px solid #f0b4af}
+[data-theme=dark] .tip{background:#12301f;color:#bfeacf;border-color:#235a3a}
+[data-theme=dark] .warnb{background:#3a3118;color:#f3dfa3;border-color:#6b5a1f}
+[data-theme=dark] .dang{background:#3a1c1c;color:#ffd0cb;border-color:#6a2f2f}
+.step{display:flex;gap:.85rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.95rem 1.05rem;margin:.8rem 0}
+.step.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--card))}
+.sn{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ac);color:var(--acfg);display:grid;place-items:center;font-weight:800}
+.sb{flex:1;min-width:0}
+.sb h3{margin:0 0 .25rem}
+.chk{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;color:var(--mut);cursor:pointer;margin-top:.4rem}
+.chk input{width:1.15rem;height:1.15rem;accent-color:var(--ok)}
+.prog{height:.7rem;border-radius:999px;background:var(--soft);overflow:hidden;border:1px solid var(--line);margin:.3rem 0 .6rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#6fcf97);transition:.3s}
+.code{margin:.6rem 0;border-radius:12px;overflow:hidden;background:#0e1a2e;border:1px solid #1d2f4d}
+.ch{display:flex;align-items:center;gap:.5rem;padding:.35rem .7rem;background:#16263f;color:#b9c8e6;font-size:.82rem;font-family:"JetBrains Mono",ui-monospace,monospace}
+.ch b{flex:1;font-weight:600}
+.ch button{border:1px solid #3a4f78;background:#223559;color:#e8f0ff;border-radius:7px;padding:.15rem .6rem;font-size:.8rem}
+.ch button.ok{background:#1f6e46;border-color:#2f9a64}
+pre{margin:0;padding:.8rem .95rem;overflow:auto;color:#e8f0ff;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.55;max-height:30rem;tab-size:2}
+pre .cm{color:#8fb0e6}
+code.i{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.05rem .35rem;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85em}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+.badge{display:inline-block;padding:.1rem .55rem;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--acs);color:var(--acd)}
+/* simulator */
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center;padding:.7rem .9rem}
+.ctl label{display:inline-flex;align-items:center;gap:.4rem;font-size:.92rem;font-weight:600}
+.ctl input[type=range]{width:8rem;accent-color:var(--ac)}
+.sw{position:relative;display:inline-block;width:2.6rem;height:1.45rem;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#98a2b3;border-radius:999px;transition:.2s;cursor:pointer}
+.sw span:before{content:"";position:absolute;width:1.1rem;height:1.1rem;left:.18rem;top:.18rem;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span:before{transform:translateX(1.15rem)}
+.lab{display:grid;grid-template-columns:minmax(250px,300px) 1fr;gap:.9rem;align-items:start}
+@media(max-width:980px){.lab{grid-template-columns:1fr}}
+.dev h3{margin:.1rem 0 .5rem}
+.sl{display:grid;grid-template-columns:1fr auto;gap:.1rem .6rem;margin:.45rem 0;font-size:.93rem}
+.sl b{font-weight:700}.sl span{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acd)}
+.sl input{grid-column:1/3;width:100%;accent-color:var(--ac)}
+.rl{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.5rem}
+.rb{display:flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:.45rem .55rem;text-align:left;font-size:.88rem;font-weight:600}
+.rb .led{width:.8rem;height:.8rem;border-radius:50%;background:#7b8394;flex:none;box-shadow:inset 0 0 0 2px #0002}
+.rb.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.rb.on .led{background:#2ad16f;box-shadow:0 0 8px #2ad16f}
+.stagebox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.5rem}
+#flow{width:100%;min-width:720px;height:auto;display:block}.fw{overflow-x:auto}
+#flow text{font-family:"Sarabun",system-ui,sans-serif}
+.nd rect{fill:var(--card);stroke:var(--line);stroke-width:2;transition:stroke .2s}
+.nd{cursor:pointer}.nd:hover rect{stroke:var(--ac)}
+.nd .nl{font-size:13px;font-weight:700;fill:var(--ink)}
+.nd .ns{font-size:10.5px;fill:var(--mut)}
+.zone{fill:none;stroke-width:1.5;stroke-dasharray:3 6;opacity:.7}
+.zt{font-size:12px;font-weight:700;opacity:.9}
+.tel{fill:none;stroke:var(--c-tel);stroke-width:2.4;stroke-dasharray:7 7;animation:dash 1s linear infinite;opacity:.85}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.rd{fill:none;stroke:var(--c-rd);stroke-width:3;stroke-linecap:round}
+.cm{fill:none;stroke:var(--c-cm);stroke-width:3;stroke-linecap:round}
+.lanebg{fill:none;stroke-width:9;opacity:.14;stroke-linecap:round}
+.lg{display:flex;gap:1rem;flex-wrap:wrap;padding:.4rem .7rem;font-size:.88rem;font-weight:600}
+.lg i{display:inline-block;width:1.7rem;height:0;border-top:3px solid;vertical-align:middle;margin-right:.35rem}
+.lg i.d{border-top-style:dashed}
+.info{padding:.6rem .85rem;border-top:1px dashed var(--line);font-size:.95rem;min-height:3.3rem}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:.9rem;margin-top:.9rem}
+.json{font-size:.78rem;max-height:11rem}
+.logb{height:9.5rem;overflow:auto;font-size:.84rem;font-family:"JetBrains Mono",ui-monospace,monospace;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem}
+.logb div{padding:.08rem 0}
+.l-r{color:var(--bad)}.l-g{color:var(--ok)}.l-c{color:var(--c-rd)}.l-o{color:var(--c-cm)}
+.views{align-items:start;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.9rem;margin-top:.9rem}
+@media(max-width:860px){.views{grid-template-columns:1fr}}
+.dash{background:#0f1b30;color:#eaf1ff;border-radius:16px;padding:.8rem;border:1px solid #223a63}
+.dash .bar{display:flex;align-items:center;gap:.5rem;font-weight:700;margin-bottom:.5rem}
+.dash .bar .dot{width:.7rem;height:.7rem;border-radius:50%;background:#2ad16f}
+.dash .bar.off .dot{background:#ff5d5d}
+.dash .bar em{font-style:normal;font-weight:500;font-size:.8rem;opacity:.75;margin-left:auto}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+@media(max-width:560px){.kp{grid-template-columns:repeat(2,1fr)}}
+.kp div{background:#182a47;border-radius:12px;padding:.45rem .6rem}
+.kp small{display:block;font-size:.74rem;opacity:.8}.kp b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.dash canvas{width:100%;height:auto;display:block;margin:.5rem 0}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+@media(max-width:560px){.tg{grid-template-columns:repeat(2,1fr)}}
+.tg button{position:relative;border:1px solid #2b4673;background:#182a47;color:#eaf1ff;border-radius:12px;padding:.5rem .4rem;font-weight:600;font-size:.88rem}
+.tg button.on{background:#17543a;border-color:#2ad16f}
+.tg button.pend:after{content:"…";position:absolute;right:.5rem;top:.25rem;color:#f0c14b;font-weight:800}
+.phone{width:min(100%,290px);margin:0 auto;background:#0b1220;border-radius:34px;padding:12px;border:3px solid #2a3550;box-shadow:0 6px 20px #0004}
+.phone .scr{background:#101c33;color:#eaf1ff;border-radius:24px;padding:.7rem .65rem 1rem;min-height:26rem}
+.phone .nt{width:36%;height:.8rem;background:#0b1220;border-radius:0 0 12px 12px;margin:-.7rem auto .5rem}
+.phone .big{font-size:2.1rem;font-weight:800;line-height:1.1}
+.phone .tg{grid-template-columns:repeat(2,1fr);margin-top:.5rem}
+.phone .mini{display:flex;gap:.5rem;font-size:.82rem;opacity:.9;margin:.3rem 0}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);padding:.55rem .8rem;border-radius:10px;margin:.35rem 0;font-size:.98rem}
+.opt:hover{border-color:var(--ac)}.opt.ok{background:#e0f3e8;border-color:var(--ok);color:#0e4a2c}.opt.no{background:#fde7e5;border-color:var(--bad);color:#6e1510}
+[data-theme=dark] .opt.ok{background:#12301f;color:#bfeacf}[data-theme=dark] .opt.no{background:#3a1c1c;color:#ffd0cb}
+input.num{width:6.5rem;padding:.3rem .5rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+footer{max-width:1240px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--mut);font-size:.88rem}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">C</div>
+  <h1 id="ttl">CoreDash ESP32 Lab<small id="sub"></small></h1>
+  <span class="sp"></span>
+  <div class="tools">
+   <div class="seg" id="langSeg"><button data-l="th">TH</button><button data-l="en">EN</button></div>
+   <button class="pill" id="themeBtn"></button>
+   <span class="pal" id="pal" title="Color"></span>
+   <span class="seg" id="fsSeg"><button data-f="-1" aria-label="smaller">A−</button><button data-f="1" aria-label="larger">A+</button></span>
+   <a class="pill" href="./" id="lkHome"></a>
+  </div>
+ </div>
+ <div class="notice" id="notice"></div>
+ <div class="tabs" id="tabs" role="tablist"></div>
+</header>
+<main id="main">
+ <section class="panel" id="p_sim"></section>
+ <section class="panel" id="p_hw"></section>
+ <section class="panel" id="p_aws"></section>
+ <section class="panel" id="p_esp"></section>
+ <section class="panel" id="p_web"></section>
+ <section class="panel" id="p_app"></section>
+ <section class="panel" id="p_ref"></section>
+ <section class="panel" id="p_quiz"></section>
+</main>
+<footer id="foot"></footer>
+<script type="text/plain" id="c_secrets" data-f="secrets.h" data-k="cpp">// secrets.h  ⟦ห้ามอัปโหลดไฟล์นี้ขึ้น GitHub!|NEVER upload this file to GitHub!⟧
+#pragma once
+#define WIFI_SSID    "YOUR_WIFI_NAME"
+#define WIFI_PASS    "YOUR_WIFI_PASSWORD"
+#define DEVICE_ID    "esp32-room01"   // ⟦ต้องตรงกับชื่อ Thing ใน AWS|must equal the Thing name in AWS⟧
+#define AWS_ENDPOINT "xxxxxxxxxxxxxx-ats.iot.ap-southeast-1.amazonaws.com"
+
+// ⟦เปิดไฟล์ .pem ด้วย Notepad แล้ววางเนื้อหาทั้งหมดแทนที่ข้อความด้านล่าง|Open each .pem file in a text editor and paste its full content below⟧
+static const char AWS_ROOT_CA[] = R"EOF(
+-----BEGIN CERTIFICATE-----
+⟦(วางเนื้อหา AmazonRootCA1.pem)|(paste AmazonRootCA1.pem)⟧
+-----END CERTIFICATE-----
+)EOF";
+
+static const char DEVICE_CERT[] = R"EOF(
+-----BEGIN CERTIFICATE-----
+⟦(วางเนื้อหา xxxx-certificate.pem.crt)|(paste xxxx-certificate.pem.crt)⟧
+-----END CERTIFICATE-----
+)EOF";
+
+static const char DEVICE_KEY[] = R"EOF(
+-----BEGIN RSA PRIVATE KEY-----
+⟦(วางเนื้อหา xxxx-private.pem.key)|(paste xxxx-private.pem.key)⟧
+-----END RSA PRIVATE KEY-----
+)EOF";</script>
+
+<script type="text/plain" id="c_s3" data-f="esp32_coredash.ino (⟦ส่วนเชื่อมต่อ|connect part⟧)" data-k="cpp">WiFiClientSecure net;
+PubSubClient mqtt(net);
+
+void connectWifi() {
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+  Serial.print("WiFi");
+  while (WiFi.status() != WL_CONNECTED) { delay(500); Serial.print("."); }
+  Serial.println(" OK  IP=" + WiFi.localIP().toString());
+}
+
+void setup() {
+  Serial.begin(115200);
+  connectWifi();
+  net.setCACert(AWS_ROOT_CA);        // ⟦ยืนยันว่าเซิร์ฟเวอร์คือ AWS จริง|verify that the server is really AWS⟧
+  net.setCertificate(DEVICE_CERT);   // ⟦บัตรประจำตัวของ ESP32|the ESP32's identity card⟧
+  net.setPrivateKey(DEVICE_KEY);
+  mqtt.setServer(AWS_ENDPOINT, 8883);
+  mqtt.setBufferSize(1024);
+}</script>
+
+<script type="text/plain" id="c_s4" data-f="esp32_coredash.ino (⟦ส่วนเซนเซอร์|sensor part⟧)" data-k="cpp">#include <DHT.h>
+#include <Wire.h>
+#include <BH1750.h>
+DHT dht(4, DHT22);        // ⟦ขา DATA ต่อ GPIO4|DATA pin on GPIO4⟧
+BH1750 lightMeter;        // ⟦I2C: SDA=21, SCL=22|I2C: SDA=21, SCL=22⟧
+
+// in setup():
+Wire.begin(21, 22);
+lightMeter.begin();
+dht.begin();
+
+// ⟦อ่านค่า|read values⟧
+float t   = dht.readTemperature();    // °C
+float h   = dht.readHumidity();       // %
+float lux = lightMeter.readLightLevel();
+if (isnan(t) || isnan(h)) { Serial.println("DHT read failed"); return; }</script>
+
+<script type="text/plain" id="c_s5" data-f="esp32_coredash.ino (⟦ส่งข้อมูล|publish⟧)" data-k="cpp">#include <ArduinoJson.h>
+
+void publishTelemetry(const char* ackId = nullptr) {
+  StaticJsonDocument<512> d;
+  d["deviceId"] = DEVICE_ID;
+  d["temp"]  = round(dht.readTemperature() * 10) / 10.0;
+  d["hum"]   = round(dht.readHumidity());
+  d["lux"]   = round(lightMeter.readLightLevel());
+  d["rssi"]  = WiFi.RSSI();
+  JsonObject r = d.createNestedObject("relays");
+  for (int i = 0; i < NR; i++) r[relays[i].name] = relays[i].on;
+  if (ackId) d["ack"] = ackId;            // ⟦ตอบรับคำสั่งที่เพิ่งทำ|acknowledge the command just executed⟧
+
+  char buf[512];
+  serializeJson(d, buf);
+  mqtt.publish(tTelemetry.c_str(), buf);  // coredash/esp32/<id>/telemetry
+}</script>
+
+<script type="text/plain" id="c_s6" data-f="esp32_coredash.ino (⟦รับคำสั่ง|receive commands⟧)" data-k="cpp">// ⟦คำสั่งที่รับ|command received⟧: {"target":"pump","on":true,"id":"1733..."}
+void onMessage(char* topic, byte* payload, unsigned int len) {
+  StaticJsonDocument<256> d;
+  if (deserializeJson(d, payload, len)) { Serial.println("bad json"); return; }
+  const char* target = d["target"];
+  bool on = d["on"];
+  const char* id = d["id"] | "";
+  for (int i = 0; i < NR; i++) {
+    if (target && strcmp(relays[i].name, target) == 0) {
+      setRelay(relays[i], on);            // ⟦สั่งรีเลย์|drive the relay⟧
+      publishTelemetry(id);               // ⟦แจ้งสถานะใหม่ทันที|report the new state at once⟧
+      return;
+    }
+  }
+}
+// setup(): mqtt.setCallback(onMessage);   after connect: mqtt.subscribe(tCmd.c_str(), 1);</script>
+
+<script type="text/plain" id="c_s7" data-f="esp32_coredash.ino (⟦เชื่อมต่อใหม่ + LWT|reconnect + LWT⟧)" data-k="cpp">void connectMqtt() {
+  while (!mqtt.connected()) {
+    // LWT: ⟦ถ้าหลุดแบบไม่บอกลา AWS จะประกาศ offline แทน|if the device vanishes, the broker announces offline for it⟧
+    if (mqtt.connect(DEVICE_ID, nullptr, nullptr,
+                     tStatus.c_str(), 1, true, "{\"online\":false}")) {
+      mqtt.subscribe(tCmd.c_str(), 1);
+      mqtt.publish(tStatus.c_str(), "{\"online\":true}", true);   // retained
+      publishTelemetry();
+    } else {
+      Serial.printf("MQTT fail rc=%d, retry in 3s\n", mqtt.state());
+      delay(3000);
+    }
+  }
+}
+
+void loop() {
+  if (WiFi.status() != WL_CONNECTED) connectWifi();
+  if (!mqtt.connected()) connectMqtt();
+  mqtt.loop();
+  if (millis() - lastPub > PUB_MS) { lastPub = millis(); publishTelemetry(); }
+}</script>
+
+<script type="text/plain" id="c_full" data-f="esp32_coredash.ino" data-k="cpp">// CoreDash ESP32 Lab — ⟦ส่งเซนเซอร์ + รับคำสั่งรีเลย์ผ่าน AWS IoT Core|sensors + relay control through AWS IoT Core⟧
+// ⟦ไลบรารี: PubSubClient, ArduinoJson (v6), DHT sensor library, BH1750|Libraries: PubSubClient, ArduinoJson (v6), DHT sensor library, BH1750⟧
+#include <WiFi.h>
+#include <WiFiClientSecure.h>
+#include <PubSubClient.h>
+#include <ArduinoJson.h>
+#include <DHT.h>
+#include <Wire.h>
+#include <BH1750.h>
+#include "secrets.h"
+
+#define RELAY_ON  LOW      // ⟦รีเลย์โมดูลส่วนใหญ่ทำงานเมื่อขาเป็น LOW (active-low)|most relay boards switch ON when the pin is LOW (active-low)⟧
+#define RELAY_OFF HIGH
+
+struct Relay { const char* name; uint8_t pin; bool on; };
+Relay relays[] = {
+  {"pump", 16, false}, {"ac", 17, false}, {"plug1", 18, false},
+  {"plug2", 19, false}, {"lamp", 23, false}, {"fan", 25, false}
+};
+const int NR = sizeof(relays) / sizeof(relays[0]);
+
+DHT dht(4, DHT22);
+BH1750 lightMeter;
+WiFiClientSecure net;
+PubSubClient mqtt(net);
+
+String base       = String("coredash/esp32/") + DEVICE_ID;
+String tTelemetry = base + "/telemetry";   // ESP32 -> AWS
+String tCmd       = base + "/cmd";         // AWS -> ESP32
+String tStatus    = base + "/status";      // online/offline (LWT)
+
+unsigned long lastPub = 0;
+const unsigned long PUB_MS = 10000;        // ⟦ส่งทุก 10 วินาที|publish every 10 s⟧
+
+void setRelay(Relay& r, bool on) {
+  r.on = on;
+  digitalWrite(r.pin, on ? RELAY_ON : RELAY_OFF);
+}
+
+void publishTelemetry(const char* ackId = nullptr) {
+  float t = dht.readTemperature(), h = dht.readHumidity();
+  if (isnan(t) || isnan(h)) { Serial.println("DHT read failed"); return; }
+  StaticJsonDocument<512> d;
+  d["deviceId"] = DEVICE_ID;
+  d["temp"] = round(t * 10) / 10.0;
+  d["hum"]  = round(h);
+  d["lux"]  = round(lightMeter.readLightLevel());
+  d["rssi"] = WiFi.RSSI();
+  JsonObject r = d.createNestedObject("relays");
+  for (int i = 0; i < NR; i++) r[relays[i].name] = relays[i].on;
+  if (ackId) d["ack"] = ackId;
+  char buf[512];
+  serializeJson(d, buf);
+  mqtt.publish(tTelemetry.c_str(), buf);
+  Serial.println(buf);
+}
+
+void onMessage(char* topic, byte* payload, unsigned int len) {
+  StaticJsonDocument<256> d;
+  if (deserializeJson(d, payload, len)) { Serial.println("bad json"); return; }
+  const char* target = d["target"];
+  bool on = d["on"];
+  const char* id = d["id"] | "";
+  for (int i = 0; i < NR; i++) {
+    if (target && strcmp(relays[i].name, target) == 0) {
+      setRelay(relays[i], on);
+      publishTelemetry(id);
+      return;
+    }
+  }
+}
+
+void connectWifi() {
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+  while (WiFi.status() != WL_CONNECTED) { delay(500); Serial.print("."); }
+  Serial.println(" WiFi OK " + WiFi.localIP().toString());
+}
+
+void connectMqtt() {
+  while (!mqtt.connected()) {
+    if (mqtt.connect(DEVICE_ID, nullptr, nullptr, tStatus.c_str(), 1, true, "{\"online\":false}")) {
+      mqtt.subscribe(tCmd.c_str(), 1);
+      mqtt.publish(tStatus.c_str(), "{\"online\":true}", true);
+      publishTelemetry();
+    } else {
+      Serial.printf("MQTT fail rc=%d\n", mqtt.state());
+      delay(3000);
+    }
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  for (int i = 0; i < NR; i++) {            // ⟦ตั้งค่า OFF ก่อนเปิดขา กันรีเลย์ดีดตอนบูต|write OFF before enabling the pin to avoid a relay click at boot⟧
+    digitalWrite(relays[i].pin, RELAY_OFF);
+    pinMode(relays[i].pin, OUTPUT);
+  }
+  Wire.begin(21, 22);
+  lightMeter.begin();
+  dht.begin();
+  connectWifi();
+  net.setCACert(AWS_ROOT_CA);
+  net.setCertificate(DEVICE_CERT);
+  net.setPrivateKey(DEVICE_KEY);
+  mqtt.setServer(AWS_ENDPOINT, 8883);
+  mqtt.setCallback(onMessage);
+  mqtt.setBufferSize(1024);
+}
+
+void loop() {
+  if (WiFi.status() != WL_CONNECTED) connectWifi();
+  if (!mqtt.connected()) connectMqtt();
+  mqtt.loop();
+  if (millis() - lastPub > PUB_MS) { lastPub = millis(); publishTelemetry(); }
+}</script>
+
+<script type="text/plain" id="c_policy" data-f="iot-policy.json" data-k="json">{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect": "Allow", "Action": "iot:Connect",
+      "Resource": "arn:aws:iot:ap-southeast-1:ACCOUNT_ID:client/${iot:Connection.Thing.ThingName}" },
+    { "Effect": "Allow", "Action": "iot:Publish",
+      "Resource": "arn:aws:iot:ap-southeast-1:ACCOUNT_ID:topic/coredash/esp32/${iot:Connection.Thing.ThingName}/*" },
+    { "Effect": "Allow", "Action": "iot:Subscribe",
+      "Resource": "arn:aws:iot:ap-southeast-1:ACCOUNT_ID:topicfilter/coredash/esp32/${iot:Connection.Thing.ThingName}/cmd" },
+    { "Effect": "Allow", "Action": "iot:Receive",
+      "Resource": "arn:aws:iot:ap-southeast-1:ACCOUNT_ID:topic/coredash/esp32/${iot:Connection.Thing.ThingName}/cmd" }
+  ]
+}</script>
+
+<script type="text/plain" id="c_rule" data-f="IoT Rule SQL" data-k="sql">SELECT *, topic(3) AS thingName, timestamp() AS ts
+FROM 'coredash/esp32/+/telemetry'
+-- Action: Lambda → coredash-ingest</script>
+
+<script type="text/plain" id="c_ingest" data-f="coredash-ingest (Lambda · Python)" data-k="py">import os, json, time, boto3
+from decimal import Decimal
+
+table = boto3.resource("dynamodb").Table(os.environ["TABLE"])   # ⟦ตาราง: คีย์หลัก thingName (String) + คีย์เรียง ts (Number)|table: partition key thingName (String) + sort key ts (Number)⟧
+
+def handler(event, context):
+    item = json.loads(json.dumps(event), parse_float=Decimal)   # ⟦DynamoDB ไม่รับ float|DynamoDB does not accept float⟧
+    item["ts"] = int(event.get("ts", time.time() * 1000))
+    item["ttl"] = int(time.time()) + 7 * 24 * 3600              # ⟦ลบเองหลัง 7 วัน (เปิด TTL ที่ฟิลด์ ttl)|auto-delete after 7 days (enable TTL on field ttl)⟧
+    table.put_item(Item=item)
+    return {"ok": True}</script>
+
+<script type="text/plain" id="c_api" data-f="coredash-api (Lambda · Python)" data-k="py">import os, json, time, boto3
+from decimal import Decimal
+from boto3.dynamodb.conditions import Key
+
+table = boto3.resource("dynamodb").Table(os.environ["TABLE"])
+iot = boto3.client("iot-data", endpoint_url="https://" + os.environ["IOT_ENDPOINT"])
+ALLOWED = {"pump", "ac", "plug1", "plug2", "lamp", "fan"}      # ⟦อนุญาตเฉพาะอุปกรณ์ที่กำหนด|only whitelisted targets⟧
+
+def resp(code, body):
+    enc = lambda o: float(o) if isinstance(o, Decimal) else str(o)
+    return {"statusCode": code, "headers": {"content-type": "application/json"},
+            "body": json.dumps(body, default=enc)}
+
+def handler(event, context):
+    method = event["requestContext"]["http"]["method"]
+    dev = event["pathParameters"]["id"]
+
+    if method == "GET":                                         # GET /devices/{id}/latest
+        r = table.query(KeyConditionExpression=Key("thingName").eq(dev),
+                        ScanIndexForward=False, Limit=1)
+        if not r["Items"]:
+            return resp(404, {"error": "no data"})
+        it = r["Items"][0]
+        it["age"] = int(time.time() * 1000) - int(it["ts"])     # ⟦อายุข้อมูล (ms) ใช้ตัดสินว่า offline|data age (ms), used to decide offline⟧
+        return resp(200, it)
+
+    if method == "POST":                                        # POST /devices/{id}/cmd
+        b = json.loads(event.get("body") or "{}")
+        if b.get("target") not in ALLOWED or not isinstance(b.get("on"), bool):
+            return resp(400, {"error": "bad command"})
+        msg = {"target": b["target"], "on": b["on"], "id": str(int(time.time() * 1000))}
+        iot.publish(topic=f"coredash/esp32/{dev}/cmd", qos=1, payload=json.dumps(msg))
+        return resp(202, msg)
+
+    return resp(405, {"error": "method not allowed"})</script>
+
+<script type="text/plain" id="c_iam" data-f="Lambda role · IAM" data-k="json">{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect": "Allow", "Action": ["dynamodb:PutItem", "dynamodb:Query"],
+      "Resource": "arn:aws:dynamodb:ap-southeast-1:ACCOUNT_ID:table/coredash-esp32" },
+    { "Effect": "Allow", "Action": "iot:Publish",
+      "Resource": "arn:aws:iot:ap-southeast-1:ACCOUNT_ID:topic/coredash/esp32/*/cmd" }
+  ]
+}</script>
+
+<script type="text/plain" id="c_web" data-f="home.html" data-k="html"><!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1b2a47">
+<title>CoreDash Home</title>
+<style>
+ body{font-family:system-ui,Sarabun,sans-serif;margin:0;padding:1rem;background:#0f1b30;color:#eaf1ff}
+ .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+ .kp div{background:#182a47;padding:.6rem;border-radius:12px}
+ .kp b{font-size:1.6rem;display:block}
+ .tg{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:1rem}
+ button{padding:1rem;border-radius:14px;border:1px solid #2b4673;background:#182a47;color:#fff;font-size:1rem}
+ button.on{background:#17543a;border-color:#2ad16f}
+</style>
+<h2 id="st">…</h2>
+<div class="kp"><div>🌡 <b id="t">–</b></div><div>💧 <b id="h">–</b></div><div>💡 <b id="l">–</b></div></div>
+<div class="tg" id="tg"></div>
+<script>
+const API = "https://YOUR_API_ID.execute-api.ap-southeast-1.amazonaws.com";
+const DEV = "esp32-room01";
+const NAMES = {pump:"💧 Pump", ac:"❄️ AC", plug1:"🔌 Plug 1", plug2:"🔌 Plug 2", lamp:"💡 Lamp", fan:"🌀 Fan"};
+let TOKEN = localStorage.getItem("cd.token") || "";   // ⟦ได้จากหน้าล็อกอิน (Cognito)|obtained from the login page (Cognito)⟧
+
+async function api(path, opt = {}) {
+  const r = await fetch(API + path, { ...opt, headers: { Authorization: "Bearer " + TOKEN, "Content-Type": "application/json" } });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function refresh() {
+  try {
+    const d = await api(`/devices/${DEV}/latest`);
+    const online = d.age < 40000;                       // ⟦ข้อมูลเก่าเกิน 40 วินาที = offline|data older than 40 s = offline⟧
+    st.textContent = online ? "● Online" : "○ Offline";
+    t.textContent = d.temp + "°C"; h.textContent = d.hum + "%"; l.textContent = d.lux + " lx";
+    tg.innerHTML = Object.keys(NAMES).map(k =>
+      `<button class="${d.relays[k] ? "on" : ""}" onclick="toggle('${k}',${!d.relays[k]})">${NAMES[k]}<br>${d.relays[k] ? "ON" : "OFF"}</button>`).join("");
+  } catch (e) { st.textContent = "⚠ " + e.message; }
+}
+async function toggle(target, on) {
+  await api(`/devices/${DEV}/cmd`, { method: "POST", body: JSON.stringify({ target, on }) });
+  setTimeout(refresh, 1500);                            // ⟦รอ ESP32 ตอบรับ แล้วโหลดใหม่|wait for the ESP32 ack, then reload⟧
+}
+refresh(); setInterval(refresh, 5000);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+<\/script></script>
+
+<script type="text/plain" id="c_manifest" data-f="manifest.json" data-k="json">{
+  "name": "CoreDash Home",
+  "short_name": "CoreDash",
+  "start_url": "./home.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1b30",
+  "theme_color": "#1b2a47",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}</script>
+
+<script type="text/plain" id="c_sw" data-f="sw.js" data-k="js">// ⟦เก็บหน้าแอปไว้ในเครื่อง เปิดได้เร็ว (ข้อมูลจาก API ยังดึงสดเสมอ)|cache the app shell for fast start (API data is always fetched live)⟧
+const CACHE = "coredash-home-v1";
+const SHELL = ["./home.html", "./manifest.json"];
+self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))));
+self.addEventListener("activate", e => e.waitUntil(
+  caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))));
+self.addEventListener("fetch", e => {
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+});</script>
+
+<script type="text/plain" id="c_mq" data-f="MQTT test (⟦ทดสอบจากคอมพิวเตอร์|test from your computer⟧)" data-k="sh"># ⟦ส่งคำสั่งไปที่ ESP32 โดยตรงเพื่อทดสอบ (ใช้ AWS CLI)|send a command straight to the ESP32 to test (AWS CLI)⟧
+aws iot-data publish --topic "coredash/esp32/esp32-room01/cmd" \
+  --cli-binary-format raw-in-base64-out \
+  --payload '{"target":"lamp","on":true,"id":"test1"}'
+
+# ⟦ดูข้อความที่ ESP32 ส่งขึ้นมา: AWS Console → IoT Core → Test → MQTT test client → subscribe|watch what the ESP32 sends: AWS Console → IoT Core → Test → MQTT test client → subscribe⟧
+#   coredash/esp32/+/telemetry</script>
+<script>
+"use strict";
+/* ============ basics ============ */
+const $=id=>document.getElementById(id);
+const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=(new URLSearchParams(location.search).get('lang')||LS.g('cdw.lang','th'));if(lang!=='en')lang='th';
+let theme=LS.g('cdw.labtheme','soft')==='dark'?'dark':'soft';
+let palK=LS.g('cdw.esp.pal','pearl');let fsz=+LS.g('cdw.esp.fs','17');
+const T=(th,en)=>lang==='th'?th:en;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const PAL={
+pearl:{n:['ไขมุก','Pearl'],l:{bg:'#f8f6f1',card:'#ffffff',soft:'#f1eee7',line:'#ddd8cc',ac:'#946a00',acs:'#f6ecd0',acd:'#6b4c00'},d:{bg:'#14171f',card:'#1c212c',soft:'#232a37',line:'#303949',ac:'#f0c14b',acs:'#3a3118',acd:'#f0c14b'}},
+ocean:{n:['ทะเล','Ocean'],l:{bg:'#eef4fa',card:'#ffffff',soft:'#e4edf7',line:'#cbd9ea',ac:'#1d6fd6',acs:'#dbe9fb',acd:'#0f4fa0'},d:{bg:'#0e1726',card:'#162235',soft:'#1c2b43',line:'#2a3c58',ac:'#5aa2ff',acs:'#1b3354',acd:'#7db6ff'}},
+mint:{n:['มินต์','Mint'],l:{bg:'#eef7f2',card:'#ffffff',soft:'#e2f1e9',line:'#c7e0d2',ac:'#167a53',acs:'#d6efe3',acd:'#0b6a46'},d:{bg:'#0f1a17',card:'#16241f',soft:'#1c2f28',line:'#2a4439',ac:'#4fd6a0',acs:'#1b3a2e',acd:'#6ee3b3'}},
+violet:{n:['ม่วง','Violet'],l:{bg:'#f4f1fa',card:'#ffffff',soft:'#ebe6f6',line:'#d8d0ec',ac:'#6a4bd0',acs:'#e4dcf8',acd:'#4a2fa8'},d:{bg:'#15121f',card:'#1e1a2d',soft:'#262138',line:'#38314f',ac:'#a58bff',acs:'#322a55',acd:'#bda9ff'}},
+rose:{n:['กุหลาบ','Rose'],l:{bg:'#fbf1f2',card:'#ffffff',soft:'#f6e4e6',line:'#ebcdd1',ac:'#cc3d63',acs:'#f9dbe2',acd:'#a02448'},d:{bg:'#1d1216',card:'#2a1a20',soft:'#33212a',line:'#4a2f3a',ac:'#ff7a9c',acs:'#4a2230',acd:'#ff9db6'}},
+slate:{n:['เทาน้ำเงิน','Slate'],l:{bg:'#f0f2f5',card:'#ffffff',soft:'#e6e9ee',line:'#cfd5de',ac:'#3a4f75',acs:'#dde4f1',acd:'#2a3b5e'},d:{bg:'#0f1218',card:'#171b24',soft:'#1e2430',line:'#2c3445',ac:'#8fb0ee',acs:'#25324d',acd:'#a9c3f5'}}
+};
+function applyTheme(){
+ const dk=theme==='dark',p=(PAL[palK]||PAL.pearl)[dk?'d':'l'],r=document.documentElement;
+ r.dataset.theme=dk?'dark':'soft';
+ const v={'--bg':p.bg,'--card':p.card,'--soft':p.soft,'--line':p.line,'--ac':p.ac,'--acs':p.acs,'--acd':p.acd,'--acfg':dk?'#0b1220':'#ffffff','--ink':dk?'#eef3fc':'#172033','--mut':dk?'#b3c0d8':'#46536a','--ok':dk?'#4fd68f':'#1b7a4b','--warn':dk?'#f0b24a':'#a85f00','--bad':dk?'#ff8077':'#b3261e','--c-tel':dk?'#6aa2ff':'#2f6fe0','--c-rd':dk?'#4fd8ee':'#0b8ea6','--c-cm':dk?'#ffb34d':'#d97706','--fs':fsz+'px'};
+ for(const k in v)r.style.setProperty(k,v[k]);
+ $('themeBtn').textContent=dk?'🌙 '+T('มืด','Dark'):'🌤 '+T('นุ่มตา','Soft');
+ $('pal').innerHTML=Object.keys(PAL).map(k=>`<i data-p="${k}" class="${k===palK?'on':''}" style="background:${PAL[k].l.ac}" title="${PAL[k].n[lang==='th'?0:1]}"></i>`).join('');
+}
+function hl(code,k){let s=esc(code);
+ if(k==='cpp'||k==='js'||k==='sql'&&0)s=s.replace(/(\/\/.*$)/gm,'<span class="cm">$1</span>');
+ else if(k==='py'||k==='sh')s=s.replace(/(^|\s)(#.*$)/gm,'$1<span class="cm">$2</span>');
+ else if(k==='sql')s=s.replace(/(--.*$)/gm,'<span class="cm">$1</span>');
+ return s;}
+const CODE={};
+function codeText(id){const el=$(id);if(!el)return'';return el.textContent.replace(/^\n/,'').replace(/<\\\/script>/g,'<\/script>').replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g,(m,a,b)=>lang==='th'?a:b);}
+function cb(id){const el=$(id);const t=codeText(id);CODE[id]=t;const f=(el.dataset.f||'').replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g,(m,a,b)=>lang==='th'?a:b);
+ return `<div class="code"><div class="ch"><b>${esc(f)}</b><button data-copy="${id}">${T('คัดลอก','Copy')}</button></div><pre>${hl(t,el.dataset.k)}</pre></div>`;}
+/* progress (checklists) */
+let DONE={};try{DONE=JSON.parse(LS.g('cdw.esp.done','{}'))}catch(e){}
+function steps(group,arr){
+ const n=arr.filter((s,i)=>DONE[group+i]).length;
+ return `<div class="prog"><i style="width:${Math.round(n/arr.length*100)}%"></i></div><div class="lead" style="font-size:.92rem">${T('ทำแล้ว','Done')} ${n}/${arr.length}</div>`+
+ arr.map((s,i)=>`<div class="step ${DONE[group+i]?'done':''}"><div class="sn">${i+1}</div><div class="sb"><h3>${s[0]}</h3>${s[1]}<label class="chk"><input type="checkbox" data-done="${group+i}" ${DONE[group+i]?'checked':''}> ${T('ทำขั้นนี้แล้ว','I did this step')}</label></div></div>`).join('');}
+const box=(k,h)=>`<div class="${k}">${h}</div>`;
+const li=a=>'<ol style="margin:.3rem 0 .3rem 1.2rem;padding:0">'+a.map(x=>`<li>${x}</li>`).join('')+'</ol>';
+const ul=a=>'<ul style="margin:.3rem 0 .3rem 1.2rem;padding:0">'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const ci=s=>`<code class="i">${s}</code>`;
+
+/* ============ tab definitions ============ */
+const TABS=[['sim','🎛',['ห้องทดลองจำลอง','Simulator']],['hw','🔌',['ต่อวงจร ESP32','Wiring']],['aws','☁',['ตั้งค่า AWS','AWS setup']],['esp','💻',['เขียนโค้ด ESP32','ESP32 code']],['web','🖥',['Web App CoreDash','CoreDash Web App']],['app','📱',['แอปมือถือ','Mobile app']],['ref','📚',['อ้างอิง & แก้ปัญหา','Reference & fixes']],['quiz','🎯',['ทดสอบ','Quiz']]];
+let tab=LS.g('cdw.esp.tab','sim');if(!TABS.some(t=>t[0]===tab))tab='sim';
+function go(k){tab=k;LS.s('cdw.esp.tab',k);document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p_'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));window.scrollTo({top:0})}
+function renderChrome(){
+ $('sub').textContent=T('ส่งแสง · อุณหภูมิ · สั่งปั๊ม แอร์ ปลั๊ก ด้วย ESP32 → AWS → CoreDash','Send light · temperature · switch pump, AC, plugs with ESP32 → AWS → CoreDash');
+ $('lkHome').textContent='← '+T('หน้าแรก CoreDash','CoreDash home');
+ $('notice').innerHTML='🧪 <b>'+T('โหมดจำลองเพื่อการเรียนรู้','Learning simulation mode')+'</b> — '+T('ตัวจำลองไม่ได้เชื่อมต่อ AWS จริง ไม่มีค่าใช้จ่าย · โค้ดและขั้นตอนในหน้านี้ใช้ทำของจริงได้','The simulator is not connected to real AWS and costs nothing · the code and steps on this page work for the real thing');
+ $('tabs').innerHTML=TABS.map(t=>`<button role="tab" data-t="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]} ${t[2][lang==='th'?0:1]}</button>`).join('');
+ document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ $('foot').innerHTML=T('คำเตือน: งานที่ต่อกับไฟบ้าน 220V อันตราย ใช้รีเลย์โมดูลที่มีฉนวนและกล่องปิด หากไม่ชำนาญให้ปรึกษาช่างไฟ · ราคาและโควต้า AWS เปลี่ยนได้ ตรวจที่ aws.amazon.com/pricing','Warning: mains (220 V) wiring is dangerous. Use an isolated relay module in a closed box, and ask a qualified electrician if unsure · AWS prices and free quotas change; check aws.amazon.com/pricing');
+ document.documentElement.lang=lang;document.title='CoreDash ESP32 Lab · ESP32 → AWS → CoreDash';
+}
+
+/* ============ static tab content ============ */
+function pHW(){return `
+<h2>🔌 ${T('ต่อวงจร ESP32','Wire up the ESP32')}</h2>
+<p class="lead">${T('ตัวอย่างนี้ใช้ ESP32 1 ตัว อ่านอุณหภูมิ/ความชื้น/ความสว่าง และสั่งรีเลย์ 6 ช่อง (ปั๊ม แอร์ ปลั๊ก 2 ช่อง ไฟ พัดลม) ทดลองบนโต๊ะก่อน ใช้ไฟต่ำหรือหลอดไฟทดสอบ แล้วค่อยต่อเข้าโหลดจริง','This example uses one ESP32 to read temperature, humidity and light, and to switch 6 relays (pump, AC, 2 plugs, lamp, fan). Test on the bench first with a low-voltage load or a test lamp, then connect real loads.')}</p>
+${box('dang','⚡ <b>'+T('ความปลอดภัย','Safety')+'</b> — '+T('ห้ามจับสายไฟ 220V ขณะเสียบปลั๊ก ใช้รีเลย์โมดูลแบบมีออปโต (opto-isolated) ใส่กล่องปิด ใช้ฟิวส์/เบรกเกอร์ และแอร์หรือปั๊มกำลังสูงให้ใช้แมกเนติกคอนแทคเตอร์ ผ่านช่างไฟ อย่าสั่งรีเลย์ตรงกับมอเตอร์ใหญ่','Never touch 220 V wires while plugged in. Use an opto-isolated relay module in a closed enclosure, add a fuse/breaker, and switch big loads (AC, pumps) through a contactor installed by an electrician. Do not drive a large motor straight from a relay board.'))}
+<div class="grid g2">
+<div class="card"><h3>🧰 ${T('อุปกรณ์ที่ต้องใช้','Parts list')}</h3>${ul([
+T('บอร์ด ESP32 DevKit (30 ขา) 1 ตัว','1 × ESP32 DevKit board (30-pin)'),
+T('เซนเซอร์ DHT22 (อุณหภูมิ/ความชื้น) 1 ตัว','1 × DHT22 temperature/humidity sensor'),
+T('เซนเซอร์แสง BH1750 (I2C) 1 ตัว — หรือ LDR + R 10k','1 × BH1750 light sensor (I2C) — or LDR + 10 kΩ'),
+T('รีเลย์โมดูล 6 ช่อง 5V (opto-isolated)','1 × 6-channel 5 V relay module (opto-isolated)'),
+T('อะแดปเตอร์ 5V 2A (แยกจ่ายรีเลย์) + สายจัมเปอร์','5 V 2 A adapter (separate relay supply) + jumper wires'),
+T('ปลั๊กต่อพ่วง/กล่องพลาสติก/ฟิวส์ สำหรับงานไฟบ้าน','power strip / enclosure / fuse for mains work')])}</div>
+<div class="card"><h3>📍 ${T('ตารางต่อขา','Pin map')}</h3><div class="tw"><table><tr><th>${T('อุปกรณ์','Device')}</th><th>ESP32</th><th>${T('หมายเหตุ','Note')}</th></tr>
+<tr><td>DHT22 DATA</td><td>GPIO 4</td><td>${T('ต่อ R 10k ดึงขึ้น 3.3V','10 kΩ pull-up to 3.3 V')}</td></tr>
+<tr><td>BH1750 SDA / SCL</td><td>GPIO 21 / 22</td><td>3.3V, GND</td></tr>
+<tr><td>${T('รีเลย์ ปั๊ม','Relay pump')} (IN1)</td><td>GPIO 16</td><td rowspan="6">${T('VCC รีเลย์ 5V จากอะแดปเตอร์ · GND ร่วมกับ ESP32','Relay VCC 5 V from the adapter · common GND with ESP32')}</td></tr>
+<tr><td>${T('รีเลย์ แอร์','Relay AC')} (IN2)</td><td>GPIO 17</td></tr>
+<tr><td>${T('รีเลย์ ปลั๊ก 1','Relay plug 1')} (IN3)</td><td>GPIO 18</td></tr>
+<tr><td>${T('รีเลย์ ปลั๊ก 2','Relay plug 2')} (IN4)</td><td>GPIO 19</td></tr>
+<tr><td>${T('รีเลย์ ไฟ','Relay lamp')} (IN5)</td><td>GPIO 23</td></tr>
+<tr><td>${T('รีเลย์ พัดลม','Relay fan')} (IN6)</td><td>GPIO 25</td></tr></table></div>
+<p style="font-size:.9rem;color:var(--mut)">${T('เลี่ยงขา GPIO 0, 2, 12, 15 (ใช้ตอนบูต) และ 6–11 (ต่อแฟลช)','Avoid GPIO 0, 2, 12, 15 (boot straps) and 6–11 (flash).')}</p></div></div>
+<h3>🖼 ${T('แผนภาพการต่อ','Wiring diagram')}</h3>
+<div class="card">${wiringSvg()}</div>
+${box('tip','💡 '+T('ถ้า ESP32 รีเซ็ตเองตอนรีเลย์ทำงาน แสดงว่าไฟไม่พอ ให้แยกอะแดปเตอร์ 5V ให้รีเลย์ และต่อ GND ร่วม','If the ESP32 resets when a relay switches, the supply is too weak: power the relay board from its own 5 V adapter and share the GND.'))}
+<h3>${T('รีเลย์ NO / NC ต่อยังไง','NO / NC: which contact to use')}</h3>
+<p>${T('ใช้ขา COM กับ NO (Normally Open) เพื่อให้อุปกรณ์ "ดับ" เมื่อ ESP32 ไม่มีไฟหรือรีบูต ปลอดภัยกว่า ส่วนปั๊มน้ำควรมีสวิตช์ระดับน้ำป้องกันเดินตัวเปล่าอีกชั้น','Use COM + NO (Normally Open) so the load stays OFF if the ESP32 loses power or reboots — safer. A pump should also have a level switch to protect it from running dry.')}</p>`;}
+function wiringSvg(){
+ const L=[['3V3','DHT22 VCC · BH1750 VCC'],['GPIO 4','DHT22 DATA'],['GPIO 21','BH1750 SDA'],['GPIO 22','BH1750 SCL'],['GPIO 16','IN1 · '+T('ปั๊ม','pump')],['GPIO 17','IN2 · '+T('แอร์','AC')],['GPIO 18','IN3 · '+T('ปลั๊ก 1','plug 1')],['GPIO 19','IN4 · '+T('ปลั๊ก 2','plug 2')],['GPIO 23','IN5 · '+T('ไฟ','lamp')],['GPIO 25','IN6 · '+T('พัดลม','fan')],['GND','GND '+T('ร่วม','common')]];
+ const cols=['#d97706','#2f6fe0','#7c3aed','#7c3aed','#0b8ea6','#0b8ea6','#0b8ea6','#0b8ea6','#0b8ea6','#0b8ea6','#64748b'];
+ let s=`<svg viewBox="0 0 760 ${60+L.length*30}" style="width:100%;height:auto"><rect x="20" y="20" width="150" height="${20+L.length*30}" rx="14" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/><text x="95" y="46" text-anchor="middle" font-weight="800" font-size="16" fill="var(--ink)">ESP32</text>`;
+ L.forEach((r,i)=>{const y=70+i*30;s+=`<text x="160" y="${y+4}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${r[0]}</text><line x1="172" y1="${y}" x2="470" y2="${y}" stroke="${cols[i]}" stroke-width="3" stroke-linecap="round"/><circle cx="172" cy="${y}" r="4" fill="${cols[i]}"/><circle cx="470" cy="${y}" r="4" fill="${cols[i]}"/><text x="486" y="${y+4}" font-size="13" fill="var(--ink)">${esc(r[1])}</text>`;});
+ return s+`<text x="486" y="38" font-size="12" fill="var(--mut)">${T('ไปยังอุปกรณ์','to the device')}</text></svg>`;}
+
+function pAWS(){const S=[
+[T('สมัครและทำให้บัญชีปลอดภัย','Create and secure your account'),'<p>'+T('เปิด MFA ให้ root user, สร้างผู้ใช้ IAM สำหรับงานประจำ, ตั้ง Budget alert (เช่น $5) และเลือก Region เดียวกันทั้งโปรเจกต์ (ตัวอย่างใช้ ap-southeast-1 สิงคโปร์)','Turn on MFA for the root user, create an IAM user for daily work, set a Budget alert (e.g. $5) and use one Region for the whole project (the examples use ap-southeast-1, Singapore).')+'</p>'],
+[T('สร้าง Thing (ตัวแทนของ ESP32)','Create a Thing (the ESP32\'s identity)'),'<p>'+T('Console → IoT Core → All devices → Things → Create things → Create single thing ตั้งชื่อ ','Console → IoT Core → All devices → Things → Create things → Create single thing, name it ')+ci('esp32-room01')+' '+T('เลือก Auto-generate a new certificate','and choose Auto-generate a new certificate')+'</p>'],
+[T('ดาวน์โหลดใบรับรอง','Download the certificates'),'<p>'+T('หน้าสุดท้ายให้ดาวน์โหลด 3 ไฟล์ทันที (ดาวน์โหลดซ้ำไม่ได้): Device certificate (.crt), Private key (.key) และ Amazon Root CA 1 · นำไปวางใน ','On the last page download 3 files right away (you cannot download them again): Device certificate (.crt), Private key (.key) and Amazon Root CA 1 · paste them into ')+ci('secrets.h')+'</p>'+box('dang','🔐 '+T('Private key เหมือนกุญแจบ้าน ห้ามอัปโหลดขึ้น GitHub หรือส่งใคร','The private key is your house key: never upload it to GitHub or share it.'))],
+[T('สร้าง Policy และแนบกับใบรับรอง','Create a Policy and attach it'),'<p>'+T('Policy ระบุว่าอุปกรณ์ทำอะไรได้บ้าง ใช้ตัวแปร ','A policy says what a device may do. It uses the variable ')+ci('${iot:Connection.Thing.ThingName}')+' '+T('ให้ ESP32 แต่ละตัวส่ง/รับได้เฉพาะ topic ของตัวเอง','so each ESP32 can only publish/subscribe on its own topics.')+'</p>'+cb('c_policy')+'<p>'+T('แทน ACCOUNT_ID ด้วยเลข 12 หลักของบัญชี แล้วแนบ Policy กับ Certificate และกด Activate ใบรับรอง','Replace ACCOUNT_ID with your 12-digit account number, attach the policy to the certificate and Activate the certificate.')+'</p>'],
+[T('จดค่า Endpoint','Note your Endpoint'),'<p>'+T('IoT Core → Settings → Device data endpoint (ลงท้าย ','IoT Core → Settings → Device data endpoint (ends with ')+ci('-ats.iot.ap-southeast-1.amazonaws.com')+') '+T('นำไปใส่ AWS_ENDPOINT ใน secrets.h','and put it in AWS_ENDPOINT in secrets.h')+'</p>'],
+[T('ทดสอบรับข้อความด้วย MQTT test client','Test with the MQTT test client'),'<p>'+T('IoT Core → Test → MQTT test client → Subscribe ที่ ','IoT Core → Test → MQTT test client → Subscribe to ')+ci('coredash/esp32/+/telemetry')+' '+T('แล้วรันโค้ด ESP32 (แท็บถัดไป) จะเห็น JSON ขึ้นทุก 10 วินาที ขั้นนี้ผ่านแล้วแปลว่าอุปกรณ์เชื่อม AWS สำเร็จ','then run the ESP32 code (next tab); you should see JSON every 10 seconds. If this works, the device is connected to AWS.')+'</p>'],
+[T('สร้างตาราง DynamoDB','Create the DynamoDB table'),'<p>'+T('ชื่อ ','Name ')+ci('coredash-esp32')+' · Partition key '+ci('thingName')+' (String) · Sort key '+ci('ts')+' (Number) · '+T('โหมด On-demand และเปิด TTL ที่ฟิลด์ ','On-demand mode and enable TTL on field ')+ci('ttl')+'</p>'],
+[T('สร้าง Lambda รับข้อมูล + IoT Rule','Ingest Lambda + IoT Rule'),'<p>'+T('สร้าง Lambda (Python 3.12) ชื่อ coredash-ingest ใส่ตัวแปรสภาพแวดล้อม TABLE=coredash-esp32 แล้วสร้าง IoT Rule ที่ส่งทุกข้อความ telemetry ไปยัง Lambda','Create a Lambda (Python 3.12) named coredash-ingest with env var TABLE=coredash-esp32, then create an IoT Rule that forwards every telemetry message to it.')+'</p>'+cb('c_rule')+cb('c_ingest')],
+[T('สร้าง Lambda ฝั่ง API + API Gateway','API Lambda + API Gateway'),'<p>'+T('Lambda coredash-api (ตัวแปร TABLE และ IOT_ENDPOINT) ให้สิทธิ์ตาม role ด้านล่าง จากนั้นสร้าง HTTP API 2 เส้นทาง: ','Lambda coredash-api (env TABLE and IOT_ENDPOINT) with the role below, then create an HTTP API with 2 routes: ')+ci('GET /devices/{id}/latest')+' '+T('และ','and')+' '+ci('POST /devices/{id}/cmd')+'. '+T('เปิด CORS ให้เฉพาะโดเมนเว็บของคุณ และผูก JWT authorizer (Cognito) เพื่อให้เฉพาะคนล็อกอินสั่งงานได้','Enable CORS for your own web domain only and attach a JWT authorizer (Cognito) so only logged-in users can send commands.')+'</p>'+cb('c_api')+cb('c_iam')],
+[T('ทดสอบสั่งงานย้อนกลับ','Test the command path'),'<p>'+T('ใช้ MQTT test client → Publish ไปที่ topic ด้านล่าง หรือใช้ AWS CLI ถ้ารีเลย์ติด/ดับตาม แสดงว่าทางสั่งงานทำงานแล้ว','Use MQTT test client → Publish to the topic below, or the AWS CLI. If the relay clicks, the command path works.')+'</p>'+cb('c_mq')]];
+return `<h2>☁ ${T('ตั้งค่า AWS ทีละขั้น','AWS setup, step by step')}</h2><p class="lead">${T('สร้างทางเดินข้อมูล: ESP32 → IoT Core → Lambda → DynamoDB → API → CoreDash และทางย้อนกลับสำหรับคำสั่ง ติ๊กช่องเมื่อทำแต่ละขั้นเสร็จ ระบบจำความคืบหน้าในเบราว์เซอร์ของคุณ','Build the path ESP32 → IoT Core → Lambda → DynamoDB → API → CoreDash, plus the way back for commands. Tick each step when done; progress is remembered in your browser.')}</p>
+<div class="card"><b>${T('Topic ที่ใช้','Topics used')}</b><div class="tw"><table><tr><th>Topic</th><th>${T('ทิศทาง','Direction')}</th><th>${T('ใช้ทำอะไร','Purpose')}</th></tr>
+<tr><td>${ci('coredash/esp32/&lt;id&gt;/telemetry')}</td><td>ESP32 → AWS</td><td>${T('ค่าเซนเซอร์ + สถานะรีเลย์ ทุก 10 วินาที และทันทีหลังรับคำสั่ง','sensor values + relay states every 10 s and right after a command')}</td></tr>
+<tr><td>${ci('coredash/esp32/&lt;id&gt;/cmd')}</td><td>AWS → ESP32</td><td>${T('คำสั่งเปิด/ปิด เช่น {"target":"pump","on":true}','on/off commands, e.g. {"target":"pump","on":true}')}</td></tr>
+<tr><td>${ci('coredash/esp32/&lt;id&gt;/status')}</td><td>ESP32 / ${T('โบรกเกอร์','broker')}</td><td>${T('online/offline (retained + LWT)','online/offline (retained + LWT)')}</td></tr></table></div></div>
+${steps('aws',S)}`;}
+
+function pESP(){const S=[
+[T('ติดตั้ง Arduino IDE และบอร์ด ESP32','Install Arduino IDE and the ESP32 board'),'<p>'+T('ติดตั้ง Arduino IDE 2.x → File → Preferences → Additional boards manager URLs ใส่ ','Install Arduino IDE 2.x → File → Preferences → Additional boards manager URLs, add ')+ci('https://espressif.github.io/arduino-esp32/package_esp32_index.json')+' '+T('→ Boards Manager ค้นหา "esp32" แล้ว Install → เลือกบอร์ด "ESP32 Dev Module"','→ Boards Manager, search "esp32", Install → choose board "ESP32 Dev Module".')+'</p>'],
+[T('ติดตั้งไลบรารี','Install the libraries'),'<p>'+T('Library Manager ค้นหาแล้วติดตั้ง: ','Library Manager, install: ')+ci('PubSubClient')+' (Nick O\'Leary), '+ci('ArduinoJson')+' (v6), '+ci('DHT sensor library')+' (Adafruit) + '+ci('Adafruit Unified Sensor')+', '+ci('BH1750')+' (Christopher Laws)</p>'],
+[T('สร้างไฟล์ secrets.h','Create secrets.h'),'<p>'+T('สร้างแท็บใหม่ชื่อ secrets.h ในโปรเจกต์เดียวกัน ใส่ WiFi, ชื่อ Thing, Endpoint และวางใบรับรอง 3 ไฟล์','Create a new tab named secrets.h in the same sketch; fill in WiFi, Thing name, endpoint and paste the 3 certificate files.')+'</p>'+cb('c_secrets')],
+[T('เชื่อมต่อ Wi-Fi และ TLS ไปยัง AWS','Connect Wi-Fi and TLS to AWS'),'<p>'+T('ESP32 ต้องพิสูจน์ตัวตนด้วยใบรับรอง (mutual TLS) ที่พอร์ต 8883','The ESP32 proves its identity with its certificate (mutual TLS) on port 8883.')+'</p>'+cb('c_s3')+box('tip','✅ '+T('Serial Monitor (115200) ควรขึ้น: WiFi... OK IP=192.168.x.x','Serial Monitor (115200) should print: WiFi... OK IP=192.168.x.x'))],
+[T('อ่านเซนเซอร์','Read the sensors'),cb('c_s4')+box('tip','✅ '+T('ถ้าได้ nan แสดงว่าต่อสาย DHT ผิดหรือไม่มี R ดึงขึ้น','If you get nan, the DHT wiring is wrong or the pull-up resistor is missing.'))],
+[T('ส่งข้อมูล JSON ขึ้น AWS (MQTT publish)','Publish JSON to AWS (MQTT publish)'),'<p>'+T('แพ็กค่าทั้งหมดเป็น JSON ก้อนเล็ก ส่งไปที่ topic telemetry','Pack all values into one small JSON and publish it to the telemetry topic.')+'</p>'+cb('c_s5')+'<p>'+T('ตัวอย่างข้อความที่ AWS จะได้รับ','Example message AWS receives')+':</p><div class="code"><pre>{"deviceId":"esp32-room01","temp":27.4,"hum":58,"lux":320,"rssi":-61,\n "relays":{"pump":false,"ac":true,"plug1":false,"plug2":false,"lamp":true,"fan":false}}</pre></div>'],
+[T('รับคำสั่งและสั่งรีเลย์','Receive commands and switch relays'),'<p>'+T('Subscribe topic cmd แล้วอ่านคำสั่ง JSON → เปิด/ปิดขา → ส่งสถานะใหม่กลับพร้อม id เพื่อให้เว็บรู้ว่าคำสั่งสำเร็จ','Subscribe to the cmd topic, parse the JSON command → switch the pin → publish the new state with the same id so the web app knows it worked.')+'</p>'+cb('c_s6')],
+[T('เชื่อมต่อใหม่อัตโนมัติ + LWT','Auto-reconnect + LWT'),'<p>'+T('อินเทอร์เน็ตหลุดเป็นเรื่องปกติ โค้ดต้องต่อใหม่เอง และตั้ง LWT ให้ AWS ประกาศว่า offline แทนเมื่ออุปกรณ์หายไป','Internet drops are normal: reconnect automatically and set an LWT so the broker announces offline when the device disappears.')+'</p>'+cb('c_s7')],
+[T('รวมเป็นไฟล์เดียว อัปโหลด และดูผล','Put it together, upload, and watch'),'<p>'+T('นี่คือโค้ดเต็ม คัดลอกไปวางใน Arduino IDE (คู่กับ secrets.h) กด Upload แล้วเปิด Serial Monitor','This is the full sketch. Paste it into Arduino IDE (next to secrets.h), press Upload, and open Serial Monitor.')+'</p>'+cb('c_full')+box('tip','🎉 '+T('ผ่านเมื่อ: เห็น JSON ใน MQTT test client ทุก 10 วินาที และส่ง {"target":"lamp","on":true} แล้วรีเลย์ไฟติด','Success when: JSON appears in the MQTT test client every 10 s and sending {"target":"lamp","on":true} clicks the lamp relay.'))]];
+return `<h2>💻 ${T('เขียนโค้ด ESP32 ทีละขั้น','ESP32 code, step by step')}</h2><p class="lead">${T('ภาษา C++ บน Arduino IDE — อ่านแสง/อุณหภูมิ ส่ง MQTT ขึ้น AWS IoT Core และรับคำสั่งเปิด-ปิดปั๊ม แอร์ ปลั๊ก ไฟ พัดลม','C++ on Arduino IDE — read light/temperature, send MQTT to AWS IoT Core, and receive on/off commands for pump, AC, plugs, lamp and fan.')}</p>${steps('esp',S)}`;}
+
+function pWEB(){const S=[
+[T('สร้างไฟล์ home.html','Create home.html'),'<p>'+T('หน้าเว็บเดียวที่ดึงค่าล่าสุดจาก API ทุก 5 วินาที แสดงอุณหภูมิ ความชื้น แสง และมีปุ่มสั่งงาน 6 ปุ่ม ใส่ API และชื่ออุปกรณ์ของคุณที่ด้านบนของสคริปต์','One page that fetches the latest values from the API every 5 s, shows temperature, humidity and light, and has 6 control buttons. Put your API URL and device name at the top of the script.')+'</p>'+cb('c_web')],
+[T('วางบน GitHub Pages ของ coredashtech.com','Publish on your coredashtech.com GitHub Pages'),'<p>'+T('อัปโหลด home.html ไปที่ repo (เช่นโฟลเดอร์ home/) → Commit → รอ 1–2 นาที → เปิด ','Upload home.html to your repo (e.g. folder home/) → Commit → wait 1–2 min → open ')+ci('https://www.coredashtech.com/home/home.html')+'</p>'],
+[T('ตั้ง CORS ให้ตรงโดเมน','Set CORS for your domain'),'<p>'+T('API Gateway → CORS: Allow origin ใส่ ','API Gateway → CORS: Allow origin ')+ci('https://www.coredashtech.com')+' · Allow headers: authorization, content-type · Allow methods: GET, POST</p>'],
+[T('ล็อกอินแล้วส่ง Token','Log in and send a token'),'<p>'+T('ใช้ Amazon Cognito (User pool + Hosted UI) ให้ผู้ใช้ล็อกอิน ได้ ID token เก็บใน localStorage แล้วส่งใน Header Authorization ตามโค้ดข้างบน ห้ามฝังคีย์ AWS หรือรหัสผ่านไว้ในหน้าเว็บ','Use Amazon Cognito (user pool + Hosted UI) so users log in; keep the ID token in localStorage and send it in the Authorization header as in the code above. Never embed AWS keys or passwords in the page.')+'</p>'],
+[T('ต่อเข้าแดชบอร์ด CoreDash ของจริง','Connect to the real CoreDash dashboard'),'<p>'+T('CoreDash แสดงกราฟและแจ้งเตือนได้จากแหล่งข้อมูล HTTP/JSON: ตั้งแหล่งข้อมูลเป็น URL ','CoreDash can chart and alert from HTTP/JSON data sources: set the source to the URL ')+ci('/devices/esp32-room01/latest')+' '+T('แล้วแมปฟิลด์ temp, hum, lux ตามชื่อใน JSON · ตั้งเกณฑ์เตือน เช่น temp > 32','and map the fields temp, hum, lux from the JSON · set alert thresholds such as temp > 32.')+'</p>'+box('warnb','ℹ️ '+T('ขั้นนี้ขึ้นกับเมนูของ CoreDash ที่คุณใช้อยู่ ถ้าไม่พบเมนูแหล่งข้อมูล HTTP ให้ใช้หน้า home.html ไปก่อน','This step depends on the CoreDash menu you use. If you cannot find an HTTP data source, use home.html for now.'))]];
+return `<h2>🖥 ${T('Web App CoreDash แสดงผลและสั่งงาน','CoreDash Web App: display and control')}</h2><p class="lead">${T('ตัวอย่างหน้าเว็บสั่งงานแบบสมบูรณ์ ใช้ได้ทั้งบนคอมพิวเตอร์และมือถือ (หน้าตาตัวอย่างดูได้ในแท็บ "ห้องทดลองจำลอง")','A complete control page that works on desktop and phone (see how it looks in the "Simulator" tab).')}</p>${steps('web',S)}`;}
+
+function pAPP(){const S=[
+[T('เตรียมไฟล์ 3 อย่างข้าง home.html','Prepare three files next to home.html'),'<p>'+T('manifest.json (ชื่อและไอคอนแอป), sw.js (เก็บหน้าไว้เปิดเร็ว) และรูปไอคอน icon-192.png / icon-512.png (สร้างได้ฟรีที่ realfavicongenerator.net หรือ Canva)','manifest.json (app name and icon), sw.js (cache for fast start) and the icons icon-192.png / icon-512.png (make them free at realfavicongenerator.net or Canva).')+'</p>'+cb('c_manifest')+cb('c_sw')],
+[T('ตรวจว่าติดตั้งได้','Check it is installable'),'<p>'+T('เปิดหน้าด้วย Chrome → F12 → แท็บ Application → Manifest ต้องไม่มีข้อผิดพลาด และต้องเป็น https (GitHub Pages เป็น https อยู่แล้ว)','Open the page in Chrome → F12 → Application → Manifest: no errors, and it must be https (GitHub Pages already is).')+'</p>'],
+[T('ติดตั้งบน Android','Install on Android'),li([T('เปิดหน้า home.html ด้วย Chrome','Open home.html in Chrome'),T('แตะเมนู ⋮ → "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"','Tap the ⋮ menu → "Install app" or "Add to Home screen"'),T('ไอคอน CoreDash จะอยู่บนหน้าจอ เปิดแล้วเต็มจอเหมือนแอปจริง','The CoreDash icon appears on your home screen and opens full-screen like a real app')])],
+[T('ติดตั้งบน iPhone','Install on iPhone'),li([T('เปิดหน้าด้วย Safari (ต้องเป็น Safari)','Open the page in Safari (must be Safari)'),T('แตะปุ่มแชร์ ⬆ → "เพิ่มลงในหน้าจอโฮม"','Tap the Share button ⬆ → "Add to Home Screen"'),T('เปิดจากไอคอนที่เพิ่มมา','Open it from the new icon')])],
+[T('ทดสอบสั่งงานจากมือถือ','Test control from your phone'),'<p>'+T('แตะปุ่ม "ไฟ" บนมือถือ รีเลย์ที่ ESP32 ควรติดภายใน 1–2 วินาที และปุ่มเปลี่ยนสีเมื่อ ESP32 ตอบรับ ลองปิด Wi-Fi ของ ESP32 ดูว่าแอปแสดง Offline','Tap "Lamp" on the phone: the relay on the ESP32 should click within 1–2 s and the button changes colour once the ESP32 acknowledges. Switch off the ESP32 Wi-Fi to see the app show Offline.')+'</p>']];
+return `<h2>📱 ${T('ติดตั้งเป็นแอปมือถือ (PWA) และสั่งงาน','Install as a phone app (PWA) and control')}</h2><p class="lead">${T('ไม่ต้องผ่าน App Store: เว็บ home.html แบบ PWA ติดตั้งลงหน้าจอมือถือได้ทั้ง Android และ iPhone และใช้โค้ดชุดเดียวกับเว็บ','No App Store needed: the PWA version of home.html installs on Android and iPhone home screens and shares one codebase with the web page.')}</p>
+<div class="grid g3"><div class="card"><b>✅ PWA</b><br>${T('ฟรี แก้โค้ดแล้วอัปเดตทันที ใช้ได้ทุกเครื่อง','Free, updates instantly, works everywhere')}</div><div class="card"><b>📦 Capacitor</b><br>${T('ห่อเว็บเดิมเป็นแอปจริง ลง Play Store / App Store ได้ (ต้องมีบัญชีนักพัฒนา)','Wraps the same web code as a real app for Play Store / App Store (needs a developer account)')}</div><div class="card"><b>🔔 ${T('แจ้งเตือน','Notifications')}</b><br>${T('เพิ่มได้ภายหลัง: SNS → LINE/อีเมล หรือ Web Push','Add later: SNS → LINE/email, or Web Push')}</div></div>
+${steps('app',S)}`;}
+
+function pREF(){
+ const rows=[['MQTT rc=-2 / -4',T('ต่อ Endpoint ไม่ได้ / หมดเวลา','Cannot reach endpoint / timeout'),T('ตรวจชื่อ Endpoint, Wi-Fi มีอินเทอร์เน็ต, พอร์ต 8883 ไม่ถูกบล็อก','Check the endpoint name, Wi-Fi has internet, port 8883 not blocked')],
+ ['MQTT rc=5',T('ไม่ได้รับอนุญาต','Not authorized'),T('ใบรับรองยังไม่ Active / ไม่ได้แนบ Policy / Policy ไม่ตรงชื่อ Thing (DEVICE_ID)','Certificate not Active / policy not attached / policy does not match the Thing name (DEVICE_ID)')],
+ [T('TLS ล้มเหลว','TLS fails'),T('ใบรับรองวางผิด','Bad certificate paste'),T('ต้องมีบรรทัด BEGIN/END ครบ ไม่มีช่องว่างเกิน ใช้ Amazon Root CA 1','Keep full BEGIN/END lines, no stray spaces, use Amazon Root CA 1')],
+ [T('ไม่มีข้อมูลใน DynamoDB','No data in DynamoDB'),T('Rule/Lambda ผิด','Rule/Lambda wrong'),T('ดู CloudWatch Logs ของ Lambda, ตรวจ SQL ให้ตรง topic, ตรวจสิทธิ์ PutItem','Read the Lambda CloudWatch Logs, make the SQL match the topic, check PutItem permission')],
+ [T('Lambda error: float','Lambda error: float'),T('DynamoDB ไม่รับ float','DynamoDB rejects float'),T('แปลงด้วย parse_float=Decimal ตามตัวอย่าง','Convert with parse_float=Decimal as in the sample')],
+ [T('DHT อ่านได้ nan','DHT reads nan'),T('สายหรือการดึงขึ้น','Wiring / pull-up'),T('ต่อ R 10k ระหว่าง DATA กับ 3.3V, อ่านห่างกันอย่างน้อย 2 วินาที','10 kΩ between DATA and 3.3 V, read at least 2 s apart')],
+ [T('รีเลย์ติดสลับกัน','Relay logic inverted'),T('โมดูลเป็น active-low','Module is active-low'),T('สลับ RELAY_ON/RELAY_OFF ในโค้ด','Swap RELAY_ON/RELAY_OFF in the code')],
+ [T('ESP32 รีเซ็ตเองเมื่อรีเลย์ทำงาน','ESP32 resets when a relay fires'),T('ไฟเลี้ยงไม่พอ','Weak supply'),T('แยกอะแดปเตอร์รีเลย์ 5V, ใส่ตัวเก็บประจุ 470µF, ต่อ GND ร่วม','Separate 5 V relay adapter, add a 470 µF capacitor, common GND')],
+ [T('เว็บขึ้น CORS error','Browser shows CORS error'),T('API ยังไม่อนุญาตโดเมน','API does not allow the origin'),T('ตั้ง CORS ที่ API Gateway ให้ตรงโดเมนเว็บ (https://www.coredashtech.com)','Set CORS at API Gateway to your exact origin (https://www.coredashtech.com)')],
+ ['HTTP 401 / 403',T('Token ไม่ผ่าน','Token rejected'),T('ล็อกอินใหม่, ตรวจ Authorizer และ audience','Log in again, check the authorizer and audience')]];
+ const sec=[T('คีย์/ใบรับรองไม่อยู่ในโค้ดที่อัปโหลดขึ้น GitHub (เพิ่ม secrets.h ใน .gitignore)','Keys/certs never in code pushed to GitHub (add secrets.h to .gitignore)'),T('Policy แยกตามชื่อ Thing ตัวอย่างที่ให้ ไม่ใช้ iot:* กับทุก Resource','Per-Thing policy as shown; never iot:* on every resource'),T('API ต้องมี Authorizer และ whitelist คำสั่ง (ALLOWED) ฝั่ง Lambda','API needs an authorizer and a command whitelist (ALLOWED) in the Lambda'),T('งานโหลดหนัก (แอร์ ปั๊ม) ต้องผ่านคอนแทคเตอร์ + เบรกเกอร์ และควรมี fail-safe หน้างาน','Heavy loads (AC, pump) go through a contactor + breaker and need a local fail-safe'),T('ตั้ง Budget alert ใน AWS เสมอ','Always set an AWS Budget alert')];
+ return `<h2>📚 ${T('อ้างอิง & แก้ปัญหา','Reference & troubleshooting')}</h2>
+<h3>🧮 ${T('คิดค่าใช้จ่ายคร่าว ๆ','Rough cost estimator')}</h3>
+<div class="card"><div class="ctl" style="padding:0"><label>${T('จำนวน ESP32','ESP32 count')} <input class="num" id="cx_n" type="number" min="1" value="${CALC.n}"></label><label>${T('ส่งทุก (วินาที)','Publish every (s)')} <input class="num" id="cx_i" type="number" min="1" value="${CALC.i}"></label><label>${T('IoT $/ล้านข้อความ','IoT $/M messages')} <input class="num" id="cx_p" type="number" step="0.1" value="${CALC.p}"></label><label>${T('DynamoDB $/ล้านเขียน','DynamoDB $/M writes')} <input class="num" id="cx_w" type="number" step="0.1" value="${CALC.w}"></label></div><div id="cx_out" style="margin-top:.6rem;font-weight:700"></div><p style="font-size:.88rem;color:var(--mut)">${T('ราคาเป็นค่าสมมติที่ปรับได้ ราคาจริงขึ้นกับภูมิภาคและเวลา ตรวจที่ aws.amazon.com/pricing · ส่งถี่ขึ้นหรือเพิ่มอุปกรณ์ ค่าใช้จ่ายเพิ่มตามสัดส่วน','Prices are editable assumptions; real prices depend on region and time — check aws.amazon.com/pricing · more frequent publishing or more devices raises cost proportionally.')}</p></div>
+<h3>📨 ${T('รูปแบบข้อความ (JSON)','Message formats (JSON)')}</h3>
+<div class="tw"><table><tr><th>${T('ฟิลด์','Field')}</th><th>${T('ชนิด','Type')}</th><th>${T('ความหมาย','Meaning')}</th></tr>
+<tr><td>temp</td><td>number</td><td>${T('อุณหภูมิ °C','temperature °C')}</td></tr><tr><td>hum</td><td>number</td><td>${T('ความชื้นสัมพัทธ์ %','relative humidity %')}</td></tr><tr><td>lux</td><td>number</td><td>${T('ความสว่าง (ลักซ์)','illuminance (lux)')}</td></tr><tr><td>rssi</td><td>number</td><td>${T('ความแรงสัญญาณ Wi-Fi (dBm)','Wi-Fi signal (dBm)')}</td></tr><tr><td>relays</td><td>object</td><td>${T('สถานะรีเลย์ {pump, ac, plug1, plug2, lamp, fan} เป็น true/false','relay states {pump, ac, plug1, plug2, lamp, fan} as true/false')}</td></tr><tr><td>ack</td><td>string</td><td>${T('id ของคำสั่งที่เพิ่งทำเสร็จ','id of the command just executed')}</td></tr>
+<tr><td>cmd: target, on, id</td><td>string, bool, string</td><td>${T('คำสั่งจากเว็บ/แอปถึง ESP32','command from web/app to the ESP32')}</td></tr></table></div>
+<h3>🛠 ${T('แก้ปัญหาที่พบบ่อย','Common problems')}</h3><div class="tw"><table><tr><th>${T('อาการ','Symptom')}</th><th>${T('สาเหตุ','Cause')}</th><th>${T('วิธีแก้','Fix')}</th></tr>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div>
+<h3>🛡 ${T('เช็กลิสต์ความปลอดภัย','Security checklist')}</h3><div class="card">${ul(sec)}</div>
+<h3>🚀 ${T('ไปต่อ','Next steps')}</h3><div class="card">${ul([T('เพิ่มเซนเซอร์: วัดกระแสไฟ (PZEM-004T), ระดับน้ำ, ประตู, ควัน','Add sensors: power (PZEM-004T), water level, door, smoke'),T('ตั้ง Schedule: เปิดปั๊มทุก 06:00 ด้วย EventBridge Scheduler','Schedules: pump on at 06:00 with EventBridge Scheduler'),T('OTA update: อัปเดตเฟิร์มแวร์ ESP32 ผ่าน AWS IoT Jobs','OTA updates: update ESP32 firmware through AWS IoT Jobs'),T('ขยายหลายห้อง/หลายโรงงาน: ดูหน้า Factory Lab','Scale to many rooms/factories: see the Factory Lab page')])}<p><a class="btn sm" href="water/factory-lab.html" style="text-decoration:none;display:inline-block">🏭 Factory Lab</a> <a class="btn sm ghost" href="water/aws-lab.html" style="text-decoration:none;display:inline-block">☁ AWS Lab</a></p></div>`;}
+const CALC={n:1,i:10,p:1.0,w:0.7};
+function calcOut(){const m=CALC.n*(30*86400/Math.max(1,CALC.i)),c=m/1e6*(CALC.p+CALC.w);const el=$('cx_out');if(el)el.innerHTML=`${T('ข้อความ/เดือน','Messages / month')}: <b>${Math.round(m).toLocaleString()}</b> · ${T('ประมาณ','About')} <b>$${c.toFixed(2)}</b> / ${T('เดือน','month')} (IoT + DynamoDB)`;}
+
+const QZ=[
+[['ESP32 พิสูจน์ตัวตนกับ AWS IoT Core ด้วยอะไร?','How does an ESP32 prove its identity to AWS IoT Core?'],[['ใบรับรองประจำเครื่อง + Private key (mutual TLS)','Per-device certificate + private key (mutual TLS)'],['รหัสผ่าน Wi-Fi','The Wi-Fi password'],['คีย์ AWS ของ root user','The root user\'s AWS key']],0,['ใช้ใบรับรอง X.509 ที่แนบ Policy ไว้ ไม่ใช้รหัสผ่านหรือคีย์ root','It uses an X.509 certificate with an attached policy — never passwords or root keys.']],
+[['เว็บเพจควรสั่งรีเลย์ด้วยวิธีไหนจึงปลอดภัย?','What is the safe way for a web page to switch a relay?'],[['เรียก API ที่มี Authorizer แล้ว Lambda publish ไป topic cmd','Call an API with an authorizer; the Lambda publishes to the cmd topic'],['ฝังคีย์ AWS ในหน้าเว็บ','Embed an AWS key in the page'],['เปิด Policy iot:* ให้ทุกคน','Open iot:* to everyone']],0,['API + Authorizer + whitelist ทำให้คนไม่ล็อกอินสั่งงานไม่ได้','API + authorizer + whitelist stops anyone not logged in from sending commands.']],
+[['ESP32 ควรตั้ง LWT เพื่ออะไร?','Why set an LWT on the ESP32?'],[['ให้โบรกเกอร์ประกาศ offline เมื่ออุปกรณ์หายไปแบบไม่บอกลา','So the broker announces offline when the device vanishes'],['ให้ส่งข้อมูลเร็วขึ้น','To publish faster'],['ลดค่าไฟ','To save electricity']],0,['LWT = Last Will and Testament ข้อความที่โบรกเกอร์ส่งแทนเมื่ออุปกรณ์หลุด','LWT = Last Will and Testament, sent by the broker on the device\'s behalf when it drops.']],
+[['เมื่อกดปุ่มบนเว็บ แล้วเว็บรู้ว่าสำเร็จได้อย่างไร?','After pressing a button on the web, how does it know it worked?'],[['ESP32 ส่งสถานะใหม่พร้อม ack เท่ากับ id คำสั่ง','The ESP32 publishes the new state with ack equal to the command id'],['เดาว่าสำเร็จเสมอ','Always assume success'],['รอ 1 นาทีแล้วรีเฟรช','Wait a minute and refresh']],0,['ack ทำให้เห็นสถานะจริงของอุปกรณ์ ไม่ใช่แค่ที่คำสั่งถูกส่ง','The ack shows the device\'s real state, not just that a command was sent.']],
+[['รีเลย์โมดูลส่วนใหญ่ "ติด" เมื่อขา IN เป็นอะไร?','Most relay modules switch ON when the IN pin is…'],[['LOW (active-low)','LOW (active-low)'],['HIGH','HIGH'],['ลอยไว้ (floating)','Left floating']],0,['จึงต้องตั้งค่า OFF (HIGH) ก่อนเปิดขาเป็น OUTPUT กันรีเลย์ดีดตอนบูต','So write OFF (HIGH) before enabling the pin as OUTPUT to avoid a click at boot.']],
+[['ติดตั้งเว็บเป็นแอปบนมือถือโดยไม่ผ่าน App Store ใช้เทคโนโลยีอะไร?','Which technology installs a web page as a phone app without an app store?'],[['PWA (manifest + service worker)','PWA (manifest + service worker)'],['Bluetooth','Bluetooth'],['FTP','FTP']],0,['PWA ต้องมี manifest.json, service worker และ https','A PWA needs manifest.json, a service worker and https.']]];
+let QS={};
+function pQUIZ(){return `<h2>🎯 ${T('ทดสอบความเข้าใจ','Check your understanding')}</h2><p class="lead">${T('6 ข้อ เลือกคำตอบแล้วดูเฉลยทันที','6 questions — pick an answer and see the explanation at once.')}</p>`+QZ.map((q,i)=>`<div class="card"><b>${i+1}. ${q[0][lang==='th'?0:1]}</b>${q[1].map((o,j)=>`<button class="opt ${QS[i]==null?'':j===q[2]?'ok':QS[i]===j?'no':''}" data-q="${i}" data-o="${j}">${o[lang==='th'?0:1]}</button>`).join('')}${QS[i]!=null?`<div class="tip">${QS[i]===q[2]?'✅ ':'ℹ️ '}${q[3][lang==='th'?0:1]}</div>`:''}</div>`).join('')+`<div class="card"><b>${T('คะแนน','Score')}: ${Object.keys(QS).filter(i=>QS[i]===QZ[i][2]).length}/${QZ.length}</b> <button class="btn sm ghost" id="qReset">${T('เริ่มใหม่','Restart')}</button></div>`;}
+</script>
+<script>
+/* ============ simulator ============ */
+const L=()=>lang==='th'?0:1;
+const REL=[['pump','💧',250,['ปั๊มน้ำ','Water pump']],['ac','❄️',900,['แอร์','Air con']],['plug1','🔌',60,['ปลั๊ก 1 (ทีวี)','Plug 1 (TV)']],['plug2','🔌',100,['ปลั๊ก 2 (ที่ชาร์จ)','Plug 2 (charger)']],['lamp','💡',12,['ไฟ','Lamp']],['fan','🌀',35,['พัดลม','Fan']]];
+const rname=k=>REL.find(r=>r[0]===k)[3][L()];
+const SIM0=()=>({amb:31,hum:60,day:300,temp:31,rel:{pump:0,ac:0,plug1:0,plug2:0,lamp:0,fan:0},online:true,run:true,spd:1,int:5,autoAc:false,autoLamp:false,acHi:29,luxLo:150,t:0,acc:4.5,lwtAt:null,drift:false});
+let SIM=SIM0();
+const mkV=()=>({temp:null,hum:null,lux:null,pow:null,rssi:null,rel:{},pend:{},online:null,last:-999,hist:[]});
+let VW={web:mkV(),app:mkV()};
+let PK=[],LOG=[],PUL={},AUTO={},CFLAG=null,lastJ={tel:null,cmd:null};
+const ND={esp:{x:100,y:200,ic:'📟',l:['ESP32','ESP32'],s:['เซนเซอร์+รีเลย์','sensors+relays']},iot:{x:300,y:200,ic:'📡',l:['AWS IoT Core','AWS IoT Core'],s:['โบรกเกอร์ MQTT','MQTT broker']},lam:{x:500,y:105,ic:'λ',l:['Lambda','Lambda'],s:['กฎอัตโนมัติ','automation']},ddb:{x:500,y:295,ic:'🗄',l:['DynamoDB','DynamoDB'],s:['เก็บค่าล่าสุด','stores latest']},api:{x:700,y:200,ic:'🚪',l:['API Gateway','API Gateway'],s:['HTTPS + ล็อกอิน','HTTPS + login']},web:{x:895,y:105,ic:'🖥',l:['CoreDash Web','CoreDash Web'],s:['coredashtech.com','coredashtech.com']},app:{x:895,y:295,ic:'📱',l:['App มือถือ','Phone app'],s:['PWA','PWA']}};
+const EDG={
+ up1:{k:'tel',p:[[146,200],[254,200]]},up2:{k:'tel',p:[[346,186],[454,118]]},up3:{k:'tel',p:[[500,138],[500,262]]},
+ rd1:{k:'rd',p:[[546,302],[640,314],[672,236]]},rd2:{k:'rd',p:[[736,172],[790,92],[849,96]]},rd3:{k:'rd',p:[[736,228],[790,308],[849,298]]},
+ cm1:{k:'cm',p:[[849,122],[800,164],[746,190]]},cm2:{k:'cm',p:[[849,274],[800,238],[746,212]]},
+ cm3:{k:'cm',p:[[700,233],[500,480],[300,233]]},cm4:{k:'cm',p:[[290,233],[200,330],[110,233]]},cm0:{k:'cm',p:[[454,95],[380,48],[326,167]]}};
+function ptAt(e,t){const p=e.p;if(p.length===2)return[p[0][0]+(p[1][0]-p[0][0])*t,p[0][1]+(p[1][1]-p[0][1])*t];const u=1-t;return[u*u*p[0][0]+2*u*t*p[1][0]+t*t*p[2][0],u*u*p[0][1]+2*u*t*p[1][1]+t*t*p[2][1]];}
+for(const k in EDG){const e=EDG[k];let l=0,a=ptAt(e,0);for(let i=1;i<=24;i++){const b=ptAt(e,i/24);l+=Math.hypot(b[0]-a[0],b[1]-a[1]);a=b;}e.len=l;
+ e.d=e.p.length===2?`M${e.p[0]} L${e.p[1]}`:`M${e.p[0]} Q${e.p[1]} ${e.p[2]}`;}
+const INFO={esp:['ESP32: อ่านอุณหภูมิ/ความชื้น/แสง ส่ง JSON ผ่าน MQTT (TLS) ทุกช่วงเวลา และรับคำสั่งเปิด-ปิดรีเลย์ปั๊ม แอร์ ปลั๊ก ไฟ พัดลม','ESP32: reads temperature/humidity/light, publishes JSON over MQTT (TLS) at an interval, and receives on/off commands for the pump, AC, plugs, lamp and fan relays.'],
+iot:['AWS IoT Core: โบรกเกอร์ MQTT ตรวจใบรับรองและ Policy ของอุปกรณ์ แล้วส่งต่อข้อความตาม IoT Rule และส่งคำสั่งลง topic cmd','AWS IoT Core: the MQTT broker. It checks the device certificate and policy, routes messages by IoT Rule, and delivers commands on the cmd topic.'],
+lam:['Lambda: รับข้อมูลจาก Rule เขียนลง DynamoDB และตรวจกฎอัตโนมัติ เช่น อุณหภูมิ > เกณฑ์ → สั่งเปิดแอร์ (เส้นทองสั้น ๆ กลับไป IoT Core)','Lambda: receives data from the Rule, writes to DynamoDB and checks automation rules, e.g. temperature > threshold → turn the AC on (short gold lane back to IoT Core).'],
+ddb:['DynamoDB: เก็บค่าล่าสุดและย้อนหลังสั้น ๆ คีย์ตามชื่ออุปกรณ์ ตั้ง TTL ให้ลบเอง','DynamoDB: stores the latest and a short history keyed by device, with a TTL so it cleans itself.'],
+api:['API Gateway: ประตูของเว็บ/แอป ตรวจ Token ก่อนอ่านข้อมูล (GET) หรือส่งคำสั่ง (POST) แล้วให้ Lambda ทำงานต่อ','API Gateway: the door for web/app. It checks the token before reading data (GET) or sending a command (POST) and hands off to Lambda.'],
+web:['CoreDash Web: ดึงค่าล่าสุดมาแสดงกราฟ และมีปุ่มสั่งงาน เส้นสีฟ้า = ข้อมูลมาแสดง · เส้นสีทอง = คำสั่งกลับลงอุปกรณ์','CoreDash Web: fetches the latest values for charts and has control buttons. Teal lane = data to display · gold lane = command back to the device.'],
+app:['แอปมือถือ (PWA): หน้าตาและโค้ดเดียวกับเว็บ ติดตั้งลงหน้าจอ ใช้สั่งงานจากที่ไหนก็ได้','Phone app (PWA): same look and code as the web, installed on the home screen, to control from anywhere.']};
+const luxNow=()=>SIM.day+(SIM.rel.lamp?250:0);
+const powNow=()=>REL.reduce((a,r)=>a+(SIM.rel[r[0]]?r[2]:0),0);
+function log(c,t){const d=new Date();LOG.push([c,t,d.toTimeString().slice(0,8)]);if(LOG.length>80)LOG.shift();renderLog();}
+function renderLog(){const el=$('logb');if(!el)return;el.innerHTML=LOG.slice(-50).map(l=>`<div class="l-${l[0]}">${l[2]} ${esc(l[1])}</div>`).join('');el.scrollTop=el.scrollHeight;}
+function pulse(id,col){PUL[id]={v:1,c:col||null};}
+function snap(ack){const r={};for(const k in SIM.rel)r[k]=!!SIM.rel[k];const d={deviceId:'esp32-room01',temp:+SIM.temp.toFixed(1),hum:Math.round(SIM.hum),lux:Math.round(luxNow()),rssi:-58-Math.round(Math.random()*8),power:powNow(),relays:r};if(ack)d.ack=ack;return d;}
+function mk(path,kind,o){const p=Object.assign({path,seg:0,t:0,k:kind,wait:0,dead:0},o||{});const lay=$('pkl');if(lay){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=`<circle r="9" style="fill:var(--c-${kind==='tel'?'tel':kind==='rd'?'rd':'cm'});opacity:.28"/><circle r="5.5" style="fill:var(--c-${kind==='tel'?'tel':kind==='rd'?'rd':'cm'})"/><circle r="2" fill="#fff"/>`;lay.appendChild(g);p.el=g;}PK.push(p);const e=EDG[path[0]],a=ptAt(e,0);if(p.el)p.el.setAttribute('transform',`translate(${a[0]},${a[1]})`);return p;}
+function posPk(p){const e=EDG[p.path[Math.min(p.seg,p.path.length-1)]],a=ptAt(e,Math.min(1,p.t));if(p.el)p.el.setAttribute('transform',`translate(${a[0].toFixed(1)},${a[1].toFixed(1)})`);}
+function stepPk(dt){PK.forEach(p=>{if(p.dead)return;if(p.wait>0){p.wait-=dt;return;}const e=EDG[p.path[p.seg]];p.t+=dt*SIM.spd*230/e.len;
+ if(p.t>=1){p.t=1;posPk(p);const i=p.seg,cb=p.on&&p.on[i];p.seg++;p.t=0;if(cb)cb(p);if(p.dead)return;if(p.seg>=p.path.length){p.dead=1;return;}}posPk(p);});
+ PK=PK.filter(p=>{if(p.dead&&p.el&&p.el.parentNode)p.el.parentNode.removeChild(p.el);return!p.dead;});}
+/* telemetry up */
+function publishTel(ack,why){if(!SIM.online)return;const d=snap(ack);lastJ.tel=d;showJ();
+ mk(['up1','up2','up3'],'tel',{data:d,on:{
+  0:p=>{pulse('iot');log('c',T('IoT Core: รับ MQTT ✓ ตรวจใบรับรองผ่าน','IoT Core: MQTT received ✓ certificate OK')+(ack?' · ack '+ack:''));},
+  1:p=>{pulse('lam');automation(p.data);},
+  2:p=>{pulse('ddb');log('g',T('DynamoDB: บันทึกแล้ว → CoreDash ดึงไปแสดง','DynamoDB: saved → CoreDash picks it up'));spawnReads(p.data);}}});}
+function spawnReads(d){mk(['rd1','rd2'],'rd',{data:d,on:{1:()=>applyView('web',d)}});mk(['rd1','rd3'],'rd',{data:d,wait:.15,on:{1:()=>applyView('app',d)}});}
+function applyView(who,d){const v=VW[who];v.temp=d.temp;v.hum=d.hum;v.lux=d.lux;v.pow=d.power;v.rssi=d.rssi;v.rel=Object.assign({},d.relays);v.online=true;v.last=SIM.t;v.hist.push(d.temp);if(v.hist.length>40)v.hist.shift();
+ for(const t in v.pend){if(v.pend[t].id===d.ack||!!d.relays[t]===v.pend[t].on)delete v.pend[t];}pulse(who);updateView(who);}
+/* commands down */
+function sendCmd(who,target,on){const v=VW[who];if(v.pend[target])return;const id=String(Date.now()).slice(-6);const cmd={target,on,id};v.pend[target]={id,on,t:SIM.t};updateView(who);lastJ.cmd=cmd;showJ();
+ log('o',`${who==='web'?'CoreDash Web':T('แอปมือถือ','Phone app')}: ${T('สั่ง','command')} ${rname(target)} ${on?'ON':'OFF'} (id ${id})`);
+ const dropped=()=>{pulse('iot','#ff4d4d');log('r',T('IoT Core: ✕ ส่งคำสั่งไม่ได้ — อุปกรณ์ offline','IoT Core: ✕ cannot deliver — device is offline'));setTimeout(()=>{delete v.pend[target];updateView(who);},2200/SIM.spd);};
+ mk(who==='web'?['cm1','cm3','cm4']:['cm2','cm3','cm4'],'cm',{data:cmd,on:{0:()=>{pulse('api');},1:p=>{pulse('iot');if(!SIM.online){p.dead=1;dropped();}},2:p=>{execCmd(cmd);}}});}
+function execCmd(cmd){SIM.rel[cmd.target]=cmd.on?1:0;delete AUTO[cmd.target];pulse('esp');log('g',`ESP32: ${T('รีเลย์','relay')} ${rname(cmd.target)} → ${cmd.on?'ON':'OFF'} ✓`);syncUi();publishTel(cmd.id);}
+function autoCmd(target,on,why){AUTO[target]=1;setTimeout(()=>delete AUTO[target],12000/SIM.spd);const cmd={target,on,id:'auto'};lastJ.cmd=cmd;showJ();log('o','Lambda: '+why);
+ mk(['cm0','cm4'],'cm',{data:cmd,on:{0:p=>{pulse('iot');if(!SIM.online){p.dead=1;delete AUTO[target];log('r',T('IoT Core: ✕ อุปกรณ์ offline','IoT Core: ✕ device offline'));}},1:()=>execCmd(cmd)}});}
+function automation(d){
+ if(SIM.autoAc){if(d.temp>SIM.acHi&&!d.relays.ac&&!AUTO.ac)autoCmd('ac',true,T(`อุณหภูมิ ${d.temp}°C > ${SIM.acHi}°C → เปิดแอร์`,`temperature ${d.temp}°C > ${SIM.acHi}°C → AC on`));else if(d.temp<SIM.acHi-2&&d.relays.ac&&!AUTO.ac)autoCmd('ac',false,T(`อุณหภูมิ ${d.temp}°C เย็นพอแล้ว → ปิดแอร์`,`temperature ${d.temp}°C is cool enough → AC off`));}
+ if(SIM.autoLamp){if(d.lux<SIM.luxLo&&!d.relays.lamp&&!AUTO.lamp)autoCmd('lamp',true,T(`แสง ${d.lux} lx < ${SIM.luxLo} → เปิดไฟ`,`light ${d.lux} lx < ${SIM.luxLo} → lamp on`));else if(d.lux>SIM.luxLo+300&&d.relays.lamp&&!AUTO.lamp)autoCmd('lamp',false,T(`แสง ${d.lux} lx สว่างพอแล้ว → ปิดไฟ`,`light ${d.lux} lx is bright enough → lamp off`));}}
+/* ---- views ---- */
+const relBtn=(pre,k)=>`<button data-tgl="${pre}:${k}" id="${pre}_${k}">${REL.find(r=>r[0]===k)[1]} ${rname(k)}<br><small id="${pre}_${k}s">–</small></button>`;
+function viewsHtml(){return `<div class="dash"><div class="bar" id="w_bar"><span class="dot"></span><span id="w_st">…</span><em>coredashtech.com/home</em></div>
+<div class="kp"><div><small>🌡 ${T('อุณหภูมิ','Temperature')}</small><b id="w_t">–</b></div><div><small>💧 ${T('ความชื้น','Humidity')}</small><b id="w_h">–</b></div><div><small>💡 ${T('ความสว่าง','Light')}</small><b id="w_l">–</b></div><div><small>⚡ ${T('กำลังไฟ','Power')}</small><b id="w_p">–</b></div></div>
+<canvas id="w_cv" width="700" height="120"></canvas><div class="tg">${REL.map(r=>relBtn('w',r[0])).join('')}</div></div>
+<div class="phone"><div class="scr"><div class="nt"></div><div style="display:flex;justify-content:space-between;align-items:center"><b>CoreDash Home</b><span id="a_st" style="font-size:.8rem">…</span></div><div class="big" id="a_t">–</div><div class="mini"><span>💧 <b id="a_h">–</b></span><span>💡 <b id="a_l">–</b></span><span>⚡ <b id="a_p">–</b></span></div><div class="tg">${REL.map(r=>relBtn('a',r[0])).join('')}</div></div></div>`;}
+function updateView(who){const v=VW[who],pre=who==='web'?'w':'a';if(!$(pre+'_t'))return;
+ if(v.online&&SIM.t-v.last>SIM.int*3+4)v.online=false;
+ const ok=v.online!==false&&v.temp!=null;
+ $(pre+'_t').textContent=v.temp==null?'–':v.temp+'°C';$(pre+'_h').textContent=v.hum==null?'–':v.hum+'%';$(pre+'_l').textContent=v.lux==null?'–':v.lux+' lx';$(pre+'_p').textContent=v.pow==null?'–':v.pow+' W';
+ const st=(ok?T('ออนไลน์','Online'):T('ออฟไลน์','Offline'));
+ if(who==='web'){$('w_st').textContent=st;$('w_bar').classList.toggle('off',!ok);}else{$('a_st').textContent='● '+st;$('a_st').style.color=ok?'#2ad16f':'#ff7a7a';}
+ REL.forEach(r=>{const k=r[0],b=$(pre+'_'+k);if(!b)return;const on=!!v.rel[k],pd=v.pend[k];b.classList.toggle('on',on);b.classList.toggle('pend',!!pd);$(pre+'_'+k+'s').textContent=pd?T('กำลังส่งคำสั่ง…','sending…'):(v.rel[k]==null?'–':on?'ON':'OFF');});
+ if(who==='web')spark();}
+function spark(){const c=$('w_cv');if(!c)return;const x=c.getContext('2d'),h=VW.web.hist,W=c.width,H=c.height;x.clearRect(0,0,W,H);x.strokeStyle='#ffffff22';x.lineWidth=1;for(let i=1;i<4;i++){x.beginPath();x.moveTo(0,i*H/4);x.lineTo(W,i*H/4);x.stroke();}
+ if(h.length<2){x.fillStyle='#9fb3d6';x.font='20px Sarabun,sans-serif';x.fillText(T('รอข้อมูล…','waiting for data…'),12,H/2);return;}
+ const mn=Math.min(...h)-1,mx=Math.max(...h)+1;x.strokeStyle='#f0c14b';x.lineWidth=3;x.beginPath();h.forEach((v,i)=>{const px=i/(40-1)*W,py=H-(v-mn)/(mx-mn)*(H-14)-7;i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();x.fillStyle='#9fb3d6';x.font='18px Sarabun,sans-serif';x.fillText(T('อุณหภูมิ °C ย้อนหลัง','Temperature °C history'),10,20);}
+/* ---- sim panel ---- */
+function pSIM(){
+ const rb=REL.map(r=>`<button class="rb" data-rel="${r[0]}" id="rb_${r[0]}"><span class="led"></span><span>${r[1]} ${r[3][L()]}</span></button>`).join('');
+ return `<h2>🎛 ${T('ห้องทดลองจำลอง: ESP32 → AWS → CoreDash','Simulator: ESP32 → AWS → CoreDash')}</h2>
+<p class="lead">${T('ลองเอง 4 อย่าง: ① เลื่อนแถบอุณหภูมิ/แสงแล้วดูค่าไหลไปเว็บและมือถือ ② กดปุ่ม "ปั๊ม/แอร์/ไฟ" บนเว็บหรือมือถือ แล้วดูลูกศรสีทองวิ่งกลับไปสั่งรีเลย์ ③ เปิด "อัตโนมัติ" ให้ Lambda เปิดแอร์เมื่อร้อน ④ ปิด Wi-Fi ของ ESP32 ดูสถานะ Offline','Try four things: ① move the temperature/light sliders and watch values flow to the web and phone ② press pump/AC/lamp on the web or phone and watch the gold arrows run back to switch the relay ③ turn on "automation" so Lambda switches the AC when it is hot ④ cut the ESP32 Wi-Fi to see Offline.')}</p>
+<div class="road">${TABS.slice(1,6).map((t,i)=>`<button data-go="${t[0]}">${i+1}. ${t[1]} ${t[2][L()]}</button>`).join('')}</div>
+<div class="card ctl">
+ <label><span class="sw"><input type="checkbox" id="c_run"><span></span></span> ▶ ${T('เดินเวลา','Run')}</label>
+ <label>${T('ความเร็ว','Speed')} <input type="range" id="c_spd" min="0.5" max="4" step="0.5"><b id="v_spd"></b></label>
+ <label>${T('ส่งทุก','Publish every')} <input type="range" id="c_int" min="2" max="20" step="1"><b id="v_int"></b>s</label>
+ <label><span class="sw"><input type="checkbox" id="c_wifi"><span></span></span> 📶 Wi-Fi ESP32</label>
+ <label><span class="sw"><input type="checkbox" id="c_aac"><span></span></span> ❄️ ${T('อัตโนมัติ: เปิดแอร์เมื่ออุณหภูมิ >','Auto: AC on when temp >')} <b id="v_hi"></b>°C</label>
+ <label><span class="sw"><input type="checkbox" id="c_alp"><span></span></span> 💡 ${T('อัตโนมัติ: เปิดไฟเมื่อแสง <','Auto: lamp on when light <')} <b id="v_lo"></b> lx</label>
+ <label><span class="sw"><input type="checkbox" id="c_drift"><span></span></span> 🌤 ${T('อากาศเปลี่ยนเอง','Weather drifts')}</label>
+ <button class="btn sm ghost" id="bReset">↺ ${T('เริ่มใหม่','Reset')}</button>
+</div>
+<div class="lab">
+ <div class="card dev"><h3>📟 ${T('ESP32 (อุปกรณ์จริง)','ESP32 (the real device)')}</h3>
+  <div class="sl"><b>🌡 ${T('อุณหภูมิห้องภายนอก','Outside temperature')}</b><span id="v_amb"></span><input type="range" id="s_amb" min="18" max="42" step="1"></div>
+  <div class="sl"><b>💧 ${T('ความชื้น','Humidity')}</b><span id="v_hum"></span><input type="range" id="s_hum" min="20" max="95" step="1"></div>
+  <div class="sl"><b>☀ ${T('แสงธรรมชาติ','Daylight')}</b><span id="v_day"></span><input type="range" id="s_day" min="0" max="900" step="10"></div>
+  <div style="font-size:.9rem;color:var(--mut);margin:.4rem 0">${T('วัดได้จริง','Measured')}: 🌡 <b id="m_t"></b> · 💡 <b id="m_l"></b> · ⚡ <b id="m_p"></b></div>
+  <div style="font-weight:700;margin-top:.5rem">🔘 ${T('รีเลย์ (กดเพื่อสลับที่ตัวเครื่อง)','Relays (press to flip locally)')}</div><div class="rl">${rb}</div>
+  <p style="font-size:.85rem;color:var(--mut);margin-top:.5rem">${T('แอร์ลดอุณหภูมิห้อง พัดลมช่วยเล็กน้อย ไฟเพิ่มความสว่าง','The AC cools the room, the fan helps a bit, the lamp adds light.')}</p></div>
+ <div class="stagebox"><div class="fw">${flowSvg()}</div><div class="lg"><span><i class="d" style="border-color:var(--c-tel)"></i>${T('ข้อมูลจากอุปกรณ์เข้า AWS (MQTT)','Device data into AWS (MQTT)')}</span><span><i style="border-color:var(--c-rd)"></i>${T('CoreDash ดึงข้อมูลไปแสดง','CoreDash fetches data to display')}</span><span><i style="border-color:var(--c-cm)"></i>${T('คำสั่งกลับลงอุปกรณ์','Commands back to the device')}</span></div><div class="info" id="nodeInfo">${T('แตะกล่องในภาพเพื่อดูว่าแต่ละส่วนทำอะไร','Tap a box in the diagram to see what each part does')}</div></div>
+</div>
+<div class="views">${viewsHtml()}</div>
+<div class="three"><div class="card"><b>📤 ${T('ข้อความล่าสุดที่ ESP32 ส่ง (telemetry)','Latest ESP32 message (telemetry)')}</b><div class="code"><pre class="json" id="j_tel">{}</pre></div></div>
+<div class="card"><b>📥 ${T('คำสั่งล่าสุด (cmd)','Latest command (cmd)')}</b><div class="code"><pre class="json" id="j_cmd">${T('// ยังไม่มีคำสั่ง','// no command yet')}</pre></div></div>
+<div class="card"><b>📜 ${T('บันทึกเหตุการณ์','Event log')}</b><div class="logb" id="logb"></div></div></div>`;}
+function flowSvg(){
+ const zn=(x,y,w,h,c,t)=>`<rect class="zone" x="${x}" y="${y}" width="${w}" height="${h}" rx="18" stroke="${c}"/><text class="zt" x="${x+12}" y="${y+18}" fill="${c}">${t}</text>`;
+ let s=`<svg id="flow" viewBox="0 0 1000 420" role="img" aria-label="data flow">`+zn(8,125,176,150,'#0b8ea6',T('หน้างาน / ห้อง','On site / room'))+zn(232,36,538,350,'#d97706','AWS Cloud')+zn(812,36,180,350,'#a07800','CoreDash · GitHub Pages');
+ for(const k in EDG){const e=EDG[k];if(e.k!=='tel')s+=`<path class="lanebg" d="${e.d}" style="stroke:var(--c-${e.k})"/>`;}
+ for(const k in EDG){const e=EDG[k];s+=`<path class="${e.k}" d="${e.d}"/>`;}
+ s+=`<text x="200" y="190" text-anchor="middle" font-size="11" fill="var(--mut)">MQTT · TLS</text><text x="404" y="132" text-anchor="middle" font-size="11" fill="var(--mut)">IoT Rule</text><text x="512" y="205" font-size="11" fill="var(--mut)">${T('บันทึก','save')}</text><text x="500" y="404" text-anchor="middle" font-size="11" fill="var(--mut)">POST /cmd → MQTT publish</text><text x="196" y="318" text-anchor="middle" font-size="11" fill="var(--mut)">topic cmd</text><text x="640" y="326" font-size="11" fill="var(--mut)">GET /latest</text>`;
+ s+='<g id="arl"></g>';
+ s+=Object.keys(ND).map(k=>{const n=ND[k];return `<g class="nd" data-n="${k}" transform="translate(${n.x-46},${n.y-33})"><rect width="92" height="66" rx="14"/><text x="46" y="25" text-anchor="middle" font-size="21">${n.ic}</text><text class="nl" x="46" y="44" text-anchor="middle">${esc(n.l[L()])}</text><text class="ns" x="46" y="58" text-anchor="middle">${esc(n.s[L()])}</text></g>`;}).join('');
+ return s+'<g id="pkl"></g></svg>';}
+let ARR=[];
+function buildArrows(){ARR=[];const g=$('arl');if(!g)return;for(const k in EDG){const e=EDG[k];if(e.k==='tel')continue;const n=e.len>260?4:3;for(let i=0;i<n;i++){const el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d','M-7,-6 L7,0 L-7,6 L-3,0 Z');el.style.fill=`var(--c-${e.k})`;g.appendChild(el);ARR.push({el,e,ph:i/n});}}}
+function arrows(tm){ARR.forEach(a=>{const u=(a.ph+tm*.11)%1,p=ptAt(a.e,u),q=ptAt(a.e,Math.min(1,u+.02)),ang=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI;a.el.setAttribute('transform',`translate(${p[0].toFixed(1)},${p[1].toFixed(1)}) rotate(${ang.toFixed(0)})`);});}
+function fmtTel(d){const r=Object.keys(d.relays).map(k=>k+':'+(d.relays[k]?1:0)).join(' ');const keys=Object.keys(d).filter(k=>k!=='relays'&&k!=='deviceId').map(k=>`  "${k}": ${JSON.stringify(d[k])}`);return '{\n  "deviceId": "'+d.deviceId+'",\n'+keys.join(',\n')+',\n  "relays": {'+r+'}\n}';}
+function showJ(){const a=$('j_tel'),b=$('j_cmd');if(a&&lastJ.tel)a.textContent=fmtTel(lastJ.tel);if(b&&lastJ.cmd)b.textContent=JSON.stringify(lastJ.cmd,null,1);}
+function syncUi(){const s=SIM,set=(id,v)=>{const e=$(id);if(e)e.textContent=v};const val=(id,v)=>{const e=$(id);if(e)e.value=v};const chk=(id,v)=>{const e=$(id);if(e)e.checked=!!v};
+ val('s_amb',s.amb);val('s_hum',s.hum);val('s_day',s.day);val('c_spd',s.spd);val('c_int',s.int);chk('c_run',s.run);chk('c_wifi',s.online);chk('c_aac',s.autoAc);chk('c_alp',s.autoLamp);chk('c_drift',s.drift);
+ set('v_amb',s.amb+'°C');set('v_hum',s.hum+'%');set('v_day',s.day+' lx');set('v_spd','×'+s.spd);set('v_int',s.int);set('v_hi',s.acHi);set('v_lo',s.luxLo);
+ set('m_t',s.temp.toFixed(1)+'°C');set('m_l',Math.round(luxNow())+' lx');set('m_p',powNow()+' W');
+ REL.forEach(r=>{const b=$('rb_'+r[0]);if(b)b.classList.toggle('on',!!s.rel[r[0]]);});}
+function buildSim(){PK=[];buildArrows();syncUi();updateView('web');updateView('app');renderLog();showJ();const d=snap();if(VW.web.temp==null){applyView('web',d);applyView('app',d);}}
+let lastT=performance.now(),uiAcc=0,rtime=0;
+function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;rtime+=dt;
+ if(SIM.run){const ds=dt*SIM.spd;SIM.t+=ds;
+  const tgt=SIM.amb-(SIM.rel.ac?6:0)-(SIM.rel.fan?.8:0)+(SIM.rel.plug1?.2:0);SIM.temp+=(tgt-SIM.temp)*(1-Math.exp(-ds*.12));
+  if(SIM.drift){SIM.amb=Math.round(31+4*Math.sin(SIM.t/35));SIM.day=Math.max(0,Math.round(300+280*Math.sin(SIM.t/50)));}
+  if(SIM.online){SIM.acc+=ds;if(SIM.acc>=SIM.int){SIM.acc=0;publishTel();}}
+  if(SIM.lwtAt!=null&&SIM.t>=SIM.lwtAt){SIM.lwtAt=null;['web','app'].forEach(w=>{VW[w].online=false;updateView(w);});pulse('iot','#ff4d4d');log('o',T('IoT Core: LWT — ประกาศว่า ESP32 offline','IoT Core: LWT — announced that the ESP32 is offline'));}
+  stepPk(dt);}
+ if(tab==='sim'){arrows(rtime);for(const id in PUL){const p=PUL[id];p.v-=dt*1.6;const r=document.querySelector(`.nd[data-n="${id}"] rect`);if(r){if(p.v<=0){r.style.stroke='';r.style.strokeWidth='';}else{r.style.stroke=p.c||'var(--ac)';r.style.strokeWidth=(2+5*p.v).toFixed(1);}}if(p.v<=0)delete PUL[id];}
+  uiAcc+=dt;if(uiAcc>.3){uiAcc=0;syncUi();updateView('web');updateView('app');}}
+ requestAnimationFrame(frame);}
+/* ============ render + events ============ */
+function renderAll(){applyTheme();renderChrome();$('p_sim').innerHTML=pSIM();$('p_hw').innerHTML=pHW();$('p_aws').innerHTML=pAWS();$('p_esp').innerHTML=pESP();$('p_web').innerHTML=pWEB();$('p_app').innerHTML=pAPP();$('p_ref').innerHTML=pREF();$('p_quiz').innerHTML=pQUIZ();buildSim();calcOut();go(tab);}
+function renderGuides(){['aws','esp','web','app','ref','quiz'].forEach(k=>{const f={aws:pAWS,esp:pESP,web:pWEB,app:pAPP,ref:pREF,quiz:pQUIZ}[k];$('p_'+k).innerHTML=f();});calcOut();}
+document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let x;
+ if(x=c('[data-t]'))return go(x.dataset.t);
+ if(x=c('#langSeg [data-l]')){lang=x.dataset.l;LS.s('cdw.lang',lang);return renderAll();}
+ if(c('#themeBtn')){theme=theme==='dark'?'soft':'dark';LS.s('cdw.labtheme',theme);return applyTheme();}
+ if(x=c('#pal [data-p]')){palK=x.dataset.p;LS.s('cdw.esp.pal',palK);return applyTheme();}
+ if(x=c('#fsSeg [data-f]')){fsz=Math.max(14,Math.min(22,fsz+ +x.dataset.f*1.5));LS.s('cdw.esp.fs',fsz);return applyTheme();}
+ if(x=c('[data-go]'))return go(x.dataset.go);
+ if(x=c('[data-copy]')){const id=x.dataset.copy,txt=CODE[id]||'';const done=()=>{x.classList.add('ok');x.textContent=T('คัดลอกแล้ว ✓','Copied ✓');setTimeout(()=>{x.classList.remove('ok');x.textContent=T('คัดลอก','Copy');},1500);};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,()=>{});else{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(er){}a.remove();done();}return;}
+ if(x=c('.nd[data-n]')){const k=x.dataset.n;$('nodeInfo').textContent=INFO[k][L()];pulse(k);return;}
+ if(x=c('[data-rel]')){const k=x.dataset.rel;SIM.rel[k]=SIM.rel[k]?0:1;log('g',`ESP32: ${T('กดปุ่มที่ตัวเครื่อง','physical button')} ${rname(k)} → ${SIM.rel[k]?'ON':'OFF'}`);pulse('esp');syncUi();publishTel();return;}
+ if(x=c('[data-tgl]')){const [w,k]=x.dataset.tgl.split(':'),who=w==='w'?'web':'app';sendCmd(who,k,!VW[who].rel[k]);return;}
+ if(x=c('[data-q]')){const i=+x.dataset.q;if(QS[i]==null){QS[i]=+x.dataset.o;$('p_quiz').innerHTML=pQUIZ();}return;}
+ if(c('#qReset')){QS={};$('p_quiz').innerHTML=pQUIZ();return;}
+ if(c('#bReset')){SIM=SIM0();VW={web:mkV(),app:mkV()};PK=[];LOG=[];AUTO={};lastJ={tel:null,cmd:null};$('p_sim').innerHTML=pSIM();buildSim();return;}
+});
+document.addEventListener('change',e=>{const t=e.target,id=t.id;
+ if(t.dataset&&t.dataset.done){DONE[t.dataset.done]=t.checked;LS.s('cdw.esp.done',JSON.stringify(DONE));const y=window.scrollY;renderGuides();window.scrollTo(0,y);return;}
+ if(id==='c_run')SIM.run=t.checked;
+ else if(id==='c_wifi'){SIM.online=t.checked;if(!t.checked){SIM.lwtAt=SIM.t+2;log('r',T('ESP32: Wi-Fi หลุด','ESP32: Wi-Fi lost'));}else{SIM.lwtAt=null;log('g',T('ESP32: Wi-Fi กลับมา เชื่อมต่อ MQTT ใหม่','ESP32: Wi-Fi back, MQTT reconnected'));SIM.acc=0;publishTel();}}
+ else if(id==='c_aac')SIM.autoAc=t.checked;else if(id==='c_alp')SIM.autoLamp=t.checked;else if(id==='c_drift')SIM.drift=t.checked;
+ syncUi();});
+document.addEventListener('input',e=>{const t=e.target,id=t.id,v=+t.value;
+ if(id==='s_amb')SIM.amb=v;else if(id==='s_hum')SIM.hum=v;else if(id==='s_day')SIM.day=v;else if(id==='c_spd')SIM.spd=v;else if(id==='c_int')SIM.int=v;
+ else if(id==='cx_n'){CALC.n=Math.max(1,v||1);calcOut();return;}else if(id==='cx_i'){CALC.i=Math.max(1,v||1);calcOut();return;}else if(id==='cx_p'){CALC.p=v||0;calcOut();return;}else if(id==='cx_w'){CALC.w=v||0;calcOut();return;}
+ else return;syncUi();});
+renderAll();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
