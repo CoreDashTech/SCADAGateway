@@ -525,7 +525,7 @@ function SC2(id,cat,ic,th,en,pth,pen,fl,items,ben,decor){
  const W=10;let x=1,y=1.1,rowH=0;const out=[];
  list.forEach(it=>{if(x+it.w+1>W-.2&&x>1){x=1;y+=rowH+1.05;rowH=0;}const o=Object.assign({k:it.k,x:+x.toFixed(2),y:+y.toFixed(2),w:it.w,d:it.d,h:it.h,n:it.n},it.ex);if(it.s.length)o.s=it.s;if(it.out)o.out=it.out;out.push(o);x+=it.w+1.15;rowH=Math.max(rowH,it.d);});
  const D=Math.max(8,Math.ceil(y+rowH+1.6));const dec=(decor||[]).map(d=>Object.assign({},d));
- SCENES.push(Object.assign({id,cat,ic,n:[th,en],pitch:[pth,pen],s:[pth,pen],W,D,u:35,ox:330,oy:175,items:out,decor:dec,ben},FLR[fl]));}
+ SCENES.push(Object.assign({id,cat,ic,n:[th,en],pitch:[pth,pen],s:[pth,pen],W,D,u:35,ox:330,oy:175,items:out,decor:dec,ben,tall:Math.max(3.3,...out.map(o=>(o.z||0)+o.h))+.4},FLR[fl]));}
 const CR=(x,y)=>({k:'crate',x,y,w:.9,d:.9,h:.8});
 /* ---- 15 metal / die / automotive ---- */
 SC2('m1','m','🚗','โรงงานปั๊มชิ้นส่วนยานยนต์','Automotive stamping plant','แม่พิมพ์เสียหายหรือเครื่องปั๊มพังกลางกะ ทั้งไลน์หยุด และชิ้นงานเสียมาทีละหลายร้อย','A die crash or press failure mid-shift stops the whole line and scraps hundreds of parts','ind',[['press','เครื่องปั๊ม 400 ตัน','400-ton press','vib:3.4:.8:5.8:.2,cur:85:10:110:3','เครื่องปั๊ม|Press'],['press','เครื่องปั๊ม 250 ตัน','250-ton press','vib:2.6:.7:4.8:.2'],['conveyor','สายพานชิ้นงาน','Part conveyor','cnt:42:5:12:0:lo','สายพาน|Conveyor',{item:'box'}],['robot','หุ่นยนต์ป้อนชิ้นงาน','Feeding robot','run:20:3:0:0:none'],['tank','คอมเพรสเซอร์ลม','Air compressor','pres:7:.4:8.5:0',null,{c:'#d65b2a',h:1.9}]],[['down','scrap','maint'],['oee','life','trace']],[CR(8.4,7)]);
@@ -580,7 +580,7 @@ SC2('x10','x','🌞','โซลาร์ฟาร์ม','Solar farm','แผง
 const DEFPITCH={f:['เครื่องจักรหยุดกะทันหัน ไม่มีใครรู้จนสายพานนิ่ง','Machines stop suddenly and nobody knows until the line is idle'],h:['ค่าไฟ ค่าน้ำพุ่ง และไม่รู้ว่าอุปกรณ์ไหนมีปัญหาตอนไม่อยู่บ้าน','Rising bills and no idea which device has a problem while you are away'],o:['ต้องเดินตรวจเอง ปัญหาเกิดแล้วค่อยรู้ ของเสียหายก่อนแก้ไข','Manual rounds: you learn about problems after the damage is done']};
 const DEFBEN={f:[['down','scrap','energy'],['oee','output','visib']],h:[['energy','water','labor'],['comfort','resp','safety']],o:[['spoil','labor','energy'],['resp','visib','trace']]};
 SCENES.forEach(s=>{if(!s.pitch){s.pitch=DEFPITCH[s.cat]||DEFPITCH.o;s.ben=DEFBEN[s.cat]||DEFBEN.o;}});
-const CATS2=[['f',['🏭 โรงงานทั่วไป','🏭 General factories']],['m',['🚗 โลหะ-แม่พิมพ์-ยานยนต์','🚗 Metal · Die · Automotive']],['e',['📟 อิเล็กทรอนิกส์','📟 Electronics']],['d',['🍱 อุตสาหกรรมอาหาร','🍱 Food industry']],['x',['🏢 อื่นๆ ที่ควรมี','🏢 Other sectors']],['h',['🏠 บ้าน','🏠 Homes']],['o',['📍 สถานที่อื่น','📍 More places']]];
+const CATS2=[['f',['🏭 โรงงานทั่วไป','🏭 General factories']],['m',['🚗 โลหะ-แม่พิมพ์-ยานยนต์','🚗 Metal · Die · Automotive']],['e',['📟 อิเล็กทรอนิกส์','📟 Electronics']],['d',['🍱 อุตสาหกรรมอาหาร','🍱 Food industry']],['z',['🌾 อาหารสัตว์ & Silo','🌾 Feed mill & Silo']],['x',['🏢 อื่นๆ ที่ควรมี','🏢 Other sectors']],['h',['🏠 บ้าน','🏠 Homes']],['o',['📍 สถานที่อื่น','📍 More places']]];
 
 /* ============ installation guide (owner-friendly) ============ */
 const WH={
@@ -605,6 +605,256 @@ const WH={
  pm:['ติดในห้องสะอาดใกล้จุดทำงาน สูงระดับโต๊ะ ห่างปากลมจ่าย','In the cleanroom near the work area at bench height, away from the supply diffuser'],
  vcur:['วัดฝั่ง DC ของตู้ไฟตรงด้วยชันท์/ฮอลล์เซนเซอร์ผ่านโมดูลแยกกราวด์ — ช่างไฟเท่านั้น','Measure the DC side of the rectifier with a shunt / Hall sensor via an isolated module — electrician only'],
  soil:['ปักโพรบในดินที่รากพืช ลึก 10–15 ซม.','Push the probe into the root zone, 10–15 cm deep']};
+/* ================= FEED MILL & SILO pack ================= */
+Object.assign(SIG,{dust:[['ฝุ่นในอากาศ','Airborne dust'],'mg/m³',1],moist:[['ความชื้นอาหาร','Feed moisture'],'%',1],ton:[['น้ำหนักรวม','Total weight'],'ton',1],co:[['ก๊าซ CO (ไฟคุใต้ผิว)','CO (smouldering)'],'ppm',0],dp:[['ความดันต่างผ้ากรอง','Filter ΔP'],'kPa',1]});
+Object.assign(TERM,{
+ dust:{part:['เซนเซอร์ฝุ่นแบบออปติคัลสำหรับท่อดูดฝุ่น / ตัวส่งสัญญาณ 4-20 mA','Optical dust sensor for ducts, 4-20 mA transmitter'],term:'J3-3',how:['เลือกรุ่นที่รับรองพื้นที่ฝุ่นไวไฟ (ATEX/IECEx) ถ้าติดในโซนเสี่ยง','pick an ATEX/IECEx-rated model if it sits in a hazardous zone']},
+ moist:{part:['เซนเซอร์ความชื้นอาหาร (ไมโครเวฟ/คาปาซิทีฟ) แบบ 4-20 mA','Feed-moisture sensor (microwave / capacitive), 4-20 mA'],term:'J3-3',how:['ติดที่ทางออกคูลเลอร์หรือท่อไหล ต้องสอบเทียบกับผลแล็บ','mount at the cooler outlet or a flow chute; calibrate against lab results']},
+ ton:{part:['อินดิเคเตอร์ตาชั่ง (RS-485) หรือโหลดเซลล์ + ตัวขยาย HX711/4-20 mA','Weighbridge indicator (RS-485) or load cells + HX711/4-20 mA'],term:'UART / J3-3',how:['อ่านจากอินดิเคเตอร์ตาชั่งที่มีอยู่แล้ว ไม่ต้องแตะโหลดเซลล์','read the existing scale indicator, no need to touch the load cells']},
+ co:{part:['เซนเซอร์ก๊าซ CO แบบอิเล็กโทรเคมี (4-20 mA)','Electrochemical CO sensor (4-20 mA)'],term:'J3-3',how:['ติดที่ช่องว่างเหนือเมล็ดในไซโล ใช้รุ่นที่รับรองพื้นที่เสี่ยง','mount in the silo headspace; use a hazardous-area rated model']},
+ dp:{part:['ทรานสมิตเตอร์ความดันต่าง 0–5 kPa (4-20 mA)','Differential pressure transmitter 0–5 kPa (4-20 mA)'],term:'J3-3',how:['ต่อสองท่อ: ก่อนและหลังผ้ากรอง ดูเมื่อผ้าตัน ΔP จะสูงขึ้น','two tubes: before and after the filter bags; ΔP rises as bags clog']}});
+Object.assign(WH,{
+ dust:['ติดที่ท่อดูดฝุ่นหลังตัวกรอง และจุดที่ฝุ่นฟุ้ง เช่น ปากรับวัตถุดิบ ห้องบด ห้ามติดในจุดที่ฝุ่นสะสมหนา','On the duct after the filter and at dusty points such as the intake and mill room; never where thick dust settles'],
+ moist:['ติดที่ทางออกคูลเลอร์ หรือกลางท่อไหลของอาหารเม็ด ให้เม็ดสัมผัสหัววัดต่อเนื่อง','At the cooler outlet or mid-chute so the pellets keep touching the probe'],
+ ton:['ใช้สัญญาณจากอินดิเคเตอร์ตาชั่งรถ (RS-485) ที่โรงงานมีอยู่ ผ่านบอร์ด NODE-1','Use the existing truck-scale indicator (RS-485) through a NODE-1 board'],
+ co:['ติดที่ฝาไซโล ช่องว่างเหนือผิวเมล็ด ห่างปากรับ 1 เมตรขึ้นไป อ่านแนวโน้มมากกว่าค่าเดียว','At the silo lid in the headspace, 1 m+ from the inlet; watch the trend, not one value'],
+ dp:['ต่อท่อลมเล็กสองเส้นก่อน-หลังชุดผ้ากรอง ใช้ข้อต่อแบบถอดล้างได้','Two small tubes before and after the bag filters, with removable fittings so they can be cleaned']});
+Object.assign(FLR,{fed:{floor:['#efeee8','#e3e1d6'],walls:'#dde4ee'}});
+Object.assign(SZ,{silo:[2,2,5.2],elev:[.9,.9,5.6],pellet:[2.2,1.6,2.2],cooler:[1.8,1.8,2.8],bagger:[1.8,1.6,2.6],truck:[4.2,1.8,1.8],screw:[4,.7,.6],hopper:[1.6,1.6,2.4],pallet:[1.4,1.2,1.4],extruder:[3.8,1.4,1.8],baghouse:[1.6,1.6,3.2],bin:[1.2,1.2,2.8]});
+const fx={sm:(a,b)=>a};
+function blades(p,r,a,c){cx.strokeStyle=c||'#59626f';cx.lineWidth=2.2;for(let k=0;k<4;k++){const b=a+k*Math.PI/2;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]+Math.cos(b)*r,p[1]+Math.sin(b)*r*.55);cx.stroke();}}
+function alarmDot(x,y,z,t){dot(x,y,z,6+Math.sin(t*8)*1.5,'#ff4d4d',true);}
+M.silo=(m,t)=>{const cxx=m.x+m.w/2,cyy=m.y+m.d/2,z=m.z||0,r=Math.min(m.w,m.d)/2,H=m.h,leg=.85,cone=.6,bz=z+leg,bodyH=Math.max(.8,H-leg-cone-.5),rx=r*U*1.23,ry=r*U*.707;
+ [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(s=>bx(cxx+s[0]*r*.7-.07,cyy+s[1]*r*.7-.07,z,.14,.14,leg+.05,'#6f7b8b'));
+ const Bc=P(cxx,cyy,bz+cone),Ap=P(cxx,cyy,bz),g1=cx.createLinearGradient(Bc[0]-rx,0,Bc[0]+rx,0);g1.addColorStop(0,'#9aa5b4');g1.addColorStop(.45,'#c4ccd8');g1.addColorStop(1,'#6d7787');
+ cx.beginPath();cx.moveTo(Bc[0]-rx,Bc[1]);cx.lineTo(Ap[0]-rx*.12,Ap[1]);cx.lineTo(Ap[0]+rx*.12,Ap[1]);cx.lineTo(Bc[0]+rx,Bc[1]);cx.ellipse(Bc[0],Bc[1],rx,ry,0,0,Math.PI);cx.closePath();cx.fillStyle=g1;cx.fill();cx.strokeStyle=EDGE;cx.lineWidth=.8;cx.stroke();
+ cyl(cxx,cyy,bz+cone,r,bodyH,m.c||'#e4e9f0','#cfd6e0');
+ for(let i=1;i<5;i++){const p=P(cxx,cyy,bz+cone+bodyH*i/5);cx.strokeStyle='rgba(0,0,0,.09)';cx.lineWidth=1;cx.beginPath();cx.ellipse(p[0],p[1],rx,ry,0,0,Math.PI);cx.stroke();}
+ const Tp=P(cxx,cyy,bz+cone+bodyH),Tt=P(cxx,cyy,bz+cone+bodyH+.5);
+ cx.beginPath();cx.moveTo(Tp[0]-rx,Tp[1]);cx.lineTo(Tt[0],Tt[1]);cx.lineTo(Tp[0]+rx,Tp[1]);cx.ellipse(Tp[0],Tp[1],rx,ry,0,0,Math.PI);cx.closePath();cx.fillStyle=m.rc||'#7f93ad';cx.fill();cx.stroke();
+ bx(cxx-.14,cyy-.14,bz+cone+bodyH+.42,.28,.28,.16,'#6f7b8b');
+ const f=Math.max(.04,Math.min(1,(m.fill!=null?m.fill:m.lv)+.015*Math.sin(t*.4+m.x))),g0=P(cxx+r*.74,cyy+r*.66,bz+cone+.15),gt=P(cxx+r*.74,cyy+r*.66,bz+cone+bodyH-.15);
+ cx.lineCap='round';cx.strokeStyle='#26303d';cx.lineWidth=7;cx.beginPath();cx.moveTo(g0[0],g0[1]);cx.lineTo(gt[0],gt[1]);cx.stroke();
+ cx.strokeStyle=m.al?'#ff4d4d':'#f4c542';cx.lineWidth=4;cx.beginPath();cx.moveTo(g0[0],g0[1]);cx.lineTo(g0[0]+(gt[0]-g0[0])*f,g0[1]+(gt[1]-g0[1])*f);cx.stroke();
+ if(m.r>.3)for(let i=0;i<4;i++){const u=(t*1.3+i*.25)%1;dot(cxx,cyy,bz-.05-u*(leg-.15),2.2,'#e6c35a');}
+ if(m.al)alarmDot(cxx,cyy,bz+cone+bodyH+.9,t);};
+M.bin=M.silo;
+M.elev=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,H=m.h;bx(x,y,z,m.w,m.d,.5,'#59626f');bx(x+.05,y+.05,z+.5,m.w-.1,m.d-.1,H-.9,m.c||'#8f9bad');
+ lf(x,y+m.d,z,.15,m.w-.15,.7,H-.7,'#222c3a');const n=8,span=H-1.6;
+ for(let i=0;i<n;i++){const zz=((t*1.4*m.r+i/n*span)%span)+.75;lf(x,y+m.d,z,.25,m.w-.25,zz,zz+.17,'#e0a82e');}
+ bx(x-.15,y-.15,z+H-.4,m.w+.3,m.d+.3,.4,'#6c7788');bx(x+m.w+.15,y+.1,z+H-.35,.6,.4,.2,'#7a8594');
+ if(m.al)alarmDot(x+m.w/2,y+m.d/2,z+H+.4,t);};
+M.pellet=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,w=m.w,d=m.d,h=m.h;bx(x,y,z,w,d,.35,'#3b4452');bx(x+.1,y+.1,z+.35,w-.2,d-.2,h*.42,m.c||'#c4472f');bx(x+w*.1,y+d*.15,z+.35+h*.42,w*.55,d*.7,h*.22,'#9aa6b8');cyl(x+w*.86,y+d*.5,z+.35,.32,h*.6,'#2f6fd1');
+ const p=P(x+w*.4,y+d-.1,z+.35+h*.2);cx.beginPath();cx.arc(p[0],p[1],U*.46,0,7);cx.fillStyle='#d7dde6';cx.fill();cx.strokeStyle='#59626f';cx.lineWidth=2;cx.stroke();blades(p,U*.44,t*6*m.r);
+ if(m.r>.3){for(let i=0;i<3;i++){const u=(t*.6+i/3)%1;cx.globalAlpha=.55*(1-u);dot(x+w*.3,y+d*.5,z+h*.78+u*1.1,3+u*6,'#ffffff');cx.globalAlpha=1;}
+  for(let i=0;i<5;i++){const u=(t*1.8+i*.2)%1;dot(x+w*.4+Math.sin(i*2)*.12,y+d+.1,z+.35+h*.18*(1-u),1.8,'#8a5a2b');}}
+ if(m.al)alarmDot(x+w/2,y+d/2,z+h+.4,t);};
+M.cooler=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,w=m.w,d=m.d,h=m.h;bx(x,y,z,w,d,.3,'#3b4452');bx(x+.1,y+.1,z+.3,w-.2,d-.2,h*.78,m.c||'#aeb9c9');
+ lf(x,y+d-.1,z,.25,w-.25,.7,h*.7,'rgba(40,60,90,.6)');lf(x,y+d-.1,z,.25,w-.25,.7,.7+(h*.7-.7)*Math.max(.15,m.lv),'#9a6a3a');
+ bx(x+w*.3,y+d*.3,z+.3+h*.78,w*.4,d*.4,.4,'#7a8594');const p=P(x+w/2,y+d/2,z+h*.78+.75);cx.beginPath();cx.ellipse(p[0],p[1],U*.55,U*.32,0,0,7);cx.fillStyle='#39414d';cx.fill();blades(p,U*.5,t*9*m.r,'#aab4c3');
+ if(m.r>.3)for(let i=0;i<3;i++){const u=(t*.8+i/3)%1;cx.globalAlpha=.4*(1-u);dot(x+w/2,y+d/2,z+h*.78+.9+u*.9,4+u*5,'#cfe8ff');cx.globalAlpha=1;}
+ if(m.al)alarmDot(x+w/2,y+d/2,z+h+.9,t);};
+M.bagger=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,w=m.w,d=m.d,h=m.h;[[.05,.05],[w-.2,.05],[.05,d-.2],[w-.2,d-.2]].forEach(q=>bx(x+q[0],y+q[1],z,.15,.15,h*.62,'#8794a8'));
+ bx(x+.2,y+.2,z+h*.62,w-.4,d-.4,h*.3,'#9aa6b8');bx(x+w/2-.12,y+d/2-.12,z+h*.46,.24,.24,h*.17,'#59626f');bx(x+.2,y+.2,z+.5,w-.4,d-.4,.1,'#59626f');
+ const c=(t*.5*m.r)%1,bh=.15+.5*c;bx(x+w/2-.3,y+d/2-.22,z+.6,.6,.44,bh,'#e8b04a');lf(x,y+d/2+.22,z,w/2-.2,w/2+.2,.64,.6+bh*.8,'rgba(200,60,40,.55)');
+ if(m.al)alarmDot(x+w/2,y+d/2,z+h+.3,t);};
+M.truck=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,w=m.w,d=m.d,bob=m.r>.3?Math.sin(t*9)*.012:0;bx(x,y,z,w,d,.16,'#6b7686');
+ for(let i=1;i<6;i++)lf(x,y+d,z,w*i/6-.03,w*i/6+.03,.16,.17,'#f2c230');
+ const zb=z+.16+bob;bx(x+.3,y+.25,zb+.18,.95,d-.5,.95,'#d94f3a');lf(x+.3,y+d-.25,zb,.1,.85,.7,1.05,'#bfe3f5');
+ bx(x+1.45,y+.2,zb+.32,w-1.8,d-.4,1.05,'#2f6fb8');[x+2.2,x+w-.9].forEach(hx=>bx(hx,y+d/2-.22,zb+1.37,.45,.44,.12,'#8794a8'));
+ [x+.75,x+2.1,x+w-1.1].forEach(wx=>{dot(wx,y+d-.2,zb+.2,U*.15,'#1f2630');});
+ if(m.al)alarmDot(x+w/2,y+d/2,z+2.4,t);};
+M.screw=(m,t)=>{const x=m.x,y=m.y,z=m.z||0;[x+.2,x+m.w-.3].forEach(lx=>bx(lx,y+.1,z,.12,m.d-.2,.3,'#59626f'));bx(x,y,z+.3,m.w,m.d,.34,m.c||'#8d98a8');
+ const g=.36,off=(t*1.2*m.r)%g;for(let u=-g+off;u<m.w;u+=g){if(u<0)continue;poly([P(x+u,y+m.d,z+.64),P(x+u+.1,y+m.d,z+.64),P(x+u+.22,y+m.d,z+.3),P(x+u+.12,y+m.d,z+.3)],'rgba(255,255,255,.35)');}
+ if(m.al)alarmDot(x+m.w/2,y+m.d/2,z+1,t);};
+M.hopper=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,w=m.w,d=m.d,h=m.h,c=m.c||'#c9d2de';[[.05,.05],[w-.25,.05],[.05,d-.25],[w-.25,d-.25]].forEach(q=>{bx(x+q[0],y+q[1],z,.2,.2,.8,'#6f7b8b');bx(x+q[0],y+q[1],z+.8,.2,.2,.1,'#2a7de1');});
+ poly([P(x+.1,y+d-.1,z+.9),P(x+w-.1,y+d-.1,z+.9),P(x+w/2+.15,y+d/2+.15,z+.4),P(x+w/2-.15,y+d/2+.15,z+.4)],shade(c,.82),EDGE,.8);
+ poly([P(x+w-.1,y+.1,z+.9),P(x+w-.1,y+d-.1,z+.9),P(x+w/2+.15,y+d/2+.15,z+.4),P(x+w/2+.15,y+d/2-.15,z+.4)],shade(c,.6),EDGE,.8);
+ bx(x+.1,y+.1,z+.9,w-.2,d-.2,h-1,c);const f=Math.max(.05,m.lv);lf(x,y+d-.1,z,.2,w-.2,1.0,1.0+(h-1.2)*f,'rgba(230,195,90,.8)');
+ if(m.r>.3)for(let i=0;i<3;i++){const u=(t*1.5+i/3)%1;dot(x+w/2,y+d/2,z+.4-u*.35,2,'#e6c35a');}
+ if(m.al)alarmDot(x+w/2,y+d/2,z+h+.4,t);};
+M.pallet=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,w=m.w,d=m.d,n=Math.max(2,Math.round(m.h/.3)),c=m.c||'#e8b04a';bx(x,y,z,w,d,.12,'#b08850');
+ for(let l=0;l<n;l++)for(let k=0;k<2;k++){bx(x+.05+(l%2?.0:.03),y+.05+k*(d/2-.02),z+.12+l*.26,w-.1,d/2-.08,.24,k?shade(c,.93):c);}
+ if(m.al)alarmDot(x+w/2,y+d/2,z+n*.26+.4,t);};
+M.extruder=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,w=m.w,d=m.d;bx(x,y,z,w,d,.35,'#3b4452');const n=5;for(let i=0;i<n;i++)bx(x+.9+i*(w-1.9)/n,y+.2,z+.35,(w-1.9)/n-.02,d-.4,.75,i%2?'#aab4c3':'#c3ccd8');
+ cyl(x+.45,y+d/2,z+.35,.38,1.1,'#2f6fd1');bx(x+w-1.0,y+.25,z+.35,.95,d-.5,.9,'#7a8594');
+ const p=P(x+w-.05,y+d/2,z+.8);if(m.r>.3){for(let i=0;i<5;i++){const u=(t*1.6+i*.2)%1;dot(x+w+.05+u*.3,y+d/2+Math.sin(i)*.1,z+.8-u*.55,1.8,'#a0653a');}
+  for(let i=0;i<3;i++){const u=(t*.7+i/3)%1;cx.globalAlpha=.5*(1-u);dot(x+w*.6,y+d/2,z+1.3+u,3+u*5,'#fff');cx.globalAlpha=1;}}
+ if(m.al)alarmDot(x+w/2,y+d/2,z+2,t);};
+M.baghouse=(m,t)=>{const x=m.x,y=m.y,z=m.z||0,w=m.w,d=m.d,h=m.h;[[.05,.05],[w-.2,.05],[.05,d-.2],[w-.2,d-.2]].forEach(q=>bx(x+q[0],y+q[1],z,.15,.15,.8,'#6f7b8b'));
+ poly([P(x+.05,y+d-.05,z+.8),P(x+w-.05,y+d-.05,z+.8),P(x+w/2+.12,y+d/2+.12,z+.3),P(x+w/2-.12,y+d/2+.12,z+.3)],'#8a95a6',EDGE,.8);
+ bx(x+.05,y+.05,z+.8,w-.1,d-.1,h-1.5,m.c||'#9aa6b8');for(let i=0;i<4;i++)lf(x,y+d-.05,z,.15+i*(w-.3)/4,.15+i*(w-.3)/4+.03,1,h-.8,'rgba(0,0,0,.12)');
+ bx(x+w*.15,y+d*.15,z+h-.7,w*.7,d*.7,.7,'#7a8594');lf(x,y+d-.05,z,w*.25,w*.75,h-.6,h-.25,m.al?'#ff7a59':'#d97a5a');
+ cyl(x+w*.5,y+d*.5,z+h,.25,.7,'#6c7788');const p=P(x+w*.5,y+d*.5,z+h+.78);blades(p,U*.32,t*10*m.r,'#cfd6e0');
+ if(m.r>.3)for(let i=0;i<3;i++){const u=(t*.7+i/3)%1;cx.globalAlpha=.35*(1-u);dot(x+w*.5,y+d*.5,z+h+.9+u*1.1,3+u*5,'#d9d9d9');cx.globalAlpha=1;}
+ if(m.al)alarmDot(x+w/2,y+d/2,z+h+1.8,t);};
+
+function SCM(id,cat,ic,th,en,pth,pen,fl,W,D,items,ben,decor){
+ const out=items.map(it=>{const sz=SZ[it[0]]||[1.4,1.4,1.5],ex=it[7]||{};const o=Object.assign({k:it[0],x:it[1],y:it[2],w:ex.w||sz[0],d:ex.d||sz[1],h:ex.h||sz[2],n:[it[3],it[4]]},ex);const s=psig(it[5]||'');if(s.length)o.s=s;if(it[6])o.out=it[6].split('|');return o;});
+ SCENES.push(Object.assign({id,cat,ic,n:[th,en],pitch:[pth,pen],s:[pth,pen],W,D,u:35,ox:330,oy:175,items:out,decor:(decor||[]).map(d=>Object.assign({},d)),ben,tall:Math.max(3.3,...out.map(o=>(o.z||0)+o.h))+.4},FLR[fl]));}
+const CZ='z';
+/* z1 — whole feed mill, flow from intake to pallets */
+SCM('z1',CZ,'🌾','โรงงานอาหารสัตว์ครบวงจร','Complete feed mill','ตั้งแต่รถเทวัตถุดิบถึงถุงอาหารบนพาเลท มีเครื่องจักรกว่า 15 จุด ถ้าจุดไหนติด ไลน์ทั้งสายหยุด และไม่มีใครรู้จนอาหารค้างหรือเสียคุณภาพ','From the truck tipping raw material to bags on pallets there are 15+ machines; one blockage stops the whole line and nobody knows until feed piles up or quality drops','fed',20,11.5,[
+ ['truck',13.6,.7,'ตาชั่งรถ','Truck scale','ton:24:6:0:0:none',null,{item:1}],
+ ['elev',11.2,.9,'ลิฟต์ถัง','Elevator','cur:22:3:32:1,vib:2.2:.4:4:.2',null,{}],
+ ['silo',1,.7,'ไซโลข้าวโพด','Corn silo','temp:31:1.5:40:28,lvl:78:6:15:40:lo,co:4:1:20:1',null,{fill:.78,h:5.4}],
+ ['silo',3.4,.7,'ไซโลกากถั่ว','Meal silo','temp:30:1.5:40:28,lvl:62:6:15:40:lo',null,{fill:.62,h:5.4}],
+ ['silo',5.8,.7,'ไซโลรำ','Bran silo','temp:32:1.5:42:28,lvl:47:6:15:40:lo',null,{fill:.47,h:5.4}],
+ ['silo',8.2,.7,'ไซโลปลาป่น','Fish silo','temp:29:1.5:38:28,lvl:35:6:15:40:lo',null,{fill:.35,h:5.4}],
+ ['screw',1,3.4,'สกรูใต้ไซโล','Silo screw','cnt:42:4:15:0:lo','สกรู|Screw',{w:9.5,item:'grain'}],
+ ['grinder',1,4.9,'บดค้อน','Hammer mill','cur:92:10:125:5,vib:2.4:.5:4.5:.2,temp:56:4:75:28','เครื่องบด|Mill',{w:1.9,d:1.5,h:1.6}],
+ ['mixer',4,4.7,'เครื่องผสม','Mixer','cur:36:6:52:2,wt:1850:200:2200:0','เครื่องผสม|Mixer',{}],
+ ['hopper',6.5,4.6,'ถังชั่งสูตร','Batch hopper','wt:1500:300:1950:0,lvl:55:25:10:30:lo',null,{w:1.5,d:1.5,h:2.3}],
+ ['pellet',8.8,4.6,'อัดเม็ด','Pellet mill','cur:138:14:178:5,temp:84:3:95:28,pres:3.2:.3:4.4:0','เครื่องอัดเม็ด|Pellet mill',{}],
+ ['cooler',11.5,4.5,'คูลเลอร์','Cooler','temp:36:3:45:28,moist:12.4:.5:14.2:12',null,{}],
+ ['bagger',14,4.7,'บรรจุถุง','Bagger','cnt:14:2:6:0:lo,wt:25:.2:25.6:0','เครื่องบรรจุ|Bagger',{}],
+ ['pallet',16.7,5,'พาเลท A','Pallet A','cnt:10:2:3:0:lo',null,{c:'#e8b04a',h:1.5}],
+ ['pallet',18.2,5,'พาเลท B','Pallet B','cnt:10:2:3:0:lo',null,{c:'#7bc47f',h:1.5}],
+ ['boiler',8.8,7.6,'หม้อไอน้ำ','Boiler','temp:158:3:175:30,pres:6.2:.4:8:0','หม้อไอน้ำ|Boiler',{}],
+ ['baghouse',2.2,7.7,'ดูดฝุ่นห้องบด','Dust collector','dp:1.2:.2:2.1:.2,dust:6:2:18:1','พัดลม|Fan',{}],
+ ['fan',5.2,7.9,'พัดลมคูลเลอร์','Cooler fan','cur:8:1:12:.5,vib:1.6:.3:3.2:.1',null,{}],
+ ['shelf',12.2,8.2,'คลังพรีมิกซ์','Premix store','hum:58:5:72:50,temp:29:2:36:27',null,{w:3,d:1,h:1.9}],
+ ['meter',17.6,8.4,'มิเตอร์ไฟ','Power meter','pow:185:30:260:20:none',null,{}],
+ ['door',16.4,.05,'ประตูโกดัง','Warehouse door','door',null,{w:1.8,h:2.3}]],
+ [['down','maint','energy'],['oee','output','trace']],
+ [{k:'tree',x:19.2,y:10.8},{k:'tree',x:.5,y:11}]);
+/* z2 — silo farm */
+SC2('z2',CZ,'🏗️','ลานไซโลเก็บวัตถุดิบ (ข้าวโพด/กากถั่ว)','Raw-material silo yard','ข้าวโพดชื้นหรือร้อนสะสมในไซโลจะขึ้นรา เกิดสารพิษ และบางครั้งเกิดความร้อนใต้ผิว ถ้าเห็นช้าเสียหายหลักล้าน','Damp or hot corn in a silo moulds, makes toxins and can smoulder underneath; late detection costs millions','fed',[
+ ['silo','ไซโลข้าวโพด 1','Corn silo 1','temp:32:1.6:40:28,lvl:82:5:15:40:lo,co:4:1:20:1',null,{fill:.82}],
+ ['silo','ไซโลข้าวโพด 2','Corn silo 2','temp:33:1.6:40:28,lvl:68:5:15:40:lo,hum:62:4:70:55',null,{fill:.68}],
+ ['silo','ไซโลข้าวโพด 3','Corn silo 3','temp:31:1.6:40:28,lvl:45:5:15:40:lo,co:3:1:20:1',null,{fill:.45}],
+ ['silo','ไซโลกากถั่วเหลือง','Soybean-meal silo','temp:30:1.5:38:28,lvl:58:5:15:40:lo',null,{fill:.58}],
+ ['silo','ไซโลมันสำปะหลัง','Cassava silo','temp:31:1.5:40:28,lvl:36:5:15:40:lo',null,{fill:.36}],
+ ['silo','ไซโลกากปาล์ม','Palm-kernel silo','temp:34:1.8:42:28,lvl:71:5:15:40:lo,co:5:1:20:1',null,{fill:.71}],
+ ['elev','ลิฟต์ถังป้อนไซโล','Silo feed elevator','cur:24:3:34:1,vib:2:.4:4:.2','ลิฟต์|Elevator',{}],
+ ['fan','พัดลมระบายอากาศไซโล','Silo aeration fan','cur:9:1:13:.5,temp:48:4:70:28','พัดลม|Fan',{}]],
+ [['spoil','maint','labor'],['visib','safety','trace']],[{k:'tree',x:9.4,y:6.6}]);
+/* z3 — intake */
+SC2('z3',CZ,'🚛','ลานรับวัตถุดิบและตาชั่งรถ','Raw-material intake & truck scale','รถเข้าแน่นแต่ลิฟต์/สกรูรับติด รถรอคิวหลายชั่วโมง และเสียค่าปรับรถ ฝุ่นฟุ้งเกินเกณฑ์ที่ปากรับ','Trucks queue when the intake elevator jams, demurrage piles up and dust at the pit exceeds limits','fed',[
+ ['truck','ตาชั่งรถ 1','Truck scale 1','ton:26:6:0:0:none',null,{}],
+ ['truck','ตาชั่งรถ 2','Truck scale 2','ton:22:6:0:0:none',null,{}],
+ ['hopper','ปากรับวัตถุดิบ (Intake pit)','Intake pit hopper','lvl:46:25:10:30:lo,dust:10:3:22:1',null,{}],
+ ['elev','ลิฟต์ถังรับวัตถุดิบ','Intake bucket elevator','cur:26:3:36:1,vib:2.3:.4:4.2:.2,temp:44:3:62:28','ลิฟต์|Elevator',{}],
+ ['screw','สกรูลำเลียงเข้าไซโล','Screw to silos','cnt:48:5:20:0:lo,cur:10:1.5:15:.5','สกรู|Screw',{w:5}],
+ ['baghouse','ชุดดูดฝุ่นปากรับ','Intake dust collector','dp:1.3:.2:2.1:.2,dust:7:2:18:1','พัดลม|Fan',{}],
+ ['motor','มอเตอร์ลำเลียงหลัก','Main drive motor','cur:30:3:42:1,vib:1.8:.3:3.5:.1,temp:58:4:80:28',null,{}],
+ ['door','ประตูโรงรับของ','Intake hall door','door',null,{w:2,h:2.4}]],
+ [['down','labor','maint'],['output','safety','visib']],[{k:'tree',x:9.5,y:7}]);
+/* z4 — grinding & mixing */
+SC2('z4',CZ,'🥣','ห้องบดและผสมอาหาร','Grinding & mixing room','เครื่องบดใช้ไฟเยอะที่สุดในโรงงาน ค้อนสึกหรือตะแกรงตันทำให้ผลผลิตตกและกินไฟเพิ่ม ผสมผิดสูตรทำให้ทั้งล็อตเสีย','Hammer mills are the biggest power users; worn hammers or a blocked screen cut output; a wrong recipe ruins the batch','fed',[
+ ['grinder','เครื่องบดค้อน 1','Hammer mill 1','cur:92:10:125:5,vib:2.4:.5:4.5:.2,temp:56:4:75:28','เครื่องบด|Mill',{w:1.9,d:1.5,h:1.6}],
+ ['grinder','เครื่องบดค้อน 2','Hammer mill 2','cur:88:10:125:5,vib:2.3:.5:4.5:.2,temp:54:4:75:28','เครื่องบด|Mill',{w:1.9,d:1.5,h:1.6}],
+ ['mixer','เครื่องผสม 1 (2 ตัน)','Mixer 1 (2 t)','cur:36:6:52:2,wt:1850:200:2200:0','เครื่องผสม|Mixer',{}],
+ ['mixer','เครื่องผสม 2 (2 ตัน)','Mixer 2 (2 t)','cur:34:6:52:2,wt:1780:200:2200:0','เครื่องผสม|Mixer',{}],
+ ['hopper','ถังชั่งวัตถุดิบหลัก','Major-ingredient hopper','wt:1400:300:1950:0,lvl:60:20:10:30:lo',null,{}],
+ ['hopper','ถังชั่งวัตถุดิบย่อย','Minor-ingredient hopper','wt:120:25:180:0,lvl:44:20:10:30:lo',null,{w:1.2,d:1.2,h:2}],
+ ['screw','สกรูส่งผสมไปอัดเม็ด','Screw to pelleting','cnt:30:3:10:0:lo','สกรู|Screw',{w:4.5}],
+ ['baghouse','ชุดดูดฝุ่นห้องบด','Mill-room dust collector','dp:1.2:.2:2.1:.2,dust:6:2:18:1',null,{}]],
+ [['energy','maint','scrap'],['fpy','trace','oee']],[]);
+/* z5 — pelleting */
+SC2('z5',CZ,'🟤','ห้องอัดเม็ดและคูลเลอร์','Pelleting & cooling','อัดเม็ดต้องคุมไอน้ำ กระแสมอเตอร์ และความชื้นให้นิ่ง ถ้าแหวนแม่พิมพ์ตันหรืออาหารไม่แห้งพอ เม็ดแตกเป็นผงและขึ้นราในถุง','Pelleting needs steady steam, motor load and moisture; a blocked die or under-dried feed gives fines and mould in the bags','fed',[
+ ['pellet','เครื่องอัดเม็ด 1','Pellet mill 1','cur:138:14:178:5,temp:84:3:95:28,pres:3.2:.3:4.4:0','เครื่องอัดเม็ด|Pellet mill',{}],
+ ['pellet','เครื่องอัดเม็ด 2','Pellet mill 2','cur:131:14:178:5,temp:82:3:95:28,pres:3.1:.3:4.4:0','เครื่องอัดเม็ด|Pellet mill',{}],
+ ['cooler','คูลเลอร์ 1','Cooler 1','temp:36:3:45:28,moist:12.4:.5:14.2:12',null,{}],
+ ['cooler','คูลเลอร์ 2','Cooler 2','temp:37:3:45:28,moist:12.6:.5:14.2:12',null,{}],
+ ['boiler','หม้อไอน้ำ','Steam boiler','temp:158:3:175:30,pres:6.2:.4:8:0','หม้อไอน้ำ|Boiler',{}],
+ ['tank','ถังน้ำมัน/ไขมันเคลือบ','Fat / oil coating tank','lvl:64:15:15:40:lo,temp:55:3:70:28',null,{c:'#d9c37a'}],
+ ['fan','พัดลมคูลเลอร์','Cooler fan','cur:8:1:12:.5,vib:1.6:.3:3.2:.1',null,{}],
+ ['conveyor','สายพานเม็ดไปบรรจุ','Pellet belt to bagging','cnt:32:3:12:0:lo','สายพาน|Belt',{item:'grain'}]],
+ [['energy','scrap','down'],['fpy','oee','resp']],[]);
+/* z6 — bagging & warehouse */
+SC2('z6',CZ,'📦','บรรจุถุงและคลังสินค้าสำเร็จรูป','Bagging & finished-goods store','ถุงน้ำหนักเพี้ยนต้องถูกปรับ และคลังร้อนชื้นทำให้ขึ้นรา ลูกค้าคืนสินค้า','Under-weight bags get fined; a hot, humid warehouse breeds mould and returns','fed',[
+ ['bagger','เครื่องบรรจุ 25 กก. 1','Bagging machine 1','cnt:14:2:6:0:lo,wt:25:.2:25.6:0','เครื่องบรรจุ|Bagger',{}],
+ ['bagger','เครื่องบรรจุ 25 กก. 2','Bagging machine 2','cnt:13:2:6:0:lo,wt:25:.2:25.6:0','เครื่องบรรจุ|Bagger',{}],
+ ['conveyor','สายพานถุงไปพาเลท','Bag belt to pallets','cnt:27:3:10:0:lo','สายพาน|Belt',{item:'bag',w:5}],
+ ['pallet','พาเลท A','Pallet A','cnt:10:2:3:0:lo',null,{h:1.5}],
+ ['pallet','พาเลท B','Pallet B','cnt:10:2:3:0:lo',null,{c:'#7bc47f',h:1.5}],
+ ['pallet','พาเลท C','Pallet C','cnt:10:2:3:0:lo',null,{c:'#6fa8e0',h:1.5}],
+ ['shelf','คลังสินค้า โซน 1','Warehouse zone 1','temp:30:2:36:27,hum:60:5:72:50',null,{w:3.2,h:1.9}],
+ ['shelf','คลังสินค้า โซน 2','Warehouse zone 2','temp:31:2:36:27,hum:62:5:72:50',null,{w:3.2,h:1.9}],
+ ['door','ประตูโหลดสินค้า','Loading door','door',null,{w:2,h:2.4}]],
+ [['scrap','spoil','labor'],['output','trace','visib']],[]);
+/* z7 — fish & shrimp feed */
+SC2('z7',CZ,'🐟','โรงงานอาหารปลา/กุ้ง (เอ็กซ์ทรูดเดอร์)','Fish & shrimp feed (extruder)','อาหารปลาลอยน้ำต้องคุมอุณหภูมิและความดันในเครื่องเอ็กซ์ทรูด และไล่ความชื้นให้พอดี ไม่งั้นเม็ดจมหรือแตกในน้ำ','Floating fish feed needs steady barrel temperature, pressure and drying, or pellets sink or crumble in water','fed',[
+ ['extruder','เอ็กซ์ทรูดเดอร์ 1','Extruder 1','cur:85:8:110:5,temp:122:5:140:28,pres:25:3:35:0','เอ็กซ์ทรูดเดอร์|Extruder',{}],
+ ['extruder','เอ็กซ์ทรูดเดอร์ 2','Extruder 2','cur:82:8:110:5,temp:120:5:140:28,pres:24:3:35:0','เอ็กซ์ทรูดเดอร์|Extruder',{}],
+ ['oven','เครื่องอบแห้งเม็ด (Dryer)','Pellet dryer','temp:108:4:125:30,moist:9.5:.4:11:9',null,{w:4.2}],
+ ['mixer','เครื่องเคลือบน้ำมัน (Coater)','Oil coater','cur:18:3:28:1,lvl:58:12:12:30:lo','เครื่องเคลือบ|Coater',{c:'#e7d9a8'}],
+ ['cooler','คูลเลอร์','Cooler','temp:35:3:45:28,moist:9.2:.4:11:9',null,{}],
+ ['grinder','เครื่องบดละเอียด','Fine grinder','cur:75:8:105:5,vib:2.1:.4:4.2:.2,temp:52:4:72:28','เครื่องบด|Mill',{w:1.9,h:1.6}],
+ ['bagger','เครื่องบรรจุกระสอบ','Sack packer','cnt:10:2:4:0:lo,wt:20:.2:20.6:0','เครื่องบรรจุ|Bagger',{}]],
+ [['scrap','energy','down'],['fpy','oee','resp']],[]);
+/* z8 — three plants linked together */
+SCM('z8',CZ,'🏭','เครือข่าย 3 โรงงานต่อพ่วง (A·B·C)','Three linked plants (A · B · C)','เจ้าของมีหลายโรง แต่ละโรงมีระบบของตัวเอง ต้องโทรถามทีละที่ ไม่เห็นภาพรวมว่าไซโลโรงไหนใกล้หมด เครื่องไหนค้างอยู่ รถควรไปรับที่ไหนก่อน','An owner with several mills phones each site to ask: nobody sees at a glance which silo is nearly empty, which machine is stuck, or where trucks should go first','fed',23,11.5,[
+ ['truck',.7,.5,'A·ตาชั่งรถ','A·truck scale','ton:25:6:0:0:none',null,{}],
+ ['elev',5.8,.8,'A·ลิฟต์','A·elevator','cur:23:3:33:1,vib:2.1:.4:4:.2',null,{}],
+ ['silo',.9,3.7,'A·ไซโลข้าวโพด','A·corn silo','temp:32:1.5:40:28,lvl:74:5:15:40:lo,co:4:1:20:1',null,{fill:.74,h:5}],
+ ['silo',3.3,3.7,'A·ไซโลกากถั่ว','A·meal silo','temp:30:1.5:38:28,lvl:52:5:15:40:lo',null,{fill:.52,h:5}],
+ ['silo',5.7,3.7,'A·ไซโลรำ','A·bran silo','temp:31:1.5:40:28,lvl:23:5:15:40:lo',null,{fill:.23,h:5}],
+ ['meter',.9,7.6,'A·มิเตอร์ไฟ','A·power meter','pow:85:15:130:10:none',null,{}],
+ ['grinder',8.8,.8,'B·เครื่องบดค้อน','B·hammer mill','cur:92:10:125:5,vib:2.4:.5:4.5:.2,temp:56:4:75:28','เครื่องบด|Mill',{w:1.9,h:1.6}],
+ ['mixer',11.4,.8,'B·เครื่องผสม','B·mixer','cur:36:6:52:2,wt:1850:200:2200:0','เครื่องผสม|Mixer',{}],
+ ['pellet',13.7,.8,'B·เครื่องอัดเม็ด','B·pellet mill','cur:138:14:178:5,temp:84:3:95:28,pres:3.2:.3:4.4:0','เครื่องอัดเม็ด|Pellet mill',{}],
+ ['cooler',9,4.2,'B·คูลเลอร์','B·cooler','temp:36:3:45:28,moist:12.4:.5:14.2:12',null,{}],
+ ['boiler',11.8,4.4,'B·หม้อไอน้ำ','B·boiler','temp:158:3:175:30,pres:6.2:.4:8:0','หม้อไอน้ำ|Boiler',{}],
+ ['baghouse',14.2,4.2,'B·ชุดดูดฝุ่น','B·dust collector','dp:1.2:.2:2.1:.2,dust:6:2:18:1','พัดลม|Fan',{}],
+ ['screw',8.8,8,'B·สกรูลำเลียง','B·screw conveyor','cnt:36:4:12:0:lo','สกรู|Screw',{w:5.5,item:'grain'}],
+ ['bagger',17.3,.8,'C·เครื่องบรรจุ','C·bagger','cnt:14:2:6:0:lo,wt:25:.2:25.6:0','เครื่องบรรจุ|Bagger',{}],
+ ['pallet',19.9,1,'C·พาเลท A','C·pallet A','cnt:10:2:3:0:lo',null,{h:1.5}],
+ ['pallet',21.4,1,'C·พาเลท B','C·pallet B','cnt:10:2:3:0:lo',null,{c:'#7bc47f',h:1.5}],
+ ['shelf',17.1,4.2,'C·คลังสินค้า','C·warehouse','temp:30:2:36:27,hum:60:5:72:50',null,{w:3.6,h:1.9}],
+ ['truck',17.2,7,'C·ตาชั่งส่งของ','C·dispatch scale','ton:24:6:0:0:none',null,{}],
+ ['rack',21.4,8.7,'ห้องควบคุมกลาง','Control room','temp:26:1.5:32:24',null,{h:2.1,w:1,d:.8}]],
+ [['down','labor','energy'],['visib','oee','trace']],
+ [{k:'pipe',x:7,y:6.4,w:1.8,d:0,z:.35},{k:'pipe',x:15.3,y:7,w:1.7,d:0,z:.35},{k:'tree',x:22.4,y:11},{k:'tree',x:.4,y:11}]);
+/* z9 — premix / vitamins */
+SC2('z9',CZ,'💊','ห้องพรีมิกซ์ วิตามิน และยา','Premix, vitamin & additive room','สารเสริมใช้ปริมาณน้อยแต่ราคาแพง ชั่งผิดนิดเดียวสูตรทั้งล็อตผิด และความชื้นสูงทำให้วิตามินเสื่อม','Additives are used in tiny amounts but cost a lot; a small weighing error ruins the recipe and humidity degrades vitamins','fed',[
+ ['mixer','เครื่องผสมพรีมิกซ์ 200 กก.','Premix mixer 200 kg','cur:12:2:18:1,wt:180:25:210:0','เครื่องผสม|Mixer',{c:'#e8eef6',h:1.8}],
+ ['hopper','ถังชั่งวิตามิน','Vitamin hopper','wt:8:2:14:0,lvl:62:20:10:30:lo',null,{w:1.2,d:1.2,h:2}],
+ ['hopper','ถังชั่งแร่ธาตุ','Mineral hopper','wt:45:8:70:0,lvl:55:20:10:30:lo',null,{w:1.3,d:1.3,h:2}],
+ ['hopper','ถังชั่งยา/สารเสริม','Additive hopper','wt:3:.8:6:0,lvl:48:20:10:30:lo',null,{w:1,d:1,h:1.8}],
+ ['shelf','ตู้เก็บวิตามิน','Vitamin store','temp:24:1.5:28:22,hum:48:4:60:40',null,{w:3,h:1.9}],
+ ['freezer','ตู้เย็นเก็บวัคซีน/เอนไซม์','Enzyme & vaccine fridge','temp:5:.6:8:12,door',null,{c:'#e9f6ff'}],
+ ['fan','พัดลมดูดอากาศ','Exhaust fan','cur:3:.5:5:.2',null,{}],
+ ['door','ประตูห้องสารเสริม','Additive-room door','door',null,{w:1.6,h:2.3}]],
+ [['scrap','audit','labor'],['fpy','trace','safety']],[]);
+/* z10 — dust & fire safety */
+SC2('z10',CZ,'💥','ความปลอดภัยฝุ่นและไฟในโรงงาน','Dust & fire safety monitoring','ฝุ่นอาหารสัตว์ติดไฟและระเบิดได้ ลูกปืนร้อนเกินหรือตัวกรองตันเป็นต้นเหตุที่พบบ่อย การเฝ้าระวังช่วยเตือนก่อนเกิดเหตุ แต่ไม่ใช่ระบบนิรภัยตามมาตรฐาน','Feed dust can burn and explode; hot bearings and clogged filters are common causes. Monitoring warns early, but it is not a certified safety system','fed',[
+ ['baghouse','ชุดดูดฝุ่นห้องบด','Mill dust collector','dp:1.3:.2:2.1:.2,dust:6:2:18:1','พัดลม|Fan',{}],
+ ['baghouse','ชุดดูดฝุ่นลานรับ','Intake dust collector','dp:1.4:.2:2.1:.2,dust:7:2:18:1','พัดลม|Fan',{}],
+ ['elev','ลิฟต์ถัง (ตรวจลูกปืนหัว/ท้าย)','Elevator (head/boot bearings)','temp:48:4:70:28,vib:2.1:.4:4:.2','ลิฟต์|Elevator',{}],
+ ['grinder','เครื่องบดค้อน','Hammer mill','temp:56:4:75:28,vib:2.4:.5:4.5:.2,cur:92:10:125:5','เครื่องบด|Mill',{w:1.9,h:1.6}],
+ ['silo','ไซโลแป้ง/รำ (ตรวจ CO)','Bran silo (CO watch)','co:5:1.5:20:1,temp:33:1.5:40:28,lvl:55:6:15:40:lo',null,{fill:.55}],
+ ['fan','พัดลมระบายอากาศ','Ventilation fan','cur:8:1:12:.5,vib:1.5:.3:3.2:.1',null,{}],
+ ['screw','สกรูลำเลียง (ตรวจโหลด)','Screw (load watch)','cur:10:1.5:15:.5,temp:46:3:65:28','สกรู|Screw',{w:5}],
+ ['meter','มิเตอร์ไฟห้องบด','Mill-room power meter','pow:120:20:170:10:none',null,{}]],
+ [['safety','down','audit'],['visib','resp','uptime']],[]);
+/* z11 — bulk load-out */
+SC2('z11',CZ,'🚚','ศูนย์กระจาย: ไซโลสินค้าและรถขนอาหารเทกอง','Bulk dispatch: finished-feed silos & trucks','รถรอโหลดแต่ไซโลสินค้าว่าง หรือชั่งโหลดเกินน้ำหนักรถ ต้องเสียเวลาและค่าปรับ','Trucks wait on an empty finished-feed silo, or get overloaded and fined','fed',[
+ ['silo','ไซโลอาหารสำเร็จรูป 1','Finished-feed silo 1','lvl:72:8:15:40:lo,temp:30:1.5:38:28',null,{fill:.72,c:'#eef2f7'}],
+ ['silo','ไซโลอาหารสำเร็จรูป 2','Finished-feed silo 2','lvl:58:8:15:40:lo,temp:30:1.5:38:28',null,{fill:.58,c:'#eef2f7'}],
+ ['silo','ไซโลอาหารสำเร็จรูป 3','Finished-feed silo 3','lvl:41:8:15:40:lo,temp:30:1.5:38:28',null,{fill:.41,c:'#eef2f7'}],
+ ['hopper','ถังชั่งโหลดรถ','Load-out weigh hopper','wt:12000:2500:16000:0,lvl:60:25:10:30:lo',null,{w:1.8,d:1.8}],
+ ['truck','ตาชั่งรถ + รถเทกอง 1','Truck scale + bulk truck 1','ton:18:6:0:0:none',null,{}],
+ ['truck','ตาชั่งรถ + รถเทกอง 2','Truck scale + bulk truck 2','ton:21:6:0:0:none',null,{}],
+ ['screw','สกรูโหลดรถ','Load-out screw','cnt:55:6:20:0:lo,cur:12:2:18:.5','สกรู|Screw',{w:4.5}],
+ ['meter','มิเตอร์ไฟศูนย์กระจาย','Dispatch power meter','pow:45:8:80:5:none',null,{}]],
+ [['labor','down','output'],['output','visib','trace']],[]);
+/* z12 — farm bins */
+SC2('z12',CZ,'🐖','ถังอาหารที่ฟาร์ม (ระดับ + สั่งเติมอัตโนมัติ)','Farm feed bins (level + auto reorder)','ถังอาหารหมดกลางคืน สัตว์อดและโตช้า หรือสั่งเติมเร็วไปจนจ่ายค่ารถเปล่า ถ้าเห็นระดับทุกฟาร์มบนมือถือจะวางแผนส่งได้','Empty bins at night starve animals and slow growth; knowing every farm’s level on a phone lets you plan deliveries','out',[
+ ['bin','ถังอาหารโรงเรือน 1','Barn 1 feed bin','lvl:62:18:20:40:lo',null,{fill:.62,c:'#f0f3f7'}],
+ ['bin','ถังอาหารโรงเรือน 2','Barn 2 feed bin','lvl:48:18:20:40:lo',null,{fill:.48,c:'#f0f3f7'}],
+ ['bin','ถังอาหารโรงเรือน 3','Barn 3 feed bin','lvl:27:18:20:40:lo',null,{fill:.27,c:'#f0f3f7'}],
+ ['bin','ถังอาหารโรงเรือน 4','Barn 4 feed bin','lvl:75:18:20:40:lo',null,{fill:.75,c:'#f0f3f7'}],
+ ['screw','สกรูป้อนอาหารเข้าโรงเรือน','Barn feed auger','cnt:20:3:8:0:lo,cur:5:1:8:.3','สกรู|Auger',{w:4}],
+ ['house','โรงเรือนเลี้ยง','Animal barn','temp:28:2:33:25,hum:68:5:80:50,co2:1200:200:2500:400',null,{w:3.6,d:2.4,h:1.8,flat:true,c:'#e8e2d2'}],
+ ['meter','มิเตอร์ไฟฟาร์ม','Farm power meter','pow:14:3:22:2:none',null,{}]],
+ [['labor','spoil','energy'],['resp','visib','output']],[{k:'tree',x:9.4,y:6.6}]);
+
+/* ---- patches: new conveyor items, env note, category chip ---- */
+(function(){const old=M.conveyor;M.conveyor=(m,t)=>{if(m.item==='grain'){const x=m.x,y=m.y,z=m.z||0,h=m.h||.55;[x+.2,x+m.w-.3].forEach(lx=>[y+.1,y+m.d-.2].forEach(ly=>bx(lx,ly,z,.12,.12,h-.28,'#59626f')));bx(x,y,z+h-.28,m.w,m.d,.28,'#3b4350');const gap=.7,off=(t*.9*m.r)%gap;for(let u=-gap+off;u<m.w;u+=gap){if(u<0)continue;poly([P(x+u,y+.05,z+h),P(x+u+.1,y+.05,z+h),P(x+u+.1,y+m.d-.05,z+h),P(x+u,y+m.d-.05,z+h)],'#6b7686');}
+ const n=Math.floor(m.w/.6);for(let i=0;i<n;i++){const u=((t*.9*m.r+i*.6)%m.w);bx(x+u-.15,y+m.d/2-.2,z+h,.34,.4,.16+.06*Math.sin(i*2.3),'#e6c35a');}return;}old(m,t);};})();
+
 function whTemp(k,b){
  if(b>=100)return['เจาะ/ใช้ช่องวัดอุณหภูมิที่ผู้ผลิตเตรียมไว้ สอดโพรบ K-type ลึก 5–10 ซม. กล่องบอร์ดต้องอยู่ห่างผนังร้อน ≥ 1 เมตร','Use the maker\'s temperature port (or drill one) and insert a K-type probe 5–10 cm. Keep the board box ≥ 1 m from hot walls'];
  if(b<8)return['วางโพรบกันน้ำกลางห้อง สูงระดับสินค้า ห่างประตูและช่องลมเย็น · สายลอดช่องสายเดิม · กล่องบอร์ดติดนอกห้องเย็น','Hang a waterproof probe mid-room at product height, away from the door and cold-air vents · route the lead through the existing cable port · mount the board box OUTSIDE the cold room'];
@@ -625,6 +875,7 @@ function envOf(){const it=SC.items.filter(i=>i.s&&i.s.length),has=f=>it.some(i=>
  if(SC.cat==='d')e.push(['🍴','อุตสาหกรรมอาหาร','Food plant','ใช้โพรบสแตนเลสเกรดอาหาร กล่องล้างน้ำแรงดันสูงได้ (IP66/69K) และเก็บบันทึกอุณหภูมิเพื่อใช้ตรวจ HACCP/GMP','Food-grade stainless probes, a washdown-rated box (IP66/69K), and keep the logs for HACCP/GMP audits']);
  if(SC.ground||SC.cat==='x'&&it.some(i=>['solar','pond'].includes(i.k)))e.push(['🌤️','กลางแจ้ง','Outdoors','ใช้กล่อง IP67 + แผงโซลาร์เล็ก+แบตสำรอง · ระยะไกลเกิน 30–50 เมตรจากเราเตอร์ ให้ใช้ LoRa หรือ 4G แทน Wi-Fi','IP67 box + a small solar panel and battery · if more than 30–50 m from the router use LoRa or 4G instead of Wi-Fi']);
  if(SC.cat==='m'||it.some(i=>['press','cnc','robot','grinder'].includes(i.k)))e.push(['⚡','โรงงานเหล็ก/มอเตอร์ใหญ่ (ไฟรบกวนสูง)','Heavy metal / big drives (noisy)','เหล็กและอินเวอร์เตอร์ทำให้ Wi-Fi อ่อน → ใช้เสาอากาศภายนอกติดสูง · สายเซนเซอร์ใช้สายชีลด์แยกจากสายมอเตอร์ · หุ่นยนต์เชื่อมให้เดินสายห่างอย่างน้อย 30 ซม.','Steel and drives weaken Wi-Fi → mount an external antenna high up · use shielded sensor cable away from motor cables · keep ≥ 30 cm from welding robots']);
+  if(SC.cat==='z')e.push(['💥','พื้นที่ฝุ่นไวไฟ (ฝุ่นอาหารสัตว์)','Combustible-dust area (feed dust)','ในโซนที่มีฝุ่นฟุ้ง ให้ใช้กล่องและเซนเซอร์ที่ได้รับรองพื้นที่เสี่ยง (ATEX/IECEx หรือมาตรฐานท้องถิ่น) หรือวางบอร์ดนอกโซนแล้วลากสายเซนเซอร์ชนิด intrinsically safe และปรึกษาวิศวกรความปลอดภัย','In dusty zones use hazardous-area certified boxes and sensors (ATEX/IECEx or local equivalent), or place the board outside the zone with intrinsically safe sensors, and consult a safety engineer']);
  return e;}
 function instCard(){if(!SC)return'';const sts=ST;if(!sts.length)return'';const sh={},relay=sts.filter(s=>s.out).length;
  sts.forEach(st=>st.spec.forEach(s=>{if(s[0]==='door'&&!TERM.door)return;const p=partOf(st.m.k,s)[L()];sh[p]=(sh[p]||0)+1;}));
@@ -668,7 +919,7 @@ function renderChrome(){
  $('foot').innerHTML=T('คำเตือน: งานที่เกี่ยวกับไฟบ้าน/ไฟโรงงาน 220–380 V ต้องทำโดยช่างไฟ · เริ่มจากอ่านค่าอย่างเดียว อย่าต่อเข้าวงจรหยุดฉุกเฉินหรือวงจรความปลอดภัย · ภาพและตัวเลขเป็นตัวอย่าง','Warning: anything touching 220–380 V mains must be done by an electrician · start with read-only monitoring and never tap into e-stop or safety circuits · pictures and numbers are examples');
  document.documentElement.lang=lang;document.title='CoreDash Field Lab · NODE-1';}
 /* ---------- scene loading ---------- */
-function loadScene(id){SC=SCENES.find(s=>s.id===id)||SCENES[0];LS.s('cdw.fld.sc',SC.id);{const sum=SC.W+SC.D;U=Math.min(700/(sum*.87),470/(sum*.5+3));OX=40+SC.D*.87*U;OY=44+3.3*U;}ST=[];DEC=[];PK=[];PUL={};BANNER=null;LOGS=[];sel=0;
+function loadScene(id){SC=SCENES.find(s=>s.id===id)||SCENES[0];LS.s('cdw.fld.sc',SC.id);{const sum=SC.W+SC.D;const TH=Math.max(3.3,SC.tall||3.3);U=Math.min(700/(sum*.87),470/(sum*.5+TH-.3));OX=40+SC.D*.87*U;OY=44+TH*U;}ST=[];DEC=[];PK=[];PUL={};BANNER=null;LOGS=[];sel=0;
  DRAW=[];(SC.decor||[]).forEach(d=>{const m=Object.assign({r:0,o:0},d);DRAW.push({m,st:null,key:m.x+m.y+.2});});
  SC.items.forEach((it,i)=>{const m=Object.assign({r:0,o:0,lv:.7,al:0,r2:0,z:0},it);let st=null;if(it.s&&it.s.length){st={m,spec:it.s,on:true,r:1,vals:[],ph:ST.length*1.9+.7,fault:0,al:false,alPrev:false,rep:.6+ST.length*.7,dv:[],dal:false,don:true,hist:[],pend:null,out:it.out||null,led:0,rulePend:false};ST.push(st);}
   DRAW.push({m,st,key:m.x+m.y+(m.w+m.d)/2+(m.z||0)*.5});});
