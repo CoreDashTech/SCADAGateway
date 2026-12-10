@@ -251,6 +251,14 @@ table.tb{width:100%;border-collapse:collapse}.tb th,.tb td{border-bottom:1px sol
 .lvc{border:1px solid var(--line);border-radius:14px;padding:.8rem;background:var(--soft)}.lvt{font-weight:700}.lvb{font-size:2rem;font-weight:800;margin:.2rem 0}.lvs{color:var(--mut);font-size:.9rem}.lcb{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.6rem}.lcb input[type=range]{flex:1;min-width:120px}
 .lph{max-width:300px;margin:auto;border:8px solid #1b2433;border-radius:28px;padding:.6rem;background:var(--card)}
 .wrr{min-width:0;overflow-wrap:anywhere}.cr{display:grid;grid-template-columns:minmax(110px,170px) 1fr 90px;gap:.5rem;align-items:center;font-size:.92rem}
+.catrow{display:flex;gap:.55rem;overflow-x:auto;padding:.2rem .1rem .7rem;scrollbar-width:thin}
+.cat{flex:none;min-width:148px;display:flex;flex-direction:column;gap:.1rem;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:.65rem .8rem;cursor:pointer;font:inherit;transition:transform .15s,box-shadow .15s}
+.cat:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18)}.cat .ci{font-size:1.5rem}.cat b{font-size:.92rem}.cat small{opacity:.7}.cat.on{outline:3px solid #f0b429;background:var(--soft)}
+.lsearch{flex:1 1 240px;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.5rem .9rem;font:inherit}
+.chd{display:flex;align-items:center;gap:.6rem;margin:1.1rem 0 .5rem;padding:.55rem .8rem;border-radius:12px;background:linear-gradient(90deg,var(--soft),transparent);border-left:4px solid #f0b429}
+.chd>span{font-size:1.6rem}.chd div{flex:1;min-width:0}.chd b{display:block}.chd small{opacity:.75}.chd em{font-style:normal;font-weight:700;opacity:.7}
+.lexp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;margin:.6rem 0 .9rem;padding:.8rem 1rem;border-radius:12px;background:var(--soft)}
+.lexp h4{margin:0 0 .25rem}.lexp p{margin:0;line-height:1.55}
 </style>
 </head>
 <body>
@@ -885,6 +893,1241 @@ void setHeat(bool v) { heat = v; digitalWrite(PIN_OUT, (v != ACTIVE_LOW) ? HIGH 
  idea:['ตู้ฟักไข่ ตู้อบ ห้องเพาะเห็ด','Incubators, drying cabinets, mushroom rooms']}
 ];
 LABS.forEach(l=>{l.cmdOnly=l.g!=='in';});
+/* ============ +100 LABS: helpers & categories ============ */
+const Y_='#f0b429',RD_='#e5483f',GN_='#35e07a',BL_='#2f7de1',VI_='#a98bff',GY_='#888';
+const PP=(pin,col,txt)=>[pin,col,[txt,txt]];
+const CATS=[
+ {id:'basic',ic:'🎓',n:['พื้นฐาน','Basics'],d:['20 Lab แรก เรียนรู้อินพุต/เอาต์พุตและโหมดแบตเตอรี่','The first 20 labs: inputs, outputs and battery mode']},
+ {id:'isense',ic:'🏭',n:['วัดในโรงงาน','Factory sensing'],d:['เซนเซอร์ที่ใช้จริงในไลน์ผลิต','Sensors used on real production lines']},
+ {id:'ictrl',ic:'🦺',n:['ควบคุมและความปลอดภัย','Control & safety'],d:['สั่งงานเครื่องจักร ไฟสัญญาณ ระบบนิรภัย','Machine control, signal lights and safety']},
+ {id:'energy',ic:'⚡',n:['พลังงานไฟฟ้า','Energy & power'],d:['มิเตอร์ แบตเตอรี่ โซลาร์ ไฟดับ','Meters, batteries, solar and power loss']},
+ {id:'env',ic:'🌾',n:['สิ่งแวดล้อมและเกษตร','Environment & agriculture'],d:['อากาศ น้ำ ดิน ฟาร์ม โรงเรือน','Air, water, soil, farms and greenhouses']},
+ {id:'bldg',ic:'🏠',n:['อาคารและบ้านอัจฉริยะ','Smart building & home'],d:['ประตู ล็อก ม่าน ห้อง','Doors, locks, curtains, rooms']},
+ {id:'mob',ic:'🚚',n:['ติดตามและขนส่ง','Tracking & mobility'],d:['GPS รถ สินค้า ห่วงโซ่ความเย็น','GPS, vehicles, goods, cold chain']},
+ {id:'space',ic:'🛰️',n:['อวกาศและดาวเทียม','Space & satellites'],d:['ข้อมูล NASA, ISS, GPS, ดวงอาทิตย์','NASA data, ISS, GPS, the Sun']},
+ {id:'comm',ic:'📡',n:['สื่อสารและเครือข่าย','Communication & networks'],d:['LoRa, ESP-NOW, Modbus TCP, MQTT','LoRa, ESP-NOW, Modbus TCP, MQTT']},
+ {id:'hmi',ic:'🖥️',n:['จอแสดงผลและปุ่ม','Displays & HMI'],d:['จอ OLED/LCD ปุ่ม ตัวเลือก','OLED/LCD displays, buttons, dials']},
+ {id:'motion',ic:'⚙️',n:['การเคลื่อนที่และหุ่นยนต์','Motion & robotics'],d:['สเต็ปเปอร์ มอเตอร์ เซอร์โว ปั๊ม','Steppers, motors, servos, pumps']}
+];
+LABS.forEach(l=>{l.cat='basic';l.ex=l.ex||l.idea;l.how=l.how||null;});
+const HTTPGET=R`String httpGet(const String& url, bool tls) {
+  HTTPClient http; String body;
+  WiFiClientSecure c; c.setInsecure();       // ข้อมูลสาธารณะเท่านั้น: ไม่ตรวจใบรับรองเซิร์ฟเวอร์ (public data only, server cert not verified)
+  if (tls) http.begin(c, url); else http.begin(url);
+  http.setTimeout(8000);
+  if (http.GET() == 200) body = http.getString();
+  http.end();
+  return body;
+}
+String today(int back) { char b[11]; time_t t = time(nullptr) - back * 86400L; strftime(b, sizeof b, "%Y-%m-%d", gmtime(&t)); return String(b); }`;
+const APIINC='#include <HTTPClient.h>\n#include <ArduinoJson.h>';
+const NASAKEY=R`const char* NASA_KEY = "DEMO_KEY";   // ขอคีย์ฟรีที่ api.nasa.gov (DEMO_KEY จำกัด 30 ครั้ง/ชม. 50 ครั้ง/วัน ต่อ IP)
+`;
+const SATWARN=['ข้อมูลสาธารณะดึงผ่าน HTTPS โดยไม่ตรวจใบรับรองเซิร์ฟเวอร์ (setInsecure) ใช้กับข้อมูลที่ไม่เป็นความลับเท่านั้น และต้องเคารพขีดจำกัดจำนวนครั้งของผู้ให้บริการ','Public data is fetched over HTTPS without verifying the server certificate (setInsecure): use it for non-secret data only and respect each provider’s rate limits'];
+const mk=(cat,id,ic,n,ex,how,o)=>Object.assign({cat,id,ic,n,ex,how,g:'in',topic:id,libs:[],inc:'',decl:'',hw:'',parts:['ESP32 devkit'],pins:[],idea:ex},o);
+const L2=[];
+/* ---- 1. factory sensing ---- */
+L2.push(
+mk('isense','rtd','🌡️',['อุณหภูมิ PT100 ความแม่นยำสูง','PT100 precision temperature'],
+ ['PT100 เป็นเซนเซอร์อุณหภูมิมาตรฐานโรงงาน ใช้วัดน้ำร้อน อบ หม้อต้ม แม่นกว่าเทอร์มิสเตอร์','PT100 is the factory-standard temperature probe for boilers, ovens and hot water, more accurate than a thermistor'],
+ ['โมดูล MAX31865 แปลงความต้านทาน PT100 เป็นตัวเลขผ่าน SPI ฟังก์ชัน temperature() คำนวณเป็นองศาให้','The MAX31865 turns PT100 resistance into a number over SPI; temperature() converts it to degrees'],
+ {part:'probe',pc:'#c9ced6',u:'°C',d:2,val:t=>85+6*Math.sin(t/12),parts:['ESP32 devkit','PT100 probe (3-wire)','MAX31865 module'],
+ pins:[PP('GPIO5',Y_,'CS'),PP('GPIO23',GN_,'SDI (MOSI)'),PP('GPIO19',BL_,'SDO (MISO)'),PP('GPIO18',VI_,'CLK'),PP('3V3',RD_,'VIN'),PP('GND',GY_,'GND')],
+ libs:['Adafruit MAX31865 library'],inc:'#include <Adafruit_MAX31865.h>',decl:'Adafruit_MAX31865 rtd(5, 23, 19, 18);   // CS, MOSI, MISO, CLK',hw:'rtd.begin(MAX31865_3WIRE);',
+ rd:R`float t = rtd.temperature(100.0, 430.0);       // PT100 = 100 Ω, ตัวต้านทานอ้างอิงบนโมดูล 430 Ω
+  if (rtd.readFault()) { rtd.clearFault(); ok = false; }
+  else snprintf(msg, sizeof msg, "{\"temp\":%.2f}", t);`,alert:'WHERE temp > 120'}),
+mk('isense','tck','🔥',['อุณหภูมิเตาอบ เทอร์โมคัปเปิล K','Oven temperature, K thermocouple'],
+ ['เทอร์โมคัปเปิล K วัดอุณหภูมิสูงได้ถึงหลายร้อยองศา เหมาะกับเตา เครื่องอัดพลาสติก','A K thermocouple reads hundreds of degrees: furnaces, plastic presses'],
+ ['MAX6675 ชดเชยปลายเย็นและส่งค่าเป็นองศาเซลเซียสผ่าน SPI อ่านด้วย readCelsius()','The MAX6675 does cold-junction compensation and returns °C over SPI; read it with readCelsius()'],
+ {part:'probe',pc:'#d97a1c',u:'°C',d:0,val:t=>240+30*Math.sin(t/15),parts:['ESP32 devkit','K-type thermocouple','MAX6675 module'],
+ pins:[PP('GPIO18',VI_,'SCK'),PP('GPIO5',Y_,'CS'),PP('GPIO19',BL_,'SO'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ libs:['MAX6675 library (Adafruit)'],inc:'#include <max6675.h>',decl:'MAX6675 tc(18, 5, 19);   // SCK, CS, SO',hw:'delay(500);   // รอให้ชิปพร้อม',
+ rd:R`float t = tc.readCelsius();
+  if (isnan(t)) ok = false;                       // สายเทอร์โมคัปเปิลขาดจะได้ NaN
+  else snprintf(msg, sizeof msg, "{\"temp\":%.1f}", t);`,alert:'WHERE temp > 300',warn:['เซนเซอร์ร้อนจัด ติดตั้งให้พ้นมือและวัสดุไวไฟ','The probe can be very hot: mount it away from hands and flammables']}),
+mk('isense','prs','📈',['ความดันท่อ 0.5–4.5 V','Pipe pressure, 0.5–4.5 V transducer'],
+ ['ทรานสดิวเซอร์ความดันแบบแรงดันเอาต์พุต 0.5–4.5 V ใช้กับปั๊มน้ำ ท่อลม คอมเพรสเซอร์','A 0.5–4.5 V pressure transducer for pumps, air lines and compressors'],
+ ['แรงดัน 5 V เกิน 3.3 V ของ ESP32 จึงต้องลดด้วยตัวแบ่ง 10k/15k แล้วคูณกลับในโค้ด จากนั้นแปลง 0.5–4.5 V เป็น 0–MAXBAR','5 V exceeds the ESP32 3.3 V limit, so a 10k/15k divider scales it down and the code multiplies it back, then maps 0.5–4.5 V to 0–MAXBAR'],
+ {part:'probe',pc:'#3b6fd4',u:'bar',d:2,val:t=>5+1.2*Math.sin(t/10),parts:['ESP32 devkit','Pressure transducer 0.5–4.5 V','10 kΩ + 15 kΩ resistors'],
+ pins:[PP('GPIO34',Y_,'สัญญาณผ่านตัวแบ่ง 10k/15k (signal via 10k/15k divider)'),PP('5V',RD_,'VCC transducer'),PP('GND',GY_,'GND')],
+ decl:'const float MAXBAR = 10.0;          // ช่วงวัดของเซนเซอร์ (sensor range)\nconst float DIV = 15.0 / 25.0;       // ตัวแบ่งแรงดัน 10k บน 15k ล่าง',
+ hw:'analogReadResolution(12);',
+ rd:R`float v = analogReadMilliVolts(34) / 1000.0f / DIV;     // แรงดันจริงของเซนเซอร์
+  if (v < 0.4f) ok = false;                                 // ต่ำกว่า 0.5 V = สายขาด
+  else snprintf(msg, sizeof msg, "{\"pressure\":%.2f,\"volts\":%.2f}", (v - 0.5f) / 4.0f * MAXBAR, v);`,alert:'WHERE pressure > 8'}),
+mk('isense','load','⚖️',['ตาชั่งโหลดเซลล์ HX711','Weighing, load cell + HX711'],
+ ['ชั่งน้ำหนักวัตถุดิบ ถัง ถุงบรรจุ แล้วส่งขึ้นคลาวด์','Weigh materials, drums and bags and send it to the cloud'],
+ ['HX711 ขยายสัญญาณเล็กๆ จากโหลดเซลล์ ต้องสอบเทียบด้วยน้ำหนักมาตรฐานเพื่อหาค่า CAL แล้ว get_units() คืนเป็นกิโลกรัม','The HX711 amplifies the tiny load-cell signal; calibrate with a known weight to find CAL, then get_units() returns kg'],
+ {part:'scale',u:'kg',d:2,val:t=>12+4*Math.sin(t/9),parts:['ESP32 devkit','Load cell (e.g. 50 kg)','HX711 module'],
+ pins:[PP('GPIO16',Y_,'HX711 DT'),PP('GPIO17',GN_,'HX711 SCK'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ libs:['HX711 (bogde)'],inc:'#include <HX711.h>',decl:'HX711 scale;\nconst float CAL = 420.0;     // ปรับเองตามน้ำหนักมาตรฐาน (calibrate with a known weight)',hw:'scale.begin(16, 17); scale.set_scale(CAL); scale.tare();',
+ rd:R`if (!scale.is_ready()) ok = false;
+  else snprintf(msg, sizeof msg, "{\"weight\":%.2f}", scale.get_units(5));`,warn:['สอบเทียบกับตุ้มน้ำหนักมาตรฐานก่อนใช้งานจริง และเครื่องชั่งเพื่อการค้าต้องผ่านการรับรองตามกฎหมาย','Calibrate with a reference weight first; trade scales must be certified under local law']}),
+mk('isense','flow','🚿',['อัตราการไหลของน้ำ YF-S201','Water flow rate, YF-S201'],
+ ['วัดอัตราไหลและปริมาณรวมของน้ำในท่อ ใช้ตรวจการใช้น้ำของเครื่องจักร','Measure flow rate and total volume in a pipe: machine water use'],
+ ['เซนเซอร์ส่งพัลส์ตามการหมุนของใบพัด ใช้ interrupt นับพัลส์ แล้วหารเวลาได้ความถี่ ซึ่ง YF-S201 ใช้ Hz ÷ 7.5 = ลิตร/นาที','The sensor emits pulses as its rotor turns; an interrupt counts them, and for the YF-S201 Hz ÷ 7.5 = L/min'],
+ {part:'probe',pc:'#2a6fbf',u:' L/min',d:1,val:t=>8+3*Math.sin(t/8),parts:['ESP32 devkit','YF-S201 flow sensor'],
+ pins:[PP('GPIO27',Y_,'สัญญาณ (signal)'),PP('5V',RD_,'VCC'),PP('GND',GY_,'GND')],
+ decl:R`volatile uint32_t pulses = 0;
+void IRAM_ATTR onPulse() { pulses++; }
+float totalL = 0; unsigned long lastMs = 0;`,
+ hw:'pinMode(27, INPUT_PULLUP); attachInterrupt(digitalPinToInterrupt(27), onPulse, FALLING); lastMs = millis();',
+ rd:R`noInterrupts(); uint32_t p = pulses; pulses = 0; interrupts();
+  float dt = (millis() - lastMs) / 1000.0f; lastMs = millis();
+  float lpm = (p / dt) / 7.5f;                 // YF-S201: F(Hz) = 7.5 × L/min
+  totalL += lpm * dt / 60.0f;
+  snprintf(msg, sizeof msg, "{\"flow\":%.1f,\"total_l\":%.1f}", lpm, totalL);`}),
+mk('isense','rpm','🌀',['ความเร็วรอบมอเตอร์ (RPM)','Motor speed (RPM)'],
+ ['วัดรอบของสายพาน ใบพัด มอเตอร์ ด้วยเอ็นโคเดอร์หรือเซนเซอร์แม่เหล็ก','Measure belts, fans and motors with an encoder or magnetic pickup'],
+ ['นับพัลส์ด้วย interrupt ในช่วงเวลาหนึ่ง แล้วคำนวณ RPM = พัลส์ ÷ PPR × 60 ÷ วินาที','Count pulses by interrupt over a window, then RPM = pulses ÷ PPR × 60 ÷ seconds'],
+ {part:'motor',u:' rpm',d:0,val:t=>1450+60*Math.sin(t/6),parts:['ESP32 devkit','Hall / optical encoder (PPR pulses per turn)'],
+ pins:[PP('GPIO27',Y_,'OUT'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ decl:R`const int PPR = 20;        // พัลส์ต่อรอบ (pulses per revolution)
+volatile uint32_t pulses = 0;
+void IRAM_ATTR onPulse() { pulses++; }
+unsigned long lastMs = 0;`,
+ hw:'pinMode(27, INPUT_PULLUP); attachInterrupt(digitalPinToInterrupt(27), onPulse, RISING); lastMs = millis();',
+ rd:R`noInterrupts(); uint32_t p = pulses; pulses = 0; interrupts();
+  float dt = (millis() - lastMs) / 1000.0f; lastMs = millis();
+  snprintf(msg, sizeof msg, "{\"rpm\":%.0f}", p / (float)PPR * 60.0f / dt);`}),
+mk('isense','vib','📳',['ตรวจสั่นสะเทือนเครื่องจักร','Machine vibration monitor'],
+ ['ความสั่นที่เพิ่มขึ้นมักเป็นสัญญาณแรกของแบริ่งหรือสายพานเสีย','Rising vibration is often the first sign of a failing bearing or belt'],
+ ['ADXL345 วัดความเร่ง 3 แกนผ่าน I²C โค้ดหาขนาดเวกเตอร์รวมแล้วลบแรงโน้มถ่วง 9.8 เพื่อดูระดับสั่น','The ADXL345 gives 3-axis acceleration over I²C; the code takes the vector magnitude and subtracts gravity (9.8)'],
+ {part:'pcb',pc:'#1f6fe5',u:' m/s²',d:2,val:t=>.4+.25*Math.abs(Math.sin(t/3)),parts:['ESP32 devkit','ADXL345 module'],
+ pins:[PP('GPIO21',Y_,'SDA'),PP('GPIO22',GN_,'SCL'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ libs:['Adafruit ADXL345','Adafruit Unified Sensor'],inc:'#include <Adafruit_ADXL345_U.h>',decl:'Adafruit_ADXL345_Unified accel(12345);',hw:'if (!accel.begin()) Serial.println("ADXL345 not found");',
+ rd:R`sensors_event_t e; accel.getEvent(&e);
+  float mag = sqrt(e.acceleration.x * e.acceleration.x + e.acceleration.y * e.acceleration.y + e.acceleration.z * e.acceleration.z);
+  snprintf(msg, sizeof msg, "{\"vib\":%.2f}", fabs(mag - 9.8f));`,alert:'WHERE vib > 3'}),
+mk('isense','amps','🔧',['กระแสมอเตอร์ ACS712','Motor current, ACS712'],
+ ['ดูโหลดของมอเตอร์: กระแสสูงผิดปกติ = ติดขัดหรือโอเวอร์โหลด','Watch motor load: abnormal current means a jam or overload'],
+ ['ACS712 ให้แรงดันกลาง 2.5 V บวกลบตามกระแส เมื่อใช้ไฟ 5 V ต้องแบ่งแรงดันก่อนเข้า ESP32 โค้ดหาค่า RMS จากหลายร้อยตัวอย่าง','The ACS712 outputs 2.5 V ± current; powered at 5 V its output must be divided before the ESP32. The code takes an RMS over many samples'],
+ {part:'pcb',pc:'#7a3fb0',u:' A',d:2,val:t=>6+2*Math.sin(t/7),parts:['ESP32 devkit','ACS712-20A module','10k + 20k resistors'],
+ pins:[PP('GPIO35',Y_,'OUT ผ่านตัวแบ่ง 10k/20k (via 10k/20k divider)'),PP('5V',RD_,'VCC'),PP('GND',GY_,'GND')],
+ decl:'const float DIV = 20.0 / 30.0;     // ตัวแบ่งแรงดัน\nconst float MV_PER_A = 100.0;       // ACS712-20A = 100 mV/A',hw:'analogReadResolution(12);',
+ rd:R`const int N = 1000; double mean = 0, acc = 0; static float buf[1000];
+  for (int i = 0; i < N; i++) { buf[i] = analogReadMilliVolts(35) / DIV; mean += buf[i]; delayMicroseconds(500); }
+  mean /= N;
+  for (int i = 0; i < N; i++) { double v = buf[i] - mean; acc += v * v; }
+  snprintf(msg, sizeof msg, "{\"irms\":%.2f}", sqrt(acc / N) / MV_PER_A);`,alert:'WHERE irms > 18',warn:['⚠️ ACS712 ต่อแบบอนุกรมกับสายไฟ งานไฟ 220 V ให้ช่างไฟทำ หรือใช้ CT แบบหนีบที่ปลอดภัยกว่า','⚠️ The ACS712 sits in series with the live wire: leave mains to an electrician, or use a safer clamp-on CT']}),
+mk('isense','float3','📶',['ระดับน้ำ 3 ขั้น (ลูกลอย)','3-stage tank level (floats)'],
+ ['ลูกลอย 3 ตัว ต่ำ/กลาง/สูง ทนทานและราคาถูก ใช้กับถังน้ำและบ่อพัก','Three floats (low/mid/high): cheap and tough for tanks and sumps'],
+ ['อ่านสวิตช์ 3 ตัวด้วย INPUT_PULLUP (ปิดวงจรลง GND = ลอยถึงระดับ) แล้วรวมเป็นระดับ 0–3','Read three switches with INPUT_PULLUP (closed to GND = float is up) and combine them into level 0–3'],
+ {part:'tank',u:' /3',d:0,val:t=>1.5+1.5*Math.sin(t/14),parts:['ESP32 devkit','3 × float switch'],
+ pins:[PP('GPIO25',Y_,'ลูกลอยต่ำ (low) → GND'),PP('GPIO26',GN_,'ลูกลอยกลาง (mid) → GND'),PP('GPIO27',BL_,'ลูกลอยสูง (high) → GND')],
+ decl:'const int FL[3] = {25, 26, 27};',hw:'for (int i = 0; i < 3; i++) pinMode(FL[i], INPUT_PULLUP);',
+ rd:R`int lvl = 0; for (int i = 0; i < 3; i++) if (digitalRead(FL[i]) == LOW) lvl = i + 1;
+  snprintf(msg, sizeof msg, "{\"level3\":%d,\"high\":%s}", lvl, lvl == 3 ? "true" : "false");`,alert:'WHERE level3 = 0'}),
+mk('isense','irc','📦',['นับชิ้นงานบนสายพาน','Conveyor part counter'],
+ ['นับสินค้า ขวด กล่อง ที่ผ่านจุดตรวจ ใช้คำนวณผลผลิต','Count bottles and boxes passing a point to measure output'],
+ ['เซนเซอร์ IR ส่งพัลส์เมื่อมีของตัด ใช้ interrupt พร้อมหน่วงเวลา 30 ms กันนับซ้ำ (debounce)','An IR sensor pulses when an item blocks it; an interrupt with a 30 ms debounce avoids double counts'],
+ {part:'conv',u:' pcs',d:0,val:t=>Math.floor(t*1.5),parts:['ESP32 devkit','IR break-beam / E18-D80NK sensor'],
+ pins:[PP('GPIO27',Y_,'OUT (NPN ผ่านตัวแบ่ง 5V→3.3V)'),PP('5V',RD_,'VCC'),PP('GND',GY_,'GND')],
+ decl:R`volatile uint32_t count = 0; volatile unsigned long lastHit = 0;
+void IRAM_ATTR onHit() { unsigned long n = millis(); if (n - lastHit > 30) { count++; lastHit = n; } }`,
+ hw:'pinMode(27, INPUT_PULLUP); attachInterrupt(digitalPinToInterrupt(27), onHit, FALLING);',
+ rd:R`snprintf(msg, sizeof msg, "{\"count\":%lu}", (unsigned long)count);`,warn:['เซนเซอร์อุตสาหกรรมแบบ NPN ส่งออก 5–24 V ต้องลดแรงดันหรือใช้ออปโตคัปเปลอร์ก่อนเข้า ESP32','Industrial NPN sensors can output 5–24 V: use a divider or optocoupler before the ESP32']})
+);
+/* ---- 2. control & safety ---- */
+L2.push(
+mk('ictrl','tower','🚦',['ไฟสัญญาณ Tower light แดง/เหลือง/เขียว','Tower light red / yellow / green'],
+ ['แสดงสถานะเครื่องจักรให้คนหน้างานเห็น สั่งสีจากคลาวด์','Show machine status on the floor, colour set from the cloud'],
+ ['รับคำสั่ง {"color":"red"} แล้วเปิดเฉพาะขาของสีนั้น ปิดสีอื่น ผ่านโมดูลรีเลย์ 3 ช่อง','Receives {"color":"red"} and switches only that colour’s output through a 3-channel relay board'],
+ {g:'out',part:'tower',ctl:{k:'en',key:'color',opts:['off','red','yellow','green']},parts:['ESP32 devkit','3-channel relay module','Tower light (low voltage)'],
+ pins:[PP('GPIO25',RD_,'IN1 แดง (red)'),PP('GPIO26',Y_,'IN2 เหลือง (yellow)'),PP('GPIO27',GN_,'IN3 เขียว (green)'),PP('5V',RD_,'VCC รีเลย์'),PP('GND',GY_,'GND')],
+ libs:['ArduinoJson'],decl:R`const int PINS[3] = {25, 26, 27};     // red, yellow, green
+#define ACTIVE_LOW true
+String color = "off";
+void showColor(const String& c) {
+  color = c;
+  const char* names[3] = {"red", "yellow", "green"};
+  for (int i = 0; i < 3; i++) digitalWrite(PINS[i], (c == names[i]) != ACTIVE_LOW);
+}`,
+ hw:'for (int i = 0; i < 3; i++) pinMode(PINS[i], OUTPUT); showColor("off");',
+ cmd:'if (d["color"].is<const char*>()) showColor(d["color"].as<String>());',
+ rd:R`snprintf(msg, sizeof msg, "{\"color\":\"%s\"}", color.c_str());`,warn:['ใช้โหลดแรงดันต่ำหรือรีเลย์ที่ได้มาตรฐาน','Use low-voltage loads or properly rated relays']}),
+mk('ictrl','estop','🛑',['ตรวจสอบปุ่ม E-Stop และประตูนิรภัย','E-stop and safety-door monitor'],
+ ['เฝ้าดูสถานะปุ่มฉุกเฉินและประตูนิรภัย แจ้งเตือนทันทีเมื่อถูกกด (เป็นการแจ้งเตือนเท่านั้น ไม่ใช่วงจรนิรภัย)','Watch the emergency stop and safety door and alert instantly (monitoring only, not the safety circuit)'],
+ ['อ่านหน้าสัมผัสช่วยของปุ่ม (ผ่านออปโตคัปเปลอร์) และส่งค่าเมื่อสถานะเปลี่ยน','Reads auxiliary contacts through optocouplers and reports every change'],
+ {part:'tower',bin:true,lb:[['ปกติ','Normal'],['E-STOP กด!','E-STOP!']],parts:['ESP32 devkit','2 × optocoupler module (PC817)','Auxiliary contacts of the E-stop and door switch'],
+ pins:[PP('GPIO32',Y_,'ออปโต E-stop (opto output)'),PP('GPIO33',GN_,'ออปโต ประตู (door opto)'),PP('GND',GY_,'GND')],
+ decl:R`bool lastE = false, lastD = false;`,hw:'pinMode(32, INPUT_PULLUP); pinMode(33, INPUT_PULLUP);',
+ rd:R`bool e = digitalRead(32) == HIGH, dr = digitalRead(33) == HIGH;   // HIGH = หน้าสัมผัสเปิด = ถูกกด/เปิดประตู
+  snprintf(msg, sizeof msg, "{\"estop\":%s,\"door_open\":%s}", e ? "true" : "false", dr ? "true" : "false");`,alert:'WHERE estop = true',
+ warn:['⛔ ห้ามใช้ ESP32/อินเทอร์เน็ตเป็นวงจรนิรภัย ปุ่ม E-Stop ต้องตัดไฟด้วยวงจรฮาร์ดแวร์ตามมาตรฐาน','⛔ Never use an ESP32 or the internet as a safety circuit: E-stops must cut power in hard-wired hardware per standards']}),
+mk('ictrl','vfd','🌀',['สั่งความเร็วอินเวอร์เตอร์ (VFD) ผ่าน Modbus','Set inverter (VFD) speed over Modbus'],
+ ['ปรับความถี่มอเตอร์ปั๊มและพัดลมจากคลาวด์ ประหยัดไฟได้มาก','Set pump or fan motor frequency from the cloud, saving a lot of energy'],
+ ['เขียนรีจิสเตอร์ความถี่ของ VFD ด้วย Modbus RTU (writeSingleRegister) เลขรีจิสเตอร์ต้องดูจากคู่มือของ VFD รุ่นนั้น','Writes the VFD frequency register with Modbus RTU (writeSingleRegister); the register number comes from your VFD manual'],
+ {g:'out',part:'motor',ctl:{k:'sl',key:'speed',min:0,max:100,u:'%',d:40},parts:['ESP32 devkit','MAX485 module','VFD with RS485 Modbus'],
+ pins:[PP('GPIO17',Y_,'MAX485 DI'),PP('GPIO16',GN_,'MAX485 RO'),PP('GPIO4',VI_,'MAX485 DE+RE'),PP('GND',GY_,'GND')],
+ libs:['ModbusMaster','ArduinoJson'],inc:'#include <ModbusMaster.h>',decl:R`ModbusMaster node;
+const uint16_t REG_FREQ = 0x2001;        // ตัวอย่าง: ดูจากคู่มือ VFD ของคุณ (example: check your VFD manual)
+const int MAX_FREQ_X100 = 5000;          // 50.00 Hz
+int speed = 0;
+void preTx()  { digitalWrite(4, HIGH); }
+void postTx() { digitalWrite(4, LOW);  }
+void setSpeed(int p) { speed = constrain(p, 0, 100); node.writeSingleRegister(REG_FREQ, speed * MAX_FREQ_X100 / 100); }`,
+ hw:R`pinMode(4, OUTPUT); digitalWrite(4, LOW);
+  Serial2.begin(9600, SERIAL_8N1, 16, 17);
+  node.begin(1, Serial2); node.preTransmission(preTx); node.postTransmission(postTx);`,
+ cmd:'if (d["speed"].is<int>()) setSpeed(d["speed"]);',rd:R`snprintf(msg, sizeof msg, "{\"speed\":%d}", speed);`,
+ warn:['⚠️ ทดสอบกับมอเตอร์เล็กก่อน ตั้งเวลาเร่ง/หน่วงใน VFD และมีปุ่มหยุดฉุกเฉินแยกต่างหาก','⚠️ Test on a small motor first, set accel/decel in the VFD and keep an independent hard-wired stop']}),
+mk('ictrl','motor','🏭',['สตาร์ท/หยุดมอเตอร์ พร้อมสัญญาณตอบกลับ','Motor start/stop with feedback'],
+ ['สั่งคอนแทคเตอร์ผ่านรีเลย์ และตรวจว่ามอเตอร์เดินจริงจากหน้าสัมผัสช่วย ถ้าสั่งแล้วไม่เดินจะแจ้งผิดปกติ','Drive a contactor through a relay and check the motor really runs from an auxiliary contact; raise a fault if not'],
+ ['คำสั่ง state ON/OFF ควบคุมรีเลย์ ส่วนอินพุตฟีดแบ็กถูกเทียบกับคำสั่ง ถ้าต่างกันเกิน 2 วินาทีให้ fault=true','state ON/OFF drives the relay; the feedback input is compared with the command and fault=true if they differ for over 2 s'],
+ {g:'out',part:'relay',ctl:{k:'sw'},max:0,parts:['ESP32 devkit','Relay module','Contactor with auxiliary contact','Optocoupler for feedback'],
+ pins:[PP('GPIO26',Y_,'รีเลย์ IN (relay IN)'),PP('GPIO33',GN_,'ฟีดแบ็กผ่านออปโต (feedback via opto)'),PP('GND',GY_,'GND')],
+ libs:['ArduinoJson'],decl:R`#define PIN_OUT 26
+#define PIN_FB 33
+#define ACTIVE_LOW true
+bool cmdOn = false, fault = false; unsigned long cmdAt = 0;
+void setMotor(bool v) { cmdOn = v; cmdAt = millis(); digitalWrite(PIN_OUT, (v != ACTIVE_LOW) ? HIGH : LOW); }`,
+ hw:'pinMode(PIN_OUT, OUTPUT); pinMode(PIN_FB, INPUT_PULLUP); setMotor(false);',
+ cmd:R`const char* s = d["state"] | "";
+  if (!strcmp(s, "ON")) setMotor(true); else if (!strcmp(s, "OFF")) setMotor(false);`,
+ lp:R`bool running = digitalRead(PIN_FB) == LOW;
+    bool f = (millis() - cmdAt > 2000) && (running != cmdOn);
+    if (f != fault) { fault = f; pub(); }`,
+ rd:R`bool running = digitalRead(PIN_FB) == LOW;
+  snprintf(msg, sizeof msg, "{\"state\":\"%s\",\"running\":%s,\"fault\":%s}", cmdOn ? "ON" : "OFF", running ? "true" : "false", fault ? "true" : "false");`,alert:'WHERE fault = true',
+ warn:['⚠️ วงจรกำลัง 380 V ให้ช่างไฟทำ และต้องมีปุ่มหยุดฉุกเฉินแยกต่างหาก','⚠️ 380 V power wiring by an electrician, with an independent emergency stop']}),
+mk('ictrl','pumpdr','💧',['ปั๊มป้องกันเดินแห้ง','Pump with dry-run protection'],
+ ['สั่งปั๊มจากคลาวด์ แต่บอร์ดหยุดปั๊มเองทันทีถ้าถังต้นทางไม่มีน้ำ ป้องกันปั๊มพัง','Run a pump from the cloud, but the board stops it by itself if the source tank is empty'],
+ ['การตัดสินใจด้านความปลอดภัยทำในบอร์ด (ลูกลอยต่ำ) ไม่ต้องรอเน็ต คำสั่งจากคลาวด์ถูกปฏิเสธเมื่อถังแห้ง','The safety decision runs on the board (low float) with no need for the internet; cloud commands are refused when the tank is dry'],
+ {g:'out',part:'valve',ctl:{k:'sw'},max:300,parts:['ESP32 devkit','Relay module','Float switch (low level)','Water pump (rated for the relay)'],
+ pins:[PP('GPIO26',Y_,'รีเลย์ IN'),PP('GPIO27',GN_,'ลูกลอยต่ำ → GND (low float)'),PP('GND',GY_,'GND')],
+ libs:['ArduinoJson'],decl:R`#define PIN_OUT 26
+#define PIN_LOW 27
+#define ACTIVE_LOW true
+const unsigned long MAX_ON_MS = 300000UL;
+bool on = false, dry = false; unsigned long onAt = 0;
+void setPump(bool v) { on = v; onAt = millis(); digitalWrite(PIN_OUT, (v != ACTIVE_LOW) ? HIGH : LOW); }`,
+ hw:'pinMode(PIN_OUT, OUTPUT); pinMode(PIN_LOW, INPUT_PULLUP); setPump(false);',
+ cmd:R`const char* s = d["state"] | "";
+  dry = digitalRead(PIN_LOW) == HIGH;               // ลูกลอยลง = ไม่มีน้ำ
+  if (!strcmp(s, "ON") && !dry) setPump(true); else if (!strcmp(s, "OFF")) setPump(false);`,
+ lp:R`dry = digitalRead(PIN_LOW) == HIGH;
+    if (on && (dry || millis() - onAt > MAX_ON_MS)) { setPump(false); pub(); }`,
+ rd:R`snprintf(msg, sizeof msg, "{\"state\":\"%s\",\"dry\":%s}", on ? "ON" : "OFF", dry ? "true" : "false");`,alert:'WHERE dry = true'}),
+mk('ictrl','dose','🧴',['จ่ายสารเคมีตามเวลา (Dosing)','Timed chemical dosing'],
+ ['เปิดวาล์วจ่ายสารเป็นมิลลิวินาทีที่แม่นยำ แล้วปิดเอง ใช้กับคลอรีน ปุ๋ย น้ำยา','Open a dosing valve for an exact number of ms then close by itself: chlorine, fertiliser, additives'],
+ ['คำสั่ง {"pulse":1500} เปิดเอาต์พุต 1.5 วินาทีด้วย millis() ไม่ใช้ delay() จึงไม่บล็อกการรับส่ง MQTT','{"pulse":1500} opens the output for 1.5 s using millis() instead of delay(), so MQTT keeps running'],
+ {g:'out',part:'valve',ctl:{k:'pl',key:'pulse',ms:1500},parts:['ESP32 devkit','Relay or MOSFET module','Dosing solenoid valve'],
+ pins:[PP('GPIO25',Y_,'IN'),PP('GND',GY_,'GND')],libs:['ArduinoJson'],
+ decl:R`#define PIN_OUT 25
+#define ACTIVE_LOW true
+unsigned long offAt = 0; bool open_ = false; uint32_t doses = 0;
+void setOut(bool v) { open_ = v; digitalWrite(PIN_OUT, (v != ACTIVE_LOW) ? HIGH : LOW); }`,
+ hw:'pinMode(PIN_OUT, OUTPUT); setOut(false);',
+ cmd:R`if (d["pulse"].is<int>()) { int ms = constrain((int)d["pulse"], 50, 5000); setOut(true); offAt = millis() + ms; doses++; }`,
+ lp:'if (open_ && (long)(millis() - offAt) >= 0) { setOut(false); pub(); }',
+ rd:R`snprintf(msg, sizeof msg, "{\"open\":%s,\"doses\":%lu}", open_ ? "true" : "false", (unsigned long)doses);`}),
+mk('ictrl','reject','🗑️',['ตัวคัดชิ้นงานเสีย (Reject)','Reject gate for bad parts'],
+ ['เมื่อกล้อง/เซนเซอร์เจอของเสีย สั่งโซลินอยด์ดันออกจากสายพาน','When a camera or sensor finds a bad part, a solenoid pushes it off the belt'],
+ ['คำสั่ง pulse ดันชิ้นงานออกด้วยเวลาสั้นๆ พร้อมนับจำนวนชิ้นที่คัดออกเพื่อรายงานเปอร์เซ็นต์ของเสีย','A pulse command kicks the part out for a short time, and a counter reports how many were rejected'],
+ {g:'out',part:'valve',ctl:{k:'pl',key:'pulse',ms:300},parts:['ESP32 devkit','MOSFET module','Push solenoid 12/24 V','Flyback diode 1N4007'],
+ pins:[PP('GPIO25',Y_,'MOSFET gate'),PP('GND',GY_,'GND ร่วมกับ 12/24 V')],libs:['ArduinoJson'],
+ decl:R`#define PIN_OUT 25
+unsigned long offAt = 0; bool open_ = false; uint32_t rejects = 0;
+void setOut(bool v) { open_ = v; digitalWrite(PIN_OUT, v); }`,hw:'pinMode(PIN_OUT, OUTPUT); setOut(false);',
+ cmd:R`if (d["pulse"].is<int>()) { int ms = constrain((int)d["pulse"], 50, 1000); setOut(true); offAt = millis() + ms; rejects++; }`,
+ lp:'if (open_ && (long)(millis() - offAt) >= 0) { setOut(false); pub(); }',
+ rd:R`snprintf(msg, sizeof msg, "{\"rejects\":%lu}", (unsigned long)rejects);`,warn:['ใส่ไดโอด flyback คร่อมคอยล์โซลินอยด์เสมอ','Always fit a flyback diode across the solenoid coil']}),
+mk('ictrl','annun','🔔',['แผงเตือนพร้อมปุ่มรับทราบ','Alarm annunciator with acknowledge'],
+ ['เสียงเตือนดังเมื่อมีเหตุ และดับเมื่อผู้ปฏิบัติงานกดรับทราบที่ปุ่มหรือจากแอป','The buzzer sounds on an alarm and stops when the operator acknowledges at the button or in the app'],
+ ['เครื่องสถานะ 3 ขั้น: ปกติ → เตือน (ดัง) → รับทราบ (เงียบแต่ยังค้าง) คำสั่ง mode:"manual" แทนการกดปุ่ม','A 3-state machine: normal → alarm (sounding) → acknowledged (silent but latched); mode:"manual" stands in for the button'],
+ {g:'out',part:'buzz',ctl:{k:'en',key:'mode',opts:['auto','manual','off']},parts:['ESP32 devkit','Active buzzer','Push button','Alarm input (dry contact)'],
+ pins:[PP('GPIO27',Y_,'Buzzer +'),PP('GPIO32',GN_,'ปุ่มรับทราบ → GND (ack button)'),PP('GPIO33',BL_,'อินพุตสัญญาณเตือน → GND (alarm in)')],
+ libs:['ArduinoJson'],decl:R`#define BUZ 27
+#define BTN 32
+#define ALM 33
+int st = 0;                       // 0=ปกติ 1=เตือน 2=รับทราบ
+void ack() { if (st == 1) st = 2; }`,
+ hw:'pinMode(BUZ, OUTPUT); pinMode(BTN, INPUT_PULLUP); pinMode(ALM, INPUT_PULLUP);',
+ cmd:R`const char* m = d["mode"] | "";
+  if (!strcmp(m, "manual")) ack(); else if (!strcmp(m, "off")) st = 0;`,
+ lp:R`bool alarm = digitalRead(ALM) == LOW;
+    if (alarm && st == 0) { st = 1; pub(); }
+    if (!alarm && st == 2) { st = 0; pub(); }
+    if (digitalRead(BTN) == LOW && st == 1) { ack(); pub(); }
+    digitalWrite(BUZ, st == 1 && (millis() / 300) % 2);`,
+ rd:R`snprintf(msg, sizeof msg, "{\"alarm_state\":%d}", st);`}),
+mk('ictrl','intl','🔐',['อินเตอร์ล็อกประตูกับเครื่อง','Door–machine interlock'],
+ ['ไม่ให้เครื่องเริ่มเดินถ้าประตูเปิด และหยุดเครื่องทันทีถ้าประตูถูกเปิดระหว่างทำงาน','Never start with the door open, and stop at once if it opens while running'],
+ ['เงื่อนไขอินเตอร์ล็อกตรวจในลูปหลักของบอร์ด ไม่ขึ้นกับเน็ต คำสั่ง ON จากคลาวด์ถูกปฏิเสธเมื่อประตูเปิด','The interlock is checked in the board’s main loop, independent of the internet; ON from the cloud is refused while the door is open'],
+ {g:'out',part:'relay',ctl:{k:'sw'},parts:['ESP32 devkit','Relay module','Door reed or limit switch'],
+ pins:[PP('GPIO26',Y_,'รีเลย์ IN'),PP('GPIO33',GN_,'สวิตช์ประตู → GND (door switch)'),PP('GND',GY_,'GND')],libs:['ArduinoJson'],
+ decl:R`#define PIN_OUT 26
+#define PIN_DOOR 33
+#define ACTIVE_LOW true
+bool on = false;
+bool doorOpen() { return digitalRead(PIN_DOOR) == HIGH; }
+void setMachine(bool v) { on = v; digitalWrite(PIN_OUT, (v != ACTIVE_LOW) ? HIGH : LOW); }`,
+ hw:'pinMode(PIN_OUT, OUTPUT); pinMode(PIN_DOOR, INPUT_PULLUP); setMachine(false);',
+ cmd:R`const char* s = d["state"] | "";
+  if (!strcmp(s, "ON") && !doorOpen()) setMachine(true); else if (!strcmp(s, "OFF")) setMachine(false);`,
+ lp:'if (on && doorOpen()) { setMachine(false); pub(); }',
+ rd:R`snprintf(msg, sizeof msg, "{\"state\":\"%s\",\"door_open\":%s}", on ? "ON" : "OFF", doorOpen() ? "true" : "false");`,
+ warn:['⛔ นี่คือการสาธิต ไม่ใช่อุปกรณ์นิรภัยตามมาตรฐาน เครื่องจักรจริงต้องใช้รีเลย์นิรภัย','⛔ A demonstration, not a certified safety device: real machines need safety relays']}),
+mk('ictrl','oee','📊',['ตัวนับผลผลิตและอัตราต่อนาที','Production counter and rate'],
+ ['ดูจำนวนชิ้นและอัตราผลิตต่อนาทีของเครื่อง เป็นพื้นฐานของ OEE','See piece count and parts per minute: the basis of OEE'],
+ ['นับพัลส์ด้วย interrupt แล้วคำนวณอัตราจากจำนวนที่เพิ่มขึ้นในช่วงเวลา ส่งค่าสะสมและอัตรา','Count pulses by interrupt and compute the rate from the increase over the interval; report total and rate'],
+ {part:'conv',u:' ppm',d:1,val:t=>42+6*Math.sin(t/10),parts:['ESP32 devkit','Part sensor (inductive/IR)'],
+ pins:[PP('GPIO27',Y_,'OUT (ผ่านออปโต/ตัวแบ่ง)'),PP('GND',GY_,'GND')],
+ decl:R`volatile uint32_t count = 0; volatile unsigned long lastHit = 0;
+void IRAM_ATTR onHit() { unsigned long n = millis(); if (n - lastHit > 20) { count++; lastHit = n; } }
+uint32_t prevCount = 0; unsigned long prevMs = 0;`,
+ hw:'pinMode(27, INPUT_PULLUP); attachInterrupt(digitalPinToInterrupt(27), onHit, FALLING); prevMs = millis();',
+ rd:R`uint32_t c = count; float mins = (millis() - prevMs) / 60000.0f;
+  float ppm = mins > 0 ? (c - prevCount) / mins : 0; prevCount = c; prevMs = millis();
+  snprintf(msg, sizeof msg, "{\"total\":%lu,\"ppm\":%.1f}", (unsigned long)c, ppm);`})
+);
+/* ---- 3. energy ---- */
+L2.push(
+mk('energy','pzem','🔌',['มิเตอร์ไฟ AC PZEM-004T','AC energy meter PZEM-004T'],
+ ['วัดแรงดัน กระแส กำลัง พลังงาน ความถี่ และ PF ของโหลดไฟบ้านหรือเครื่องจักรขนาดเล็ก','Measure voltage, current, power, energy, frequency and PF of a mains load'],
+ ['PZEM-004T v3 คุยผ่าน UART (Modbus) ไลบรารีอ่านค่าทั้งหกให้ ถ้าอ่านไม่ได้จะคืน NaN','The PZEM-004T v3 talks UART (Modbus); the library returns all six values, or NaN on a failed read'],
+ {part:'pcb',pc:'#1f6fe5',u:' W',d:0,val:t=>1200+200*Math.sin(t/8),parts:['ESP32 devkit','PZEM-004T v3 (with CT)'],
+ pins:[PP('GPIO16',Y_,'PZEM TX → ESP32 RX2'),PP('GPIO17',GN_,'PZEM RX ← ESP32 TX2'),PP('5V',RD_,'PZEM 5 V'),PP('GND',GY_,'GND')],
+ libs:['PZEM004Tv30'],inc:'#include <PZEM004Tv30.h>',decl:'PZEM004Tv30 pzem(Serial2, 16, 17);',
+ rd:R`float v = pzem.voltage();
+  if (isnan(v)) ok = false;
+  else snprintf(msg, sizeof msg, "{\"voltage\":%.1f,\"amps\":%.2f,\"watts\":%.0f,\"kwh\":%.3f,\"hz\":%.1f,\"pf\":%.2f}", v, pzem.current(), pzem.power(), pzem.energy(), pzem.frequency(), pzem.pf());`,
+ warn:['⚠️ ด้านไฟ 220 V ของ PZEM ต้องให้ช่างไฟติดตั้งและใส่ในกล่องปิดมิดชิด','⚠️ The 220 V side of the PZEM must be installed by an electrician in a closed enclosure']}),
+mk('energy','ina','🔋',['มอนิเตอร์ไฟ DC INA219','DC power monitor INA219'],
+ ['วัดแรงดัน กระแส กำลังของวงจร DC เช่น แบตเตอรี่ พัดลม DC พัมพ์ 12 V','Measure voltage, current and power in DC circuits: batteries, DC fans, 12 V pumps'],
+ ['INA219 วัดแรงดันตกคร่อมตัวต้านทานชันต์แล้วคำนวณกระแสผ่าน I²C ใช้ได้ถึง 26 V','The INA219 senses the drop across a shunt and computes current over I²C, up to 26 V'],
+ {part:'pcb',pc:'#2b57a6',u:' mA',d:0,val:t=>350+80*Math.sin(t/6),parts:['ESP32 devkit','INA219 module'],
+ pins:[PP('GPIO21',Y_,'SDA'),PP('GPIO22',GN_,'SCL'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND'),PP('VIN+ / VIN−',BL_,'ต่ออนุกรมกับโหลด DC (in series with the load)')],
+ libs:['Adafruit INA219'],inc:'#include <Adafruit_INA219.h>',decl:'Adafruit_INA219 ina;',hw:'ina.begin();',
+ rd:R`snprintf(msg, sizeof msg, "{\"volts\":%.2f,\"ma\":%.0f,\"mw\":%.0f}", ina.getBusVoltage_V(), ina.getCurrent_mA(), ina.getPower_mW());`}),
+mk('energy','solar','☀️',['มอนิเตอร์แผงโซลาร์เซลล์','Solar panel monitor'],
+ ['ดูกำลังและพลังงานสะสมของแผงโซลาร์ ตรวจว่าแผงสกปรกหรือเสื่อมหรือไม่','Track solar power and accumulated energy; spot dirty or ageing panels'],
+ ['วัดด้วย INA219 แล้วสะสมวัตต์ชั่วโมงด้วยการคูณวัตต์กับเวลาที่ผ่านไป ค่าสะสมจะหายเมื่อบอร์ดรีเซ็ต','Measure with an INA219 and integrate watt-hours as power × elapsed time; the total resets when the board restarts'],
+ {part:'sun',u:' W',d:1,val:t=>38+25*Math.max(0,Math.sin(t/20)),parts:['ESP32 devkit','INA219 module','Solar panel ≤ 26 V'],
+ pins:[PP('GPIO21',Y_,'SDA'),PP('GPIO22',GN_,'SCL'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],libs:['Adafruit INA219'],inc:'#include <Adafruit_INA219.h>',
+ decl:'Adafruit_INA219 ina; float wh = 0; unsigned long lastMs = 0;',hw:'ina.begin(); lastMs = millis();',
+ rd:R`float w = ina.getPower_mW() / 1000.0f;
+  wh += w * (millis() - lastMs) / 3600000.0f; lastMs = millis();
+  snprintf(msg, sizeof msg, "{\"watts\":%.1f,\"volts\":%.2f,\"wh\":%.2f}", w, ina.getBusVoltage_V(), wh);`}),
+mk('energy','batsoc','🔋',['ระดับแบตเตอรี่ 12 V (SOC)','12 V battery state of charge'],
+ ['ประมาณเปอร์เซ็นต์แบตตะกั่วกรดจากแรงดัน เตือนก่อนแบตหมด','Estimate lead-acid charge from voltage and warn before it runs flat'],
+ ['ลดแรงดัน 12 V ด้วยตัวแบ่งแล้วอ่าน ADC จากนั้นแปลงเป็น % ด้วยตารางคร่าวๆ แรงดันขณะมีโหลดจะต่ำกว่าจริง','Divide 12 V down and read the ADC, then map it to % with a rough table; voltage under load reads lower than at rest'],
+ {part:'pcb',pc:'#35e07a',u:' %',d:0,val:t=>70+20*Math.sin(t/25),parts:['ESP32 devkit','100 kΩ + 33 kΩ resistors','Fuse for the sense wire'],
+ pins:[PP('GPIO34',Y_,'จุดกลางตัวแบ่ง 100k/33k (divider midpoint)'),PP('GND',GY_,'GND ร่วมกับแบต')],
+ decl:'const float DIV = 33.0 / 133.0;',hw:'analogReadResolution(12);',
+ rd:R`float v = analogReadMilliVolts(34) / 1000.0f / DIV;
+  int soc = constrain((int)((v - 11.5f) / (12.7f - 11.5f) * 100), 0, 100);   // ตารางอย่างหยาบ (rough table)
+  snprintf(msg, sizeof msg, "{\"volts\":%.2f,\"soc\":%d}", v, soc);`,alert:'WHERE soc < 20',warn:['ค่า SOC จากแรงดันเป็นค่าประมาณ ควรวัดตอนไม่มีโหลดและปรับตามชนิดแบตเตอรี่','SOC from voltage is an estimate: measure at rest and tune for your battery type']}),
+mk('energy','ct3','🔌',['กระแสไฟ 3 เฟส (CT 3 ตัว)','3-phase current, three CTs'],
+ ['ดูโหลดของแต่ละเฟส ตรวจความไม่สมดุลของเฟสในตู้ MDB','See the load on each phase and spot imbalance in a distribution board'],
+ ['อ่านเซ็นเซอร์ CT 3 ตัวบน ADC1 แล้วหาค่า RMS ของแต่ละเฟสด้วยฟังก์ชันเดียวกัน','Read three CTs on ADC1 and compute each phase’s RMS with the same function'],
+ {part:'ct',u:' A',d:1,val:t=>18+4*Math.sin(t/9),parts:['ESP32 devkit','3 × SCT-013-000','3 × 33 Ω burden + bias dividers'],
+ pins:[PP('GPIO35',Y_,'CT เฟส L1'),PP('GPIO34',GN_,'CT เฟส L2'),PP('GPIO39',BL_,'CT เฟส L3'),PP('3V3',RD_,'ตัวแบ่งไบอัส (bias)'),PP('GND',GY_,'GND')],
+ decl:R`const float CAL = 2000.0 / 33.0;
+float irms(int pin) {
+  const int N = 740; static float b[740]; double mean = 0, acc = 0;
+  for (int i = 0; i < N; i++) { b[i] = analogReadMilliVolts(pin) / 1000.0f; mean += b[i]; delayMicroseconds(500); }
+  mean /= N; for (int i = 0; i < N; i++) { double v = b[i] - mean; acc += v * v; }
+  return sqrt(acc / N) * CAL;
+}`,hw:'analogReadResolution(12);',
+ rd:R`float a = irms(35), b = irms(34), c = irms(39);
+  snprintf(msg, sizeof msg, "{\"l1\":%.1f,\"l2\":%.1f,\"l3\":%.1f}", a, b, c);`,
+ warn:['⚠️ ห้ามให้ CT เปิดวงจรขณะมีกระแส งานในตู้ไฟให้ช่างไฟทำ','⚠️ Never leave a CT open-circuit under load; panel work by an electrician']}),
+mk('energy','genhr','🛢️',['ชั่วโมงเดินเครื่องปั่นไฟ','Generator run-hours'],
+ ['นับชั่วโมงเดินเครื่องเพื่อกำหนดรอบเปลี่ยนน้ำมันและบำรุงรักษา','Count run-hours to schedule oil changes and maintenance'],
+ ['ตรวจสัญญาณ "เครื่องเดิน" ผ่านออปโต แล้วสะสมวินาทีที่เดินจริง ส่งเป็นชั่วโมง','Read a "running" signal through an optocoupler, accumulate the seconds it was on and report hours'],
+ {part:'box',pc:'#d97a1c',u:' h',d:1,val:t=>1204+t/360,parts:['ESP32 devkit','Optocoupler module (PC817)','Running signal / alternator D+'],
+ pins:[PP('GPIO33',Y_,'ออปโตเอาต์พุต (opto out)'),PP('GND',GY_,'GND')],
+ decl:R`unsigned long runMs = 0, lastMs = 0; bool run = false;`,hw:'pinMode(33, INPUT_PULLUP); lastMs = millis();',
+ rd:R`run = digitalRead(33) == LOW;
+  if (run) runMs += millis() - lastMs; lastMs = millis();
+  snprintf(msg, sizeof msg, "{\"running\":%s,\"hours\":%.2f}", run ? "true" : "false", runMs / 3600000.0);`,
+ warn:['ค่าสะสมในหน่วยความจำจะหายเมื่อรีเซ็ต ถ้าต้องการถาวรให้เก็บลง NVS (Preferences)','The total lives in RAM and resets on restart; store it in NVS (Preferences) to keep it']}),
+mk('energy','gridloss','⚡',['แจ้งไฟดับ/ไฟกลับ','Power-fail and restore alert'],
+ ['บอร์ดใช้ไฟสำรอง ตรวจว่าไฟหลักดับ แล้วส่งแจ้งเตือนทันทีก่อนแบตหมด','A battery-backed board detects mains loss and sends an alert before the battery dies'],
+ ['อแดปเตอร์ไฟหลักป้อนตัวแบ่งแรงดันเข้าขา GPIO ถ้าแรงดันหาย = ไฟดับ ส่งข้อความทันทีและเมื่อไฟกลับมา','A divider from the mains adapter feeds a GPIO; if it drops, mains is lost, and the board reports at once and again on restore'],
+ {part:'box',pc:'#e5483f',bin:true,lb:[['ไฟปกติ','Mains OK'],['ไฟดับ!','POWER LOST']],parts:['ESP32 devkit','Mains DC adapter sense (via divider)','Backup battery / power bank'],
+ pins:[PP('GPIO33',Y_,'แรงดันจากอแดปเตอร์ผ่านตัวแบ่ง (adapter voltage via divider)'),PP('GND',GY_,'GND')],
+ decl:'bool lastLost = false;',hw:'pinMode(33, INPUT);',
+ rd:R`bool lost = digitalRead(33) == LOW;
+  snprintf(msg, sizeof msg, "{\"mains_lost\":%s}", lost ? "true" : "false");`,alert:'WHERE mains_lost = true',
+ lp:R`bool lost = digitalRead(33) == LOW;
+    if (lost != lastLost) { lastLost = lost; pub(); }`,warn:['ต้องมีแบตสำรองและ Wi-Fi/เราเตอร์ที่ยังมีไฟอยู่ ไม่เช่นนั้นข้อความจะส่งออกไม่ได้','Needs a backup battery and a router that still has power, or the message cannot leave']}),
+mk('energy','plug','🔌',['ปลั๊กอัจฉริยะวัดไฟ','Smart plug with metering'],
+ ['เปิดปิดเครื่องใช้ไฟฟ้าจากแอป และดูว่าใช้ไฟเท่าไร','Switch an appliance from the app and see how much it uses'],
+ ['รีเลย์ตามคำสั่ง state และ PZEM-004T รายงานกำลังไฟของโหลด ทั้งสองส่งในข้อความเดียว','A relay follows the state command and a PZEM-004T reports the load’s power, both in one message'],
+ {g:'out',part:'relay',ctl:{k:'sw'},parts:['ESP32 devkit','Relay module','PZEM-004T v3'],
+ pins:[PP('GPIO26',Y_,'รีเลย์ IN'),PP('GPIO16',GN_,'PZEM TX'),PP('GPIO17',BL_,'PZEM RX'),PP('GND',GY_,'GND')],
+ libs:['PZEM004Tv30','ArduinoJson'],inc:'#include <PZEM004Tv30.h>',decl:R`PZEM004Tv30 pzem(Serial2, 16, 17);
+#define PIN_OUT 26
+#define ACTIVE_LOW true
+bool on = false;
+void setPlug(bool v) { on = v; digitalWrite(PIN_OUT, (v != ACTIVE_LOW) ? HIGH : LOW); }`,
+ hw:'pinMode(PIN_OUT, OUTPUT); setPlug(false);',cmd:R`const char* s = d["state"] | "";
+  if (!strcmp(s, "ON")) setPlug(true); else if (!strcmp(s, "OFF")) setPlug(false);`,
+ rd:R`float w = pzem.power(); if (isnan(w)) w = 0;
+  snprintf(msg, sizeof msg, "{\"state\":\"%s\",\"watts\":%.0f}", on ? "ON" : "OFF", w);`,
+ warn:['⚠️ งานไฟ 220 V ให้ช่างไฟทำ และจำกัดโหลดตามพิกัดรีเลย์','⚠️ Mains work by an electrician; stay within the relay rating']}),
+mk('energy','ups','🔋',['สถานะ UPS (dry contact)','UPS status (dry contacts)'],
+ ['รับรู้ว่า UPS กำลังใช้แบต แบตต่ำ หรือผิดปกติ ผ่านขาสัญญาณของ UPS','Know when a UPS is on battery, low or faulty via its contact outputs'],
+ ['อ่านหน้าสัมผัส 3 ชุดผ่านออปโตคัปเปลอร์ และส่งเมื่อมีการเปลี่ยนแปลง','Read three contacts through optocouplers and report on change'],
+ {part:'box',pc:'#2b57a6',bin:true,lb:[['ใช้ไฟหลัก','On mains'],['ใช้แบตเตอรี่!','ON BATTERY']],parts:['ESP32 devkit','3 × optocoupler','UPS with relay/dry-contact outputs'],
+ pins:[PP('GPIO32',Y_,'On battery'),PP('GPIO33',GN_,'Low battery'),PP('GPIO25',BL_,'Fault'),PP('GND',GY_,'GND')],
+ decl:'bool last[3] = {false, false, false}; const int P[3] = {32, 33, 25};',hw:'for (int i = 0; i < 3; i++) pinMode(P[i], INPUT_PULLUP);',
+ rd:R`bool b = digitalRead(P[0]) == LOW, l = digitalRead(P[1]) == LOW, f = digitalRead(P[2]) == LOW;
+  snprintf(msg, sizeof msg, "{\"on_battery\":%s,\"low_battery\":%s,\"fault\":%s}", b ? "true" : "false", l ? "true" : "false", f ? "true" : "false");`,alert:'WHERE on_battery = true'}),
+mk('energy','irrad','🌞',['ความเข้มแสงแดด (BH1750)','Sunlight intensity (BH1750)'],
+ ['เทียบกำลังที่แผงผลิตได้กับแสงที่มีจริง เพื่อดูประสิทธิภาพ','Compare what a panel produces with the light available'],
+ ['BH1750 ให้ค่าความสว่างเป็นลักซ์ผ่าน I²C ค่าแสงแดดจัดอยู่ราว 100,000 ลักซ์ (ค่า W/m² คำนวณคร่าวๆ ด้วย lux ÷ 120)','The BH1750 gives illuminance in lux over I²C; full sun is about 100,000 lux (W/m² is roughly lux ÷ 120)'],
+ {part:'sun',u:' lux',d:0,val:t=>50000+30000*Math.sin(t/20),parts:['ESP32 devkit','BH1750 module'],
+ pins:[PP('GPIO21',Y_,'SDA'),PP('GPIO22',GN_,'SCL'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ libs:['BH1750 (claws)'],inc:'#include <BH1750.h>',decl:'BH1750 lm;',hw:'Wire.begin(); lm.begin();',
+ rd:R`float lux = lm.readLightLevel();
+  if (lux < 0) ok = false;
+  else snprintf(msg, sizeof msg, "{\"lux\":%.0f,\"wm2\":%.0f}", lux, lux / 120.0f);`,warn:['BH1750 อิ่มตัวที่ราว 65,535 ลักซ์ ถ้าแดดจัดต้องใช้ตัวกรองแสงหรือเซนเซอร์ช่วงสูง','The BH1750 saturates near 65,535 lux; in strong sun use a diffuser or a high-range sensor']})
+);
+/* ---- 4. environment & agriculture ---- */
+L2.push(
+mk('env','co2','🫁',['คุณภาพอากาศ CO₂ (MH-Z19)','CO₂ air quality (MH-Z19)'],
+ ['CO₂ สูงแปลว่าห้องอับ คนง่วง ใช้คุมพัดลมระบายอากาศ โรงเรือน ห้องเรียน','High CO₂ means stale air: control ventilation in classrooms, offices and barns'],
+ ['MH-Z19 ส่งข้อมูลผ่าน UART ส่งคำสั่ง 9 ไบต์ขอค่า แล้วอ่าน 9 ไบต์กลับมา CO₂ = ไบต์ที่ 2 × 256 + ไบต์ที่ 3','The MH-Z19 speaks UART: send a 9-byte read command, read 9 bytes back, CO₂ = byte2 × 256 + byte3'],
+ {bat:'timer',part:'pcb',pc:'#2a8f5a',u:' ppm',d:0,val:t=>800+350*Math.sin(t/12),parts:['ESP32 devkit','MH-Z19B / MH-Z19C module'],
+ pins:[PP('GPIO16',Y_,'RX2 ← MH-Z19 TX'),PP('GPIO17',GN_,'TX2 → MH-Z19 RX'),PP('5V',RD_,'Vin'),PP('GND',GY_,'GND')],
+ decl:R`int readCO2() {
+  const uint8_t cmd[9] = {0xFF, 0x01, 0x86, 0, 0, 0, 0, 0, 0x79};
+  uint8_t r[9];
+  while (Serial2.available()) Serial2.read();
+  Serial2.write(cmd, 9);
+  if (Serial2.readBytes(r, 9) != 9 || r[0] != 0xFF || r[1] != 0x86) return -1;
+  return r[2] * 256 + r[3];
+}`,hw:'Serial2.begin(9600, SERIAL_8N1, 16, 17);',
+ rd:R`int ppm = readCO2();
+  if (ppm < 0) ok = false; else snprintf(msg, sizeof msg, "{\"co2\":%d}", ppm);`,alert:'WHERE co2 > 1200',warn:['MH-Z19 ใช้ไฟ 5 V และต้องอุ่นเครื่องราว 3 นาที ค่าแรกๆ ไม่นิ่ง','The MH-Z19 needs 5 V and about 3 minutes of warm-up; early readings drift']}),
+mk('env','pm','🌫️',['ฝุ่น PM2.5 (PMS5003)','PM2.5 dust (PMS5003)'],
+ ['วัดฝุ่นละเอียดในอากาศ ใช้กับสถานีวัดฝุ่น เครื่องฟอกอากาศ','Measure fine particles for dust stations and air purifiers'],
+ ['PMS5003 ส่งเฟรม 32 ไบต์ต่อเนื่อง โค้ดหาหัวเฟรม 0x42 0x4D แล้วอ่านค่า PM2.5 ที่ไบต์ 12–13','The PMS5003 streams 32-byte frames; the code finds the 0x42 0x4D header and reads PM2.5 from bytes 12–13'],
+ {part:'pcb',pc:'#777',u:' µg/m³',d:0,val:t=>38+20*Math.sin(t/11),parts:['ESP32 devkit','PMS5003 sensor'],
+ pins:[PP('GPIO16',Y_,'RX2 ← PMS TX'),PP('GPIO17',GN_,'TX2 → PMS RX'),PP('5V',RD_,'VCC'),PP('GND',GY_,'GND')],
+ decl:R`int readPM25() {
+  uint8_t b[32];
+  unsigned long t0 = millis();
+  while (millis() - t0 < 2500) {
+    if (Serial2.available() && Serial2.read() == 0x42 && Serial2.timedRead() == 0x4D) {
+      b[0] = 0x42; b[1] = 0x4D;
+      if (Serial2.readBytes(b + 2, 30) != 30) return -1;
+      return b[12] * 256 + b[13];             // PM2.5 (atmospheric, µg/m³)
+    }
+  }
+  return -1;
+}`,hw:'Serial2.begin(9600, SERIAL_8N1, 16, 17);',
+ rd:R`int pm = readPM25();
+  if (pm < 0) ok = false; else snprintf(msg, sizeof msg, "{\"pm25\":%d}", pm);`,alert:'WHERE pm25 > 50'}),
+mk('env','ph','🧪',['ค่า pH น้ำ (โพรบ + โมดูล)','Water pH (probe + module)'],
+ ['ตรวจน้ำบ่อ น้ำเลี้ยงปลา ไฮโดรโปนิกส์ ต้องสอบเทียบด้วยน้ำยามาตรฐาน','Check ponds, aquaculture and hydroponics; calibrate with buffer solutions'],
+ ['โมดูลให้แรงดันเปลี่ยนตาม pH เราวัดแรงดันที่ pH 7 และ pH 4 แล้วใช้เส้นตรงแปลงแรงดันเป็นค่า pH','The module’s voltage changes with pH; measure it at pH 7 and pH 4, then a straight line converts voltage to pH'],
+ {bat:'timer',part:'probe',pc:'#3b8ed0',u:' pH',d:2,val:t=>7.2+.5*Math.sin(t/14),parts:['ESP32 devkit','pH probe + signal module (e.g. PH-4502C)','pH 4.00 and 7.00 buffer solutions'],
+ pins:[PP('GPIO34',Y_,'PO (analog out, ≤3.3 V)'),PP('5V',RD_,'VCC'),PP('GND',GY_,'GND')],
+ decl:'const float V7 = 1.65f, V4 = 2.20f;   // วัดจากน้ำยามาตรฐานของคุณเอง (measure with your buffers)',hw:'analogReadResolution(12);',
+ rd:R`float v = 0; for (int i = 0; i < 20; i++) { v += analogReadMilliVolts(34); delay(10); }
+  v = v / 20 / 1000.0f;
+  float ph = 7.0f + (v - V7) * (4.0f - 7.0f) / (V4 - V7);
+  snprintf(msg, sizeof msg, "{\"ph\":%.2f,\"volts\":%.3f}", ph, v);`,alert:'WHERE ph < 6.0 OR ph > 8.5',warn:['โมดูล pH ส่วนมากใช้ 5 V และเอาต์พุตอาจเกิน 3.3 V ให้ตรวจและแบ่งแรงดันก่อนเข้า ESP32','Many pH modules run at 5 V and their output can exceed 3.3 V: check and divide before the ESP32']}),
+mk('env','tds','💧',['ความนำไฟฟ้า/TDS ของน้ำ','Water TDS / conductivity'],
+ ['ดูความบริสุทธิ์น้ำ RO ความเข้มข้นปุ๋ยไฮโดรโปนิกส์','Check RO purity and hydroponic nutrient strength'],
+ ['วัดแรงดันจากโพรบ TDS แล้วชดเชยตามอุณหภูมิน้ำ จากนั้นใช้สมการพหุนามแปลงเป็น ppm','Read the TDS probe voltage, compensate for water temperature, then a polynomial gives ppm'],
+ {bat:'timer',part:'probe',pc:'#d9a41e',u:' ppm',d:0,val:t=>320+60*Math.sin(t/10),parts:['ESP32 devkit','TDS sensor module (analog)'],
+ pins:[PP('GPIO35',Y_,'A (analog)'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ decl:'float waterTemp = 25.0f;   // ใช้ค่าจาก DS18B20 ได้ (use a DS18B20 for better accuracy)',hw:'analogReadResolution(12);',
+ rd:R`float v = analogReadMilliVolts(35) / 1000.0f;
+  float comp = v / (1.0f + 0.02f * (waterTemp - 25.0f));
+  float tds = (133.42f * comp * comp * comp - 255.86f * comp * comp + 857.39f * comp) * 0.5f;
+  snprintf(msg, sizeof msg, "{\"tds\":%.0f}", tds);`,alert:'WHERE tds > 600'}),
+mk('env','turb','🌊',['ความขุ่นของน้ำ','Water turbidity'],
+ ['รู้ว่าน้ำใสหรือขุ่น ใช้กับบ่อกุ้งปลา ตู้ปลา เครื่องกรอง','Know if water is clear or cloudy: ponds, aquariums, filters'],
+ ['เซนเซอร์แสงอินฟราเรดวัดแสงที่ทะลุน้ำ แรงดันสูง = น้ำใส เราแปลงเป็นเปอร์เซ็นต์ความใส ซึ่งเป็นค่าเปรียบเทียบ ไม่ใช่ NTU จริง','An IR sensor measures light passing through water: higher voltage means clearer. We turn it into a clarity percentage (relative, not true NTU)'],
+ {bat:'timer',part:'probe',pc:'#8aa0b0',u:' %',d:0,val:t=>80+12*Math.sin(t/13),parts:['ESP32 devkit','Turbidity sensor module'],
+ pins:[PP('GPIO34',Y_,'A (ผ่านตัวแบ่งแรงดันถ้า 5 V)'),PP('5V',RD_,'VCC'),PP('GND',GY_,'GND')],
+ decl:'const float V_CLEAR = 2.8f;   // แรงดันเมื่อน้ำใสสะอาด วัดเอง (measure in clean water)',hw:'analogReadResolution(12);',
+ rd:R`float v = analogReadMilliVolts(34) / 1000.0f;
+  snprintf(msg, sizeof msg, "{\"clarity\":%.0f,\"volts\":%.2f}", constrain(v / V_CLEAR * 100.0f, 0, 100), v);`,alert:'WHERE clarity < 40'}),
+mk('env','rain','🌧️',['เครื่องวัดน้ำฝน (กระดกน้ำ)','Rain gauge (tipping bucket)'],
+ ['วัดปริมาณฝนสำหรับฟาร์ม สนามกอล์ฟ สถานีอากาศ','Measure rainfall for farms, golf courses and weather stations'],
+ ['ทุกครั้งที่ถ้วยกระดก reed switch ปิดหนึ่งครั้ง นับด้วย interrupt คูณด้วยปริมาณน้ำต่อครั้ง (ส่วนใหญ่ราว 0.2–0.3 มม.)','Each bucket tip closes a reed once: count by interrupt × millimetres per tip (often 0.2–0.3 mm)'],
+ {part:'probe',pc:'#4aa3df',u:' mm',d:1,val:t=>Math.floor(t/6)*.28,parts:['ESP32 devkit','Tipping-bucket rain gauge (reed output)'],
+ pins:[PP('GPIO27',Y_,'สาย reed 1'),PP('GND',GY_,'สาย reed 2')],
+ decl:R`const float MM_PER_TIP = 0.2794f;      // ดูจากคู่มือเครื่องวัด (see your gauge manual)
+volatile uint32_t tips = 0; volatile unsigned long lastTip = 0;
+void IRAM_ATTR onTip() { unsigned long n = millis(); if (n - lastTip > 200) { tips++; lastTip = n; } }`,
+ hw:'pinMode(27, INPUT_PULLUP); attachInterrupt(digitalPinToInterrupt(27), onTip, FALLING);',
+ rd:R`snprintf(msg, sizeof msg, "{\"rain_mm\":%.1f}", tips * MM_PER_TIP);`,warn:['ค่านี้นับสะสมตั้งแต่บอร์ดเปิด ถ้าต้องการรายวันให้รีเซ็ตตอนเที่ยงคืนหรือคำนวณส่วนต่างบนคลาวด์','This is a running total since boot; reset at midnight or compute differences in the cloud']}),
+mk('env','wind','💨',['ความเร็วลม (แอนิโมมิเตอร์)','Wind speed (anemometer)'],
+ ['วัดลมสำหรับโรงเรือน แผงโซลาร์ เครน เรือ','Wind for greenhouses, solar arrays, cranes and boats'],
+ ['นับพัลส์ต่อ 3 วินาทีแล้วแปลงเป็นความถี่ ความเร็ว = ความถี่ × ค่าคงที่ของรุ่นเครื่องวัด','Count pulses over 3 s, convert to frequency, speed = frequency × the gauge’s constant'],
+ {part:'probe',pc:'#9fb0c0',u:' km/h',d:1,val:t=>14+7*Math.abs(Math.sin(t/7)),parts:['ESP32 devkit','Cup anemometer (pulse output)'],
+ pins:[PP('GPIO27',Y_,'สัญญาณพัลส์'),PP('GND',GY_,'GND')],
+ decl:R`const float KMH_PER_HZ = 2.4f;     // ดูคู่มือรุ่นที่ใช้ (check your model)
+volatile uint32_t pulses = 0;
+void IRAM_ATTR onPulse() { pulses++; }`,
+ hw:'pinMode(27, INPUT_PULLUP); attachInterrupt(digitalPinToInterrupt(27), onPulse, FALLING);',
+ rd:R`pulses = 0; delay(3000);
+  float hz = pulses / 3.0f;
+  snprintf(msg, sizeof msg, "{\"wind_kmh\":%.1f}", hz * KMH_PER_HZ);`,alert:'WHERE wind_kmh > 60'}),
+mk('env','uv','🕶️',['ดัชนี UV (GUVA-S12SD)','UV index (GUVA-S12SD)'],
+ ['เตือนแดดแรงสำหรับสนามกีฬา สระว่ายน้ำ ฟาร์มเปิดโล่ง','Warn of strong sun at sports fields, pools and open farms'],
+ ['เซนเซอร์ให้แรงดันประมาณ 0.1 V ต่อ 1 ดัชนี UV ตามเอกสารรุ่นนี้ ค่าจึงเป็นการประมาณ','The sensor gives about 0.1 V per UV index according to its datasheet, so the value is an estimate'],
+ {bat:'timer',part:'pcb',pc:'#7a3fb0',u:' UVI',d:1,val:t=>6+4*Math.sin(t/15),parts:['ESP32 devkit','GUVA-S12SD UV module'],
+ pins:[PP('GPIO34',Y_,'OUT'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ hw:'analogReadResolution(12);',rd:R`float mv = analogReadMilliVolts(34);
+  snprintf(msg, sizeof msg, "{\"uvi\":%.1f,\"mv\":%.0f}", mv / 100.0f, mv);`,alert:'WHERE uvi >= 8',warn:['ค่าประมาณเท่านั้น ไม่ใช่เครื่องมือวัดมาตรฐาน','An estimate only, not a calibrated instrument']}),
+mk('env','ghfan','🌿',['พัดลมโรงเรือนอัตโนมัติ','Greenhouse auto fan'],
+ ['เปิดพัดลมเองเมื่อร้อน หรือสั่งเปิด/ปิดเองจากแอป','Fan turns on by itself when hot, or you force it on/off from the app'],
+ ['โหมด auto เทียบอุณหภูมิ DHT22 กับเกณฑ์ (มีช่วงหน่วง 1 °C กันรีเลย์สั่น) โหมด on/off บังคับเอง','Auto mode compares the DHT22 with a threshold (1 °C hysteresis stops relay chatter); on/off force it'],
+ {g:'out',part:'fan',ctl:{k:'en',key:'mode',opts:['auto','on','off']},parts:['ESP32 devkit','DHT22','Relay module','Fan (rated for the relay)'],
+ pins:[PP('GPIO4',Y_,'DHT22 DATA'),PP('GPIO26',GN_,'Relay IN'),PP('GND',GY_,'GND')],
+ libs:['DHT sensor library','ArduinoJson'],inc:'#include <DHT.h>',decl:R`DHT dht(4, DHT22);
+#define PIN_OUT 26
+#define ACTIVE_LOW true
+const float ON_AT = 32.0f;
+String mode = "auto"; bool fanOn = false; float temp = 0;
+void setFan(bool v) { fanOn = v; digitalWrite(PIN_OUT, (v != ACTIVE_LOW) ? HIGH : LOW); }
+void control() {
+  float t = dht.readTemperature(); if (!isnan(t)) temp = t;
+  if (mode == "on") setFan(true); else if (mode == "off") setFan(false);
+  else { if (temp > ON_AT) setFan(true); else if (temp < ON_AT - 1.0f) setFan(false); }
+}`,
+ hw:'dht.begin(); pinMode(PIN_OUT, OUTPUT); setFan(false);',cmd:R`if (d["mode"].is<const char*>()) { mode = d["mode"].as<String>(); control(); }`,
+ lp:R`static unsigned long lc = 0; if (millis() - lc > 5000) { lc = millis(); bool was = fanOn; control(); if (was != fanOn) pub(); }`,
+ rd:R`snprintf(msg, sizeof msg, "{\"mode\":\"%s\",\"fan\":%s,\"temp\":%.1f}", mode.c_str(), fanOn ? "true" : "false", temp);`}),
+mk('env','irrig','🚿',['วาล์วรดน้ำพร้อมเซนเซอร์ดินกันรดซ้ำ','Irrigation valve with soil lock-out'],
+ ['สั่งรดน้ำจากแอป แต่บอร์ดไม่ยอมรดถ้าดินชื้นพอแล้ว และตัดเองเมื่อครบเวลา','Water from the app, but the board refuses if the soil is already wet and cuts off at the time limit'],
+ ['ตรวจความชื้นดินจาก ADC ก่อนเปิดวาล์ว การตัดสินใจเกิดในบอร์ด ไม่ขึ้นกับเน็ต','Checks soil moisture on the ADC before opening; the decision lives on the board, independent of the internet'],
+ {g:'out',part:'valve',ctl:{k:'sw'},max:600,parts:['ESP32 devkit','Capacitive soil sensor','Relay module','24 V AC / 12 V DC irrigation solenoid valve'],
+ pins:[PP('GPIO32',Y_,'Soil AOUT'),PP('GPIO26',GN_,'Relay IN'),PP('3V3',RD_,'Soil VCC'),PP('GND',GY_,'GND')],
+ libs:['ArduinoJson'],decl:R`#define PIN_OUT 26
+#define ACTIVE_LOW true
+const int DRY = 3200, WET = 1400;                  // สอบเทียบเอง (calibrate yourself)
+const unsigned long MAX_ON_MS = 600000UL;
+bool on = false; unsigned long onAt = 0;
+int soilPct() { return constrain(map(analogRead(32), DRY, WET, 0, 100), 0, 100); }
+void setValve(bool v) { on = v; onAt = millis(); digitalWrite(PIN_OUT, (v != ACTIVE_LOW) ? HIGH : LOW); }`,
+ hw:'analogReadResolution(12); pinMode(PIN_OUT, OUTPUT); setValve(false);',
+ cmd:R`const char* s = d["state"] | "";
+  if (!strcmp(s, "ON") && soilPct() < 70) setValve(true); else if (!strcmp(s, "OFF")) setValve(false);`,
+ lp:'if (on && millis() - onAt > MAX_ON_MS) { setValve(false); pub(); }',
+ rd:R`snprintf(msg, sizeof msg, "{\"state\":\"%s\",\"soil\":%d}", on ? "ON" : "OFF", soilPct());`})
+);
+/* ---- 5. smart building & home ---- */
+L2.push(
+mk('bldg','lock','🔐',['ล็อกประตูไฟฟ้า (ปลดล็อกชั่วคราว)','Electric door lock (timed unlock)'],
+ ['กดปลดล็อกจากแอป 3 วินาที แล้วล็อกกลับเอง พร้อมรู้ว่าประตูปิดอยู่ไหม','Unlock from the app for 3 s, then relock by itself, and know whether the door is shut'],
+ ['คำสั่ง {"unlock":3000} ปล่อยรีเลย์ 3 วินาทีด้วย millis() รีดสวิตช์รายงานสถานะประตู','{"unlock":3000} energises the relay for 3 s using millis(); a reed reports the door state'],
+ {g:'out',part:'lock',ctl:{k:'pl',key:'unlock',ms:3000},parts:['ESP32 devkit','Relay module','12 V fail-secure solenoid/strike lock','Reed switch','12 V PSU + flyback diode'],
+ pins:[PP('GPIO26',Y_,'Relay IN'),PP('GPIO33',GN_,'Reed → GND'),PP('GND',GY_,'GND')],libs:['ArduinoJson'],
+ decl:R`#define PIN_OUT 26
+#define ACTIVE_LOW true
+unsigned long offAt = 0; bool open_ = false;
+void setLock(bool v) { open_ = v; digitalWrite(PIN_OUT, (v != ACTIVE_LOW) ? HIGH : LOW); }`,
+ hw:'pinMode(PIN_OUT, OUTPUT); pinMode(33, INPUT_PULLUP); setLock(false);',
+ cmd:R`if (d["unlock"].is<int>()) { int ms = constrain((int)d["unlock"], 500, 10000); setLock(true); offAt = millis() + ms; }`,
+ lp:'if (open_ && (long)(millis() - offAt) >= 0) { setLock(false); pub(); }',
+ rd:R`snprintf(msg, sizeof msg, "{\"unlocked\":%s,\"door_closed\":%s}", open_ ? "true" : "false", digitalRead(33) == LOW ? "true" : "false");`,
+ warn:['⚠️ ห้ามใช้เป็นล็อกเดียวของทางหนีไฟ และอย่าใช้ล็อกแบบ fail-secure กับประตูหนีไฟ ควรมีกุญแจสำรอง','⚠️ Never the only lock on a fire exit; do not fit fail-secure locks on escape routes, and keep a key backup']}),
+mk('bldg','garage','🚗',['ประตูโรงรถ/ประตูรีโมต','Garage / gate opener'],
+ ['กดเหมือนรีโมต: บอร์ดแตะรีเลย์คู่ขนานกับปุ่มรีโมต และรายงานว่าประตูปิดอยู่หรือไม่','Acts like the remote button: a relay in parallel with it, and the board reports whether the door is closed'],
+ ['คำสั่ง pulse 500 ms ปิดรีเลย์แล้วปล่อย เหมือนกดปุ่ม reed ที่ราวประตูบอกว่าปิดสนิท','A 500 ms pulse closes the relay then releases it like a button press; a reed on the rail says fully closed'],
+ {g:'out',part:'relay',ctl:{k:'pl',key:'pulse',ms:500},parts:['ESP32 devkit','Relay module (dry contact)','Reed switch'],
+ pins:[PP('GPIO26',Y_,'Relay IN (NO ขนานกับปุ่มรีโมต)'),PP('GPIO33',GN_,'Reed → GND'),PP('GND',GY_,'GND')],libs:['ArduinoJson'],
+ decl:R`#define PIN_OUT 26
+#define ACTIVE_LOW true
+unsigned long offAt = 0; bool pressing = false;
+void press(bool v) { pressing = v; digitalWrite(PIN_OUT, (v != ACTIVE_LOW) ? HIGH : LOW); }`,
+ hw:'pinMode(PIN_OUT, OUTPUT); pinMode(33, INPUT_PULLUP); press(false);',
+ cmd:R`if (d["pulse"].is<int>()) { press(true); offAt = millis() + constrain((int)d["pulse"], 100, 1500); }`,
+ lp:'if (pressing && (long)(millis() - offAt) >= 0) { press(false); }',
+ rd:R`snprintf(msg, sizeof msg, "{\"closed\":%s}", digitalRead(33) == LOW ? "true" : "false");`,alert:'WHERE closed = false',
+ warn:['ใช้หน้าสัมผัสแห้งของรีเลย์เท่านั้น ห้ามต่อไฟบ้านเข้ากับมอเตอร์ประตูโดยตรง','Use the relay’s dry contact only; never wire mains straight to the opener motor']}),
+mk('bldg','curtain','🪟',['ม่านไฟฟ้า เปิด/ปิด/หยุด','Motorised curtain open / close / stop'],
+ ['สั่งม่านจากแอปหรือตั้งเวลา มีวงจรกันสั่งเปิดและปิดพร้อมกัน','Run curtains from the app or on a schedule, with protection against open and close at once'],
+ ['ใช้รีเลย์ 2 ตัว (ขึ้น/ลง) โค้ดปิดตัวหนึ่งก่อนเปิดอีกตัวเสมอ และหยุดอัตโนมัติเมื่อครบเวลา','Two relays (up/down); the code always releases one before engaging the other, and stops after a time limit'],
+ {g:'out',part:'motor',ctl:{k:'en',key:'cmd',opts:['stop','open','close']},parts:['ESP32 devkit','2-channel relay module','Curtain motor with limit switches (ใช้ตัวที่มีลิมิตในตัว)'],
+ pins:[PP('GPIO25',Y_,'Relay 1 (เปิด/open)'),PP('GPIO26',GN_,'Relay 2 (ปิด/close)'),PP('GND',GY_,'GND')],libs:['ArduinoJson'],
+ decl:R`#define R_OPEN 25
+#define R_CLOSE 26
+#define ACTIVE_LOW true
+const unsigned long RUN_MS = 25000UL;
+String state = "stop"; unsigned long startAt = 0;
+void drive(const String& c) {
+  digitalWrite(R_OPEN, ACTIVE_LOW); digitalWrite(R_CLOSE, ACTIVE_LOW);   // ปล่อยทั้งคู่ก่อน (release both first)
+  delay(150);
+  if (c == "open") digitalWrite(R_OPEN, !ACTIVE_LOW); else if (c == "close") digitalWrite(R_CLOSE, !ACTIVE_LOW);
+  state = c; startAt = millis();
+}`,
+ hw:'pinMode(R_OPEN, OUTPUT); pinMode(R_CLOSE, OUTPUT); drive("stop");',cmd:R`if (d["cmd"].is<const char*>()) drive(d["cmd"].as<String>());`,
+ lp:'if (state != "stop" && millis() - startAt > RUN_MS) { drive("stop"); pub(); }',rd:R`snprintf(msg, sizeof msg, "{\"cmd\":\"%s\"}", state.c_str());`,
+ warn:['⚠️ มอเตอร์ม่านแรงดันไฟบ้านต้องให้ช่างไฟต่อ','⚠️ Mains curtain motors must be wired by an electrician']}),
+mk('bldg','irblast','📺',['รีโมตอินฟราเรดสากล (ทีวี/แอร์)','IR blaster (TV / aircon)'],
+ ['สั่งทีวีหรืออุปกรณ์รีโมตจากแอป ประชุมห้องเรียน โรงแรม','Control TVs and IR gear from the app: meeting rooms, classrooms, hotels'],
+ ['IRremoteESP8266 ส่งรหัส NEC ผ่าน LED IR รหัสในตัวอย่างเป็นของทีวี LG ยี่ห้ออื่นต้องจับรหัสด้วยตัวอย่าง IRrecvDumpV2','IRremoteESP8266 sends NEC codes through an IR LED; the codes are an LG TV example, capture other brands with IRrecvDumpV2'],
+ {g:'out',part:'pcb',pc:'#333',ctl:{k:'en',key:'key',opts:['power','vol_up','vol_down']},parts:['ESP32 devkit','IR LED 940 nm + NPN transistor + 100 Ω','(optional) TSOP38238 receiver'],
+ pins:[PP('GPIO4',Y_,'IR LED ผ่านทรานซิสเตอร์ (via transistor)'),PP('GND',GY_,'GND')],libs:['IRremoteESP8266','ArduinoJson'],
+ inc:'#include <IRremoteESP8266.h>\n#include <IRsend.h>',decl:R`IRsend irsend(4);
+String last = "none";
+void sendKey(const String& k) {
+  if (k == "power") irsend.sendNEC(0x20DF10EF, 32);
+  else if (k == "vol_up") irsend.sendNEC(0x20DF40BF, 32);
+  else if (k == "vol_down") irsend.sendNEC(0x20DFC03F, 32);
+  else return;
+  last = k;
+}`,hw:'irsend.begin();',cmd:R`if (d["key"].is<const char*>()) sendKey(d["key"].as<String>());`,
+ rd:R`snprintf(msg, sizeof msg, "{\"last_key\":\"%s\"}", last.c_str());`,warn:['ส่งได้แบบทางเดียว ไม่รู้ว่าทีวีเปิดอยู่จริงหรือไม่','One-way only: you cannot know whether the TV really switched on']}),
+mk('bldg','rfid','💳',['เครื่องแตะบัตร RFID (RC522)','RFID card reader (RC522)'],
+ ['รู้ว่าใครแตะบัตรเข้าห้องเมื่อไร ใช้กับตู้เก็บของ ห้องเก็บยา โรงงาน','Know who tapped in when: cabinets, medicine rooms, factories'],
+ ['เมื่อมีบัตรแตะ โค้ดอ่านเลข UID แล้วส่งขึ้น AWS ทันที ฝั่งคลาวด์ค่อยเทียบรายชื่อ (บอร์ดไม่ตัดสินใจเปิดประตูเอง)','On a tap the board reads the UID and sends it to AWS at once; the cloud checks the list (the board does not decide on its own)'],
+ {part:'pcb',pc:'#2b57a6',bin:true,lb:[['รอแตะ','Waiting'],['มีบัตร!','Card!']],parts:['ESP32 devkit','MFRC522 module','13.56 MHz cards / tags'],
+ pins:[PP('GPIO5',Y_,'SDA (SS)'),PP('GPIO18',GN_,'SCK'),PP('GPIO23',BL_,'MOSI'),PP('GPIO19',VI_,'MISO'),PP('GPIO22',RD_,'RST'),PP('3V3',RD_,'3.3 V'),PP('GND',GY_,'GND')],
+ libs:['MFRC522 (miguelbalboa)'],inc:'#include <SPI.h>\n#include <MFRC522.h>',decl:R`MFRC522 rfid(5, 22);
+String lastUid = "none";`,hw:'SPI.begin(); rfid.PCD_Init();',
+ lp:R`if (rfid.PICC_IsNewCardPresent() && rfid.PICC_ReadCardSerial()) {
+      lastUid = "";
+      for (byte i = 0; i < rfid.uid.size; i++) { char h[3]; snprintf(h, 3, "%02X", rfid.uid.uidByte[i]); lastUid += h; }
+      rfid.PICC_HaltA(); pub();
+    }`,
+ rd:R`snprintf(msg, sizeof msg, "{\"uid\":\"%s\"}", lastUid.c_str());`,warn:['บัตร MIFARE ทั่วไปโคลนได้ง่าย ไม่เหมาะกับพื้นที่ความปลอดภัยสูง','Plain MIFARE cards are easy to clone: not for high-security areas']}),
+mk('bldg','occup','🧍',['นับคนเข้า-ออกห้อง','Room people counter'],
+ ['รู้จำนวนคนในห้องประชุม ร้านค้า ห้องน้ำ เพื่อคุมแอร์และไฟ','Know headcount for meeting rooms, shops and toilets to run aircon and lights'],
+ ['เซนเซอร์ IR สองจุดเรียงกัน ถ้า A ตัดก่อน B คือเข้า ถ้า B ตัดก่อน A คือออก เครื่องสถานะนับบวก/ลบ','Two IR beams in a row: A before B means in, B before A means out; a small state machine counts up or down'],
+ {part:'conv',u:' คน',d:0,val:t=>Math.max(0,Math.round(6+4*Math.sin(t/12))),parts:['ESP32 devkit','2 × IR break-beam sensor'],
+ pins:[PP('GPIO32',Y_,'Beam A → GND เมื่อถูกตัด'),PP('GPIO33',GN_,'Beam B → GND เมื่อถูกตัด'),PP('GND',GY_,'GND')],
+ decl:R`int count = 0; int stage = 0;        // 0 idle, 1 A first, 2 B first
+bool A() { return digitalRead(32) == LOW; }
+bool B() { return digitalRead(33) == LOW; }
+void scanBeams() {
+  if (stage == 0) { if (A() && !B()) stage = 1; else if (B() && !A()) stage = 2; }
+  else if (stage == 1 && B()) { count++; stage = 3; }
+  else if (stage == 2 && A()) { if (count > 0) count--; stage = 3; }
+  else if (stage == 3 && !A() && !B()) stage = 0;
+}`,hw:'pinMode(32, INPUT_PULLUP); pinMode(33, INPUT_PULLUP);',lp:'scanBeams();',
+ rd:R`snprintf(msg, sizeof msg, "{\"people\":%d}", count);`,warn:['คนเดินพร้อมกันหรือยืนค้างทำให้ผิดได้ ใช้เป็นค่าประมาณและรีเซ็ตเป็นระยะ','Side-by-side or loitering people cause errors: treat it as an estimate and reset now and then']}),
+mk('bldg','smoke','💨',['เซนเซอร์ควัน/ก๊าซ MQ-2','Smoke & gas sensor MQ-2'],
+ ['เฝ้าห้องเครื่อง ห้องครัว โกดัง ส่งแจ้งเตือนเมื่อค่าพุ่ง','Watch plant rooms, kitchens and stores and alert when the reading jumps'],
+ ['MQ-2 ต้องอุ่นเครื่องหลายสิบวินาที ค่าที่อ่านเป็นแรงดันสัมพัทธ์ ไม่ใช่ ppm จริง โค้ดแปลงเป็นเปอร์เซ็นต์เพื่อดูแนวโน้ม','The MQ-2 needs a warm-up; its reading is a relative voltage, not true ppm, so the code reports a percentage to watch trends'],
+ {part:'pcb',pc:'#444',u:' %',d:0,val:t=>12+10*Math.abs(Math.sin(t/20)),parts:['ESP32 devkit','MQ-2 module (AO output)','Divider if 5 V'],
+ pins:[PP('GPIO34',Y_,'AO (ผ่านตัวแบ่งแรงดัน)'),PP('5V',RD_,'VCC'),PP('GND',GY_,'GND')],hw:'analogReadResolution(12);',
+ rd:R`int raw = analogRead(34);
+  snprintf(msg, sizeof msg, "{\"smoke\":%d,\"raw\":%d}", raw * 100 / 4095, raw);`,alert:'WHERE smoke > 40',
+ warn:['⛔ ไม่ใช่เครื่องตรวจจับควันตามมาตรฐาน ห้ามใช้แทนอุปกรณ์ที่ได้รับรอง เป็นเพียงตัวเสริมเฝ้าระวัง','⛔ Not a certified smoke detector: never a substitute, only an extra watcher']}),
+mk('bldg','flame','🔥',['เซนเซอร์เปลวไฟ (ปลุกบอร์ด)','Flame sensor (wake-on-event)'],
+ ['เฝ้าเตา หม้อไอน้ำ ห้องเก็บสารไวไฟ บอร์ดหลับจนกว่าจะเจอแสงไฟ','Watch stoves, boilers and flammable stores; the board sleeps until it sees a flame'],
+ ['เซนเซอร์ IR เปลวไฟมีเอาต์พุตดิจิทัล ใช้ขา RTC ปลุก ESP32 จาก deep sleep แล้วส่งแจ้งเตือนทันที','The IR flame sensor has a digital output on an RTC pin that wakes the ESP32 from deep sleep to send an alert at once'],
+ {bat:'ext0',part:'pcb',pc:'#c63',bin:true,lb:[['ไม่พบไฟ','No flame'],['พบเปลวไฟ!','FLAME!']],parts:['ESP32 devkit','IR flame sensor module (DO)'],
+ pins:[PP('GPIO33',Y_,'DO (LOW เมื่อพบไฟ)'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ decl:'#define PIN_F 33',hw:'pinMode(PIN_F, INPUT);',
+ rd:R`snprintf(msg, sizeof msg, "{\"flame\":%s}", digitalRead(PIN_F) == LOW ? "true" : "false");`,wake:'esp_sleep_enable_ext0_wakeup(GPIO_NUM_33, 0);   // ปลุกเมื่อ DO = LOW',alert:'WHERE flame = true',
+ warn:['⛔ เป็นตัวเสริมเฝ้าระวัง ไม่ใช่ระบบดับเพลิงหรือเตือนไฟไหม้ตามมาตรฐาน','⛔ A supplementary watcher, not a certified fire alarm or suppression system']}),
+mk('bldg','bell','🔔',['กริ่งประตูส่งแจ้งเตือนมือถือ','Doorbell with phone alert'],
+ ['ใครกดกริ่งบ้านหรือร้าน เห็นบนมือถือทันที แม้อยู่ไกล','See on your phone as soon as someone rings, wherever you are'],
+ ['ปุ่มกดปลุก ESP32 จาก deep sleep ส่งข้อความหนึ่งครั้งแล้วหลับต่อ จึงใช้แบตเตอรี่ได้เป็นเดือน','The button wakes the ESP32 from deep sleep, one message goes out, and it sleeps again, so a battery can last months'],
+ {bat:'ext0',part:'pcb',pc:'#e5a233',bin:true,lb:[['ว่าง','Idle'],['มีคนกดกริ่ง!','Ringing!']],parts:['ESP32 devkit','Push button','10 kΩ pull-up'],
+ pins:[PP('GPIO33',Y_,'Button → GND (10 kΩ ไป 3V3)'),PP('GND',GY_,'GND')],decl:'#define PIN_B 33',hw:'pinMode(PIN_B, INPUT);',
+ rd:R`snprintf(msg, sizeof msg, "{\"ring\":%s}", digitalRead(PIN_B) == LOW ? "true" : "false");`,wake:'esp_sleep_enable_ext0_wakeup(GPIO_NUM_33, 0);',alert:'WHERE ring = true'}),
+mk('bldg','mailbox','📬',['ตู้ไปรษณีย์/ตู้พัสดุ แจ้งเมื่อมีของ','Mailbox / parcel box alert'],
+ ['รู้ว่ามีไปรษณีย์หรือพัสดุมาถึงโดยไม่ต้องเดินไปดู','Know when mail or a parcel arrives without walking out to check'],
+ ['reed switch ที่ฝาตู้ปลุกบอร์ดเมื่อเปิดฝา ส่งข้อความหนึ่งครั้งแล้วหลับต่อ','A reed on the lid wakes the board when opened, one message is sent, then it sleeps'],
+ {bat:'ext0',part:'reed',bin:true,lb:[['ปิด','Closed'],['เปิดฝา!','Lid opened!']],parts:['ESP32 devkit','Reed switch + magnet','10 kΩ resistor'],
+ pins:[PP('GPIO33',Y_,'Reed (10 kΩ ไป 3V3)'),PP('GND',GY_,'GND')],decl:'#define PIN_M 33',hw:'pinMode(PIN_M, INPUT);',
+ rd:R`snprintf(msg, sizeof msg, "{\"opened\":%s}", digitalRead(PIN_M) ? "true" : "false");`,wake:'esp_sleep_enable_ext0_wakeup(GPIO_NUM_33, digitalRead(PIN_M) ? 0 : 1);',alert:'WHERE opened = true'})
+);
+/* ---- 6. tracking & mobility ---- */
+const GPSDECL=R`TinyGPSPlus gps;
+void feedGPS(unsigned long ms) { unsigned long t0 = millis(); do { while (Serial2.available()) gps.encode(Serial2.read()); } while (millis() - t0 < ms); }`;
+L2.push(
+mk('mob','gpstrk','📍',['ตัวติดตามตำแหน่ง GPS (NEO-6M)','GPS tracker (NEO-6M)'],
+ ['ดูตำแหน่งและความเร็วของรถ รถเครน เรือ หรือสินค้าบนแผนที่','See position and speed of a vehicle, a crane, a boat or cargo'],
+ ['โมดูล GPS ส่งประโยค NMEA ผ่าน UART ไลบรารี TinyGPSPlus แกะเป็นละติจูด ลองจิจูด ความเร็ว และจำนวนดาวเทียม','The GPS module streams NMEA sentences over UART; TinyGPSPlus decodes latitude, longitude, speed and satellite count'],
+ {bat:'timer',part:'gps',u:' km/h',d:0,val:t=>38+14*Math.sin(t/9),parts:['ESP32 devkit','NEO-6M / NEO-M8N GPS module + antenna'],
+ pins:[PP('GPIO16',Y_,'RX2 ← GPS TX'),PP('GPIO17',GN_,'TX2 → GPS RX'),PP('3V3',RD_,'VCC (หรือ 5 V ตามโมดูล)'),PP('GND',GY_,'GND')],
+ libs:['TinyGPSPlus'],inc:'#include <TinyGPSPlus.h>',decl:GPSDECL,hw:'Serial2.begin(9600, SERIAL_8N1, 16, 17);',
+ rd:R`feedGPS(1500);
+  if (!gps.location.isValid()) ok = false;
+  else snprintf(msg, sizeof msg, "{\"lat\":%.6f,\"lon\":%.6f,\"kmh\":%.1f,\"sats\":%d}", gps.location.lat(), gps.location.lng(), gps.speed.kmph(), (int)gps.satellites.value());`,
+ lp:'while (Serial2.available()) gps.encode(Serial2.read());',
+ warn:['ต้องอยู่กลางแจ้งหรือใกล้หน้าต่าง จับสัญญาณครั้งแรกอาจนาน 30 วินาทีถึงหลายนาที และโหมดหลับลึกจะเสียเวลาจับสัญญาณทุกครั้งถ้าโมดูลไม่ได้ต่อแบตสำรอง','Needs open sky; the first fix can take 30 s to several minutes, and deep sleep repeats that wait unless the module has a backup battery']}),
+mk('mob','geofence','🗺️',['รั้วเสมือน (Geofence) แจ้งเมื่อออกนอกพื้นที่','Geofence alert'],
+ ['รถหรือสินค้าออกนอกพื้นที่ที่กำหนด แจ้งเตือนทันที','A vehicle or asset leaves the allowed area and you are alerted at once'],
+ ['คำนวณระยะจากจุดศูนย์กลางรั้วด้วย distanceBetween ถ้าเกินรัศมี outside = true ตั้งค่ารัศมีไว้กว้างกว่าความคลาดเคลื่อน GPS (หลายเมตร)','Distance from the fence centre via distanceBetween; beyond the radius outside = true. Keep the radius larger than GPS error (several metres)'],
+ {part:'gps',bin:true,lb:[['ในพื้นที่','Inside'],['ออกนอกรั้ว!','OUTSIDE!']],parts:['ESP32 devkit','NEO-6M GPS module'],
+ pins:[PP('GPIO16',Y_,'RX2 ← GPS TX'),PP('GPIO17',GN_,'TX2 → GPS RX'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ libs:['TinyGPSPlus'],inc:'#include <TinyGPSPlus.h>',decl:GPSDECL+R`
+const double FENCE_LAT = 13.7563, FENCE_LON = 100.5018;   // ตั้งเป็นพิกัดของคุณ (your fence centre)
+const double FENCE_R_M = 300.0;`,hw:'Serial2.begin(9600, SERIAL_8N1, 16, 17);',
+ rd:R`feedGPS(1500);
+  if (!gps.location.isValid()) ok = false;
+  else { double dist = TinyGPSPlus::distanceBetween(gps.location.lat(), gps.location.lng(), FENCE_LAT, FENCE_LON);
+    snprintf(msg, sizeof msg, "{\"dist_m\":%.0f,\"outside\":%s}", dist, dist > FENCE_R_M ? "true" : "false"); }`,
+ lp:'while (Serial2.available()) gps.encode(Serial2.read());',alert:'WHERE outside = true'}),
+mk('mob','coldtruck','🚛',['รถห้องเย็น อุณหภูมิ + ประตูตู้','Reefer truck temperature + door'],
+ ['ดูอุณหภูมิตู้เย็นรถขนส่งอาหารและวัคซีน และรู้เมื่อประตูถูกเปิดนาน','Watch food and vaccine truck temperature and spot a door left open'],
+ ['DS18B20 วัดอุณหภูมิ reed switch ตรวจประตูท้าย ส่งทั้งสองค่ารวมกัน ถ้าไม่มี GPS จะรู้เพียงสถานะ ถ้าต้องการตำแหน่งให้ต่อ Lab GPS ร่วม','A DS18B20 reads temperature, a reed watches the rear door, both go in one message; add the GPS lab for position'],
+ {bat:'timer',part:'ds',u:'°C',d:1,val:t=>3.5+1.2*Math.sin(t/10),parts:['ESP32 devkit','Waterproof DS18B20','4.7 kΩ resistor','Reed switch + magnet'],
+ pins:[PP('GPIO4',Y_,'DS18B20 DATA (+4.7 kΩ ไป 3V3)'),PP('GPIO33',GN_,'Reed → GND'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ libs:['OneWire','DallasTemperature'],inc:'#include <OneWire.h>\n#include <DallasTemperature.h>',decl:'OneWire ow(4); DallasTemperature ds(&ow);',hw:'ds.begin(); pinMode(33, INPUT_PULLUP);',
+ rd:R`ds.requestTemperatures(); float t = ds.getTempCByIndex(0);
+  if (t == DEVICE_DISCONNECTED_C) ok = false;
+  else snprintf(msg, sizeof msg, "{\"temp\":%.1f,\"door_open\":%s}", t, digitalRead(33) == HIGH ? "true" : "false");`,alert:'WHERE temp > 8'}),
+mk('mob','fuel','⛽',['ระดับน้ำมัน (ตัวส่งแบบลูกลอย)','Fuel level (float sender)'],
+ ['ดูระดับน้ำมันรถ เครื่องปั่นไฟ ถังน้ำมันเครื่องจักร','Check vehicle, generator and machine fuel tanks'],
+ ['ตัวส่งแบบลูกลอยคือตัวต้านทานที่เปลี่ยนค่า ต่อกับตัวต้านทานคงที่เป็นตัวแบ่งแรงดัน แล้วแปลงแรงดันเป็น % ตามค่าถังว่าง/เต็มที่วัดเอง','A float sender is a variable resistor; with a fixed resistor it forms a divider, and voltage maps to % between your measured empty and full values'],
+ {bat:'timer',part:'tank',u:' %',d:0,val:t=>64-(t/10)%40,parts:['ESP32 devkit','Fuel level sender (resistive)','220 Ω resistor'],
+ pins:[PP('GPIO34',Y_,'จุดกลางตัวแบ่ง (divider midpoint)'),PP('3V3',RD_,'3V3 → R คงที่ 220 Ω'),PP('GND',GY_,'GND ← ตัวส่ง (sender)')],
+ decl:'const int MV_EMPTY = 2400, MV_FULL = 500;   // วัดเองตอนถังว่าง/เต็ม (measure when empty/full)',hw:'analogReadResolution(12);',
+ rd:R`int mv = analogReadMilliVolts(34);
+  snprintf(msg, sizeof msg, "{\"fuel\":%d,\"mv\":%d}", constrain(map(mv, MV_EMPTY, MV_FULL, 0, 100), 0, 100), mv);`,alert:'WHERE fuel < 15',warn:['ห้ามต่อสายเข้าตัวส่งในถังน้ำมันเองถ้าไม่มีความรู้ด้านพื้นที่เสี่ยงระเบิด','Do not wire into a fuel tank sender yourself without hazardous-area knowledge']}),
+mk('mob','vbat','🔋',['แบตรถ 12 V + สถานะสวิตช์กุญแจ','Vehicle 12 V battery + ignition'],
+ ['รู้ว่าแบตรถอ่อนก่อนสตาร์ทไม่ติด และรู้ว่ารถเปิดเครื่องอยู่หรือไม่','Know the battery is weak before it fails to start, and whether the engine is on'],
+ ['ตัวต้านทานแบ่งแรงดันลด 12–15 V ให้ต่ำกว่า 3.3 V ส่วนสถานะกุญแจอ่านผ่านออปโตคัปเปลอร์','A divider reduces 12–15 V below 3.3 V; ignition state comes through an optocoupler'],
+ {bat:'timer',part:'pcb',pc:'#e5483f',u:' V',d:2,val:t=>12.6+.4*Math.sin(t/12),parts:['ESP32 devkit','100 kΩ + 33 kΩ resistors','Fuse 1 A','PC817 optocoupler'],
+ pins:[PP('GPIO34',Y_,'ตัวแบ่ง 100k/33k (divider)'),PP('GPIO33',GN_,'Opto output (ignition)'),PP('GND',GY_,'GND ร่วมกับตัวถังรถ')],
+ decl:'const float DIV = 33.0f / 133.0f;',hw:'analogReadResolution(12); pinMode(33, INPUT_PULLUP);',
+ rd:R`float v = analogReadMilliVolts(34) / 1000.0f / DIV;
+  snprintf(msg, sizeof msg, "{\"volts\":%.2f,\"ignition\":%s}", v, digitalRead(33) == LOW ? "true" : "false");`,alert:'WHERE volts < 11.8',warn:['ต่อฟิวส์ใกล้ขั้วแบตเสมอ และอย่าให้บอร์ดดึงไฟตลอดจนแบตแห้งเมื่อจอดนาน','Always fuse near the battery terminal and mind the board’s drain during long parking']}),
+mk('mob','harsh','🛑',['พฤติกรรมขับขี่ (เบรกกะทันหัน)','Harsh driving (hard braking)'],
+ ['นับครั้งที่เบรก เร่ง หรือเลี้ยวแรงเกินไปสำหรับรถบริษัท','Count hard braking, acceleration or cornering in fleet vehicles'],
+ ['MPU6050 วัดความเร่ง โค้ดตรวจทุก 20 มิลลิวินาที ถ้าขนาดเกินเกณฑ์นับเป็นหนึ่งเหตุการณ์ (มีช่วงหน่วงกันนับซ้ำ)','The MPU6050 gives acceleration; the loop samples every 20 ms and counts an event when magnitude passes the threshold (with a hold-off)'],
+ {part:'pcb',pc:'#2a6fd0',u:' ครั้ง',d:0,val:t=>Math.floor(t/18),parts:['ESP32 devkit','MPU6050 module'],
+ pins:[PP('GPIO21',Y_,'SDA'),PP('GPIO22',GN_,'SCL'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ libs:['Adafruit MPU6050','Adafruit Unified Sensor'],inc:'#include <Adafruit_MPU6050.h>',decl:R`Adafruit_MPU6050 mpu;
+uint32_t events = 0; float peak = 0; unsigned long holdUntil = 0;
+const float LIMIT = 4.5f;      // m/s² เหนือแรงโน้มถ่วง (above gravity)`,hw:'mpu.begin();',
+ lp:R`static unsigned long ls = 0;
+    if (millis() - ls >= 20) { ls = millis(); sensors_event_t a, g, t; mpu.getEvent(&a, &g, &t);
+      float m = fabs(sqrt(a.acceleration.x * a.acceleration.x + a.acceleration.y * a.acceleration.y + a.acceleration.z * a.acceleration.z) - 9.8f);
+      if (m > peak) peak = m;
+      if (m > LIMIT && millis() > holdUntil) { events++; holdUntil = millis() + 2000; pub(); } }`,
+ rd:R`snprintf(msg, sizeof msg, "{\"events\":%lu,\"peak\":%.1f}", (unsigned long)events, peak);`,warn:['ต้องยึดเซนเซอร์ให้แน่นและตั้งทิศให้คงที่กับตัวรถ','Fix the sensor firmly and keep its orientation constant relative to the vehicle']}),
+mk('mob','tilt','↩️',['ตรวจรถ/ตู้เอียงหรือล้ม','Tip-over / tilt alert'],
+ ['รู้ทันทีที่เครื่องจักร ถังแก๊ส หรือตู้สินค้าล้ม','Know at once when a machine, gas cylinder or cargo box tips over'],
+ ['สวิตช์เอียงปิดวงจรเมื่อเอียงเกินมุมหนึ่ง ใช้ปลุก ESP32 จาก deep sleep ส่งแจ้งเตือนแล้วหลับต่อ','A tilt switch closes past an angle and wakes the ESP32 from deep sleep to send an alert'],
+ {bat:'ext0',part:'pcb',pc:'#7a3fb0',bin:true,lb:[['ตั้งตรง','Upright'],['ล้ม/เอียง!','TILTED!']],parts:['ESP32 devkit','Tilt switch SW-520D','10 kΩ'],
+ pins:[PP('GPIO33',Y_,'Tilt switch (10 kΩ ไป 3V3)'),PP('GND',GY_,'GND')],decl:'#define PIN_T 33',hw:'pinMode(PIN_T, INPUT);',
+ rd:R`snprintf(msg, sizeof msg, "{\"tilted\":%s}", digitalRead(PIN_T) == LOW ? "true" : "false");`,wake:'esp_sleep_enable_ext0_wakeup(GPIO_NUM_33, digitalRead(PIN_T) ? 0 : 1);',alert:'WHERE tilted = true'}),
+mk('mob','shock','📦',['ตัวบันทึกแรงกระแทกสินค้า','Shock logger for shipments'],
+ ['รู้ว่าพัสดุเปราะบางถูกโยนหรือกระแทกแรงแค่ไหนระหว่างขนส่ง','Learn how hard a fragile parcel was dropped or knocked in transit'],
+ ['ADXL345 วัดความเร่งต่อเนื่อง โค้ดเก็บค่าสูงสุด (peak) ระหว่างรอบรายงาน ส่งค่าสูงสุดแล้วรีเซ็ต','The ADXL345 is sampled continuously, the code keeps the peak between reports, sends it and resets'],
+ {part:'pcb',pc:'#1f6fe5',u:' g',d:1,val:t=>.5+3*Math.max(0,Math.sin(t/7)),parts:['ESP32 devkit','ADXL345 module'],
+ pins:[PP('GPIO21',Y_,'SDA'),PP('GPIO22',GN_,'SCL'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ libs:['Adafruit ADXL345','Adafruit Unified Sensor'],inc:'#include <Adafruit_ADXL345_U.h>',decl:'Adafruit_ADXL345_Unified accel(12345); float peakG = 0;',hw:'accel.begin(); accel.setRange(ADXL345_RANGE_16_G);',
+ lp:R`sensors_event_t e; accel.getEvent(&e);
+    float g = sqrt(e.acceleration.x * e.acceleration.x + e.acceleration.y * e.acceleration.y + e.acceleration.z * e.acceleration.z) / 9.8f;
+    if (g > peakG) peakG = g;`,
+ rd:R`snprintf(msg, sizeof msg, "{\"peak_g\":%.1f}", peakG); peakG = 0;`,alert:'WHERE peak_g > 5'}),
+mk('mob','wifiloc','📶',['ตำแหน่งในอาคารจากสัญญาณ Wi-Fi','Indoor location from Wi-Fi signals'],
+ ['ติดตามรถเข็น พาเลท เครื่องมือ ในโกดังที่ GPS ใช้ไม่ได้','Track carts, pallets and tools in warehouses where GPS fails'],
+ ['สแกน Wi-Fi รอบตัว เลือก 3 สัญญาณแรงสุดส่ง BSSID กับ RSSI ฝั่งคลาวด์เทียบกับแผนที่ตำแหน่งเราเตอร์เพื่อประมาณห้อง/โซน','Scan nearby Wi-Fi, send the strongest three BSSID/RSSI pairs, and the cloud matches them with a map of access points to estimate the zone'],
+ {part:'gps',u:' AP',d:0,val:t=>9+Math.round(3*Math.sin(t/10)),parts:['ESP32 devkit'],pins:[],
+ decl:'',hw:'WiFi.mode(WIFI_STA);',
+ rd:R`int n = WiFi.scanNetworks();
+  if (n <= 0) ok = false;
+  else { int a = 0, b = -1, c = -1;
+    for (int i = 1; i < n; i++) if (WiFi.RSSI(i) > WiFi.RSSI(a)) a = i;
+    for (int i = 0; i < n; i++) if (i != a && (b < 0 || WiFi.RSSI(i) > WiFi.RSSI(b))) b = i;
+    for (int i = 0; i < n; i++) if (i != a && i != b && (c < 0 || WiFi.RSSI(i) > WiFi.RSSI(c))) c = i;
+    snprintf(msg, sizeof msg, "{\"n\":%d,\"ap\":[[\"%s\",%d],[\"%s\",%d],[\"%s\",%d]]}", n,
+      WiFi.BSSIDstr(a).c_str(), WiFi.RSSI(a), b >= 0 ? WiFi.BSSIDstr(b).c_str() : "-", b >= 0 ? WiFi.RSSI(b) : 0, c >= 0 ? WiFi.BSSIDstr(c).c_str() : "-", c >= 0 ? WiFi.RSSI(c) : 0); }
+  WiFi.scanDelete();`,warn:['การสแกนระหว่างเชื่อมต่อ Wi-Fi ทำให้การรับส่งสะดุดชั่วคราว ความแม่นยำระดับโซน ไม่ใช่ระดับเมตร','Scanning while connected briefly disturbs traffic; accuracy is zone-level, not metre-level']}),
+mk('mob','park','🅿️',['ช่องจอดรถ ว่าง/ไม่ว่าง','Parking bay occupancy'],
+ ['ดูว่าช่องจอดว่างหรือไม่ ลานจอดรถโรงงาน อาคารสำนักงาน','See whether a bay is free: factory yards and office car parks'],
+ ['เซนเซอร์อัลตราโซนิกวัดระยะถึงรถ ถ้าน้อยกว่า 150 ซม. ถือว่ามีรถจอด ใช้ค่าเฉลี่ยหลายครั้งกันค่าเพี้ยน','An ultrasonic sensor measures the distance to the car; under 150 cm means occupied, averaged over several reads to filter noise'],
+ {bat:'timer',part:'sonar',bin:true,lb:[['ว่าง','Free'],['มีรถจอด','Occupied']],parts:['ESP32 devkit','JSN-SR04T (waterproof) or HC-SR04','Voltage divider for ECHO'],
+ pins:[PP('GPIO26',Y_,'TRIG'),PP('GPIO27',GN_,'ECHO (ผ่านตัวแบ่ง 5V→3.3V)'),PP('5V',RD_,'VCC'),PP('GND',GY_,'GND')],
+ decl:R`float distCm() {
+  digitalWrite(26, LOW); delayMicroseconds(2); digitalWrite(26, HIGH); delayMicroseconds(10); digitalWrite(26, LOW);
+  long us = pulseIn(27, HIGH, 30000); return us ? us * 0.0343f / 2.0f : -1;
+}`,hw:'pinMode(26, OUTPUT); pinMode(27, INPUT);',
+ rd:R`float s = 0; int n = 0;
+  for (int i = 0; i < 5; i++) { float d = distCm(); if (d > 0) { s += d; n++; } delay(60); }
+  if (!n) ok = false;
+  else snprintf(msg, sizeof msg, "{\"occupied\":%s,\"dist_cm\":%.0f}", (s / n) < 150 ? "true" : "false", s / n);`})
+);
+/* ---- 7. space & satellites ---- */
+L2.push(
+mk('space','iss','🛰️',['ตำแหน่งสถานีอวกาศนานาชาติ (ISS) สด','Live ISS position'],
+ ['ดูว่า ISS บินอยู่เหนือจุดไหนของโลก ความสูง ความเร็ว แล้วส่งขึ้น CoreDash','See where the ISS is over Earth, its altitude and speed, in CoreDash'],
+ ['ESP32 ไม่ได้คุยกับดาวเทียมโดยตรง แต่ดึง JSON จาก API สาธารณะ wheretheiss.at ผ่านอินเทอร์เน็ต แล้วส่งต่อขึ้น AWS ค่าละติจูด ลองจิจูด ความสูง (กม.) ความเร็ว (กม./ชม.)','The ESP32 does not talk to the satellite: it fetches JSON from the public wheretheiss.at API over the internet and forwards it to AWS (latitude, longitude, altitude km, speed km/h)'],
+ {part:'sat',u:' km/h',d:0,val:t=>27570+30*Math.sin(t/9),every:30000,parts:['ESP32 devkit (ไม่ต้องมีเซนเซอร์ no sensor needed)'],pins:[],
+ libs:['ArduinoJson'],inc:APIINC,decl:HTTPGET,
+ rd:R`String b = httpGet("https://api.wheretheiss.at/v1/satellites/25544", true);
+  JsonDocument j;
+  if (b.isEmpty() || deserializeJson(j, b)) ok = false;
+  else snprintf(msg, sizeof msg, "{\"lat\":%.3f,\"lon\":%.3f,\"alt_km\":%.1f,\"kmh\":%.0f}", (float)j["latitude"], (float)j["longitude"], (float)j["altitude"], (float)j["velocity"]);`,
+ warn:SATWARN}),
+mk('space','astros','👩‍🚀',['มีมนุษย์อยู่ในอวกาศกี่คน','How many people are in space'],
+ ['แสดงจำนวนนักบินอวกาศบนวงโคจรตอนนี้ เหมาะทำป้ายหน้าห้องเรียนวิทยาศาสตร์','Show the astronaut count in orbit right now: a nice science-classroom display'],
+ ['เรียก Open Notify (astros.json) แล้วอ่านฟิลด์ number ข้อมูลเป็น HTTP ธรรมดา ไม่ใช่ HTTPS และเป็นบริการอาสาสมัคร ควรเรียกห่างๆ','Call Open Notify (astros.json) and read the number field. It is plain HTTP and run by volunteers, so call it sparingly'],
+ {part:'sat',u:' คน',d:0,val:t=>10,every:300000,parts:['ESP32 devkit'],pins:[],libs:['ArduinoJson'],inc:APIINC,decl:HTTPGET,
+ rd:R`String b = httpGet("http://api.open-notify.org/astros.json", false);
+  JsonDocument j;
+  if (b.isEmpty() || deserializeJson(j, b)) ok = false;
+  else snprintf(msg, sizeof msg, "{\"people\":%d}", (int)j["number"]);`,warn:SATWARN}),
+mk('space','apod','🌌',['ภาพดาราศาสตร์ประจำวันของ NASA (APOD)','NASA Astronomy Picture of the Day'],
+ ['ดึงชื่อภาพดาราศาสตร์ประจำวันมาแสดงบนจอ OLED หรือแดชบอร์ด','Fetch the title of NASA’s daily astronomy picture for an OLED or dashboard'],
+ ['เรียก api.nasa.gov/planetary/apod ด้วยคีย์ของคุณ (DEMO_KEY จำกัด 30 ครั้งต่อชั่วโมง และ 50 ครั้งต่อวัน) อ่านชื่อภาพและวันที่ ภาพวันหนึ่งเปลี่ยนครั้งเดียว จึงเรียกวันละไม่กี่ครั้งก็พอ','Calls api.nasa.gov/planetary/apod with your key (DEMO_KEY: 30 per hour, 50 per day). Read the title and date; it changes once a day so a few calls a day is enough'],
+ {part:'sat',u:' ภาพ',d:0,val:t=>1,every:3600000,parts:['ESP32 devkit'],pins:[],libs:['ArduinoJson'],inc:APIINC,decl:NASAKEY+HTTPGET,
+ rd:R`String b = httpGet(String("https://api.nasa.gov/planetary/apod?api_key=") + NASA_KEY, true);
+  JsonDocument j;
+  if (b.isEmpty() || deserializeJson(j, b)) ok = false;
+  else { char ti[56]; snprintf(ti, sizeof ti, "%.52s", (const char*)(j["title"] | "-"));
+    for (char* p = ti; *p; p++) if (*p == '"' || *p == '\\') *p = ' ';
+    snprintf(msg, sizeof msg, "{\"date\":\"%.10s\",\"title\":\"%s\"}", (const char*)(j["date"] | "-"), ti); }`,warn:SATWARN}),
+mk('space','neo','☄️',['ดาวเคราะห์น้อยที่เฉียดโลกวันนี้ (NeoWs)','Near-Earth asteroids today (NeoWs)'],
+ ['นับจำนวนดาวเคราะห์น้อยที่ NASA รายงานว่าเข้าใกล้โลกในวันนี้ เป็นข้อมูลน่ารู้ ไม่ใช่การเตือนภัย','Count asteroids NASA lists as approaching Earth today: a curiosity, not a hazard warning'],
+ ['เรียก NeoWs feed ด้วยวันที่วันนี้ (จากเวลา NTP) อ่านฟิลด์ element_count ใช้ช่วงวันที่ไม่เกิน 7 วัน','Calls the NeoWs feed with today’s date (from NTP) and reads element_count; a date range may not exceed 7 days'],
+ {part:'sat',u:' ดวง',d:0,val:t=>8+Math.round(3*Math.sin(t/20)),every:3600000,parts:['ESP32 devkit'],pins:[],libs:['ArduinoJson'],inc:APIINC,decl:NASAKEY+HTTPGET,
+ rd:R`String d = today(0);
+  String b = httpGet("https://api.nasa.gov/neo/rest/v1/feed?start_date=" + d + "&end_date=" + d + "&api_key=" + NASA_KEY, true);
+  JsonDocument f; f["element_count"] = true;
+  JsonDocument j;
+  if (b.isEmpty() || deserializeJson(j, b, DeserializationOption::Filter(f))) ok = false;
+  else snprintf(msg, sizeof msg, "{\"asteroids\":%d,\"date\":\"%s\"}", (int)j["element_count"], d.c_str());`,warn:SATWARN}),
+mk('space','kp','🌠',['พายุสุริยะ ดัชนี Kp (NOAA)','Geomagnetic storm Kp index (NOAA)'],
+ ['ดู Kp ซึ่งบอกกิจกรรมแม่เหล็กโลกจากลมสุริยะ ค่าสูงมีผลต่อ GPS วิทยุ และเกิดแสงเหนือ-ใต้','Kp shows geomagnetic activity from the solar wind; high values affect GPS, radio and bring auroras'],
+ ['ดึงไฟล์ JSON ของ NOAA SWPC (ไม่ใช่ NASA) แล้วอ่านค่าล่าสุด รูปแบบไฟล์อาจเปลี่ยน NOAA ประกาศปรับรูปแบบข้อมูลไว้ โค้ดจึงรองรับทั้งแบบตารางและแบบออบเจ็กต์ ตรวจดูเอกสารก่อนใช้งานจริง','Fetches a NOAA SWPC JSON file (NOAA, not NASA) and reads the latest row. NOAA has announced data-format changes, so the code handles both table and object rows; check the docs before relying on it'],
+ {part:'sun',u:' Kp',d:1,val:t=>3+1.5*Math.sin(t/17),every:600000,parts:['ESP32 devkit'],pins:[],libs:['ArduinoJson'],inc:APIINC,decl:HTTPGET,
+ rd:R`String b = httpGet("https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json", true);
+  JsonDocument j;
+  if (b.isEmpty() || deserializeJson(j, b) || !j.is<JsonArray>() || j.size() < 2) ok = false;
+  else { JsonVariant last = j[j.size() - 1]; float kp;
+    if (last.is<JsonArray>()) kp = atof(last[1] | "0");            // แบบตาราง: [เวลา, Kp, ...]
+    else kp = last["Kp"] | last["kp_index"] | 0.0f;                  // แบบออบเจ็กต์
+    snprintf(msg, sizeof msg, "{\"kp\":%.1f}", kp); }`,alert:'WHERE kp >= 5',warn:SATWARN}),
+mk('space','eonet','🌋',['เหตุการณ์ธรรมชาติทั่วโลกจากดาวเทียม (EONET)','Natural events from satellites (EONET)'],
+ ['นับไฟป่า พายุ ภูเขาไฟ ที่ NASA EONET รายงานว่ายังเปิดอยู่ และแสดงเหตุการณ์ล่าสุด','Count open wildfires, storms and volcanoes in NASA EONET and show the latest event'],
+ ['EONET v3 ไม่ต้องใช้คีย์ ข้อมูลใหญ่ จึงใช้ตัวกรอง ArduinoJson เก็บเฉพาะชื่อเหตุการณ์เพื่อประหยัด RAM ขอเพียง 5 รายการ','EONET v3 needs no key; the response is large, so an ArduinoJson filter keeps only event titles to save RAM, requesting just 5 items'],
+ {part:'sat',u:' เหตุ',d:0,val:t=>5,every:1800000,parts:['ESP32 devkit'],pins:[],libs:['ArduinoJson'],inc:APIINC,decl:HTTPGET,
+ rd:R`String b = httpGet("https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=5", true);
+  JsonDocument f; f["events"][0]["title"] = true;
+  JsonDocument j;
+  if (b.isEmpty() || deserializeJson(j, b, DeserializationOption::Filter(f))) ok = false;
+  else { char ti[60]; snprintf(ti, sizeof ti, "%.56s", (const char*)(j["events"][0]["title"] | "-"));
+    for (char* p = ti; *p; p++) if (*p == '"' || *p == '\\') *p = ' ';
+    snprintf(msg, sizeof msg, "{\"events\":%d,\"latest\":\"%s\"}", (int)j["events"].size(), ti); }`,warn:SATWARN}),
+mk('space','power','🌞',['แสงอาทิตย์ที่ตกลงพื้นจริงจากข้อมูล NASA POWER','Solar irradiance from NASA POWER'],
+ ['เทียบพลังงานแสงที่ NASA ประเมินสำหรับพิกัดคุณกับที่แผงโซลาร์ผลิตได้จริง','Compare NASA’s estimate of sunlight at your coordinates with what your panel really produces'],
+ ['NASA POWER ให้ค่ารายวันตามพิกัด ไม่ต้องใช้คีย์ แต่ข้อมูลล่าช้าหลายวัน โค้ดจึงขอย้อนหลัง 5 วัน ค่า -999 หมายถึงไม่มีข้อมูล','NASA POWER gives daily values per coordinate with no key but lags by days, so the code asks 5 days back; -999 means missing'],
+ {part:'sun',u:' kWh/m²',d:1,val:t=>5.2+.8*Math.sin(t/20),every:3600000,parts:['ESP32 devkit'],pins:[],libs:['ArduinoJson'],inc:APIINC,
+ decl:R`const float LAT = 13.75f, LON = 100.50f;   // ตั้งเป็นพิกัดของคุณ (your coordinates)
+`+HTTPGET,
+ rd:R`String d = today(5); String ds = d.substring(0, 4) + d.substring(5, 7) + d.substring(8, 10);
+  String b = httpGet("https://power.larc.nasa.gov/api/temporal/daily/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&longitude=" + String(LON, 2) + "&latitude=" + String(LAT, 2) + "&start=" + ds + "&end=" + ds, true);
+  JsonDocument j; float v = -999;
+  if (b.isEmpty() || deserializeJson(j, b)) ok = false;
+  else { for (JsonPair kv : j["properties"]["parameter"]["ALLSKY_SFC_SW_DWN"].as<JsonObject>()) v = kv.value().as<float>();
+    if (v < -900) ok = false; else snprintf(msg, sizeof msg, "{\"irradiance\":%.2f,\"date\":\"%s\"}", v, ds.c_str()); }`,warn:SATWARN}),
+mk('space','gnss','📡',['ดาวเทียม GPS ที่มองเห็นและความแม่นยำ (HDOP)','GPS satellites in view & accuracy (HDOP)'],
+ ['ดูว่าตอนนี้รับสัญญาณจากดาวเทียมได้กี่ดวง และคุณภาพสัญญาณดีแค่ไหน ใช้เลือกที่ติดตั้งเสาอากาศ','See how many satellites you receive and how good the geometry is, to choose an antenna spot'],
+ ['เป็น Lab รับสัญญาณดาวเทียมจริง: โมดูล GPS ส่ง NMEA ให้ TinyGPSPlus อ่านจำนวนดาวเทียมและ HDOP (ยิ่งต่ำยิ่งดี ต่ำกว่า 2 ถือว่าดี)','A real satellite-receiving lab: the GPS module sends NMEA and TinyGPSPlus reads satellite count and HDOP (lower is better, under 2 is good)'],
+ {part:'gps',u:' ดวง',d:0,val:t=>9+Math.round(2*Math.sin(t/9)),parts:['ESP32 devkit','NEO-6M GPS module + antenna'],
+ pins:[PP('GPIO16',Y_,'RX2 ← GPS TX'),PP('GPIO17',GN_,'TX2 → GPS RX'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ libs:['TinyGPSPlus'],inc:'#include <TinyGPSPlus.h>',decl:GPSDECL,hw:'Serial2.begin(9600, SERIAL_8N1, 16, 17);',lp:'while (Serial2.available()) gps.encode(Serial2.read());',
+ rd:R`feedGPS(1200);
+  snprintf(msg, sizeof msg, "{\"sats\":%d,\"hdop\":%.1f,\"fix\":%s}", (int)gps.satellites.value(), gps.hdop.isValid() ? gps.hdop.hdop() : 99.0, gps.location.isValid() ? "true" : "false");`,alert:'WHERE sats < 4'}),
+mk('space','sunpos','☀️',['ตำแหน่งดวงอาทิตย์ (มุมเงย/ทิศ) คำนวณเอง','Sun position (elevation / azimuth)'],
+ ['รู้ว่าตอนนี้ดวงอาทิตย์อยู่สูงกี่องศา ใช้ควบคุมโซลาร์แทรคเกอร์ ม่านกันแดด แสงในโรงเรือน','Know how high the sun is for solar trackers, blinds and greenhouse lighting'],
+ ['ไม่ต้องใช้อินเทอร์เน็ตหรือเซนเซอร์ คำนวณจากเวลา NTP และพิกัดด้วยสูตรดาราศาสตร์แบบย่อ ความคลาดเคลื่อนประมาณเสี้ยวองศา เหมาะกับงานทั่วไป','No internet API or sensor: computed from NTP time and your coordinates with a simplified astronomical formula, accurate to a fraction of a degree, fine for general use'],
+ {part:'sun',u:'°',d:1,val:t=>35+35*Math.sin(t/20),parts:['ESP32 devkit'],pins:[],
+ decl:R`const float LAT = 13.75f, LON = 100.50f;      // ตั้งเป็นพิกัดของคุณ (your coordinates)
+void sunPos(float& el, float& az) {
+  double n = time(nullptr) / 86400.0 - 10957.5;                       // วันนับจาก J2000
+  double L = fmod(280.460 + 0.9856474 * n, 360.0), g = fmod(357.528 + 0.9856003 * n, 360.0) * DEG_TO_RAD;
+  double lam = (L + 1.915 * sin(g) + 0.020 * sin(2 * g)) * DEG_TO_RAD;
+  double eps = (23.439 - 0.0000004 * n) * DEG_TO_RAD;
+  double dec = asin(sin(eps) * sin(lam)), ra = atan2(cos(eps) * sin(lam), cos(lam));
+  double gmst = fmod(280.46061837 + 360.98564736629 * n, 360.0);
+  double ha = (gmst + LON) * DEG_TO_RAD - ra, lat = LAT * DEG_TO_RAD;
+  el = asin(sin(lat) * sin(dec) + cos(lat) * cos(dec) * cos(ha)) * RAD_TO_DEG;
+  az = fmod(atan2(sin(ha), cos(ha) * sin(lat) - tan(dec) * cos(lat)) * RAD_TO_DEG + 180.0, 360.0);   // 0 = เหนือ (north)
+}`,
+ rd:R`float el, az; sunPos(el, az);
+  snprintf(msg, sizeof msg, "{\"elevation\":%.1f,\"azimuth\":%.1f,\"daylight\":%s}", el, az, el > 0 ? "true" : "false");`}),
+mk('space','issdish','🔭',['แขนชี้ ISS (ติดตามด้วยเซอร์โว)','ISS pointer arm (servo tracker)'],
+ ['แขนเซอร์โวยกขึ้นตามมุมเงยของ ISS เหนือขอบฟ้าของคุณ เห็นแล้วรู้ว่า ISS กำลังผ่านบนฟ้า','A servo arm rises with the ISS’s elevation above your horizon, so you know when it is passing overhead'],
+ ['ดึงตำแหน่ง ISS แล้วคำนวณมุมเงยและทิศจากพิกัดคุณด้วยตรีโกณมิติทรงกลม ถ้ามุมเงยมากกว่า 0 แขนจะยกขึ้นตามมุม คำสั่ง {"angle":n} ใช้ทดสอบเซอร์โวด้วยมือ','Fetches the ISS position and computes elevation and azimuth from your coordinates by spherical trigonometry; above 0° the arm rises with it. {"angle":n} tests the servo by hand'],
+ {g:'out',part:'servo',ctl:{k:'sl',min:0,max:180,u:'°',d:0,key:'angle'},parts:['ESP32 devkit','SG90 / MG90S servo','External 5 V supply for the servo'],
+ pins:[PP('GPIO18',Y_,'Servo signal'),PP('5V (ภายนอก)',RD_,'Servo +'),PP('GND',GY_,'GND ร่วม (common)')],
+ libs:['ESP32Servo','ArduinoJson'],inc:APIINC+'\n#include <ESP32Servo.h>',
+ decl:R`const float OBS_LAT = 13.75f, OBS_LON = 100.50f;   // ตั้งเป็นพิกัดของคุณ (your coordinates)
+Servo arm; float issEl = -90, issAz = 0; int armAngle = 0;
+`+HTTPGET+R`
+bool aimISS() {
+  String b = httpGet("https://api.wheretheiss.at/v1/satellites/25544", true);
+  JsonDocument j; if (b.isEmpty() || deserializeJson(j, b)) return false;
+  double la1 = OBS_LAT * DEG_TO_RAD, la2 = (float)j["latitude"] * DEG_TO_RAD, dl = ((float)j["longitude"] - OBS_LON) * DEG_TO_RAD;
+  double cg = sin(la1) * sin(la2) + cos(la1) * cos(la2) * cos(dl), g = acos(constrain(cg, -1.0, 1.0));
+  double Re = 6371.0, r = Re + (float)j["altitude"];
+  issEl = atan2(cg - Re / r, sin(g)) * RAD_TO_DEG;
+  issAz = fmod(atan2(sin(dl) * cos(la2), cos(la1) * sin(la2) - sin(la1) * cos(la2) * cos(dl)) * RAD_TO_DEG + 360.0, 360.0);
+  armAngle = issEl > 0 ? constrain((int)(issEl * 2), 0, 180) : 0;
+  arm.write(armAngle);
+  return true;
+}`,hw:'arm.attach(18); arm.write(0);',cmd:R`if (d["angle"].is<int>()) { armAngle = constrain((int)d["angle"], 0, 180); arm.write(armAngle); }`,
+ lp:R`static unsigned long lf = 0;
+    if (millis() - lf > 15000) { lf = millis(); if (aimISS()) pub(); }`,
+ rd:R`snprintf(msg, sizeof msg, "{\"angle\":%d,\"el\":%.1f,\"az\":%.0f,\"visible\":%s}", armAngle, issEl, issAz, issEl > 0 ? "true" : "false");`,
+ warn:SATWARN})
+);
+/* ---- 8. communication & networks ---- */
+L2.push(
+mk('comm','lorarx','📻',['เกตเวย์ LoRa → AWS (รับจากโหนดไกล)','LoRa gateway → AWS (far nodes)'],
+ ['รับข้อมูลจากโหนด LoRa ไกลหลายกิโลเมตรที่ไม่มี Wi-Fi แล้วส่งขึ้น AWS','Receive from LoRa nodes kilometres away with no Wi-Fi and forward them to AWS'],
+ ['โมดูล SX1278 รับแพ็กเก็ตวิทยุผ่าน SPI เมื่อมีแพ็กเก็ตมา โค้ดเก็บข้อความ ความแรงสัญญาณ (RSSI) และส่งต่อทันที ต้องเลือกความถี่ให้ตรงกฎหมายประเทศคุณ (ตรวจกับ กสทช. สำหรับประเทศไทย)','An SX1278 receives radio packets over SPI; on arrival the code keeps the text and RSSI and forwards at once. Pick a frequency legal in your country (Thailand: check with NBTC)'],
+ {part:'wave',u:' dBm',d:0,val:t=>-92+8*Math.sin(t/8),parts:['ESP32 devkit','SX1278 / SX1276 LoRa module + antenna','A second LoRa node to send'],
+ pins:[PP('GPIO5',Y_,'NSS'),PP('GPIO18',VI_,'SCK'),PP('GPIO23',GN_,'MOSI'),PP('GPIO19',BL_,'MISO'),PP('GPIO14',Y_,'RST'),PP('GPIO26',GN_,'DIO0'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ libs:['LoRa (Sandeep Mistry)'],inc:'#include <SPI.h>\n#include <LoRa.h>',decl:R`const long FREQ = 923E6;     // ตรวจกับกฎหมายประเทศคุณ (check your local regulation)
+String lastMsg = "-"; int lastRssi = 0; uint32_t rx = 0;`,
+ hw:'LoRa.setPins(5, 14, 26); if (!LoRa.begin(FREQ)) Serial.println("LoRa init failed");',
+ lp:R`int sz = LoRa.parsePacket();
+    if (sz) { String m; while (LoRa.available()) m += (char)LoRa.read();
+      m.replace("\"", "'"); lastMsg = m.substring(0, 60); lastRssi = LoRa.packetRssi(); rx++; pub(); }`,
+ rd:R`snprintf(msg, sizeof msg, "{\"rssi\":%d,\"count\":%lu,\"msg\":\"%s\"}", lastRssi, (unsigned long)rx, lastMsg.c_str());`,
+ warn:['⚠️ ห้ามเปิดเครื่องส่งโดยไม่ต่อเสาอากาศ และต้องใช้ย่านความถี่และกำลังส่งที่กฎหมายอนุญาต','⚠️ Never transmit without an antenna, and use only legal frequency bands and power']}),
+mk('comm','espnow','🔗',['ESP-NOW: หลายบอร์ดส่งหาเกตเวย์ตัวเดียว','ESP-NOW: many boards → one gateway'],
+ ['บอร์ดเซนเซอร์ราคาถูกหลายตัวส่งข้อมูลให้บอร์ดเกตเวย์โดยไม่ต้องต่อ Wi-Fi/AWS เองทุกตัว ประหยัดไฟมาก','Cheap sensor boards send to one gateway board with no Wi-Fi/AWS of their own: very low power'],
+ ['ESP-NOW ใช้วิทยุ Wi-Fi ส่งข้อความสั้น ไม่ต้องผ่านเราเตอร์ ฝั่งเกตเวย์รับในฟังก์ชัน callback แล้วเก็บไว้ส่งขึ้น AWS ข้อควรระวังคือเกตเวย์ต้องอยู่ช่อง Wi-Fi เดียวกับเราเตอร์','ESP-NOW sends short frames over the Wi-Fi radio without a router; the gateway receives in a callback and queues it for AWS. The gateway must share the router’s Wi-Fi channel'],
+ {part:'wave',u:' node',d:0,val:t=>3,parts:['ESP32 gateway','1+ ESP32 sensor nodes'],pins:[],
+ inc:'#include <esp_now.h>',decl:R`struct Packet { uint8_t id; float value; };    // ต้องเหมือนกันทั้งสองฝั่ง (same on both sides)
+volatile bool fresh = false; Packet last = {0, 0}; uint32_t rx = 0;
+void onRecv(const uint8_t* mac, const uint8_t* data, int len) {
+  if (len == sizeof(Packet)) { memcpy(&last, data, sizeof(Packet)); rx++; fresh = true; }
+}`,hw:'WiFi.mode(WIFI_STA);   // esp_now_init() เรียกหลังเชื่อม Wi-Fi ใน wifiUp()',
+ lp:R`static bool init = false;
+    if (!init) { init = (esp_now_init() == ESP_OK); if (init) esp_now_register_recv_cb(onRecv); }
+    if (fresh) { fresh = false; pub(); }`,
+ rd:R`snprintf(msg, sizeof msg, "{\"node\":%d,\"value\":%.2f,\"count\":%lu}", last.id, last.value, (unsigned long)rx);`,
+ warn:['ESP-NOW และ Wi-Fi ต้องใช้ช่องเดียวกัน ถ้าเราเตอร์เปลี่ยนช่อง การรับจะหยุด และ API ของ esp_now_recv_cb_t ต่างกันเล็กน้อยตามเวอร์ชัน Arduino-ESP32','ESP-NOW and Wi-Fi share one channel: if the router changes channel reception stops, and the callback signature differs slightly between Arduino-ESP32 versions']}),
+mk('comm','mbtcp','🏭',['อ่าน PLC ผ่าน Modbus TCP (Ethernet/Wi-Fi)','Read a PLC over Modbus TCP'],
+ ['อ่านรีจิสเตอร์ของ PLC หรืออินเวอร์เตอร์ที่มีพอร์ต Ethernet โดยไม่ต้องเดินสาย RS-485','Read registers from a PLC or drive with Ethernet, with no RS-485 wiring'],
+ ['ESP32 เป็นไคลเอนต์ Modbus TCP ต่อไปที่ IP ของ PLC พอร์ต 502 ขออ่าน holding register แล้วส่งค่าขึ้น AWS อ่านเท่านั้นในวงแลนปิด ห้ามเปิดพอร์ต 502 สู่อินเทอร์เน็ต','The ESP32 is a Modbus TCP client: it connects to the PLC on port 502, reads a holding register and forwards it. Read-only on a closed LAN; never expose port 502 to the internet'],
+ {part:'pcb',pc:'#2b57a6',u:' ',d:0,val:t=>1500+120*Math.sin(t/8),parts:['ESP32 devkit','PLC / VFD with Modbus TCP','Same Wi-Fi / LAN as the PLC'],pins:[],
+ libs:['modbus-esp8266 (emelianov)'],inc:'#include <ModbusIP_ESP8266.h>',decl:R`ModbusIP mb;
+IPAddress PLC(192, 168, 1, 50);          // IP ของ PLC (your PLC address)
+const uint16_t REG = 100;                // เลขรีจิสเตอร์ (see PLC manual)
+uint16_t regVal = 0; bool good = false;
+bool onDone(Modbus::ResultCode rc, uint16_t, void*) { good = (rc == Modbus::EX_SUCCESS); return true; }`,
+ hw:'mb.client();',
+ lp:R`mb.task();
+    static unsigned long lr = 0;
+    if (millis() - lr > 2000) { lr = millis(); if (!mb.isConnected(PLC)) mb.connect(PLC); else mb.readHreg(PLC, REG, &regVal, 1, onDone); }`,
+ rd:R`if (!good) ok = false; else snprintf(msg, sizeof msg, "{\"reg%u\":%u}", REG, regVal);`,
+ warn:['⛔ Modbus ไม่มีระบบยืนยันตัวตน ใช้ในวงแลนปิดเท่านั้น และอย่าเขียนค่าเข้า PLC จากคลาวด์โดยไม่มีมาตรการความปลอดภัย','⛔ Modbus has no authentication: use it on a closed LAN only, and never write to a PLC from the cloud without proper safeguards']}),
+mk('comm','health','🩺',['สุขภาพบอร์ด (RSSI, หน่วยความจำ, เวลาเปิดเครื่อง)','Board health (RSSI, heap, uptime)'],
+ ['ดูว่าบอร์ดแต่ละตัวสัญญาณ Wi-Fi อ่อนไหม หน่วยความจำรั่วไหม รีสตาร์ทบ่อยไหม ก่อนจะพังจริง','See if a board has weak Wi-Fi, a memory leak or frequent restarts before it fails'],
+ ['ไม่ต้องใช้เซนเซอร์ ESP32 รู้ค่าเหล่านี้เองจาก WiFi.RSSI() ESP.getFreeHeap() และ millis() ใช้เป็นข้อความ heartbeat ของทุกอุปกรณ์ได้','No sensor needed: the ESP32 knows these from WiFi.RSSI(), ESP.getFreeHeap() and millis(); a good heartbeat for every device'],
+ {bat:'timer',part:'pcb',pc:'#1fa463',u:' dBm',d:0,val:t=>-62+6*Math.sin(t/9),parts:['ESP32 devkit'],pins:[],
+ rd:R`snprintf(msg, sizeof msg, "{\"rssi\":%d,\"heap\":%u,\"uptime_s\":%lu,\"reset\":%d}", WiFi.RSSI(), ESP.getFreeHeap(), millis() / 1000, (int)esp_reset_reason());`,alert:'WHERE rssi < -80'}),
+mk('comm','ota','⬆️',['อัปเดตเฟิร์มแวร์ทางอากาศ (OTA) ด้วยคำสั่ง','Over-the-air firmware update by command'],
+ ['สั่งให้บอร์ดที่ติดตั้งแล้วดาวน์โหลดเฟิร์มแวร์ใหม่จากลิงก์ โดยไม่ต้องปีนไปเสียบสาย','Tell an installed board to download new firmware from a link, with no climbing up to plug in a cable'],
+ ['เมื่อได้รับ {"ota":"https://..."} บอร์ดใช้ HTTPUpdate ดาวน์โหลดไฟล์ .bin แล้วรีสตาร์ท ควรเก็บไฟล์ไว้ใน S3 แบบ presigned URL ที่หมดอายุ และเซ็นรับรองเฟิร์มแวร์ก่อนใช้งานจริง','On {"ota":"https://..."} the board downloads the .bin with HTTPUpdate and restarts. Host it behind an expiring presigned S3 URL, and sign firmware before production'],
+ {g:'out',part:'pcb',pc:'#5a2fa0',ctl:{k:'en',key:'ota',opts:['v1.1.bin','v1.2.bin']},parts:['ESP32 devkit'],pins:[],libs:['ArduinoJson'],
+ inc:'#include <HTTPUpdate.h>',decl:R`const char* FW_VERSION = "1.0.0";
+String otaState = "idle";
+void doOta(const String& url) {
+  otaState = "updating"; mqtt.publish(tState, "{\"ota\":\"updating\"}"); mqtt.loop();
+  WiFiClientSecure c; c.setInsecure();            // ใช้ได้เฉพาะทดลอง ของจริงควรตรวจใบรับรอง (lab only; verify certs in production)
+  t_httpUpdate_return r = httpUpdate.update(c, url);
+  otaState = (r == HTTP_UPDATE_OK) ? "ok" : "failed";
+}`,
+ cmd:R`if (d["ota"].is<const char*>()) doOta(d["ota"].as<String>());`,rd:R`snprintf(msg, sizeof msg, "{\"fw\":\"%s\",\"ota\":\"%s\"}", FW_VERSION, otaState.c_str());`,
+ warn:['⚠️ ถ้าเฟิร์มแวร์ใหม่พัง บอร์ดจะเข้าไม่ได้ ทดสอบกับบอร์ดตัวเดียวก่อน และควรมีระบบย้อนกลับ ห้ามปล่อยให้ใครก็สั่ง OTA ได้ ต้องจำกัดสิทธิ์ใน policy','⚠️ A faulty image can brick a board: test on one first, plan a rollback, and restrict who may send OTA through the IoT policy']}),
+mk('comm','wifisurvey','📶',['สำรวจสัญญาณ Wi-Fi หน้างาน (Site survey)','Wi-Fi site survey'],
+ ['เดินวัดสัญญาณ Wi-Fi ก่อนติดตั้งอุปกรณ์จริง รู้ว่าจุดไหนสัญญาณอ่อนและช่องไหนแออัด','Walk the site and measure Wi-Fi before installing, spotting weak spots and crowded channels'],
+ ['สแกนเครือข่ายรอบข้าง อ่านความแรงของ SSID ที่เราใช้และนับจำนวนเครือข่ายในช่องเดียวกัน ถ้ามีมากช่องจะแออัด','Scans the air, reads the strength of your SSID and counts networks sharing its channel; many means a crowded channel'],
+ {part:'wave',u:' dBm',d:0,val:t=>-67+10*Math.sin(t/10),parts:['ESP32 devkit','Power bank for walking'],pins:[],
+ decl:'',hw:'WiFi.mode(WIFI_STA);',
+ rd:R`int n = WiFi.scanNetworks(), mine = -127, same = 0, ch = 0;
+  for (int i = 0; i < n; i++) if (WiFi.SSID(i) == WIFI_SSID) { if (WiFi.RSSI(i) > mine) { mine = WiFi.RSSI(i); ch = WiFi.channel(i); } }
+  for (int i = 0; i < n; i++) if (WiFi.channel(i) == ch && WiFi.SSID(i) != WIFI_SSID) same++;
+  snprintf(msg, sizeof msg, "{\"ssid_rssi\":%d,\"channel\":%d,\"others_same_ch\":%d,\"networks\":%d}", mine, ch, same, n);
+  WiFi.scanDelete();`,alert:'WHERE ssid_rssi < -75',warn:['ตัวเลข -67 dBm ขึ้นไปถือว่าดีสำหรับงานทั่วไป ต่ำกว่า -75 เริ่มหลุดบ่อย (ค่าประมาณทั่วไป)','Roughly: above -67 dBm is good for general use and below -75 starts dropping (rule of thumb)']}),
+mk('comm','blescan','🔵',['นับอุปกรณ์/แท็ก Bluetooth ใกล้ตัว','Count nearby Bluetooth devices / tags'],
+ ['นับจำนวนแท็ก BLE หรือโทรศัพท์ที่อยู่ใกล้ ใช้ตรวจว่าพนักงานหรือเครื่องมืออยู่ในห้องไหม','Count BLE tags or phones nearby to see whether staff or tools are in the room'],
+ ['ESP32 สแกน BLE 3 วินาที นับอุปกรณ์ที่ได้ยิน และรายงาน RSSI ของอุปกรณ์ที่ใกล้ที่สุด โค้ดรองรับ ESP32 Arduino core ทั้งแบบเก่าและใหม่','The ESP32 scans BLE for 3 s, counts what it hears and reports the strongest RSSI; the code copes with both older and newer Arduino-ESP32 cores'],
+ {part:'wave',u:' เครื่อง',d:0,val:t=>7+Math.round(3*Math.sin(t/8)),parts:['ESP32 devkit','(optional) BLE tags / beacons'],pins:[],
+ inc:'#include <BLEDevice.h>\n#include <BLEScan.h>',decl:R`BLEScan* scanner;
+int cnt(BLEScanResults& r) { return r.getCount(); }
+int cnt(BLEScanResults* r) { return r->getCount(); }`,
+ hw:'BLEDevice::init(""); scanner = BLEDevice::getScan(); scanner->setActiveScan(true);',
+ rd:R`auto res = scanner->start(3, false);
+  snprintf(msg, sizeof msg, "{\"devices\":%d}", cnt(res));
+  scanner->clearResults();`,warn:['ใช้ BLE พร้อม Wi-Fi กินหน่วยความจำมาก ควรเลือกบอร์ดที่มี PSRAM หรือจำกัดรอบสแกน และโทรศัพท์สมัยใหม่สุ่มที่อยู่ จึงนับคนแม่นยำไม่ได้','BLE plus Wi-Fi is memory hungry; prefer a board with PSRAM or scan sparingly. Modern phones randomise addresses, so this cannot count people exactly']}),
+mk('comm','uartln','🔤',['บริดจ์ข้อความจากอุปกรณ์พอร์ตอนุกรม (UART)','Serial-device text bridge (UART)'],
+ ['ดึงตัวเลขจากเครื่องชั่ง เครื่องพิมพ์บาร์โค้ด เครื่องวัด ที่ส่งข้อความออกพอร์ตอนุกรม ขึ้นคลาวด์','Pull numbers from scales, barcode scanners and meters that print text on a serial port'],
+ ['อ่านทีละบรรทัดจนเจอ newline เก็บบรรทัดล่าสุด ล้างอักขระแปลกและเครื่องหมายคำพูดก่อนส่งเป็น JSON ถ้าเป็น RS-232 ต้องใช้ตัวแปลงระดับสัญญาณ MAX3232 ห้ามต่อตรง','Reads line by line until a newline, keeps the last line and strips odd characters and quotes before JSON. RS-232 needs a MAX3232 level converter, never a direct connection'],
+ {part:'pcb',pc:'#444',u:' ',d:0,val:t=>12+3*Math.sin(t/6),parts:['ESP32 devkit','MAX3232 (if RS-232)','Serial device'],
+ pins:[PP('GPIO16',Y_,'RX2 ← อุปกรณ์ TX (ผ่านระดับสัญญาณที่เหมาะสม)'),PP('GND',GY_,'GND ร่วม')],
+ decl:'String lineBuf, lastLine = "-"; uint32_t lines = 0;',hw:'Serial2.begin(9600, SERIAL_8N1, 16, 17);',
+ lp:R`while (Serial2.available()) { char ch = Serial2.read();
+      if (ch == '\n') { lineBuf.trim(); if (lineBuf.length()) { lineBuf.replace("\"", "'"); lastLine = lineBuf.substring(0, 60); lines++; pub(); } lineBuf = ""; }
+      else if (isPrintable(ch) && lineBuf.length() < 80) lineBuf += ch; }`,
+ rd:R`snprintf(msg, sizeof msg, "{\"lines\":%lu,\"last\":\"%s\"}", (unsigned long)lines, lastLine.c_str());`}),
+mk('comm','can','🚗',['อ่านบัส CAN (รถ/เครื่องจักร)','CAN bus reader (vehicle / machine)'],
+ ['ฟังข้อความบนบัส CAN ของรถหรือเครื่องจักรอุตสาหกรรมแล้วส่งสรุปขึ้นคลาวด์','Listen to a vehicle or industrial CAN bus and send summaries to the cloud'],
+ ['ESP32 มีตัวควบคุม CAN (TWAI) ในตัว ต่อกับทรานซีฟเวอร์ภายนอก (เช่น SN65HVD230) โค้ดรับเฟรมแล้วเก็บ ID และข้อมูลล่าสุด โหมด listen-only ไม่รบกวนบัส','The ESP32 has a built-in CAN (TWAI) controller; add a transceiver (e.g. SN65HVD230). The code receives frames and keeps the latest ID and data. Listen-only mode never disturbs the bus'],
+ {part:'pcb',pc:'#d97a1c',u:' เฟรม',d:0,val:t=>Math.floor(t*40),parts:['ESP32 devkit','SN65HVD230 CAN transceiver','Access to a CAN bus (with its bitrate)'],
+ pins:[PP('GPIO5',Y_,'CAN TX → transceiver D'),PP('GPIO4',GN_,'CAN RX ← transceiver R'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ inc:'#include <driver/twai.h>',decl:'uint32_t frames = 0, lastId = 0; uint8_t lastData[8] = {0}; uint8_t lastLen = 0;',
+ hw:R`twai_general_config_t g = TWAI_GENERAL_CONFIG_DEFAULT(GPIO_NUM_5, GPIO_NUM_4, TWAI_MODE_LISTEN_ONLY);
+  twai_timing_config_t t = TWAI_TIMING_CONFIG_500KBITS();
+  twai_filter_config_t f = TWAI_FILTER_CONFIG_ACCEPT_ALL();
+  twai_driver_install(&g, &t, &f); twai_start();`,
+ lp:R`twai_message_t m;
+    while (twai_receive(&m, 0) == ESP_OK) { frames++; lastId = m.identifier; lastLen = m.data_length_code; memcpy(lastData, m.data, 8); }`,
+ rd:R`snprintf(msg, sizeof msg, "{\"frames\":%lu,\"id\":\"%03lX\",\"data\":\"%02X%02X%02X%02X%02X%02X%02X%02X\"}", (unsigned long)frames, (unsigned long)lastId, lastData[0], lastData[1], lastData[2], lastData[3], lastData[4], lastData[5], lastData[6], lastData[7]);`,
+ warn:['ใช้เฉพาะโหมดฟัง (listen-only) ห้ามส่งเฟรมเข้ารถหรือเครื่องจักรจริงโดยไม่เข้าใจโปรโตคอล และบิตเรตต้องตรงกับบัส','Stay in listen-only mode: never transmit onto a real vehicle or machine without understanding the protocol, and match the bus bitrate']}),
+mk('comm','buffer','🗃️',['ตัวเก็บข้อมูลเมื่อเน็ตหลุด แล้วส่งย้อนหลัง','Store-and-forward when offline'],
+ ['เน็ตหลุดหรือ AWS ล่ม ค่ายังถูกเก็บไว้ แล้วส่งย้อนหลังพร้อมเวลาเดิมเมื่อกลับมาออนไลน์','When the network or AWS drops, readings are kept and sent later with their original timestamps'],
+ ['เก็บรายการค่าในวงแหวน (ring buffer) ใน RAM ขณะออฟไลน์ เมื่อ MQTT ต่อได้อีกครั้งก็ทยอยส่ง ตัวอย่างใช้เซนเซอร์อุณหภูมิในชิปเพื่อไม่ต้องมีอุปกรณ์ ถ้าต้องรอดการรีสตาร์ทให้เก็บลง LittleFS','Samples go into a ring buffer in RAM while offline, then drain once MQTT reconnects. The example uses the chip’s own temperature sensor so no hardware is needed; for restart-proof storage use LittleFS'],
+ {part:'pcb',pc:'#1fa463',u:' °C',d:1,val:t=>41+2*Math.sin(t/8),parts:['ESP32 devkit'],pins:[],
+ decl:R`struct Sample { time_t ts; float v; };
+const int N = 120; Sample ring[N]; int head = 0, tail = 0;
+void push(float v) { ring[head] = {time(nullptr), v}; head = (head + 1) % N; if (head == tail) tail = (tail + 1) % N; }`,
+ lp:R`static unsigned long ls = 0;
+    if (millis() - ls > 10000) { ls = millis(); push(temperatureRead()); }
+    while (tail != head && mqtt.connected()) {
+      char m[96]; snprintf(m, sizeof m, "{\"chip_temp\":%.1f,\"ts\":%lu,\"buffered\":true}", ring[tail].v, (unsigned long)ring[tail].ts);
+      if (!mqtt.publish(tState, m)) break; tail = (tail + 1) % N; }`,
+ rd:R`ok = false;   // ส่งผ่าน lp() เพื่อให้มีเวลาเดิมกำกับ (published by lp() with original timestamps)`,
+ warn:['ข้อมูลใน RAM หายเมื่อรีสตาร์ท ฝั่ง Lambda ต้องรู้จักฟิลด์ ts เพื่อใช้เวลาเดิม และตัวเลขจากเซนเซอร์ในชิปไม่ใช่อุณหภูมิห้อง','RAM data is lost on restart; the ingest Lambda must honour the ts field, and the chip sensor is not room temperature']})
+);
+/* ---- 9. displays & HMI ---- */
+L2.push(
+mk('hmi','oled','🖥️',['จอ OLED แสดงข้อความจากคลาวด์','OLED showing cloud messages'],
+ ['ส่งข้อความจาก CoreDash ไปแสดงหน้าเครื่อง เช่น "เปลี่ยนแม่พิมพ์" "งานด่วน"','Send a message from CoreDash to a machine-side screen: “change the die”, “rush job”'],
+ ['จอ SSD1306 ต่อ I²C คำสั่ง {"text":"..."} ถูกวาดด้วยไลบรารี Adafruit_GFX','An SSD1306 on I²C; {"text":"..."} is drawn with Adafruit_GFX'],
+ {g:'out',part:'disp',ctl:{k:'en',key:'text',opts:['READY','ALARM','CHANGE DIE','LUNCH']},parts:['ESP32 devkit','SSD1306 128×64 I²C OLED'],
+ pins:[PP('GPIO21',Y_,'SDA'),PP('GPIO22',GN_,'SCL'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],libs:['Adafruit SSD1306','Adafruit GFX','ArduinoJson'],
+ inc:'#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>',decl:R`Adafruit_SSD1306 oled(128, 64, &Wire, -1);
+String shown = "READY";
+void show(const String& s) { shown = s; oled.clearDisplay(); oled.setTextSize(2); oled.setTextColor(SSD1306_WHITE); oled.setCursor(0, 20); oled.println(s); oled.display(); }`,
+ hw:'oled.begin(SSD1306_SWITCHCAPVCC, 0x3C); show("READY");',cmd:R`if (d["text"].is<const char*>()) show(d["text"].as<String>());`,
+ rd:R`snprintf(msg, sizeof msg, "{\"text\":\"%.30s\"}", shown.c_str());`}),
+mk('hmi','lcd','🔤',['จอ LCD 16×2 แสดงสถานะ','LCD 16×2 status display'],
+ ['จอตัวอักษรอ่านง่ายใต้แสงแดด ใช้แสดงสถานะหรือคำสั่งสั้นๆ','A text display readable in daylight for short status lines'],
+ ['LCD ที่มีโมดูล I²C ด้านหลังใช้เพียง 2 สาย ไลบรารี LiquidCrystal_I2C พิมพ์ข้อความตามคำสั่ง','An LCD with an I²C backpack needs just two wires; LiquidCrystal_I2C prints the commanded text'],
+ {g:'out',part:'disp',ctl:{k:'en',key:'line',opts:['PUMP ON','TANK FULL','CHECK FILTER']},parts:['ESP32 devkit','LCD1602 with I²C backpack'],
+ pins:[PP('GPIO21',Y_,'SDA'),PP('GPIO22',GN_,'SCL'),PP('5V',RD_,'VCC (LCD ส่วนมาก 5 V)'),PP('GND',GY_,'GND')],libs:['LiquidCrystal I2C','ArduinoJson'],
+ inc:'#include <Wire.h>\n#include <LiquidCrystal_I2C.h>',decl:R`LiquidCrystal_I2C lcd(0x27, 16, 2);   // บางรุ่นเป็น 0x3F
+String shown = "READY";
+void show(const String& s) { shown = s; lcd.clear(); lcd.setCursor(0, 0); lcd.print(s.substring(0, 16)); }`,
+ hw:'lcd.init(); lcd.backlight(); show("READY");',cmd:R`if (d["line"].is<const char*>()) show(d["line"].as<String>());`,
+ rd:R`snprintf(msg, sizeof msg, "{\"line\":\"%.16s\"}", shown.c_str());`}),
+mk('hmi','btn','🔘',['ปุ่มกด: นับ กดสั้น/กดค้าง','Push button: count, short / long press'],
+ ['ปุ่มเรียกพนักงาน ปุ่มนับชิ้นงาน ปุ่มรายงานเหตุ ส่งเหตุการณ์ขึ้น CoreDash','Call buttons, piece counters and incident buttons reported to CoreDash'],
+ ['ใช้ interrupt จับขอบสัญญาณและหน่วงเวลา 50 มิลลิวินาทีกันสัญญาณเด้ง ถ้ากดนานเกิน 1 วินาทีถือเป็นกดค้าง','An interrupt catches edges with a 50 ms debounce; a hold over 1 s counts as a long press'],
+ {part:'pcb',pc:'#e5483f',u:' ครั้ง',d:0,val:t=>Math.floor(t/5),parts:['ESP32 devkit','Push button'],pins:[PP('GPIO27',Y_,'Button → GND'),PP('GND',GY_,'GND')],
+ decl:R`volatile uint32_t presses = 0; volatile unsigned long downAt = 0, lastEdge = 0; volatile bool longPress = false;
+void IRAM_ATTR onEdge() {
+  unsigned long n = millis(); if (n - lastEdge < 50) return; lastEdge = n;
+  if (digitalRead(27) == LOW) downAt = n; else { presses++; longPress = (n - downAt > 1000); }
+}`,hw:'pinMode(27, INPUT_PULLUP); attachInterrupt(digitalPinToInterrupt(27), onEdge, CHANGE);',
+ rd:R`snprintf(msg, sizeof msg, "{\"presses\":%lu,\"long\":%s}", (unsigned long)presses, longPress ? "true" : "false");`}),
+mk('hmi','enc','🎛️',['ลูกบิดหมุน (Rotary encoder) ตั้งค่า','Rotary encoder dial'],
+ ['หมุนตั้งค่าหน้าเครื่อง เช่น อุณหภูมิเป้าหมาย แล้วค่าไปปรากฏบน CoreDash','Dial a setting at the machine, such as a target temperature, and see it in CoreDash'],
+ ['encoder ส่งสัญญาณสองเฟส A/B โค้ดอ่านทิศทางจากลำดับของสัญญาณด้วย interrupt แล้วบวกลบค่า ตั้งขอบเขตไว้ 0–100','An encoder gives two phases A/B; an interrupt reads the sequence to know direction and adds or subtracts, clamped to 0–100'],
+ {part:'knob',u:'',d:0,val:t=>50+30*Math.sin(t/10),parts:['ESP32 devkit','KY-040 rotary encoder'],
+ pins:[PP('GPIO32',Y_,'CLK'),PP('GPIO33',GN_,'DT'),PP('3V3',RD_,'+'),PP('GND',GY_,'GND')],
+ decl:R`volatile int pos = 50; volatile uint8_t last = 0;
+void IRAM_ATTR onTurn() {
+  uint8_t s = (digitalRead(32) << 1) | digitalRead(33);
+  static const int8_t T[16] = {0, -1, 1, 0, 1, 0, 0, -1, -1, 0, 0, 1, 0, 1, -1, 0};
+  int d = T[(last << 2) | s]; last = s;
+  if (d) pos = constrain(pos + d, 0, 100);
+}`,hw:'pinMode(32, INPUT_PULLUP); pinMode(33, INPUT_PULLUP); attachInterrupt(digitalPinToInterrupt(32), onTurn, CHANGE); attachInterrupt(digitalPinToInterrupt(33), onTurn, CHANGE);',
+ rd:R`snprintf(msg, sizeof msg, "{\"dial\":%d}", (int)pos);`}),
+mk('hmi','touch','👆',['ปุ่มสัมผัสในตัว ESP32','ESP32 built-in touch pad'],
+ ['ปุ่มสัมผัสโดยไม่ต้องมีสวิตช์ ติดแผ่นฟอยล์หลังแผ่นพลาสติกก็ใช้ได้','A touch button with no switch: foil behind a plastic panel works'],
+ ['ESP32 อ่านความจุไฟฟ้าที่ขา T0 (GPIO4) ด้วย touchRead() ยิ่งค่าต่ำแปลว่ามีนิ้วแตะ เกณฑ์ต้องปรับตามหน้างาน','The ESP32 reads capacitance on pin T0 (GPIO4) with touchRead(); a lower value means a finger. Tune the threshold on site'],
+ {part:'pcb',pc:'#7a3fb0',bin:true,lb:[['ไม่แตะ','Idle'],['แตะ!','Touched!']],parts:['ESP32 devkit','Wire / foil pad'],pins:[PP('GPIO4',Y_,'T0 pad (สายสั้น short wire)')],
+ decl:'const int THRESH = 30;   // วัดค่าจริงก่อนแล้วปรับ (measure then tune)',
+ rd:R`int v = touchRead(4);
+  snprintf(msg, sizeof msg, "{\"touched\":%s,\"raw\":%d}", v < THRESH ? "true" : "false", v);`}),
+mk('hmi','pot','🎚️',['ตัวต้านทานปรับค่า (Potentiometer) เป็นสไลเดอร์','Potentiometer as a slider'],
+ ['ปรับค่าด้วยมือบนเครื่อง เช่น ความเร็วสายพาน แล้วดูตัวเลขบนมือถือ','Set a value by hand on the machine, such as belt speed, and read it on the phone'],
+ ['อ่าน ADC หลายครั้งแล้วเฉลี่ยกันค่ากระตุก และรายงานเฉพาะเมื่อค่าเปลี่ยนเกิน 2 เปอร์เซ็นต์','Averages several ADC reads to remove jitter and reports only when the value changes by more than 2 %'],
+ {part:'knob',u:' %',d:0,val:t=>50+40*Math.sin(t/12),parts:['ESP32 devkit','10 kΩ potentiometer'],pins:[PP('GPIO34',Y_,'Wiper'),PP('3V3',RD_,'ปลายหนึ่ง'),PP('GND',GY_,'ปลายอีกด้าน')],
+ hw:'analogReadResolution(12);',rd:R`long s = 0; for (int i = 0; i < 16; i++) s += analogRead(34);
+  snprintf(msg, sizeof msg, "{\"value\":%ld}", (s / 16) * 100 / 4095);`}),
+mk('hmi','keypad','🔢',['แป้นตัวเลข 4×4 รหัสผ่านสาธิต','4×4 keypad PIN demo'],
+ ['กดรหัสที่หน้าเครื่อง แล้วรายงานว่ารหัสถูกหรือผิดขึ้นคลาวด์','Enter a code at the machine and report right or wrong to the cloud'],
+ ['ไลบรารี Keypad สแกนเมทริกซ์ปุ่ม เก็บตัวอักษรที่กดจนครบ 4 หลัก แล้วเทียบกับรหัสทดสอบ นี่เป็นเพียงตัวอย่างเรียนรู้','The Keypad library scans the matrix, collects four keys and compares them with a test code. A teaching example only'],
+ {part:'pcb',pc:'#444',bin:true,lb:[['ล็อก','Locked'],['รหัสถูก','Unlocked']],parts:['ESP32 devkit','4×4 matrix keypad'],
+ pins:[PP('GPIO13,12,14,27',Y_,'แถว (rows) R1–R4'),PP('GPIO26,25,33,32',GN_,'คอลัมน์ (cols) C1–C4'),PP('GND',GY_,'—')],
+ libs:['Keypad (Chris--A)'],inc:'#include <Keypad.h>',decl:R`const byte ROWS = 4, COLS = 4;
+char keys[ROWS][COLS] = {{'1','2','3','A'},{'4','5','6','B'},{'7','8','9','C'},{'*','0','#','D'}};
+byte rowPins[ROWS] = {13, 12, 14, 27}, colPins[COLS] = {26, 25, 33, 32};
+Keypad pad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
+const char* PIN = "1234";                 // ตัวอย่างเท่านั้น (demo only)
+String entry = ""; bool unlocked = false; unsigned long unlockAt = 0;`,
+ lp:R`char k = pad.getKey();
+    if (k) { if (k == '#') entry = ""; else { entry += k; if (entry.length() == 4) { unlocked = (entry == PIN); unlockAt = millis(); entry = ""; pub(); } } }
+    if (unlocked && millis() - unlockAt > 5000) { unlocked = false; pub(); }`,
+ rd:R`snprintf(msg, sizeof msg, "{\"unlocked\":%s}", unlocked ? "true" : "false");`,warn:['⛔ รหัสที่ฝังในเฟิร์มแวร์ไม่ปลอดภัย ใช้เป็นตัวอย่างเรียนรู้เท่านั้น ระบบจริงควรตรวจรหัสบนเซิร์ฟเวอร์','⛔ A code baked into firmware is not secure: a teaching example only; real systems should verify on a server']}),
+mk('hmi','joy','🕹️',['จอยสติ๊ก 2 แกน','2-axis joystick'],
+ ['ควบคุมแขนหุ่นยนต์ กล้อง หรือรถไร้คนขับจากแอปด้วยค่าแกน X/Y','Drive a robot arm, camera or AGV from X/Y axis values'],
+ ['จอยสติ๊กคือตัวต้านทานปรับค่าสองตัว อ่านด้วย ADC1 แล้วแปลงเป็น −100 ถึง +100 พร้อมโซนตายตรงกลางกันค่าสั่น','A joystick is two potentiometers read on ADC1 and mapped to −100…+100 with a centre dead zone to stop jitter'],
+ {part:'knob',u:'',d:0,val:t=>40*Math.sin(t/6),parts:['ESP32 devkit','Analog joystick module'],pins:[PP('GPIO34',Y_,'VRx'),PP('GPIO35',GN_,'VRy'),PP('GPIO32',BL_,'SW → GND'),PP('3V3',RD_,'+5V/3V3'),PP('GND',GY_,'GND')],
+ decl:'int axis(int pin) { int v = map(analogRead(pin), 0, 4095, -100, 100); return abs(v) < 8 ? 0 : v; }',hw:'analogReadResolution(12); pinMode(32, INPUT_PULLUP);',
+ rd:R`snprintf(msg, sizeof msg, "{\"x\":%d,\"y\":%d,\"click\":%s}", axis(34), axis(35), digitalRead(32) == LOW ? "true" : "false");`}),
+mk('hmi','tm1637','🔢',['จอ 7 ส่วน TM1637 แสดงตัวเลขจากคลาวด์','TM1637 7-segment number display'],
+ ['ป้ายแสดงตัวเลขขนาดใหญ่ เช่น จำนวนชิ้นงานวันนี้ หรือคิว','A big numeric board for today’s count or a queue number'],
+ ['โมดูล TM1637 ใช้เพียง 2 สาย CLK/DIO คำสั่ง {"number":n} แสดงตัวเลข 0–9999','The TM1637 module needs only CLK/DIO; {"number":n} shows 0–9999'],
+ {g:'out',part:'disp',ctl:{k:'sl',min:0,max:100,u:'',d:25,key:'number'},parts:['ESP32 devkit','TM1637 4-digit display'],pins:[PP('GPIO18',Y_,'CLK'),PP('GPIO19',GN_,'DIO'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],
+ libs:['TM1637 (avishorp)','ArduinoJson'],inc:'#include <TM1637Display.h>',decl:'TM1637Display disp(18, 19); int shownNum = 0;',hw:'disp.setBrightness(5); disp.showNumberDec(0);',
+ cmd:R`if (d["number"].is<int>()) { shownNum = constrain((int)d["number"], 0, 9999); disp.showNumberDec(shownNum); }`,rd:R`snprintf(msg, sizeof msg, "{\"number\":%d}", shownNum);`}),
+mk('hmi','ledbar','📊',['แถบไฟ LED แสดงระดับ (74HC595)','LED bar level meter (74HC595)'],
+ ['แถบไฟ 8 ดวงแสดงระดับถัง พลังงาน หรือสถานะแบบเห็นไกล','Eight LEDs showing tank, energy or status at a glance from afar'],
+ ['ชิฟต์รีจิสเตอร์ 74HC595 ขยายขาออก 3 ขาควบคุม LED 8 ดวง คำสั่ง {"level":0–8} เปิดไฟทีละดวงตามระดับ','A 74HC595 shift register turns three pins into eight outputs; {"level":0–8} lights that many LEDs'],
+ {g:'out',part:'disp',ctl:{k:'sl',min:0,max:8,u:'',d:4,key:'level'},parts:['ESP32 devkit','74HC595','8 LEDs + 8 × 330 Ω'],pins:[PP('GPIO25',Y_,'DS (SER)'),PP('GPIO26',GN_,'SHCP (SRCLK)'),PP('GPIO27',BL_,'STCP (RCLK)'),PP('3V3',RD_,'VCC'),PP('GND',GY_,'GND')],libs:['ArduinoJson'],
+ decl:R`int lvl = 0;
+void setBar(int n) { lvl = constrain(n, 0, 8); uint8_t bits = (1 << lvl) - 1;
+  digitalWrite(27, LOW); shiftOut(25, 26, MSBFIRST, bits); digitalWrite(27, HIGH); }`,
+ hw:'pinMode(25, OUTPUT); pinMode(26, OUTPUT); pinMode(27, OUTPUT); setBar(0);',cmd:R`if (d["level"].is<int>()) setBar(d["level"]);`,rd:R`snprintf(msg, sizeof msg, "{\"level\":%d}", lvl);`})
+);
+/* ---- 10. motion & robotics ---- */
+L2.push(
+mk('motion','stepper','🧭',['สเต็ปเปอร์มอเตอร์ ตั้งตำแหน่งองศา','Stepper motor to an angle'],
+ ['หมุนแกนไปองศาที่ต้องการแม่นยำ ใช้กับวาล์วหมุน ลิ้นปีกผีเสื้อ โต๊ะหมุน','Turn a shaft precisely: rotary valves, dampers and turntables'],
+ ['A4988 รับพัลส์ STEP/DIR ไลบรารี AccelStepper เร่งและหน่วงความเร็วให้นุ่มนวล NEMA17 200 สเต็ปต่อรอบ จึงใช้ 1.8° ต่อสเต็ป','The A4988 takes STEP/DIR pulses and AccelStepper ramps speed smoothly; a NEMA17 has 200 steps per turn, 1.8° per step'],
+ {g:'out',part:'stepper',ctl:{k:'sl',min:0,max:360,u:'°',d:0,key:'angle'},parts:['ESP32 devkit','A4988 driver','NEMA17 stepper','12 V supply + 100 µF'],
+ pins:[PP('GPIO25',Y_,'STEP'),PP('GPIO26',GN_,'DIR'),PP('GPIO27',BL_,'EN'),PP('GND',GY_,'GND ร่วม 12 V')],libs:['AccelStepper','ArduinoJson'],inc:'#include <AccelStepper.h>',
+ decl:R`AccelStepper st(AccelStepper::DRIVER, 25, 26);
+const float STEPS_PER_DEG = 200.0f / 360.0f;   // ปรับตามไมโครสเต็ป (adjust for microstepping)
+int angle = 0;`,hw:'pinMode(27, OUTPUT); digitalWrite(27, LOW); st.setMaxSpeed(800); st.setAcceleration(400);',
+ cmd:R`if (d["angle"].is<int>()) { angle = constrain((int)d["angle"], 0, 360); st.moveTo((long)(angle * STEPS_PER_DEG)); }`,lp:'st.run();',
+ rd:R`snprintf(msg, sizeof msg, "{\"angle\":%d,\"moving\":%s}", angle, st.distanceToGo() ? "true" : "false");`,warn:['ปรับกระแส A4988 ให้พอดีมอเตอร์ และอย่าถอดมอเตอร์ขณะจ่ายไฟ','Set the A4988 current limit for your motor and never unplug the motor while powered']}),
+mk('motion','dcmotor','🔄',['มอเตอร์ DC ไปหน้า/ถอยหลัง + ความเร็ว','DC motor forward / reverse + speed'],
+ ['ขับมอเตอร์เกียร์ สายพานเล็ก ปั๊มทิศทางได้ ตั้งความเร็ว −100 ถึง +100','Drive gearmotors, small belts and reversible pumps at −100…+100 speed'],
+ ['ใช้ไดรเวอร์ H-bridge (TB6612) ค่าบวกหมุนไปหน้า ค่าลบถอยหลัง ความเร็วคือ PWM จากฮาร์ดแวร์ LEDC ของ ESP32','An H-bridge driver (TB6612): positive is forward, negative reverse, speed is PWM from the ESP32’s LEDC hardware'],
+ {g:'out',part:'motor',ctl:{k:'sl',min:-100,max:100,u:'%',d:0,key:'speed'},parts:['ESP32 devkit','TB6612FNG driver','DC gearmotor','Separate motor supply'],
+ pins:[PP('GPIO25',Y_,'PWMA'),PP('GPIO26',GN_,'AIN1'),PP('GPIO27',BL_,'AIN2'),PP('GPIO14',VI_,'STBY'),PP('GND',GY_,'GND ร่วม')],libs:['ArduinoJson'],
+ decl:R`int speed = 0;
+void setMotor(int s) { speed = constrain(s, -100, 100);
+  digitalWrite(26, speed > 0); digitalWrite(27, speed < 0);
+  ledcWrite(25, abs(speed) * 255 / 100); }`,
+ hw:'pinMode(26, OUTPUT); pinMode(27, OUTPUT); pinMode(14, OUTPUT); digitalWrite(14, HIGH); ledcAttach(25, 20000, 8); setMotor(0);',
+ cmd:R`if (d["speed"].is<int>()) setMotor(d["speed"]);`,rd:R`snprintf(msg, sizeof msg, "{\"speed\":%d}", speed);`,
+ warn:['ledcAttach(pin, freq, bits) เป็น API ของ Arduino-ESP32 3.x ถ้าใช้ 2.x ให้ใช้ ledcSetup + ledcAttachPin','ledcAttach(pin, freq, bits) is the Arduino-ESP32 3.x API; on 2.x use ledcSetup + ledcAttachPin']}),
+mk('motion','pump','🧪',['ปั๊ม DC 12 V ปรับอัตราไหล (PWM)','12 V DC pump with PWM flow'],
+ ['ปรับความแรงปั๊มสารละลาย ปั๊มน้ำตู้ปลา ปั๊มหมุนเวียนจากแอป','Adjust dosing, aquarium and circulation pumps from the app'],
+ ['MOSFET ตัดต่อไฟปั๊มด้วย PWM ความถี่ 1 kHz ค่า duty 0–100 เปอร์เซ็นต์ใส่ไดโอด flyback คร่อมปั๊มเสมอ','A MOSFET switches the pump with 1 kHz PWM at 0–100 % duty; always fit a flyback diode across the pump'],
+ {g:'out',part:'fan',ctl:{k:'sl',min:0,max:100,u:'%',d:0,key:'duty'},parts:['ESP32 devkit','IRLZ44N / logic-level MOSFET module','12 V DC pump','1N4007 diode'],
+ pins:[PP('GPIO25',Y_,'MOSFET gate'),PP('GND',GY_,'GND ร่วม 12 V')],libs:['ArduinoJson'],
+ decl:'int duty = 0; void setPump(int p) { duty = constrain(p, 0, 100); ledcWrite(25, duty * 255 / 100); }',hw:'ledcAttach(25, 1000, 8); setPump(0);',
+ cmd:R`if (d["duty"].is<int>()) setPump(d["duty"]);`,rd:R`snprintf(msg, sizeof msg, "{\"duty\":%d}", duty);`}),
+mk('motion','linear','↔️',['แอคทูเอเตอร์เชิงเส้น ยืด/หด/หยุด','Linear actuator extend / retract / stop'],
+ ['ยกหรือดันของ เช่น ประตูระบายอากาศ โต๊ะปรับระดับ ลิ้นเปิดถังป้อน','Lift or push: vent doors, adjustable desks, hopper gates'],
+ ['รีเลย์ 2 ตัวกลับขั้วมอเตอร์ ใช้ลิมิตสวิตช์ปลายทางหยุดเอง โค้ดไม่สั่งสองทิศพร้อมกันและหยุดเองเมื่อครบเวลา','Two relays reverse the motor polarity; end limit switches stop it, the code never commands both directions and stops after a time limit'],
+ {g:'out',part:'linear',ctl:{k:'en',key:'cmd',opts:['stop','extend','retract']},parts:['ESP32 devkit','2-channel relay module','12 V linear actuator with limit switches'],
+ pins:[PP('GPIO25',Y_,'Relay 1 extend'),PP('GPIO26',GN_,'Relay 2 retract'),PP('GND',GY_,'GND')],libs:['ArduinoJson'],
+ decl:R`#define R_EXT 25
+#define R_RET 26
+#define ACTIVE_LOW true
+String state = "stop"; unsigned long startAt = 0;
+void act(const String& c) { digitalWrite(R_EXT, ACTIVE_LOW); digitalWrite(R_RET, ACTIVE_LOW); delay(150);
+  if (c == "extend") digitalWrite(R_EXT, !ACTIVE_LOW); else if (c == "retract") digitalWrite(R_RET, !ACTIVE_LOW);
+  state = c; startAt = millis(); }`,hw:'pinMode(R_EXT, OUTPUT); pinMode(R_RET, OUTPUT); act("stop");',
+ cmd:R`if (d["cmd"].is<const char*>()) act(d["cmd"].as<String>());`,lp:'if (state != "stop" && millis() - startAt > 15000) { act("stop"); pub(); }',
+ rd:R`snprintf(msg, sizeof msg, "{\"cmd\":\"%s\"}", state.c_str());`,warn:['⚠️ มีแรงดันสูงมาก ระวังนิ้วและสิ่งกีดขวาง และต้องใช้แหล่งจ่ายไฟกระแสพอ','⚠️ Strong force: mind fingers and obstructions, and use a supply with enough current']}),
+mk('motion','gate','🚧',['ไม้กั้นทางเข้า (เซอร์โว) เปิด/ปิด','Barrier gate (servo) open / close'],
+ ['ไม้กั้นเล็กสำหรับลานจอด ประตูกั้นสายพาน สั่งจากแอป','A small barrier for car parks and conveyor gates, from the app'],
+ ['เซอร์โวหมุน 0° (ปิด) และ 90° (เปิด) ใช้ไฟ 5 V ภายนอกเพราะเซอร์โวกินกระแสกระชากสูง','The servo goes to 0° (closed) or 90° (open) on an external 5 V supply because servos draw current spikes'],
+ {g:'out',part:'servo',ctl:{k:'en',key:'gate',opts:['close','open']},parts:['ESP32 devkit','MG996R servo','External 5 V supply'],pins:[PP('GPIO18',Y_,'Servo signal'),PP('5V ภายนอก',RD_,'Servo +'),PP('GND',GY_,'GND ร่วม')],
+ libs:['ESP32Servo','ArduinoJson'],inc:'#include <ESP32Servo.h>',decl:'Servo arm; String gate = "close"; void setGate(const String& g) { gate = g; arm.write(g == "open" ? 90 : 0); }',
+ hw:'arm.attach(18); setGate("close");',cmd:R`if (d["gate"].is<const char*>()) setGate(d["gate"].as<String>());`,rd:R`snprintf(msg, sizeof msg, "{\"gate\":\"%s\"}", gate.c_str());`}),
+mk('motion','fantach','🌬️',['พัดลม PWM พร้อมวัดรอบ (Tach)','PWM fan with tach feedback'],
+ ['สั่งความเร็วพัดลมและตรวจว่าหมุนจริง ถ้าติดหรือเสียจะรู้ทันที','Set fan speed and verify it really spins; jams and failures show instantly'],
+ ['พัดลม 4 สายมีสายสัญญาณรอบ (tach) 2 พัลส์ต่อรอบ นับด้วย interrupt แล้วรายงานรอบต่อนาทีเทียบกับคำสั่ง','A 4-wire fan has a tach wire giving 2 pulses per turn; an interrupt counts it and reports RPM against the command'],
+ {g:'out',part:'fan',ctl:{k:'sl',min:0,max:100,u:'%',d:40,key:'duty'},parts:['ESP32 devkit','4-wire 12 V PC fan','12 V supply','10 kΩ pull-up (tach)'],
+ pins:[PP('GPIO25',Y_,'PWM (สายฟ้า blue) 25 kHz'),PP('GPIO27',GN_,'TACH (สายเหลือง yellow) + 10 kΩ ไป 3V3'),PP('GND',GY_,'GND ร่วม')],libs:['ArduinoJson'],
+ decl:R`volatile uint32_t pulses = 0; void IRAM_ATTR onTach() { pulses++; }
+int duty = 0; float rpm = 0; unsigned long lastMs = 0;
+void setFan(int p) { duty = constrain(p, 0, 100); ledcWrite(25, duty * 255 / 100); }`,
+ hw:'ledcAttach(25, 25000, 8); pinMode(27, INPUT_PULLUP); attachInterrupt(digitalPinToInterrupt(27), onTach, FALLING); lastMs = millis(); setFan(40);',
+ cmd:R`if (d["duty"].is<int>()) setFan(d["duty"]);`,
+ rd:R`noInterrupts(); uint32_t p = pulses; pulses = 0; interrupts();
+  float dt = (millis() - lastMs) / 1000.0f; lastMs = millis(); if (dt > 0) rpm = p / 2.0f / dt * 60.0f;
+  snprintf(msg, sizeof msg, "{\"duty\":%d,\"rpm\":%.0f,\"stalled\":%s}", duty, rpm, (duty > 20 && rpm < 100) ? "true" : "false");`,alert:'WHERE stalled = true'}),
+mk('motion','esc','🚁',['ESC ควบคุมมอเตอร์บรัชเลส','Brushless motor ESC'],
+ ['คุมพัดลมบรัชเลสแรงสูง ปั๊มบรัชเลส หรือโดรน ด้วยพัลส์ 1000–2000 µs','Run high-power brushless fans, pumps or drones with 1000–2000 µs pulses'],
+ ['ESC รับสัญญาณพัลส์แบบเซอร์โว ต้องส่ง 1000 µs ค้างไว้ตอนเริ่มเพื่อ "arm" ก่อน แล้วค่อยเพิ่มคันเร่ง 0–100 เปอร์เซ็นต์ตามคำสั่ง','An ESC takes servo-style pulses; send 1000 µs first to arm it, then 0–100 % throttle follows the command'],
+ {g:'out',part:'motor',ctl:{k:'sl',min:0,max:100,u:'%',d:0,key:'throttle'},parts:['ESP32 devkit','ESC','Brushless motor','LiPo / DC supply'],pins:[PP('GPIO18',Y_,'ESC signal'),PP('GND',GY_,'GND ร่วม ESC')],
+ libs:['ESP32Servo','ArduinoJson'],inc:'#include <ESP32Servo.h>',decl:'Servo esc; int throttle = 0; void setThrottle(int t) { throttle = constrain(t, 0, 100); esc.writeMicroseconds(1000 + throttle * 10); }',
+ hw:'esc.attach(18, 1000, 2000); setThrottle(0); delay(3000);   // arm ESC',cmd:R`if (d["throttle"].is<int>()) setThrottle(d["throttle"]);`,rd:R`snprintf(msg, sizeof msg, "{\"throttle\":%d}", throttle);`,
+ warn:['⛔ ใบพัดหมุนเร็วอันตรายมาก ถอดใบพัดตอนทดสอบ และอย่าเปิดไฟ ESC ขณะคันเร่งไม่ใช่ศูนย์','⛔ Spinning blades can injure: remove the propeller for tests and never power the ESC with throttle above zero']}),
+mk('motion','agv','🤖',['รถหุ่นยนต์ 2 ล้อ สั่งไปหน้า/ถอย/เลี้ยว','Two-wheel robot car drive commands'],
+ ['รถเล็กสาธิต AGV ขนของ สั่งขับจากแอป หยุดเองเมื่อคำสั่งขาดช่วง','A small AGV demo car driven from the app that stops by itself when commands stop'],
+ ['คำสั่งทิศทางเปิดมอเตอร์สองข้างตามรูปแบบ (เลี้ยวคือหมุนสองล้อสวนกัน) และมีตัวจับเวลา failsafe หยุดเองใน 2 วินาที','Direction commands drive both motors in a pattern (turns spin the wheels opposite ways) and a failsafe timer stops the car after 2 s'],
+ {g:'out',part:'car',ctl:{k:'en',key:'drive',opts:['stop','forward','back','left','right']},parts:['ESP32 devkit','TB6612FNG','2 × gearmotor + chassis','Battery pack'],
+ pins:[PP('GPIO25,26',Y_,'มอเตอร์ซ้าย (left AIN1/2)'),PP('GPIO27,14',GN_,'มอเตอร์ขวา (right BIN1/2)'),PP('GND',GY_,'GND ร่วม')],libs:['ArduinoJson'],
+ decl:R`const int L1 = 25, L2 = 26, R1 = 27, R2 = 14;
+String mode = "stop"; unsigned long lastCmd = 0;
+void drive(const String& m) { mode = m; lastCmd = millis();
+  bool l1 = 0, l2 = 0, r1 = 0, r2 = 0;
+  if (m == "forward") { l1 = 1; r1 = 1; } else if (m == "back") { l2 = 1; r2 = 1; }
+  else if (m == "left") { l2 = 1; r1 = 1; } else if (m == "right") { l1 = 1; r2 = 1; }
+  digitalWrite(L1, l1); digitalWrite(L2, l2); digitalWrite(R1, r1); digitalWrite(R2, r2); }`,
+ hw:'pinMode(L1, OUTPUT); pinMode(L2, OUTPUT); pinMode(R1, OUTPUT); pinMode(R2, OUTPUT); drive("stop");',cmd:R`if (d["drive"].is<const char*>()) drive(d["drive"].as<String>());`,
+ lp:'if (mode != "stop" && millis() - lastCmd > 2000) { drive("stop"); pub(); }',rd:R`snprintf(msg, sizeof msg, "{\"drive\":\"%s\"}", mode.c_str());`,
+ warn:['คำสั่งผ่านอินเทอร์เน็ตมีความหน่วง ห้ามใช้กับยานพาหนะจริงหรือใกล้คน ใช้เฉพาะต้นแบบความเร็วต่ำ','Internet latency makes this unfit for real vehicles or near people: low-speed prototypes only']}),
+mk('motion','feeder','🐟',['เครื่องให้อาหารอัตโนมัติ (ปลา/สัตว์เลี้ยง)','Automatic feeder (fish / pets)'],
+ ['สั่งให้อาหารตามจำนวนส่วนจากแอป หรือจากกฎเวลาของ CoreDash','Dispense a number of portions from the app or a CoreDash schedule'],
+ ['เซอร์โวหมุนสกรูหรือช่องเก็บอาหารหนึ่งรอบต่อหนึ่งส่วน บอร์ดนับจำนวนที่ให้ไปทั้งหมด','A servo turns the auger or hopper once per portion and the board counts the total dispensed'],
+ {g:'out',part:'servo',ctl:{k:'sl',min:1,max:5,u:' ส่วน',d:1,key:'portions'},parts:['ESP32 devkit','Servo (continuous or 180°)','Feeder hopper'],pins:[PP('GPIO18',Y_,'Servo signal'),PP('5V ภายนอก',RD_,'Servo +'),PP('GND',GY_,'GND ร่วม')],
+ libs:['ESP32Servo','ArduinoJson'],inc:'#include <ESP32Servo.h>',decl:R`Servo auger; uint32_t total = 0;
+void feed(int n) { for (int i = 0; i < n; i++) { auger.write(180); delay(600); auger.write(0); delay(400); total++; } }`,
+ hw:'auger.attach(18); auger.write(0);',cmd:R`if (d["portions"].is<int>()) feed(constrain((int)d["portions"], 1, 5));`,rd:R`snprintf(msg, sizeof msg, "{\"portions_total\":%lu}", (unsigned long)total);`,
+ warn:['ใช้ delay() ตอนให้อาหารทำให้ MQTT สะดุดสั้นๆ ยอมรับได้ในตัวอย่างนี้ และอย่าให้สัตว์พึ่งเครื่องอย่างเดียว','delay() briefly stalls MQTT, acceptable here; never leave animals dependent on one machine alone']}),
+mk('motion','relay8','🧰',['บอร์ดรีเลย์หลายช่อง สลับทีละช่อง','Multi-channel relay bank'],
+ ['ควบคุมหลายโหลดด้วยบอร์ดเดียว เช่น ไฟโซน พัดลม ปั๊ม ส่งคำสั่งสลับรายช่อง','Control several loads from one board: zone lights, fans, pumps, toggled per channel'],
+ ['คำสั่ง {"ch":3} สลับช่องที่ 3 เก็บสถานะแต่ละช่องไว้ใน bitmask แล้วรายงานกลับเป็นตัวเลข','{"ch":3} toggles channel 3; each channel’s state is kept in a bitmask and reported back as a number'],
+ {g:'out',part:'relay',ctl:{k:'en',key:'ch',opts:['1','2','3','4']},parts:['ESP32 devkit','4/8-channel relay module','Loads rated for the relays'],
+ pins:[PP('GPIO25,26,27,14',Y_,'IN1–IN4'),PP('5V',RD_,'VCC รีเลย์'),PP('GND',GY_,'GND')],libs:['ArduinoJson'],
+ decl:R`const int CH[4] = {25, 26, 27, 14};
+#define ACTIVE_LOW true
+uint8_t mask = 0;
+void setCh(int i, bool v) { if (v) mask |= (1 << i); else mask &= ~(1 << i); digitalWrite(CH[i], (v != ACTIVE_LOW) ? HIGH : LOW); }`,
+ hw:'for (int i = 0; i < 4; i++) { pinMode(CH[i], OUTPUT); setCh(i, false); }',
+ cmd:R`const char* c = d["ch"] | ""; int n = atoi(c) - 1; if (n >= 0 && n < 4) setCh(n, !(mask & (1 << n)));`,
+ rd:R`snprintf(msg, sizeof msg, "{\"mask\":%u,\"ch1\":%s,\"ch2\":%s,\"ch3\":%s,\"ch4\":%s}", mask, (mask & 1) ? "true" : "false", (mask & 2) ? "true" : "false", (mask & 4) ? "true" : "false", (mask & 8) ? "true" : "false");`,
+ warn:['⚠️ งานไฟ 220 V ให้ช่างไฟทำ และเช็คพิกัดรีเลย์ของแต่ละโหลด','⚠️ Mains wiring by an electrician; check the relay rating for each load']})
+);
+/* ============ assemble 120 labs + extra 3D parts ============ */
+LABS.push(...L2);
+LABS.forEach(l=>{if(l.cat!=='basic'&&!l.key){const m=/snprintf\(msg, sizeof msg, "(?:\{)?\\"(\w+)\\"/.exec(l.rd||'');l.key=m?m[1]:'value';}});
+function partDraw(l){partDraw0(l);partDraw2(l);}
+function partDraw2(l){const k=l.part,on=LV.on,v=LV.v,val=+LV.val,bin=LV.bin,lbl=(s,x,y,z)=>txB(x,y,z,s,'#fff'),pc=l.pc||'#1f6fe5';
+ const fmt=()=>l.bin?l.lb[bin][L()]:l.g==='in'?val.toFixed(l.d||0)+(l.u||''):(l.ctl&&l.ctl.k==='en')?LV.opt:(l.ctl&&l.ctl.k==='sl')?v+(l.ctl.u||''):on?'ON':'OFF';
+ const ln=(a,b,w,c)=>QB.push({dp:9500,f:()=>{const p0=PB(a[0],a[1],a[2]),p1=PB(b[0],b[1],b[2]);cxb.strokeStyle=c;cxb.lineWidth=w;cxb.lineCap='round';cxb.beginPath();cxb.moveTo(p0[0],p0[1]);cxb.lineTo(p1[0],p1[1]);cxb.stroke();}});
+ if(k==='pcb'){qb(7.9,2.0,0,2.2,1.6,.12,pc);qb(8.5,2.4,.12,.8,.6,.2,'#1d2230');for(let i=0;i<5;i++)qb(8.1+i*.38,2.0,.12,.12,.12,.14+.05*i,'#c9ced6');qb(9.5,2.45,.12,.4,.4,.3,'#d9a41e');if(l.bin&&bin)arcsB(9.0,2.7,.8,'#ff9d3a',3);lbl(fmt(),9.0,3.9,1.0);}
+ if(k==='probe'){qb(8.2,2.2,0,1.4,1.2,.5,'#3a4152');qb(8.7,2.5,.5,.4,.4,2.0,pc);qb(8.62,2.42,2.5,.56,.56,.15,'#c9ced6');if(l.g==='in'&&l.u==='°C'&&val>100)arcsB(8.9,2.7,2.7,'#ff6a1a',3);lbl(fmt(),8.9,3.6,3.0);}
+ if(k==='scale'){const h=Math.max(.2,Math.min(1.6,val/25*.8));qb(7.6,1.7,0,3.2,2.6,.3,'#8a8f99');qb(8.4,2.3,.3,1.6,1.3,h,'#c89b62');lbl(fmt(),9.2,3.9,.3+h+.5);}
+ if(k==='motor'){qb(8.0,2.4,0,1.8,1.2,1.0,'#2b57a6');qb(9.8,2.8,.4,.9,.25,.25,'#c9ced6');const r=LV.rot,c0=[10.7,2.92,.52];for(let i=0;i<4;i++){const a=r+i*Math.PI/2;ln(c0,[c0[0],c0[1]+Math.cos(a)*.5,c0[2]+Math.sin(a)*.5],5,'#8fd3ff');}lbl(fmt(),9.2,3.8,1.4);}
+ if(k==='stepper'){qb(8.2,2.4,0,1.3,1.3,1.1,'#444');const a=v*Math.PI/180,c0=[8.85,3.05,1.12];ln(c0,[c0[0]+Math.sin(a)*.8,c0[1]-Math.cos(a)*.8,c0[2]],8,'#ffd24a');qb(8.75,2.95,1.1,.2,.2,.1,'#c9ced6');lbl(fmt(),8.85,4.0,1.5);}
+ if(k==='conv'){qb(7.2,2.5,.25,4.2,1.1,.2,'#3a4152');for(let i=0;i<2;i++)qb(7.4+i*3.6,2.55,0,.2,.2,.25,'#59626f');const run=l.g==='in'||on;for(let i=0;i<4;i++){const x=7.3+((TTb*(run?1.2:0)+i*1.05)%3.6);qb(x,2.8,.45,.6,.5,.45,'#c89b62');}lbl(fmt(),9.3,3.9,1.2);}
+ if(k==='tank'){const fr=Math.max(.04,Math.min(1,(l.u||'').includes('%')?val/100:val/3));qb(8.4,2.0,0,1.9,1.9,2.0,'#3a4152');qb(8.45,2.05,0,1.8,1.8,2.0*fr,l.id==='fuel'?'#d9a41e':'#2a6fbf');lbl(fmt(),9.35,3.9,2.4);}
+ if(k==='tower'){const act=l.ctl?LV.opt:(bin?'red':'green');qb(8.7,2.6,0,.7,.7,.3,'#333');[['#e5483f','red'],['#f0b429','yellow'],['#35e07a','green']].forEach((c,i)=>{const a=act===c[1];qb(8.75,2.65,.3+i*.5,.6,.6,.45,a?c[0]:'#3a2a2a');if(a)arcsB(9.05,2.95,.5+i*.5,c[0],2);});lbl(fmt(),9.05,3.7,1.9);}
+ if(k==='sun'){qb(7.8,2.4,0,2.6,1.6,.15,'#1f3d8a');qb(7.8,2.4,.15,2.6,1.6,.04,'#2a6fd0');QB.push({dp:9300,f:()=>{const p=PB(9.8,2.2,3.0),r=34+4*Math.sin(TTb*3);const g=cxb.createRadialGradient(p[0],p[1],0,p[0],p[1],r*2.2);g.addColorStop(0,'rgba(255,220,90,.9)');g.addColorStop(1,'rgba(255,220,90,0)');cxb.fillStyle=g;cxb.beginPath();cxb.arc(p[0],p[1],r*2.2,0,7);cxb.fill();cxb.fillStyle='#ffd24a';cxb.beginPath();cxb.arc(p[0],p[1],r,0,7);cxb.fill();}});lbl(fmt(),9.1,3.9,.7);}
+ if(k==='sat'){QB.push({dp:-5000,f:()=>{const p=PB(9.4,3.0,.2);const g=cxb.createRadialGradient(p[0]-20,p[1]-20,10,p[0],p[1],90);g.addColorStop(0,'#4fa3e8');g.addColorStop(1,'#1b3f7a');cxb.fillStyle=g;cxb.beginPath();cxb.arc(p[0],p[1]+30,85,0,7);cxb.fill();cxb.fillStyle='rgba(60,170,90,.7)';cxb.beginPath();cxb.ellipse(p[0]-25,p[1]+10,26,14,.5,0,7);cxb.ellipse(p[0]+28,p[1]+42,20,12,-.3,0,7);cxb.fill();}});
+  const a=TTb*.6,sx=9.4+Math.cos(a)*2.0,sy=3.0+Math.sin(a)*1.2;qb(sx,sy,1.7,.5,.5,.35,'#c9ced6');qb(sx-.95,sy+.15,1.8,.9,.2,.04,'#2a6fd0');qb(sx+.55,sy+.15,1.8,.9,.2,.04,'#2a6fd0');arcsB(sx+.25,sy+.25,1.7,'#7fd0ff',3);lbl(fmt(),9.4,1.6,2.6);}
+ if(k==='gps'){qb(8.2,2.4,0,1.6,1.6,.35,'#2b57a6');qb(8.5,2.7,.35,1.0,1.0,.15,'#c9a52e');for(let i=0;i<4;i++){const a=TTb*.5+i*1.57;const sx=9.0+Math.cos(a)*1.7,sy=3.2+Math.sin(a)*1.3;qb(sx,sy,2.0+.3*Math.sin(a*2),.25,.25,.2,'#c9ced6');}arcsB(9.0,3.2,1.4,'#7fd0ff',3);lbl(fmt(),9.0,4.2,.7);}
+ if(k==='wave'){qb(8.4,2.2,0,1.4,1.2,.4,'#2b3350');qb(9.0,2.6,.4,.2,.2,2.0,'#c9ced6');qb(8.5,2.5,2.35,1.2,.4,.08,'#c9ced6');arcsB(9.1,2.7,2.6,'#7fd0ff',4);arcsB(9.1,2.7,2.9,'#7fd0ff',3);lbl(fmt(),9.1,3.7,.6);}
+ if(k==='disp'){qb(8.8,2.4,0,.8,.8,.4,'#333');qb(8.0,2.3,.4,2.4,.3,1.5,'#14181f');qb(8.1,2.55,.55,2.2,.06,1.2,'#0f3b2a');lbl(fmt(),9.2,3.3,1.0);}
+ if(k==='knob'){qb(8.3,2.3,0,1.6,1.6,.5,'#333');const a=((l.id==='joy'?(val/40):((val-50)/50))*.75)*Math.PI;const c0=[9.1,3.1,.55];ln(c0,[c0[0]+Math.sin(a)*.65,c0[1]-Math.cos(a)*.65,c0[2]],9,'#ffd24a');lbl(fmt(),9.1,4.2,.9);}
+ if(k==='linear'){qb(7.4,2.6,.2,3.8,.5,.15,'#59626f');const tg=LV.opt==='extend'?1:LV.opt==='retract'?0:(LV.lin||0);LV.lin=(LV.lin||0)+Math.sign(tg-(LV.lin||0))*Math.min(.012,Math.abs(tg-(LV.lin||0)));qb(7.4,2.4,.35,1.0+LV.lin*2.4,.9,.35,'#c9ced6');qb(7.4+LV.lin*2.4,2.35,.35,1.2,.9,.6,'#d97a1c');lbl(fmt(),9.3,3.8,1.2);}
+ if(k==='car'){qb(8.0,2.3,.3,2.2,1.3,.4,'#d97a1c');[[8.1,2.2],[9.6,2.2],[8.1,3.4],[9.6,3.4]].forEach(w=>qb(w[0],w[1],0,.5,.2,.4,'#222'));const m={forward:'⬆',back:'⬇',left:'⬅',right:'➡',stop:'■'}[LV.opt]||'■';lbl(m+' '+fmt(),9.1,3.9,1.2);}
+ if(k==='lock'){qb(8.4,2.4,.8,1.6,.5,1.2,'#3a4152');qb(10.0-(on?.8:0),2.55,1.3,.9,.2,.2,'#e2b64a');qb(8.6,2.35,1.9,.2,.2,.2,on?'#35e07a':'#e5483f');qb(7.8,2.4,0,.4,.5,2.4,'#8a8f99');lbl(on?'UNLOCKED':'LOCKED',9.2,3.4,2.4);}
+ if(k==='box'){qb(8.2,2.3,0,1.8,1.4,1.0,l.pc||'#2b3350');qb(8.4,2.25,.75,.2,.1,.15,l.bin?(bin?'#e5483f':'#35e07a'):'#35e07a');lbl(fmt(),9.1,3.8,1.4);}
+}
 /* ============ generators ============ */
 const CERTS=R`const char ROOT_CA[] PROGMEM = R"EOF(
 -----BEGIN CERTIFICATE-----
@@ -911,12 +2154,12 @@ function mcuCode(l,bat,iv){
  s+='\n'+CERTS+'\n\nchar tState[80], tCmd[96];\nWiFiClientSecure net;\nPubSubClient mqtt(net);\n\n';
  if(l.decl)s+=l.decl+'\n\n';
  s+=`void wifiUp() {\n  WiFi.mode(WIFI_STA);\n  WiFi.begin(WIFI_SSID, WIFI_PASS);\n  while (WiFi.status() != WL_CONNECTED) delay(250);\n  configTime(7 * 3600, 0, "pool.ntp.org");        // ${T('TLS ต้องการเวลาที่ถูกต้อง','TLS needs the correct time')}\n  while (time(nullptr) < 1700000000) delay(250);\n}\n\n`;
- s+=`void pub() {\n  char msg[160]; bool ok = true;\n  ${l.rd}\n  if (ok) mqtt.publish(tState, msg);\n}\n\n`;
+ s+=`void pub() {\n  char msg[200]; bool ok = true;\n  ${l.rd}\n  if (ok) mqtt.publish(tState, msg);\n}\n\n`;
  if(out)s+=`void onMsg(char* topic, byte* payload, unsigned int len) {\n  JsonDocument d;\n  if (deserializeJson(d, payload, len)) return;\n  ${l.cmd}\n  pub();                                      // ${T('รายงานสถานะกลับ','report the new state back')}\n}\n\n`;
  s+=`void awsUp() {\n  while (!mqtt.connected()) {\n    if (mqtt.connect(GW)) {${out?' mqtt.subscribe(tCmd);':''} }\n    else delay(3000);\n  }\n}\n\n`;
  s+=`void setup() {\n  Serial.begin(115200);\n${sleep?'  setCpuFrequencyMhz(80);                      // '+T('ลดความเร็ว CPU ประหยัดไฟ','lower CPU speed to save power')+'\n':''}  ${l.hw}\n  snprintf(tState, sizeof tState, "coredash/%s/state/%s", GW, NAME);\n  snprintf(tCmd,   sizeof tCmd,   "coredash/%s/cmd/%s/set", GW, NAME);\n  wifiUp();\n  net.setCACert(ROOT_CA);\n  net.setCertificate(DEV_CERT);\n  net.setPrivateKey(DEV_KEY);\n  mqtt.setServer(AWS_ENDPOINT, 8883);\n${out?'  mqtt.setCallback(onMsg);\n':''}`;
  if(sleep){s+=`  awsUp();\n  pub();\n  mqtt.loop(); delay(300);                     // ${T('รอให้ข้อความออกจากบอร์ด','let the message leave the board')}\n  mqtt.disconnect();\n  WiFi.disconnect(true);\n${l.wake?'  '+l.wake+'\n':''}  esp_sleep_enable_timer_wakeup(SLEEP_S * 1000000ULL);   // ${T('ตื่นเองตามเวลา (heartbeat)','timer wake (heartbeat)')}\n  esp_deep_sleep_start();\n}\n\nvoid loop() {}   // ${T('ไม่ถึงตรงนี้ เพราะหลับลึกแล้วเริ่ม setup ใหม่ทุกครั้งที่ตื่น','never reached: every wake restarts setup()')}\n`;}
- else{s+=`}\n\nvoid loop() {\n  if (WiFi.status() != WL_CONNECTED) wifiUp();\n  awsUp();\n  mqtt.loop();\n${l.lp?'  '+l.lp+'\n':''}  static unsigned long last = 0;\n  if (millis() - last > ${out?60000:10000}UL) { last = millis(); pub(); }   // ${out?T('ส่งสถานะทุก 60 วินาที','heartbeat every 60 s'):T('ส่งค่าทุก 10 วินาที','report every 10 s')}\n}\n`;}
+ else{s+=`}\n\nvoid loop() {\n  if (WiFi.status() != WL_CONNECTED) wifiUp();\n  awsUp();\n  mqtt.loop();\n${l.lp?'  '+l.lp+'\n':''}  static unsigned long last = 0;\n  if (millis() - last > ${l.every||(out?60000:10000)}UL) { last = millis(); pub(); }   // ${T('ส่งทุก '+Math.round((l.every||(out?60000:10000))/1000)+' วินาที','report every '+Math.round((l.every||(out?60000:10000))/1000)+' s')}\n}\n`;}
  return s;}
 const PROXY='"coredash/+/state/+"';
 function policyJSON(){return `{ "Version": "2012-10-17", "Statement": [
@@ -925,8 +2168,10 @@ function policyJSON(){return `{ "Version": "2012-10-17", "Statement": [
   { "Effect": "Allow", "Action": "iot:Subscribe", "Resource": "arn:aws:iot:REGION:ACCOUNT:topicfilter/coredash/gw-esp-01/cmd/*" },
   { "Effect": "Allow", "Action": "iot:Receive",   "Resource": "arn:aws:iot:REGION:ACCOUNT:topic/coredash/gw-esp-01/cmd/*" }
 ] }`;}
-function exampleUp(l){const ex={door:'{"open":true}',dht:'{"temp":27.4,"hum":61.0}',ds:'{"temp":48.50}',ldr:'{"light":72,"raw":2950}',soil:'{"soil":38,"raw":2400}',pir:'{"motion":true}',sonar:'{"level":64,"dist_cm":36.0}',leak:'{"leak":true}',ct:'{"irms":3.21}',mb:'{"voltage":229.8}',bme:'{"temp":28.1,"hum":57,"hpa":1008.4}',ma:'{"mA":12.40,"bar":5.25}',led:'{"state":"ON"}',relay:'{"state":"ON"}',pwm:'{"duty":40}',servo:'{"angle":90}',buzz:'{"state":"OFF"}',ws:'{"state":"ON","r":255,"g":120,"b":0}',valve:'{"state":"OFF"}',thermo:'{"temp":27.6,"setpoint":28.0,"heater":true}'};return ex[l.id]||'{}';}
-function exampleCmd(l){const ex={led:'{"state":"ON"}',relay:'{"state":"ON"}',pwm:'{"duty":60}',servo:'{"angle":120}',buzz:'{"state":"ON"}',ws:'{"r":0,"g":160,"b":255}',valve:'{"state":"ON"}',thermo:'{"setpoint":30}'};return ex[l.id];}
+function exampleUp(l){const ex={door:'{"open":true}',dht:'{"temp":27.4,"hum":61.0}',ds:'{"temp":48.50}',ldr:'{"light":72,"raw":2950}',soil:'{"soil":38,"raw":2400}',pir:'{"motion":true}',sonar:'{"level":64,"dist_cm":36.0}',leak:'{"leak":true}',ct:'{"irms":3.21}',mb:'{"voltage":229.8}',bme:'{"temp":28.1,"hum":57,"hpa":1008.4}',ma:'{"mA":12.40,"bar":5.25}',led:'{"state":"ON"}',relay:'{"state":"ON"}',pwm:'{"duty":40}',servo:'{"angle":90}',buzz:'{"state":"OFF"}',ws:'{"state":"ON","r":255,"g":120,"b":0}',valve:'{"state":"OFF"}',thermo:'{"temp":27.6,"setpoint":28.0,"heater":true}'};return ex[l.id]||l.eu||autoUp(l);}
+function exampleCmd(l){const ex={led:'{"state":"ON"}',relay:'{"state":"ON"}',pwm:'{"duty":60}',servo:'{"angle":120}',buzz:'{"state":"ON"}',ws:'{"r":0,"g":160,"b":255}',valve:'{"state":"ON"}',thermo:'{"setpoint":30}'};return ex[l.id]||l.ec||autoCmd(l);}
+function autoUp(l){const m=/snprintf\(msg, sizeof msg, "((?:\\.|[^"\\])*)"/.exec(l.rd||'');if(!m)return '{}';let s=m[1].replace(/\\"/g,'"');s=s.replace(/"%[^"]*?s"/g,'"example"').replace(/%s/g,'true').replace(/%[\d.]*l*[fF]/g,'1.5').replace(/%[\d.]*l*[xX]/g,'1A').replace(/%[\d.]*l*[du]/g,'1');return s;}
+function autoCmd(l){const c=l.ctl;if(!c)return '{}';if(c.k==='sw')return '{"state":"ON"}';if(c.k==='sl')return '{"'+c.key+'":'+Math.round((c.min+c.max)/2)+'}';if(c.k==='en')return '{"'+c.key+'":"'+c.opts[c.opts.length>1?1:0]+'"}';if(c.k==='pl')return '{"'+c.key+'":'+c.ms+'}';return '{}';}
 function brokerHTML(l){
  const up='coredash/gw-esp-01/state/'+l.topic,dn='coredash/gw-esp-01/cmd/'+l.topic+'/set';
  let h=`<div class="vcard"><h3>📡 ${T('หัวข้อ MQTT และข้อความ','MQTT topics and messages')}</h3><div class="tw"><table class="tb"><tr><th>${T('ทิศทาง','Direction')}</th><th>Topic</th><th>${T('ตัวอย่างข้อความ','Example payload')}</th></tr>
@@ -949,40 +2194,49 @@ function stepsFor(l,bat,iv){
  [T('ดูและสั่งงานผ่าน CoreDash','View and control from CoreDash'),`<p>${T('เมื่อพัฒนาการ์ดชนิดนี้ในหน้าเว็บ/แอปแล้ว จะเห็นค่าและสั่งงานได้ทั้งคอมและมือถือ ดูภาพจำลองที่หัวข้อ "จำลอง 3D"','Once this card type is built in the web app and phone app you will see values and send commands from both. See the simulation in “3D simulation”.')}</p>`]];
  if(sl)S.push([T('วัดกระแสและเลือกรอบส่ง','Measure current and pick the interval'),`<p>${T('ใช้มัลติมิเตอร์วัดกระแสตอนหลับและตอนตื่น แล้วใส่ในแท็บ "ไฟ/แบตเตอรี่" รอบส่งที่เลือกอยู่ตอนนี้คือทุก','Measure the sleep and awake current with a multimeter and enter it in the “Power” tab. The interval selected now is every')} <b>${iv}</b> ${T('นาที','min')}</p>${box('tip','💡 '+T('บอร์ดพัฒนาทั่วไปกินไฟตอนหลับหลาย mA จากชิป USB และตัวแปลงไฟ ถ้าจะใช้แบตเตอรี่จริงควรเลือกบอร์ดที่ออกแบบมาให้หลับประหยัด','Common dev boards draw several mA asleep from the USB chip and regulator. For real battery use pick a board designed for low sleep current.'))}`]);
  return S;}
-function labWire(l){return `<div class="wr hd"><span class="wl" style="background:#1d2a55">ESP32</span><span></span><span class="wrr hd">${T('ปลายทาง','To')}</span></div>`+l.pins.map(p=>`<div class="wr"><span class="wl">${esc(p[0])}</span><i class="wire" style="--wc:${p[1]}"></i><span class="wrr">${p[2][L()]}</span></div>`).join('');}
+function labWire(l){if(!l.pins.length)return `<p class="why">${T('ไม่ต้องต่อเซนเซอร์เพิ่ม ใช้บอร์ด ESP32 อย่างเดียว','No extra wiring: the ESP32 board alone is enough')}</p>`;return `<div class="wr hd"><span class="wl" style="background:#1d2a55">ESP32</span><span></span><span class="wrr hd">${T('ปลายทาง','To')}</span></div>`+l.pins.map(p=>`<div class="wr"><span class="wl">${esc(p[0])}</span><i class="wire" style="--wc:${p[1]}"></i><span class="wrr">${p[2][L()]}</span></div>`).join('');}
 /* ============ lab sim + 3D + UI ============ */
-let LB={id:LS.g('cdw.gl.lab','door'),sec:LS.g('cdw.gl.lsec','sim'),mode:LS.g('cdw.gl.lmode','mains'),iv:+LS.g('cdw.gl.liv','15')||15,flt:'all'};
+let LB={id:LS.g('cdw.gl.lab','door'),sec:LS.g('cdw.gl.lsec','sim'),mode:LS.g('cdw.gl.lmode','mains'),iv:+LS.g('cdw.gl.liv','15')||15,flt:'all',cat:LS.g('cdw.gl.lcat','all'),q:''};
 if(!LABS.some(x=>x.id===LB.id))LB.id='door';if(!['sim','wire','mcu','broker','steps'].includes(LB.sec))LB.sec='sim';
 let LV=null,lvAcc=0;
 const KEY={door:'open',dht:'temp',ds:'temp',ldr:'light',soil:'soil',pir:'motion',sonar:'level',leak:'leak',ct:'irms',mb:'voltage',bme:'hpa',ma:'bar',thermo:'temp'};
+const kOf=l=>l.key||KEY[l.id]||'value';
 const lab=()=>LABS.find(x=>x.id===LB.id)||LABS[0];
 const isBat=()=>LB.mode==='batt'&&!!lab().bat;
 const MAXSIM=25;
 function lg(c,m){if(!LV)return;LV.log.unshift([c,Math.floor(LV.t),m]);if(LV.log.length>40)LV.log.length=40;}
-function resetLV(){const l=lab();LV={t:0,on:false,onAt:0,v:(l.ctl&&l.ctl.d)||0,bin:0,lastBin:0,val:l.val?l.val(0):0,hist:[],lastPub:-99,phase:'awake',pt:0,el:0,log:[],q:null,dot:null,pct:100,col:'#ff7800',heat:false,temp:26,rot:0,pubOnce:false};if(l.id==='thermo'){LV.v=28;}
+function resetLV(){const l=lab();LV={t:0,on:false,onAt:0,v:(l.ctl&&l.ctl.d)||0,bin:0,lastBin:0,val:l.val?l.val(0):0,hist:[],lastPub:-99,phase:'awake',pt:0,el:0,log:[],q:null,dot:null,pct:100,col:'#ff7800',heat:false,temp:26,rot:0,pubOnce:false,opt:(l.ctl&&l.ctl.opts)?l.ctl.opts[0]:null,cnt:0,pms:0};if(l.id==='thermo'){LV.v=28;}
  lg('g',T('เริ่มจำลอง '+l.topic,'Simulation started: '+l.topic));}
 function avgmA(){const T0=LB.iv*60;return (CS.act*CS.I+Math.max(0,T0-CS.act)*CS.Is)/T0;}
 function estDays(){return CS.mah*.7/avgmA()/24;}
 function payloadStr(){const l=lab();
- if(l.bin)return `{"${KEY[l.id]}":${LV.bin?'true':'false'}}`;
- if(l.g==='in')return `{"${KEY[l.id]}":${(+LV.val).toFixed(l.d||0)}}`;
+ if(l.bin)return `{"${kOf(l)}":${LV.bin?'true':'false'}}`;
+ if(l.g==='in')return `{"${kOf(l)}":${(+LV.val).toFixed(l.d||0)}}`;
  if(l.id==='thermo')return `{"temp":${LV.temp.toFixed(1)},"setpoint":${LV.v},"heater":${LV.heat}}`;
- if(l.ctl.k==='sl')return `{"${l.id==='pwm'?'duty':'angle'}":${LV.v}}`;
+ if(l.ctl.k==='en')return `{"${l.ctl.key}":"${LV.opt}"}`;
+ if(l.ctl.k==='pl')return `{"${l.ctl.key}":${LV.cnt}}`;
+ if(l.ctl.k==='sl')return `{"${l.ctl.key||(l.id==='pwm'?'duty':'angle')}":${LV.v}}`;
  if(l.ctl.k==='rgb')return `{"state":"${LV.on?'ON':'OFF'}","color":"${LV.col}"}`;
  return `{"state":"${LV.on?'ON':'OFF'}"}`;}
 function lvPublish(){const l=lab();LV.lastPub=LV.t;LV.dot={d:'up',t:0};
- const v=l.bin?LV.bin:l.g==='in'?LV.val:l.id==='thermo'?LV.temp:l.ctl.k==='sl'?LV.v:(LV.on?1:0);LV.hist.push(+v);if(LV.hist.length>40)LV.hist.shift();
+ const v=l.bin?LV.bin:l.g==='in'?LV.val:l.id==='thermo'?LV.temp:l.ctl.k==='sl'?LV.v:l.ctl.k==='en'?l.ctl.opts.indexOf(LV.opt):(LV.on?1:0);LV.hist.push(+v);if(LV.hist.length>40)LV.hist.shift();
  lg('g','↑ coredash/gw-esp-01/state/'+l.topic+' '+payloadStr());}
 function sendCmd(o){const l=lab();if(LV.q)return;LV.q={t:0,o};LV.dot={d:'down',t:0};
- lg('b','↓ CoreDash → AWS → '+'coredash/gw-esp-01/cmd/'+l.topic+'/set '+JSON.stringify(o));}
+ lg('b','↓ CoreDash → AWS → '+'coredash/gw-esp-01/cmd/'+l.topic+'/set '+cmdStr(o));}
+function cmdStr(o){const l=lab(),c=l.ctl||{};if(o.opt!==undefined)return JSON.stringify({[c.key]:o.opt});if(o.pulse!==undefined)return JSON.stringify({[c.key]:o.pulse});if(o.v!==undefined)return JSON.stringify({[c.key||(l.id==='pwm'?'duty':l.id==='thermo'?'setpoint':'angle')]:o.v});return JSON.stringify(o);}
+function offOpt(l){const o=l.ctl.opts;return o.includes('off')?'off':o.includes('stop')?'stop':o[0];}
 function applyCmd(o){const l=lab();
  if(o.state==='ON'){LV.on=true;LV.onAt=LV.t;}if(o.state==='OFF')LV.on=false;
+ if(o.opt!==undefined){LV.opt=o.opt;LV.on=o.opt!==offOpt(l);if(LV.on)LV.onAt=LV.t;}
+ if(o.pulse!==undefined){LV.on=true;LV.onAt=LV.t;LV.cnt++;LV.pms=o.pulse;}
  if(o.v!==undefined)LV.v=o.v;if(o.col){LV.col=o.col;LV.on=true;}
  lg('g',T('บอร์ดรับคำสั่งแล้ว ทำงานตามสั่ง','Board received the command and acted'));lvPublish();}
-function tickLV(dt){if(!LV)return;const l=lab(),bat=isBat();LV.t+=dt;LV.rot+=dt*(l.id==='pwm'?LV.v*.08:0);
+function rotSp(l){if(l.id==='pwm')return LV.v*.08;if(!['motor','fan','stepper','car'].includes(l.part))return 0;if(l.ctl&&l.ctl.k==='sl')return Math.abs(LV.v)*.06*(LV.v<0?-1:1);if(l.ctl)return LV.on?6:0;return l.g==='in'?4:0;}
+function tickLV(dt){if(!LV)return;const l=lab(),bat=isBat();LV.t+=dt;LV.rot+=dt*rotSp(l);
  if(l.id==='pir')LV.bin=(LV.t%14)<3?1:0;else if(l.id==='leak')LV.bin=(LV.t%30)>20?1:0;else if(l.bin)LV.bin=(Math.floor(LV.t/(bat?9:7))%2)?1:0;
  else if(l.g==='in')LV.val=l.val(LV.t);
  if(l.id==='thermo'){LV.temp+=(LV.heat?.45:-.15)*dt;if(LV.temp<LV.v-.5)LV.heat=true;else if(LV.temp>LV.v+.5)LV.heat=false;LV.val=LV.temp;}
+ if(l.ctl&&l.ctl.k==='pl'&&LV.on&&LV.t-LV.onAt>(LV.pms||l.ctl.ms)/1000){LV.on=false;lvPublish();}
  if(l.max&&LV.on&&LV.t-LV.onAt>MAXSIM){LV.on=false;lg('w',T('ตัดอัตโนมัติ (ตัวอย่างนี้ย่อเวลาเป็น '+MAXSIM+' วินาที)','Auto cut-off (shortened to '+MAXSIM+' s in this demo)'));lvPublish();}
  if(LV.q){LV.q.t+=dt;if(LV.q.t>1.8){applyCmd(LV.q.o);LV.q=null;}}
  if(LV.dot){LV.dot.t+=dt/1.4;if(LV.dot.t>1)LV.dot=null;}
@@ -1004,7 +2258,7 @@ function labBody(){const l=lab(),bat=isBat(),sl=bat&&LV.phase==='sleep';
  if(LV.dot){const d=LV.dot,a=[3.2,2.9,1.2],b=[1.4,-.5,3.4],f=d.d==='up'?d.t:1-d.t;QB.push({dp:9990,f:()=>{const q=PB(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f);cxb.beginPath();cxb.arc(q[0],q[1],8,0,7);cxb.fillStyle=d.d==='up'?'#7fd0ff':'#ffd24a';cxb.fill();cxb.strokeStyle='#fff';cxb.lineWidth=2;cxb.stroke();}});}
  if(bat){const pct=LV.pct/100,col=pct>.5?'#35e07a':pct>.2?'#f0b429':'#e5483f';qb(1.0,4.6,0,2.4,.95,.95,'#2b3350');qb(1.1,4.7,.95,2.2*pct,.75,.08,col);txB(2.2,5.3,1.5,'🔋 '+Math.round(LV.pct)+'%','#fff');wireB([[2.2,4.6,.5],[2.2,4.3,.3],[3.0,4.3,.2]],'#e5483f',false);}
  partDraw(l);}
-function partDraw(l){const on=LV.on,v=LV.v,val=LV.val,bin=LV.bin,k=l.part,lbl=(s,x,y,z)=>txB(x,y,z,s,'#fff');
+function partDraw0(l){const on=LV.on,v=LV.v,val=LV.val,bin=LV.bin,k=l.part,lbl=(s,x,y,z)=>txB(x,y,z,s,'#fff');
  const fmt=()=>l.bin?l.lb[bin][L()]:l.g==='in'?(+val).toFixed(l.d||0)+' '+(l.u||''):on?'ON':'OFF';
  if(k==='reed'){qb(7.6,2.7,0,1.6,.5,.45,'#e8eaf0');qb(9.3+(bin?1.0:0),2.7,0,.6,.5,.45,'#e03a3a');lbl(fmt(),9,3.9,.9);if(bin)arcsB(10.0,2.9,.7,'#ff9d3a',3);}
  if(k==='dht'||k==='thermo'){const x=k==='thermo'?7.5:8.0,y=k==='thermo'?1.8:2.3;qb(x-.2,y-.1,0,1.7,1.0,.1,'#1b7d3d');qb(x,y,.1,1.3,.8,1.4,'#3b6fd4');for(let i=0;i<3;i++)qb(x+.1,y-.02,.4+i*.3,1.1,.03,.1,'#1a2f66');if(k==='dht')lbl(fmt(),x+.6,y+.4,1.9);}
@@ -1021,8 +2275,8 @@ function partDraw(l){const on=LV.on,v=LV.v,val=LV.val,bin=LV.bin,k=l.part,lbl=(s
  if(k==='ads'){qb(7.6,1.6,0,1.4,.9,.1,'#7a3fb0');qb(9.6,2.4,0,.8,.8,1.6,'#c9ced6');qb(10.4,2.6,0,1.0,.4,.4,'#8a8f99');lbl(fmt(),10,3.6,2.1);}
  if(k==='led'){qb(8.6,2.6,0,.6,.6,.25,'#d7dbe3');qb(8.7,2.7,.25,.4,.4,.4,on?'#ff6a6a':'#5a2a2a');if(on)arcsB(8.9,2.9,.7,'#ff6a6a',3);lbl(fmt(),8.9,3.8,1.1);}
  if(k==='relay'){qb(7.6,1.8,0,1.4,1.0,.8,'#2b57a6');qb(9.6,2.5,0,.8,.8,.2,'#8a8f99');qb(9.7,2.6,.2,.6,.6,.8,on?'#ffe066':'#6b6642');if(on)arcsB(10,2.9,.9,'#ffe066',3);lbl(fmt(),9.5,3.8,1.3);}
- if(k==='fan'){qb(8.0,1.8,0,2.2,2.2,.3,'#2c3038');const cx=9.1,cy=2.9,r=LV.rot;QB.push({dp:9500,f:()=>{cxb.strokeStyle='#8fd3ff';cxb.lineWidth=7;cxb.lineCap='round';for(let i=0;i<4;i++){const a=r+i*Math.PI/2,p0=PB(cx,cy,.35),p1=PB(cx+Math.cos(a)*.9,cy+Math.sin(a)*.9,.35);cxb.beginPath();cxb.moveTo(p0[0],p0[1]);cxb.lineTo(p1[0],p1[1]);cxb.stroke();}}});lbl(v+'%',9.1,4.3,.9);}
- if(k==='servo'){qb(8.0,2.4,0,1.5,.8,1.0,'#3b6fd4');const a=(v-90)*Math.PI/180;QB.push({dp:9500,f:()=>{const p0=PB(8.75,2.8,1.05),p1=PB(8.75+Math.sin(a)*1.5,2.8-Math.cos(a)*1.5,1.05);cxb.strokeStyle='#ffd24a';cxb.lineWidth=9;cxb.lineCap='round';cxb.beginPath();cxb.moveTo(p0[0],p0[1]);cxb.lineTo(p1[0],p1[1]);cxb.stroke();}});lbl(v+'°',8.75,3.9,1.2);}
+ if(k==='fan'){qb(8.0,1.8,0,2.2,2.2,.3,'#2c3038');const cx=9.1,cy=2.9,r=LV.rot;QB.push({dp:9500,f:()=>{cxb.strokeStyle='#8fd3ff';cxb.lineWidth=7;cxb.lineCap='round';for(let i=0;i<4;i++){const a=r+i*Math.PI/2,p0=PB(cx,cy,.35),p1=PB(cx+Math.cos(a)*.9,cy+Math.sin(a)*.9,.35);cxb.beginPath();cxb.moveTo(p0[0],p0[1]);cxb.lineTo(p1[0],p1[1]);cxb.stroke();}}});lbl(l.ctl&&l.ctl.k==='sl'?v+'%':(on?'ON':'OFF'),9.1,4.3,.9);}
+ if(k==='servo'){qb(8.0,2.4,0,1.5,.8,1.0,'#3b6fd4');const sa=(l.ctl&&l.ctl.max===180)?v:(l.ctl&&l.ctl.k==='en'?(on?90:0):(on?150:0));const a=(sa-90)*Math.PI/180;QB.push({dp:9500,f:()=>{const p0=PB(8.75,2.8,1.05),p1=PB(8.75+Math.sin(a)*1.5,2.8-Math.cos(a)*1.5,1.05);cxb.strokeStyle='#ffd24a';cxb.lineWidth=9;cxb.lineCap='round';cxb.beginPath();cxb.moveTo(p0[0],p0[1]);cxb.lineTo(p1[0],p1[1]);cxb.stroke();}});lbl(sa+'°',8.75,3.9,1.2);}
  if(k==='buzz'){qb(8.5,2.5,0,.9,.9,.5,'#14181f');if(on&&Math.floor(TTb*6)%2===0)arcsB(8.95,2.95,.7,'#ffd24a',4);lbl(fmt(),8.95,3.9,.9);}
  if(k==='ws'){for(let i=0;i<8;i++){const h=(i*40+TTb*120)%360;qb(7.4+i*.42,2.7,0,.34,.34,.2,on?(LV.col==='#ff7800'?`hsl(${h|0},90%,55%)`:LV.col):'#2c3038');}lbl(fmt(),9.1,3.6,.8);}
  if(k==='valve'){qb(7.4,2.7,.2,3.4,.5,.5,'#8a8f99');qb(8.7,2.4,0,1.0,1.1,1.0,'#b8863b');qb(8.9,2.55,1.0,.6,.8,.8,on?'#3a8f5a':'#14181f');if(on)QB.push({dp:9400,f:()=>{for(let i=0;i<5;i++){const p=PB(7.4+((TTb*1.6+i*.7)%3.4),2.95,.8);cxb.beginPath();cxb.arc(p[0],p[1],6,0,7);cxb.fillStyle='#7fd0ff';cxb.fill();}}});lbl(fmt(),9.2,3.9,1.2);}
@@ -1040,11 +2294,15 @@ function tickLab(dt){if(tab!=='labs'||LB.sec!=='sim')return;tickLV(dt);TTb+=dt;i
 function spark(h,mn,mx){if(h.length<2)return '';const w=220,ht=46,r=(mx-mn)||1;return `<svg viewBox="0 0 ${w} ${ht}" style="width:100%;height:46px"><polyline fill="none" stroke="#2fbf71" stroke-width="2.5" points="${h.map((y,i)=>`${(i/(h.length-1)*w).toFixed(1)},${(ht-4-(y-mn)/r*(ht-8)).toFixed(1)}`).join(' ')}"/></svg>`;}
 function bigText(){const l=lab();if(l.bin)return (LV.bin?'🔴 ':'🟢 ')+l.lb[LV.bin][L()];
  if(l.id==='thermo')return LV.temp.toFixed(1)+' °C';if(l.g==='in')return (+LV.val).toFixed(l.d||0)+' '+(l.u||'');
+ if(l.ctl.k==='en')return '🎛️ '+LV.opt;
+ if(l.ctl.k==='pl')return (LV.on?'🟢 ':'⚪ ')+LV.cnt+' '+T('ครั้ง','times');
  if(l.ctl.k==='sl')return LV.v+' '+l.ctl.u;return LV.on?'🟢 ON':'⚪ OFF';}
 function subText(){const l=lab();if(l.id==='thermo')return T('ตั้งไว้','Setpoint')+' '+LV.v+' °C · '+T('ฮีตเตอร์','heater')+' '+(LV.heat?'ON':'OFF');
  if(isBat())return LV.phase==='sleep'?'💤 '+T('กำลังหลับ','sleeping'):'📡 '+T('กำลังส่งข้อมูล','reporting');return LV.dot&&LV.dot.d==='down'?T('กำลังส่งคำสั่ง…','sending command…'):T('อัปเดตล่าสุดเมื่อครู่','updated just now');}
 function ctlHTML(sfx){const l=lab();if(!l.ctl)return '';
  if(l.ctl.k==='sw')return `<div class="lcb"><button class="btn sm" data-lc="on">⏻ ON</button><button class="btn sm ghost" data-lc="off">OFF</button></div>`;
+ if(l.ctl.k==='en')return `<div class="lcb">${l.ctl.opts.map(o=>`<button class="btn sm ${LV.opt===o?'':'ghost'}" data-lo="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+ if(l.ctl.k==='pl')return `<div class="lcb"><button class="btn sm" data-lpl>⚡ ${esc(l.ctl.key)} · ${l.ctl.ms} ms</button></div>`;
  if(l.ctl.k==='sl')return `<div class="lcb"><input type="range" min="${l.ctl.min}" max="${l.ctl.max}" value="${LV.v}" data-lcs id="lcs${sfx}"> <b id="lcv${sfx}">${LV.v}${l.ctl.u}</b></div>`;
  if(l.ctl.k==='rgb')return `<div class="lcb"><input type="color" value="${LV.col==='#ff7800'?'#ff7800':LV.col}" data-lcc> <button class="btn sm" data-lc="on">ON</button><button class="btn sm ghost" data-lc="off">OFF</button></div>`;return '';}
 function cdCard(sfx){const l=lab();return `<div class="lvc"><div class="lvt">${l.ic} ${l.n[L()]}</div><div class="lvb" id="lvBig${sfx}">${bigText()}</div><div class="lvs" id="lvSub${sfx}">${subText()}</div><div id="lvSp${sfx}"></div>${ctlHTML(sfx)}</div>`;}
@@ -1052,12 +2310,12 @@ function updLive(){const l=lab();['','P'].forEach(s=>{const b=$('lvBig'+s);if(b)
  const bt=$('lvBat');if(bt&&isBat())bt.innerHTML=`🔋 ${Math.round(LV.pct)}% · ${T('เวลาจำลอง','simulated time')} ${(LV.el/1440).toFixed(1)} ${T('วัน','days')} · ${LV.phase==='sleep'?'💤':'📡'}`;
  const lgb=$('lvLog');if(lgb)lgb.innerHTML=LV.log.slice(0,9).map(r=>`<div class="lg ${r[0]}"><small>${String(r[1]).padStart(3,'0')}s</small>${esc(r[2])}</div>`).join('');
  document.querySelectorAll('#p_labs [data-lcs]').forEach(r=>{if(document.activeElement!==r){r.value=LV.v;}});['','P'].forEach(s=>{const b=$('lcv'+s);if(b&&l.ctl)b.textContent=LV.v+l.ctl.u;});
+ document.querySelectorAll('#p_labs [data-lo]').forEach(b=>b.classList.toggle('ghost',b.dataset.lo!==LV.opt));
  const lc=document.querySelectorAll('#p_labs [data-lc]');lc.forEach(b=>{b.classList.toggle('ghost',(b.dataset.lc==='on')!==LV.on);});}
 /* ---------- panels ---------- */
 function tagOf(l){return (l.g==='in'?'⬆️ '+T('อินพุต','Input'):l.g==='out'?'⬇️ '+T('เอาต์พุต','Output'):'↕️ '+T('อินพุต+เอาต์พุต','In + Out'))+(l.bat?' · 🔋':'');}
 function pLABS(){const l=lab(),bat=isBat();
- const flt=LABS.filter(x=>LB.flt==='all'||(LB.flt==='bat'?x.bat:LB.flt==='in'?x.g==='in':LB.flt==='out'?x.g!=='in':true));
- const chips=[['all',T('ทั้งหมด 20','All 20')],['in','⬆️ '+T('อินพุต','Inputs')],['out','⬇️ '+T('เอาต์พุต','Outputs')],['bat','🔋 '+T('ใช้แบตเตอรี่ได้','Battery-capable')]];
+ const chips=[['all',T('ทั้งหมด','All')+' '+LABS.length],['in','⬆️ '+T('อินพุต','Inputs')],['out','⬇️ '+T('เอาต์พุต','Outputs')],['bat','🔋 '+T('ใช้แบตเตอรี่ได้','Battery-capable')]];
  const secs=[['sim','🧊',T('จำลอง 3D','3D simulation')],['wire','🔌',T('ต่อสาย','Wiring')],['mcu','💻',T('โค้ด ESP32','ESP32 code')],['broker','☁️',T('ฝั่ง AWS','AWS side')],['steps','📋',T('ทีละขั้น','Step by step')]];
  let body='';
  if(LB.sec==='sim')body=`<div class="stg"><div><div class="vcard" style="padding:.6rem"><canvas id="cvl" width="1000" height="640" style="width:100%;height:auto;border-radius:12px;display:block;touch-action:pan-y;cursor:grab" aria-label="3D lab"></canvas><div class="vtm" style="margin-top:.5rem"><button id="bAutoL"></button><button data-rot="-1">⟲</button><button data-rot="1">⟳</button></div></div>${bat?`<div class="vcard"><h3>🔋 ${T('แบตเตอรี่จำลอง','Simulated battery')}</h3><div id="lvBat"></div><p style="margin:.4rem 0"><b>${T('ประมาณอายุใช้งาน','Estimated life')}:</b> ≈ ${estDays().toFixed(0)} ${T('วัน','days')} <span class="why">(${avgmA().toFixed(2)} mA ${T('เฉลี่ย','avg')} · ${CS.mah} mAh · ${T('ตื่นทุก','wake every')} ${LB.iv} ${T('นาที','min')})</span></p><p class="why">${T('คำนวณจากค่าในแท็บ "ไฟ/แบตเตอรี่" เป็นตัวเลขสมมติ ต้องวัดจริง','Computed from the numbers in the Power tab; they are assumptions, measure yours.')}</p></div>`:''}</div>
@@ -1068,13 +2326,22 @@ function pLABS(){const l=lab(),bat=isBat();
  else if(LB.sec==='mcu')body=`${l.bat?`<div class="vcard"><h3>🔋 ${T('เลือกโหมดไฟ','Power mode')}</h3>${modeBar()}</div>`:''}<div class="vcard"><h3>💻 ${T('โค้ด ESP32 (Arduino)','ESP32 code (Arduino)')}</h3><p>${T('ไลบรารีที่ต้องติดตั้ง','Libraries')}: ${['PubSubClient'].concat(l.libs).map(x=>ci(x)).join(' ')}</p>${CBK('esp32-'+l.id+(bat?'-deepsleep':'')+'.ino','cpp',mcuCode(l,bat,LB.iv))}</div>${bat?box('tip','💡 '+T('ตอนหลับลึก ESP32 รับคำสั่งจาก CoreDash ไม่ได้ และข้อความ QoS 0 ที่ส่งมาตอนนั้นจะหายไป เหมาะกับงานที่ "ส่งค่ารายงาน" เท่านั้น ถ้าต้องสั่งงานให้ใช้ไฟบ้านหรือโหมด light sleep','While in deep sleep the ESP32 cannot receive commands and QoS 0 messages sent then are lost, so this suits “report only” jobs. For control use mains power or light sleep.')):''}`;
  else if(LB.sec==='broker')body=brokerHTML(l);
  else body=`${l.bat?`<div class="vcard"><h3>🔋 ${T('เลือกโหมดไฟ','Power mode')}</h3>${modeBar()}</div>`:''}${steps('glb_'+l.id+(bat?'b':'m'),stepsFor(l,LB.mode==='batt',LB.iv))}`;
- return `<h2>🧪 ${T('20 Lab ESP32 → AWS IoT Core → CoreDash','20 ESP32 labs → AWS IoT Core → CoreDash')}</h2>
-<p class="lead">${T('เลือก Lab แล้วดูแบบจำลอง 3D โค้ดฝั่งบอร์ด การตั้งค่าฝั่ง AWS และคู่มือทีละขั้น Lab ที่มีสัญลักษณ์ 🔋 มีโค้ดโหมดหลับลึกสำหรับใช้แบตเตอรี่','Pick a lab for its 3D simulation, board code, AWS settings and step-by-step guide. Labs marked 🔋 have a deep-sleep version for battery use.')}</p>
-<div class="fqr">${chips.map(c=>`<button class="vsel ${LB.flt===c[0]?'on':''}" data-lf="${c[0]}">${c[1]}</button>`).join('')}</div>
-<div class="labgrid">${flt.map((x,i)=>`<button class="lbtn ${x.id===l.id?'on':''}" data-lab="${x.id}"><span class="lbi">${x.ic}</span><span class="lbn">${LABS.indexOf(x)+1}. ${x.n[L()].split(' (')[0]}</span><span class="lbt">${tagOf(x)}</span></button>`).join('')}</div>
-<div id="labD" class="vcard" style="margin-top:1rem"><div class="dhd"><span class="dic">${l.ic}</span><div><h3 style="margin:0">${LABS.indexOf(l)+1}. ${l.n[L()]}</h3><span class="tag">${tagOf(l)}</span> <span class="tag">${ci('coredash/gw-esp-01/state/'+l.topic)}</span></div></div>
+ return `<h2>🧪 ${T(LABS.length+' Lab ESP32 → AWS IoT Core → CoreDash',LABS.length+' ESP32 labs → AWS IoT Core → CoreDash')}</h2>
+<p class="lead">${T('เลือกหมวดแล้วเลือก Lab เพื่อดูแบบจำลอง 3D โค้ดฝั่งบอร์ด การตั้งค่าฝั่ง AWS และคู่มือทีละขั้น Lab ที่มีสัญลักษณ์ 🔋 มีโค้ดโหมดหลับลึกสำหรับใช้แบตเตอรี่','Pick a category, then a lab, for its 3D simulation, board code, AWS settings and step-by-step guide. Labs marked 🔋 have a deep-sleep version for battery use.')}</p>
+<div class="catrow"><button class="cat ${LB.cat==='all'?'on':''}" data-lcat="all"><span class="ci">🗂️</span><b>${T('ทุกหมวด','All')}</b><small>${LABS.length} Lab</small></button>${CATS.map(c=>`<button class="cat ${LB.cat===c.id?'on':''}" data-lcat="${c.id}"><span class="ci">${c.ic}</span><b>${c.n[L()]}</b><small>${LABS.filter(x=>x.cat===c.id).length} Lab</small></button>`).join('')}</div>
+<div class="fqr"><input id="labq" type="search" class="lsearch" placeholder="${T('🔎 ค้นหา Lab เช่น GPS, ไซโล, NASA, มอเตอร์','🔎 Search labs, e.g. GPS, motor, NASA, relay')}" value="${esc(LB.q||'')}">${chips.map(c=>`<button class="vsel ${LB.flt===c[0]?'on':''}" data-lf="${c[0]}">${c[1]}</button>`).join('')}</div>
+<div id="labgrid">${labGridHTML()}</div>
+<div id="labD" class="vcard" style="margin-top:1rem"><div class="dhd"><span class="dic">${l.ic}</span><div><h3 style="margin:0">${LABS.indexOf(l)+1}. ${l.n[L()]}</h3><span class="tag">${catTag(l)}</span> <span class="tag">${tagOf(l)}</span> <span class="tag">${ci('coredash/gw-esp-01/state/'+l.topic)}</span></div></div>
 ${l.bat?`<div class="fqr"><b>${T('โหมดไฟ','Power')}:</b>${modeBar()}</div>`:''}
+${l.ex?`<div class="lexp"><div><h4>📖 ${T('คืออะไร ใช้ทำอะไร','What it is and what it is for')}</h4><p>${l.ex[L()]}</p></div>${l.how?`<div><h4>⚙️ ${T('ทำงานอย่างไร','How it works')}</h4><p>${l.how[L()]}</p></div>`:''}</div>`:''}
 <div class="vtop">${secs.map(s=>`<button class="vsel ${LB.sec===s[0]?'on':''}" data-ls="${s[0]}">${s[1]} ${s[2]}</button>`).join('')}</div>${body}</div>`;}
+function catTag(l){const c=CATS.find(x=>x.id===l.cat);return c?c.ic+' '+c.n[L()]:'';}
+function labGridHTML(){const q=(LB.q||'').trim().toLowerCase();
+ const ok=x=>(LB.cat==='all'||x.cat===LB.cat)&&(LB.flt==='all'||(LB.flt==='bat'?x.bat:LB.flt==='in'?x.g==='in':x.g!=='in'))&&(!q||(x.id+' '+x.n.join(' ')+' '+(x.ex||[]).join(' ')+' '+(x.libs||[]).join(' ')).toLowerCase().includes(q));
+ const cur=lab().id;let h='';
+ CATS.forEach(c=>{const L2_=LABS.filter(x=>x.cat===c.id&&ok(x));if(!L2_.length)return;
+  h+=`<div class="chd"><span>${c.ic}</span><div><b>${c.n[L()]}</b><small>${c.d[L()]}</small></div><em>${L2_.length}</em></div><div class="labgrid">${L2_.map(x=>`<button class="lbtn ${x.id===cur?'on':''}" data-lab="${x.id}"><span class="lbi">${x.ic}</span><span class="lbn">${LABS.indexOf(x)+1}. ${x.n[L()].split(' (')[0]}</span><span class="lbt">${tagOf(x)}</span></button>`).join('')}</div>`;});
+ return h||`<p class="why">${T('ไม่พบ Lab ที่ตรงกัน','No matching labs')}</p>`;}
 function modeBar(){return `<span class="fqs"><button class="vsel ${LB.mode==='mains'?'on':''}" data-lm="mains">🔌 ${T('ไฟบ้าน (ทำงานตลอด)','Mains (always on)')}</button><button class="vsel ${LB.mode==='batt'?'on':''}" data-lm="batt">🔋 ${T('แบตเตอรี่ (หลับลึก)','Battery (deep sleep)')}</button></span>${LB.mode==='batt'?`<span class="fqs"><b>${T('ตื่นทุก','Wake every')}:</b>${[1,5,15,60].map(m=>`<button class="vsel ${LB.iv===m?'on':''}" data-liv="${m}">${m} ${T('นาที','min')}</button>`).join('')}</span>`:''}`;}
 function pPWR(){const rows=[['⚡',T('ทำงานเต็ม + ส่ง Wi-Fi','Active, Wi-Fi transmitting'),T('ประมาณ 240 mA ช่วงส่ง','about 240 mA while transmitting'),T('ใช้เฉพาะตอนส่งข้อมูล','only while sending')],['🌙','Light sleep',T('ประมาณ 0.8 mA (ชิป)','about 0.8 mA (chip)'),T('CPU หยุด RAM ยังอยู่ ตื่นเร็ว รับคำสั่งได้ถ้าตั้ง Wi-Fi ให้ตื่น','CPU paused, RAM kept, quick wake; can still receive commands if Wi-Fi wake is set up')],['💤','Deep sleep',T('ประมาณ 10 µA (ชิป)','about 10 µA (chip)'),T('ปิดเกือบทั้งหมด ตื่นแล้วเริ่มโปรแกรมใหม่ รับคำสั่งตอนหลับไม่ได้','almost everything off; wakes into a fresh boot; cannot receive commands while asleep')]];
  return `<h2>🔋 ${T('โหมดประหยัดพลังงานของ ESP32','ESP32 low-power modes')}</h2>
@@ -1088,11 +2355,15 @@ function labClick(e,c){let x;
  if(x=c('[data-ls]')){LB.sec=x.dataset.ls;LS.s('cdw.gl.lsec',LB.sec);re('p_labs',pLABS);initCvL();syncAutoL();return true;}
  if(x=c('[data-lm]')){LB.mode=x.dataset.lm;LS.s('cdw.gl.lmode',LB.mode);resetLV();re('p_labs',pLABS);initCvL();syncAutoL();return true;}
  if(x=c('[data-liv]')){LB.iv=+x.dataset.liv;LS.s('cdw.gl.liv',LB.iv);resetLV();re('p_labs',pLABS);initCvL();syncAutoL();return true;}
+ if(x=c('[data-lo]')){sendCmd({opt:x.dataset.lo});return true;}
+ if(c('[data-lpl]')){sendCmd({pulse:lab().ctl.ms});return true;}
+ if(x=c('[data-lcat]')){LB.cat=x.dataset.lcat;LS.s('cdw.gl.lcat',LB.cat);re('p_labs',pLABS);initCvL();syncAutoL();return true;}
  if(x=c('[data-lc]')){sendCmd({state:x.dataset.lc==='on'?'ON':'OFF'});return true;}
  if(c('#bAutoL')){AUTO=!AUTO;syncAutoL();return true;}
  return false;}
 function labChange(t){if(t.dataset&&t.dataset.lcs!==undefined){sendCmd({v:+t.value});return true;}if(t.dataset&&t.dataset.lcc!==undefined){sendCmd({col:t.value});return true;}return false;}
-function labInput(t){if(t.dataset&&t.dataset.lcs!==undefined){const l=lab();document.querySelectorAll('[data-lcs]').forEach(s=>{if(s!==t)s.value=t.value});['','P'].forEach(s=>{const b=$('lcv'+s);if(b)b.textContent=t.value+l.ctl.u;});return true;}return false;}
+function labInput(t){if(t.id==='labq'){LB.q=t.value;const g=$('labgrid');if(g)g.innerHTML=labGridHTML();return true;}
+ if(t.dataset&&t.dataset.lcs!==undefined){const l=lab();document.querySelectorAll('[data-lcs]').forEach(s=>{if(s!==t)s.value=t.value});['','P'].forEach(s=>{const b=$('lcv'+s);if(b)b.textContent=t.value+l.ctl.u;});return true;}return false;}
 const SIMSRC="// Virtual ESP32 for CoreDash: pretends to be a board and talks MQTT to AWS IoT Core.\n// usage:  node esp32-sim.mjs --endpoint xxxx-ats.iot.ap-southeast-1.amazonaws.com --gw gw-esp-01 --certs ./certs\n//   certs folder must contain: AmazonRootCA1.pem  device.pem.crt  private.pem.key  (from scripts/create-thing.sh)\n// local test without AWS:  node esp32-sim.mjs --url mqtt://localhost:1883 --gw gw-esp-01\nimport mqtt from 'mqtt';\nimport fs from 'node:fs';\nimport path from 'node:path';\n\nconst arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };\nconst GW = arg('gw', 'gw-esp-01'), EVERY = Number(arg('every', '10')) * 1000;\nconst url = arg('url', '');\nlet opts = { clientId: GW, reconnectPeriod: 3000 };\nlet target = url;\nif (!url) {\n  const ep = arg('endpoint'), dir = arg('certs', './certs');\n  if (!ep) { console.error('need --endpoint <iot endpoint> (or --url for a local broker)'); process.exit(1); }\n  target = 'mqtts://' + ep + ':8883';\n  opts = { ...opts, ca: fs.readFileSync(path.join(dir, 'AmazonRootCA1.pem')), cert: fs.readFileSync(path.join(dir, 'device.pem.crt')), key: fs.readFileSync(path.join(dir, 'private.pem.key')) };\n}\n\nconst rnd = (a, b) => a + Math.random() * (b - a);\nconst t0 = Date.now(), sec = () => (Date.now() - t0) / 1000;\n// every entry = one virtual device, same JSON the real ESP32 labs publish\nconst dev = {\n  dht1:   { get: () => ({ temp: +(27 + 2 * Math.sin(sec() / 60) + rnd(-.1, .1)).toFixed(1), hum: Math.round(60 + 6 * Math.sin(sec() / 90)) }) },\n  soil1:  { get: () => ({ soil: Math.round(45 + 25 * Math.sin(sec() / 120)), raw: 2400 }) },\n  tank1:  { get: () => ({ level: Math.round(60 + 30 * Math.sin(sec() / 150)), dist_cm: 36.0 }) },\n  door1:  { get: () => ({ open: Math.sin(sec() / 40) > 0.6 }) },\n  leak1:  { get: () => ({ leak: false }) },\n  meter1: { get: () => ({ voltage: +(229 + 2 * Math.sin(sec() / 30)).toFixed(1) }) },\n  relay1: { s: { state: 'OFF' }, get() { return this.s; }, set(p) { if (p.state === 'ON' || p.state === 'OFF') this.s.state = p.state; } },\n  led1:   { s: { state: 'OFF' }, get() { return this.s; }, set(p) { if (p.state === 'ON' || p.state === 'OFF') this.s.state = p.state; } },\n  fan1:   { s: { duty: 0 }, get() { return this.s; }, set(p) { if (Number.isInteger(p.duty)) this.s.duty = Math.max(0, Math.min(100, p.duty)); } },\n  servo1: { s: { angle: 90 }, get() { return this.s; }, set(p) { if (Number.isInteger(p.angle)) this.s.angle = Math.max(0, Math.min(180, p.angle)); } },\n  strip1: { s: { state: 'OFF', r: 255, g: 120, b: 0 }, get() { return this.s; }, set(p) { for (const k of ['r', 'g', 'b']) if (Number.isInteger(p[k])) this.s[k] = p[k]; if (p.state === 'ON' || p.state === 'OFF') this.s.state = p.state; } },\n  thermo1: { s: { temp: 26, setpoint: 28, heater: false }, get() { const s = this.s; s.temp = +(s.temp + (s.heater ? 0.3 : -0.1)).toFixed(1); if (s.temp < s.setpoint - 0.5) s.heater = true; else if (s.temp > s.setpoint + 0.5) s.heater = false; return s; }, set(p) { if (typeof p.setpoint === 'number') this.s.setpoint = Math.max(15, Math.min(45, p.setpoint)); } },\n};\nconst client = mqtt.connect(target, opts);\nconst pub = (name) => { const msg = JSON.stringify(dev[name].get()); client.publish('coredash/' + GW + '/state/' + name, msg); console.log('->', name, msg); };\nclient.on('connect', () => {\n  console.log('connected as', GW, 'to', target);\n  client.subscribe('coredash/' + GW + '/cmd/+/set', (err) => err && console.error('subscribe failed', err.message));\n  Object.keys(dev).forEach(pub);\n});\nclient.on('message', (topic, buf) => {\n  const name = topic.split('/')[3];\n  let p; try { p = JSON.parse(buf.toString()); } catch { return console.log('bad json from', topic); }\n  console.log('<-', name, JSON.stringify(p));\n  if (dev[name] && dev[name].set) { dev[name].set(p); pub(name); }\n});\nclient.on('error', (e) => console.error('mqtt error:', e.message));\nsetInterval(() => client.connected && Object.keys(dev).forEach(pub), EVERY);\n";
 
 function pNOB(){
@@ -1116,7 +2387,7 @@ function pNOB(){
 <h3 style="margin-top:1rem">🅑 ${T('บอร์ดเสมือน ทีละขั้น','Virtual board, step by step')}</h3>${steps('gln',SB)}
 <div class="vcard"><h3>🩺 ${T('แก้ปัญหาที่พบบ่อย','Troubleshooting')}</h3><div class="tw"><table class="tb"><tr><th>${T('อาการ','Symptom')}</th><th>${T('สาเหตุ/วิธีแก้','Cause / fix')}</th></tr>${TR.map(r=>`<tr><td>${ci(esc(r[0]))}</td><td>${r[1]}</td></tr>`).join('')}</table></div></div>
 ${box('warnb','ℹ️ '+T('สคริปต์นี้ทดสอบกับโบรกเกอร์ MQTT จำลองบนเครื่องแล้ว (ส่งข้อมูลและรับคำสั่งได้) แต่ยังไม่ได้ทดสอบกับ AWS IoT Core จริง','This script was tested against a local mock MQTT broker (publishes and reacts to commands) but not against real AWS IoT Core.'))}`;}
-const TABS=[['find','🧭',['เลือกให้ตรงงาน','Find yours']],['3d','🧊',['3D เคลื่อนไหว','3D']],['labs','🧪',['20 Lab ESP32','20 ESP32 labs']],['pwr','🔋',['ประหยัดไฟ','Low power']],['nob','🧑‍💻',['ยังไม่มีบอร์ด','No board yet']],['diy','🛠',['ทำเอง ESP32','DIY ESP32']],['calc','🔋',['ไฟ/แบตเตอรี่','Power']],['path','☁️',['เข้า AWS อย่างไร','Path to AWS']],['buy','🛒',['ซื้ออะไร / ถามบ่อย','Shop / FAQ']]];
+const TABS=[['find','🧭',['เลือกให้ตรงงาน','Find yours']],['3d','🧊',['3D เคลื่อนไหว','3D']],['labs','🧪',['120 Lab ESP32','120 ESP32 labs']],['pwr','🔋',['ประหยัดไฟ','Low power']],['nob','🧑‍💻',['ยังไม่มีบอร์ด','No board yet']],['diy','🛠',['ทำเอง ESP32','DIY ESP32']],['calc','🔋',['ไฟ/แบตเตอรี่','Power']],['path','☁️',['เข้า AWS อย่างไร','Path to AWS']],['buy','🛒',['ซื้ออะไร / ถามบ่อย','Shop / FAQ']]];
 let tab=LS.g('cdw.gl.tab','find');if(!TABS.some(t=>t[0]===tab))tab='find';
 function go(k){tab=k;LS.s('cdw.gl.tab',k);document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p_'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));if(k==='3d'){initCv();syncAuto();}if(k==='labs'){initCvL();syncAutoL();}window.scrollTo({top:0});}
 function renderChrome(){$('sub').textContent=T('ทางเลือกอื่นนอกจาก Raspberry Pi ที่ราคาไม่แพงและประหยัดไฟ','Cheaper, lower-power alternatives to the Raspberry Pi');$('lkHome').textContent='← '+T('หน้าแรก CoreDash','CoreDash home');
