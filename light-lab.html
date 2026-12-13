@@ -260,6 +260,30 @@ canvas.cv2{width:100%;height:auto;background:var(--card);border:1px solid var(--
 #printPaper{display:none}
 @media print{body.printing>*:not(#printPaper){display:none!important}body.printing #printPaper{display:block!important;color:#000;background:#fff;padding:1.2cm;font-size:12pt}#printPaper table{width:100%;border-collapse:collapse}#printPaper td,#printPaper th{border:1px solid #000;padding:.3rem .5rem;text-align:left}}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem}.fgrid label{display:flex;flex-direction:column;gap:.15rem;font-weight:700;font-size:.88rem}.fgrid input,.fgrid select,.fgrid textarea{font:inherit;padding:.45rem;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+/* ---- field mode: big 3D-style buttons ---- */
+.fbar{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.8rem 0}
+.fbtn{border:0;border-radius:20px;padding:1.05rem .8rem;font:inherit;font-size:1.35rem;font-weight:800;cursor:pointer;min-height:64px;color:#fff;position:relative;transition:transform .08s,box-shadow .08s;letter-spacing:.2px}
+.fbtn.on{background:linear-gradient(180deg,#ffd66b,#f59e0b);color:#3a2600;box-shadow:0 6px 0 #b86f00,0 12px 22px #f59e0b55,inset 0 2px 0 #fff8}
+.fbtn.off{background:linear-gradient(180deg,#5b6b86,#35425a);box-shadow:0 6px 0 #1d2638,0 12px 22px #0005,inset 0 2px 0 #fff3}
+.fbtn:active{transform:translateY(5px);box-shadow:0 1px 0 #0006,0 4px 10px #0004}
+.fbtn[disabled]{opacity:.45;cursor:not-allowed}
+.ftiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
+.ftile{border-radius:24px;padding:1rem;background:linear-gradient(160deg,var(--card),var(--soft));border:1px solid var(--line);box-shadow:0 10px 28px #0002,inset 0 1px 0 #fff6;position:relative;overflow:hidden}
+.ftile.bad{outline:3px solid var(--bad)}
+.ftile h3{margin:0 0 .1rem;font-size:1.2rem}.ftile small{color:var(--mut)}
+.orb{width:116px;height:116px;border-radius:50%;margin:.6rem auto;position:relative;background:radial-gradient(circle at 35% 30%,#fff 0,var(--oc,#556) 38%,#0a1020 100%);box-shadow:0 14px 26px #0006,inset -10px -14px 22px #0006,inset 6px 8px 14px #fff6}
+.orb.lit{box-shadow:0 0 calc(30px + 60px*var(--ok,.5)) calc(6px + 18px*var(--ok,.5)) var(--oc),0 14px 26px #0005,inset -10px -14px 22px #0004,inset 6px 8px 14px #fffb}
+.orb::after{content:"";position:absolute;left:34%;bottom:-14px;width:32%;height:18px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,#8d939f,#d5d9e2,#8d939f);box-shadow:0 5px 0 #6c727e}
+.fdim{display:grid;grid-template-columns:64px 1fr 64px;gap:.5rem;align-items:center;margin:.9rem 0 .5rem}
+.fdim .fbtn{min-height:56px;padding:.3rem;font-size:1.6rem;background:linear-gradient(180deg,#6aa7ff,#2e6fe0);box-shadow:0 5px 0 #1b4aa0,inset 0 2px 0 #fff6}
+.fdim b{text-align:center;font-size:1.5rem}
+.fpre{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.fpre button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:.55rem .2rem;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;min-height:52px;box-shadow:0 3px 0 var(--line)}
+.fpre button:active{transform:translateY(3px);box-shadow:none}
+.fmood{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0}
+.fmood button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem 1rem;font:inherit;font-weight:700;cursor:pointer;min-height:46px}
+.qrbox{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}.qrbox svg{width:210px;height:210px;border:6px solid #fff;border-radius:10px;background:#fff;box-shadow:0 4px 14px #0003}
+.cv3.short{height:min(36vh,330px);min-height:230px}
 </style>
 </head>
 <body>
@@ -446,8 +470,2306 @@ function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);
 return {Mesh,Scene,arc,bolt,along,rnd,col,hex,sub,cross,norm,dot};
 })();
 
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
 /* CoreDash Light — core: state, API adapter (live bridge | demo), utilities */
-const LT={mode:LS.g('cdw.lt.mode','demo'),base:LS.g('cdw.lt.base',''),tok:'',role:'none',devs:[],settings:{tariff:4,currency:'฿',ratedW:8.5,standbyW:0.5,pollSec:15},assets:[],scenes:[],scheds:[],sel:null,err:'',lastOk:0,usage:{}};
+const LT={mode:LS.g('cdw.lt.mode','demo'),via:LS.g('cdw.lt.via',''),base:LS.g('cdw.lt.base',''),tok:'',role:'none',devs:[],settings:{tariff:4,currency:'฿',ratedW:8.5,standbyW:0.5,pollSec:15},assets:[],scenes:[],scheds:[],sel:null,err:'',lastOk:0,usage:{}};
 try{LT.tok=sessionStorage.getItem('cdw.lt.tok')||LS.g('cdw.lt.tokp','')}catch(e){}
 const clampN=(x,a,b)=>Math.min(b,Math.max(a,x));
 const hexc=(r,g,b)=>'#'+[r,g,b].map(x=>clampN(Math.round(x),0,255).toString(16).padStart(2,'0')).join('');
@@ -486,6 +2808,7 @@ function validateSet(b){const p={};if(typeof b.state==='boolean')p.state=b.state
  if(!Object.keys(p).length)throw new Error('nothing to set');if(p.state===undefined)p.state=true;return p}
 async function ltApi(m,p,b,o={}){
  if(LT.mode==='demo')return demoApi(m,p,b,o);
+ if(LT.via==='cloud')return cloudApi(m,p,b,o);
  const h={};if(LT.tok)h.Authorization='Bearer '+LT.tok;if(b!==undefined&&!o.raw)h['Content-Type']='application/json';if(o.raw&&o.ct)h['Content-Type']=o.ct;
  let r;try{r=await fetch((LT.base||'')+p,{method:m,headers:h,body:b===undefined?undefined:(o.raw?b:JSON.stringify(b))})}catch(e){const er=new Error('network');er.code='NET';throw er}
  if(o.blob&&r.ok)return r.blob();
@@ -585,16 +2908,16 @@ function l3Mount(){const cv=document.getElementById('cv3');if(!cv)return;if(L3.s
 function l3Stop(){if(L3.sc)L3.sc.stop()}
 
 /* CoreDash Light — UI part 1: chrome, helpers, home, control, schedules, energy */
-const TABS=[['home','🏠',['หน้าหลัก 3D','Home 3D']],['ctl','🎛',['ควบคุม & ซีน','Control & scenes']],['sched','⏰',['ตั้งเวลา','Schedules']],['energy','⚡',['พลังงาน','Energy']],['assets','🧾',['ทะเบียน · รับประกัน','Assets · warranty']],['safety','🛡',['ความปลอดภัย','Safety']],['setup','🔌',['เชื่อมต่อ','Connect']]];
-let tab=LS.g('cdw.lt.tab','home');if(!TABS.some(t=>t[0]===tab))tab='home';
+const TABS=[['field','👆',['ใช้งานหน้างาน','Field mode']],['home','🏠',['หน้าหลัก 3D','Home 3D']],['ctl','🎛',['ควบคุม & ซีน','Control & scenes']],['sched','⏰',['ตั้งเวลา','Schedules']],['energy','⚡',['พลังงาน','Energy']],['assets','🧾',['ทะเบียน · รับประกัน','Assets · warranty']],['safety','🛡',['ความปลอดภัย','Safety']],['cloud','☁️',['Cloud (AWS)','Cloud (AWS)']],['setup','🔌',['เชื่อมต่อ','Connect']]];
+let tab=LS.g('cdw.lt.tab','field');if(!TABS.some(t=>t[0]===tab))tab='field';
 const cmodeKey='cdw.lt.cmode';
-function go(k){l3Stop();tab=k;LS.s('cdw.lt.tab',k);document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p_'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));const r=RENDER[k];if(r)r();window.scrollTo(0,0)}
+function go(k){l3Stop();tab=k;['home','field'].forEach(i=>{if(i!==k){const e=$('p_'+i);if(e)e.innerHTML=''}});LS.s('cdw.lt.tab',k);document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p_'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));const r=RENDER[k];if(r)r();window.scrollTo(0,0)}
 function modal(html){closeModal();const m=document.createElement('div');m.className='modal';m.id='mdl';m.innerHTML=`<div role="dialog" aria-modal="true">${html}</div>`;m.addEventListener('mousedown',e=>{if(e.target===m)closeModal()});document.body.appendChild(m);return m}
 function closeModal(){const m=document.getElementById('mdl');if(m)m.remove()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 const copyBtn=()=>`<button data-copy="1">${T('คัดลอก','Copy')}</button>`;
-function demoBanner(){return LT.mode==='demo'?`<div class="demo">🧪 ${T('โหมดทดลอง — ข้อมูลและหลอดเป็นของจำลองในเบราว์เซอร์นี้ ยังไม่ได้ควบคุมหลอดจริง','Demo mode — simulated bulbs inside this browser. Not controlling real bulbs yet.')} <button class="btn sm" data-go="setup">${T('เชื่อมต่อหลอดจริง','Connect real bulbs')}</button></div>`:''}
-function connAlert(){if(LT.mode==='demo'||!LT.err)return'';const msg={auth:T('โทเคนไม่ถูกต้องหรือหมดอายุ — ไปที่แท็บ “เชื่อมต่อ”','Token invalid — open the “Connect” tab'),net:T('ติดต่อ Bridge ไม่ได้ — ตรวจว่า Bridge ทำงานและอยู่เครือข่ายเดียวกัน','Cannot reach the bridge — check it is running on the same network'),locked:T('ใส่โทเคนผิดหลายครั้ง ถูกล็อกชั่วคราว 10 นาที','Too many wrong tokens — locked for 10 minutes')}[LT.err]||LT.err;return `<div class="alr bad">⚠️ ${esc(msg)} <button class="btn sm" data-go="setup">${T('ไปที่เชื่อมต่อ','Open Connect')}</button></div>`}
+function demoBanner(){return LT.mode==='demo'?`<div class="demo">🧪 ${T('โหมดทดลอง — ข้อมูลและหลอดเป็นของจำลองในเบราว์เซอร์นี้ ยังไม่ได้ควบคุมหลอดจริง','Demo mode — simulated bulbs inside this browser. Not controlling real bulbs yet.')} <button class="btn sm" data-go="cloud">☁️ ${T('ใช้ผ่าน Cloud','Use Cloud')}</button> <button class="btn sm" data-go="setup">${T('เชื่อมต่อหลอดจริง','Connect real bulbs')}</button></div>`:''}
+function connAlert(){const ca=typeof cloudAlert==='function'?cloudAlert():'';if(LT.mode==='demo'||!LT.err)return ca;const msg={auth:T('โทเคนไม่ถูกต้องหรือหมดอายุ — ไปที่แท็บ “เชื่อมต่อ”','Token invalid — open the “Connect” tab'),net:T('ติดต่อ Bridge ไม่ได้ — ตรวจว่า Bridge ทำงานและอยู่เครือข่ายเดียวกัน','Cannot reach the bridge — check it is running on the same network'),locked:T('ใส่โทเคนผิดหลายครั้ง ถูกล็อกชั่วคราว 10 นาที','Too many wrong tokens — locked for 10 minutes')}[LT.err]||LT.err;return ca+`<div class="alr bad">⚠️ ${esc(msg)} <button class="btn sm" data-go="${LT.via==='cloud'?'cloud':'setup'}">${T('ไปที่เชื่อมต่อ','Open Connect')}</button></div>`}
 function renderChrome(){
  $('sub').textContent=T('ควบคุมหลอดไฟอัจฉริยะ · 3D · พลังงาน · รับประกัน · ความปลอดภัย','Smart bulb control · 3D · energy · warranty · safety');
  $('lkHome').textContent='← '+T('หน้าแรก CoreDash','CoreDash home');
@@ -610,7 +2933,7 @@ async function ltSend(mac,body,quiet){
  let b;try{b=validateSet(body)}catch(e){if(e.code==='FLASH'){const ok=await confirmFlash();if(!ok)return;b=validateSet({...body,ackFlash:true});body={...body,ackFlash:true}}else{toast(e.message,true);return}}
  const P=d.pilot||(d.pilot={});if('state'in b)P.state=b.state;if(b.sceneId){P.sceneId=b.sceneId;P.r=P.g=P.b=0}else if('r'in b){P.r=b.r;P.g=b.g;P.b=b.b;P.sceneId=0;P.temp=0}else if('temp'in b){P.temp=b.temp;P.r=P.g=P.b=0;P.sceneId=0}if(b.dimming)P.dimming=b.dimming;
  clearTimeout(sendT[mac]);const run=async()=>{try{const j=await ltApi('POST','/api/devices/'+mac+'/set',body);if(j&&j.pilot)d.pilot=j.pilot;LT.busyUntil=0}catch(e){toast((e.code===409?T('ต้องยืนยันซีนไฟกะพริบ','Flashing scene needs confirmation'):e.message),true);ltLoadState().then(repaintLive)}};
- if(quiet)sendT[mac]=setTimeout(run,220);else run();repaintLive()}
+ if(quiet)sendT[mac]=setTimeout(run,LT.via==='cloud'?450:220);else run();repaintLive()}
 function confirmFlash(){return new Promise(res=>{const m=modal(`<h3 style="margin-top:0">⚠️ ${T('ซีนไฟกะพริบเร็ว','Fast-flashing scene')}</h3><p>${T('ซีน “ปาร์ตี้” เปลี่ยนสี/ความสว่างเร็ว อาจกระตุ้นอาการชักในผู้ที่ไวต่อแสงกะพริบ (photosensitive epilepsy) ห้ามใช้เมื่อมีเด็ก ผู้สูงอายุ หรือผู้ที่มีประวัติชัก และอย่าตั้งเวลาให้ซีนนี้ทำงานเอง','The “Party” scene changes colour/brightness quickly and may trigger seizures in people with photosensitive epilepsy. Do not use it around children, older people or anyone with a seizure history, and never schedule it.')}</p><div class="vbar"><button class="btn" id="fOk">${T('ฉันเข้าใจและต้องการใช้','I understand, use it')}</button><button class="btn ghost" id="fNo">${T('ยกเลิก','Cancel')}</button></div>`);m.querySelector('#fOk').onclick=()=>{closeModal();res(true)};m.querySelector('#fNo').onclick=()=>{closeModal();res(false)}})}
 function askText(title,def=''){return new Promise(res=>{const m=modal(`<h3 style="margin-top:0">${title}</h3><input type="text" id="aT" maxlength="40" value="${esc(def)}" style="width:100%;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)"><div class="vbar"><button class="btn" id="aOk">OK</button><button class="btn ghost" id="aNo">${T('ยกเลิก','Cancel')}</button></div>`);const i=m.querySelector('#aT');i.focus();m.querySelector('#aOk').onclick=()=>{closeModal();res(i.value.trim())};m.querySelector('#aNo').onclick=()=>{closeModal();res(null)};i.onkeydown=e=>{if(e.key==='Enter')m.querySelector('#aOk').click()}})}
 /* ---------- control panel for one bulb ---------- */
@@ -662,8 +2985,9 @@ function ctlInput(e){const t=e.target,d=selDev();if(!d)return;LT.busyUntil=Date.
  if(t.dataset.r==='dim'){$('vDim').textContent=t.value+'%';ltSend(d.mac,{dimming:+t.value,state:true},e.type==='input')}
  else if(t.dataset.r==='temp'){$('vTemp').textContent=t.value+'K';ltSend(d.mac,{temp:+t.value,state:true},e.type==='input')}
  else if(t.dataset.col){const c=t.value;ltSend(d.mac,{r:parseInt(c.slice(1,3),16),g:parseInt(c.slice(3,5),16),b:parseInt(c.slice(5,7),16),state:true},e.type==='input')}}
-function repaintLive(force){if(tab!=='home'&&tab!=='ctl')return;if(!force&&Date.now()<(LT.busyUntil||0))return;
+function repaintLive(force){if(tab!=='home'&&tab!=='ctl'&&tab!=='field')return;if(!force&&Date.now()<(LT.busyUntil||0))return;
  if(tab==='home'){const t=$('tilesBox');if(!t)return;t.innerHTML=homeTiles();$('chipBox').innerHTML=bulbChips();$('ctlBox').innerHTML=ctlPanel(selDev());$('almBox').innerHTML=alertsHTML();$('alertBox').innerHTML=connAlert()}
+ else if(tab==='field'){if($('fTiles'))fieldPaint()}
  else if(tab==='ctl'&&$('ctlHost')){$('ctlHost').innerHTML=ctlPanel(selDev());$('chipBox2').innerHTML=bulbChips()}}
 /* ---------- control & scenes tab ---------- */
 RENDER.ctl=()=>{
@@ -719,6 +3043,32 @@ RENDER.energy=async()=>{
  <div class="card"><h3 style="margin-top:0">${T('รายหลอด','Per bulb')}</h3><table class="tbl"><tr><th>${T('หลอด','Bulb')}</th><th>${T('ชั่วโมงสะสม','Hours')}</th><th>${T('เปิด (ครั้ง)','Cycles')}</th><th>kWh</th><th>${T('ค่าไฟ','Cost')}</th><th>W</th></tr>${per.map(x=>`<tr><td>${esc(x.d.name)}</td><td>${nf(x.u.onSec/3600,1)}</td><td>${x.u.cycles}</td><td>${nf(x.u.wh/1000,3)}</td><td>${nf(x.u.wh/1000*S.tariff,2)} ${S.currency}</td><td>${x.d.powerW??'—'}</td></tr>`).join('')}</table></div>
  <div class="card"><h3 style="margin-top:0">⚙ ${T('ตั้งค่าการคำนวณ','Estimation settings')}</h3><div class="fgrid"><div><label>${T('อัตราค่าไฟ (/kWh)','Tariff (per kWh)')}<input id="eT" type="number" step="0.01" min="0" value="${S.tariff}"></label></div><div><label>${T('กำลังพิกัด (W) — บนกล่อง 8.5','Rated W — box says 8.5')}<input id="eR" type="number" step="0.1" min="0.5" value="${S.ratedW}"></label></div><div><label>${T('กำลังขณะปิด (W) — ค่าสมมติ','Standby W — assumption')}<input id="eS" type="number" step="0.1" min="0" value="${S.standbyW}"></label></div></div><button class="btn" id="eSave" ${isAdm()?'':'disabled'}>${T('บันทึก (ต้องเป็นผู้ดูแล)','Save (admin only)')}</button><p style="font-size:.85rem;color:var(--mut)">${T('อัตราค่าไฟและกำลังขณะปิดเป็นค่าสมมติที่แก้ได้ — โปรดใช้อัตราตามบิลค่าไฟของคุณ','Tariff and standby are editable assumptions — use the rate on your own electricity bill.')}</p></div>`;
  $('eSave').onclick=async()=>{try{await ltApi('PUT','/api/settings',{tariff:+$('eT').value,ratedW:+$('eR').value,standbyW:+$('eS').value});await ltLoadAll();toast(T('บันทึกแล้ว','Saved'));RENDER.energy()}catch(e){toast(e.message,true)}}}
+
+/* ---------- field mode (big buttons) ---------- */
+function orbStyle(d){const lk=pilotLook(d.pilot,0);const c=hexc(...lk.rgb);return `--oc:${lk.on&&d.online?c:'#46506a'};--ok:${lk.k}`}
+function fieldTile(d){const P=d.pilot||{},on=!!P.state&&d.online,dim=P.dimming||100,ro=!canOp()||!d.online;
+ return `<div class="ftile ${d.online?'':'bad'}" data-mac="${d.mac}"><h3>${esc(d.name)}</h3><small>${esc(d.room||'')} ${d.online?(on?'· '+nf(d.powerW||0,1)+' W':''):'· '+T('ออฟไลน์ — ตรวจว่ามีไฟเข้าหลอด','offline — check the bulb has power')}</small>
+ <div class="orb ${on?'lit':''}" style="${orbStyle(d)}"></div>
+ <button class="fbtn ${on?'on':'off'}" style="width:100%" data-f="toggle" ${ro?'disabled':''}>${on?'💡 '+T('เปิดอยู่ · แตะเพื่อปิด','ON · tap to turn off'):'🌑 '+T('ปิดอยู่ · แตะเพื่อเปิด','OFF · tap to turn on')}</button>
+ <div class="fdim"><button class="fbtn" data-f="dn" ${ro?'disabled':''} aria-label="dimmer">−</button><b>${on?dim+'%':'—'}</b><button class="fbtn" data-f="up" ${ro?'disabled':''} aria-label="brighter">+</button></div>
+ <div class="fpre"><button data-f="p" data-t="2200" data-d="60" ${ro?'disabled':''}>🕯<br>${T('วอร์ม','Warm')}</button><button data-f="p" data-t="4000" data-d="100" ${ro?'disabled':''}>💡<br>${T('นวล','Neutral')}</button><button data-f="p" data-t="6500" data-d="100" ${ro?'disabled':''}>☀️<br>${T('สว่าง','Bright')}</button><button data-f="p" data-t="2200" data-d="20" ${ro?'disabled':''}>🌙<br>${T('กลางคืน','Night')}</button></div></div>`}
+function fieldSummary(){const on=LT.devs.filter(d=>d.online&&d.pilot&&d.pilot.state).length,w=LT.devs.reduce((a,d)=>a+(d.powerW||0),0);return `${T('หลอดเปิดอยู่','Lit')} <b>${on}/${LT.devs.length}</b> · ${T('ใช้ไฟประมาณ','about')} <b>${nf(w,1)} W</b>`}
+function fieldPaint(){const t=$('fTiles');if(!t)return;t.innerHTML=LT.devs.map(fieldTile).join('')||`<div class="card"><p>${T('ยังไม่พบหลอด — ไปแท็บ “เชื่อมต่อ”','No bulbs yet — open the “Connect” tab')}</p></div>`;$('fSum').innerHTML=fieldSummary();$('fAlert').innerHTML=connAlert()+(canOp()?'':`<div class="alr">🔒 ${T('บัญชีนี้ดูได้อย่างเดียว','This account is view-only')}</div>`)}
+RENDER.field=()=>{
+ $('p_field').innerHTML=`<h2>👆 ${T('ใช้งานหน้างาน','Field mode')}</h2>${demoBanner()}<div id="fAlert"></div><p class="lead" id="fSum"></p>
+ <canvas id="cv3" class="cv3 short"></canvas>
+ <div class="fbar"><button class="fbtn on" data-fa='{"state":true}' ${canOp()?'':'disabled'}>💡 ${T('เปิดทั้งหมด','ALL ON')}</button><button class="fbtn off" data-fa='{"state":false}' ${canOp()?'':'disabled'}>🌑 ${T('ปิดทั้งหมด','ALL OFF')}</button></div>
+ ${LT.scenes.length?`<div class="fmood">${LT.scenes.map(s=>`<button data-fm="${s.id}" ${canOp()?'':'disabled'}>${esc(s.icon)} ${esc(s.name)}</button>`).join('')}</div>`:''}
+ <div class="ftiles" id="fTiles"></div>`;
+ L3.view='room';l3Mount();fieldPaint();
+ const P=$('p_field');P.onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.fa){try{await ltApi('POST','/api/all/set',JSON.parse(b.dataset.fa));await ltLoadState();fieldPaint()}catch(er){toast(er.message,true)}return}
+  if(b.dataset.fm){const s=LT.scenes.find(x=>x.id===b.dataset.fm);if(s)for(const d of LT.devs)if(d.online)ltSend(d.mac,s.action);return}
+  const tile=b.closest('.ftile');if(!tile||!b.dataset.f)return;const d=LT.devs.find(x=>x.mac===tile.dataset.mac);if(!d)return;const P0=d.pilot||{},cur=Math.round((P0.dimming||100)/10)*10;
+  if(b.dataset.f==='toggle')ltSend(d.mac,{state:!P0.state});
+  else if(b.dataset.f==='up')ltSend(d.mac,{dimming:clampN(cur+10,10,100),state:true});
+  else if(b.dataset.f==='dn')ltSend(d.mac,{dimming:clampN(cur-10,10,100),state:true});
+  else if(b.dataset.f==='p')ltSend(d.mac,{temp:+b.dataset.t,dimming:+b.dataset.d,state:true})}}
 
 /* CoreDash Light — UI part 2: assets/warranty, safety, setup, boot */
 const FIX={open:['โคมเปิดโล่ง','Open fixture'],recessed:['ดาวน์ไลท์ฝังฝ้า','Recessed downlight'],enclosed:['โคมปิดทึบ','Enclosed fixture'],outdoor:['ภายนอก/เปียกชื้น','Outdoor / damp'],other:['อื่น ๆ','Other']};
@@ -808,10 +3158,14 @@ RENDER.setup=()=>{const live=LT.mode==='live';
  const st=(n,t,b)=>`<div class="stp"><b>${n}</b><div><b>${t}</b><div>${b}</div></div></div>`;
  $('p_setup').innerHTML=`<h2>🔌 ${T('เชื่อมหลอดจริงกับ CoreDash Light','Connect your real bulbs')}</h2>
  <div class="card"><h3 style="margin-top:0">${T('สถานะ','Status')}: <span class="chip ${live&&!LT.err?'ok':live?'bad':'warn'}">${live?(LT.err?T('มีปัญหา: ','problem: ')+esc(LT.err):T('เชื่อมต่อ Bridge แล้ว','Bridge connected')+' · '+LT.role):T('โหมดทดลอง','Demo mode')}</span></h3>
- <div class="fgrid"><div><label>${T('ที่อยู่ Bridge (เว้นว่าง = เครื่องเดียวกับหน้านี้)','Bridge URL (blank = same host as this page)')}<input id="cBase" placeholder="http://192.168.1.10:8787" value="${esc(LT.base)}"></label></div><div><label>${T('โทเคน (admin / operator / viewer)','Token (admin / operator / viewer)')}<input id="cTok" type="password" autocomplete="off" value="${esc(LT.tok)}"></label></div></div>
- <label style="display:flex;gap:.4rem;margin:.5rem 0"><input type="checkbox" id="cRem" ${LS.g('cdw.lt.tokp','')?'checked':''}> ${T('จำโทเคนบนอุปกรณ์นี้ (ไม่แนะนำบนเครื่องสาธารณะ)','Remember token on this device (not on shared computers)')}</label>
- <div class="vbar"><button class="btn" id="cGo">🔗 ${T('เชื่อมต่อ','Connect')}</button><button class="btn ghost" id="cDemo">🧪 ${T('กลับโหมดทดลอง','Back to demo')}</button>${live?`<button class="btn ghost" id="cDisc" ${canOp()?'':'disabled'}>📡 ${T('ค้นหาหลอด','Discover bulbs')}</button>`:`<button class="btn ghost" id="cReset">♻ ${T('ล้างข้อมูลทดลอง','Reset demo data')}</button>`}</div>
+ <div class="fgrid"><div><label>${T('ที่อยู่ Bridge (เว้นว่าง = เครื่องเดียวกับหน้านี้)','Bridge address (blank = same host as this page)')}<input id="cBase" placeholder="https://ชื่อเครื่อง.tailxxxx.ts.net" value="${esc(LT.base)}" autocomplete="off"></label></div><div><label>🔑 ${T('รหัสผ่านควบคุมหลอด','Control password')}<input id="cPw" type="password" autocomplete="off" placeholder="${T('รหัสผ่านที่ตั้งไว้ตอนติดตั้ง','password set at install')}"></label></div></div>
+ ${location.protocol==='https:'?`<div class="alr">ℹ️ ${T('หน้านี้เปิดผ่าน https จึงต้องใช้ที่อยู่ Bridge แบบ https:// เท่านั้น (เช่น Tailscale Funnel) ถ้าเปิดจากเครื่องที่รัน Bridge ให้ใช้ http://localhost:8787 แทน','This page is https, so the bridge address must be https:// (e.g. Tailscale Funnel). On the PC running the bridge use http://localhost:8787 instead.')}</div>`:''}
+ <details style="margin:.4rem 0"><summary style="cursor:pointer;font-weight:700">${T('ขั้นสูง: ใช้โทเคนแทนรหัสผ่าน','Advanced: use a token instead of a password')}</summary><div class="fgrid" style="margin-top:.4rem"><div><label>${T('โทเคน (admin / operator / viewer)','Token (admin / operator / viewer)')}<input id="cTok" type="password" autocomplete="off" value="${esc(LT.tok.startsWith('s1.')?'':LT.tok)}"></label></div></div></details>
+ <label style="display:flex;gap:.4rem;margin:.5rem 0"><input type="checkbox" id="cRem" ${LS.g('cdw.lt.tokp','')?'checked':''}> ${T('จำการเข้าสู่ระบบบนอุปกรณ์นี้ (ไม่แนะนำบนเครื่องสาธารณะ)','Stay signed in on this device (not on shared computers)')}</label>
+ <div class="vbar"><button class="btn" id="cGo">🔓 ${T('เข้าสู่ระบบ / เชื่อมต่อ','Log in / Connect')}</button><button class="btn ghost" id="cDemo">🧪 ${T('กลับโหมดทดลอง','Back to demo')}</button>${live?`<button class="btn ghost" id="cDisc" ${canOp()?'':'disabled'}>📡 ${T('ค้นหาหลอด','Discover bulbs')}</button>`:`<button class="btn ghost" id="cReset">♻ ${T('ล้างข้อมูลทดลอง','Reset demo data')}</button>`}</div>
  ${live?`<div class="vbar"><input id="aIp" placeholder="192.168.x.x" style="font:inherit;padding:.4rem;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)"><button id="aIpGo" ${isAdm()?'':'disabled'}>➕ ${T('เพิ่มหลอดด้วย IP','Add bulb by IP')}</button></div>`:''}</div>
+ ${live&&isAdm()?`<div class="card" id="inviteBox"><h3 style="margin-top:0">📱 ${T('เพิ่มมือถือ/แท็บเล็ตของช่างด้วย QR','Add a phone / tablet with a QR code')}</h3><p>${T('กำลังโหลด…','Loading…')}</p></div>`:''}
+ <div class="card"><h3 style="margin-top:0">⚙️ ${T('ให้เปิดเองอัตโนมัติ (ไม่ต้องใช้ command)','Start automatically (no command window)')}</h3><p>${T('บน Windows: ดับเบิลคลิก “Install-AutoStart.bat” ในโฟลเดอร์ wiz-bridge หนึ่งครั้ง จากนั้น Bridge จะเปิดเองทุกครั้งที่เปิดคอม ซ่อนอยู่เบื้องหลัง และเริ่มใหม่เองถ้าหยุด จะมีไอคอน “CoreDash Light” บนเดสก์ท็อปให้กดเปิดหน้านี้','On Windows: double-click “Install-AutoStart.bat” in the wiz-bridge folder once. The bridge then starts with the PC, runs hidden, and restarts itself if it stops. A “CoreDash Light” icon is placed on the desktop.')}</p></div>
  <h3>${T('ขั้นตอนติดตั้ง','Setup steps')}</h3><div class="card">
  ${st(1,T('จับคู่หลอดในแอป WiZ','Pair the bulb in the WiZ app'),T('ติดตั้งหลอด (ปิดเบรกเกอร์ก่อน) เปิดไฟ แล้วเพิ่มหลอดในแอป WiZ ด้วย Wi-Fi 2.4 GHz (ควรเป็นเครือข่าย IoT/Guest แยก)','Fit the bulb (breaker off first), power on, add it in the WiZ app on 2.4 GHz Wi-Fi (ideally a separate IoT/guest network).'))}
  ${st(2,T('เปิดการควบคุมภายใน (Local communication)','Enable local control'),T('ในแอป WiZ: ตั้งค่าบ้าน/Home settings → เปิด “Local communication / การสื่อสารภายใน” (ชื่อเมนูต่างกันตามเวอร์ชัน)','In the WiZ app: Home settings → enable “Local communication” (menu name varies by version).'))}
@@ -819,17 +3173,33 @@ RENDER.setup=()=>{const live=LT.mode==='live';
  ${st(4,T('เปิดจากมือถือ','Open from your phone'),T('มือถือต้องอยู่ Wi-Fi เดียวกับเครื่อง Bridge เปิด http://<IP-เครื่อง>:8787 ใส่โทเคนด้านบน แล้วเลือก “เพิ่มไปยังหน้าจอหลัก” (PWA) จะได้ไอคอนแอป','Phone on the same network → open http://<computer-IP>:8787, paste the token, then “Add to Home Screen” (PWA) for an app icon.'))}
  ${st(5,T('ค้นหาหลอด','Discover'),T('กดปุ่ม “ค้นหาหลอด” ด้านบน หรือเพิ่มด้วย IP (ตั้ง IP คงที่ให้หลอดที่เราเตอร์)','Press “Discover bulbs” above or add by IP (reserve a fixed IP for each bulb in your router).'))}</div>
  <h3>${T('ใช้จากนอกบ้านอย่างปลอดภัย','Safe remote access')}</h3><div class="card"><p>${T('ห้ามเปิดพอร์ตสู่อินเทอร์เน็ต ใช้ VPN แบบ mesh เช่น Tailscale (ติดตั้งทั้งเครื่อง Bridge และมือถือ แล้วเปิดที่อยู่ Tailscale ของเครื่อง) หรือ Cloudflare Tunnel + Access (ต้องมีการยืนยันตัวตนก่อนถึง Bridge) Bridge รับเฉพาะ IP ภายใน/Tailscale อยู่แล้ว','Never open a port to the internet. Use a mesh VPN such as Tailscale (install on the bridge machine and phone, then open the machine’s Tailscale address) or Cloudflare Tunnel + Access (authentication before reaching the bridge). The bridge already accepts only private/Tailscale IPs.')}</p></div>
- <div class="card"><h3 style="margin-top:0">☁️ CoreDash Cloud</h3><p>${T('การส่งข้อมูลเข้า CoreDash Cloud (AWS) ต้องทราบสเปก API ฝั่ง backend ที่รับข้อมูล จึงยังไม่ได้ทำการเชื่อมโดยตรง — Bridge มี Webhook แบบเซ็น HMAC-SHA256 สรุปรายชั่วโมง (ตั้งค่า webhookUrl/webhookSecret ใน bridge.config.json) ให้ต่อกับ backend ได้ภายหลัง','Sending data into CoreDash Cloud (AWS) needs the backend ingestion API spec, so there is no direct link yet. The bridge offers an HMAC-SHA256-signed hourly webhook (webhookUrl/webhookSecret in bridge.config.json) to connect later.')}</p></div>`;
+ <div class="card"><h3 style="margin-top:0">☁️ CoreDash Cloud (AWS ของคุณเอง)</h3><p>${T('ควบคุมจากนอกบ้านโดยไม่ต้องเปิดพอร์ตหรือใช้ VPN: ติดตั้งระบบใน AWS ของคุณ แล้วเชื่อม Bridge ที่บ้านเข้ากับมัน ดูแท็บ “Cloud (AWS)”','Control from anywhere with no open ports or VPN: install the system in your own AWS account and link the Bridge at home to it — see the “Cloud (AWS)” tab.')}</p><div class="vbar"><button class="btn" data-go="cloud">☁️ ${T('ไปที่แท็บ Cloud','Open Cloud tab')}</button></div></div>`;
+ if(live&&isAdm())renderInvite();
  const P=$('p_setup');P.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
-  try{if(b.id==='cGo'){LT.base=$('cBase').value.trim().replace(/\/$/,'');LT.tok=$('cTok').value.trim();if(LT.base&&!/^https?:\/\/[\w.\-:\[\]]+$/.test(LT.base))return toast(T('รูปแบบที่อยู่ไม่ถูกต้อง','Invalid URL'),true);ltSetMode('live');LS.s('cdw.lt.base',LT.base);try{sessionStorage.setItem('cdw.lt.tok',LT.tok)}catch(er){}LS.s('cdw.lt.tokp',$('cRem').checked?LT.tok:'');
-    const ok=await ltLoadAll();if(!ok){toast(LT.err==='auth'?T('โทเคนไม่ถูกต้อง','Wrong token'):LT.err==='net'?T('ติดต่อ Bridge ไม่ได้','Cannot reach bridge'):LT.err,true)}else toast(T('เชื่อมต่อแล้ว','Connected'));startPoll();RENDER.setup()}
-   else if(b.id==='cDemo'){ltSetMode('demo');LT.role='admin';LT.assets=[];await ltLoadAll();RENDER.setup()}
+  try{if(b.id==='cGo'){LT.base=$('cBase').value.trim().replace(/\/$/,'');if(LT.base&&!/^https?:\/\/[\w.\-:\[\]]+$/.test(LT.base))return toast(T('รูปแบบที่อยู่ไม่ถูกต้อง','Invalid URL'),true);
+    if(LT.base&&location.protocol==='https:'&&LT.base.startsWith('http:'))return toast(T('หน้านี้เป็น https ต้องใช้ที่อยู่ https:// เท่านั้น','This page is https — use an https:// address'),true);
+    const pw=$('cPw').value,tk=$('cTok').value.trim();ltSetMode('live');LT.via='';LS.s('cdw.lt.via','');LS.s('cdw.lt.base',LT.base);
+    if(pw){try{const j=await ltApi('POST','/api/login',{password:pw});LT.tok=j.token}catch(er){LT.tok='';return toast(er.code===401?T('รหัสผ่านไม่ถูกต้อง','Wrong password'):er.code===429?T('ใส่ผิดหลายครั้ง ถูกล็อกชั่วคราว 10 นาที','Too many attempts — locked for 10 minutes'):er.code==='NET'?T('ติดต่อ Bridge ไม่ได้ — ตรวจที่อยู่และว่า Bridge ทำงานอยู่','Cannot reach the bridge — check the address and that it is running'):er.message,true)}}
+    else if(tk)LT.tok=tk;else if(!LT.tok)return toast(T('ใส่รหัสผ่านก่อน','Enter the password first'),true);
+    try{sessionStorage.setItem('cdw.lt.tok',LT.tok)}catch(er){}LS.s('cdw.lt.tokp',$('cRem').checked?LT.tok:'');$('cPw').value='';
+    const ok=await ltLoadAll();if(!ok){toast(LT.err==='auth'?T('เข้าสู่ระบบไม่สำเร็จ','Sign-in failed'):LT.err==='net'?T('ติดต่อ Bridge ไม่ได้','Cannot reach bridge'):LT.err,true)}else{toast(T('เข้าสู่ระบบแล้ว','Signed in'));go('field')}startPoll();if(!ok)RENDER.setup()}
+   else if(b.id==='cDemo'){ltSetMode('demo');LT.via='';LS.s('cdw.lt.via','');LT.role='admin';LT.assets=[];await ltLoadAll();RENDER.setup()}
    else if(b.id==='cReset'){if(confirm(T('ล้างข้อมูลทดลองทั้งหมด?','Reset all demo data?')))DM.reset()}
    else if(b.id==='cDisc'){toast(T('กำลังค้นหา…','Discovering…'));const j=await ltApi('POST','/api/discover',{});await ltLoadAll();toast(T('พบ ','Found ')+(j.found??0));RENDER.setup()}
    else if(b.id==='aIpGo'){const ip=$('aIp').value.trim();await ltApi('POST','/api/devices',{ip});await ltLoadAll();toast('OK');RENDER.setup()}
    else if(b.dataset.go)go(b.dataset.go)}catch(er){toast(er.message,true)}}}
+/* ---------- QR invite ---------- */
+function qrSvg(text){const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+3},${r+3}h1v1h-1z`;return `<svg viewBox="0 0 ${n+6} ${n+6}" shape-rendering="crispEdges" role="img" aria-label="QR"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+async function renderInvite(){const box=$('inviteBox');if(!box)return;let j;try{j=await ltApi('GET','/api/invite')}catch(e){box.innerHTML='<p>'+esc(e.message)+'</p>';return}
+ const ips=j.ips.filter(x=>!x.startsWith('169.254.'));const sel=ips.find(x=>x.startsWith('192.168.')&&!x.startsWith('192.168.137.'))||ips[0]||'';
+ const draw=()=>{const cu=($('qCustom').value||'').trim().replace(/\/$/,'');const base=/^https:\/\/[\w.\-]+(:\d+)?$/.test(cu)?cu:`http://${$('qIp').value}:${j.port}`,role=$('qRole').value,tok=role==='viewer'?j.viewer:j.operator;const url=$('qKey').value==='key'?`${base}/#t=${tok}`:`${base}/`;$('qOut').innerHTML=qrSvg(url);$('qUrl').textContent=`${base}/`};
+ box.innerHTML=`<h3 style="margin-top:0">📱 ${T('เพิ่มมือถือ/แท็บเล็ตของช่างด้วย QR','Add a phone / tablet with a QR code')}</h3>
+ <div class="qrbox"><div id="qOut"></div><div style="flex:1;min-width:230px"><div class="fgrid"><div><label>${T('ที่อยู่เครื่องนี้ในเครือข่าย','This PC’s address')}<select id="qIp">${ips.map(i=>`<option ${i===sel?'selected':''}>${esc(i)}</option>`).join('')}</select></label></div><div><label>${T('หรือที่อยู่ภายนอก (https://…)','Or external address (https://…)')}<input id="qCustom" placeholder="https://pc.tailxxxx.ts.net"></label></div><div><label>${T('สิทธิ์ของมือถือ','Phone permission')}<select id="qRole"><option value="operator">${T('ช่าง — สั่งงานได้','Technician — can control')}</option><option value="viewer">${T('ดูอย่างเดียว','View only')}</option></select></label></div><div><label>${T('ชนิด QR','QR type')}<select id="qKey"><option value="key">${T('เข้าเลย (มีกุญแจใน QR)','Instant sign-in (key inside)')}</option><option value="url">${T('แค่ที่อยู่ (ต้องใส่รหัสผ่าน)','Address only (needs password)')}</option></select></label></div></div>
+ <p>${T('ให้มือถือต่อ Wi-Fi เดียวกับคอมนี้ แล้วเปิดกล้องสแกน QR จะเข้าใช้งานได้เลย ไม่ต้องกรอกอะไร หลังสแกนให้เลือก “เพิ่มไปยังหน้าจอหลัก” จะได้ไอคอนเหมือนแอป','Phone on the same Wi-Fi → scan with the camera → it opens and signs in. Then choose “Add to Home Screen” for an app icon.')}</p><p>${T('ที่อยู่','Address')}: <b id="qUrl"></b></p>
+ <div class="alr bad">🔑 ${T('QR นี้คือ “กุญแจ” ของหลอดทุกดวง ใครสแกนได้ก็สั่งไฟได้ (ภายในเครือข่ายเดียวกัน) อย่าถ่ายรูปส่งต่อหรือโพสต์ ถ้าเครื่องช่างหาย ให้หมุนโทเคนใหม่ (node wiz-bridge.mjs --rotate) ซึ่งจะตัดสิทธิ์ทุกเครื่อง','This QR is a KEY to every bulb. Anyone who scans it can control the lights (on the same network). Never share a photo of it. If a device is lost, rotate tokens (node wiz-bridge.mjs --rotate) — this signs out every device.')}</div></div></div>`;
+ $('qIp').onchange=draw;$('qRole').onchange=draw;$('qKey').onchange=draw;$('qCustom').oninput=draw;draw()}
 /* ---------- boot ---------- */
-let pollH=null;function startPoll(){clearInterval(pollH);pollH=setInterval(async()=>{if(document.hidden)return;await ltLoadState();repaintLive()},LT.mode==='demo'?4000:Math.max(5000,(LT.settings.pollSec||15)*1000))}
+let pollH=null;function startPoll(){clearInterval(pollH);pollH=setInterval(async()=>{if(document.hidden)return;await ltLoadState();repaintLive()},LT.mode==='demo'?4000:LT.via==='cloud'?5000:Math.max(5000,(LT.settings.pollSec||15)*1000))}
 async function boot(){applyTheme();renderChrome();
  $('main').innerHTML=TABS.map(t=>`<section class="panel" id="p_${t[0]}"></section>`).join('');
  document.addEventListener('click',e=>{
@@ -840,12 +3210,197 @@ async function boot(){applyTheme();renderChrome();
   const t=e.target.closest('#tabs button');if(t){go(t.dataset.t);return}
   const g=e.target.closest('[data-go]');if(g&&!g.closest('.panel button[id]')){go(g.dataset.go);return}});
  L3.view=LS.g('cdw.lt.view','room');
+ { const m=location.hash.match(/^#t=([0-9a-fA-F]{32,128})$/); if(m){ LT.tok=m[1]; try{sessionStorage.setItem('cdw.lt.tok',LT.tok)}catch(e){} LS.s('cdw.lt.tokp',LT.tok); ltSetMode('live'); LT.base=''; LS.s('cdw.lt.base',''); LT.via=''; LS.s('cdw.lt.via',''); try{history.replaceState(null,'',location.pathname+location.search)}catch(e){} tab='field'; } }
  // auto-detect a bridge serving this page
  if(LT.mode!=='live'){try{const c=new AbortController();setTimeout(()=>c.abort(),1500);const r=await fetch('/api/health',{signal:c.signal});const j=r.ok&&await r.json();if(j&&j.ok&&j.v){ltSetMode('live');LT.base=''}}catch(e){}}
- if(LT.mode==='live'){const ok=await ltLoadAll();if(!ok&&LT.err!=='auth'&&LT.err!=='locked'&&!LT.base&&LT.err==='net'){ltSetMode('demo');LT.role='admin';await ltLoadAll()}else if(!ok&&LT.err==='auth')tab='setup'}
+ if(LT.mode==='live'){const ok=await ltLoadAll();if(!ok&&LT.via==='cloud'){if(LT.err==='auth')tab='cloud'}else if(!ok&&LT.err!=='auth'&&LT.err!=='locked'&&!LT.base&&LT.err==='net'){ltSetMode('demo');LT.role='admin';await ltLoadAll()}else if(!ok&&LT.err==='auth')tab='setup'}
  else{LT.role='admin';await ltLoadAll()}
  startPoll();go(tab)}
 window.addEventListener('DOMContentLoaded',boot);
+
+/* CoreDash Light — Cloud (your own AWS): Amazon Cognito sign-in (+ authenticator-app MFA) and the relay to the Bridge at home.
+   The browser talks ONLY to your AWS (Cognito + API Gateway). The Bridge at home dials out to the same AWS — nothing at home is exposed. */
+const CL={cfg:null,rt:'',id:'',acc:'',exp:0,rem:LS.g('cdw.lt.crem','1')==='1',email:LS.g('cdw.lt.cemail',''),me:null,site:LS.g('cdw.lt.site',''),st:null,parts:{},revs:{},t:0,p:null,rf:null,step:'',tmp:{},newKey:null,members:null,mfa:null,busy:false};
+try{CL.cfg=JSON.parse(LS.g('cdw.lt.ccfg','null'))}catch(e){}
+try{CL.rt=sessionStorage.getItem('cdw.lt.crt')||LS.g('cdw.lt.crtp','')}catch(e){}
+const b64uDec=s=>atob(String(s).replace(/-/g,'+').replace(/_/g,'/'));
+function clCfgDecode(code){
+ const m=/^cdc1\.([A-Za-z0-9_-]{20,800})$/.exec(String(code||'').trim());if(!m)throw new Error(T('รหัสไม่ถูกต้อง (ต้องขึ้นต้นด้วย cdc1.)','Invalid code (must start with cdc1.)'));
+ let j;try{j=JSON.parse(b64uDec(m[1]))}catch(e){throw new Error(T('รหัสเสียหาย คัดลอกมาไม่ครบ','Damaged code — copy it again'))}
+ let u;try{u=new URL(j.a)}catch(e){throw new Error(T('ที่อยู่ API ไม่ถูกต้อง','Bad API address'))}
+ if(u.protocol!=='https:')throw new Error(T('ต้องเป็น https เท่านั้น','https only'));
+ if(!/^[a-z]{2}-[a-z]+-\d$/.test(j.r)||!/^[A-Za-z0-9]{10,40}$/.test(j.c))throw new Error(T('รหัสไม่ถูกต้อง','Invalid code'));
+ return{a:u.origin,r:j.r,c:j.c}}
+/* ---- Amazon Cognito (plain HTTPS, no SDK) ---- */
+async function cog(t,body){
+ let r;try{r=await fetch('https://cognito-idp.'+CL.cfg.r+'.amazonaws.com/',{method:'POST',headers:{'Content-Type':'application/x-amz-json-1.1','X-Amz-Target':'AWSCognitoIdentityProviderService.'+t},body:JSON.stringify(body)})}catch(e){const er=new Error('network');er.code='NET';throw er}
+ const j=await r.json().catch(()=>({}));if(!r.ok){const er=new Error(j.message||j.__type||'error');er.type=String(j.__type||'').split('#').pop();er.code=r.status;throw er}return j}
+function clErr(e){
+ const t=e.type||'';
+ if(e.code==='NET')return T('ติดต่อ AWS ไม่ได้ ตรวจอินเทอร์เน็ต','Cannot reach AWS — check your internet');
+ if(t==='NotAuthorizedException')return /attempts exceeded/i.test(e.message)?T('ใส่ผิดหลายครั้ง ถูกล็อกชั่วคราว รอสักครู่','Too many attempts — locked for a while'):T('อีเมลหรือรหัสผ่านไม่ถูกต้อง','Wrong e-mail or password');
+ if(t==='CodeMismatchException'||t==='EnableSoftwareTokenMFAException'||t==='ExpiredCodeException')return T('รหัส 6 หลักไม่ถูกต้องหรือหมดอายุ','The 6-digit code is wrong or expired');
+ if(t==='InvalidPasswordException'||t==='InvalidParameterException')return T('รหัสผ่านใหม่ไม่ผ่านเงื่อนไข (12 ตัวขึ้นไป มีตัวพิมพ์ใหญ่ เล็ก และตัวเลข)','New password rejected (12+ characters with upper, lower case and a digit)');
+ if(t==='TooManyRequestsException'||t==='LimitExceededException')return T('ลองบ่อยเกินไป รอสักครู่','Too many tries — wait a moment');
+ return e.message}
+function clStore(){try{if(CL.rt){if(CL.rem){LS.s('cdw.lt.crtp',CL.rt);sessionStorage.removeItem('cdw.lt.crt')}else{sessionStorage.setItem('cdw.lt.crt',CL.rt);LS.s('cdw.lt.crtp','')}}else{LS.s('cdw.lt.crtp','');sessionStorage.removeItem('cdw.lt.crt')}LS.s('cdw.lt.crem',CL.rem?'1':'0');LS.s('cdw.lt.cemail',CL.email)}catch(e){}}
+function clSet(ar){CL.id=ar.IdToken;CL.acc=ar.AccessToken;CL.exp=Date.now()+Math.max(60,(ar.ExpiresIn||3600)-90)*1000;if(ar.RefreshToken)CL.rt=ar.RefreshToken;clStore()}
+function clSignedIn(){return !!(CL.cfg&&(CL.rt||CL.id))}
+async function clTok(){
+ if(CL.id&&Date.now()<CL.exp)return CL.id;
+ if(!CL.rt){const e=new Error('unauthorized');e.code=401;throw e}
+ if(!CL.rf)CL.rf=(async()=>{try{const j=await cog('InitiateAuth',{AuthFlow:'REFRESH_TOKEN_AUTH',ClientId:CL.cfg.c,AuthParameters:{REFRESH_TOKEN:CL.rt}});clSet(j.AuthenticationResult)}finally{CL.rf=null}})();
+ try{await CL.rf}catch(er){if(er.code==='NET')throw er;clSignOutLocal();const e=new Error('unauthorized');e.code=401;throw e}
+ return CL.id}
+function clSignOutLocal(){CL.rt='';CL.id='';CL.acc='';CL.exp=0;CL.me=null;CL.st=null;CL.parts={};CL.revs={};CL.mfa=null;CL.members=null;clStore()}
+async function clSignIn(email,pw){
+ const j=await cog('InitiateAuth',{AuthFlow:'USER_PASSWORD_AUTH',ClientId:CL.cfg.c,AuthParameters:{USERNAME:email,PASSWORD:pw}});
+ CL.email=email;
+ if(j.ChallengeName==='SOFTWARE_TOKEN_MFA'){CL.tmp={session:j.Session,email};return'mfa'}
+ if(j.ChallengeName)throw new Error(T('บัญชีนี้ต้องตั้งรหัสผ่านใหม่ก่อน — ให้ผู้ดูแลตั้งรหัสด้วย add-user.sh','This account needs a password reset — ask the admin to run add-user.sh'));
+ clSet(j.AuthenticationResult);return'ok'}
+async function clMfa(code){
+ const j=await cog('RespondToAuthChallenge',{ChallengeName:'SOFTWARE_TOKEN_MFA',ClientId:CL.cfg.c,Session:CL.tmp.session,ChallengeResponses:{USERNAME:CL.tmp.email,SOFTWARE_TOKEN_MFA_CODE:code}});
+ clSet(j.AuthenticationResult);CL.tmp={}}
+/* ---- API (API Gateway, JWT authorizer) ---- */
+async function clFetch(m,path,body,retry){
+ const tk=await clTok();let r;
+ try{r=await fetch(CL.cfg.a+path,{method:m,headers:{Authorization:'Bearer '+tk,...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body===undefined?undefined:JSON.stringify(body)})}catch(e){const er=new Error('network');er.code='NET';throw er}
+ const j=await r.json().catch(()=>({}));
+ if(r.status===401&&!retry){CL.exp=0;return clFetch(m,path,body,true)}
+ if(!r.ok){const e=new Error(j.error||j.message||('HTTP '+r.status));e.code=r.status;e.j=j;throw e}return j}
+async function clMe(){CL.me=await clFetch('GET','/me');if(!CL.site||!CL.me.sites.some(s=>s.id===CL.site)){CL.site=CL.me.sites[0]?CL.me.sites[0].id:'';LS.s('cdw.lt.site',CL.site)}return CL.me}
+async function cloudRefresh(force){
+ if(CL.p){try{await CL.p}catch(e){}if(!force)return}
+ if(!force&&CL.st&&Date.now()-CL.t<1500)return;
+ CL.p=(async()=>{
+  if(!CL.site){const e=new Error('nosite');e.code='NOSITE';throw e}
+  const st=await clFetch('GET','/sites/'+CL.site+'/state');CL.st=st;CL.t=Date.now();
+  const want=['assets','schedules','scenes','usage'].filter(k=>st.revs&&st.revs[k]&&CL.revs[k]!==st.revs[k]);
+  await Promise.all(want.map(async k=>{const j=await clFetch('GET','/sites/'+CL.site+'/part/'+k);CL.parts[k]=j.data;CL.revs[k]=j.h}))})();
+ try{await CL.p}finally{CL.p=null}}
+const cloudUiRole=()=>!CL.st?'none':CL.st.role==='viewer'?'viewer':'operator';   // admin-only bridge features (settings, add/remove bulbs, audit, QR) stay on the home network
+const CLOUD_LAN_ONLY=['/api/audit','/api/settings','/api/export','/api/invite','/api/discover','/api/devices'];
+function clMsg(e){const k=e.message;
+ if(k==='agent_offline')e.message=T('Bridge ที่บ้านออฟไลน์ (คอมที่รัน Bridge ปิดอยู่หรือไม่มีอินเทอร์เน็ต)','The Bridge at home is offline (PC off or no internet)');
+ else if(k==='agent_timeout'||k==='agent_slow')e.message=T('Bridge ตอบช้า ลองอีกครั้ง','The Bridge answered too slowly — try again');
+ else if(/^(role .* required|viewer is read-only)/.test(k))e.message=T('สิทธิ์ไม่พอสำหรับการทำรายการนี้','Not allowed for your role');
+ return e}
+const toB64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
+async function clFileB64(f){
+ let blob=f;
+ if(blob.size>240*1024&&/^image\//.test(blob.type)){   // shrink photos so they fit through the relay
+  try{const bm=await createImageBitmap(blob);let w=bm.width,h=bm.height;const k=Math.min(1,1600/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+   for(let q=.82;q>=.4;q-=.14){const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bm,0,0,w,h);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&b.size<=240*1024){blob=b;break}}}catch(e){}}
+ if(blob.size>240*1024)throw new Error(T('ไฟล์ใหญ่เกินสำหรับ Cloud (ไม่เกิน ~240 KB) ใช้รูปที่เล็กลง หรืออัปโหลดจากเครือข่ายในบ้าน','File too large for the cloud relay (~240 KB max) — use a smaller image or upload on the home network'));
+ return{b:toB64(new Uint8Array(await blob.arrayBuffer())),ct:blob.type||'application/octet-stream'}}
+async function cloudApi(m,p,b,o={}){
+ const u=new URL(p,'http://x'),path=u.pathname;
+ if(!CL.cfg||!clSignedIn()){const e=new Error('unauthorized');e.code=401;throw e}
+ if(m==='GET'){
+  if(path==='/api/state'){await cloudRefresh();if(!CL.st||!CL.st.state){const e=new Error(CL.st&&!CL.st.online?'agent_offline':T('ยังไม่มีข้อมูลจาก Bridge — เชื่อม Bridge ด้วยรหัสในแท็บ Cloud แล้วรอสักครู่','No data from the Bridge yet — link it with the code in the Cloud tab and wait a moment'));e.code=503;throw clMsg(e)}return{ts:CL.st.state.ts,devices:CL.st.state.devices}}
+  if(path==='/api/me'){await cloudRefresh();return{role:cloudUiRole(),v:(CL.st.state&&CL.st.state.me&&CL.st.state.me.v)||'',settings:(CL.st.state&&CL.st.state.me&&CL.st.state.me.settings)||{}}}
+  if(path==='/api/assets'){await cloudRefresh();return CL.parts.assets||[]}
+  if(path==='/api/scenes'){await cloudRefresh();return CL.parts.scenes||[]}
+  if(path==='/api/schedules'){await cloudRefresh();return CL.parts.schedules||[]}
+  if(path==='/api/usage'){await cloudRefresh();return(CL.parts.usage||{})[(u.searchParams.get('mac')||'').toLowerCase()]||{onSec:0,cycles:0,wh:0,days:{}}}
+ }
+ if(CLOUD_LAN_ONLY.some(x=>path===x)||(m!=='GET'&&path==='/api/devices')){const e=new Error(T('ทำได้เฉพาะเมื่อต่อในเครือข่ายบ้าน (ความปลอดภัย)','Only available on the home network (for safety)'));e.code=403;throw e}
+ let body,b64=false,ct=o.ct||'application/json';
+ if(b!==undefined){if(o.raw){const f=await clFileB64(o.file||b);body=f.b;ct=f.ct;b64=true}else body=JSON.stringify(b)}
+ let j;try{j=await clFetch('POST','/sites/'+CL.site+'/rpc',{m,p,b:body,ct,b64})}catch(e){throw clMsg(e)}
+ if(j.status>=400){let x={};try{x=JSON.parse(j.b)}catch(e){}const e=new Error(x.error||('HTTP '+j.status));e.code=j.status;e.j=x;throw clMsg(e)}
+ if(m!=='GET')try{await cloudRefresh(true)}catch(e){}
+ if(o.blob){const bin=j.b64?atob(j.b):j.b;const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return new Blob([u8],{type:j.ct||'application/octet-stream'})}
+ try{return j.b?JSON.parse(j.b):{}}catch(e){return{}}}
+function cloudAlert(){
+ if(LT.via!=='cloud'||LT.mode!=='live'||!CL.st||CL.st.online)return'';
+ const t=CL.st.lastSeen?new Date(CL.st.lastSeen).toLocaleString(lang==='th'?'th-TH':'en-GB'):'—';
+ return `<div class="alr bad">🏠 ${T('Bridge ที่บ้านออฟไลน์ — แสดงข้อมูลล่าสุดเมื่อ ','Home Bridge is offline — showing data from ')}${esc(t)}. ${T('เปิดคอมที่รัน Bridge แล้วรอสักครู่','Switch on the PC that runs the Bridge and wait a moment.')}</div>`}
+function cloudUse(on){
+ LT.via=on?'cloud':'';LS.s('cdw.lt.via',LT.via);
+ if(on){ltSetMode('live');LT.base='';LS.s('cdw.lt.base','');LT.tok=''}
+}
+async function cloudEnter(){   // after sign-in or "use cloud": load data and open field mode
+ cloudUse(true);CL.st=null;CL.t=0;CL.revs={};CL.parts={};
+ const ok=await ltLoadAll();if(!ok&&LT.err==='auth'){toast(T('เข้าสู่ระบบไม่สำเร็จ','Sign-in failed'),true);return false}
+ startPoll();go('field');return true}
+/* ---- screen ---- */
+const clBusy=async f=>{if(CL.busy)return;CL.busy=true;try{await f()}catch(e){toast(clErr(e),true)}finally{CL.busy=false}};
+function clSiteName(){const s=CL.me&&CL.me.sites.find(x=>x.id===CL.site);return s?s.name:''}
+const copyLine=t=>`<div class="cmd" data-t="${esc(t)}"><button onclick="navigator.clipboard&&navigator.clipboard.writeText(this.parentNode.dataset.t).then(()=>toast('✔'))">${T('คัดลอก','Copy')}</button><pre style="margin:0;white-space:pre-wrap;word-break:break-all">${esc(t)}</pre></div>`;
+RENDER.cloud=async()=>{
+ const P=$('p_cloud');const on=LT.via==='cloud'&&LT.mode==='live';
+ const head=`<h2>☁️ ${T('CoreDash Cloud — ควบคุมจากที่ไหนก็ได้','CoreDash Cloud — control from anywhere')}</h2><p style="color:var(--mut)">${T('ระบบนี้อยู่ใน AWS ของคุณเอง ล็อกอินด้วยอีเมล+รหัสผ่าน (เปิดยืนยัน 2 ขั้นตอนได้) Bridge ที่บ้านเชื่อมออกไปหา AWS เองโดยไม่ต้องเปิดพอร์ตหรือใช้ VPN','This runs in your own AWS account. Sign in with e-mail + password (2-step verification optional). The Bridge at home connects OUT to AWS — no open ports or VPN.')}</p>`;
+ if(!CL.cfg){
+  P.innerHTML=head+`<div class="card"><h3 style="margin-top:0">1) ${T('ใส่รหัสเชื่อมต่อจากการติดตั้ง AWS','Paste the connection code from your AWS install')}</h3>
+  <p>${T('ตอนรัน deploy.sh ใน AWS CloudShell เสร็จ จะแสดง “รหัสเชื่อมต่อ” ขึ้นต้นด้วย cdc1. (ไม่ใช่ความลับ แต่ใช้ได้กับระบบของคุณเท่านั้น)','When deploy.sh finishes in AWS CloudShell it prints a “connection code” starting with cdc1. (not a secret, only identifies your system).')}</p>
+  <label>${T('รหัสเชื่อมต่อ','Connection code')}<input id="clCode" placeholder="cdc1.…" autocomplete="off" spellcheck="false"></label><div class="vbar"><button class="btn" id="clSaveCfg">${T('บันทึก','Save')}</button></div></div>
+  <div class="card"><b>${T('ยังไม่ได้ติดตั้งระบบใน AWS?','Not installed in AWS yet?')}</b> ${T('ทำตามคู่มือ “CoreDash Cloud สำหรับ SmartLight (AWS)” ใช้เวลาประมาณ 15 นาที ไม่ต้องเขียนโค้ด','Follow the “CoreDash Cloud for SmartLight (AWS)” guide — about 15 minutes, no coding.')}</div>`;
+ }else if(!clSignedIn()){
+  const mfa=CL.step==='mfa';
+  P.innerHTML=head+`<div class="card"><h3 style="margin-top:0">🔐 ${T('เข้าสู่ระบบ','Sign in')}</h3>
+  ${mfa?`<p>${T('ใส่รหัส 6 หลักจากแอป Authenticator','Enter the 6-digit code from your authenticator app')}</p><label>${T('รหัส 6 หลัก','6-digit code')}<input id="clOtp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="letter-spacing:.3em;font-size:1.3rem"></label><div class="vbar"><button class="btn" id="clMfaGo">${T('ยืนยัน','Verify')}</button><button class="btn ghost" id="clMfaBack">${T('ย้อนกลับ','Back')}</button></div>`
+  :`<div class="fgrid"><div><label>${T('อีเมล','E-mail')}<input id="clEmail" type="email" autocomplete="username" value="${esc(CL.email)}"></label></div><div><label>${T('รหัสผ่าน','Password')}<input id="clPw" type="password" autocomplete="current-password"></label></div></div>
+  <label style="display:flex;gap:.4rem;margin:.5rem 0"><input type="checkbox" id="clRem" ${CL.rem?'checked':''}> ${T('จำการเข้าสู่ระบบบนอุปกรณ์นี้ (ไม่แนะนำบนเครื่องสาธารณะ)','Stay signed in on this device (not on shared computers)')}</label>
+  <div class="vbar"><button class="btn" id="clLogin">🔓 ${T('เข้าสู่ระบบ','Sign in')}</button></div>`}
+  <p style="color:var(--mut);font-size:.9em">${T('ใส่รหัสผิดหลายครั้ง AWS จะล็อกบัญชีชั่วคราวอัตโนมัติ','After several wrong attempts AWS locks the account for a while automatically.')} · <a href="#" id="clCfgReset">${T('เปลี่ยนรหัสเชื่อมต่อ','Change connection code')}</a></p></div>`;
+ }else{
+  if(!CL.me)P.innerHTML=head+`<div class="card"><p>${T('กำลังโหลด…','Loading…')}</p></div>`;
+  try{await clMe()}catch(e){if(e.code===401&&!clSignedIn())return RENDER.cloud();P.innerHTML=head+`<div class="alr bad">⚠️ ${esc(clErr(e.code===401?Object.assign(new Error('x'),{type:'NotAuthorizedException'}):e))}</div>`;return}
+  if(CL.mfa===null&&CL.acc){try{const g=await cog('GetUser',{AccessToken:(await clTok(),CL.acc)});CL.mfa=(g.UserMFASettingList||[]).includes('SOFTWARE_TOKEN_MFA')}catch(e){CL.mfa=false}}
+  const sites=CL.me.sites,cur=sites.find(s=>s.id===CL.site),isAd=cur&&cur.role==='admin';
+  const siteRow=s=>`<div class="stp" style="align-items:center"><b>${s.id===CL.site?'✔':'·'}</b><div style="flex:1"><b>${esc(s.name)}</b> <span class="chip ${s.online?'ok':'bad'}">${s.online?T('ออนไลน์','online'):T('ออฟไลน์','offline')}</span> <span class="chip">${esc(s.role)}</span></div>${s.id!==CL.site?`<button data-sel="${s.id}">${T('เลือก','Select')}</button>`:''}</div>`;
+  P.innerHTML=head+`<div class="card"><h3 style="margin-top:0">👤 ${esc(CL.me.email||CL.email)}</h3>
+   <div class="vbar">${on?`<span class="chip ok">${T('ตอนนี้ควบคุมผ่านคลาวด์อยู่','Currently controlling through the cloud')}</span>`:''}${cur?`<button class="btn" id="clUse">▶ ${T('ใช้ควบคุมผ่านคลาวด์','Control through the cloud')}</button>`:''}<button class="btn ghost" id="clOut">🚪 ${T('ออกจากระบบ','Sign out')}</button></div></div>
+   <h3>${T('ไซต์ (Bridge ที่บ้าน/สถานที่)','Sites (a Bridge at a place)')}</h3><div class="card">${sites.length?sites.map(siteRow).join(''):`<p>${T('ยังไม่มีไซต์ — สร้างแล้วเอารหัสไปใส่ใน Bridge ที่บ้านด้านล่าง','No site yet — create one, then give its code to the Bridge at home.')}</p>`}
+   <div class="fgrid" style="margin-top:.6rem"><div><label>${T('ชื่อไซต์ใหม่','New site name')}<input id="clNewName" placeholder="${T('เช่น บ้านหลัก','e.g. Main house')}" maxlength="40"></label></div></div><div class="vbar"><button class="btn" id="clNew">➕ ${T('สร้างไซต์','Create site')}</button></div></div>
+   ${CL.newKey?`<div class="card" style="border:2px solid var(--warn,#f6c453)"><h3 style="margin-top:0">🔑 ${T('รหัสเชื่อม Bridge (แสดงครั้งเดียว)','Bridge link code (shown once)')}</h3>
+     <p>${T('1) คัดลอกรหัสนี้  2) บนคอมที่รัน Bridge ดับเบิลคลิก','1) Copy this code  2) On the PC running the Bridge, double-click')} <b>Connect-Cloud.bat</b> ${T('แล้ววางรหัส (หน้าจอจะไม่แสดงตัวอักษร) กด Enter  3) รอ 1 นาที ไซต์จะขึ้นเป็นออนไลน์','and paste it (nothing is echoed), press Enter  3) wait a minute — the site turns online.')}</p>${copyLine(CL.newKey)}
+     <p style="color:var(--mut)">${T('รหัสนี้เหมือนรหัสผ่านของ Bridge — อย่าส่งต่อ ถ้ารั่วให้กด “สร้างรหัสใหม่” ด้านล่าง','This code is like the Bridge’s password — do not share it. If it leaks, press “New link code” below.')}</p><div class="vbar"><button class="btn ghost" id="clKeyDone">${T('คัดลอกแล้ว ซ่อนรหัส','I copied it — hide')}</button></div></div>`:''}
+   ${cur?`<h3>${T('ไซต์ที่เลือก: ','Selected site: ')}${esc(cur.name)}</h3><div class="card">
+     <p id="clSiteStat">${clSiteStat(cur)}</p>
+     ${isAd?`<div class="vbar"><button class="btn ghost" id="clRekey">🔁 ${T('สร้างรหัสเชื่อมใหม่ (กุญแจเก่าใช้ไม่ได้)','New link code (old key stops working)')}</button><button class="btn ghost" id="clDel" style="color:var(--bad,#b3261e)">🗑 ${T('ลบไซต์นี้','Delete this site')}</button></div>
+     <h4>${T('ผู้ใช้ที่เข้าไซต์นี้ได้','People with access')}</h4><div id="clMembers">${T('กำลังโหลด…','Loading…')}</div>
+     <div class="fgrid"><div><label>${T('อีเมลผู้ใช้ (ต้องมีบัญชี AWS Cognito แล้ว — สร้างด้วย add-user.sh)','User e-mail (must already exist — create with add-user.sh)')}<input id="clMemEmail" type="email"></label></div><div><label>${T('สิทธิ์','Role')}<select id="clMemRole"><option value="viewer">${T('ดูอย่างเดียว','Viewer')}</option><option value="operator" selected>${T('ควบคุมไฟ','Operator')}</option><option value="admin">${T('ผู้ดูแล','Admin')}</option></select></label></div></div>
+     <div class="vbar"><button class="btn" id="clMemAdd">➕ ${T('เพิ่ม/เปลี่ยนสิทธิ์','Add / change role')}</button></div>`:`<p style="color:var(--mut)">${T('สิทธิ์ของคุณ: ','Your role: ')}${esc(cur.role)}</p>`}</div>`:''}
+   <h3>🛡 ${T('ความปลอดภัยของบัญชี','Account security')}</h3><div class="card">
+     <p>${T('ยืนยัน 2 ขั้นตอน (แอป Authenticator): ','2-step verification (authenticator app): ')}<span class="chip ${CL.mfa?'ok':'warn'}">${CL.mfa?T('เปิดอยู่','on'):T('ยังไม่เปิด — แนะนำให้เปิด','off — recommended')}</span></p>
+     ${CL.tmp.secret?`<div class="fgrid"><div><div class="qrbox" style="max-width:200px">${qrSvg('otpauth://totp/CoreDash%20Cloud:'+encodeURIComponent(CL.me.email||CL.email)+'?secret='+CL.tmp.secret+'&issuer=CoreDash%20Cloud')}</div><p style="font-size:.85em">${T('สแกนด้วย Google/Microsoft Authenticator หรือใส่คีย์: ','Scan with Google/Microsoft Authenticator or type the key: ')}<code>${esc(CL.tmp.secret)}</code></p></div><div><label>${T('รหัส 6 หลักจากแอป','6-digit code from the app')}<input id="clMfaCode" inputmode="numeric" maxlength="6"></label><div class="vbar"><button class="btn" id="clMfaOn">${T('ยืนยันและเปิดใช้','Verify and enable')}</button></div></div></div>`
+      :`<div class="vbar">${CL.mfa?`<button class="btn ghost" id="clMfaOff">${T('ปิดการยืนยัน 2 ขั้นตอน','Turn off 2-step')}</button>`:`<button class="btn" id="clMfaStart">🔐 ${T('เปิดการยืนยัน 2 ขั้นตอน','Turn on 2-step verification')}</button>`}</div>`}
+     <details style="margin-top:.5rem"><summary style="cursor:pointer;font-weight:700">${T('เปลี่ยนรหัสผ่าน','Change password')}</summary><div class="fgrid" style="margin-top:.4rem"><div><label>${T('รหัสผ่านเดิม','Current password')}<input id="clOldPw" type="password" autocomplete="current-password"></label></div><div><label>${T('รหัสผ่านใหม่ (12 ตัวขึ้นไป)','New password (12+ chars)')}<input id="clNewPw" type="password" autocomplete="new-password"></label></div></div><div class="vbar"><button class="btn ghost" id="clPwGo">${T('เปลี่ยนรหัสผ่าน','Change password')}</button></div></details></div>
+   <p style="color:var(--mut);font-size:.9em"><a href="#" id="clCfgReset">${T('เปลี่ยนรหัสเชื่อมต่อ AWS','Change AWS connection code')}</a></p>`;
+  if(cur&&isAd)clLoadMembers()}
+ clBind()};
+function clSiteStat(cur){return `<span class="chip ${cur.online?'ok':'bad'}">${cur.online?T('Bridge ออนไลน์','Bridge online'):T('Bridge ออฟไลน์','Bridge offline')}</span> ${cur.lastSeen?T('เห็นล่าสุด ','last seen ')+esc(new Date(cur.lastSeen).toLocaleString(lang==='th'?'th-TH':'en-GB')):T('ยังไม่เคยเชื่อมต่อ','never connected')}`}
+setInterval(async()=>{if(tab!=='cloud'||document.hidden||!clSignedIn()||!CL.me||CL.busy)return;try{await clMe();const cur=CL.me.sites.find(s=>s.id===CL.site),e=$('clSiteStat');if(cur&&e)e.innerHTML=clSiteStat(cur)}catch(e){}},4000);
+async function clLoadMembers(){const box=$('clMembers');if(!box)return;try{const ms=await clFetch('GET','/sites/'+CL.site+'/members');CL.members=ms;
+ box.innerHTML=ms.map(m=>`<div class="stp" style="align-items:center"><b>👤</b><div style="flex:1">${esc(m.email)} <span class="chip">${esc(m.role)}</span></div><button data-rm="${esc(m.sub)}">${T('ลบ','Remove')}</button></div>`).join('')||'—'}catch(e){box.textContent=clErr(e)}}
+let clBound=false;
+function clBind(){
+ const P=$('p_cloud');if(clBound)return;clBound=true;
+ P.addEventListener('click',async e=>{
+  const a=e.target.closest('a#clCfgReset');if(a){e.preventDefault();if(confirm(T('ลบการตั้งค่า Cloud และออกจากระบบบนอุปกรณ์นี้?','Remove the cloud settings and sign out on this device?'))){clSignOutLocal();CL.cfg=null;LS.s('cdw.lt.ccfg','null');if(LT.via==='cloud'){cloudUse(false);ltSetMode('demo')}RENDER.cloud()}return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.sel){CL.site=b.dataset.sel;LS.s('cdw.lt.site',CL.site);CL.st=null;CL.revs={};CL.parts={};CL.members=null;RENDER.cloud();return}
+  if(b.dataset.rm){await clBusy(async()=>{if(!confirm(T('ลบผู้ใช้นี้ออกจากไซต์?','Remove this person from the site?')))return;await clFetch('DELETE','/sites/'+CL.site+'/members/'+b.dataset.rm);toast('OK');clLoadMembers()});return}
+  switch(b.id){
+   case'clSaveCfg':try{CL.cfg=clCfgDecode($('clCode').value);LS.s('cdw.lt.ccfg',JSON.stringify(CL.cfg));toast(T('บันทึกแล้ว','Saved'));RENDER.cloud()}catch(er){toast(er.message,true)}break;
+   case'clLogin':await clBusy(async()=>{const em=$('clEmail').value.trim().toLowerCase(),pw=$('clPw').value;if(!em||!pw)return toast(T('ใส่อีเมลและรหัสผ่าน','Enter e-mail and password'),true);CL.rem=$('clRem').checked;const r=await clSignIn(em,pw);$('clPw').value='';if(r==='mfa'){CL.step='mfa';return RENDER.cloud()}CL.step='';CL.me=null;await clMe();if(CL.me.sites.length===1)await cloudEnter();else RENDER.cloud()});break;
+   case'clMfaGo':await clBusy(async()=>{await clMfa($('clOtp').value.trim());CL.step='';CL.me=null;await clMe();if(CL.me.sites.length===1)await cloudEnter();else RENDER.cloud()});break;
+   case'clMfaBack':CL.step='';CL.tmp={};RENDER.cloud();break;
+   case'clOut':await clBusy(async()=>{try{if(CL.acc)await cog('GlobalSignOut',{AccessToken:CL.acc})}catch(er){}clSignOutLocal();if(LT.via==='cloud'){cloudUse(false);ltSetMode('demo');LT.role='admin';await ltLoadAll()}RENDER.cloud()});break;
+   case'clUse':await clBusy(async()=>{await cloudEnter()});break;
+   case'clNew':await clBusy(async()=>{const n=$('clNewName').value.trim()||'My place';const j=await clFetch('POST','/sites',{name:n});CL.newKey=j.code;CL.site=j.id;LS.s('cdw.lt.site',j.id);await clMe();RENDER.cloud()});break;
+   case'clKeyDone':CL.newKey=null;RENDER.cloud();break;
+   case'clRekey':await clBusy(async()=>{if(!confirm(T('สร้างรหัสใหม่? Bridge ที่ใช้รหัสเก่าจะหลุดจนกว่าจะใส่รหัสใหม่','Create a new code? The Bridge using the old one disconnects until you enter the new one.')))return;const j=await clFetch('POST','/sites/'+CL.site+'/key');CL.newKey=j.code;RENDER.cloud()});break;
+   case'clDel':await clBusy(async()=>{const nm=clSiteName();const x=prompt(T('พิมพ์ชื่อไซต์ ','Type the site name ')+'“'+nm+'”'+T(' เพื่อยืนยันการลบถาวร',' to confirm permanent deletion'));if(x!==nm)return;await clFetch('DELETE','/sites/'+CL.site);CL.site='';CL.me=null;if(LT.via==='cloud'){cloudUse(false);ltSetMode('demo');LT.role='admin';await ltLoadAll()}RENDER.cloud()});break;
+   case'clMemAdd':await clBusy(async()=>{const em=$('clMemEmail').value.trim().toLowerCase();if(!em)return;try{await clFetch('PUT','/sites/'+CL.site+'/members',{email:em,role:$('clMemRole').value})}catch(er){if(er.message==='user_not_found')return toast(T('ไม่พบผู้ใช้นี้ ให้สร้างบัญชีด้วย add-user.sh ก่อน','No such user — create the account with add-user.sh first'),true);throw er}$('clMemEmail').value='';toast('OK');clLoadMembers()});break;
+   case'clMfaStart':await clBusy(async()=>{await clTok();const j=await cog('AssociateSoftwareToken',{AccessToken:CL.acc});CL.tmp={secret:j.SecretCode};RENDER.cloud()});break;
+   case'clMfaOn':await clBusy(async()=>{await clTok();await cog('VerifySoftwareToken',{AccessToken:CL.acc,UserCode:$('clMfaCode').value.trim(),FriendlyDeviceName:'CoreDash'});await cog('SetUserMFAPreference',{AccessToken:CL.acc,SoftwareTokenMfaSettings:{Enabled:true,PreferredMfa:true}});CL.tmp={};CL.mfa=true;toast(T('เปิดยืนยัน 2 ขั้นตอนแล้ว','2-step verification is on'));RENDER.cloud()});break;
+   case'clMfaOff':await clBusy(async()=>{if(!confirm(T('ปิดการยืนยัน 2 ขั้นตอน?','Turn off 2-step verification?')))return;await clTok();await cog('SetUserMFAPreference',{AccessToken:CL.acc,SoftwareTokenMfaSettings:{Enabled:false,PreferredMfa:false}});CL.mfa=false;RENDER.cloud()});break;
+   case'clPwGo':await clBusy(async()=>{await clTok();await cog('ChangePassword',{AccessToken:CL.acc,PreviousPassword:$('clOldPw').value,ProposedPassword:$('clNewPw').value});$('clOldPw').value=$('clNewPw').value='';toast(T('เปลี่ยนรหัสผ่านแล้ว','Password changed'))});break}});
+ P.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id;if(id==='clPw'||id==='clEmail')$('clLogin').click();else if(id==='clOtp')$('clMfaGo').click()})}
 </script>
 </body>
 </html>
