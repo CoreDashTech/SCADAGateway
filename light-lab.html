@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreDash Light · ควบคุมหลอดไฟอัจฉริยะ</title>
+<meta name="description" content="CoreDash Light: control Philips WiZ smart bulbs with 3D, schedules, energy, warranty register and a security centre. TH/EN.">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b1730"><meta name="robots" content="noindex,nofollow">
+<style>
+
+:root{--bg:#f8f6f1;--card:#fff;--soft:#f1eee7;--line:#ddd8cc;--ink:#172033;--mut:#46536a;--ac:#946a00;--acs:#f6ecd0;--acd:#6b4c00;--acfg:#fff;
+--ok:#1b7a4b;--warn:#a85f00;--bad:#b3261e;--c-tel:#2f6fe0;--c-rd:#0b8ea6;--c-cm:#d97706;--hd1:#1b2a47;--hd2:#2c4470;--fs:17px}
+*{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;font-size:1rem}
+a{color:var(--acd)}
+button{font:inherit;color:inherit;cursor:pointer}
+header{background:linear-gradient(135deg,var(--hd1),var(--hd2));color:#fff;padding:.9rem 1.2rem 0}
+.top{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.logo{width:2.6rem;height:2.6rem;border-radius:50%;background:#f0c14b;color:#1b2a47;display:grid;place-items:center;font-weight:800;font-size:1.3rem;flex:none}
+h1{margin:0;font-size:1.35rem;line-height:1.25;font-weight:800}
+h1 small{display:block;font-size:.82rem;font-weight:500;opacity:.9}
+.sp{flex:1}
+.tools{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:#ffffff26;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#fff;padding:.25rem .8rem;border-radius:999px;font-weight:700}
+.seg button.on{background:#f0c14b;color:#1b2a47}
+.pill{border:1px solid #ffffff66;background:#ffffff14;color:#fff;border-radius:999px;padding:.28rem .8rem;text-decoration:none;font-size:.88rem;white-space:nowrap}
+.pill:hover{background:#ffffff2e}
+.pal{display:inline-flex;gap:.3rem;align-items:center;background:#ffffff1f;border-radius:999px;padding:.28rem .5rem}
+.pal i{width:1.15rem;height:1.15rem;border-radius:50%;border:2px solid #fff9;cursor:pointer;display:block}
+.pal i.on{border-color:#fff;box-shadow:0 0 0 2px #0006}
+.notice{max-width:1240px;margin:.7rem auto 0;background:#fff4d6;color:#5a3d00;border-radius:12px 12px 0 0;padding:.5rem .9rem;font-size:.9rem}
+[data-theme=dark] .notice{background:#3a3118;color:#f3dfa3}
+.tabs{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.4rem;padding:.7rem 0 .9rem}
+.tabs button{flex:none;border:1px solid #ffffff40;background:#ffffff1c;color:#fff;padding:.45rem .95rem;border-radius:999px;font-weight:700;font-size:.95rem;white-space:nowrap}
+.tabs button:hover{background:#ffffff33}
+.tabs button.on{background:#f0c14b;color:#1b2a47;border-color:#f0c14b}
+main{max-width:1240px;margin:0 auto;padding:1.1rem 1.2rem 3rem}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:1.45rem;margin:.2rem 0 .3rem;line-height:1.3}
+h3{font-size:1.15rem;margin:1.3rem 0 .4rem}
+p{margin:.35rem 0}
+.lead{font-size:1.05rem;color:var(--mut);max-width:62rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin:.8rem 0;box-shadow:0 1px 2px #0001}
+.grid{display:grid;gap:.9rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.road{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+.road button{border:1px solid var(--line);background:var(--card);padding:.35rem .8rem;border-radius:999px;font-weight:600;font-size:.9rem}
+.road button:hover{border-color:var(--ac);background:var(--acs)}
+.btn{border:0;background:var(--ac);color:var(--acfg);padding:.5rem 1rem;border-radius:10px;font-weight:700}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:.25rem .65rem;font-size:.85rem;border-radius:8px}
+.tip,.warnb,.dang{border-radius:12px;padding:.65rem .9rem;margin:.7rem 0;font-size:.97rem}
+.tip{background:#e6f4ec;color:#124d30;border:1px solid #b6dcc4}
+.warnb{background:#fff1d6;color:#5c3a00;border:1px solid #efce8a}
+.dang{background:#fde9e7;color:#6e1510;border:1px solid #f0b4af}
+[data-theme=dark] .tip{background:#12301f;color:#bfeacf;border-color:#235a3a}
+[data-theme=dark] .warnb{background:#3a3118;color:#f3dfa3;border-color:#6b5a1f}
+[data-theme=dark] .dang{background:#3a1c1c;color:#ffd0cb;border-color:#6a2f2f}
+.step{display:flex;gap:.85rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.95rem 1.05rem;margin:.8rem 0}
+.step.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--card))}
+.sn{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ac);color:var(--acfg);display:grid;place-items:center;font-weight:800}
+.sb{flex:1;min-width:0}
+.sb h3{margin:0 0 .25rem}
+.chk{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;color:var(--mut);cursor:pointer;margin-top:.4rem}
+.chk input{width:1.15rem;height:1.15rem;accent-color:var(--ok)}
+.prog{height:.7rem;border-radius:999px;background:var(--soft);overflow:hidden;border:1px solid var(--line);margin:.3rem 0 .6rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#6fcf97);transition:.3s}
+.code{margin:.6rem 0;border-radius:12px;overflow:hidden;background:#0e1a2e;border:1px solid #1d2f4d}
+.ch{display:flex;align-items:center;gap:.5rem;padding:.35rem .7rem;background:#16263f;color:#b9c8e6;font-size:.82rem;font-family:"JetBrains Mono",ui-monospace,monospace}
+.ch b{flex:1;font-weight:600}
+.ch button{border:1px solid #3a4f78;background:#223559;color:#e8f0ff;border-radius:7px;padding:.15rem .6rem;font-size:.8rem}
+.ch button.ok{background:#1f6e46;border-color:#2f9a64}
+pre{margin:0;padding:.8rem .95rem;overflow:auto;color:#e8f0ff;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.55;max-height:30rem;tab-size:2}
+pre .cm{color:#8fb0e6}
+code.i{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.05rem .35rem;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85em}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+.badge{display:inline-block;padding:.1rem .55rem;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--acs);color:var(--acd)}
+/* simulator */
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center;padding:.7rem .9rem}
+.ctl label{display:inline-flex;align-items:center;gap:.4rem;font-size:.92rem;font-weight:600}
+.ctl input[type=range]{width:8rem;accent-color:var(--ac)}
+.sw{position:relative;display:inline-block;width:2.6rem;height:1.45rem;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#98a2b3;border-radius:999px;transition:.2s;cursor:pointer}
+.sw span:before{content:"";position:absolute;width:1.1rem;height:1.1rem;left:.18rem;top:.18rem;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span:before{transform:translateX(1.15rem)}
+.lab{display:grid;grid-template-columns:minmax(250px,300px) 1fr;gap:.9rem;align-items:start}
+@media(max-width:980px){.lab{grid-template-columns:1fr}}
+.dev h3{margin:.1rem 0 .5rem}
+.sl{display:grid;grid-template-columns:1fr auto;gap:.1rem .6rem;margin:.45rem 0;font-size:.93rem}
+.sl b{font-weight:700}.sl span{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acd)}
+.sl input{grid-column:1/3;width:100%;accent-color:var(--ac)}
+.rl{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.5rem}
+.rb{display:flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:.45rem .55rem;text-align:left;font-size:.88rem;font-weight:600}
+.rb .led{width:.8rem;height:.8rem;border-radius:50%;background:#7b8394;flex:none;box-shadow:inset 0 0 0 2px #0002}
+.rb.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.rb.on .led{background:#2ad16f;box-shadow:0 0 8px #2ad16f}
+.stagebox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.5rem}
+#flow{width:100%;min-width:720px;height:auto;display:block}.fw{overflow-x:auto}
+#flow text{font-family:"Sarabun",system-ui,sans-serif}
+.nd rect{fill:var(--card);stroke:var(--line);stroke-width:2;transition:stroke .2s}
+.nd{cursor:pointer}.nd:hover rect{stroke:var(--ac)}
+.nd .nl{font-size:13px;font-weight:700;fill:var(--ink)}
+.nd .ns{font-size:10.5px;fill:var(--mut)}
+.zone{fill:none;stroke-width:1.5;stroke-dasharray:3 6;opacity:.7}
+.zt{font-size:12px;font-weight:700;opacity:.9}
+.tel{fill:none;stroke:var(--c-tel);stroke-width:2.4;stroke-dasharray:7 7;animation:dash 1s linear infinite;opacity:.85}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.rd{fill:none;stroke:var(--c-rd);stroke-width:3;stroke-linecap:round}
+.cm{fill:none;stroke:var(--c-cm);stroke-width:3;stroke-linecap:round}
+.lanebg{fill:none;stroke-width:9;opacity:.14;stroke-linecap:round}
+.lg{display:flex;gap:1rem;flex-wrap:wrap;padding:.4rem .7rem;font-size:.88rem;font-weight:600}
+.lg i{display:inline-block;width:1.7rem;height:0;border-top:3px solid;vertical-align:middle;margin-right:.35rem}
+.lg i.d{border-top-style:dashed}
+.info{padding:.6rem .85rem;border-top:1px dashed var(--line);font-size:.95rem;min-height:3.3rem}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:.9rem;margin-top:.9rem}
+.json{font-size:.78rem;max-height:11rem}
+.logb{height:9.5rem;overflow:auto;font-size:.84rem;font-family:"JetBrains Mono",ui-monospace,monospace;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem}
+.logb div{padding:.08rem 0}
+.l-r{color:var(--bad)}.l-g{color:var(--ok)}.l-c{color:var(--c-rd)}.l-o{color:var(--c-cm)}
+.views{align-items:start;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.9rem;margin-top:.9rem}
+@media(max-width:860px){.views{grid-template-columns:1fr}}
+.dash{background:#0f1b30;color:#eaf1ff;border-radius:16px;padding:.8rem;border:1px solid #223a63}
+.dash .bar{display:flex;align-items:center;gap:.5rem;font-weight:700;margin-bottom:.5rem}
+.dash .bar .dot{width:.7rem;height:.7rem;border-radius:50%;background:#2ad16f}
+.dash .bar.off .dot{background:#ff5d5d}
+.dash .bar em{font-style:normal;font-weight:500;font-size:.8rem;opacity:.75;margin-left:auto}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+@media(max-width:560px){.kp{grid-template-columns:repeat(2,1fr)}}
+.kp div{background:#182a47;border-radius:12px;padding:.45rem .6rem}
+.kp small{display:block;font-size:.74rem;opacity:.8}.kp b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.dash canvas{width:100%;height:auto;display:block;margin:.5rem 0}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+@media(max-width:560px){.tg{grid-template-columns:repeat(2,1fr)}}
+.tg button{position:relative;border:1px solid #2b4673;background:#182a47;color:#eaf1ff;border-radius:12px;padding:.5rem .4rem;font-weight:600;font-size:.88rem}
+.tg button.on{background:#17543a;border-color:#2ad16f}
+.tg button.pend:after{content:"…";position:absolute;right:.5rem;top:.25rem;color:#f0c14b;font-weight:800}
+.phone{width:min(100%,290px);margin:0 auto;background:#0b1220;border-radius:34px;padding:12px;border:3px solid #2a3550;box-shadow:0 6px 20px #0004}
+.phone .scr{background:#101c33;color:#eaf1ff;border-radius:24px;padding:.7rem .65rem 1rem;min-height:26rem}
+.phone .nt{width:36%;height:.8rem;background:#0b1220;border-radius:0 0 12px 12px;margin:-.7rem auto .5rem}
+.phone .big{font-size:2.1rem;font-weight:800;line-height:1.1}
+.phone .tg{grid-template-columns:repeat(2,1fr);margin-top:.5rem}
+.phone .mini{display:flex;gap:.5rem;font-size:.82rem;opacity:.9;margin:.3rem 0}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);padding:.55rem .8rem;border-radius:10px;margin:.35rem 0;font-size:.98rem}
+.opt:hover{border-color:var(--ac)}.opt.ok{background:#e0f3e8;border-color:var(--ok);color:#0e4a2c}.opt.no{background:#fde7e5;border-color:var(--bad);color:#6e1510}
+[data-theme=dark] .opt.ok{background:#12301f;color:#bfeacf}[data-theme=dark] .opt.no{background:#3a1c1c;color:#ffd0cb}
+input.num{width:6.5rem;padding:.3rem .5rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+footer{max-width:1240px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--mut);font-size:.88rem}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+/* HV Lab additions */
+.tabs{overflow-x:auto;flex-wrap:nowrap}
+.tabs button{flex:none}
+.cv3{width:100%;height:520px;border-radius:16px;background:#0c1830;display:block;border:1px solid var(--line);touch-action:none;cursor:grab}
+@media(max-width:720px){.cv3{height:400px}}
+.studio{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:.9rem;align-items:start}
+@media(max-width:980px){.studio{grid-template-columns:1fr}}
+.scn{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .8rem}
+.scn button{border:1px solid var(--line);background:var(--card);padding:.4rem .8rem;border-radius:999px;font-weight:700;font-size:.9rem}
+.scn button.on{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+.rdo{display:grid;gap:.35rem;margin-top:.5rem}
+.rdo div{display:flex;justify-content:space-between;gap:.6rem;border-bottom:1px dashed var(--line);padding:.2rem 0;font-size:.92rem}
+.rdo b{font-variant-numeric:tabular-nums;text-align:right}
+.vbar{display:flex;gap:.35rem;flex-wrap:wrap;margin:.4rem 0}
+.vbar button{border:1px solid var(--line);background:var(--soft);padding:.25rem .7rem;border-radius:8px;font-size:.85rem;font-weight:600}
+.fm{font-family:"JetBrains Mono",ui-monospace,monospace;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;margin:.5rem 0;overflow-x:auto;font-size:.92rem;line-height:1.9}
+.fm b{color:var(--acd)}
+.chap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.8rem}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.9rem 1rem;cursor:pointer;text-align:left;display:block;width:100%}
+.cc:hover{border-color:var(--ac);background:var(--acs)}
+.cc h3{margin:.1rem 0 .2rem;font-size:1.05rem}
+.cc .no{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--ac);color:var(--acfg);font-weight:800;margin-right:.5rem}
+.plot{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.calc{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:.9rem 1rem;margin:.8rem 0}
+.calc h3{margin:.1rem 0 .3rem}
+.calc .row{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:end}
+.calc .row label{display:flex;flex-direction:column;font-size:.85rem;font-weight:600;gap:.15rem;color:var(--mut)}
+.calc input,.calc select{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:.3rem .5rem;font:inherit;width:7.5rem}
+.calc .res{margin-top:.6rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.45rem}
+.calc .res div{background:var(--soft);border-radius:10px;padding:.4rem .6rem;font-size:.9rem}
+.calc .res b{display:block;font-size:1.1rem;font-variant-numeric:tabular-nums;color:var(--acd)}
+.sol{background:var(--soft);border-left:4px solid var(--ac);border-radius:0 10px 10px 0;padding:.5rem .9rem;margin:.5rem 0}
+.sol ol{margin:.2rem 0 .2rem 1.2rem;padding:0}
+.q{border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.7rem 0;background:var(--card)}
+.q .hd{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.3rem}
+.ans{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.5rem 0}
+.ans input{width:10rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:.35rem .55rem;font:inherit}
+.res-ok{color:var(--ok);font-weight:700}.res-no{color:var(--bad);font-weight:700}
+.lvl{display:inline-block;padding:.05rem .5rem;border-radius:999px;font-size:.75rem;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.sfty{background:#fde9e7;border:2px solid #d9534f;border-radius:14px;padding:.7rem 1rem;color:#6e1510;margin:.8rem 0}
+[data-theme=dark] .sfty{background:#3a1c1c;color:#ffd0cb}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.5rem;margin:.5rem 0}
+.kpi div{background:var(--soft);border-radius:12px;padding:.5rem .7rem;text-align:center}
+.kpi b{display:block;font-size:1.3rem;color:var(--acd)}
+.ex{display:inline-block;margin:.15rem;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.2rem .7rem;font-size:.85rem}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+canvas.cv2{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;display:block}
+.fld{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:.9rem;align-items:start}
+@media(max-width:900px){.fld{grid-template-columns:1fr}}
+.dash2{background:#0f1b30;color:#eaf1ff;border-radius:16px;padding:.8rem;border:1px solid #223a63}
+#printPaper{display:none}
+@media print{body.printing>*:not(#printPaper){display:none!important}body.printing #printPaper{display:block!important;color:#000;background:#fff;padding:1cm;font-size:12pt}#printPaper .sol{border-left:3px solid #666;background:none}}
+.vbar button.btn{background:var(--ac);color:var(--acfg);border:0;padding:.5rem 1rem;border-radius:10px;font-size:.95rem;font-weight:700}
+.vbar button.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.q .ans button.btn{padding:.4rem .9rem}
+
+/* CoreDash Light additions */
+.ltgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media(max-width:900px){.ltgrid{grid-template-columns:1fr}}
+.cv3{width:100%;height:min(62vh,520px);min-height:300px;border-radius:16px;border:1px solid var(--line);background:#0b1730;display:block}
+.kp3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin:.6rem 0}
+.kp3>div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:.55rem .7rem}
+.kp3 small{display:block;color:var(--mut);font-size:.78rem}.kp3 b{font-size:1.25rem}
+.bulbs{display:flex;gap:.45rem;flex-wrap:wrap;margin:.5rem 0}
+.bulbs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.3rem .8rem;font-weight:700;display:inline-flex;gap:.4rem;align-items:center}
+.bulbs button.on{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+.dot{width:.7rem;height:.7rem;border-radius:50%;display:inline-block;background:#98a2b3}.dot.on{background:#f6c453;box-shadow:0 0 8px #f6c453}.dot.off{background:#c8ced9}.dot.bad{background:var(--bad)}
+.pw{width:100%;padding:.9rem;font-size:1.3rem;font-weight:800;border-radius:16px;border:2px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.pw.on{background:linear-gradient(135deg,#f6c453,#ff9f43);color:#3a2600;border-color:#f6c453;box-shadow:0 6px 22px #f6c45355}
+.rng{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;align-items:center;margin:.55rem 0}
+.rng input{width:100%;accent-color:var(--ac)}.rng b{min-width:3.6rem;text-align:right;font-variant-numeric:tabular-nums}
+.tempbar{height:.7rem;border-radius:99px;background:linear-gradient(90deg,#ffb45c,#fff1d6 45%,#dbe8ff 70%,#a9c8ff);margin:-.2rem 0 .3rem}
+.swt{display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0}
+.swt button{width:2.3rem;height:2.3rem;border-radius:50%;border:2px solid var(--line);cursor:pointer}
+.swt input[type=color]{width:2.6rem;height:2.3rem;border:0;background:none;padding:0}
+.scg{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:.4rem}
+.scg button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:.4rem .5rem;text-align:left;font-weight:600;font-size:.88rem;display:flex;gap:.4rem;align-items:center}
+.scg button.on{outline:2px solid var(--ac);background:var(--acs)}
+.scg i{width:.9rem;height:.9rem;border-radius:50%;flex:none;display:inline-block}
+.chip{display:inline-block;border-radius:999px;padding:.12rem .65rem;font-size:.82rem;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.chip.ok{background:#dff5e8;color:#145a37;border-color:#a8dcbf}.chip.warn{background:#fff0cf;color:#7a4a00;border-color:#f0cf86}.chip.bad{background:#fde1de;color:#7a1810;border-color:#efaaa4}
+[data-theme=dark] .chip.ok{background:#14382a;color:#7be6ae;border-color:#25624a}[data-theme=dark] .chip.warn{background:#3d2f10;color:#f6cf7a;border-color:#6c5420}[data-theme=dark] .chip.bad{background:#40181a;color:#ffb0aa;border-color:#7a2c30}
+.alr{border-left:5px solid var(--warn);background:var(--soft);border-radius:10px;padding:.55rem .8rem;margin:.4rem 0}.alr.bad{border-color:var(--bad)}.alr.ok{border-color:var(--ok)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.55rem}
+.fgrid label{display:block;font-size:.85rem;font-weight:700;color:var(--mut)}
+.fgrid input,.fgrid select,.fgrid textarea{width:100%;font:inherit;padding:.45rem .6rem;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);margin-top:.15rem}
+.asset{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:.9rem 1rem;margin:.7rem 0}
+.asset.old{opacity:.78;background:var(--soft)}
+.asset h3{margin:.1rem 0 .3rem}
+.meter{height:.8rem;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#4fd68f,#f0b24a 70%,#ff8077)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;font-size:.92rem}.kv b{color:var(--mut);font-weight:600}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:50;padding:1rem}
+.modal>div{background:var(--card);color:var(--ink);border-radius:18px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:1.2rem 1.3rem;border:1px solid var(--line)}
+.cmd{font-family:"JetBrains Mono",ui-monospace,monospace;background:#0b1220;color:#d9e6ff;border-radius:10px;padding:.6rem .8rem;overflow:auto;font-size:.85rem;white-space:pre;position:relative}
+.cmd button{position:absolute;right:.4rem;top:.4rem;font-size:.75rem;padding:.1rem .5rem;border-radius:6px;border:1px solid #3a4f78;background:#223559;color:#e8f0ff}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:.35rem .5rem;text-align:left}
+.chkl label{display:flex;gap:.55rem;align-items:flex-start;margin:.35rem 0;cursor:pointer}.chkl input{margin-top:.3rem;width:1.1rem;height:1.1rem}
+.demo{background:#fff3cd;color:#664d03;border-radius:10px;padding:.45rem .8rem;font-weight:700;margin:.4rem 0}
+[data-theme=dark] .demo{background:#3b3010;color:#f6d87a}
+@media print{.asset{break-inside:avoid}}
+.stp{display:flex;gap:.8rem;margin:.6rem 0;align-items:flex-start}.stp>b{flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--ac);color:var(--acfg);display:grid;place-items:center}
+.stp>div{flex:1;min-width:0}
+#printPaper{display:none}
+@media print{body.printing>*:not(#printPaper){display:none!important}body.printing #printPaper{display:block!important;color:#000;background:#fff;padding:1.2cm;font-size:12pt}#printPaper table{width:100%;border-collapse:collapse}#printPaper td,#printPaper th{border:1px solid #000;padding:.3rem .5rem;text-align:left}}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem}.fgrid label{display:flex;flex-direction:column;gap:.15rem;font-weight:700;font-size:.88rem}.fgrid input,.fgrid select,.fgrid textarea{font:inherit;padding:.45rem;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">💡</div>
+  <h1 id="ttl">CoreDash Light<small id="sub"></small></h1>
+  <span class="sp"></span>
+  <div class="tools">
+   <div class="seg" id="langSeg"><button data-l="th">TH</button><button data-l="en">EN</button></div>
+   <button class="pill" id="themeBtn"></button>
+   <span class="pal" id="pal" title="Color"></span>
+   <span class="seg" id="fsSeg"><button data-f="-1" aria-label="smaller">A−</button><button data-f="1" aria-label="larger">A+</button></span>
+   <a class="pill" href="./" id="lkHome"></a>
+  </div>
+ </div>
+ <div class="notice" id="notice"></div>
+ <div class="tabs" id="tabs" role="tablist"></div>
+</header>
+<main id="main"></main>
+<footer id="foot"></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=(new URLSearchParams(location.search).get('lang')||LS.g('cdw.lang','th'));if(lang!=='en')lang='th';
+let theme=LS.g('cdw.labtheme','soft')==='dark'?'dark':'soft';
+let palK=LS.g('cdw.hv.pal','ocean');let fsz=+LS.g('cdw.hv.fs','17');
+const T=(th,en)=>lang==='th'?th:en;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const nf=(x,d=2)=>{if(!isFinite(x))return '∞';const a=Math.abs(x);if(a!==0&&(a>=1e7||a<1e-3))return x.toExponential(2);return Number(x.toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d})};
+const rint=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const RENDER={};
+
+const PAL={
+pearl:{n:['ไขมุก','Pearl'],l:{bg:'#f8f6f1',card:'#ffffff',soft:'#f1eee7',line:'#ddd8cc',ac:'#946a00',acs:'#f6ecd0',acd:'#6b4c00'},d:{bg:'#14171f',card:'#1c212c',soft:'#232a37',line:'#303949',ac:'#f0c14b',acs:'#3a3118',acd:'#f0c14b'}},
+ocean:{n:['ทะเล','Ocean'],l:{bg:'#eef4fa',card:'#ffffff',soft:'#e4edf7',line:'#cbd9ea',ac:'#1d6fd6',acs:'#dbe9fb',acd:'#0f4fa0'},d:{bg:'#0e1726',card:'#162235',soft:'#1c2b43',line:'#2a3c58',ac:'#5aa2ff',acs:'#1b3354',acd:'#7db6ff'}},
+mint:{n:['มินต์','Mint'],l:{bg:'#eef7f2',card:'#ffffff',soft:'#e2f1e9',line:'#c7e0d2',ac:'#167a53',acs:'#d6efe3',acd:'#0b6a46'},d:{bg:'#0f1a17',card:'#16241f',soft:'#1c2f28',line:'#2a4439',ac:'#4fd6a0',acs:'#1b3a2e',acd:'#6ee3b3'}},
+violet:{n:['ม่วง','Violet'],l:{bg:'#f4f1fa',card:'#ffffff',soft:'#ebe6f6',line:'#d8d0ec',ac:'#6a4bd0',acs:'#e4dcf8',acd:'#4a2fa8'},d:{bg:'#15121f',card:'#1e1a2d',soft:'#262138',line:'#38314f',ac:'#a58bff',acs:'#322a55',acd:'#bda9ff'}},
+rose:{n:['กุหลาบ','Rose'],l:{bg:'#fbf1f2',card:'#ffffff',soft:'#f6e4e6',line:'#ebcdd1',ac:'#cc3d63',acs:'#f9dbe2',acd:'#a02448'},d:{bg:'#1d1216',card:'#2a1a20',soft:'#33212a',line:'#4a2f3a',ac:'#ff7a9c',acs:'#4a2230',acd:'#ff9db6'}},
+slate:{n:['เทาน้ำเงิน','Slate'],l:{bg:'#f0f2f5',card:'#ffffff',soft:'#e6e9ee',line:'#cfd5de',ac:'#3a4f75',acs:'#dde4f1',acd:'#2a3b5e'},d:{bg:'#0f1218',card:'#171b24',soft:'#1e2430',line:'#2c3445',ac:'#8fb0ee',acs:'#25324d',acd:'#a9c3f5'}}
+};
+function applyTheme(){
+ const dk=theme==='dark',p=(PAL[palK]||PAL.pearl)[dk?'d':'l'],r=document.documentElement;
+ r.dataset.theme=dk?'dark':'soft';
+ const v={'--bg':p.bg,'--card':p.card,'--soft':p.soft,'--line':p.line,'--ac':p.ac,'--acs':p.acs,'--acd':p.acd,'--acfg':dk?'#0b1220':'#ffffff','--ink':dk?'#eef3fc':'#172033','--mut':dk?'#b3c0d8':'#46536a','--ok':dk?'#4fd68f':'#1b7a4b','--warn':dk?'#f0b24a':'#a85f00','--bad':dk?'#ff8077':'#b3261e','--c-tel':dk?'#6aa2ff':'#2f6fe0','--c-rd':dk?'#4fd8ee':'#0b8ea6','--c-cm':dk?'#ffb34d':'#d97706','--fs':fsz+'px'};
+ for(const k in v)r.style.setProperty(k,v[k]);
+ $('themeBtn').textContent=dk?'🌙 '+T('มืด','Dark'):'🌤 '+T('นุ่มตา','Soft');
+ $('pal').innerHTML=Object.keys(PAL).map(k=>`<i data-p="${k}" class="${k===palK?'on':''}" style="background:${PAL[k].l.ac}" title="${PAL[k].n[lang==='th'?0:1]}"></i>`).join('');
+}
+function applyTheme(){
+ const dk=theme==='dark',p=(PAL[palK]||PAL.pearl)[dk?'d':'l'],r=document.documentElement;
+ r.dataset.theme=dk?'dark':'soft';
+ const v={'--bg':p.bg,'--card':p.card,'--soft':p.soft,'--line':p.line,'--ac':p.ac,'--acs':p.acs,'--acd':p.acd,'--acfg':dk?'#0b1220':'#ffffff','--ink':dk?'#eef3fc':'#172033','--mut':dk?'#b3c0d8':'#46536a','--ok':dk?'#4fd68f':'#1b7a4b','--warn':dk?'#f0b24a':'#a85f00','--bad':dk?'#ff8077':'#b3261e','--c-tel':dk?'#6aa2ff':'#2f6fe0','--c-rd':dk?'#4fd8ee':'#0b8ea6','--c-cm':dk?'#ffb34d':'#d97706','--fs':fsz+'px'};
+ for(const k in v)r.style.setProperty(k,v[k]);
+ $('themeBtn').textContent=dk?'🌙 '+T('มืด','Dark'):'🌤 '+T('นุ่มตา','Soft');
+ $('pal').innerHTML=Object.keys(PAL).map(k=>`<i data-p="${k}" class="${k===palK?'on':''}" style="background:${PAL[k].l.ac}" title="${PAL[k].n[lang==='th'?0:1]}"></i>`).join('');
+}
+
+/* Mini 3D engine (canvas 2D, painter's algorithm) — no dependencies */
+'use strict';
+const E3=(()=>{
+const hex=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]};
+const CC={};const col=c=>typeof c==='string'?(CC[c]||(CC[c]=hex(c))):c;
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+
+/* ---------- mesh builder (list of items) ---------- */
+class Mesh{
+  constructor(){this.items=[]}
+  face(pts,c,o={}){const n=o.n||norm(cross(sub(pts[1],pts[0]),sub(pts[2],pts[0])));this.items.push({k:'f',pts,n,c:col(c),e:o.e||0,a:o.a==null?1:o.a,ds:!!o.ds,layer:o.layer||0,st:o.st});return this}
+  box(cx,cy,cz,sx,sy,sz,c,o={}){const x=sx/2,y=sy/2,z=sz/2;const P=(a,b,d)=>[cx+a*x,cy+b*y,cz+d*z];
+    const F=[[[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1],[0,0,1]],[[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,1,-1],[0,0,-1]],[[1,-1,1],[1,-1,-1],[1,1,-1],[1,1,1],[1,0,0]],[[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1],[-1,0,0]],[[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1],[0,1,0]],[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1],[0,-1,0]]];
+    for(const f of F)this.face([P(...f[0]),P(...f[1]),P(...f[2]),P(...f[3])],c,Object.assign({},o,{n:f[4]}));return this}
+  cyl(cx,cy,cz,r,h,c,o={}){const seg=o.seg||14,r2=o.r2==null?r:o.r2;const y0=cy-h/2,y1=cy+h/2;
+    for(let i=0;i<seg;i++){const a0=i/seg*Math.PI*2,a1=(i+1)/seg*Math.PI*2,am=(a0+a1)/2;
+      const p=[[cx+r*Math.cos(a0),y0,cz+r*Math.sin(a0)],[cx+r*Math.cos(a1),y0,cz+r*Math.sin(a1)],[cx+r2*Math.cos(a1),y1,cz+r2*Math.sin(a1)],[cx+r2*Math.cos(a0),y1,cz+r2*Math.sin(a0)]];
+      this.face(p,c,Object.assign({},o,{n:[Math.cos(am),(r-r2)/Math.max(h,1e-6)*0.5,Math.sin(am)]}))}
+    if(!o.open){const top=[],bot=[];for(let i=0;i<seg;i++){const a=i/seg*Math.PI*2;top.push([cx+r2*Math.cos(a),y1,cz+r2*Math.sin(a)]);bot.push([cx+r*Math.cos(-a),y0,cz+r*Math.sin(-a)])}
+      this.face(top.reverse(),c,Object.assign({},o,{n:[0,1,0]}));this.face(bot.reverse(),c,Object.assign({},o,{n:[0,-1,0]}))}
+    return this}
+  sphere(cx,cy,cz,r,c,o={}){const nl=o.nl||7,nm=o.nm||12;
+    for(let i=0;i<nl;i++){const t0=i/nl*Math.PI,t1=(i+1)/nl*Math.PI;
+      for(let j=0;j<nm;j++){const p0=j/nm*Math.PI*2,p1=(j+1)/nm*Math.PI*2;
+        const P=(t,p)=>[cx+r*Math.sin(t)*Math.cos(p),cy+r*Math.cos(t),cz+r*Math.sin(t)*Math.sin(p)];
+        const pts=[P(t0,p0),P(t0,p1),P(t1,p1),P(t1,p0)];const tm=(t0+t1)/2,pm=(p0+p1)/2;
+        this.face(pts,c,Object.assign({},o,{n:[Math.sin(tm)*Math.cos(pm),Math.cos(tm),Math.sin(tm)*Math.sin(pm)]}))}}
+    return this}
+  /* flat torus-like electrode ring (toroid) approximated by sphere ring */
+  ring(cx,cy,cz,R,r,c,o={}){const n=o.n||16;for(let i=0;i<n;i++){const a=i/n*Math.PI*2;this.sphere(cx+R*Math.cos(a),cy,cz+R*Math.sin(a),r,c,Object.assign({nl:4,nm:6},o))}return this}
+  line(pts,c,w=0.05,o={}){this.items.push({k:'l',pts,c:col(c),w,a:o.a==null?1:o.a,g:o.g||0,layer:o.layer||0,dash:o.dash});return this}
+  label(p,text,o={}){this.items.push({k:'t',p,text,s:o.s||12,c:o.c||'#fff',bg:o.bg===undefined?'rgba(10,20,40,.6)':o.bg});return this}
+  glow(p,r,c,a=1){this.items.push({k:'g',p,r,c:col(c),a});return this}
+  plane(y,x0,x1,z0,z1,c,o={}){return this.face([[x0,y,z0],[x0,y,z1],[x1,y,z1],[x1,y,z0]],c,Object.assign({n:[0,1,0],ds:true,layer:-1},o))}
+  grid(y,x0,x1,z0,z1,step,c,a=0.25){for(let x=x0;x<=x1+1e-6;x+=step)this.line([[x,y,z0],[x,y,z1]],c,0.01,{a,layer:-1});for(let z=z0;z<=z1+1e-6;z+=step)this.line([[x0,y,z],[x1,y,z]],c,0.01,{a,layer:-1});return this}
+  concat(m){for(const it of m.items)this.items.push(it);return this}
+}
+/* ---------- effects helpers ---------- */
+const rnd=(()=>{let s=1234567;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}})();
+function arc(a,b,jit=0.15,seg=10,seed){const pts=[a];const d=sub(b,a);
+  for(let i=1;i<seg;i++){const t=i/seg;const j=jit*(1-Math.abs(t-0.5)*0.6);pts.push([a[0]+d[0]*t+(rnd()-.5)*j*2,a[1]+d[1]*t+(rnd()-.5)*j*2,a[2]+d[2]*t+(rnd()-.5)*j*2])}
+  pts.push(b);return pts}
+function bolt(a,b,seg=14,jit=0.6){return arc(a,b,jit,seg)}
+function along(pts,t){ // point at fraction t of polyline length
+  let L=0;const ls=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1],pts[i][2]-pts[i-1][2]);ls.push(l);L+=l}
+  let d=((t%1)+1)%1*L;for(let i=0;i<ls.length;i++){if(d<=ls[i]){const u=ls[i]?d/ls[i]:0;const a=pts[i],b=pts[i+1];return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]}d-=ls[i]}
+  return pts[pts.length-1]}
+
+/* ---------- Scene (renderer + interaction) ---------- */
+class Scene{
+  constructor(canvas,opt={}){
+    this.cv=canvas;this.ctx=canvas.getContext('2d');
+    this.az=opt.az!=null?opt.az:0.7;this.el=opt.el!=null?opt.el:0.35;this.dist=opt.dist||14;this.target=opt.target||[0,2,0];
+    this.bg=opt.bg||['#0c1830','#1d3358'];this.fog=opt.fog||[10,22,44];this.auto=opt.auto!==false;this.light=norm([-0.4,0.9,0.5]);
+    this.stat=new Mesh();this.dyn=null;this.t=0;this.running=false;this.paused=false;this.speed=1;this.onframe=null;
+    this._bind();
+  }
+  _bind(){
+    const cv=this.cv;let pts={};let last=null;
+    const down=e=>{cv.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.clientX,e.clientY];this.auto=false;this.userMoved=true};
+    const move=e=>{if(!pts[e.pointerId])return;const ids=Object.keys(pts);
+      if(ids.length===1){const p=pts[e.pointerId];const dx=e.clientX-p[0],dy=e.clientY-p[1];this.az-=dx*0.008;this.el=Math.max(-0.1,Math.min(1.45,this.el+dy*0.006))}
+      else if(ids.length===2){const o=ids.find(i=>i!=e.pointerId);const a=pts[e.pointerId],b=pts[o];const d0=Math.hypot(a[0]-b[0],a[1]-b[1]);const d1=Math.hypot(e.clientX-b[0],e.clientY-b[1]);this.dist=Math.max(3,Math.min(80,this.dist*d0/Math.max(d1,1)))}
+      pts[e.pointerId]=[e.clientX,e.clientY]};
+    const up=e=>{delete pts[e.pointerId]};
+    cv.addEventListener('pointerdown',down);cv.addEventListener('pointermove',move);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    cv.addEventListener('wheel',e=>{e.preventDefault();this.dist=Math.max(3,Math.min(80,this.dist*(1+e.deltaY*0.001)))},{passive:false});
+    cv.style.touchAction='none';
+  }
+  setStatic(mesh){this.stat=mesh}
+  view(name){const v={front:[0,0.15,null],iso:[0.7,0.38,null],top:[0.0,1.4,null],side:[1.5708,0.15,null],back:[3.14,0.2,null]}[name];if(v){this.az=v[0];this.el=v[1]}this.auto=false}
+  start(){if(this.running)return;this.running=true;let last=performance.now();const loop=now=>{if(!this.running)return;const dt=Math.min(0.05,(now-last)/1000);last=now;
+      if(!this.paused){this.t+=dt*this.speed}if(this.auto)this.az+=dt*0.15;this.render(dt);this._raf=requestAnimationFrame(loop)};this._raf=requestAnimationFrame(loop)}
+  stop(){this.running=false;cancelAnimationFrame(this._raf)}
+  resize(){const cv=this.cv,r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);const w=Math.max(50,Math.round(r.width*d)),h=Math.max(50,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}this.d=d}
+  render(dt){
+    this.resize();const ctx=this.ctx,W=this.cv.width,H=this.cv.height,d=this.d||1;
+    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,this.bg[0]);g.addColorStop(1,this.bg[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const items=this.stat.items.slice();
+    if(this.dyn){const m=this.dyn(this.t,dt||0.016);if(m)for(const it of m.items)items.push(it)}
+    // camera
+    const ce=Math.cos(this.el),se=Math.sin(this.el),ca=Math.cos(this.az),sa=Math.sin(this.az);
+    const tg=this.target;const cam=[tg[0]+this.dist*ce*sa,tg[1]+this.dist*se,tg[2]+this.dist*ce*ca];
+    const fwd=norm([tg[0]-cam[0],tg[1]-cam[1],tg[2]-cam[2]]);const rt=norm(cross(fwd,[0,1,0]));const up=cross(rt,fwd);
+    const f=Math.min(W,H)*0.95*(opt3dFocal(this));const cx=W/2,cy=H/2;
+    const proj=p=>{const v=[p[0]-cam[0],p[1]-cam[1],p[2]-cam[2]];const z=dot(v,fwd);if(z<0.2)return null;const x=dot(v,rt),y=dot(v,up);return[cx+f*x/z,cy-f*y/z,z]};
+    const out=[];
+    for(const it of items){
+      if(it.k==='f'){
+        if(!it.ds){const c0=it.pts[0];const v=[c0[0]-cam[0],c0[1]-cam[1],c0[2]-cam[2]];if(dot(it.n,v)>0)continue}
+        let sx=0,sy=0,sz=0,ok=true;const pp=[];for(const p of it.pts){const q=proj(p);if(!q){ok=false;break}pp.push(q);sz+=q[2]}
+        if(!ok)continue;out.push({it,pp,z:sz/pp.length+(it.layer<0?-1e3*it.layer:0)})}
+      else if(it.k==='l'){const pp=[];let z=0;for(const p of it.pts){const q=proj(p);if(q){pp.push(q);z+=q[2]}}if(pp.length<2)continue;out.push({it,pp,z:z/pp.length-0.05+(it.layer<0?-1e3*it.layer:0)})}
+      else if(it.k==='g'||it.k==='t'){const q=proj(it.p);if(!q)continue;out.push({it,pp:[q],z:it.k==='t'?-1:q[2]-0.02})}
+    }
+    out.sort((a,b)=>b.z-a.z);
+    const Ls=this.light;const fg=this.fog;
+    const labels=[];
+    for(const o of out){const it=o.it;
+      if(it.k==='f'){let sh=0.38+0.62*Math.max(0,Math.abs(it.ds?dot(it.n,Ls):dot(it.n,Ls)));const c=it.c;
+        let r=c[0]*sh,gg=c[1]*sh,b=c[2]*sh;if(it.e){r+=(255-r)*it.e;gg+=(255-gg)*it.e;b+=(255-b)*it.e}
+        const fogk=Math.min(0.55,Math.max(0,(o.z-this.dist*0.9)/(this.dist*3.2)));r+=(fg[0]-r)*fogk;gg+=(fg[1]-gg)*fogk;b+=(fg[2]-b)*fogk;
+        ctx.beginPath();ctx.moveTo(o.pp[0][0],o.pp[0][1]);for(let i=1;i<o.pp.length;i++)ctx.lineTo(o.pp[i][0],o.pp[i][1]);ctx.closePath();
+        ctx.globalAlpha=it.a;ctx.fillStyle=`rgb(${r|0},${gg|0},${b|0})`;ctx.fill();
+        if(it.a>=1&&!it.nostroke){ctx.strokeStyle=`rgba(${r*0.6|0},${gg*0.6|0},${b*0.6|0},.5)`;ctx.lineWidth=0.5*d;ctx.stroke()}ctx.globalAlpha=1}
+      else if(it.k==='l'){const px=Math.max(1,it.w*f/o.z)*d*0.6+0.6;ctx.beginPath();ctx.moveTo(o.pp[0][0],o.pp[0][1]);for(let i=1;i<o.pp.length;i++)ctx.lineTo(o.pp[i][0],o.pp[i][1]);
+        const c=it.c;ctx.lineCap='round';ctx.lineJoin='round';
+        if(it.g){ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${0.18*it.a})`;ctx.lineWidth=px*5;ctx.stroke();ctx.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${0.4*it.a})`;ctx.lineWidth=px*2.4;ctx.stroke();ctx.globalCompositeOperation='source-over';ctx.beginPath();ctx.moveTo(o.pp[0][0],o.pp[0][1]);for(let i=1;i<o.pp.length;i++)ctx.lineTo(o.pp[i][0],o.pp[i][1]);ctx.strokeStyle=`rgba(255,255,255,${0.95*it.a})`;ctx.lineWidth=Math.max(1,px*0.7);ctx.stroke()}
+        else{ctx.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${it.a})`;ctx.lineWidth=px;if(it.dash)ctx.setLineDash([6*d,5*d]);ctx.stroke();ctx.setLineDash([])}}
+      else if(it.k==='g'){const q=o.pp[0];const R=it.r*f/q[2];if(R<1)continue;const c=it.c;const gr=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],R);gr.addColorStop(0,`rgba(255,255,255,${0.9*it.a})`);gr.addColorStop(0.25,`rgba(${c[0]},${c[1]},${c[2]},${0.6*it.a})`);gr.addColorStop(1,`rgba(${c[0]},${c[1]},${c[2]},0)`);ctx.globalCompositeOperation='lighter';ctx.fillStyle=gr;ctx.beginPath();ctx.arc(q[0],q[1],R,0,7);ctx.fill();ctx.globalCompositeOperation='source-over'}
+      else if(it.k==='t'){labels.push(o)}
+    }
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    for(const o of labels){const it=o.it,q=o.pp[0];ctx.font=`600 ${it.s*d}px Sarabun, sans-serif`;const w=ctx.measureText(it.text).width;
+      if(it.bg){ctx.fillStyle=it.bg;const pad=4*d;rr(ctx,q[0]-w/2-pad,q[1]-it.s*d*0.75,w+pad*2,it.s*d*1.5,5*d);ctx.fill()}
+      ctx.fillStyle=it.c;ctx.fillText(it.text,q[0],q[1])}
+    if(this.onframe)this.onframe(ctx,W,H,d);
+  }
+}
+function opt3dFocal(s){return 1.0}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+return {Mesh,Scene,arc,bolt,along,rnd,col,hex,sub,cross,norm,dot};
+})();
+
+/* CoreDash Light — core: state, API adapter (live bridge | demo), utilities */
+const LT={mode:LS.g('cdw.lt.mode','demo'),base:LS.g('cdw.lt.base',''),tok:'',role:'none',devs:[],settings:{tariff:4,currency:'฿',ratedW:8.5,standbyW:0.5,pollSec:15},assets:[],scenes:[],scheds:[],sel:null,err:'',lastOk:0,usage:{}};
+try{LT.tok=sessionStorage.getItem('cdw.lt.tok')||LS.g('cdw.lt.tokp','')}catch(e){}
+const clampN=(x,a,b)=>Math.min(b,Math.max(a,x));
+const hexc=(r,g,b)=>'#'+[r,g,b].map(x=>clampN(Math.round(x),0,255).toString(16).padStart(2,'0')).join('');
+const todayS=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addMonths=(s,m)=>{if(!s)return null;const d=new Date(s+'T00:00:00');if(isNaN(d))return null;d.setMonth(d.getMonth()+(+m||0));return d};
+const daysBetween=(a,b)=>Math.round((b-a)/864e5);
+const fmtDate=d=>d?d.toLocaleDateString(lang==='th'?'th-TH':'en-GB',{year:'numeric',month:'short',day:'numeric'}):'—';
+const fmtS=s=>s?fmtDate(new Date(s+'T00:00:00')):'—';
+function kelvinRGB(k){k=clampN(k,1000,40000)/100;let r,g,b;if(k<=66){r=255;g=99.4708025861*Math.log(k)-161.1195681661;b=k<=19?0:138.5177312231*Math.log(k-10)-305.0447927307}else{r=329.698727446*Math.pow(k-60,-0.1332047592);g=288.1221695283*Math.pow(k-60,-0.0755148492);b=255}return[r,g,b].map(x=>clampN(x,0,255))}
+/* WiZ built-in scenes (ids 1-19 as documented by the community; may vary by firmware) */
+const SCENES_WIZ=[
+[1,'🌊',['มหาสมุทร','Ocean'],'#1e90ff'],[2,'💗',['โรแมนติก','Romance'],'#ff4d79'],[3,'🌇',['พระอาทิตย์ตก','Sunset'],'#ff7a30'],[4,'🎉',['ปาร์ตี้','Party'],'#c04bff',1],
+[5,'🔥',['เตาผิง','Fireplace'],'#ff8a2a'],[6,'🛋',['อบอุ่น','Cozy'],'#ffb457'],[7,'🌲',['ป่าไม้','Forest'],'#3cb371'],[8,'🍬',['พาสเทล','Pastel'],'#f7c6e0'],
+[9,'⏰',['ปลุกตื่น','Wake up'],'#ffe6b0'],[10,'🌙',['เข้านอน','Bedtime'],'#ffb06b'],[11,'🕯',['ขาวนวล','Warm white'],'#ffd9a0'],[12,'☀️',['แสงกลางวัน','Daylight'],'#fff6e8'],
+[13,'❄️',['ขาวเย็น','Cool white'],'#dbe8ff'],[14,'🌃',['ไฟกลางคืน','Night light'],'#ffa14d'],[15,'🎯',['โฟกัส','Focus'],'#f2f6ff'],[16,'🧘',['ผ่อนคลาย','Relax'],'#ffc78a'],
+[17,'🎨',['สีสด','True colors'],'#ff3b6b'],[18,'📺',['ดูทีวี','TV time'],'#6a7bff'],[19,'🌱',['ปลูกต้นไม้','Plant growth'],'#ff4fc0']];
+function pilotLook(p,t=0){ // → {on, rgb:[r,g,b], k:0..1}
+  if(!p||!p.state)return{on:false,rgb:[40,40,50],k:0};
+  const k=clampN((+p.dimming||100)/100,.1,1);let rgb;
+  if(p.sceneId){const s=SCENES_WIZ.find(x=>x[0]===p.sceneId);const c=s?s[3]:'#ffffff';rgb=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+    if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      if(p.sceneId===5)rgb=rgb.map((x,i)=>x*(0.82+0.18*Math.sin(t*3.1+i)));
+      else if(p.sceneId===1)rgb=[30+20*Math.sin(t*.6),120+60*Math.sin(t*.4),220];
+      else if([4,17,8].includes(p.sceneId)){const h=(t*(p.sceneId===4?.35:.15))%1;rgb=hsv2rgb(h,p.sceneId===8?.3:.85,1)}}}
+  else if((+p.r||0)+(+p.g||0)+(+p.b||0)>0)rgb=[+p.r,+p.g,+p.b];
+  else rgb=kelvinRGB(+p.temp||2700);
+  return{on:true,rgb,k}}
+function hsv2rgb(h,s,v){const i=Math.floor(h*6),f=h*6-i,p=v*(1-s),q=v*(1-f*s),t2=v*(1-(1-f)*s);const m=[[v,t2,p],[q,v,p],[p,v,t2],[p,q,v],[t2,p,v],[v,p,q]][i%6];return m.map(x=>x*255)}
+const estW=(p,s=LT.settings)=>{const rated=+s.ratedW||8.5,sb=+s.standbyW||.5;if(!p||!p.state)return sb;return sb+(rated-sb)*clampN((+p.dimming||100)/100,.1,1)};
+/* ---------------- API ---------------- */
+function validateSet(b){const p={};if(typeof b.state==='boolean')p.state=b.state;
+ if(b.sceneId!=null){const id=Math.round(+b.sceneId);if(!(id>=1&&id<=32))throw new Error('sceneId 1-32');if([4,26,28,31].includes(id)&&b.ackFlash!==true){const e=new Error('flash');e.code='FLASH';throw e}p.sceneId=id}
+ else if(b.r!=null||b.g!=null||b.b!=null){for(const k of['r','g','b']){const v=Math.round(+b[k]||0);if(!(v>=0&&v<=255))throw new Error(k+' 0-255');p[k]=v}if(p.r+p.g+p.b===0)p.r=p.g=p.b=1}
+ else if(b.temp!=null)p.temp=clampN(Math.round(+b.temp),2200,6500);
+ if(b.dimming!=null){const d=Math.round(+b.dimming);if(!(d>=10&&d<=100))throw new Error('dimming 10-100');p.dimming=d}
+ if(!Object.keys(p).length)throw new Error('nothing to set');if(p.state===undefined)p.state=true;return p}
+async function ltApi(m,p,b,o={}){
+ if(LT.mode==='demo')return demoApi(m,p,b,o);
+ const h={};if(LT.tok)h.Authorization='Bearer '+LT.tok;if(b!==undefined&&!o.raw)h['Content-Type']='application/json';if(o.raw&&o.ct)h['Content-Type']=o.ct;
+ let r;try{r=await fetch((LT.base||'')+p,{method:m,headers:h,body:b===undefined?undefined:(o.raw?b:JSON.stringify(b))})}catch(e){const er=new Error('network');er.code='NET';throw er}
+ if(o.blob&&r.ok)return r.blob();
+ const j=await r.json().catch(()=>({}));
+ if(r.status===401){LT.role='none';const e=new Error('unauthorized');e.code=401;throw e}
+ if(!r.ok){const e=new Error(j.error||('HTTP '+r.status));e.code=r.status;e.j=j;throw e}return j}
+/* ---------------- demo engine (runs fully in the browser) ---------------- */
+const DM=(()=>{let d;try{d=JSON.parse(LS.g('cdw.lt.demo','null'))}catch(e){d=null}
+ if(!d||d.v!==2){const rnd=(a,b)=>a+Math.random()*(b-a);const mk=(mac,name,room,on,dim,temp,h,cyc,ip)=>({mac,ip,name,room,pilot:{state:on,dimming:dim,temp,sceneId:0,r:0,g:0,b:0,mac,rssi:-55-Math.round(rnd(0,15))},onSec:h*3600,cycles:cyc});
+  d={v:2,devs:[mk('a8bb50112233','ห้องนั่งเล่น (ดาวน์ไลท์)','Living',true,80,2700,612,318,'192.168.1.41'),mk('a8bb50445566','ห้องนอน','Bedroom',false,50,2200,230,120,'192.168.1.42'),mk('a8bb50778899','ครัว','Kitchen',true,100,4000,1180,905,'192.168.1.43')],
+  days:{},scenes:[{id:'s1',name:'ดูหนัง',icon:'🎬',action:{temp:2200,dimming:20,state:true}},{id:'s2',name:'ทำงาน',icon:'💼',action:{temp:5000,dimming:100,state:true}}],scheds:[{id:'c1',name:'เปิดไฟหน้าบ้านตอนเย็น',macs:['a8bb50112233'],days:[0,1,2,3,4,5,6],time:'18:30',action:{state:true,temp:2700,dimming:70},enabled:true,once:''}],
+  assets:[{id:'a1',status:'active',createdAt:new Date().toISOString(),history:[],mac:'a8bb50112233',name:'ห้องนั่งเล่น (ดาวน์ไลท์)',room:'Living',model:'PHI WFB 8.5W A60 E27 822-65 RGB',serial:'',store:'ร้านตัวอย่าง',invoiceNo:'INV-0001',fixture:'recessed',purchaseDate:todayS(new Date(Date.now()-120*864e5)),installDate:todayS(new Date(Date.now()-118*864e5)),mfgDate:'2025-05-01',price:399,warrantyMonths:24,warrantyNote:'ตัวอย่าง — ตรวจสอบจากใบรับประกันจริง',ratedLifeH:25000,ratedW:8.5,manualHours:0,notes:''}],
+  audit:[],settings:{tariff:4,currency:'฿',ratedW:8.5,standbyW:.5,pollSec:15}};
+  for(const x of d.devs){const dd={};for(let i=1;i<=60;i++){const dt=new Date(Date.now()-i*864e5);const h=rnd(2,7)*(x.mac.endsWith('99')?1.5:1);dd[todayS(dt)]={onSec:h*3600,wh:h*(.5+7.5*.8)}}x.days=dd}}
+ const save=()=>LS.s('cdw.lt.demo',JSON.stringify(d));
+ setInterval(()=>{for(const x of d.devs){if(x.pilot.state){const dd=x.days[todayS()]||(x.days[todayS()]={onSec:0,wh:0});x.onSec+=5;dd.onSec+=5;dd.wh+=estW(x.pilot,d.settings)*5/3600}}save()},5000);
+ return{get d(){return d},save,reset(){LS.s('cdw.lt.demo','null');location.reload()}}})();
+function demoView(){return DM.d.devs.map(x=>({mac:x.mac,ip:x.ip,name:x.name,room:x.room,online:true,seen:Date.now(),pilot:x.pilot,powerW:+estW(x.pilot,DM.d.settings).toFixed(2),usage:{onHours:+(x.onSec/3600).toFixed(3),cycles:x.cycles,kwh:+(Object.values(x.days).reduce((a,v)=>a+v.wh,0)/1000).toFixed(4)}}))}
+async function demoApi(m,p,b,o){
+ await new Promise(r=>setTimeout(r,30));const D=DM.d,aud=(a,t)=>{D.audit.unshift({ts:new Date().toISOString(),who:'demo',ip:'browser',action:a,target:t,ok:true});D.audit.length=Math.min(D.audit.length,100);DM.save()};
+ const seg=p.split('?')[0].split('/').filter(Boolean),q=new URLSearchParams(p.split('?')[1]||'');
+ if(p==='/api/me')return{role:'admin',v:'demo',settings:D.settings};
+ if(p==='/api/state')return{ts:Date.now(),devices:demoView()};
+ if(p.startsWith('/api/usage')){const x=D.devs.find(v=>v.mac===q.get('mac'));return x?{onSec:x.onSec,cycles:x.cycles,wh:Object.values(x.days).reduce((a,v)=>a+v.wh,0),days:x.days}:{onSec:0,cycles:0,wh:0,days:{}}}
+ if(p==='/api/discover'){aud('discover','demo');return{found:D.devs.length,added:0}}
+ if(seg[1]==='devices'&&seg[3]==='set'){const x=D.devs.find(v=>v.mac===seg[2]);if(!x)throw Object.assign(new Error('unknown'),{code:404});const prm=validateSet(b);const P=x.pilot;if('state'in prm)P.state=prm.state;if(prm.sceneId){P.sceneId=prm.sceneId;P.r=P.g=P.b=0}else if('r'in prm){P.r=prm.r;P.g=prm.g;P.b=prm.b;P.sceneId=0;P.temp=0}else if('temp'in prm){P.temp=prm.temp;P.r=P.g=P.b=0;P.sceneId=0}if(prm.dimming)P.dimming=prm.dimming;if(P.state&&!x.wasOn)x.cycles++;x.wasOn=P.state;aud('set',x.mac);DM.save();return{ok:true,pilot:P}}
+ if(seg[1]==='devices'&&seg[3]==='meta'){const x=D.devs.find(v=>v.mac===seg[2]);x.name=String(b.name||x.name).slice(0,60);x.room=String(b.room??x.room).slice(0,60);DM.save();return{ok:true}}
+ if(p==='/api/all/set'){const prm=validateSet(b);for(const x of D.devs){if('state'in prm)x.pilot.state=prm.state;if(prm.dimming)x.pilot.dimming=prm.dimming;if(prm.temp){x.pilot.temp=prm.temp;x.pilot.r=x.pilot.g=x.pilot.b=0;x.pilot.sceneId=0}}DM.save();aud('set-many','all');return{results:{}}}
+ if(p==='/api/scenes'){if(m==='GET')return D.scenes;const prm=validateSet(b.action||{});const s={id:'s'+Date.now(),name:String(b.name||'Scene').slice(0,40),icon:String(b.icon||'💡').slice(0,4),action:prm};D.scenes.push(s);DM.save();return s}
+ if(seg[1]==='scenes'&&m==='DELETE'){D.scenes=D.scenes.filter(s=>s.id!==seg[2]);DM.save();return{ok:true}}
+ if(p==='/api/schedules'){if(m==='GET')return D.scheds;if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(b.time||''))throw Object.assign(new Error('time HH:MM'),{code:400});const prm=validateSet({...b.action,ackFlash:false});const s={id:'c'+Date.now(),name:String(b.name||'Schedule').slice(0,40),macs:b.macs||[],days:b.days||[0,1,2,3,4,5,6],time:b.time,action:prm,enabled:true,once:b.once||''};D.scheds.push(s);DM.save();return s}
+ if(seg[1]==='schedules'){if(m==='DELETE'){D.scheds=D.scheds.filter(s=>s.id!==seg[2]);}else{const s=D.scheds.find(s=>s.id===seg[2]);if(s&&typeof b.enabled==='boolean')s.enabled=b.enabled}DM.save();return{ok:true}}
+ if(p==='/api/assets'){if(m==='GET')return D.assets;const a={id:'a'+Date.now(),status:'active',createdAt:new Date().toISOString(),history:[],...demoCleanAsset(b)};D.assets.push(a);DM.save();aud('asset-add',a.id);return a}
+ if(seg[1]==='assets'){const a=D.assets.find(x=>x.id===seg[2]);if(!a)throw Object.assign(new Error('not found'),{code:404});
+  if(m==='PUT'&&!seg[3]){Object.assign(a,demoCleanAsset(b,a));DM.save();return a}
+  if(m==='DELETE'&&!seg[3]){D.assets=D.assets.filter(x=>x!==a);DM.save();return{ok:true}}
+  if(seg[3]==='receipt'){if(m==='PUT'){const f=o.file;if(!f)throw new Error('no file');if(f.size>600000)throw Object.assign(new Error(T('โหมดทดลองเก็บรูปได้ไม่เกิน 600 KB (บน Bridge จริงรับได้ 6 MB)','Demo stores up to 600 KB (the real bridge accepts 6 MB)')),{code:413});const url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});a.receipt={file:'demo',mime:f.type,size:f.size,at:new Date().toISOString(),dataUrl:url};DM.save();return{mime:f.type,size:f.size}}
+   if(m==='GET'){const r=await fetch(a.receipt.dataUrl);return r.blob()}}
+  if(seg[3]==='replace'){const x=D.devs.find(v=>v.mac===a.mac);a.status='replaced';a.replacedDate=b.date||todayS();a.replacedReason=b.reason||'';a.finalHours=+(((x?x.onSec:0)/3600)+(a.manualHours||0)).toFixed(3);a.finalKwh=x?+(Object.values(x.days).reduce((s,v)=>s+v.wh,0)/1000).toFixed(6):0;a.finalCycles=x?x.cycles:0;
+   const fresh={id:'a'+Date.now(),status:'active',createdAt:new Date().toISOString(),history:[],replaces:a.id,...demoCleanAsset({...b.newAsset,name:b.newAsset?.name||a.name,room:b.newAsset?.room||a.room,model:b.newAsset?.model||a.model,fixture:b.newAsset?.fixture||a.fixture,installDate:b.newAsset?.installDate||a.replacedDate,ratedLifeH:a.ratedLifeH,ratedW:a.ratedW})};D.assets.push(fresh);DM.save();aud('asset-replace',a.id);return{old:a,fresh}}}
+ if(p==='/api/settings'){if(m==='GET')return D.settings;Object.assign(D.settings,{tariff:+b.tariff||D.settings.tariff,ratedW:+b.ratedW||D.settings.ratedW,standbyW:b.standbyW!=null?+b.standbyW:D.settings.standbyW});DM.save();return{ok:true}}
+ if(p.startsWith('/api/audit'))return D.audit;
+ if(p==='/api/export')return{exportedAt:new Date().toISOString(),devices:D.devs,assets:D.assets,scenes:D.scenes,schedules:D.scheds};
+ throw Object.assign(new Error('not found'),{code:404})}
+function demoCleanAsset(b,old={}){const s=(v,n)=>String(v??'').replace(/[<>]/g,'').slice(0,n),dt=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v:'',n=(v,a,c,d)=>{const x=+v;return Number.isFinite(x)?clampN(x,a,c):d};
+ const g=k=>b[k]!==undefined?b[k]:old[k];return{...old,mac:s(g('mac'),12).toLowerCase(),name:s(g('name'),80),room:s(g('room'),60),model:s(g('model'),80),serial:s(g('serial'),60),store:s(g('store'),80),invoiceNo:s(g('invoiceNo'),60),fixture:['open','recessed','enclosed','outdoor','other'].includes(g('fixture'))?g('fixture'):'open',purchaseDate:dt(g('purchaseDate')),installDate:dt(g('installDate')),mfgDate:dt(g('mfgDate')),price:n(g('price'),0,1e7,0),warrantyMonths:n(g('warrantyMonths'),0,240,24),warrantyNote:s(g('warrantyNote'),200),ratedLifeH:n(g('ratedLifeH'),100,1e5,25000),ratedW:n(g('ratedW'),.1,200,8.5),manualHours:n(g('manualHours'),0,1e6,0),notes:s(g('notes'),500)}}
+/* ---------------- data loading ---------------- */
+function toast(m,bad){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.style.cssText='position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:#172033;color:#fff;padding:.6rem 1rem;border-radius:12px;z-index:90;font-weight:700;max-width:92vw;box-shadow:0 8px 30px #0006';document.body.appendChild(e)}e.textContent=m;e.style.background=bad?'#b3261e':'#172033';e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
+async function ltLoadState(){try{const j=await ltApi('GET','/api/state');LT.devs=j.devices;LT.err='';LT.lastOk=Date.now();if(!LT.sel||!LT.devs.some(d=>d.mac===LT.sel))LT.sel=LT.devs[0]?LT.devs[0].mac:null;return true}catch(e){LT.err=e.code===401?'auth':e.code==='NET'?'net':e.code===429?'locked':String(e.message);return false}}
+async function ltLoadAll(){const ok=await ltLoadState();if(!ok)return false;try{const me=await ltApi('GET','/api/me');LT.role=me.role;LT.settings=Object.assign(LT.settings,me.settings||{});const[a,s,c]=await Promise.all([ltApi('GET','/api/assets'),ltApi('GET','/api/scenes'),ltApi('GET','/api/schedules')]);LT.assets=a;LT.scenes=s;LT.scheds=c}catch(e){}return true}
+const canOp=()=>LT.mode==='demo'||['operator','admin'].includes(LT.role),isAdm=()=>LT.mode==='demo'||LT.role==='admin';
+const selDev=()=>LT.devs.find(d=>d.mac===LT.sel)||null;
+function ltSetMode(m){LT.mode=m;LS.s('cdw.lt.mode',m)}
+
+/* CoreDash Light — 3D room + bulb close-up (uses the mini engine E3) */
+const L3={sc:null,view:'room',slots:[[0,0],[-3.2,-1.2],[3.2,-1.2],[-3.2,2.4],[3.2,2.4],[0,3.3]],H:5};
+function lit(base,pos,lights){let I=0,r=0,g=0,b=0;for(const L of lights){const d=Math.hypot(pos[0]-L.x,pos[1]-L.y,pos[2]-L.z);const f=L.k*Math.pow(Math.max(0,1-d/9),1.6)*1.25;I+=f;r+=L.rgb[0]*f;g+=L.rgb[1]*f;b+=L.rgb[2]*f}
+  const bc=typeof base==='string'?E3.hex(base):base;I=Math.min(1.3,I);const amb=.42;const m=amb+I;
+  return[bc[0]*m*.9+(I?r/I:0)*I*.38,bc[1]*m*.9+(I?g/I:0)*I*.38,bc[2]*m*.9+(I?b/I:0)*I*.38].map(x=>clampN(x,0,255))}
+function roomLights(t){return LT.devs.slice(0,6).map((d,i)=>{const lk=pilotLook(d.pilot,t),s=L3.slots[i];return{i,d,x:s[0],y:L3.H-.3,z:s[1],k:d.online?lk.k:0,rgb:lk.rgb,on:lk.on&&d.online}}).filter(l=>l.on)}
+function buildRoom(t){const m=new E3.Mesh(),Ls=roomLights(t),H=L3.H;
+ for(let x=-6;x<6;x+=1)for(let z=-5;z<5;z+=1){m.face([[x,0,z],[x,0,z+1],[x+1,0,z+1],[x+1,0,z]],lit((x+z)%2?'#6b5a48':'#74624e',[x+.5,0,z+.5],Ls),{n:[0,1,0],ds:true,layer:-2,nostroke:true})}
+ for(let x=-6;x<6;x+=2)for(let y=0;y<H;y+=1.25)m.face([[x,y,-5],[x+2,y,-5],[x+2,y+1.25,-5],[x,y+1.25,-5]],lit('#cfc8bb',[x+1,y+.6,-5],Ls),{n:[0,0,1],ds:true,layer:-2,nostroke:true});
+ for(let z=-5;z<5;z+=2)for(let y=0;y<H;y+=1.25)m.face([[-6,y,z],[-6,y,z+2],[-6,y+1.25,z+2],[-6,y+1.25,z]],lit('#c4bdb0',[-6,y+.6,z+1],Ls),{n:[1,0,0],ds:true,layer:-2,nostroke:true});
+ m.box(0,.08,-4.95,12,.16,.1,'#e9e4da');m.box(-5.95,.08,0,.1,.16,10,'#e9e4da');
+ m.line([[-6,H,-5],[6,H,-5],[6,H,5]],'#e8e2d4',0.05);m.line([[-6,H,-5],[-6,H,5],[6,H,5]],'#e8e2d4',0.05);
+ const P=(c,p)=>lit(c,p,Ls);
+ m.face([[-2.6,.02,-3],[-2.6,.02,0.9],[2.6,.02,0.9],[2.6,.02,-3]],P('#7d4b52',[0,0,-1]),{n:[0,1,0],ds:true,layer:-1,nostroke:true});
+ m.box(0,.38,-4.0,4.2,.76,1.5,P('#4d6a8f',[0,.4,-4]));m.box(0,1.0,-4.65,4.2,1.1,.4,P('#46617f',[0,1,-4.6]));m.box(-2.2,.6,-4.0,.35,1.0,1.5,P('#46617f',[-2.2,.6,-4]));m.box(2.2,.6,-4.0,.35,1.0,1.5,P('#46617f',[2.2,.6,-4]));
+ m.box(-1,.95,-4.3,.9,.5,.28,P('#d9b44a',[-1,.9,-4.3]));m.box(1,.95,-4.3,.9,.5,.28,P('#c9d6e8',[1,.9,-4.3]));
+ m.box(0,.4,-1.4,2.2,.1,1.1,P('#8a6a46',[0,.4,-1.4]));for(const[a,b]of[[-1,-.45],[1,-.45],[-1,.45],[1,.45]])m.box(a,.2,-1.4+b,.12,.4,.12,P('#6e532f',[a,.2,-1.4+b]));
+ m.cyl(.4,.58,-1.4,.14,.22,P('#e8eef7',[.4,.5,-1.4]),{seg:10});m.cyl(-.5,.52,-1.5,.2,.08,P('#f0efe6',[-.5,.5,-1.5]),{seg:10});
+ m.box(4,2.0,-4.93,2.8,1.5,.1,'#0d1117');m.box(4,.45,-4.6,3,.9,.8,P('#5c4733',[4,.5,-4.6]));
+ {const c=Ls.length?Ls[0].rgb.map(x=>x*.05+20):[22,30,48];m.face([[2.7,1.35,-4.87],[5.3,1.35,-4.87],[5.3,2.65,-4.87],[2.7,2.65,-4.87]],c,{n:[0,0,1],ds:true,nostroke:true})}
+ m.cyl(-5,1.1,-4,.05,2.2,'#2a2a2a',{seg:8});m.cyl(-5,2.3,-4,.35,.55,P('#f3ead3',[-5,2.3,-4]),{seg:10,r2:.25,open:true});
+ m.cyl(5,.3,2.5,.35,.6,P('#8a5a3a',[5,.3,2.5]),{seg:10,r2:.28});m.sphere(5,1.2,2.5,.7,P('#2f7d4a',[5,1.2,2.5]),{nl:5,nm:9});m.sphere(5.2,1.6,2.6,.45,P('#3a9459',[5.2,1.6,2.6]),{nl:4,nm:8});
+ m.box(-5.8,2.3,-1.8,.3,.12,2.6,P('#8a6a46',[-5.8,2.3,-1.8]));m.box(-5.75,2.55,-2.4,.2,.4,.3,P('#c85a4a',[-5.7,2.5,-2.4]));m.box(-5.75,2.55,-1.7,.2,.5,.25,P('#5a8ac8',[-5.7,2.5,-1.7]));
+ LT.devs.slice(0,6).forEach((d,i)=>{const s=L3.slots[i],lk=pilotLook(d.pilot,t),on=lk.on&&d.online;
+  m.cyl(s[0],H+.05,s[1],.42,.1,'#efece4',{seg:16});m.cyl(s[0],H-.18,s[1],.3,.38,'#2b2f38',{seg:14,r2:.2,open:true});
+  const c=on?hexc(...lk.rgb):'#9aa3b5';m.sphere(s[0],H-.42,s[1],.17,on?hexc(...lk.rgb.map(x=>x*.45+140)):'#d7dbe4',{nl:5,nm:9,e:on?.6:0});
+  if(on){const R=2.5+lk.k*1.6;m.cyl(s[0],H/2-.1,s[1],R,H-.6,c,{seg:20,r2:.22,open:true,a:.07+.12*lk.k,ds:true,nostroke:true});
+   for(let q=1;q<=3;q++)m.face(Array.from({length:20},(_,j)=>{const a=j/20*Math.PI*2;return[s[0]+Math.cos(a)*R*q/3,.03,s[1]+Math.sin(a)*R*q/3]}),c,{n:[0,1,0],ds:true,layer:-1,a:.1*lk.k,nostroke:true});m.glow([s[0],H-.42,s[1]],1.1+lk.k*.9,c,.9)}
+  m.label([s[0],H+.7,s[1]],`${d.name.length>14?d.name.slice(0,13)+'…':d.name}${on?'  '+Math.round(+d.pilot.dimming||100)+'%':''}`,{s:11,c:on?'#fff':'#9aa3b5',bg:'rgba(10,20,40,.65)'})});
+ return m}
+function buildBulb(d,t){const m=new E3.Mesh(),lk=pilotLook(d&&d.pilot,t),on=lk.on&&d&&d.online,c=on?hexc(...lk.rgb):'#c9ced8',cg=on?hexc(...lk.rgb.map(x=>x*.7+70)):'#dfe3ea';
+ m.sphere(0,1.5,0,2.0,cg,{nl:10,nm:20,e:on?.55*lk.k+.1:0,a:.95});
+ m.cyl(0,-.7,0,1.15,1.6,on?cg:'#e6e8ee',{seg:20,r2:1.75,e:on?.4*lk.k:0});
+ for(let i=0;i<5;i++)m.cyl(0,-1.9-i*.35,0,1.12,.3,i%2?'#b7bcc6':'#cdd2dc',{seg:20});
+ m.cyl(0,-3.7,0,.55,.35,'#caa24a',{seg:12});m.cyl(0,-3.95,0,.28,.2,'#999',{seg:10});
+ if(on){m.glow([0,1.5,0],3.4+lk.k*2.2,c,.95);for(let a=0;a<8;a++){const an=a/8*Math.PI*2;m.line([[Math.cos(an)*2.4,1.5,Math.sin(an)*2.4],[Math.cos(an)*(3.2+lk.k*1.3),1.5,Math.sin(an)*(3.2+lk.k*1.3)]],c,.04,{a:.5*lk.k,g:1})}}
+ m.label([2.9,1.5,0],'A60 · Ø 60 mm',{s:11});m.label([-2.6,-1,0],'E27',{s:11});m.label([2.7,-1.0,0],'111 mm',{s:11});m.label([0,4.2,0],'8.5 W = 60 W · 806 lm · 2,200–6,500 K',{s:11});m.label([0,-4.7,0],'Wi-Fi + Bluetooth · Matter · CRI 80 · 25,000 h',{s:10});
+ return m}
+function l3Mount(){const cv=document.getElementById('cv3');if(!cv)return;if(L3.sc)L3.sc.stop();
+ const sc=new E3.Scene(cv,{az:.55,el:.42,dist:L3.view==='room'?15.5:13,target:L3.view==='room'?[0,1.8,-.5]:[0,0,0],auto:L3.view==='bulb',bg:['#0a1226','#16264a'],fog:[10,18,36]});L3.sc=sc;
+ sc.dyn=t=>L3.view==='room'?buildRoom(t):buildBulb(selDev(),t);sc.start();
+ sc.onframe=(ctx,W,H,d)=>{const dv=selDev();const txt=dv?`${dv.name} · ${dv.online?(dv.pilot&&dv.pilot.state?'ON ':'OFF ')+(dv.powerW!=null?dv.powerW+' W':''):T('ออฟไลน์','offline')}`:T('ยังไม่มีหลอด','no bulbs');ctx.font=`${12*d}px Sarabun,sans-serif`;const w=ctx.measureText(txt).width+16*d;ctx.fillStyle='rgba(8,16,32,.7)';ctx.fillRect(10*d,10*d,w,26*d);ctx.fillStyle='#e8f0ff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(txt,18*d,23*d)}}
+function l3Stop(){if(L3.sc)L3.sc.stop()}
+
+/* CoreDash Light — UI part 1: chrome, helpers, home, control, schedules, energy */
+const TABS=[['home','🏠',['หน้าหลัก 3D','Home 3D']],['ctl','🎛',['ควบคุม & ซีน','Control & scenes']],['sched','⏰',['ตั้งเวลา','Schedules']],['energy','⚡',['พลังงาน','Energy']],['assets','🧾',['ทะเบียน · รับประกัน','Assets · warranty']],['safety','🛡',['ความปลอดภัย','Safety']],['setup','🔌',['เชื่อมต่อ','Connect']]];
+let tab=LS.g('cdw.lt.tab','home');if(!TABS.some(t=>t[0]===tab))tab='home';
+const cmodeKey='cdw.lt.cmode';
+function go(k){l3Stop();tab=k;LS.s('cdw.lt.tab',k);document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p_'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));const r=RENDER[k];if(r)r();window.scrollTo(0,0)}
+function modal(html){closeModal();const m=document.createElement('div');m.className='modal';m.id='mdl';m.innerHTML=`<div role="dialog" aria-modal="true">${html}</div>`;m.addEventListener('mousedown',e=>{if(e.target===m)closeModal()});document.body.appendChild(m);return m}
+function closeModal(){const m=document.getElementById('mdl');if(m)m.remove()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+const copyBtn=()=>`<button data-copy="1">${T('คัดลอก','Copy')}</button>`;
+function demoBanner(){return LT.mode==='demo'?`<div class="demo">🧪 ${T('โหมดทดลอง — ข้อมูลและหลอดเป็นของจำลองในเบราว์เซอร์นี้ ยังไม่ได้ควบคุมหลอดจริง','Demo mode — simulated bulbs inside this browser. Not controlling real bulbs yet.')} <button class="btn sm" data-go="setup">${T('เชื่อมต่อหลอดจริง','Connect real bulbs')}</button></div>`:''}
+function connAlert(){if(LT.mode==='demo'||!LT.err)return'';const msg={auth:T('โทเคนไม่ถูกต้องหรือหมดอายุ — ไปที่แท็บ “เชื่อมต่อ”','Token invalid — open the “Connect” tab'),net:T('ติดต่อ Bridge ไม่ได้ — ตรวจว่า Bridge ทำงานและอยู่เครือข่ายเดียวกัน','Cannot reach the bridge — check it is running on the same network'),locked:T('ใส่โทเคนผิดหลายครั้ง ถูกล็อกชั่วคราว 10 นาที','Too many wrong tokens — locked for 10 minutes')}[LT.err]||LT.err;return `<div class="alr bad">⚠️ ${esc(msg)} <button class="btn sm" data-go="setup">${T('ไปที่เชื่อมต่อ','Open Connect')}</button></div>`}
+function renderChrome(){
+ $('sub').textContent=T('ควบคุมหลอดไฟอัจฉริยะ · 3D · พลังงาน · รับประกัน · ความปลอดภัย','Smart bulb control · 3D · energy · warranty · safety');
+ $('lkHome').textContent='← '+T('หน้าแรก CoreDash','CoreDash home');
+ $('notice').innerHTML='🛡 <b>'+T('ความปลอดภัยก่อน','Safety first')+'</b> — '+T('ปิดเบรกเกอร์ก่อนติดตั้ง/เปลี่ยนหลอดทุกครั้ง · หลอดสมาร์ทไม่ใช่ไฟฉุกเฉิน · อย่าเปิดพอร์ตหลอดสู่อินเทอร์เน็ต','Switch off the breaker before fitting/replacing a bulb · a smart bulb is not emergency lighting · never expose bulbs to the internet');
+ $('tabs').innerHTML=TABS.map(t=>`<button role="tab" data-t="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]} ${t[2][lang==='th'?0:1]}</button>`).join('');
+ document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ $('foot').innerHTML=T('CoreDash Light — ค่าพลังงานเป็นค่าประมาณจากกำลังที่ระบุและระดับความสว่าง ไม่ใช่ค่าที่วัดจริง · ข้อมูลบนกล่อง: Philips Smart LED (WiZ) A60 E27 8.5 W','CoreDash Light — energy figures are estimates from rated power and brightness, not measurements · Box data: Philips Smart LED (WiZ) A60 E27 8.5 W');
+ document.documentElement.lang=lang;document.title='CoreDash Light · '+T('ควบคุมหลอดไฟอัจฉริยะ','Smart bulb control')}
+/* ---------- sending commands ---------- */
+let sendT={},sendLast={};
+async function ltSend(mac,body,quiet){
+ const d=LT.devs.find(x=>x.mac===mac);if(!d)return;if(!canOp()){toast(T('บัญชีนี้ดูได้อย่างเดียว','This role is read-only'),true);return}
+ let b;try{b=validateSet(body)}catch(e){if(e.code==='FLASH'){const ok=await confirmFlash();if(!ok)return;b=validateSet({...body,ackFlash:true});body={...body,ackFlash:true}}else{toast(e.message,true);return}}
+ const P=d.pilot||(d.pilot={});if('state'in b)P.state=b.state;if(b.sceneId){P.sceneId=b.sceneId;P.r=P.g=P.b=0}else if('r'in b){P.r=b.r;P.g=b.g;P.b=b.b;P.sceneId=0;P.temp=0}else if('temp'in b){P.temp=b.temp;P.r=P.g=P.b=0;P.sceneId=0}if(b.dimming)P.dimming=b.dimming;
+ clearTimeout(sendT[mac]);const run=async()=>{try{const j=await ltApi('POST','/api/devices/'+mac+'/set',body);if(j&&j.pilot)d.pilot=j.pilot;LT.busyUntil=0}catch(e){toast((e.code===409?T('ต้องยืนยันซีนไฟกะพริบ','Flashing scene needs confirmation'):e.message),true);ltLoadState().then(repaintLive)}};
+ if(quiet)sendT[mac]=setTimeout(run,220);else run();repaintLive()}
+function confirmFlash(){return new Promise(res=>{const m=modal(`<h3 style="margin-top:0">⚠️ ${T('ซีนไฟกะพริบเร็ว','Fast-flashing scene')}</h3><p>${T('ซีน “ปาร์ตี้” เปลี่ยนสี/ความสว่างเร็ว อาจกระตุ้นอาการชักในผู้ที่ไวต่อแสงกะพริบ (photosensitive epilepsy) ห้ามใช้เมื่อมีเด็ก ผู้สูงอายุ หรือผู้ที่มีประวัติชัก และอย่าตั้งเวลาให้ซีนนี้ทำงานเอง','The “Party” scene changes colour/brightness quickly and may trigger seizures in people with photosensitive epilepsy. Do not use it around children, older people or anyone with a seizure history, and never schedule it.')}</p><div class="vbar"><button class="btn" id="fOk">${T('ฉันเข้าใจและต้องการใช้','I understand, use it')}</button><button class="btn ghost" id="fNo">${T('ยกเลิก','Cancel')}</button></div>`);m.querySelector('#fOk').onclick=()=>{closeModal();res(true)};m.querySelector('#fNo').onclick=()=>{closeModal();res(false)}})}
+function askText(title,def=''){return new Promise(res=>{const m=modal(`<h3 style="margin-top:0">${title}</h3><input type="text" id="aT" maxlength="40" value="${esc(def)}" style="width:100%;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)"><div class="vbar"><button class="btn" id="aOk">OK</button><button class="btn ghost" id="aNo">${T('ยกเลิก','Cancel')}</button></div>`);const i=m.querySelector('#aT');i.focus();m.querySelector('#aOk').onclick=()=>{closeModal();res(i.value.trim())};m.querySelector('#aNo').onclick=()=>{closeModal();res(null)};i.onkeydown=e=>{if(e.key==='Enter')m.querySelector('#aOk').click()}})}
+/* ---------- control panel for one bulb ---------- */
+function ctlPanel(d){
+ if(!d)return`<div class="card"><p>${T('ยังไม่มีหลอด — ไปที่แท็บ “เชื่อมต่อ” เพื่อค้นหาหลอดในเครือข่าย','No bulbs yet — open the “Connect” tab to discover bulbs on your network')}</p></div>`;
+ const P=d.pilot||{},on=!!P.state,dim=P.dimming||100,temp=P.temp||2700,mode=LS.g(cmodeKey,'white'),ro=!canOp()||!d.online;
+ const sw=['#ff3b30','#ff9500','#ffd60a','#34c759','#00c7be','#0a84ff','#5e5ce6','#ff2d92','#ffffff'];
+ const col=(+P.r||0)+(+P.g||0)+(+P.b||0)>0?hexc(P.r,P.g,P.b):'#ff9500';
+ return `<div class="card" id="cp" data-mac="${d.mac}">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem"><h3 style="margin:0">${esc(d.name)}</h3><span class="chip ${d.online?'ok':'bad'}">${d.online?T('ออนไลน์','online'):T('ออฟไลน์','offline')}</span></div>
+ <div style="color:var(--mut);font-size:.85rem;margin:.1rem 0 .5rem">${esc(d.room||'')} · ${d.ip} · ${d.pilot&&d.pilot.rssi!=null?'Wi-Fi '+d.pilot.rssi+' dBm':''}</div>
+ ${d.online?'':`<div class="alr bad">${T('ติดต่อหลอดไม่ได้ — ตรวจว่าหลอดมีไฟ (สวิตช์ผนังต้องเปิดไว้) และ Wi-Fi 2.4 GHz ปกติ','Cannot reach the bulb — make sure it has power (wall switch must stay ON) and 2.4 GHz Wi-Fi is fine')}</div>`}
+ <button class="pw ${on?'on':''}" data-pw="1" ${ro?'disabled':''}>${on?'💡 '+T('เปิดอยู่ — แตะเพื่อปิด','ON — tap to turn off'):'🌑 '+T('ปิดอยู่ — แตะเพื่อเปิด','OFF — tap to turn on')}</button>
+ <div class="rng"><span>🔆 ${T('ความสว่าง','Brightness')}</span><input type="range" min="10" max="100" step="1" value="${dim}" data-r="dim" ${ro?'disabled':''} aria-label="brightness"><b id="vDim">${dim}%</b></div>
+ <div class="scn" id="cmode" style="margin:.4rem 0">${[['white',T('แสงขาว','White')],['color',T('สี','Colour')],['scene',T('ซีน','Scenes')]].map(x=>`<button data-m="${x[0]}" class="${mode===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
+ ${mode==='white'?`<div class="rng"><span>🌡 ${T('อุณหภูมิสี','Colour temp')}</span><input type="range" min="2200" max="6500" step="100" value="${temp}" data-r="temp" ${ro?'disabled':''} aria-label="colour temperature"><b id="vTemp">${temp}K</b></div><div class="tempbar"></div><div class="swt">${[[2200,T('เทียน','Candle')],[2700,T('วอร์ม','Warm')],[4000,T('นวล','Neutral')],[5000,T('ขาว','White')],[6500,T('เดย์ไลท์','Daylight')]].map(x=>`<button style="width:auto;border-radius:10px;padding:0 .7rem;height:2.1rem;font-weight:700;background:var(--card);color:var(--ink)" data-tp="${x[0]}" ${ro?'disabled':''}>${x[1]} ${x[0]}K</button>`).join('')}</div>`:''}
+ ${mode==='color'?`<div class="swt">${sw.map(c=>`<button style="background:${c}" data-sw="${c}" aria-label="${c}" ${ro?'disabled':''}></button>`).join('')}<input type="color" value="${col}" data-col="1" ${ro?'disabled':''} aria-label="custom colour"></div>`:''}
+ ${mode==='scene'?`<div class="scg">${SCENES_WIZ.map(s=>`<button data-sc="${s[0]}" class="${P.sceneId===s[0]?'on':''}" ${ro?'disabled':''}><i style="background:${s[3]}"></i>${s[1]} ${s[2][lang==='th'?0:1]}${s[4]?' ⚠':''}</button>`).join('')}</div><p style="font-size:.8rem;color:var(--mut)">⚠ ${T('= ไฟเปลี่ยนเร็ว ต้องยืนยันก่อนใช้ · ซีนบางรายการอาจต่างกันตามเฟิร์มแวร์','= fast changing, needs confirmation · some scenes may differ by firmware')}</p>`:''}
+ <div class="kv" style="margin-top:.6rem"><b>${T('กำลังไฟโดยประมาณ','Est. power')}</b><span>${d.powerW!=null?d.powerW+' W':'—'}</span><b>${T('ชั่วโมงใช้งานสะสม','Hours on')}</b><span>${d.usage?nf(d.usage.onHours,1)+' h':'—'}</span><b>${T('จำนวนครั้งที่เปิด','On cycles')}</b><span>${d.usage?d.usage.cycles:'—'}</span></div></div>`}
+function bulbChips(){return `<div class="bulbs" id="bchips">${LT.devs.map(d=>{const on=d.pilot&&d.pilot.state&&d.online;return `<button data-sel="${d.mac}" class="${d.mac===LT.sel?'on':''}"><span class="dot ${!d.online?'bad':on?'on':'off'}"></span>${esc(d.name)}</button>`}).join('')}</div>`}
+function homeTiles(){const on=LT.devs.filter(d=>d.online&&d.pilot&&d.pilot.state).length,onl=LT.devs.filter(d=>d.online).length,w=LT.devs.reduce((a,d)=>a+(d.powerW||0),0);const td=todayS();
+ return `<div class="kp3"><div><small>${T('หลอดออนไลน์','Bulbs online')}</small><b>${onl}/${LT.devs.length}</b></div><div><small>${T('กำลังเปิดอยู่','Lit now')}</small><b>${on}</b></div><div><small>${T('กำลังไฟรวม (ประมาณ)','Power now (est.)')}</small><b>${nf(w,1)} W</b></div><div><small>${T('ค่าไฟต่อชั่วโมงตอนนี้','Cost per hour now')}</small><b>${nf(w/1000*LT.settings.tariff,3)} ${LT.settings.currency}</b></div></div>`}
+function alertsHTML(){const out=[];const now=new Date();
+ for(const a of LT.assets.filter(x=>x.status==='active')){const d=LT.devs.find(v=>v.mac===a.mac);const ex=addMonths(a.purchaseDate,a.warrantyMonths);
+  if(ex){const dl=daysBetween(now,ex);if(dl<0)out.push(['warn',`🧾 ${esc(a.name)}: ${T('หมดประกันแล้วเมื่อ','warranty ended')} ${fmtDate(ex)}`]);else if(dl<=60)out.push(['warn',`🧾 ${esc(a.name)}: ${T('ประกันจะหมดใน','warranty ends in')} ${dl} ${T('วัน','days')} (${fmtDate(ex)})`])}
+  if(d){const used=d.usage.onHours+(a.manualHours||0),pc=used/(a.ratedLifeH||25000)*100;if(pc>=80)out.push(['warn',`⏳ ${esc(a.name)}: ${T('ใช้งานไปแล้ว','life used')} ${nf(pc,0)}% (${nf(used,0)} h)`])}
+  if(!a.installDate)out.push(['',`📝 ${esc(a.name)}: ${T('ยังไม่ได้บันทึกวันที่ติดตั้ง','install date not recorded')}`])}
+ for(const d of LT.devs)if(!d.online)out.push(['bad',`📡 ${esc(d.name)}: ${T('ออฟไลน์','offline')}`]);
+ return out.map(a=>`<div class="alr ${a[0]}">${a[1]}</div>`).join('')}
+RENDER.home=()=>{
+ $('p_home').innerHTML=`<h2>💡 ${T('บ้านของคุณแบบ 3D','Your home in 3D')}</h2>${demoBanner()}<div id="alertBox">${connAlert()}</div><div id="tilesBox">${homeTiles()}</div>
+ <div class="ltgrid"><div><div class="vbar"><button data-v="room" class="${L3.view==='room'?'on':''}">🏠 ${T('ห้อง','Room')}</button><button data-v="bulb" class="${L3.view==='bulb'?'on':''}">💡 ${T('ดูตัวหลอด','Bulb close-up')}</button><button data-v="iso">${T('มุมเฉียง','Iso')}</button><button data-v="top">${T('มุมบน','Top')}</button><button data-v="front">${T('ด้านหน้า','Front')}</button></div>
+ <canvas id="cv3" class="cv3"></canvas><p style="font-size:.85rem;color:var(--mut)">${T('ลากเพื่อหมุน · ล้อเมาส์/หนีบนิ้วเพื่อซูม · สี ความสว่าง และแสงที่ตกลงบนพื้นเปลี่ยนตามหลอดจริง','Drag to rotate · wheel/pinch to zoom · colour, brightness and the pool of light follow your real bulbs')}</p></div>
+ <div><div id="chipBox">${bulbChips()}</div><div id="ctlBox">${ctlPanel(selDev())}</div><div id="almBox">${alertsHTML()}</div></div></div>`;
+ l3Mount();
+ const P=$('p_home');P.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v){if(b.dataset.v==='room'||b.dataset.v==='bulb'){L3.view=b.dataset.v;LS.s('cdw.lt.view',L3.view);l3Mount();P.querySelectorAll('.vbar [data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===L3.view))}else L3.sc.view(b.dataset.v);return}
+  ctlClick(b)};
+ P.oninput=ctlInput;P.onchange=ctlInput}
+function ctlClick(b){const mac=LT.sel,d=selDev();if(b.dataset.sel){LT.sel=b.dataset.sel;repaintLive(true);return}
+ if(b.dataset.m){LS.s(cmodeKey,b.dataset.m);repaintLive(true);return}
+ if(!d)return;
+ if(b.dataset.pw){ltSend(mac,{state:!(d.pilot&&d.pilot.state)})}
+ else if(b.dataset.tp){ltSend(mac,{temp:+b.dataset.tp,state:true})}
+ else if(b.dataset.sw){const c=b.dataset.sw;ltSend(mac,{r:parseInt(c.slice(1,3),16),g:parseInt(c.slice(3,5),16),b:parseInt(c.slice(5,7),16),state:true})}
+ else if(b.dataset.sc){ltSend(mac,{sceneId:+b.dataset.sc,state:true})}
+ else if(b.dataset.go){go(b.dataset.go)}}
+function ctlInput(e){const t=e.target,d=selDev();if(!d)return;LT.busyUntil=Date.now()+4000;
+ if(t.dataset.r==='dim'){$('vDim').textContent=t.value+'%';ltSend(d.mac,{dimming:+t.value,state:true},e.type==='input')}
+ else if(t.dataset.r==='temp'){$('vTemp').textContent=t.value+'K';ltSend(d.mac,{temp:+t.value,state:true},e.type==='input')}
+ else if(t.dataset.col){const c=t.value;ltSend(d.mac,{r:parseInt(c.slice(1,3),16),g:parseInt(c.slice(3,5),16),b:parseInt(c.slice(5,7),16),state:true},e.type==='input')}}
+function repaintLive(force){if(tab!=='home'&&tab!=='ctl')return;if(!force&&Date.now()<(LT.busyUntil||0))return;
+ if(tab==='home'){const t=$('tilesBox');if(!t)return;t.innerHTML=homeTiles();$('chipBox').innerHTML=bulbChips();$('ctlBox').innerHTML=ctlPanel(selDev());$('almBox').innerHTML=alertsHTML();$('alertBox').innerHTML=connAlert()}
+ else if(tab==='ctl'&&$('ctlHost')){$('ctlHost').innerHTML=ctlPanel(selDev());$('chipBox2').innerHTML=bulbChips()}}
+/* ---------- control & scenes tab ---------- */
+RENDER.ctl=()=>{
+ $('p_ctl').innerHTML=`<h2>🎛 ${T('ควบคุมทุกหลอดและซีน','All bulbs & scenes')}</h2>${demoBanner()}${connAlert()}
+ <div class="card"><h3 style="margin-top:0">${T('ควบคุมทั้งบ้าน','Whole home')}</h3><div class="vbar"><button class="btn" data-all='{"state":true}'>💡 ${T('เปิดทั้งหมด','All on')}</button><button class="btn ghost" data-all='{"state":false}'>🌑 ${T('ปิดทั้งหมด','All off')}</button><button class="btn ghost" data-all='{"dimming":30,"temp":2200}'>🌙 ${T('โหมดกลางคืน (30%, 2200K)','Night (30%, 2200K)')}</button><button class="btn ghost" data-all='{"dimming":100,"temp":5000}'>☀️ ${T('สว่างเต็มที่','Full bright')}</button></div></div>
+ <div class="ltgrid"><div><div id="chipBox2">${bulbChips()}</div><div id="ctlHost">${ctlPanel(selDev())}</div></div>
+ <div><div class="card"><h3 style="margin-top:0">✨ ${T('มู้ดของฉัน','My moods')}</h3><p style="font-size:.88rem;color:var(--mut)">${T('บันทึกค่าปัจจุบันของหลอดที่เลือกเป็นมู้ด แล้วเรียกใช้ได้ทันทีกับหลอดที่เลือก','Save the selected bulb’s current look as a mood and re-apply it in one tap.')}</p>
+ <div id="moods">${LT.scenes.map(s=>`<div style="display:flex;gap:.4rem;margin:.3rem 0"><button class="btn ghost" style="flex:1;text-align:left" data-mood="${s.id}">${esc(s.icon)} ${esc(s.name)}</button><button class="btn ghost" data-mdel="${s.id}" aria-label="delete">🗑</button></div>`).join('')||`<p>${T('ยังไม่มีมู้ด','No moods yet')}</p>`}</div>
+ <button class="btn" id="moodAdd">➕ ${T('บันทึกค่าปัจจุบันเป็นมู้ด','Save current look as mood')}</button></div></div></div>`;
+ const P=$('p_ctl');P.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.all){if(!canOp())return toast(T('ดูได้อย่างเดียว','Read-only'),true);try{await ltApi('POST','/api/all/set',JSON.parse(b.dataset.all));await ltLoadState();RENDER.ctl()}catch(er){toast(er.message,true)}return}
+  if(b.dataset.mood){const s=LT.scenes.find(x=>x.id===b.dataset.mood);if(s&&LT.sel)ltSend(LT.sel,s.action);return}
+  if(b.dataset.mdel){try{await ltApi('DELETE','/api/scenes/'+b.dataset.mdel);LT.scenes=await ltApi('GET','/api/scenes');RENDER.ctl()}catch(er){toast(er.message,true)}return}
+  if(b.id==='moodAdd'){const d=selDev();if(!d||!d.pilot)return;const n=await askText(T('ตั้งชื่อมู้ด','Mood name'),T('มู้ดใหม่','New mood'));if(!n)return;const p=d.pilot;const act={state:true,dimming:p.dimming||100};if(p.sceneId&&![4].includes(p.sceneId))act.sceneId=p.sceneId;else if((+p.r||0)+(+p.g||0)+(+p.b||0)>0){act.r=p.r;act.g=p.g;act.b=p.b}else act.temp=p.temp||2700;try{await ltApi('POST','/api/scenes',{name:n,icon:'✨',action:act});LT.scenes=await ltApi('GET','/api/scenes');RENDER.ctl()}catch(er){toast(er.message,true)}return}
+  ctlClick(b)};P.oninput=ctlInput;P.onchange=ctlInput}
+/* ---------- schedules ---------- */
+const DAYN=[['อา','Su'],['จ','Mo'],['อ','Tu'],['พ','We'],['พฤ','Th'],['ศ','Fr'],['ส','Sa']];
+const actTxt=a=>[a.state===false?T('ปิด','Turn off'):T('เปิด','Turn on'),a.dimming?a.dimming+'%':'',a.temp?a.temp+'K':'',a.sceneId?T('ซีน ','scene ')+a.sceneId:'',(a.r!=null)?hexc(a.r,a.g,a.b):''].filter(Boolean).join(' · ');
+RENDER.sched=()=>{
+ $('p_sched').innerHTML=`<h2>⏰ ${T('ตั้งเวลาเปิด–ปิด','Schedules')}</h2>${demoBanner()}${connAlert()}<p class="lead">${T('Bridge เป็นผู้ทำงานตามเวลา (ใช้เวลาของเครื่องที่รัน Bridge) จึงทำงานได้แม้ปิดเว็บ ซีนไฟกะพริบตั้งเวลาไม่ได้เพื่อความปลอดภัย','The bridge runs schedules itself (using its own clock), so they work with this page closed. Flashing scenes cannot be scheduled for safety.')}</p>
+ <div class="card"><h3 style="margin-top:0">➕ ${T('เพิ่มตารางเวลา','Add a schedule')}</h3><div class="fgrid">
+ <div><label>${T('ชื่อ','Name')}<input id="sN" maxlength="40" value="${T('เปิดไฟตอนเย็น','Evening light')}"></label></div>
+ <div><label>${T('เวลา','Time')}<input id="sT" type="time" value="18:30"></label></div>
+ <div><label>${T('การทำงาน','Action')}<select id="sA"><option value="on">${T('เปิด','Turn on')}</option><option value="off">${T('ปิด','Turn off')}</option></select></label></div>
+ <div><label>${T('ความสว่าง %','Brightness %')}<input id="sD" type="number" min="10" max="100" value="70"></label></div>
+ <div><label>${T('อุณหภูมิสี K','Colour temp K')}<input id="sK" type="number" min="2200" max="6500" step="100" value="2700"></label></div></div>
+ <p style="margin:.5rem 0 .2rem;font-weight:700">${T('วัน','Days')}</p><div class="bulbs" id="sDays">${DAYN.map((d,i)=>`<button data-d="${i}" class="on">${d[lang==='th'?0:1]}</button>`).join('')}</div>
+ <p style="margin:.5rem 0 .2rem;font-weight:700">${T('หลอด','Bulbs')}</p><div class="bulbs" id="sMacs">${LT.devs.map((d,i)=>`<button data-mac="${d.mac}" class="${i===0?'on':''}">${esc(d.name)}</button>`).join('')||T('ยังไม่มีหลอด','No bulbs')}</div>
+ <button class="btn" id="sAdd" ${canOp()?'':'disabled'}>${T('บันทึกตารางเวลา','Save schedule')}</button></div>
+ <h3>${T('ตารางเวลาทั้งหมด','All schedules')}</h3><div id="sList">${LT.scheds.map(s=>`<div class="asset" style="padding:.6rem .9rem"><div style="display:flex;justify-content:space-between;gap:.5rem;align-items:center"><div><b>${esc(s.name)}</b> <span class="chip ${s.enabled?'ok':''}">${s.enabled?T('เปิดใช้งาน','active'):T('ปิดอยู่','paused')}</span><div style="color:var(--mut);font-size:.9rem">⏰ ${s.time} · ${s.once?s.once:s.days.map(i=>DAYN[i][lang==='th'?0:1]).join(' ')} · ${actTxt(s.action)}<br>💡 ${s.macs.map(m=>esc((LT.devs.find(d=>d.mac===m)||{name:m}).name)).join(', ')}</div></div><div class="vbar"><button data-tg="${s.id}" data-en="${s.enabled?0:1}">${s.enabled?'⏸':'▶'}</button><button data-sd="${s.id}">🗑</button></div></div></div>`).join('')||`<p>${T('ยังไม่มีตารางเวลา','No schedules yet')}</p>`}</div>`;
+ const P=$('p_sched');P.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.closest('#sDays')||b.closest('#sMacs')){b.classList.toggle('on');return}
+  try{if(b.id==='sAdd'){const days=[...P.querySelectorAll('#sDays .on')].map(x=>+x.dataset.d),macs=[...P.querySelectorAll('#sMacs .on')].map(x=>x.dataset.mac);if(!macs.length)return toast(T('เลือกหลอดอย่างน้อย 1 ดวง','Pick at least one bulb'),true);
+    const act=$('sA').value==='off'?{state:false}:{state:true,dimming:+$('sD').value,temp:+$('sK').value};await ltApi('POST','/api/schedules',{name:$('sN').value,time:$('sT').value,days,macs,action:act});LT.scheds=await ltApi('GET','/api/schedules');toast(T('บันทึกแล้ว','Saved'));RENDER.sched()}
+   else if(b.dataset.tg){await ltApi('PUT','/api/schedules/'+b.dataset.tg,{enabled:b.dataset.en==='1'});LT.scheds=await ltApi('GET','/api/schedules');RENDER.sched()}
+   else if(b.dataset.sd){await ltApi('DELETE','/api/schedules/'+b.dataset.sd);LT.scheds=await ltApi('GET','/api/schedules');RENDER.sched()}else if(b.dataset.go)go(b.dataset.go)}catch(er){toast(er.message,true)}}}
+/* ---------- energy ---------- */
+function barChart(vals,labels,unit,color='var(--ac)'){const w=640,h=190,n=vals.length,mx=Math.max(...vals,.0001),bw=(w-40)/n;
+ return `<svg viewBox="0 0 ${w} ${h}" style="width:100%"><text x="4" y="14" font-size="11" fill="var(--mut)">${nf(mx,3)} ${unit}</text>${vals.map((v,i)=>{const bh=v/mx*(h-50);return `<rect x="${36+i*bw+1}" y="${h-28-bh}" width="${Math.max(1,bw-2)}" height="${bh}" rx="2" fill="${color}"><title>${labels[i]}: ${nf(v,3)} ${unit}</title></rect>`}).join('')}<text x="36" y="${h-8}" font-size="10" fill="var(--mut)">${labels[0]}</text><text x="${w-4}" y="${h-8}" text-anchor="end" font-size="10" fill="var(--mut)">${labels[n-1]}</text><line x1="34" y1="${h-28}" x2="${w}" y2="${h-28}" stroke="var(--line)"/></svg>`}
+RENDER.energy=async()=>{
+ $('p_energy').innerHTML=`<h2>⚡ ${T('พลังงานและค่าไฟ','Energy & cost')}</h2>${demoBanner()}${connAlert()}<p>${T('กำลังโหลด…','Loading…')}</p>`;
+ const S=LT.settings,per=[];let all={};
+ for(const d of LT.devs){let u={days:{}};try{u=await ltApi('GET','/api/usage?mac='+d.mac)}catch(e){}per.push({d,u});for(const[k,v]of Object.entries(u.days||{})){all[k]=all[k]||{onSec:0,wh:0};all[k].onSec+=v.onSec;all[k].wh+=v.wh}}
+ const N=30,days=[];for(let i=N-1;i>=0;i--){const dt=new Date(Date.now()-i*864e5);days.push(todayS(dt))}
+ const kwh=days.map(k=>(all[k]?all[k].wh:0)/1000),hrs=days.map(k=>(all[k]?all[k].onSec:0)/3600),lab=days.map(k=>k.slice(5));
+ const sum=a=>a.reduce((x,y)=>x+y,0),k30=sum(kwh),h30=sum(hrs),life=per.reduce((a,x)=>a+(x.u.wh||0),0)/1000,lifeH=per.reduce((a,x)=>a+(x.u.onSec||0),0)/3600,nowW=LT.devs.reduce((a,d)=>a+(d.powerW||0),0);
+ const avgW=h30>0?sum(kwh)*1000/h30:0,inc=h30*60/1000;
+ $('p_energy').innerHTML=`<h2>⚡ ${T('พลังงานและค่าไฟ','Energy & cost')}</h2>${demoBanner()}${connAlert()}
+ <div class="alr">ℹ️ ${T('ตัวเลขนี้ “ประมาณ” จากกำลังพิกัด (8.5 W) × ระดับความสว่าง ไม่ใช่ค่าที่วัดจริง หลอดไม่มีมิเตอร์ในตัว ถ้าต้องการค่าจริงให้ใช้เครื่องวัดกำลังไฟแยกต่างหาก','These are ESTIMATES from rated power (8.5 W) × brightness, not measurements — the bulb has no built-in meter. Use a separate power meter for true values.')}</div>
+ <div class="kp3"><div><small>${T('กำลังไฟตอนนี้','Power now')}</small><b>${nf(nowW,1)} W</b></div><div><small>${T('ใช้ 30 วัน','Last 30 days')}</small><b>${nf(k30,3)} kWh</b></div><div><small>${T('ค่าไฟ 30 วัน','Cost, 30 days')}</small><b>${nf(k30*S.tariff,2)} ${S.currency}</b></div><div><small>${T('ชั่วโมงเปิด 30 วัน','Hours on, 30 d')}</small><b>${nf(h30,1)} h</b></div><div><small>${T('สะสมตั้งแต่เริ่มบันทึก','Since logging began')}</small><b>${nf(life,2)} kWh</b></div><div><small>${T('ประหยัดเทียบหลอดไส้ 60 W','Saved vs a 60 W incandescent')}</small><b>${nf(Math.max(0,inc-k30),2)} kWh (${nf(Math.max(0,inc-k30)*S.tariff,2)} ${S.currency})</b></div></div>
+ <div class="card"><h3 style="margin-top:0">${T('พลังงานรายวัน (kWh)','Daily energy (kWh)')}</h3>${barChart(kwh,lab,'kWh')}</div>
+ <div class="card"><h3 style="margin-top:0">${T('ชั่วโมงเปิดรายวัน (h)','Daily hours on (h)')}</h3>${barChart(hrs,lab,'h','#2e9b6b')}</div>
+ <div class="card"><h3 style="margin-top:0">${T('รายหลอด','Per bulb')}</h3><table class="tbl"><tr><th>${T('หลอด','Bulb')}</th><th>${T('ชั่วโมงสะสม','Hours')}</th><th>${T('เปิด (ครั้ง)','Cycles')}</th><th>kWh</th><th>${T('ค่าไฟ','Cost')}</th><th>W</th></tr>${per.map(x=>`<tr><td>${esc(x.d.name)}</td><td>${nf(x.u.onSec/3600,1)}</td><td>${x.u.cycles}</td><td>${nf(x.u.wh/1000,3)}</td><td>${nf(x.u.wh/1000*S.tariff,2)} ${S.currency}</td><td>${x.d.powerW??'—'}</td></tr>`).join('')}</table></div>
+ <div class="card"><h3 style="margin-top:0">⚙ ${T('ตั้งค่าการคำนวณ','Estimation settings')}</h3><div class="fgrid"><div><label>${T('อัตราค่าไฟ (/kWh)','Tariff (per kWh)')}<input id="eT" type="number" step="0.01" min="0" value="${S.tariff}"></label></div><div><label>${T('กำลังพิกัด (W) — บนกล่อง 8.5','Rated W — box says 8.5')}<input id="eR" type="number" step="0.1" min="0.5" value="${S.ratedW}"></label></div><div><label>${T('กำลังขณะปิด (W) — ค่าสมมติ','Standby W — assumption')}<input id="eS" type="number" step="0.1" min="0" value="${S.standbyW}"></label></div></div><button class="btn" id="eSave" ${isAdm()?'':'disabled'}>${T('บันทึก (ต้องเป็นผู้ดูแล)','Save (admin only)')}</button><p style="font-size:.85rem;color:var(--mut)">${T('อัตราค่าไฟและกำลังขณะปิดเป็นค่าสมมติที่แก้ได้ — โปรดใช้อัตราตามบิลค่าไฟของคุณ','Tariff and standby are editable assumptions — use the rate on your own electricity bill.')}</p></div>`;
+ $('eSave').onclick=async()=>{try{await ltApi('PUT','/api/settings',{tariff:+$('eT').value,ratedW:+$('eR').value,standbyW:+$('eS').value});await ltLoadAll();toast(T('บันทึกแล้ว','Saved'));RENDER.energy()}catch(e){toast(e.message,true)}}}
+
+/* CoreDash Light — UI part 2: assets/warranty, safety, setup, boot */
+const FIX={open:['โคมเปิดโล่ง','Open fixture'],recessed:['ดาวน์ไลท์ฝังฝ้า','Recessed downlight'],enclosed:['โคมปิดทึบ','Enclosed fixture'],outdoor:['ภายนอก/เปียกชื้น','Outdoor / damp'],other:['อื่น ๆ','Other']};
+function warrantyInfo(a){const ex=addMonths(a.purchaseDate,a.warrantyMonths);if(!ex)return{cls:'',txt:T('ยังไม่ระบุวันซื้อ','Purchase date missing'),ex:null};const dl=daysBetween(new Date(),ex);
+ return dl<0?{cls:'bad',txt:T('หมดประกันแล้ว','Warranty ended'),ex,dl}:dl<=60?{cls:'warn',txt:T(`เหลือ ${dl} วัน`,`${dl} days left`),ex,dl}:{cls:'ok',txt:T(`ยังอยู่ในประกัน (เหลือ ${dl} วัน)`,`In warranty (${dl} days left)`),ex,dl}}
+function lifeInfo(a){const d=LT.devs.find(v=>v.mac===a.mac);const used=a.status==='replaced'?(a.finalHours||0):((d?d.usage.onHours:0)+(a.manualHours||0));const pc=used/(a.ratedLifeH||25000)*100;
+ let proj=null;if(a.status==='active'&&a.installDate){const days=Math.max(1,daysBetween(new Date(a.installDate+'T00:00:00'),new Date()));const perDay=used/days;if(perDay>0.01)proj=new Date(Date.now()+Math.max(0,(a.ratedLifeH-used)/perDay)*864e5)}return{used,pc,proj}}
+function assetCard(a){const w=warrantyInfo(a),l=lifeInfo(a),old=a.status==='replaced';
+ return `<div class="asset ${old?'old':''}" data-id="${a.id}"><div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap"><h3>${old?'🗄':'💡'} ${esc(a.name||a.model)}</h3><div>${old?`<span class="chip">${T('เปลี่ยนแล้ว','replaced')} ${fmtS(a.replacedDate)}</span>`:`<span class="chip ${w.cls}">🧾 ${w.txt}</span>`}</div></div>
+ <div class="kv"><b>${T('รุ่น','Model')}</b><span>${esc(a.model)}${a.serial?' · S/N '+esc(a.serial):''}</span><b>${T('โคม/ตำแหน่ง','Fixture')}</b><span>${FIX[a.fixture]?FIX[a.fixture][lang==='th'?0:1]:''} · ${esc(a.room||'')}</span>
+ <b>${T('วันที่ซื้อ','Purchased')}</b><span>${fmtS(a.purchaseDate)} · ${esc(a.store||'—')} · ${T('ใบเสร็จ','invoice')} ${esc(a.invoiceNo||'—')} · ${a.price?nf(a.price,0)+' '+LT.settings.currency:''}</span>
+ <b>${T('วันที่ติดตั้ง','Installed')}</b><span>${fmtS(a.installDate)}${a.mfgDate?' · '+T('ผลิต','made')+' '+fmtS(a.mfgDate):''}</span>
+ <b>${T('ประกันถึง','Warranty until')}</b><span>${w.ex?fmtDate(w.ex):'—'} (${a.warrantyMonths} ${T('เดือน — ค่าตัวอย่าง ตรวจสอบกับใบรับประกันจริง','months — example, verify with the real warranty card')})</span>
+ <b>${T('อายุใช้งาน','Life used')}</b><span>${nf(l.used,0)} / ${nf(a.ratedLifeH,0)} h (${nf(l.pc,1)}%)${l.proj?' · '+T('คาดว่าครบอายุ','projected end')+' '+fmtDate(l.proj):''}${old?` · ${nf(a.finalKwh||0,2)} kWh · ${a.finalCycles||0} ${T('ครั้ง','cycles')}`:''}</span>
+ ${old&&a.replacedReason?`<b>${T('เหตุผลที่เปลี่ยน','Reason')}</b><span>${esc(a.replacedReason)}</span>`:''}</div>
+ <div class="meter" style="margin:.5rem 0"><i style="width:${clampN(l.pc,0,100)}%;background:${l.pc>=90?'var(--bad)':l.pc>=70?'var(--warn)':'var(--ok)'}"></i></div>
+ ${a.fixture==='enclosed'||a.fixture==='recessed'?`<div class="alr">${T('โคมแบบฝัง/ปิดทึบ ความร้อนสะสมได้ ตรวจว่าโคมรองรับหลอดและกำลังไฟนี้ หากหลอดดับบ่อย/ร้อนจัดให้ปรึกษาช่างหรือย้ายไปโคมเปิด','Recessed/enclosed fixtures trap heat. Check the fixture accepts this bulb and wattage; if it trips off or runs hot, ask an electrician or move it to an open fixture.')}</div>`:''}
+ ${a.fixture==='outdoor'?`<div class="alr bad">${T('กล่องไม่ระบุระดับ IP ห้ามใช้ภายนอก/ที่เปียกชื้น','The box states no IP rating — do not use outdoors / in damp places.')}</div>`:''}
+ <div class="vbar">${a.receipt?`<button data-rv="${a.id}">🧾 ${T('ดูใบเสร็จ','View receipt')} (${nf(a.receipt.size/1024,0)} KB)</button>`:''}<button data-up="${a.id}" ${canOp()?'':'disabled'}>📎 ${T(a.receipt?'เปลี่ยนไฟล์ใบเสร็จ':'แนบใบเสร็จ','Attach receipt')}</button>${old?'':`<button data-ed="${a.id}" ${isAdm()?'':'disabled'}>✏️ ${T('แก้ไข','Edit')}</button><button data-rp="${a.id}" ${isAdm()?'':'disabled'}>🔄 ${T('เปลี่ยนหลอดใหม่','Replace bulb')}</button>`}<button data-pr="${a.id}">🖨 ${T('พิมพ์ใบบันทึก','Print sheet')}</button>${isAdm()?`<button data-dl="${a.id}">🗑</button>`:''}</div></div>`}
+function assetForm(a,title){const v=k=>esc(a[k]??'');const isNew=!a.id;
+ return `<h3 style="margin-top:0">${title}</h3><div class="fgrid">
+ <div><label>${T('ชื่อ/ตำแหน่ง','Name')}<input id="f_name" maxlength="80" value="${v('name')}"></label></div>
+ <div><label>${T('หลอดที่ผูก','Bulb')}<select id="f_mac"><option value="">—</option>${LT.devs.map(d=>`<option value="${d.mac}" ${a.mac===d.mac?'selected':''}>${esc(d.name)}</option>`).join('')}</select></label></div>
+ <div><label>${T('รุ่น','Model')}<input id="f_model" maxlength="80" value="${esc(a.model||'PHI WFB 8.5W A60 E27 822-65 RGB')}"></label></div>
+ <div><label>${T('ซีเรียล (ถ้ามี)','Serial')}<input id="f_serial" maxlength="60" value="${v('serial')}"></label></div>
+ <div><label>${T('ชนิดโคม','Fixture')}<select id="f_fixture">${Object.entries(FIX).map(([k,x])=>`<option value="${k}" ${a.fixture===k?'selected':''}>${x[lang==='th'?0:1]}</option>`).join('')}</select></label></div>
+ <div><label>${T('ห้อง','Room')}<input id="f_room" maxlength="60" value="${v('room')}"></label></div>
+ <div><label>${T('ร้านที่ซื้อ','Store')}<input id="f_store" maxlength="80" value="${v('store')}"></label></div>
+ <div><label>${T('เลขที่ใบเสร็จ','Invoice no.')}<input id="f_invoiceNo" maxlength="60" value="${v('invoiceNo')}"></label></div>
+ <div><label>${T('ราคา','Price')}<input id="f_price" type="number" min="0" value="${a.price||''}"></label></div>
+ <div><label>${T('วันที่ซื้อ','Purchase date')}<input id="f_purchaseDate" type="date" value="${v('purchaseDate')}"></label></div>
+ <div><label>${T('วันที่ติดตั้ง','Install date')}<input id="f_installDate" type="date" value="${v('installDate')||todayS()}"></label></div>
+ <div><label>${T('วันที่ผลิต (บนกล่อง 01/05/2568)','Mfg date (box: 01/05/2025)')}<input id="f_mfgDate" type="date" value="${esc(a.mfgDate||'2025-05-01')}"></label></div>
+ <div><label>${T('ระยะประกัน (เดือน) — ดูใบรับประกันจริง','Warranty months — see real card')}<input id="f_warrantyMonths" type="number" min="0" max="240" value="${a.warrantyMonths??24}"></label></div>
+ <div><label>${T('อายุพิกัด (ชม.)','Rated life (h)')}<input id="f_ratedLifeH" type="number" min="100" value="${a.ratedLifeH||25000}"></label></div>
+ <div><label>${T('ชั่วโมงใช้งานก่อนติดตั้งระบบ','Hours before tracking')}<input id="f_manualHours" type="number" min="0" value="${a.manualHours||0}"></label></div></div>
+ <label style="display:block;margin-top:.5rem;font-weight:700;font-size:.88rem">${T('หมายเหตุ','Notes')}<textarea id="f_notes" maxlength="500" rows="2" style="width:100%;font:inherit;padding:.45rem;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)">${v('notes')}</textarea></label>
+ <div class="vbar"><button class="btn" id="fSave">${T('บันทึก','Save')}</button><button class="btn ghost" id="fCancel">${T('ยกเลิก','Cancel')}</button></div>`}
+function readAssetForm(){const o={};['name','mac','model','serial','fixture','room','store','invoiceNo','price','purchaseDate','installDate','mfgDate','warrantyMonths','ratedLifeH','manualHours','notes'].forEach(k=>{const e=$('f_'+k);if(e)o[k]=e.value});['price','warrantyMonths','ratedLifeH','manualHours'].forEach(k=>o[k]=+o[k]||0);return o}
+async function reloadAssets(){LT.assets=await ltApi('GET','/api/assets')}
+async function viewReceipt(id){try{const blob=await ltApi('GET','/api/assets/'+id+'/receipt',undefined,{blob:true});const url=URL.createObjectURL(blob);
+ const img=blob.type.startsWith('image/');modal(`<h3 style="margin-top:0">🧾 ${T('ใบเสร็จ / ใบรับประกัน','Receipt / warranty')}</h3>${img?`<img src="${url}" alt="receipt" style="max-width:100%;border-radius:10px">`:`<p>PDF — ${T('ดาวน์โหลดเพื่อเปิดดู','download to open')}</p>`}<div class="vbar"><a class="btn" href="${url}" download="receipt-${id}.${img?(blob.type.split('/')[1]||'img'):'pdf'}">⬇ ${T('ดาวน์โหลด','Download')}</a><button class="btn ghost" onclick="closeModal()">${T('ปิด','Close')}</button></div>`)}catch(e){toast(e.message,true)}}
+function pickReceipt(id){const i=document.createElement('input');i.type='file';i.accept='image/jpeg,image/png,image/webp,application/pdf';i.onchange=async()=>{const f=i.files[0];if(!f)return;if(f.size>6*1024*1024)return toast(T('ไฟล์ใหญ่เกิน 6 MB','File larger than 6 MB'),true);try{await ltApi('PUT','/api/assets/'+id+'/receipt',f,{raw:true,ct:f.type,file:f});await reloadAssets();toast(T('แนบใบเสร็จแล้ว','Receipt attached'));RENDER.assets()}catch(e){toast(e.message,true)}};i.click()}
+function replaceWizard(a){const m=modal(`<h3 style="margin-top:0">🔄 ${T('เปลี่ยนหลอดใหม่','Replace bulb')}</h3>
+ <div class="alr bad">⚡ ${T('ปิดเบรกเกอร์/สวิตช์ไฟวงจรนี้ก่อน รอหลอดเดิมเย็น แล้วจึงถอดหลอด — ห้ามใช้มือเปียก','Switch the circuit breaker OFF, let the old bulb cool, then unscrew — never with wet hands.')}</div>
+ <p>${T('ระบบจะปิดประวัติหลอดเดิม (ชั่วโมงใช้งาน/kWh/จำนวนครั้ง) และสร้างรายการหลอดใหม่ที่ผูกกับเดิม','The old bulb’s record (hours/kWh/cycles) is closed and a new linked record is created.')}</p>
+ <div class="fgrid"><div><label>${T('วันที่เปลี่ยน','Date')}<input id="r_date" type="date" value="${todayS()}"></label></div><div><label>${T('เหตุผล','Reason')}<select id="r_reason"><option>${T('ครบอายุ','End of life')}</option><option>${T('เสีย/ดับ','Failed')}</option><option>${T('อัปเกรด','Upgrade')}</option><option>${T('ใช้ประกัน','Warranty claim')}</option></select></label></div>
+ <div><label>${T('ใบเสร็จใหม่ เลขที่','New invoice no.')}<input id="r_inv" maxlength="60"></label></div><div><label>${T('วันที่ซื้อใหม่','New purchase date')}<input id="r_pd" type="date" value="${todayS()}"></label></div><div><label>${T('ราคาใหม่','New price')}<input id="r_price" type="number" min="0"></label></div><div><label>${T('ร้าน','Store')}<input id="r_store" maxlength="80" value="${esc(a.store||'')}"></label></div></div>
+ <div class="vbar"><button class="btn" id="rOk">${T('ยืนยันเปลี่ยน','Confirm replace')}</button><button class="btn ghost" id="rNo">${T('ยกเลิก','Cancel')}</button></div>`);
+ m.querySelector('#rNo').onclick=closeModal;m.querySelector('#rOk').onclick=async()=>{try{await ltApi('POST','/api/assets/'+a.id+'/replace',{date:$('r_date').value,reason:$('r_reason').value,newAsset:{installDate:$('r_date').value,invoiceNo:$('r_inv').value,purchaseDate:$('r_pd').value,price:+$('r_price').value||0,store:$('r_store').value,warrantyMonths:a.warrantyMonths,mac:a.mac,name:a.name,room:a.room,model:a.model,fixture:a.fixture}});await reloadAssets();closeModal();toast(T('เปลี่ยนหลอดแล้ว','Bulb replaced'));RENDER.assets()}catch(e){toast(e.message,true)}}}
+function printSheet(a){const w=warrantyInfo(a),l=lifeInfo(a);let p=$('printPaper');if(!p){p=document.createElement('div');p.id='printPaper';document.body.appendChild(p)}
+ const row=(k,v)=>`<tr><th style="width:35%">${k}</th><td>${esc(v)}</td></tr>`;
+ p.innerHTML=`<h2>CoreDash Light — ${T('ใบบันทึกหลอดไฟและการรับประกัน','Bulb & warranty record')}</h2><table>${row(T('ชื่อ/ตำแหน่ง','Name'),a.name)}${row(T('รุ่น','Model'),a.model)}${row('S/N',a.serial||'—')}${row(T('ชนิดโคม','Fixture'),FIX[a.fixture]?FIX[a.fixture][lang==='th'?0:1]:'')}${row(T('ร้านที่ซื้อ','Store'),a.store||'—')}${row(T('เลขที่ใบเสร็จ','Invoice no.'),a.invoiceNo||'—')}${row(T('วันที่ซื้อ','Purchased'),fmtS(a.purchaseDate))}${row(T('วันที่ติดตั้ง','Installed'),fmtS(a.installDate))}${row(T('ผลิต','Manufactured'),fmtS(a.mfgDate))}${row(T('ระยะประกัน','Warranty'),a.warrantyMonths+' '+T('เดือน','months')+' → '+(w.ex?fmtDate(w.ex):'—'))}${row(T('ชั่วโมงใช้งาน','Hours used'),nf(l.used,0)+' / '+nf(a.ratedLifeH,0))}${a.status==='replaced'?row(T('เปลี่ยนเมื่อ','Replaced'),fmtS(a.replacedDate)+' — '+(a.replacedReason||'')):''}${row(T('หมายเหตุ','Notes'),a.notes||'—')}</table><p style="font-size:10pt">${T('ระยะประกันเป็นค่าที่ผู้ใช้กรอก ให้ยึดตามใบรับประกันของผู้จัดจำหน่าย','Warranty length is user-entered; the distributor’s warranty card prevails.')}</p>`;
+ document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),500)}
+function csvExport(){const q=v=>'"'+String(v??'').replace(/"/g,'""').replace(/^([=+\-@])/,"'$1")+'"';const cols=['name','model','serial','fixture','room','store','invoiceNo','purchaseDate','installDate','mfgDate','price','warrantyMonths','ratedLifeH','status','replacedDate','replacedReason','finalHours','finalKwh','finalCycles'];
+ const csv='﻿'+cols.join(',')+'\n'+LT.assets.map(a=>cols.map(c=>q(a[c])).join(',')).join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download='coredash-light-assets.csv';l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+RENDER.assets=async()=>{
+ if(LT.mode==='live'||!LT.assets.length)try{await reloadAssets()}catch(e){}
+ const act=LT.assets.filter(a=>a.status==='active'),old=LT.assets.filter(a=>a.status==='replaced');
+ $('p_assets').innerHTML=`<h2>🧾 ${T('ทะเบียนหลอด · วันติดตั้ง · ใบเสร็จ · รับประกัน','Bulb register · install · receipt · warranty')}</h2>${demoBanner()}${connAlert()}
+ <div class="card"><h3 style="margin-top:0">📦 ${T('ข้อมูลจากกล่อง (ที่คุณถ่ายรูปมา)','Data from your box photos')}</h3><div class="kv"><b>${T('รุ่น','Model')}</b><span>PHI WFB 8.5W A60 E27 822-65 RGB</span><b>${T('ไฟ','Power')}</b><span>8.5 W (≈ 60 W) · 806 lm · 98 lm/W · 220–240 V 50/60 Hz</span><b>${T('แสง','Light')}</b><span>2,200–6,500 K · RGB · CRI 80</span><b>${T('ขนาด/ขั้ว','Size / base')}</b><span>60×60×111 mm · E27</span><b>${T('เชื่อมต่อ','Connectivity')}</b><span>Wi-Fi + Bluetooth · Matter</span><b>${T('อายุที่ระบุ','Rated life')}</b><span>25,000 h / 25 ${T('ปี','years')} · ${T('ทดสอบถึง 6,000 ชม.','tested to 6,000 h')}</span><b>${T('วันผลิต','Mfg date')}</b><span>01/05/2568 (2025)</span><b>${T('มาตรฐาน','Standards')}</b><span>TIS 1955-2551 / TIS 2780-2562 · NBTC</span><b>${T('ผู้จัดจำหน่าย','Distributor')}</b><span>Signify Commercial (Thailand)</span></div><p style="font-size:.85rem;color:var(--mut)">${T('ระยะเวลารับประกันไม่ปรากฏบนกล่อง — ช่องรับประกันด้านล่างเป็นค่าตัวอย่าง 24 เดือนที่แก้ได้ โปรดดูใบรับประกัน/ใบเสร็จจริง','The box does not state the warranty length — the field below is an editable 24-month example. Check your real warranty card / invoice.')}</p></div>
+ <div class="vbar"><button class="btn" id="aNew" ${isAdm()?'':'disabled'}>➕ ${T('ลงทะเบียนหลอด','Register a bulb')}</button><button class="btn ghost" id="aCsv">⬇ CSV</button></div>
+ <h3>${T('หลอดที่ใช้งานอยู่','Active bulbs')}</h3>${act.map(assetCard).join('')||`<p>${T('ยังไม่มีการลงทะเบียน','Nothing registered yet')}</p>`}
+ ${old.length?`<h3>🗄 ${T('ประวัติการเปลี่ยนหลอด','Replacement history')}</h3>${old.map(assetCard).join('')}`:''}`;
+ const P=$('p_assets');P.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const A=id=>LT.assets.find(x=>x.id===id);
+  try{if(b.id==='aNew'){const m=modal(assetForm({},T('ลงทะเบียนหลอดใหม่','Register a bulb')));m.querySelector('#fCancel').onclick=closeModal;m.querySelector('#fSave').onclick=async()=>{try{await ltApi('POST','/api/assets',readAssetForm());await reloadAssets();closeModal();RENDER.assets()}catch(er){toast(er.message,true)}}}
+  else if(b.id==='aCsv')csvExport();
+  else if(b.dataset.ed){const a=A(b.dataset.ed);const m=modal(assetForm(a,T('แก้ไขข้อมูล','Edit')));m.querySelector('#fCancel').onclick=closeModal;m.querySelector('#fSave').onclick=async()=>{try{await ltApi('PUT','/api/assets/'+a.id,readAssetForm());await reloadAssets();closeModal();RENDER.assets()}catch(er){toast(er.message,true)}}}
+  else if(b.dataset.rv)viewReceipt(b.dataset.rv);else if(b.dataset.up)pickReceipt(b.dataset.up);else if(b.dataset.rp)replaceWizard(A(b.dataset.rp));else if(b.dataset.pr)printSheet(A(b.dataset.pr));
+  else if(b.dataset.dl){if(confirm(T('ลบรายการนี้ถาวร? (ย้อนกลับไม่ได้)','Delete this record permanently? This cannot be undone.'))){await ltApi('DELETE','/api/assets/'+b.dataset.dl);await reloadAssets();RENDER.assets()}}}catch(er){toast(er.message,true)}}}
+/* ---------- safety ---------- */
+const CHK={elec:[['breaker',['ปิดเบรกเกอร์วงจรนั้นก่อนติดตั้ง/เปลี่ยนหลอดทุกครั้ง และทดสอบว่าไฟดับจริง','Switch the circuit breaker off before fitting/replacing, and confirm it is dead']],['cool',['รอหลอดเย็นก่อนถอด — โคมฝังฝ้าร้อนจัด','Let the bulb cool first — recessed fixtures get very hot']],['dry',['มือแห้ง ยืนบนบันไดที่มั่นคง (ไม่ใช่เก้าอี้)','Dry hands, stable ladder (not a chair)']],['dimmer',['ห้ามใช้กับสวิตช์หรี่ไฟ (dimmer) ที่ผนัง — ใช้ความสว่างจากแอปแทน','Never on a wall dimmer — dim from the app instead']],['sw',['สวิตช์ผนังต้องเปิดค้างไว้ ไม่เช่นนั้นหลอดไม่มีไฟ/ควบคุมไม่ได้','Wall switch must stay ON, otherwise the bulb has no power / cannot be controlled']],['wet',['กล่องไม่ระบุ IP — ห้ามใช้ในห้องน้ำ/กลางแจ้ง','No IP rating on the box — not for bathrooms / outdoors']],['emerg',['หลอดสมาร์ทไม่ใช่ไฟฉุกเฉิน — ต้องมีไฟฉุกเฉิน/ไฟฉายแยกต่างหาก','A smart bulb is not emergency lighting — keep a separate torch / emergency light']]],
+ fix:[['fit',['วัดช่องโคมให้พอดี: หลอด Ø 60 mm × ยาว 111 mm และฐาน E27','Check the fixture fits Ø60 mm × 111 mm and an E27 socket']],['rate',['ดูฉลากโคมว่ารองรับหลอด LED และกำลังไม่ต่ำกว่า 8.5 W (หลอดนี้เทียบเท่า 60 W)','Check the fixture label allows LED bulbs of ≥ 8.5 W']],['heat',['โคมฝังปิดทึบ — ความร้อนสะสม ถ้าหลอดกะพริบ/ดับเอง/ตัวหลอดร้อนจัด ให้เลิกใช้และปรึกษาช่าง','Enclosed recessed fixture traps heat — if it flickers, cuts out or is very hot, stop and ask an electrician']],['wifi',['ฝ้า/โคมโลหะบังสัญญาณ Wi-Fi — ตรวจสัญญาณ (RSSI) ในหน้าควบคุม','Metal fixtures/ceilings weaken Wi-Fi — check RSSI in the control panel']]],
+ net:[['iot',['ให้หลอดอยู่ Wi-Fi แยก (IoT/Guest) 2.4 GHz — API ภายในของ WiZ ไม่มีการยืนยันตัวตน','Put bulbs on a separate IoT/guest 2.4 GHz Wi-Fi — the WiZ local API has no authentication']],['nopf',['ห้ามทำ port-forward/เปิดหลอดสู่อินเทอร์เน็ต เข้าจากภายนอกผ่าน Tailscale/Cloudflare Tunnel เท่านั้น','Never port-forward or expose bulbs; remote access only via Tailscale / Cloudflare Tunnel']],['tok',['เก็บโทเคนในตัวจัดการรหัสผ่าน ห้ามอัปโหลดขึ้น GitHub (bridge.config.json อยู่ใน .gitignore)','Keep tokens in a password manager; never upload to GitHub (bridge.config.json is git-ignored)']],['rot',['หมุนโทเคนใหม่ (--rotate) เมื่อเปลี่ยนมือผู้ใช้/โทเคนหลุด','Rotate tokens (--rotate) when people change or a token leaks']],['fw',['อัปเดตเฟิร์มแวร์หลอดในแอป WiZ เป็นระยะ','Update bulb firmware in the WiZ app regularly']],['rst',['ก่อนขาย/ทิ้งหลอด ให้รีเซ็ตโรงงาน (เปิด–ปิด 5 ครั้ง) เพื่อลบ Wi-Fi ที่จำไว้','Factory-reset (5 on/off cycles) before selling/discarding to erase stored Wi-Fi']]]};
+function chkBlock(k,title){const st=JSON.parse(LS.g('cdw.lt.chk','{}'));const n=CHK[k].filter(x=>st[k+'.'+x[0]]).length;return `<div class="card chkl"><h3 style="margin-top:0">${title} <span class="chip ${n===CHK[k].length?'ok':''}">${n}/${CHK[k].length}</span></h3>${CHK[k].map(x=>`<label><input type="checkbox" data-k="${k}.${x[0]}" ${st[k+'.'+x[0]]?'checked':''}> <span>${x[1][lang==='th'?0:1]}</span></label>`).join('')}</div>`}
+RENDER.safety=async()=>{
+ let aud='';if(LT.mode==='demo'||LT.role==='admin'){try{const a=await ltApi('GET','/api/audit?n=40');aud=`<div class="card"><h3 style="margin-top:0">📜 ${T('บันทึกการใช้งาน (Audit log)','Audit log')}</h3><div style="max-height:260px;overflow:auto"><table class="tbl"><tr><th>${T('เวลา','Time')}</th><th>${T('ผู้ใช้','Who')}</th><th>IP</th><th>${T('การกระทำ','Action')}</th><th>${T('เป้าหมาย','Target')}</th></tr>${(Array.isArray(a)?a:a.entries||[]).slice(0,40).map(r=>`<tr><td>${esc((r.ts||'').replace('T',' ').slice(0,19))}</td><td>${esc(r.who||r.role||'')}</td><td>${esc(r.ip||'')}</td><td>${esc(r.action||r.a||'')}</td><td>${esc(r.target||r.t||'')}</td></tr>`).join('')}</table></div></div>`}catch(e){}}
+ const sec=LT.mode==='live'?[['🔒 '+T('รับเฉพาะเครือข่ายภายใน (Private/Tailscale)','Private / Tailscale clients only'),1],['🔑 '+T('โทเคน 3 ระดับ viewer/operator/admin','3 token roles'),1],['⛔ '+T('ล็อก 10 นาที หลังใส่โทเคนผิด 5 ครั้ง','10-min lockout after 5 wrong tokens'),1],['🧱 CSP · '+T('ห้ามฝังกรอบ','no framing'),1],['📎 '+T('ตรวจชนิดไฟล์ใบเสร็จด้วย magic bytes','receipt magic-byte check'),1]]:[['🧪 '+T('โหมดทดลองไม่ได้ควบคุมหลอดจริง จึงไม่มีการป้องกันฝั่ง Bridge','Demo mode: no bridge-side protection in use'),0]];
+ $('p_safety').innerHTML=`<h2>🛡 ${T('ความปลอดภัย','Safety & security')}</h2>${demoBanner()}
+ <div class="card"><h3 style="margin-top:0">${T('สถานะระบบป้องกัน','Protection status')}</h3>${sec.map(s=>`<div class="alr ${s[1]?'':'warn'}">${s[0]}</div>`).join('')}</div>
+ ${chkBlock('elec','⚡ '+T('ความปลอดภัยทางไฟฟ้า','Electrical safety'))}${chkBlock('fix','🔦 '+T('โคมของคุณ (ดาวน์ไลท์ฝังฝ้า)','Your fixture (recessed downlight)'))}${chkBlock('net','🌐 '+T('ความปลอดภัยเครือข่าย','Network security'))}
+ <div class="card"><h3 style="margin-top:0">👁 ${T('แสงกะพริบ & ความเป็นส่วนตัว','Flashing light & privacy')}</h3><ul><li>${T('ซีนไฟเปลี่ยนเร็ว (เช่น ปาร์ตี้) เสี่ยงกระตุ้นอาการชักในผู้ไวต่อแสง — ระบบต้องยืนยันก่อนใช้ และตั้งเวลาไม่ได้','Fast scenes (e.g. Party) can trigger seizures in photosensitive people — confirmation required, never schedulable')}</li><li>${T('ฟีเจอร์ SpaceSense ของ WiZ ใช้สัญญาณ Wi-Fi ตรวจจับการเคลื่อนไหวในบ้าน — ปิดไว้หากไม่ต้องการ','WiZ SpaceSense senses motion from Wi-Fi signals — turn it off if you do not want it')}</li><li>${T('ข้อมูลพลังงานในระบบนี้เป็นค่าประมาณ ไม่ใช้เป็นหลักฐานทางบัญชี/ประกัน','Energy data here is an estimate — not accounting or claim evidence')}</li></ul></div>${aud}`;
+ $('p_safety').onchange=e=>{const k=e.target.dataset.k;if(!k)return;const st=JSON.parse(LS.g('cdw.lt.chk','{}'));st[k]=e.target.checked;LS.s('cdw.lt.chk',JSON.stringify(st));RENDER.safety()}}
+/* ---------- setup / connect ---------- */
+const cmdBox=t=>`<div class="cmd"><button onclick="navigator.clipboard&&navigator.clipboard.writeText(this.parentNode.dataset.t).then(()=>toast('✔'))">${T('คัดลอก','Copy')}</button><pre style="margin:0;white-space:pre-wrap" >${esc(t)}</pre></div>`.replace('<div class="cmd">',`<div class="cmd" data-t="${esc(t).replace(/"/g,'&quot;')}">`);
+RENDER.setup=()=>{const live=LT.mode==='live';
+ const st=(n,t,b)=>`<div class="stp"><b>${n}</b><div><b>${t}</b><div>${b}</div></div></div>`;
+ $('p_setup').innerHTML=`<h2>🔌 ${T('เชื่อมหลอดจริงกับ CoreDash Light','Connect your real bulbs')}</h2>
+ <div class="card"><h3 style="margin-top:0">${T('สถานะ','Status')}: <span class="chip ${live&&!LT.err?'ok':live?'bad':'warn'}">${live?(LT.err?T('มีปัญหา: ','problem: ')+esc(LT.err):T('เชื่อมต่อ Bridge แล้ว','Bridge connected')+' · '+LT.role):T('โหมดทดลอง','Demo mode')}</span></h3>
+ <div class="fgrid"><div><label>${T('ที่อยู่ Bridge (เว้นว่าง = เครื่องเดียวกับหน้านี้)','Bridge URL (blank = same host as this page)')}<input id="cBase" placeholder="http://192.168.1.10:8787" value="${esc(LT.base)}"></label></div><div><label>${T('โทเคน (admin / operator / viewer)','Token (admin / operator / viewer)')}<input id="cTok" type="password" autocomplete="off" value="${esc(LT.tok)}"></label></div></div>
+ <label style="display:flex;gap:.4rem;margin:.5rem 0"><input type="checkbox" id="cRem" ${LS.g('cdw.lt.tokp','')?'checked':''}> ${T('จำโทเคนบนอุปกรณ์นี้ (ไม่แนะนำบนเครื่องสาธารณะ)','Remember token on this device (not on shared computers)')}</label>
+ <div class="vbar"><button class="btn" id="cGo">🔗 ${T('เชื่อมต่อ','Connect')}</button><button class="btn ghost" id="cDemo">🧪 ${T('กลับโหมดทดลอง','Back to demo')}</button>${live?`<button class="btn ghost" id="cDisc" ${canOp()?'':'disabled'}>📡 ${T('ค้นหาหลอด','Discover bulbs')}</button>`:`<button class="btn ghost" id="cReset">♻ ${T('ล้างข้อมูลทดลอง','Reset demo data')}</button>`}</div>
+ ${live?`<div class="vbar"><input id="aIp" placeholder="192.168.x.x" style="font:inherit;padding:.4rem;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)"><button id="aIpGo" ${isAdm()?'':'disabled'}>➕ ${T('เพิ่มหลอดด้วย IP','Add bulb by IP')}</button></div>`:''}</div>
+ <h3>${T('ขั้นตอนติดตั้ง','Setup steps')}</h3><div class="card">
+ ${st(1,T('จับคู่หลอดในแอป WiZ','Pair the bulb in the WiZ app'),T('ติดตั้งหลอด (ปิดเบรกเกอร์ก่อน) เปิดไฟ แล้วเพิ่มหลอดในแอป WiZ ด้วย Wi-Fi 2.4 GHz (ควรเป็นเครือข่าย IoT/Guest แยก)','Fit the bulb (breaker off first), power on, add it in the WiZ app on 2.4 GHz Wi-Fi (ideally a separate IoT/guest network).'))}
+ ${st(2,T('เปิดการควบคุมภายใน (Local communication)','Enable local control'),T('ในแอป WiZ: ตั้งค่าบ้าน/Home settings → เปิด “Local communication / การสื่อสารภายใน” (ชื่อเมนูต่างกันตามเวอร์ชัน)','In the WiZ app: Home settings → enable “Local communication” (menu name varies by version).'))}
+ ${st(3,T('รัน Bridge บนคอมในบ้าน','Run the bridge on a home computer'),T('ติดตั้ง Node.js 18+ แล้วรันคำสั่งด้านล่าง (Windows: ดับเบิลคลิก start-bridge.bat) ครั้งแรกจะสร้างโทเคน 3 ระดับให้','Install Node.js 18+ and run the command below (Windows: double-click start-bridge.bat). First run generates 3 role tokens.')+cmdBox('node wiz-bridge.mjs --show-tokens'))}
+ ${st(4,T('เปิดจากมือถือ','Open from your phone'),T('มือถือต้องอยู่ Wi-Fi เดียวกับเครื่อง Bridge เปิด http://<IP-เครื่อง>:8787 ใส่โทเคนด้านบน แล้วเลือก “เพิ่มไปยังหน้าจอหลัก” (PWA) จะได้ไอคอนแอป','Phone on the same network → open http://<computer-IP>:8787, paste the token, then “Add to Home Screen” (PWA) for an app icon.'))}
+ ${st(5,T('ค้นหาหลอด','Discover'),T('กดปุ่ม “ค้นหาหลอด” ด้านบน หรือเพิ่มด้วย IP (ตั้ง IP คงที่ให้หลอดที่เราเตอร์)','Press “Discover bulbs” above or add by IP (reserve a fixed IP for each bulb in your router).'))}</div>
+ <h3>${T('ใช้จากนอกบ้านอย่างปลอดภัย','Safe remote access')}</h3><div class="card"><p>${T('ห้ามเปิดพอร์ตสู่อินเทอร์เน็ต ใช้ VPN แบบ mesh เช่น Tailscale (ติดตั้งทั้งเครื่อง Bridge และมือถือ แล้วเปิดที่อยู่ Tailscale ของเครื่อง) หรือ Cloudflare Tunnel + Access (ต้องมีการยืนยันตัวตนก่อนถึง Bridge) Bridge รับเฉพาะ IP ภายใน/Tailscale อยู่แล้ว','Never open a port to the internet. Use a mesh VPN such as Tailscale (install on the bridge machine and phone, then open the machine’s Tailscale address) or Cloudflare Tunnel + Access (authentication before reaching the bridge). The bridge already accepts only private/Tailscale IPs.')}</p></div>
+ <div class="card"><h3 style="margin-top:0">☁️ CoreDash Cloud</h3><p>${T('การส่งข้อมูลเข้า CoreDash Cloud (AWS) ต้องทราบสเปก API ฝั่ง backend ที่รับข้อมูล จึงยังไม่ได้ทำการเชื่อมโดยตรง — Bridge มี Webhook แบบเซ็น HMAC-SHA256 สรุปรายชั่วโมง (ตั้งค่า webhookUrl/webhookSecret ใน bridge.config.json) ให้ต่อกับ backend ได้ภายหลัง','Sending data into CoreDash Cloud (AWS) needs the backend ingestion API spec, so there is no direct link yet. The bridge offers an HMAC-SHA256-signed hourly webhook (webhookUrl/webhookSecret in bridge.config.json) to connect later.')}</p></div>`;
+ const P=$('p_setup');P.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  try{if(b.id==='cGo'){LT.base=$('cBase').value.trim().replace(/\/$/,'');LT.tok=$('cTok').value.trim();if(LT.base&&!/^https?:\/\/[\w.\-:\[\]]+$/.test(LT.base))return toast(T('รูปแบบที่อยู่ไม่ถูกต้อง','Invalid URL'),true);ltSetMode('live');LS.s('cdw.lt.base',LT.base);try{sessionStorage.setItem('cdw.lt.tok',LT.tok)}catch(er){}LS.s('cdw.lt.tokp',$('cRem').checked?LT.tok:'');
+    const ok=await ltLoadAll();if(!ok){toast(LT.err==='auth'?T('โทเคนไม่ถูกต้อง','Wrong token'):LT.err==='net'?T('ติดต่อ Bridge ไม่ได้','Cannot reach bridge'):LT.err,true)}else toast(T('เชื่อมต่อแล้ว','Connected'));startPoll();RENDER.setup()}
+   else if(b.id==='cDemo'){ltSetMode('demo');LT.role='admin';LT.assets=[];await ltLoadAll();RENDER.setup()}
+   else if(b.id==='cReset'){if(confirm(T('ล้างข้อมูลทดลองทั้งหมด?','Reset all demo data?')))DM.reset()}
+   else if(b.id==='cDisc'){toast(T('กำลังค้นหา…','Discovering…'));const j=await ltApi('POST','/api/discover',{});await ltLoadAll();toast(T('พบ ','Found ')+(j.found??0));RENDER.setup()}
+   else if(b.id==='aIpGo'){const ip=$('aIp').value.trim();await ltApi('POST','/api/devices',{ip});await ltLoadAll();toast('OK');RENDER.setup()}
+   else if(b.dataset.go)go(b.dataset.go)}catch(er){toast(er.message,true)}}}
+/* ---------- boot ---------- */
+let pollH=null;function startPoll(){clearInterval(pollH);pollH=setInterval(async()=>{if(document.hidden)return;await ltLoadState();repaintLive()},LT.mode==='demo'?4000:Math.max(5000,(LT.settings.pollSec||15)*1000))}
+async function boot(){applyTheme();renderChrome();
+ $('main').innerHTML=TABS.map(t=>`<section class="panel" id="p_${t[0]}"></section>`).join('');
+ document.addEventListener('click',e=>{
+  const l=e.target.closest('#langSeg button');if(l){lang=l.dataset.l;LS.s('cdw.lang',lang);applyTheme();renderChrome();go(tab);return}
+  if(e.target.closest('#themeBtn')){theme=theme==='dark'?'soft':'dark';LS.s('cdw.labtheme',theme);applyTheme();return}
+  const p=e.target.closest('#pal i');if(p){palK=p.dataset.p;LS.s('cdw.hv.pal',palK);applyTheme();return}
+  const f=e.target.closest('#fsSeg button');if(f){fsz=Math.max(14,Math.min(22,fsz+ +f.dataset.f));LS.s('cdw.hv.fs',fsz);applyTheme();return}
+  const t=e.target.closest('#tabs button');if(t){go(t.dataset.t);return}
+  const g=e.target.closest('[data-go]');if(g&&!g.closest('.panel button[id]')){go(g.dataset.go);return}});
+ L3.view=LS.g('cdw.lt.view','room');
+ // auto-detect a bridge serving this page
+ if(LT.mode!=='live'){try{const c=new AbortController();setTimeout(()=>c.abort(),1500);const r=await fetch('/api/health',{signal:c.signal});const j=r.ok&&await r.json();if(j&&j.ok&&j.v){ltSetMode('live');LT.base=''}}catch(e){}}
+ if(LT.mode==='live'){const ok=await ltLoadAll();if(!ok&&LT.err!=='auth'&&LT.err!=='locked'&&!LT.base&&LT.err==='net'){ltSetMode('demo');LT.role='admin';await ltLoadAll()}else if(!ok&&LT.err==='auth')tab='setup'}
+ else{LT.role='admin';await ltLoadAll()}
+ startPoll();go(tab)}
+window.addEventListener('DOMContentLoaded',boot);
+</script>
+</body>
+</html>
