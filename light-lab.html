@@ -3218,6 +3218,176 @@ async function boot(){applyTheme();renderChrome();
  startPoll();go(tab)}
 window.addEventListener('DOMContentLoaded',boot);
 
+/* CoreDash Light — register v2: receipt capture + preview, history timeline + search, export (xlsx / csv / pdf / Google Sheets) */
+const REG={view:'list',q:'',st:'all',room:'',year:'',wr:'all',rc:'all',pend:null,pendUrl:''};
+
+/* ---------- image helpers ---------- */
+async function regShrink(f,maxBytes){
+ if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size<=maxBytes)return f;
+ try{const bm=await createImageBitmap(f);let w=bm.width,h=bm.height;const mx=1800;if(Math.max(w,h)>mx){const k=mx/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
+  for(let q=.86;q>=.4;q-=.12){const c=document.createElement('canvas');c.width=w;c.height=h;const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(bm,0,0,w,h);
+   const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&b.size<=maxBytes)return new File([b],(f.name||'receipt').replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'});
+   if(q<=.5){w=Math.round(w*.8);h=Math.round(h*.8)}}}catch(e){}
+ return f}
+function regLimit(){return LT.mode==='demo'?560*1024:1536*1024}
+function regChoose(camera){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=camera?'image/*':'image/jpeg,image/png,image/webp,application/pdf';if(camera)i.setAttribute('capture','environment');
+ i.onchange=async()=>{const f=i.files[0];if(!f)return res(null);if(f.size>25*1024*1024){toast(T('ไฟล์ใหญ่เกิน 25 MB','File larger than 25 MB'),true);return res(null)}
+  const g=await regShrink(f,regLimit());if(g.size>6*1024*1024||(LT.mode==='demo'&&g.size>600000)){toast(T('ไฟล์ยังใหญ่เกินไป ลองถ่ายใหม่หรือลดขนาด','File still too large — retake or shrink it'),true);return res(null)}res(g)};
+ i.addEventListener('cancel',()=>res(null));i.click()})}
+async function regUpload(id,f){await ltApi('PUT','/api/assets/'+id+'/receipt',f,{raw:true,ct:f.type,file:f})}
+
+/* ---------- receipt attach in the registration form ---------- */
+function regFormBlock(){return `<div class="card" style="margin:.7rem 0"><b>🧾 ${T('รูปใบเสร็จ / ใบรับประกัน (ถ่ายเก็บพร้อมวันติดตั้ง)','Receipt / warranty photo (keep it with the install date)')}</b>
+ <div class="vbar"><button type="button" class="btn ghost" id="rcCam">📷 ${T('ถ่ายรูปบิล','Take photo')}</button><button type="button" class="btn ghost" id="rcFile">🖼 ${T('เลือกรูป/PDF','Choose image / PDF')}</button><button type="button" class="btn ghost" id="rcClr" style="display:none">✖</button></div>
+ <div id="rcPrev" style="font-size:.85rem;color:var(--mut)">${T('ยังไม่ได้แนบ — แนบทีหลังได้','Nothing attached — you can add it later')}</div></div>`}
+function regWireForm(m){REG.pend=null;if(REG.pendUrl){URL.revokeObjectURL(REG.pendUrl);REG.pendUrl=''}
+ const prev=m.querySelector('#rcPrev'),clr=m.querySelector('#rcClr');
+ const show=f=>{REG.pend=f;if(REG.pendUrl){URL.revokeObjectURL(REG.pendUrl);REG.pendUrl=''}
+  if(!f){prev.textContent=T('ยังไม่ได้แนบ — แนบทีหลังได้','Nothing attached — you can add it later');clr.style.display='none';return}
+  clr.style.display='';REG.pendUrl=URL.createObjectURL(f);
+  prev.innerHTML=(f.type.startsWith('image/')?`<img src="${REG.pendUrl}" alt="" style="max-width:180px;max-height:140px;border-radius:8px;border:1px solid var(--line);display:block;margin-bottom:.25rem">`:'📄 PDF ')+esc(f.name)+' · '+nf(f.size/1024,0)+' KB'};
+ m.querySelector('#rcCam').onclick=async()=>{const f=await regChoose(true);if(f)show(f)};
+ m.querySelector('#rcFile').onclick=async()=>{const f=await regChoose(false);if(f)show(f)};clr.onclick=()=>show(null)}
+async function regAfterCreate(a){if(REG.pend&&a&&a.id){const f=REG.pend;REG.pend=null;try{await regUpload(a.id,f);toast(T('บันทึกและแนบใบเสร็จแล้ว','Saved with receipt'))}catch(e){toast(T('บันทึกข้อมูลแล้ว แต่แนบใบเสร็จไม่สำเร็จ: ','Saved, but receipt failed: ')+e.message,true)}}
+ if(REG.pendUrl){URL.revokeObjectURL(REG.pendUrl);REG.pendUrl=''}}
+
+/* ---------- attach / replace receipt on an existing record ---------- */
+function pickReceipt(id){const a=LT.assets.find(x=>x.id===id)||{};
+ const m=modal(`<h3 style="margin-top:0">📎 ${T(a.receipt?'เปลี่ยนไฟล์ใบเสร็จ':'แนบใบเสร็จ','Attach receipt')}</h3><p style="color:var(--mut);font-size:.9rem">${T('ถ่ายรูปหรือเลือกไฟล์ (JPG/PNG/WEBP/PDF) ระบบย่อรูปให้อัตโนมัติ','Take a photo or choose a file (JPG/PNG/WEBP/PDF); photos are shrunk automatically')}</p>
+ <div class="vbar"><button class="btn" id="pkCam">📷 ${T('ถ่ายรูปบิล','Take photo')}</button><button class="btn ghost" id="pkFile">🖼 ${T('เลือกรูป/PDF','Choose file')}</button><button class="btn ghost" id="pkNo">${T('ยกเลิก','Cancel')}</button></div>`);
+ const go=async cam=>{const f=await regChoose(cam);if(!f)return;try{await regUpload(id,f);await reloadAssets();closeModal();toast(T('แนบใบเสร็จแล้ว','Receipt attached'));RENDER.assets()}catch(e){toast(e.message,true)}};
+ m.querySelector('#pkCam').onclick=()=>go(true);m.querySelector('#pkFile').onclick=()=>go(false);m.querySelector('#pkNo').onclick=closeModal}
+
+/* ---------- receipt preview (image or PDF) ---------- */
+async function viewReceipt(id){try{const a=LT.assets.find(x=>x.id===id)||{};const blob=await ltApi('GET','/api/assets/'+id+'/receipt',undefined,{blob:true});const url=URL.createObjectURL(blob);
+ const img=blob.type.startsWith('image/'),ext=img?(blob.type.split('/')[1]||'img').replace('jpeg','jpg'):'pdf';const r=a.receipt||{};
+ modal(`<h3 style="margin-top:0">🧾 ${T('ใบเสร็จ / ใบรับประกัน','Receipt / warranty')} — ${esc(a.name||'')}</h3>
+ ${img?`<img src="${url}" alt="receipt" style="max-width:100%;max-height:70vh;border-radius:10px;display:block;margin:auto">`:`<object data="${url}" type="application/pdf" style="width:100%;height:68vh;border:1px solid var(--line);border-radius:10px"><p>${T('เบราว์เซอร์นี้แสดง PDF ในหน้าไม่ได้ — กดเปิดในแท็บใหม่หรือดาวน์โหลด','This browser cannot show the PDF inline — open it in a new tab or download')}</p></object>`}
+ <p style="font-size:.82rem;color:var(--mut)">${nf((r.size||blob.size)/1024,0)} KB${r.at?' · '+T('แนบเมื่อ','attached')+' '+fmtDate(new Date(r.at)):''}${r.sha256?' · SHA-256 '+esc(r.sha256.slice(0,12))+'…':''}</p>
+ <div class="vbar"><a class="btn" href="${url}" download="receipt-${esc(a.invoiceNo||id)}.${ext}">⬇ ${T('ดาวน์โหลด','Download')}</a><a class="btn ghost" href="${url}" target="_blank" rel="noopener">↗ ${T('เปิดแท็บใหม่','Open in new tab')}</a><button class="btn ghost" onclick="closeModal()">${T('ปิด','Close')}</button></div>`)}catch(e){toast(e.message,true)}}
+
+/* ---------- timeline events ---------- */
+function regEvents(a){const ev=[],w=warrantyInfo(a),old=LT.assets.find(x=>x.id===a.replaces);
+ if(a.purchaseDate)ev.push({d:a.purchaseDate,i:'🛒',t:T('ซื้อ','Purchased')+(a.store?' · '+a.store:'')+(a.invoiceNo?' · '+T('ใบเสร็จ','invoice')+' '+a.invoiceNo:'')+(a.price?' · '+nf(a.price,0)+' '+LT.settings.currency:'')});
+ if(a.mfgDate)ev.push({d:a.mfgDate,i:'🏭',t:T('วันผลิต','Manufactured')});
+ if(a.installDate)ev.push({d:a.installDate,i:'🔧',t:T('ติดตั้ง','Installed')+(a.room?' · '+a.room:'')+(old?' · '+T('แทนหลอดเดิม','replacing')+' '+(old.name||old.model)+' ('+fmtS(old.installDate)+')':'')});
+ if(a.receipt&&a.receipt.at)ev.push({d:String(a.receipt.at).slice(0,10),i:'🧾',t:T('แนบใบเสร็จ','Receipt attached')+' ('+nf(Math.max(1,(a.receipt.size||0)/1024),0)+' KB)'});
+ if(w.ex){const s=todayS(w.ex);ev.push({d:s,i:w.dl<0?'⌛':'🛡',t:(w.dl<0?T('หมดประกัน','Warranty ended'):T('ประกันสิ้นสุด','Warranty ends'))+' ('+a.warrantyMonths+' '+T('เดือน','months')+')',f:w.dl>=0})}
+ if(a.status==='replaced'&&a.replacedDate)ev.push({d:a.replacedDate,i:'🔄',t:T('เปลี่ยนหลอด','Replaced')+(a.replacedReason?' · '+a.replacedReason:'')+' · '+nf(a.finalHours||0,0)+' h · '+nf(a.finalKwh||0,2)+' kWh · '+(a.finalCycles||0)+' '+T('ครั้ง','cycles')});
+ const nx=LT.assets.find(x=>x.replaces===a.id);if(nx)ev.push({d:nx.installDate||a.replacedDate||'',i:'➡️',t:T('หลอดใหม่ที่มาแทน','Successor bulb')+': '+(nx.name||nx.model)});
+ return ev.filter(e=>e.d).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0)}
+
+/* ---------- history view ---------- */
+function regFiltered(){const q=REG.q.trim().toLowerCase();return LT.assets.filter(a=>{
+ if(REG.st!=='all'&&a.status!==REG.st)return false;if(REG.room&&(a.room||'')!==REG.room)return false;if(REG.year&&String(a.purchaseDate||a.installDate||'').slice(0,4)!==REG.year)return false;
+ const w=warrantyInfo(a);if(REG.wr==='in'&&!(w.ex&&w.dl>=0))return false;if(REG.wr==='soon'&&!(w.ex&&w.dl>=0&&w.dl<=60))return false;if(REG.wr==='out'&&!(w.ex&&w.dl<0))return false;
+ if(REG.rc==='with'&&!a.receipt)return false;if(REG.rc==='without'&&a.receipt)return false;
+ if(q&&![a.name,a.model,a.serial,a.room,a.store,a.invoiceNo,a.notes,a.replacedReason].some(v=>String(v||'').toLowerCase().includes(q)))return false;return true}).sort((x,y)=>String(y.installDate||y.createdAt).localeCompare(String(x.installDate||x.createdAt)))}
+function regStats(list){const rep=list.filter(a=>a.status==='replaced'),spend=list.reduce((s,a)=>s+(+a.price||0),0),avg=rep.length?rep.reduce((s,a)=>s+(a.finalHours||0),0)/rep.length:0;
+ const claims=rep.filter(a=>/ประกัน|warranty/i.test(a.replacedReason||'')).length;const soon=list.filter(a=>a.status==='active').map(a=>({a,w:warrantyInfo(a)})).filter(x=>x.w.ex&&x.w.dl>=0).sort((p,q)=>p.w.dl-q.w.dl)[0];
+ return `<div class="grid4" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:.6rem 0">
+ <div class="card"><small>${T('ทั้งหมด','Total')}</small><div style="font-size:1.4rem;font-weight:800">${list.length}</div></div>
+ <div class="card"><small>${T('ใช้งานอยู่ / เปลี่ยนแล้ว','Active / replaced')}</small><div style="font-size:1.4rem;font-weight:800">${list.length-rep.length} / ${rep.length}</div></div>
+ <div class="card"><small>${T('มูลค่าซื้อรวม','Total spend')}</small><div style="font-size:1.4rem;font-weight:800">${nf(spend,0)} ${esc(LT.settings.currency)}</div></div>
+ <div class="card"><small>${T('อายุเฉลี่ยหลอดที่เปลี่ยน','Avg life of replaced')}</small><div style="font-size:1.4rem;font-weight:800">${rep.length?nf(avg,0)+' h':'—'}</div></div>
+ <div class="card"><small>${T('เปลี่ยนด้วยประกัน','Warranty claims')}</small><div style="font-size:1.4rem;font-weight:800">${claims}</div></div>
+ <div class="card"><small>${T('ประกันใกล้หมดที่สุด','Next warranty end')}</small><div style="font-size:1.05rem;font-weight:800">${soon?esc(soon.a.name||soon.a.model)+' · '+soon.w.dl+' '+T('วัน','d'):'—'}</div></div></div>`}
+function regHistoryHtml(){const all=LT.assets,list=regFiltered();const rooms=[...new Set(all.map(a=>a.room||'').filter(Boolean))].sort(),years=[...new Set(all.map(a=>String(a.purchaseDate||a.installDate||'').slice(0,4)).filter(Boolean))].sort().reverse();
+ const sel=(id,val,opts)=>`<select id="${id}">${opts.map(o=>`<option value="${esc(o[0])}" ${o[0]===val?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
+ return regStats(list)+`<div class="card"><div class="fgrid">
+ <div><label>🔎 ${T('ค้นหา','Search')}<input id="hq" value="${esc(REG.q)}" placeholder="${T('ชื่อ ห้อง ร้าน เลขที่ใบเสร็จ…','name, room, store, invoice…')}"></label></div>
+ <div><label>${T('สถานะ','Status')}${sel('hst',REG.st,[['all',T('ทั้งหมด','All')],['active',T('ใช้งานอยู่','Active')],['replaced',T('เปลี่ยนแล้ว','Replaced')]])}</label></div>
+ <div><label>${T('ห้อง','Room')}${sel('hroom',REG.room,[['',T('ทั้งหมด','All')],...rooms.map(r=>[r,r])])}</label></div>
+ <div><label>${T('ปีที่ซื้อ','Year')}${sel('hyear',REG.year,[['',T('ทั้งหมด','All')],...years.map(y=>[y,y])])}</label></div>
+ <div><label>${T('ประกัน','Warranty')}${sel('hwr',REG.wr,[['all',T('ทั้งหมด','All')],['in',T('ยังอยู่ในประกัน','In warranty')],['soon',T('ใกล้หมด (≤60 วัน)','Ending ≤60 d')],['out',T('หมดแล้ว','Ended')]])}</label></div>
+ <div><label>${T('ใบเสร็จ','Receipt')}${sel('hrc',REG.rc,[['all',T('ทั้งหมด','All')],['with',T('มีไฟล์แนบ','Attached')],['without',T('ยังไม่แนบ','Missing')]])}</label></div></div></div>
+ <p style="color:var(--mut);font-size:.85rem">${T('พบ','Found')} ${list.length} ${T('รายการ','records')}</p>`+
+ (list.map(a=>{const ev=regEvents(a),old=a.status==='replaced';return `<div class="asset ${old?'old':''}"><div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap"><h3>${old?'🗄':'💡'} ${esc(a.name||a.model)}</h3><div><span class="chip ${old?'':warrantyInfo(a).cls}">${old?T('เปลี่ยนแล้ว','replaced'):warrantyInfo(a).txt}</span></div></div>
+ <div style="border-left:3px solid var(--line);margin:.4rem 0 .4rem .5rem;padding-left:.8rem">${ev.map(e=>`<div style="margin:.35rem 0;${e.f?'opacity:.75':''}"><b>${esc(fmtS(e.d))}</b> ${e.i} ${esc(e.t)}${e.f?' <i>('+T('ยังไม่ถึง','upcoming')+')</i>':''}</div>`).join('')||'—'}</div>
+ <div class="vbar">${a.receipt?`<button data-rv="${a.id}">🧾 ${T('ดูใบเสร็จ','View receipt')}</button>`:`<button data-up="${a.id}" ${canOp()?'':'disabled'}>📎 ${T('แนบใบเสร็จ','Attach receipt')}</button>`}<button data-pr="${a.id}">🖨 ${T('พิมพ์ใบบันทึก','Print sheet')}</button></div></div>`}).join('')||`<p>${T('ไม่พบรายการ','No records')}</p>`)}
+
+/* ---------- export ---------- */
+function regCols(){return [
+ ['name',T('ชื่อ/ตำแหน่ง','Name'),a=>a.name||''],['room',T('ห้อง','Room'),a=>a.room||''],['model',T('รุ่น','Model'),a=>a.model||''],['serial','S/N',a=>a.serial||''],
+ ['fixture',T('ชนิดโคม','Fixture'),a=>FIX[a.fixture]?FIX[a.fixture][lang==='th'?0:1]:''],['store',T('ร้านที่ซื้อ','Store'),a=>a.store||''],['invoiceNo',T('เลขที่ใบเสร็จ','Invoice no.'),a=>a.invoiceNo||''],
+ ['purchaseDate',T('วันที่ซื้อ','Purchased'),a=>a.purchaseDate||'','d'],['installDate',T('วันที่ติดตั้ง','Installed'),a=>a.installDate||'','d'],['mfgDate',T('วันที่ผลิต','Manufactured'),a=>a.mfgDate||'','d'],
+ ['price',T('ราคา','Price'),a=>+a.price||0,'n'],['warrantyMonths',T('ประกัน (เดือน)','Warranty (months)'),a=>+a.warrantyMonths||0,'n'],
+ ['warrantyEnd',T('ประกันถึง','Warranty until'),a=>{const w=warrantyInfo(a);return w.ex?todayS(w.ex):''},'d'],['warrantyState',T('สถานะประกัน','Warranty status'),a=>a.status==='replaced'?'—':warrantyInfo(a).txt],
+ ['hours',T('ชั่วโมงใช้งาน','Hours used'),a=>Math.round(lifeInfo(a).used),'n'],['ratedLifeH',T('อายุพิกัด (ชม.)','Rated life (h)'),a=>+a.ratedLifeH||0,'n'],
+ ['status',T('สถานะ','Status'),a=>a.status==='replaced'?T('เปลี่ยนแล้ว','Replaced'):T('ใช้งานอยู่','Active')],['replacedDate',T('วันที่เปลี่ยน','Replaced on'),a=>a.replacedDate||'','d'],['replacedReason',T('เหตุผลที่เปลี่ยน','Reason'),a=>a.replacedReason||''],
+ ['finalKwh','kWh',a=>a.status==='replaced'?+(+a.finalKwh||0).toFixed(3):'','n'],['finalCycles',T('จำนวนครั้งเปิด','Cycles'),a=>a.status==='replaced'?(a.finalCycles||0):'','n'],
+ ['receipt',T('ใบเสร็จแนบ','Receipt file'),a=>a.receipt?(a.receipt.mime||'')+' '+nf((a.receipt.size||0)/1024,0)+' KB':T('ไม่มี','none')],['notes',T('หมายเหตุ','Notes'),a=>a.notes||'']]}
+function regRows(list){const C=regCols();return {head:C.map(c=>c[1]),types:C.map(c=>c[3]||'s'),rows:list.map(a=>C.map(c=>c[2](a)))}}
+function regDl(blob,name){const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+function regCsv(list){const q=v=>'"'+String(v??'').replace(/"/g,'""').replace(/^([=+\-@\t\r])/,"'$1")+'"';const t=regRows(list);
+ regDl(new Blob(['﻿'+[t.head.map(q).join(','),...t.rows.map(r=>r.map(q).join(','))].join('\r\n')],{type:'text/csv;charset=utf-8'}),'coredash-light-register.csv')}
+async function regCopyTsv(list){const t=regRows(list);const c=v=>String(v??'').replace(/[\t\r\n]+/g,' ');const tsv=[t.head.map(c).join('\t'),...t.rows.map(r=>r.map(c).join('\t'))].join('\n');
+ try{await navigator.clipboard.writeText(tsv)}catch(e){const ta=document.createElement('textarea');ta.value=tsv;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
+ toast(T('คัดลอกตารางแล้ว — เปิด Google Sheets แล้วกด Ctrl+V ที่ช่อง A1','Table copied — open Google Sheets and press Ctrl+V in cell A1'))}
+/* minimal XLSX writer (no library): stored zip + inline strings */
+const REG_CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function regCrc(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=REG_CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function regZip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;const u16=v=>[v&255,v>>8&255],u32=v=>[v&255,v>>8&255,v>>16&255,v>>>24&255];
+ for(const[n,s]of files){const nb=enc.encode(n),d=typeof s==='string'?enc.encode(s):s,crc=regCrc(d);
+  const lh=new Uint8Array([0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0)]);parts.push(lh,nb,d);
+  cd.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);off+=lh.length+nb.length+d.length}
+ let cl=0;cd.forEach(x=>cl+=x.length);const end=new Uint8Array([0x50,0x4b,5,6,...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cl),...u32(off),...u16(0)]);return new Blob([...parts,...cd,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function regCol(i){let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
+function regX(s){return String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f￾￿]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function regSheet(head,types,rows){const ser=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d);return m?Math.round((Date.UTC(+m[1],+m[2]-1,+m[3])-Date.UTC(1899,11,30))/864e5):null};
+ const cell=(v,t,r,c)=>{const ref=regCol(c)+r;if(v===''||v==null)return '';if(t==='n'&&typeof v==='number'&&isFinite(v))return `<c r="${ref}" s="3"><v>${v}</v></c>`;if(t==='d'){const n=ser(v);if(n!=null)return `<c r="${ref}" s="2"><v>${n}</v></c>`}return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${regX(v)}</t></is></c>`};
+ const widths=head.map((h,i)=>{let w=String(h).length;rows.forEach(r=>{w=Math.max(w,Math.min(40,String(r[i]??'').length))});return Math.min(44,Math.max(10,w*1.25+2))});
+ return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w.toFixed(1)}" customWidth="1"/>`).join('')+'</cols><sheetData><row r="1">'+head.map((h,i)=>`<c r="${regCol(i)}1" s="1" t="inlineStr"><is><t>${regX(h)}</t></is></c>`).join('')+'</row>'+rows.map((r,ri)=>`<row r="${ri+2}">`+r.map((v,ci)=>cell(v,types[ci],ri+2,ci)).join('')+'</row>').join('')+`</sheetData><autoFilter ref="A1:${regCol(head.length-1)}${rows.length+1}"/></worksheet>`}
+function regXlsx(list){const t=regRows(list);const ev=[];list.forEach(a=>regEvents(a).forEach(e=>ev.push([e.d,a.name||a.model||'',e.i+' '+e.t])));ev.sort((x,y)=>x[0]<y[0]?-1:x[0]>y[0]?1:0);
+ const s1=regSheet(t.head,t.types,t.rows),s2=regSheet([T('วันที่','Date'),T('หลอด','Bulb'),T('เหตุการณ์','Event')],['d','s','s'],ev);
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const files=[['[Content_Types].xml',H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+ ['_rels/.rels',H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml',H+`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${regX(T('ทะเบียนหลอด','Register'))}" sheetId="1" r:id="rId1"/><sheet name="${regX(T('ประวัติ','History'))}" sheetId="2" r:id="rId2"/></sheets></workbook>`],
+ ['xl/_rels/workbook.xml.rels',H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+ ['xl/styles.xml',H+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3A6B"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs></styleSheet>'],
+ ['xl/worksheets/sheet1.xml',s1],['xl/worksheets/sheet2.xml',s2]];
+ regDl(regZip(files),'coredash-light-register.xlsx')}
+/* PDF report (browser print -> Save as PDF) */
+async function regPdf(list,withImg){const p=$('printPaper')||(()=>{const e=document.createElement('div');e.id='printPaper';document.body.appendChild(e);return e})();
+ const C=regCols().filter(c=>['name','room','invoiceNo','purchaseDate','installDate','price','warrantyEnd','status'].includes(c[0]));
+ const imgs={};if(withImg){let n=0;for(const a of list){if(a.receipt&&/^image\//.test(a.receipt.mime||'')&&n<30){n++;try{imgs[a.id]=URL.createObjectURL(await ltApi('GET','/api/assets/'+a.id+'/receipt',undefined,{blob:true}))}catch(e){}}}}
+ const sp=list.reduce((s,a)=>s+(+a.price||0),0);
+ p.innerHTML=`<h2>CoreDash Light — ${T('ทะเบียนหลอดไฟ · ประวัติการติดตั้งและใบเสร็จ','Bulb register · install & receipt history')}</h2><p style="font-size:10pt">${T('สร้างเมื่อ','Generated')} ${fmtDate(new Date())} · ${list.length} ${T('รายการ','records')} · ${T('มูลค่าซื้อรวม','total spend')} ${nf(sp,0)} ${esc(LT.settings.currency)}</p>
+ <table><tr>${C.map(c=>`<th>${esc(c[1])}</th>`).join('')}</tr>${list.map(a=>`<tr>${C.map(c=>{const v=c[2](a);return `<td>${esc(c[3]==='d'&&v?fmtS(v):v)}</td>`}).join('')}</tr>`).join('')}</table>
+ ${list.map(a=>`<div style="page-break-inside:avoid;margin-top:14pt"><h3 style="margin:0 0 4pt">${esc(a.name||a.model)} <small>(${esc(a.status==='replaced'?T('เปลี่ยนแล้ว','replaced'):T('ใช้งานอยู่','active'))})</small></h3>
+ <div style="font-size:10pt">${regEvents(a).map(e=>`${esc(fmtS(e.d))} ${e.i} ${esc(e.t)}`).join('<br>')}</div>
+ ${imgs[a.id]?`<img src="${imgs[a.id]}" alt="" style="max-width:9cm;max-height:9cm;margin-top:4pt;border:1px solid #000">`:a.receipt?`<div style="font-size:10pt">🧾 ${T('มีไฟล์ใบเสร็จแนบในระบบ','Receipt file attached in the system')} (${esc(a.receipt.mime||'')})</div>`:''}</div>`).join('')}
+ <p style="font-size:9pt;margin-top:12pt">${T('ระยะประกันเป็นค่าที่ผู้ใช้กรอก ตรวจสอบกับใบรับประกันจริง · พลังงานเป็นค่าประมาณ','Warranty periods are user-entered; verify with the real card · energy figures are estimates')}</p>`;
+ document.body.classList.add('printing');await new Promise(r=>setTimeout(r,250));window.print();setTimeout(()=>{document.body.classList.remove('printing');Object.values(imgs).forEach(u=>URL.revokeObjectURL(u))},1500)}
+function exportMenu(){const list=regFiltered(),all=LT.assets;const scope=REG.view==='hist'&&list.length!==all.length;
+ const m=modal(`<h3 style="margin-top:0">⬇ ${T('ส่งออกทะเบียน','Export register')}</h3>
+ <label style="display:block;margin:.3rem 0"><input type="checkbox" id="xSc" ${scope?'checked':''} ${scope?'':'disabled'}> ${T('เฉพาะรายการที่กรองอยู่','Only the filtered records')} (${list.length}/${all.length})</label>
+ <label style="display:block;margin:.3rem 0"><input type="checkbox" id="xIm" checked> ${T('แนบรูปใบเสร็จในรายงาน PDF','Include receipt photos in the PDF report')}</label>
+ <div class="vbar" style="flex-wrap:wrap"><button class="btn" id="xXl">📗 Excel (.xlsx)</button><button class="btn" id="xPd">📕 PDF ${T('รายงาน','report')}</button><button class="btn ghost" id="xGs">📊 Google Sheets</button><button class="btn ghost" id="xCs">CSV</button><button class="btn ghost" id="xNo">${T('ปิด','Close')}</button></div>
+ <p style="font-size:.82rem;color:var(--mut)">${T('Excel มี 2 แผ่น: ทะเบียน และ ประวัติ (ไทม์ไลน์) · PDF: กด “บันทึกเป็น PDF” ในหน้าต่างพิมพ์ · Google Sheets: คัดลอกตารางแล้ววางในชีตใหม่ (หรือ ไฟล์ → นำเข้า ด้วยไฟล์ .xlsx) ยังไม่ได้เชื่อมซิงก์อัตโนมัติ','Excel has 2 sheets: Register and History · PDF: choose “Save as PDF” in the print dialog · Google Sheets: copy the table and paste into a new sheet (or File → Import the .xlsx). No automatic sync.')}</p>`);
+ const L=()=>$('xSc')&&$('xSc').checked?list:all;
+ m.querySelector('#xXl').onclick=()=>{try{regXlsx(L());toast(T('สร้างไฟล์ Excel แล้ว','Excel file created'))}catch(e){toast(e.message,true)}};
+ m.querySelector('#xCs').onclick=()=>regCsv(L());m.querySelector('#xGs').onclick=async()=>{await regCopyTsv(L());window.open('https://sheets.new','_blank','noopener')};
+ m.querySelector('#xPd').onclick=async()=>{const im=$('xIm').checked,l=L();closeModal();toast(T('กำลังเตรียมรายงาน…','Preparing report…'));try{await regPdf(l,im)}catch(e){toast(e.message,true)}};m.querySelector('#xNo').onclick=closeModal}
+function csvExport(){exportMenu()}
+
+/* ---------- page ---------- */
+const regBaseAssets=RENDER.assets;
+RENDER.assets=async()=>{
+ if(LT.mode==='live'||!LT.assets.length)try{await reloadAssets()}catch(e){}
+ if(REG.view!=='hist'){await regBaseAssets();regToolbar();return}
+ const P=$('p_assets');P.innerHTML=`<h2>🕘 ${T('ประวัติทะเบียนหลอด (ย้อนหลัง)','Register history')}</h2>${demoBanner()}${connAlert()}<div class="vbar"><button class="btn ghost" id="aBack">← ${T('กลับรายการ','Back to list')}</button><button class="btn" id="aExp">⬇ ${T('ส่งออก','Export')}</button></div><div id="hBody">${regHistoryHtml()}</div>`;regWireHist(P)}
+function regToolbar(){const P=$('p_assets');const old=P.querySelector('#aCsv');if(old){old.id='aExp';old.textContent='⬇ '+T('ส่งออก (Excel/PDF/Sheets)','Export (Excel/PDF/Sheets)');
+ const b=document.createElement('button');b.className='btn ghost';b.id='aHist';b.textContent='🕘 '+T('ประวัติ / ค้นหา','History / search');old.after(b)}
+ const prev=P.onclick;P.onclick=e=>{const b=e.target.closest('button');if(b&&b.id==='aExp'){exportMenu();return}if(b&&b.id==='aHist'){REG.view='hist';RENDER.assets();return}if(b&&b.id==='aNew'){return regNew()}return prev&&prev(e)}}
+function regNew(){const m=modal(assetForm({},T('ลงทะเบียนหลอดใหม่','Register a bulb')));const sv=m.querySelector('#fSave');sv.parentNode.insertAdjacentHTML('beforebegin',regFormBlock());regWireForm(m);
+ m.querySelector('#fCancel').onclick=closeModal;sv.onclick=async()=>{sv.disabled=true;try{const a=await ltApi('POST','/api/assets',readAssetForm());await regAfterCreate(a);await reloadAssets();closeModal();RENDER.assets()}catch(er){sv.disabled=false;toast(er.message,true)}}}
+function regWireHist(P){const rebuild=()=>{$('hBody').innerHTML=regHistoryHtml();wire()};
+ const wire=()=>{const q=$('hq');q.oninput=()=>{REG.q=q.value;const pos=q.selectionStart;$('hBody').innerHTML=regHistoryHtml();wire();const n=$('hq');n.focus();n.setSelectionRange(pos,pos)};
+  [['hst','st'],['hroom','room'],['hyear','year'],['hwr','wr'],['hrc','rc']].forEach(([id,k])=>{$(id).onchange=()=>{REG[k]=$(id).value;rebuild()}})};wire();
+ P.onclick=async e=>{const b=e.target.closest('button');if(!b)return;try{if(b.id==='aBack'){REG.view='list';RENDER.assets()}else if(b.id==='aExp')exportMenu();else if(b.dataset.rv)viewReceipt(b.dataset.rv);else if(b.dataset.up)pickReceipt(b.dataset.up);else if(b.dataset.pr)printSheet(LT.assets.find(x=>x.id===b.dataset.pr))}catch(er){toast(er.message,true)}}}
+
 /* CoreDash Light — Cloud (your own AWS): Amazon Cognito sign-in (+ authenticator-app MFA) and the relay to the Bridge at home.
    The browser talks ONLY to your AWS (Cognito + API Gateway). The Bridge at home dials out to the same AWS — nothing at home is exposed. */
 const CL={cfg:null,rt:'',id:'',acc:'',exp:0,rem:LS.g('cdw.lt.crem','1')==='1',email:LS.g('cdw.lt.cemail',''),me:null,site:LS.g('cdw.lt.site',''),st:null,parts:{},revs:{},t:0,p:null,rf:null,step:'',tmp:{},newKey:null,members:null,mfa:null,busy:false};
