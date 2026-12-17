@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoreDash Water · ทะเบียนมิเตอร์ SMCV4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0e2250;--navy2:#17356f;--navy3:#0a1836;--gold:#c8a24b;--cream:#f6f1e7;--card:#fffdf9;--line:#e8e0cf;
+  --ink:#14213d;--muted:#6b7385;--blue:#257de0;--orange:#f47230;
+  --good:#0a8a2a;--good-bg:#e6f5ea;--warn:#a96a00;--warn-bg:#fff2d6;--bad:#d03a3b;--bad-bg:#fde8e8;--none:#8a93a6;--none-bg:#eceef3;
+  --serif:'Noto Serif Thai','Sarabun',Georgia,serif;--sans:'Noto Sans Thai','Sarabun',system-ui,Tahoma,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --r:18px;--sh:0 1px 2px rgba(20,33,61,.06),0 8px 24px rgba(20,33,61,.06)
+}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:var(--sans);color:var(--ink);background:linear-gradient(180deg,#f8f4ea,#f1ece0);font-size:15px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:272px 1fr;min-height:100vh}
+/* ---------- sidebar ---------- */
+.side{background:linear-gradient(180deg,var(--navy),var(--navy3));color:#e9eefb;padding:20px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 6px}
+.brand i{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#f3dd9b,var(--gold));color:var(--navy);display:grid;place-items:center;font:800 1.4rem var(--serif);font-style:normal;flex:none}
+.brand b{font:700 1.25rem var(--serif);display:block;color:#fff}.brand small{color:#a9b8dd}
+.pill-live{display:flex;align-items:center;gap:8px;border-radius:12px;padding:9px 12px;font-weight:700;font-size:.85rem;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06)}
+.pill-live .d{width:9px;height:9px;border-radius:50%;background:var(--none);flex:none}
+.pill-live.on .d{background:#35d07f;box-shadow:0 0 0 4px rgba(53,208,127,.22)}.pill-live.warn .d{background:#f5b83d}.pill-live.bad .d{background:#ff6b6b}
+.nav{display:grid;gap:6px;margin-top:4px}
+.nav a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:14px;color:#cdd8f2;text-decoration:none;border:1px solid transparent}
+.nav a .ic{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.07);display:grid;place-items:center;font-size:1.1rem;flex:none}
+.nav a b{display:block;font-weight:600;color:#fff;font-size:.95rem}.nav a small{display:block;color:#93a4cf;font-size:.78rem}
+.nav a:hover{background:rgba(255,255,255,.06)}
+.nav a.on{background:linear-gradient(135deg,rgba(200,162,75,.25),rgba(255,255,255,.05));border-color:rgba(200,162,75,.55)}
+.nav .badge{margin-left:auto;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:700}
+.side .spacer{flex:1}
+.modebox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px}
+.modebox h4{margin:0 0 8px;font-size:.78rem;letter-spacing:.06em;color:#a9b8dd;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.25);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:none;color:#cdd8f2;padding:9px 6px;border-radius:9px;font-weight:700;font-size:.88rem}
+.seg button.on{background:var(--gold);color:var(--navy)}
+.modebox p{margin:8px 2px 0;font-size:.78rem;color:#a9b8dd}
+.back{color:#a9b8dd;text-decoration:none;font-size:.85rem;padding:6px 8px}
+/* ---------- main ---------- */
+.main{padding:26px 34px 60px;min-width:0}
+.top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-end;margin-bottom:6px}
+.top h1{margin:0;font:800 2.1rem/1.15 var(--serif);letter-spacing:-.01em}
+.top p{margin:4px 0 0;color:var(--muted)}
+.rule{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--navy),var(--gold) 60%,transparent);margin:14px 0 20px}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:.88rem;box-shadow:var(--sh)}
+.chip .d{width:9px;height:9px;border-radius:50%;background:var(--none)}.chip.on .d{background:#18b56a}.chip.warn .d{background:#f5a623}.chip.bad .d{background:#e5484d}.chip.demo .d{background:#7c6cf0}
+.btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font-weight:600;box-shadow:var(--sh)}
+.btn:hover{border-color:#cdbf9c}.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.sm{padding:6px 11px;font-size:.85rem;border-radius:10px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.demo-banner{background:#efeafe;border:1px solid #d9d0fb;color:#4a3fb0;border-radius:14px;padding:10px 14px;margin-bottom:16px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* hero */
+.hero{background:radial-gradient(1200px 400px at 90% -20%,#2c55a8 0,transparent 60%),linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:26px;padding:26px 28px;display:grid;grid-template-columns:1.15fr 1fr;gap:26px;box-shadow:0 18px 40px rgba(14,34,80,.28)}
+.hero .k{color:#c9d6f5;font-weight:700;font-size:.85rem;letter-spacing:.02em}
+.hero .big{font:800 4rem/1 var(--serif);margin:10px 0 2px}.hero .big small{font:600 1.15rem var(--sans);color:#c9d6f5;margin-left:8px}
+.hero .sub{color:#c9d6f5}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tag{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.82rem;background:rgba(255,255,255,.12);color:#fff}
+.tag.bad{background:rgba(255,107,107,.2);color:#ffd1d1}.tag.ok{background:rgba(53,208,127,.2);color:#c5f5dc}.tag.warn{background:rgba(245,184,61,.22);color:#ffe7b0}
+.herobox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:16px 18px}
+.herobox h3{margin:0 0 10px;font:700 1.02rem var(--serif);color:#fff;display:flex;justify-content:space-between}
+.herobox h3 em{font:600 .85rem var(--sans);font-style:normal;color:#e3cd8c}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-items:start}
+.flow .n{display:grid;gap:6px;justify-items:center;text-align:center;font-size:.8rem;color:#dfe8ff;position:relative}
+.flow .n i{width:50px;height:50px;border-radius:16px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:1.4rem;font-style:normal;border:1px solid rgba(255,255,255,.2)}
+.flow .n.on i{background:rgba(53,208,127,.25);border-color:#35d07f}.flow .n.bad i{background:rgba(255,107,107,.22);border-color:#ff6b6b}
+.flow .n b{color:#fff;font-size:.86rem}
+.flow .n:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:13px;color:#e3cd8c;font-size:1.2rem}
+/* cards + tiles */
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1.4fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);min-width:0}
+.card h3{margin:0 0 4px;font:700 1.15rem var(--serif)}.card .hint{color:var(--muted);font-size:.86rem;margin:0 0 12px}
+.tile{display:flex;gap:14px;align-items:center}
+.tile .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.35rem;flex:none}
+.tile small{color:var(--muted);font-weight:600;display:block}.tile b{font:800 1.9rem/1.1 var(--serif);display:block}.tile em{font-style:normal;color:var(--muted);font-size:.82rem}
+.ic.b{background:#e7f0fd}.ic.g{background:var(--good-bg)}.ic.r{background:var(--bad-bg)}.ic.a{background:var(--warn-bg)}.ic.p{background:#eeeafc}
+.stat{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-weight:700;font-size:.8rem;white-space:nowrap}
+.stat.pass{background:var(--good-bg);color:var(--good)}.stat.fail{background:var(--bad-bg);color:var(--bad)}.stat.incomplete{background:var(--warn-bg);color:var(--warn)}.stat.untested{background:var(--none-bg);color:#58627a}
+.mono{font-family:var(--mono);font-size:.88em}
+/* filters/table */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input,.tools select,.field input,.field select,.field textarea{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;min-width:0}
+.tools input{flex:1;min-width:200px}
+.fchips{display:flex;gap:6px;flex-wrap:wrap}.fchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-weight:600;font-size:.85rem}.fchips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th{text-align:left;font-size:.78rem;letter-spacing:.04em;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
+td{padding:12px;border-bottom:1px solid #f0e9d9;vertical-align:middle}
+tbody tr{cursor:pointer}tbody tr:hover td{background:#fbf6ea}
+.tw{overflow:auto;max-height:620px;border:1px solid var(--line);border-radius:14px}
+.mini{display:flex;gap:4px;align-items:center}.mini i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:.72rem;font-style:normal;font-weight:800;color:#fff}
+.mini i.p{background:var(--good)}.mini i.f{background:var(--bad)}.mini i.n{background:#c5cad6}
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(10,24,54,.45);backdrop-filter:blur(3px);z-index:50;display:none}.ov.on{display:block}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(780px,100%);background:var(--cream);z-index:51;transform:translateX(105%);transition:transform .25s;overflow:auto;box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+.dr.on{transform:none}
+.dh{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 26px;position:sticky;top:0;z-index:2}
+.dh h2{margin:0;font:800 1.7rem var(--serif)}.dh p{margin:2px 0 0;color:#c9d6f5}
+.dh .x{position:absolute;right:18px;top:18px;background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:12px;padding:8px 14px;font-weight:700}
+.dtabs{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}.dtabs button{border:0;background:rgba(255,255,255,.1);color:#dbe5ff;padding:8px 14px;border-radius:999px;font-weight:700}.dtabs button.on{background:var(--gold);color:var(--navy)}
+.db{padding:20px 26px 40px;display:grid;gap:16px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;font-size:.92rem}.kv span{color:var(--muted)}.kv b{font-weight:600;word-break:break-all}
+/* test rows */
+.tr{display:grid;grid-template-columns:96px 1fr 86px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tr:last-child{border:0}.tr b{display:block}.tr small{color:var(--muted)}
+.tr .val{text-align:right;font:800 1.15rem var(--serif)}.tr .val.f{color:var(--bad)}.tr .val.p{color:var(--good)}
+svg text{font-family:var(--sans)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tl{display:grid;gap:10px}.tl div{border-left:3px solid var(--gold);padding:2px 0 2px 12px}.tl small{color:var(--muted)}
+/* messages */
+.msgs{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}
+.ml{display:grid;gap:6px;max-height:560px;overflow:auto;padding-right:4px}
+.mr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px}
+.mr.on{border-color:var(--navy);background:#eef3ff}.mr .t{font-size:.78rem;color:var(--muted)}
+.kind{border-radius:8px;padding:2px 8px;font-size:.74rem;font-weight:800}.kind.reading{background:#e7f0fd;color:#1b5fb0}.kind.test{background:#eeeafc;color:#5a43c9}.kind.file{background:#e6f5ea;color:var(--good)}
+pre.js{background:#0e1a38;color:#dbe6ff;border-radius:14px;padding:14px;overflow:auto;max-height:430px;font:.78rem/1.55 var(--mono);margin:0}
+.js .k{color:#8fc1ff}.js .s{color:#9be3b0}.js .n{color:#ffd28a}.js .b{color:#ff9fb0}
+.map{display:grid;gap:8px}.map div{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.map i{width:34px;height:34px;border-radius:10px;background:#eef3ff;display:grid;place-items:center;font-style:normal}
+.map b{display:block}.map small{color:var(--muted)}
+.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-weight:700;font-size:.88rem}.field small{color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{background:var(--warn-bg);border:1px solid #f0d594;color:#6e4a00;border-radius:12px;padding:10px 12px;font-size:.88rem}
+.note.info{background:#eaf2ff;border-color:#c3d8fb;color:#1c4a8a}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+.empty b{display:block;font:700 1.2rem var(--serif);color:var(--ink);margin-bottom:6px}
+.list{display:grid;gap:8px}.li{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:left;width:100%}
+.li:hover{border-color:#cdbf9c}.li .sp{flex:1;min-width:0}.li small{color:var(--muted);display:block}
+@media(max-width:1100px){.hero,.g2,.msgs,.row2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr}}
+@media(max-width:820px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.nav{grid-template-columns:repeat(2,1fr);width:100%}.main{padding:18px 14px 50px}.hero .big{font-size:3rem}.g4{grid-template-columns:1fr}.kv{grid-template-columns:110px 1fr}.tr{grid-template-columns:70px 1fr 70px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><i>C</i><div><b>CoreDash Water</b><small>SMCV4 · ทะเบียนมิเตอร์</small></div></div>
+    <div class="pill-live" id="sideLive"><span class="d"></span><span id="sideLiveT">ตัวอย่าง</span></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="spacer"></div>
+    <div class="modebox">
+      <h4>แหล่งข้อมูล</h4>
+      <div class="seg"><button id="mDemo">ตัวอย่าง</button><button id="mReal">ข้อมูลจริง</button></div>
+      <p id="modeNote"></p>
+    </div>
+    <a class="back" href="./?lang=th">← กลับหน้าหลัก CoreDash Water</a>
+  </aside>
+  <main class="main"><div id="view"></div></main>
+</div>
+<div class="ov" id="ov"></div><aside class="dr" id="dr"></aside>
+
+<script>
+(function(){
+'use strict';
+/* =====================================================================
+   CoreDash Water · ทะเบียนมิเตอร์ SMCV4
+   - โหมด "ตัวอย่าง": ข้อมูลสมมติ ไม่ต้องต่อเน็ต
+   - โหมด "ข้อมูลจริง": รับจาก MQTT broker ผ่าน WebSocket + นำเข้าไฟล์ .json จากเว็บแอป SMCV4
+   - รหัสผ่านไม่ถูกเขียนลงไฟล์นี้ เก็บเฉพาะในเบราว์เซอร์เครื่องที่กรอก
+   ===================================================================== */
+var LS='cdw.smcv4.v1',SET='cdw.smcv4.set';
+var $=function(s,r){return(r||document).querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fx(n,d){return n==null||isNaN(n)?'—':Number(n).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function sgn(n,d){return n==null?'—':(n>0?'+':'')+Number(n).toFixed(d==null?2:d)}
+function ago(t){var s=Math.max(0,(Date.now()-new Date(t).getTime())/1000);if(isNaN(s))return'—';if(s<60)return'เมื่อสักครู่';if(s<3600)return Math.floor(s/60)+' นาทีที่แล้ว';if(s<86400)return Math.floor(s/3600)+' ชม.ที่แล้ว';return Math.floor(s/86400)+' วันที่แล้ว'}
+function hm(t){var d=new Date(t);if(isNaN(d))return'';return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2)}
+function dt(t){var d=new Date(t);if(isNaN(d))return'—';return d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+' '+hm(t).slice(0,5)}
+var ST={pass:['✅','ผ่าน'],fail:['❌','ไม่ผ่าน'],incomplete:['⏳','ทดสอบไม่ครบ'],untested:['—','ยังไม่ทดสอบ']};
+function stat(s){var x=ST[s]||ST.untested;return'<span class="stat '+(ST[s]?s:'untested')+'">'+x[0]+' '+x[1]+'</span>'}
+
+/* ---------- state ---------- */
+var S={mode:'demo',page:'home',D:{demo:{meters:{},msgs:[]},real:{meters:{},msgs:[]}},sel:'',selMsg:0,q:'',fs:'all',fz:'all',ff:'all',tab:'ov',
+  conn:{state:'idle',msg:''},client:null,live:false,liveTimer:null,set:{url:'',user:'',topic:'smcv4',sim:false,remember:false,aws:'',awsAuto:false,awsRem:false},aws:{state:'idle',msg:'',t:0},awsTimer:null};
+try{var o=JSON.parse(localStorage.getItem(LS)||'null');if(o){S.D.real=o}}catch(e){}
+try{var s0=JSON.parse(localStorage.getItem(SET)||'null');if(s0)for(var k in s0)S.set[k]=s0[k]}catch(e){}
+try{S.mode=localStorage.getItem('cdw.smcv4.mode')||'demo'}catch(e){}
+var PASS='';try{PASS=sessionStorage.getItem('cdw.smcv4.pw')||''}catch(e){}
+var AKEY='';try{AKEY=sessionStorage.getItem('cdw.smcv4.ak')||localStorage.getItem('cdw.smcv4.ak')||''}catch(e){}
+function D(){return S.D[S.mode]}
+function save(){try{var r=S.D.real;r.msgs=r.msgs.slice(0,300);localStorage.setItem(LS,JSON.stringify(r))}catch(e){}}
+function saveSet(){try{var c=Object.assign({},S.set);localStorage.setItem(SET,JSON.stringify(c))}catch(e){}}
+
+/* ---------- ingest: แปลงข้อความ smcv4.* → ทะเบียนมิเตอร์ ---------- */
+function keyOf(p){return String(p.uid||p.meterId||p.id||'')}
+function ingest(topic,p,src,ctx,nomsg){ctx=ctx||D();
+  if(!p||typeof p!=='object')return null;
+  if(p.schema==='smcv4.export/1'&&Array.isArray(p.meters)){p.meters.forEach(function(m){ingest('file/'+(m.meterId||''),m,'file',ctx)});return null}
+  var sch=String(p.schema||'');if(!/^smcv4\.(meter|reading|test)\//.test(sch)||!(p.meterId))return null;
+  var key=keyOf(p),m=ctx.meters[key];
+  if(!m)m=ctx.meters[key]={key:key,id:p.meterId,uid:p.uid||'',size:null,fw:'',model:'',body:'',config:null,reading:null,k:null,kTested:null,kChanged:false,kAdjust:[],
+    test:{status:'untested',tested:0,planned:0,failed:0,worst:null,points:[],batch:null},tests:[],first:Date.now(),last:Date.now(),count:0,sim:!!p.simulated,raw:null};
+  m.count++;m.last=new Date(p.ts||Date.now()).getTime()||Date.now();m.id=p.meterId;if(p.uid)m.uid=p.uid;if(p.sizeMm)m.size=+p.sizeMm;m.sim=!!p.simulated;
+  if(/^smcv4\.(meter|reading)\//.test(sch)){
+    if(p.firmware)m.fw=String(p.firmware);if(p.model)m.model=p.model;if(p.body)m.body=p.body;if(p.config)m.config=p.config;
+    if(p.reading)m.reading=p.reading;
+    else if(p.volume_m3!=null)m.reading={unit:'m3',volume:parseFloat(p.volume_m3),reverse:parseFloat(p.reverse_m3),flow_lph:p.flow_lph,battery_v:p.battery_v,meterClock:p.meterClock||'',event:p.event};
+    if(!p.config&&p.dir!=null)m.config={dir:p.dir,uart:p.uart,calc:p.calc,logMin:p.logMin};
+    if(p.k&&p.k.length===20)m.k=p.k;if(p.kTested)m.kTested=p.kTested;if(p.kChanged!=null)m.kChanged=!!p.kChanged;if(p.kAdjust)m.kAdjust=p.kAdjust;
+    if(p.test&&p.test.points){m.test={status:p.test.status||'untested',tested:p.test.tested||0,planned:p.test.planned||0,failed:p.test.failed||0,worst:p.test.worst_pct,points:p.test.points,batch:p.test.batch||null}}
+  }else{ /* smcv4.test/1 */
+    var pts=(p.points||[]).map(function(x){return{point:x.point||('Q'+x.flow_lph),flow_lph:x.flow_lph,limit_pct:x.limit_pct,error_pct:x.error_pct,pass:x.pass,valid:true}});
+    var bad=pts.filter(function(x){return!x.pass}).length,w=pts.reduce(function(a,x){return Math.abs(x.error_pct)>Math.abs(a)?x.error_pct:a},0);
+    m.test={status:p.status||(pts.length?(bad?'fail':'pass'):'untested'),tested:pts.length,planned:Math.max(m.test.planned,pts.length),failed:bad,worst:pts.length?w:null,points:pts,batch:m.test.batch};
+    if(p.k&&p.k.length===20)m.k=p.k;if(p.kTested)m.kTested=p.kTested}
+  if(m.test.points.length&&/^smcv4\.(meter|test)\//.test(sch))m.tests.unshift({ts:m.last,status:m.test.status,worst:m.test.worst});m.tests=m.tests.slice(0,12);
+  m.raw=p;
+  if(nomsg)return m;
+  var msg={ts:p.ts||new Date().toISOString(),topic:topic,kind:/^smcv4\.test\//.test(sch)?'test':(src==='file'?'file':'reading'),id:p.meterId,uid:p.uid||'',bytes:JSON.stringify(p).length,src:src,schema:sch,payload:p,retained:!!(ctx&&ctx._ret)};
+  ctx.msgs.unshift(msg);ctx.msgs=ctx.msgs.slice(0,300);return m}
+
+/* ---------- ข้อมูลตัวอย่าง ---------- */
+function rng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function mkDemo(){var R=rng(20261217),d={meters:{},msgs:[]},base={15:1000000,20:1750000,25:2600000},fws=['v1.2.3','v1.2.4','v1.8.1'],lim=[5,2,2,2,2],fl=[39.4,63,630,3150,6300],lb=['Q1','Q2','10% Q3','50% Q3','Q3'];
+  var now=Date.now();
+  for(var i=0;i<28;i++){var id=String(69110001+i),uid='E0025368120E'+('0000'+(0x1a00+i*37).toString(16).toUpperCase()).slice(-4),sz=i<16?15:(i<23?20:25),bad=R()<.22?1:0,inc=R()<.1,un=R()<.07;
+    var kT=[],K0=base[sz];for(var j=0;j<20;j++)kT.push(Math.round(K0*(1+j*.011+(R()-.5)*.01)));
+    var pts=[],np=un?0:(inc?3:5),worst=0,failed=0;
+    for(var q=0;q<np;q++){var e=(R()-.5)*lim[q]*(bad&&q<2?3.4:1.5);if(bad&&q===0)e=-(lim[0]+2+R()*6);e=+e.toFixed(2);var ok=Math.abs(e)<=lim[q];if(!ok)failed++;if(Math.abs(e)>Math.abs(worst))worst=e;
+      pts.push({point:lb[q],flow_lph:fl[q],ref_l:10,limit_pct:lim[q],start:1000+i,end:1010+i,error_pct:e,pass:ok,valid:true,minutes:+(10/fl[q]*60).toFixed(1),flags:[],manual:false})}
+    var changed=bad&&R()<.7,kN=kT.map(function(v,j){return changed?Math.round(v*(1+(j<2?.06:.012))):v});
+    var adj=changed?[{ts:new Date(now-3600e3*(2+i)).toISOString(),src:'auto',uid:uid,old:kT,k:kN}]:[];
+    var status=!np?'untested':(np<5?'incomplete':(failed?'fail':'pass')),ts=new Date(now-(i*11+3)*60000).toISOString();
+    var rec={schema:'smcv4.meter/1',source:'demo',app:'smcv4-app',ts:ts,meterId:id,uid:uid,sizeMm:sz,model:'MJ',body:'B'+(2400+i),firmware:fws[i%3==0?2:(i%2)],
+      config:{dir:1,uart:0,calc:1,logMin:15},reading:{unit:'m3',volume:+(R()*900+10).toFixed(5),reverse:+(R()*3).toFixed(5),flow_lph:Math.round(R()*30),battery_v:+(2.9+R()*.7).toFixed(2),meterClock:'12.3'+(i%10)+' 16-12-2026',event:'00'},
+      k:kN,kTested:kT,kChanged:changed,kAdjust:adj,test:{status:status,tested:np,planned:5,failed:failed,worst_pct:np?worst:null,points:pts,batch:{id:'BATCH-125962',date:new Date(now-86400e3).toISOString(),tester:'ช่างทดสอบ 1',bench:'แท่น A',org:'FSL · Flo Sensor Lab',q3:6300,limLow:5,limHigh:2}},simulated:false};
+    ingest('smcv4/'+id+'/reading',rec,'demo',d);d.msgs[0].ts=ts;
+    if(np){var t=Object.assign({},rec,{schema:'smcv4.test/1',points:pts.map(function(x){return{point:x.point,flow_lph:x.flow_lph,error_pct:x.error_pct,limit_pct:x.limit_pct,pass:x.pass}}),pass:status==='pass',status:status});
+      ingest('smcv4/'+id+'/test',t,'demo',d);d.msgs[0].ts=ts}}
+  d.msgs.sort(function(a,b){return new Date(b.ts)-new Date(a.ts)});return d}
+S.D.demo=mkDemo();
+function liveTick(){var ids=Object.keys(S.D.demo.meters);if(!ids.length)return;var m=S.D.demo.meters[ids[Math.floor(Math.random()*ids.length)]],p=JSON.parse(JSON.stringify(m.raw));p.ts=new Date().toISOString();p.reading.volume=+(p.reading.volume+Math.random()).toFixed(5);p.reading.flow_lph=Math.round(Math.random()*40);
+  ingest('smcv4/'+m.id+'/reading',p,'demo',S.D.demo);render()}
+function toggleLive(){S.live=!S.live;clearInterval(S.liveTimer);if(S.live)S.liveTimer=setInterval(function(){if(S.mode==='demo')liveTick()},2600);render()}
+
+/* ---------- MQTT (ข้อมูลจริง) ---------- */
+function loadMqtt(cb){if(window.mqtt)return cb();var s=document.createElement('script');s.src=window.CDW_MQTT_SRC||'https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js';s.onload=cb;s.onerror=function(){S.conn={state:'bad',msg:'โหลดตัวเชื่อม MQTT ไม่ได้ (ตรวจอินเทอร์เน็ต)'};render()};document.head.appendChild(s)}
+function disconnect(){try{S.client&&S.client.end(true)}catch(e){}S.client=null;S.conn={state:'idle',msg:''};render()}
+function connect(){var st=S.set;if(!st.url){S.conn={state:'bad',msg:'ใส่ที่อยู่ WebSocket ของ broker ก่อน'};render();return}
+  S.conn={state:'warn',msg:'กำลังเชื่อมต่อ…'};render();
+  loadMqtt(function(){try{S.client&&S.client.end(true)}catch(e){}
+    var base=(st.topic||'smcv4').replace(/^\/+|\/+$/g,'')||'smcv4';
+    var c=window.mqtt.connect(st.url,{username:st.user||undefined,password:PASS||undefined,clientId:'cdw-'+Math.random().toString(16).slice(2,10),reconnectPeriod:4000,connectTimeout:12000,clean:true});S.client=c;
+    c.on('connect',function(){S.conn={state:'on',msg:'เชื่อมต่อแล้ว · รอรับข้อมูล'};var subs=[base+'/+/reading',base+'/+/test'];if(st.sim)subs.push(base+'/sim/+/+');
+      c.subscribe(subs,{qos:0},function(err){if(err){S.conn={state:'bad',msg:'สมัครรับหัวข้อไม่ได้ (สิทธิ์ ACL?)'}}render()});render()});
+    c.on('message',function(t,buf,pk){var p;try{p=JSON.parse(buf.toString())}catch(e){return}var ctx=S.D.real;ctx._ret=!!(pk&&pk.retain);var m=ingest(t,p,'mqtt',ctx);ctx._ret=false;if(m){save();render()}});
+    c.on('error',function(e){S.conn={state:'bad',msg:'เชื่อมต่อไม่ได้: '+(e&&e.message||e)};render()});
+    c.on('close',function(){if(S.conn.state==='on'){S.conn={state:'warn',msg:'หลุดการเชื่อมต่อ · กำลังต่อใหม่'};render()}});
+  })}
+
+/* ---------- AWS API (แนะนำ): ดึงจาก Lambda ด้วยคีย์อ่าน ---------- */
+function awsGet(path){return fetch(String(S.set.aws).replace(/\/+$/,'')+path,{headers:{'x-api-key':AKEY}}).then(function(r){return r.json().then(function(j){if(!r.ok||j.ok===false)throw new Error((j&&j.error)||('HTTP '+r.status));return j})})}
+function fetchAws(quiet){if(!S.set.aws||!AKEY){S.aws={state:'bad',msg:'ใส่ URL และคีย์อ่านก่อน',t:0};render();return}
+  if(!quiet){S.aws={state:'warn',msg:'กำลังดึงข้อมูล…',t:0};render()}
+  Promise.all([awsGet('/meters'),awsGet('/events?limit=150')]).then(function(rs){var ctx=S.D.real,n=0;
+    (rs[0].meters||[]).forEach(function(r){if(ingest('aws/meters',r,'aws',ctx,true))n++});
+    var have={};ctx.msgs.forEach(function(m){have[m.ts+'|'+m.id+'|'+m.src]=1});
+    (rs[1].events||[]).slice().reverse().forEach(function(e){var r=e.rec||{},k=(e.at||r.ts)+'|'+r.meterId+'|aws';if(have[k])return;have[k]=1;
+      ctx.msgs.unshift({ts:e.at||r.ts,topic:'aws/api/ingest · '+(e.source||'smcv4-app'),kind:'reading',id:r.meterId,uid:r.uid||'',bytes:JSON.stringify(r).length,src:'aws',schema:r.schema||'',payload:r,retained:false})});
+    ctx.msgs.sort(function(a,b){return new Date(b.ts)-new Date(a.ts)});ctx.msgs=ctx.msgs.slice(0,300);save();
+    S.aws={state:'on',msg:'ดึงข้อมูลแล้ว '+n+' ตัว · '+hm(Date.now()),t:Date.now()};render()}).catch(function(e){S.aws={state:'bad',msg:'ดึงไม่ได้: '+(e&&e.message||e)+(/Failed to fetch|NetworkError/.test(String(e&&e.message))?' — ตรวจ URL / CORS (ที่ Function URL) / อินเทอร์เน็ต':''),t:0};render()})}
+function awsAuto(on){S.set.awsAuto=on;saveSet();clearInterval(S.awsTimer);if(on&&S.set.aws&&AKEY)S.awsTimer=setInterval(function(){if(S.mode==='real')fetchAws(true)},30000)}
+/* ---------- ตัวช่วยคำนวณหน้าจอ ---------- */
+function list(){var a=Object.keys(D().meters).map(function(k){return D().meters[k]});a.sort(function(x,y){return y.last-x.last});return a}
+function counts(a){var c={pass:0,fail:0,incomplete:0,untested:0};a.forEach(function(m){c[m.test.status]=(c[m.test.status]||0)+1});return c}
+function needs(a){var o=[];a.forEach(function(m){if(m.test.status==='fail')o.push([m,'ผลทดสอบไม่ผ่าน · เกิน '+sgn(m.test.worst)+'%','fail']);else if(m.kChanged&&m.test.status!=='pass')o.push([m,'ปรับ K แล้ว — ควรทดสอบซ้ำยืนยัน','warn']);else if(m.test.status==='incomplete')o.push([m,'ทดสอบ '+m.test.tested+'/'+m.test.planned+' ย่าน','warn']);else if(m.reading&&m.reading.battery_v&&m.reading.battery_v<2.9)o.push([m,'แบตเตอรี่ต่ำ '+m.reading.battery_v+' V','warn'])});return o}
+
+/* ---------- charts (SVG) ---------- */
+function ring(c){var tot=c.pass+c.fail+c.incomplete+c.untested||1,cols={pass:'#35d07f',fail:'#ff6b6b',incomplete:'#f5b83d',untested:'#8fa0c9'},R=52,C=2*Math.PI*R,off=0,h='<svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="สัดส่วนผลทดสอบ"><circle cx="70" cy="70" r="'+R+'" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16"/>';
+  ['pass','fail','incomplete','untested'].forEach(function(k){var f=c[k]/tot;if(!f)return;var len=Math.max(0,f*C-3);h+='<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="'+cols[k]+'" stroke-width="16" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off*C)+'" transform="rotate(-90 70 70)"><title>'+ST[k][1]+' '+c[k]+'</title></circle>';off+=f});
+  var pr=c.pass+c.fail?Math.round(c.pass/(c.pass+c.fail)*100):0;
+  return h+'<text x="70" y="68" text-anchor="middle" fill="#fff" font-size="26" font-weight="800" font-family="Noto Serif Thai,serif">'+pr+'%</text><text x="70" y="88" text-anchor="middle" fill="#c9d6f5" font-size="11">ผ่านทดสอบ</text></svg>'}
+function stackBar(c){var tot=c.pass+c.fail+c.incomplete+c.untested||1,cols={pass:'#0a8a2a',fail:'#d03a3b',incomplete:'#e0a526',untested:'#a9b1c4'},x=0,h='<svg viewBox="0 0 600 54" width="100%" height="54" role="img" aria-label="สัดส่วนสถานะ">';
+  ['pass','fail','incomplete','untested'].forEach(function(k){var w=c[k]/tot*600;if(!w)return;h+='<rect x="'+(x+1)+'" y="8" width="'+Math.max(0,w-2)+'" height="30" rx="4" fill="'+cols[k]+'"><title>'+ST[k][1]+' '+c[k]+' ตัว</title></rect>';if(w>46)h+='<text x="'+(x+w/2)+'" y="28" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">'+c[k]+'</text>';x+=w});
+  h+='</svg><div class="legend">'+['pass','fail','incomplete','untested'].map(function(k){return'<span><i style="background:'+cols[k]+'"></i>'+ST[k][0]+' '+ST[k][1]+' '+c[k]+'</span>'}).join('')+'</div>';return h}
+function errBars(pts){if(!pts.length)return'<div class="empty">ยังไม่มีผลทดสอบรายย่าน</div>';
+  var SC=pts.reduce(function(a,p){return Math.max(a,Math.abs(p.error_pct||0)*1.15,(p.limit_pct||2)*1.6)},8);SC=Math.ceil(SC);
+  return pts.map(function(p){var lim=p.limit_pct||2,sc=SC,W=420,x=function(v){return W/2+Math.max(-sc,Math.min(sc,v))/sc*(W/2-10)},ok=p.valid===false?null:p.pass,col=ok?'#0a8a2a':'#d03a3b',clip=Math.abs(p.error_pct)>sc;
+    return'<div class="tr"><div><b>'+esc(p.point)+'</b><small>'+fx(p.flow_lph,p.flow_lph<100?1:0)+' L/h</small></div>'
+    +'<svg viewBox="0 0 '+W+' 44" width="100%" height="44" role="img" aria-label="'+esc(p.point)+' error '+p.error_pct+'%"><rect x="'+x(-lim)+'" y="8" width="'+(x(lim)-x(-lim))+'" height="28" rx="6" fill="#e6f5ea"/><line x1="'+x(0)+'" x2="'+x(0)+'" y1="4" y2="40" stroke="#b9c0cf" stroke-width="1.5"/>'
+    +'<line x1="'+x(0)+'" x2="'+x(p.error_pct)+'" y1="22" y2="22" stroke="'+col+'" stroke-width="4" stroke-linecap="round"/><circle cx="'+x(p.error_pct)+'" cy="22" r="7" fill="'+col+'" stroke="#fff" stroke-width="2"><title>'+esc(p.point)+': '+sgn(p.error_pct)+'% (เกณฑ์ ±'+lim+'%)</title></circle>'
+    +'<text x="'+x(-lim)+'" y="42" text-anchor="middle" font-size="10" fill="#6b7385">−'+lim+'%</text><text x="'+x(lim)+'" y="42" text-anchor="middle" font-size="10" fill="#6b7385">+'+lim+'%</text>'+(clip?'<text x="'+(p.error_pct<0?6:W-6)+'" y="14" text-anchor="'+(p.error_pct<0?'start':'end')+'" font-size="11" fill="'+col+'">'+(p.error_pct<0?'◀':'▶')+'</text>':'')+'</svg>'
+    +'<div class="val '+(ok?'p':'f')+'">'+sgn(p.error_pct)+'%<small style="display:block;font:600 .72rem var(--sans)">'+(ok?'✓ ผ่าน':'✗ เกินเกณฑ์')+'</small></div></div>'}).join('')}
+function kChart(m){if(!m.k)return'<div class="empty">ยังไม่มีค่า K ของมิเตอร์นี้</div>';var a=m.k,b=m.kTested&&m.kChanged?m.kTested:null,all=a.concat(b||[]),mn=Math.min.apply(null,all),mx=Math.max.apply(null,all),pad=(mx-mn)*.12||mn*.02,lo=mn-pad,hi=mx+pad,W=640,H=250,L=62,Rr=20,T=16,B=34;
+  var X=function(i){return L+i*(W-L-Rr)/19},Y=function(v){return T+(1-(v-lo)/(hi-lo))*(H-T-B)};
+  var path=function(arr){return arr.map(function(v,i){return(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)}).join(' ')};
+  var h='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="กราฟค่า K1 ถึง K20">';
+  for(var g=0;g<=3;g++){var v=lo+(hi-lo)*g/3,y=Y(v);h+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+y+'" y2="'+y+'" stroke="#e8e0cf" stroke-width="1"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#6b7385">'+fx(v/1000)+'k</text>'}
+  [0,4,9,14,19].forEach(function(i){h+='<text x="'+X(i)+'" y="'+(H-12)+'" text-anchor="middle" font-size="11" fill="#6b7385">K'+(i+1)+'</text>'});
+  if(b)h+='<path d="'+path(b)+'" fill="none" stroke="#f47230" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>';
+  h+='<path d="'+path(a)+'" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>';
+  a.forEach(function(v,i){h+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="9" fill="transparent"><title>K'+(i+1)+' = '+fx(v)+(b?' (ตอนทดสอบ '+fx(b[i])+', '+sgn((v-b[i])/b[i]*100)+'%)':'')+'</title></circle>';if(i%3===0)h+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3.5" fill="#257de0" stroke="#fff" stroke-width="2" pointer-events="none"/>'});
+  return h+'</svg><div class="legend"><span><i style="background:#257de0"></i>K ปัจจุบันในมิเตอร์</span>'+(b?'<span><i style="background:#f47230"></i>K ตอนทดสอบ (ก่อนปรับ)</span>':'')+'</div>'}
+
+/* ---------- views ---------- */
+var NAVS=[['home','🏠','ภาพรวม','สรุปทะเบียน · ผลทดสอบ'],['registry','📟','ทะเบียนมิเตอร์','UID · ID · เฟิร์มแวร์ · K'],['flow','📡','ข้อมูลที่ส่ง','ส่งอะไร ตรงไหน ยังไง'],['settings','🔌','เชื่อมต่อ / นำเข้า','Broker · ไฟล์ .json']];
+function renderNav(){var a=list();$('#nav').innerHTML=NAVS.map(function(n){return'<a href="#'+n[0]+'" class="'+(S.page===n[0]?'on':'')+'"><span class="ic">'+n[1]+'</span><span><b>'+n[2]+'</b><small>'+n[3]+'</small></span>'+(n[0]==='registry'?'<span class="badge">'+a.length+'</span>':'')+(n[0]==='flow'?'<span class="badge">'+D().msgs.length+'</span>':'')+'</a>'}).join('');
+  $('#mDemo').className=S.mode==='demo'?'on':'';$('#mReal').className=S.mode==='real'?'on':'';
+  var live=$('#sideLive');var cs=(S.conn.state==='on'||S.aws.state==='on')?'on':(S.conn.state==='bad'||S.aws.state==='bad')?'bad':(S.conn.state==='warn'||S.aws.state==='warn')?'warn':'';live.className='pill-live '+(S.mode==='demo'?'warn':cs);
+  $('#sideLiveT').textContent=S.mode==='demo'?'โหมดตัวอย่าง · ข้อมูลสมมติ':(cs==='on'?'ข้อมูลจริง · เชื่อมต่อแล้ว':(cs==='warn'?'กำลังเชื่อมต่อ…':(cs==='bad'?'ข้อมูลจริง · เชื่อมต่อไม่ได้':'ข้อมูลจริง · ยังไม่เชื่อมต่อ')));
+  $('#modeNote').textContent=S.mode==='demo'?'ดูหน้าตาและการทำงานด้วยข้อมูลสมมติ ไม่กระทบข้อมูลจริง':'แสดงเฉพาะข้อมูลที่ส่งมาจริงจาก SMCV4 (broker หรือไฟล์ที่นำเข้า)'}
+function head(t,sub,extra){return'<div class="top"><div><h1>'+t+'</h1><p>'+sub+'</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+(extra||'')+'</div></div><div class="rule"></div>'+(S.mode==='demo'?'<div class="demo-banner">🧪 กำลังดู <b>ข้อมูลตัวอย่าง</b> (สมมติ) — สลับเป็น “ข้อมูลจริง” ที่แถบซ้ายล่างเมื่อพร้อม'+(S.page==='home'||S.page==='flow'?'<button class="btn sm" id="liveBtn" style="margin-left:auto">'+(S.live?'⏸ หยุดจำลองส่งสด':'▶ จำลองส่งสด')+'</button>':'')+'</div>':'')}
+function emptyReal(){return'<div class="card empty"><b>ยังไม่มีข้อมูลจริง</b>ส่งจากเว็บแอป SMCV4 (แท็บ 📡 MQTT → ส่งเก็บ) แล้วเชื่อมต่อ AWS / broker หรือนำเข้าไฟล์ .json ที่หน้า “เชื่อมต่อ / นำเข้า”<br><br><button class="btn pri" data-go="settings">ไปตั้งค่าการเชื่อมต่อ</button></div>'}
+function vHome(){var a=list(),c=counts(a),n=needs(a),last=D().msgs[0],kc=a.filter(function(m){return m.kChanged}).length,fwv={};a.forEach(function(m){if(m.fw)fwv[m.fw]=1});
+  var chipC={demo:['demo','ตัวอย่าง'],real:[(S.conn.state==='on'||S.aws.state==='on')?'on':(S.conn.state==='bad'||S.aws.state==='bad')?'bad':'warn',(S.conn.state==='on'||S.aws.state==='on')?'ข้อมูลจริง · เชื่อมต่อแล้ว':'ข้อมูลจริง']}[S.mode];
+  var h=head('ภาพรวมทะเบียนมิเตอร์ SMCV4','ข้อมูลที่ส่งเก็บจากเว็บแอป SMCV4 · '+(last?'ล่าสุด '+ago(last.ts):'ยังไม่มีข้อมูล'),'<span class="chip '+chipC[0]+'"><span class="d"></span>'+chipC[1]+'</span>'+(S.mode==='real'&&S.set.aws?'<button class="btn sm" id="awsSync">🔄 ดึงจาก AWS</button>':''));
+  if(!a.length)return h+emptyReal();
+  h+='<section class="hero"><div><div class="k">ทะเบียนมิเตอร์ SMCV4 ที่เก็บไว้</div><div class="big">'+a.length+'<small>เครื่อง</small></div><div class="sub">ผ่านทดสอบ '+c.pass+' · ไม่ผ่าน '+c.fail+' · ยังไม่ครบ '+(c.incomplete+c.untested)+' เครื่อง</div>'
+    +'<div class="tags"><span class="tag ok">✅ ผ่าน '+c.pass+'</span><span class="tag bad">❌ ไม่ผ่าน '+c.fail+'</span><span class="tag warn">⚠ '+n.length+' รายการต้องตรวจสอบ</span><span class="tag">🔧 ปรับ K แล้ว '+kc+'</span></div>'
+    +'<div style="margin-top:18px;display:flex;align-items:center;gap:18px">'+ring(c)+'<div class="sub" style="font-size:.85rem">เฟิร์มแวร์ที่พบ<br><b style="color:#fff;font-size:1.1rem">'+Object.keys(fwv).join(' · ')+'</b></div></div></div>'
+    +'<div class="herobox"><h3>เส้นทางข้อมูล <em>'+(S.mode==='demo'?'ตัวอย่าง':'จริง')+'</em></h3>'+flowNodes()+'<div style="margin-top:14px;color:#c9d6f5;font-size:.85rem">'+(last?'ข้อความล่าสุด: <b style="color:#fff" class="mono">'+esc(last.topic)+'</b><br>'+dt(last.ts)+' · '+fx(last.bytes)+' ไบต์':'')+'</div></div></section>';
+  var sizes={};a.forEach(function(m){var k=(m.size||'?')+' mm';sizes[k]=(sizes[k]||0)+1});
+  h+='<div class="grid g4" style="margin-top:16px">'
+   +'<div class="card tile"><span class="ic b">📟</span><div><small>มิเตอร์ในทะเบียน</small><b>'+a.length+'</b><em>'+Object.keys(sizes).map(function(k){return k+' ×'+sizes[k]}).join(' · ')+'</em></div></div>'
+   +'<div class="card tile"><span class="ic g">✅</span><div><small>อัตราผ่านทดสอบ</small><b>'+(c.pass+c.fail?Math.round(c.pass/(c.pass+c.fail)*100):0)+'%</b><em>จากที่ทดสอบครบ '+(c.pass+c.fail)+' เครื่อง</em></div></div>'
+   +'<div class="card tile"><span class="ic p">🔧</span><div><small>ปรับค่าคงที่ K แล้ว</small><b>'+kc+'</b><em>มี K เดิม–ใหม่เทียบได้</em></div></div>'
+   +'<div class="card tile"><span class="ic a">📨</span><div><small>ข้อความที่รับ</small><b>'+D().msgs.length+'</b><em>'+(last?'ล่าสุด '+ago(last.ts):'—')+'</em></div></div></div>';
+  h+='<div class="grid g2" style="margin-top:16px"><div class="card"><h3>สถานะผลทดสอบทั้งหมด</h3><p class="hint">แยกตามผ่าน / ไม่ผ่าน / ทดสอบไม่ครบ / ยังไม่ทดสอบ</p>'+stackBar(c)
+   +'<h3 style="margin-top:18px">ข้อความล่าสุดที่ส่งเข้ามา</h3><p class="hint">คลิกเพื่อดูว่าส่งอะไร ไปหัวข้อไหน</p><div class="list">'+D().msgs.slice(0,5).map(function(m,i){return'<button class="li" data-msg="'+i+'"><span class="kind '+m.kind+'">'+m.kind+'</span><span class="sp"><b class="mono">'+esc(m.topic)+'</b><small>'+dt(m.ts)+' · '+fx(m.bytes)+' ไบต์</small></span><span>›</span></button>'}).join('')+'</div></div>'
+   +'<div class="card"><h3>⚠ ต้องตรวจสอบ <span style="color:var(--muted);font:600 .9rem var(--sans)">'+n.length+' รายการ</span></h3><p class="hint">เรียงตามความสำคัญ</p><div class="list">'+(n.length?n.slice(0,7).map(function(x){return'<button class="li" data-open="'+esc(x[0].key)+'"><span>'+(x[2]==='fail'?'❌':'⚠️')+'</span><span class="sp"><b class="mono">'+esc(x[0].id)+'</b><small>'+esc(x[1])+'</small></span><span>›</span></button>'}).join(''):'<div class="empty">ไม่มีรายการค้าง 🎉</div>')+'</div></div></div>';
+  return h}
+function flowNodes(){var on=S.mode==='demo'||S.conn.state==='on'||D().msgs.length>0;return'<div class="flow"><div class="n on"><i>📱</i><b>เว็บแอป SMCV4</b>กด “ส่งเก็บ”</div><div class="n on"><i>📶</i><b>แอป Reader</b>เก็บรหัสผ่าน</div><div class="n '+(on?'on':'')+'"><i>🛰️</i><b>MQTT Broker</b>dragodssplus</div><div class="n '+(on?'on':'')+'"><i>💧</i><b>CoreDash Water</b>หน้านี้</div></div>'}
+function vRegistry(){var a=list();var h=head('ทะเบียนมิเตอร์','UID · Meter ID · ขนาด · เฟิร์มแวร์ · ค่าคงที่ K · ผลทดสอบ — เรียงตามที่ส่งล่าสุด','<button class="btn" id="expJ">⬇ JSON</button><button class="btn" id="expC">⬇ CSV</button>');if(!a.length)return h+emptyReal();
+  var szs=[],fws=[];a.forEach(function(m){if(m.size&&szs.indexOf(m.size)<0)szs.push(m.size);if(m.fw&&fws.indexOf(m.fw)<0)fws.push(m.fw)});szs.sort();fws.sort();
+  var f=a.filter(function(m){if(S.fs!=='all'&&m.test.status!==S.fs)return false;if(S.fz!=='all'&&String(m.size)!==S.fz)return false;if(S.ff!=='all'&&m.fw!==S.ff)return false;var q=S.q.toLowerCase();return!q||(m.id+' '+m.uid+' '+m.body+' '+m.fw).toLowerCase().indexOf(q)>=0}),c=counts(a);
+  h+='<div class="card"><div class="tools"><input id="q" placeholder="🔎 ค้นหา Meter ID / UID / เลขบอดี้ / เฟิร์มแวร์" value="'+esc(S.q)+'">'
+   +'<div class="fchips">'+[['all','ทั้งหมด '+a.length],['pass','✅ ผ่าน '+c.pass],['fail','❌ ไม่ผ่าน '+c.fail],['incomplete','⏳ ไม่ครบ '+c.incomplete],['untested','— ยังไม่ทดสอบ '+c.untested]].map(function(x){return'<button data-fs="'+x[0]+'" class="'+(S.fs===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'
+   +'<select id="fz"><option value="all">ทุกขนาด</option>'+szs.map(function(z){return'<option value="'+z+'"'+(S.fz==String(z)?' selected':'')+'>'+z+' mm</option>'}).join('')+'</select>'
+   +'<select id="ff"><option value="all">ทุกเฟิร์มแวร์</option>'+fws.map(function(z){return'<option'+(S.ff===z?' selected':'')+'>'+esc(z)+'</option>'}).join('')+'</select></div>'
+   +'<div class="tw"><table><thead><tr><th>Meter ID</th><th>UID</th><th>ขนาด</th><th>เฟิร์มแวร์</th><th>ผลทดสอบ</th><th>รายย่าน</th><th>K</th><th>ส่งล่าสุด</th></tr></thead><tbody>'
+   +f.map(function(m){var pts=m.test.points;return'<tr data-open="'+esc(m.key)+'"><td><b class="mono">'+esc(m.id)+'</b>'+(m.sim?' <span class="stat untested">จำลอง</span>':'')+'</td><td class="mono">'+esc(m.uid||'—')+'</td><td>'+(m.size?m.size+' mm':'—')+'</td><td>'+esc(m.fw||'—')+'</td><td>'+stat(m.test.status)+'</td>'
+     +'<td><div class="mini">'+(pts.length?pts.map(function(p){return'<i class="'+(p.pass?'p':'f')+'" title="'+esc(p.point)+' '+sgn(p.error_pct)+'%">'+(p.pass?'✓':'✗')+'</i>'}).join(''):'<i class="n">·</i>')+'</div></td><td>'+(m.k?(m.kChanged?'<span class="stat incomplete">🔧 ปรับแล้ว</span>':'<span class="stat untested">เดิม</span>'):'—')+'</td><td>'+ago(m.last)+'</td></tr>'}).join('')+'</tbody></table></div>'
+   +(f.length?'':'<div class="empty">ไม่พบมิเตอร์ตามตัวกรอง</div>')+'<p class="hint" style="margin-top:10px">แสดง '+f.length+' จาก '+a.length+' เครื่อง · คลิกแถวเพื่อดูรายละเอียด</p></div>';return h}
+function vFlow(){var d=D(),m=d.msgs[S.selMsg]||null;var h=head('ข้อมูลที่ส่งเข้ามา','ดูว่าส่ง “อะไร” ไป “ตรงไหน” และ “ยังไง” — ทุกข้อความจริงที่รับได้');
+  h+='<div class="card" style="background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:0"><h3 style="color:#fff">เส้นทางการส่ง</h3><p class="hint" style="color:#c9d6f5">ส่งเป็นครั้ง ๆ เมื่อพนักงานกดปุ่ม “ส่งเก็บ” — ไม่ส่งต่อเนื่อง</p>'+flowNodes()+'</div>';
+  h+='<div class="grid g2" style="margin-top:16px;grid-template-columns:1fr 1fr"><div class="card"><h3>📍 ส่งไปที่ไหน</h3><div class="kv" style="margin-top:8px"><span>Broker</span><b class="mono">mqtt-broker.dragodssplus.com:1883</b><span>หัวข้อ (topic)</span><b class="mono">'+esc((S.set.topic||'smcv4'))+'/{Meter ID}/reading</b><span></span><b class="mono">'+esc((S.set.topic||'smcv4'))+'/{Meter ID}/test</b><span>รูปแบบ</span><b>JSON (UTF-8)</b><span>จำค่าล่าสุด</span><b>reading = ใช่ (retained) · test = ไม่</b><span>รหัสผ่าน</span><b>เก็บในแอป Reader เท่านั้น ไม่อยู่ในข้อความ</b></div></div>'
+   +'<div class="card"><h3>📦 เก็บอะไรบ้าง</h3><div class="map"><div><i>🪪</i><span><b>ตัวตนมิเตอร์</b><small>UID · Meter ID · ขนาด · รุ่น · เลขบอดี้</small></span></div><div><i>⚙️</i><span><b>คุณสมบัติ/เฟิร์มแวร์</b><small>เวอร์ชัน · ทิศทาง · UART · ช่วงบันทึก · นาฬิกามิเตอร์</small></span></div><div><i>🎚️</i><span><b>ค่าคงที่ K1–K20</b><small>ปัจจุบัน · ตอนทดสอบ · ประวัติการปรับ</small></span></div><div><i>🧪</i><span><b>ผลทดสอบ</b><small>รายย่านอัตราไหล · % error · เกณฑ์ · ผ่าน/ไม่ผ่าน · ใบงาน</small></span></div></div></div></div>';
+  h+='<div class="msgs" style="margin-top:16px"><div class="card"><h3>ข้อความที่รับ <span style="color:var(--muted);font:600 .9rem var(--sans)">'+d.msgs.length+' รายการ</span></h3><p class="hint">คลิกเพื่อดูเนื้อหา</p>'+(d.msgs.length?'<div class="ml">'+d.msgs.slice(0,80).map(function(x,i){return'<button class="mr '+(i===S.selMsg?'on':'')+'" data-msg="'+i+'"><span class="kind '+x.kind+'">'+x.kind+'</span><span><b class="mono" style="font-size:.82rem">'+esc(x.topic)+'</b><br><span class="t">'+dt(x.ts)+(x.retained?' · retained':'')+'</span></span><span class="t">'+fx(x.bytes)+' B</span></button>'}).join('')+'</div>':'<div class="empty"><b>ยังไม่มีข้อความ</b>กด “ส่งเก็บ” ที่เว็บแอป SMCV4 หรือนำเข้าไฟล์</div>')+'</div>'
+   +'<div class="card"><h3>เนื้อหาที่ส่ง</h3>'+(m?'<p class="hint"><span class="mono">'+esc(m.topic)+'</span><br>'+dt(m.ts)+' · '+fx(m.bytes)+' ไบต์ · schema <span class="mono">'+esc(m.schema)+'</span></p><pre class="js">'+jsonHtml(m.payload)+'</pre><div style="margin-top:10px;display:flex;gap:8px"><button class="btn sm" data-open="'+esc(m.uid||m.id)+'">เปิดมิเตอร์นี้</button><button class="btn sm" id="cpJ">📋 คัดลอก JSON</button></div>':'<div class="empty">เลือกข้อความทางซ้าย</div>')+'</div></div>';return h}
+function jsonHtml(o){var s=JSON.stringify(o,null,1);return esc(s).replace(/&quot;([^&]*?)&quot;(\s*:)/g,'<span class="k">"$1"</span>$2').replace(/: &quot;([^&]*?)&quot;/g,': <span class="s">"$1"</span>').replace(/: (-?\d+\.?\d*)/g,': <span class="n">$1</span>').replace(/: (true|false|null)/g,': <span class="b">$1</span>')}
+function vSettings(){var st=S.set,c=S.conn;var h=head('เชื่อมต่อ / นำเข้าข้อมูลจริง','รับข้อมูลที่ส่งมาจากเว็บแอป SMCV4 · รหัสผ่านไม่ถูกบันทึกในไฟล์หน้านี้');
+  var A=S.aws;h+='<div class="card" style="margin-bottom:16px;border-color:var(--gold)"><h3>☁️ AWS (API) <span class="stat pass" style="font:700 .75rem var(--sans)">แนะนำ</span></h3><p class="hint">ดึงทะเบียนมิเตอร์จาก AWS Lambda/DynamoDB ของคุณ (ที่เว็บแอป SMCV4 กด “ส่งเก็บ” เข้า AWS) — ใช้ได้ทุกเบราว์เซอร์ ไม่ต้องเปิดพอร์ต</p>'
+   +'<div class="row2"><div class="field"><label>URL ของ AWS (Function URL)</label><input id="aUrl" placeholder="https://xxxx.lambda-url.ap-southeast-1.on.aws" value="'+esc(S.set.aws)+'"></div><div class="field"><label>คีย์อ่าน (READ_KEY)</label><input id="aKey" type="password" autocomplete="new-password" placeholder="'+(AKEY?'••••••••':'วางคีย์อ่าน')+'"></div></div>'
+   +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn pri" id="aGo">เชื่อมต่อ / ดึงข้อมูล</button><label style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" id="aRem"'+(S.set.awsRem?' checked':'')+'> จำคีย์ในเครื่องนี้</label><label style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" id="aAuto"'+(S.set.awsAuto?' checked':'')+'> ดึงใหม่ทุก 30 วินาที</label></div>'
+   +'<p style="margin:10px 0 0;font-weight:700;color:'+(A.state==='on'?'var(--good)':A.state==='bad'?'var(--bad)':'var(--muted)')+'">'+(A.msg?esc(A.msg):'ยังไม่ได้เชื่อมต่อ')+'</p></div>';
+  h+='<div class="grid g2" style="grid-template-columns:1fr 1fr"><div class="card"><h3>🛰️ เชื่อมต่อ MQTT Broker (WebSocket)</h3><p class="hint">เบราว์เซอร์ต่อพอร์ต 1883 ตรง ๆ ไม่ได้ ต้องเปิดพอร์ต WebSocket ที่ broker (เช่น 8083 / 8084 / 9001) ก่อน</p>'
+   +'<div class="field"><label>ที่อยู่ WebSocket</label><input id="sUrl" placeholder="wss://mqtt-broker.dragodssplus.com:8084/mqtt" value="'+esc(st.url)+'"><small>ถามผู้ดูแล broker ว่าเปิดพอร์ต/พาธ WebSocket ไว้เท่าไร</small></div>'
+   +'<div class="row2"><div class="field"><label>ชื่อผู้ใช้</label><input id="sUser" autocomplete="off" value="'+esc(st.user)+'"></div><div class="field"><label>รหัสผ่าน</label><input id="sPass" type="password" autocomplete="new-password" placeholder="'+(PASS?'••••••••':'กรอกเอง')+'"></div></div>'
+   +'<div class="row2"><div class="field"><label>หัวข้อหลัก (topic base)</label><input id="sTopic" value="'+esc(st.topic||'smcv4')+'"></div><div class="field"><label>ข้อมูลจำลอง (sim)</label><select id="sSim"><option value="0">ไม่รับ</option><option value="1"'+(st.sim?' selected':'')+'>รับด้วย</option></select></div></div>'
+   +'<div class="note info" style="margin-bottom:12px">🔒 รหัสผ่านเก็บชั่วคราวในแท็บนี้เท่านั้น (ปิดแท็บแล้วหาย) · แนะนำให้สร้างผู้ใช้ broker <b>อ่านอย่างเดียว</b> (subscribe เฉพาะ '+esc(st.topic||'smcv4')+'/#) แยกจากผู้ใช้ที่ใช้ส่ง</div>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="sConn">'+(c.state==='on'||c.state==='warn'?'เชื่อมต่อใหม่':'เชื่อมต่อ')+'</button><button class="btn" id="sDis"'+(S.client?'':' disabled')+'>ตัดการเชื่อมต่อ</button></div>'
+   +'<p style="margin:12px 0 0;font-weight:700;color:'+(c.state==='on'?'var(--good)':c.state==='bad'?'var(--bad)':'var(--muted)')+'">'+(c.msg?esc(c.msg):'ยังไม่ได้เชื่อมต่อ')+'</p></div>'
+   +'<div class="card"><h3>📥 นำเข้าจากไฟล์ / วางข้อความ</h3><p class="hint">ใช้เมื่อยังไม่ได้ตั้ง WebSocket — ที่เว็บแอป SMCV4 แท็บ 📡 MQTT กด “⬇ ดาวน์โหลดไฟล์ .json” หรือ “📋 คัดลอก JSON”</p>'
+   +'<div class="field"><label>เลือกไฟล์ .json</label><input id="impF" type="file" accept=".json,application/json" multiple></div><div class="field"><label>หรือวาง JSON</label><textarea id="impT" rows="6" placeholder="วาง JSON ที่คัดลอกมา"></textarea></div>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" id="impGo">นำเข้า</button><button class="btn" id="clrReal">🗑 ล้างข้อมูลจริงในเครื่องนี้</button></div><p id="impMsg" style="margin:10px 0 0;font-weight:700"></p></div></div>';
+  h+='<div class="card" style="margin-top:16px"><h3>วิธีทำงานทั้งระบบ</h3><div class="map"><div><i>1</i><span><b>เปิดเว็บแอป SMCV4 ผ่านแอป SMCV4 Reader</b><small>เว็บแอปส่งผ่านสะพานของแอปเท่านั้น (เบราว์เซอร์ปกติส่ง MQTT 1883 ไม่ได้)</small></span></div><div><i>2</i><span><b>แท็บ 📡 MQTT → เลือกมิเตอร์ → “📦 ส่งเก็บ”</b><small>กดส่งเองเป็นครั้ง ๆ · มีปุ่ม “ดูข้อมูล” ดู JSON ก่อนส่ง</small></span></div><div><i>3</i><span><b>หน้านี้รับข้อมูลทาง WebSocket หรือจากไฟล์</b><small>ข้อความ reading ถูก broker จำไว้ — เปิดหน้านี้แล้วเห็นสถานะล่าสุดทันที</small></span></div></div></div>';return h}
+function render(){var y=window.scrollY;renderNav();var v={home:vHome,registry:vRegistry,flow:vFlow,settings:vSettings}[S.page]||vHome;$('#view').innerHTML=v();bind();if(S.sel)drawer();window.scrollTo(0,y)}
+
+/* ---------- drawer ---------- */
+function drawer(){var m=D().meters[S.sel];var dr=$('#dr'),ov=$('#ov');if(!m){dr.classList.remove('on');ov.classList.remove('on');return}
+  var T=[['ov','ภาพรวม'],['tt','ผลทดสอบ'],['k','ค่า K'],['js','JSON']],t=m.test,rd=m.reading;
+  var h='<div class="dh"><button class="x" data-close>ปิด ✕</button><h2 class="mono" style="font-family:var(--mono);font-size:1.5rem">'+esc(m.id)+'</h2><p>UID <span class="mono">'+esc(m.uid||'—')+'</span> · '+(m.size||'?')+' mm · '+esc(m.fw||'ไม่ทราบเฟิร์มแวร์')+'</p><div style="margin-top:10px">'+stat(t.status)+(m.kChanged?' <span class="stat incomplete">🔧 ปรับ K แล้ว</span>':'')+(m.sim?' <span class="stat untested">จำลอง</span>':'')+'</div><div class="dtabs">'+T.map(function(x){return'<button data-dt="'+x[0]+'" class="'+(S.tab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div></div><div class="db">';
+  if(S.tab==='ov'){h+='<div class="card"><h3>ข้อมูลมิเตอร์</h3><div class="kv" style="margin-top:8px"><span>Meter ID</span><b class="mono">'+esc(m.id)+'</b><span>UID</span><b class="mono">'+esc(m.uid||'—')+'</b><span>ขนาด</span><b>'+(m.size?m.size+' mm':'—')+'</b><span>รุ่น</span><b>'+esc(m.model||'—')+'</b><span>เลขบอดี้</span><b>'+esc(m.body||'—')+'</b><span>เฟิร์มแวร์</span><b>'+esc(m.fw||'—')+'</b>'
+      +(m.config?'<span>การตั้งค่า</span><b>ทิศทาง '+m.config.dir+' · UART '+m.config.uart+' · คำนวณ '+m.config.calc+' · บันทึกทุก '+m.config.logMin+' นาที</b>':'')+'<span>ส่งล่าสุด</span><b>'+dt(m.last)+' ('+ago(m.last)+')</b><span>รับมาแล้ว</span><b>'+m.count+' ครั้ง</b></div></div>';
+    if(rd)h+='<div class="card"><h3>ค่าที่อ่านล่าสุด</h3><div class="kv" style="margin-top:8px"><span>ปริมาตรสะสม</span><b>'+fx(rd.volume,5)+' '+(rd.unit==='L'?'L':'m³')+'</b><span>ไหลย้อน</span><b>'+fx(rd.reverse,5)+'</b><span>อัตราไหล</span><b>'+fx(rd.flow_lph)+' L/h</b><span>แบตเตอรี่</span><b>'+(rd.battery_v!=null?rd.battery_v+' V':'—')+'</b><span>นาฬิกามิเตอร์</span><b>'+esc(rd.meterClock||'—')+'</b></div></div>';
+    h+='<div class="card"><h3>สรุปผลทดสอบ</h3><div class="kv" style="margin-top:8px"><span>สถานะ</span><b>'+stat(t.status)+'</b><span>ทดสอบ</span><b>'+t.tested+' / '+t.planned+' ย่าน · ไม่ผ่าน '+t.failed+'</b><span>ผิดพลาดสูงสุด</span><b>'+(t.worst!=null?sgn(t.worst)+'%':'—')+'</b>'+(t.batch?'<span>ใบงาน</span><b>'+esc(t.batch.id||'—')+' · '+esc(t.batch.tester||'')+' · '+esc(t.batch.bench||'')+'</b>':'')+'</div></div>';
+    if(m.kAdjust&&m.kAdjust.length)h+='<div class="card"><h3>ประวัติการปรับ K</h3><div class="tl" style="margin-top:8px">'+m.kAdjust.map(function(a){return'<div><b>'+dt(a.ts)+'</b> · ปรับด้วย '+esc(a.src||'—')+'<br><small>K1: '+fx(a.old&&a.old[0])+' → '+fx(a.k&&a.k[0])+' · K20: '+fx(a.old&&a.old[19])+' → '+fx(a.k&&a.k[19])+'</small></div>'}).join('')+'</div></div>'}
+  if(S.tab==='tt')h+='<div class="card"><h3>% error รายย่านอัตราไหล</h3><p class="hint">แถบเขียว = ช่วงที่ผ่านเกณฑ์ · จุด = ค่าที่วัดได้</p>'+errBars(t.points)+'<div class="legend"><span><i style="background:#e6f5ea"></i>ช่วงเกณฑ์</span><span><i style="background:#0a8a2a"></i>ผ่าน ✓</span><span><i style="background:#d03a3b"></i>ไม่ผ่าน ✗</span></div></div>'
+    +(t.points.length?'<div class="card"><h3>ตารางผลทดสอบ</h3><div class="tw"><table><thead><tr><th>ย่าน</th><th>L/h</th><th>เริ่ม</th><th>จบ</th><th>Err %</th><th>เกณฑ์</th></tr></thead><tbody>'+t.points.map(function(p){return'<tr style="cursor:default"><td><b>'+esc(p.point)+'</b></td><td>'+fx(p.flow_lph,p.flow_lph<100?1:0)+'</td><td>'+(p.start!=null?p.start:'—')+'</td><td>'+(p.end!=null?p.end:'—')+'</td><td style="font-weight:800;color:'+(p.pass?'var(--good)':'var(--bad)')+'">'+sgn(p.error_pct)+'</td><td>±'+p.limit_pct+'%</td></tr>'}).join('')+'</tbody></table></div></div>':'');
+  if(S.tab==='k')h+='<div class="card"><h3>ค่าคงที่ K1–K20</h3><p class="hint">'+(m.kChanged?'เส้นประส้ม = K ตอนทดสอบ · เส้นน้ำเงิน = K ปัจจุบัน (หลังปรับ)':'K ปัจจุบันของมิเตอร์')+'</p>'+kChart(m)+'</div>'+(m.k?'<div class="card"><h3>ค่าทั้ง 20 ตัว</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-top:8px">'+m.k.map(function(v,i){var o=m.kChanged&&m.kTested?m.kTested[i]:null,ch=o!=null&&o!==v;return'<div style="border:1px solid var(--line);background:'+(ch?'#fff6e0':'#fff')+';border-radius:10px;padding:6px 9px"><small style="color:var(--muted)">K'+(i+1)+'</small><br><b class="mono">'+fx(v)+'</b>'+(ch?'<small style="color:var(--warn)"> '+sgn((v-o)/o*100)+'%</small>':'')+'</div>'}).join('')+'</div></div>':'');
+  if(S.tab==='js')h+='<div class="card"><h3>ข้อมูลล่าสุดที่รับ (JSON ดิบ)</h3><pre class="js" style="margin-top:8px">'+jsonHtml(m.raw||{})+'</pre></div>';
+  dr.innerHTML=h+'</div>';dr.classList.add('on');ov.classList.add('on')}
+
+/* ---------- events ---------- */
+function setMode(m){S.mode=m;try{localStorage.setItem('cdw.smcv4.mode',m)}catch(e){}S.sel='';S.selMsg=0;render()}
+function go(p){S.page=p;S.sel='';location.hash=p;render()}
+function dlFile(name,txt,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type||'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},400)}
+function doImport(txt){var n=0;try{var j=JSON.parse(txt);var arr=Array.isArray(j)?j:[j];arr.forEach(function(p){var b=D().meters&&Object.keys(S.D.real.meters).length;if(p&&p.schema==='smcv4.export/1'){(p.meters||[]).forEach(function(m){if(ingest('file/'+(m.meterId||''),m,'file',S.D.real))n++})}else if(ingest('file/'+(p&&p.meterId||''),p,'file',S.D.real))n++});save();return n}catch(e){return -1}}
+function bind(){
+  document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
+  document.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){S.sel=b.dataset.open;S.tab='ov';render()}});
+  document.querySelectorAll('[data-msg]').forEach(function(b){b.onclick=function(){S.selMsg=+b.dataset.msg;if(S.page!=='flow'){S.page='flow';location.hash='flow'}render()}});
+  var q=$('#q');if(q)q.oninput=function(){S.q=q.value;var p=q.selectionStart;render();var n=$('#q');n.focus();try{n.setSelectionRange(p,p)}catch(e){}};
+  document.querySelectorAll('[data-fs]').forEach(function(b){b.onclick=function(){S.fs=b.dataset.fs;render()}});
+  var fz=$('#fz');if(fz)fz.onchange=function(){S.fz=fz.value;render()};var ff=$('#ff');if(ff)ff.onchange=function(){S.ff=ff.value;render()};
+  var lb=$('#liveBtn');if(lb)lb.onclick=toggleLive;
+  var cp=$('#cpJ');if(cp)cp.onclick=function(){var m=D().msgs[S.selMsg];if(m)try{navigator.clipboard.writeText(JSON.stringify(m.payload,null,1));cp.textContent='✓ คัดลอกแล้ว'}catch(e){}};
+  var ej=$('#expJ');if(ej)ej.onclick=function(){dlFile('smcv4-registry.json',JSON.stringify({schema:'smcv4.export/1',exportedAt:new Date().toISOString(),meters:list().map(function(m){return m.raw})},null,1))};
+  var ec=$('#expC');if(ec)ec.onclick=function(){var rows=[['meterId','uid','sizeMm','firmware','status','tested','planned','worst_pct','kChanged','lastSeen']].concat(list().map(function(m){return[m.id,m.uid,m.size,m.fw,m.test.status,m.test.tested,m.test.planned,m.test.worst,m.kChanged,new Date(m.last).toISOString()]}));dlFile('smcv4-registry.csv','\ufeff'+rows.map(function(r){return r.map(function(c){return'"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\n'),'text/csv')};
+  var sc=$('#sConn');if(sc)sc.onclick=function(){S.set.url=$('#sUrl').value.trim();S.set.user=$('#sUser').value.trim();S.set.topic=$('#sTopic').value.trim()||'smcv4';S.set.sim=$('#sSim').value==='1';var pw=$('#sPass').value;if(pw){PASS=pw;try{sessionStorage.setItem('cdw.smcv4.pw',pw)}catch(e){}}saveSet();connect()};
+  var ag=$('#aGo');if(ag)ag.onclick=function(){S.set.aws=$('#aUrl').value.trim();var k=$('#aKey').value.trim();if(k)AKEY=k;S.set.awsRem=$('#aRem').checked;try{sessionStorage.setItem('cdw.smcv4.ak',AKEY);if(S.set.awsRem)localStorage.setItem('cdw.smcv4.ak',AKEY);else localStorage.removeItem('cdw.smcv4.ak')}catch(e){}saveSet();fetchAws()};
+  var aa=$('#aAuto');if(aa)aa.onchange=function(){awsAuto(aa.checked)};var asy=$('#awsSync');if(asy)asy.onclick=function(){fetchAws()};
+  var sd=$('#sDis');if(sd)sd.onclick=disconnect;
+  var ig=$('#impGo');if(ig)ig.onclick=function(){var t=$('#impT').value.trim(),msg=$('#impMsg');if(!t){msg.textContent='วาง JSON ก่อน';return}var n=doImport(t);S.mode='real';try{localStorage.setItem('cdw.smcv4.mode','real')}catch(e){}if(n<0){msg.style.color='var(--bad)';msg.textContent='✗ อ่าน JSON ไม่ได้ — ตรวจว่าคัดลอกครบ'}else{S.page='registry';location.hash='registry';render()}};
+  var iff=$('#impF');if(iff)iff.onchange=function(){var fs=[].slice.call(iff.files),tot=0,done=0;fs.forEach(function(f){var r=new FileReader();r.onload=function(){var n=doImport(r.result);if(n>0)tot+=n;if(++done===fs.length){S.mode='real';try{localStorage.setItem('cdw.smcv4.mode','real')}catch(e){}S.page='registry';location.hash='registry';render()}};r.readAsText(f)})};
+  var cr=$('#clrReal');if(cr)cr.onclick=function(){if(confirm('ล้างข้อมูลจริงที่เก็บในเบราว์เซอร์เครื่องนี้?')){S.D.real={meters:{},msgs:[]};save();render()}};
+}
+document.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target===$('#ov')){S.sel='';$('#dr').classList.remove('on');$('#ov').classList.remove('on')}var t=e.target.closest('[data-dt]');if(t){S.tab=t.dataset.dt;drawer()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&S.sel){S.sel='';$('#dr').classList.remove('on');$('#ov').classList.remove('on')}});
+$('#mDemo').onclick=function(){setMode('demo')};$('#mReal').onclick=function(){setMode('real')};
+window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(['home','registry','flow','settings'].indexOf(h)>=0){S.page=h;render()}});
+var h0=location.hash.slice(1);if(['home','registry','flow','settings'].indexOf(h0)>=0)S.page=h0;
+window.__cdw={S:S,ingest:ingest,render:render,connect:connect,fetchAws:fetchAws};
+render();
+if(S.mode==='real'&&S.set.url&&PASS)connect();
+if(S.mode==='real'&&S.set.aws&&AKEY){fetchAws(true);if(S.set.awsAuto)awsAuto(true)}
+})();
+</script>
+</body>
+</html>
