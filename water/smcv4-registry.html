@@ -53,6 +53,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn:hover{border-color:#cdbf9c}.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 .btn.sm{padding:6px 11px;font-size:.85rem;border-radius:10px}.btn:disabled{opacity:.45;cursor:not-allowed}
 .demo-banner{background:#efeafe;border:1px solid #d9d0fb;color:#4a3fb0;border-radius:14px;padding:10px 14px;margin-bottom:16px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* stock */
+.stk-t .card small,.stk-t .card em{display:block;color:var(--muted)}.stk-t .card b{display:block;font:800 2.4rem/1.1 var(--serif)}.stk-t{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}.stk-lot{padding:12px 0;border-top:1px solid var(--line,#e6e0d2)}.stk-lot:first-of-type{border-top:0}.stk-lh{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}.stk-n{margin-left:auto}.stk-bar{height:10px;border-radius:6px;background:#e8e2d3;margin:8px 0;overflow:hidden}.stk-bar i{display:block;height:100%;background:linear-gradient(90deg,#0e9f8e,#22c55e)}.stk-w{color:#b45309}.stk-ok{color:#15803d}
+@media(max-width:800px){.stk-t{grid-template-columns:1fr}}
 /* hero */
 .hero{background:radial-gradient(1200px 400px at 90% -20%,#2c55a8 0,transparent 60%),linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:26px;padding:26px 28px;display:grid;grid-template-columns:1.15fr 1fr;gap:26px;box-shadow:0 18px 40px rgba(14,34,80,.28)}
 .hero .k{color:#c9d6f5;font-weight:700;font-size:.85rem;letter-spacing:.02em}
@@ -206,7 +209,7 @@ function ingest(topic,p,src,ctx,nomsg){ctx=ctx||D();
     m.test={status:p.status||(pts.length?(bad?'fail':'pass'):'untested'),tested:pts.length,planned:Math.max(m.test.planned,pts.length),failed:bad,worst:pts.length?w:null,points:pts,batch:m.test.batch};
     if(p.k&&p.k.length===20)m.k=p.k;if(p.kTested)m.kTested=p.kTested}
   if(m.test.points.length&&/^smcv4\.(meter|test)\//.test(sch))m.tests.unshift({ts:m.last,status:m.test.status,worst:m.test.worst});m.tests=m.tests.slice(0,12);
-  m.raw=p;
+  m.raw=p;if(p.stock&&p.stock.state)m.stock=p.stock;
   if(nomsg)return m;
   var msg={ts:p.ts||new Date().toISOString(),topic:topic,kind:/^smcv4\.test\//.test(sch)?'test':(src==='file'?'file':'reading'),id:p.meterId,uid:p.uid||'',bytes:JSON.stringify(p).length,src:src,schema:sch,payload:p,retained:!!(ctx&&ctx._ret)};
   ctx.msgs.unshift(msg);ctx.msgs=ctx.msgs.slice(0,300);return m}
@@ -295,8 +298,8 @@ function kChart(m){if(!m.k)return'<div class="empty">ยังไม่มีค
   return h+'</svg><div class="legend"><span><i style="background:#257de0"></i>K ปัจจุบันในมิเตอร์</span>'+(b?'<span><i style="background:#f47230"></i>K ตอนทดสอบ (ก่อนปรับ)</span>':'')+'</div>'}
 
 /* ---------- views ---------- */
-var NAVS=[['home','🏠','ภาพรวม','สรุปทะเบียน · ผลทดสอบ'],['registry','📟','ทะเบียนมิเตอร์','UID · ID · เฟิร์มแวร์ · K'],['flow','📡','ข้อมูลที่ส่ง','ส่งอะไร ตรงไหน ยังไง'],['settings','🔌','เชื่อมต่อ / นำเข้า','Broker · ไฟล์ .json']];
-function renderNav(){var a=list();$('#nav').innerHTML=NAVS.map(function(n){return'<a href="#'+n[0]+'" class="'+(S.page===n[0]?'on':'')+'"><span class="ic">'+n[1]+'</span><span><b>'+n[2]+'</b><small>'+n[3]+'</small></span>'+(n[0]==='registry'?'<span class="badge">'+a.length+'</span>':'')+(n[0]==='flow'?'<span class="badge">'+D().msgs.length+'</span>':'')+'</a>'}).join('');
+var NAVS=[['home','🏠','ภาพรวม','สรุปทะเบียน · ผลทดสอบ'],['registry','📟','ทะเบียนมิเตอร์','UID · ID · เฟิร์มแวร์ · K'],['stock','📦','สต๊อกมิเตอร์','เข้าสต๊อก · แยกตามล็อต'],['flow','📡','ข้อมูลที่ส่ง','ส่งอะไร ตรงไหน ยังไง'],['settings','🔌','เชื่อมต่อ / นำเข้า','Broker · ไฟล์ .json']];
+function renderNav(){var a=list();$('#nav').innerHTML=NAVS.map(function(n){return'<a href="#'+n[0]+'" class="'+(S.page===n[0]?'on':'')+'"><span class="ic">'+n[1]+'</span><span><b>'+n[2]+'</b><small>'+n[3]+'</small></span>'+(n[0]==='registry'?'<span class="badge">'+a.length+'</span>':'')+(n[0]==='stock'?'<span class="badge">'+a.filter(inStock).length+'</span>':'')+(n[0]==='flow'?'<span class="badge">'+D().msgs.length+'</span>':'')+'</a>'}).join('');
   $('#mDemo').className=S.mode==='demo'?'on':'';$('#mReal').className=S.mode==='real'?'on':'';
   var live=$('#sideLive');var cs=(S.conn.state==='on'||S.aws.state==='on')?'on':(S.conn.state==='bad'||S.aws.state==='bad')?'bad':(S.conn.state==='warn'||S.aws.state==='warn')?'warn':'';live.className='pill-live '+(S.mode==='demo'?'warn':cs);
   $('#sideLiveT').textContent=S.mode==='demo'?'โหมดตัวอย่าง · ข้อมูลสมมติ':(cs==='on'?'ข้อมูลจริง · เชื่อมต่อแล้ว':(cs==='warn'?'กำลังเชื่อมต่อ…':(cs==='bad'?'ข้อมูลจริง · เชื่อมต่อไม่ได้':'ข้อมูลจริง · ยังไม่เชื่อมต่อ')));
@@ -322,6 +325,19 @@ function vHome(){var a=list(),c=counts(a),n=needs(a),last=D().msgs[0],kc=a.filte
    +'<div class="card"><h3>⚠ ต้องตรวจสอบ <span style="color:var(--muted);font:600 .9rem var(--sans)">'+n.length+' รายการ</span></h3><p class="hint">เรียงตามความสำคัญ</p><div class="list">'+(n.length?n.slice(0,7).map(function(x){return'<button class="li" data-open="'+esc(x[0].key)+'"><span>'+(x[2]==='fail'?'❌':'⚠️')+'</span><span class="sp"><b class="mono">'+esc(x[0].id)+'</b><small>'+esc(x[1])+'</small></span><span>›</span></button>'}).join(''):'<div class="empty">ไม่มีรายการค้าง 🎉</div>')+'</div></div></div>';
   return h}
 function flowNodes(){var on=S.mode==='demo'||S.conn.state==='on'||D().msgs.length>0;return'<div class="flow"><div class="n on"><i>📱</i><b>เว็บแอป SMCV4</b>กด “ส่งเก็บ”</div><div class="n on"><i>📶</i><b>แอป Reader</b>เก็บรหัสผ่าน</div><div class="n '+(on?'on':'')+'"><i>🛰️</i><b>MQTT Broker</b>dragodssplus</div><div class="n '+(on?'on':'')+'"><i>💧</i><b>CoreDash Water</b>หน้านี้</div></div>'}
+/* ---------- 📦 สต๊อกมิเตอร์ (เฉพาะตัวที่ผ่านด่านตรวจและส่งเข้าสต๊อกแล้ว · แยกตามล็อต) ---------- */
+function inStock(m){return !m.sim&&((m.stock&&m.stock.state==='in_stock')||(S.mode==='demo'&&m.test.status==='pass'&&!!m.uid))}
+function lotOf(m){var b=m.test&&m.test.batch||{};return (b.id||'ไม่ระบุล็อต')+'|'+(m.model||b.model||'')+'|'+(m.size||'')}
+function vStock(){var a=list(),sim=a.filter(function(m){return m.sim}),real=a.filter(function(m){return!m.sim}),st=real.filter(inStock),pend=real.filter(function(m){return!inStock(m)});
+  var h=head('สต๊อกมิเตอร์ SMCV4','มิเตอร์ที่ผ่านด่านตรวจ (มี UID · เฟิร์มแวร์ · K · แบตเตอรี่ · ปริมาตร · ผ่านทดสอบครบ) และถูกส่งเข้าสต๊อกแล้ว','<button class="btn" id="expStk">⬇ CSV สต๊อก</button>');
+  if(!a.length)return h+emptyReal();
+  h+='<div class="stk-t"><div class="card"><small>📦 ในสต๊อก</small><b style="color:#0e7490">'+st.length+'</b><em>พร้อมจัดส่ง</em></div><div class="card"><small>⏳ ยังไม่เข้าสต๊อก</small><b style="color:#b45309">'+pend.length+'</b><em>ส่งเก็บแล้วแต่ยังไม่ผ่านด่าน/ยังไม่กดเข้าสต๊อก</em></div><div class="card"><small>🧪 ข้อมูลจำลอง (SIM)</small><b style="color:#7c3aed">'+sim.length+'</b><em>ไม่นับเป็นสต๊อก</em></div></div>';
+  var lots={};real.forEach(function(m){var k=lotOf(m);(lots[k]=lots[k]||[]).push(m)});
+  var ks=Object.keys(lots).sort(function(x,y){return Math.max.apply(0,lots[y].map(function(m){return m.last}))-Math.max.apply(0,lots[x].map(function(m){return m.last}))});
+  h+='<div class="card"><h3 style="margin:0 0 10px">แยกตามล็อต</h3>'+(ks.length?ks.map(function(k){var L=lots[k],p=k.split('|'),n=L.filter(inStock).length,t=L.length,pc=Math.round(n/t*100);
+    return'<div class="stk-lot"><div class="stk-lh"><b class="mono">'+esc(p[0])+'</b><span>'+esc(p[1]||'—')+(p[2]?' · '+esc(p[2])+' mm':'')+'</span><span class="stk-n"><b>'+n+'</b> / '+t+' ตัวในสต๊อก</span></div><div class="stk-bar"><i style="width:'+pc+'%"></i></div>'+(n<t?'<small class="stk-w">ยังไม่เข้า '+(t-n)+' ตัว: '+L.filter(function(m){return!inStock(m)}).slice(0,8).map(function(m){return esc(m.id)}).join(', ')+(t-n>8?' …':'')+'</small>':'<small class="stk-ok">✔ ครบทั้งล็อต</small>')+'</div>'}).join(''):'<p class="mu">ยังไม่มีข้อมูลจริง (มีเฉพาะข้อมูลจำลอง)</p>')+'</div>';
+  h+='<div class="card"><h3 style="margin:0 0 10px">รายการในสต๊อก ('+st.length+')</h3>'+(st.length?'<div class="tw"><table><thead><tr><th>Meter ID</th><th>UID</th><th>ล็อต</th><th>ขนาด</th><th>เฟิร์มแวร์</th><th>ผลทดสอบ</th><th>เข้าสต๊อก</th></tr></thead><tbody>'+st.map(function(m){var at=(m.stock&&m.stock.at)||m.last;return'<tr data-open="'+esc(m.key)+'"><td><b class="mono">'+esc(m.id)+'</b></td><td class="mono">'+esc(m.uid||'—')+'</td><td class="mono">'+esc((m.test.batch&&m.test.batch.id)||'—')+'</td><td>'+(m.size?m.size+' mm':'—')+'</td><td>'+esc(m.fw||'—')+'</td><td>'+stat(m.test.status)+'</td><td>'+esc(ago(new Date(at).getTime()))+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="mu">ยังไม่มีมิเตอร์เข้าสต๊อก — กด “📦 ส่งเข้าสต๊อก” ที่เว็บแอป SMCV4 เมื่อมิเตอร์ผ่านด่านตรวจ</p>')+'</div>';
+  return h}
 function vRegistry(){var a=list();var h=head('ทะเบียนมิเตอร์','UID · Meter ID · ขนาด · เฟิร์มแวร์ · ค่าคงที่ K · ผลทดสอบ — เรียงตามที่ส่งล่าสุด','<button class="btn" id="expJ">⬇ JSON</button><button class="btn" id="expC">⬇ CSV</button>');if(!a.length)return h+emptyReal();
   var szs=[],fws=[];a.forEach(function(m){if(m.size&&szs.indexOf(m.size)<0)szs.push(m.size);if(m.fw&&fws.indexOf(m.fw)<0)fws.push(m.fw)});szs.sort();fws.sort();
   var f=a.filter(function(m){if(S.fs!=='all'&&m.test.status!==S.fs)return false;if(S.fz!=='all'&&String(m.size)!==S.fz)return false;if(S.ff!=='all'&&m.fw!==S.ff)return false;var q=S.q.toLowerCase();return!q||(m.id+' '+m.uid+' '+m.body+' '+m.fw).toLowerCase().indexOf(q)>=0}),c=counts(a);
@@ -356,7 +372,7 @@ function vSettings(){var st=S.set,c=S.conn;var h=head('เชื่อมต่�
    +'<div class="field"><label>เลือกไฟล์ .json</label><input id="impF" type="file" accept=".json,application/json" multiple></div><div class="field"><label>หรือวาง JSON</label><textarea id="impT" rows="6" placeholder="วาง JSON ที่คัดลอกมา"></textarea></div>'
    +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" id="impGo">นำเข้า</button><button class="btn" id="clrReal">🗑 ล้างข้อมูลจริงในเครื่องนี้</button></div><p id="impMsg" style="margin:10px 0 0;font-weight:700"></p></div></div>';
   h+='<div class="card" style="margin-top:16px"><h3>วิธีทำงานทั้งระบบ</h3><div class="map"><div><i>1</i><span><b>เปิดเว็บแอป SMCV4 ผ่านแอป SMCV4 Reader</b><small>เว็บแอปส่งผ่านสะพานของแอปเท่านั้น (เบราว์เซอร์ปกติส่ง MQTT 1883 ไม่ได้)</small></span></div><div><i>2</i><span><b>แท็บ 📡 MQTT → เลือกมิเตอร์ → “📦 ส่งเก็บ”</b><small>กดส่งเองเป็นครั้ง ๆ · มีปุ่ม “ดูข้อมูล” ดู JSON ก่อนส่ง</small></span></div><div><i>3</i><span><b>หน้านี้รับข้อมูลทาง WebSocket หรือจากไฟล์</b><small>ข้อความ reading ถูก broker จำไว้ — เปิดหน้านี้แล้วเห็นสถานะล่าสุดทันที</small></span></div></div></div>';return h}
-function render(){var y=window.scrollY;renderNav();var v={home:vHome,registry:vRegistry,flow:vFlow,settings:vSettings}[S.page]||vHome;$('#view').innerHTML=v();bind();if(S.sel)drawer();window.scrollTo(0,y)}
+function render(){var y=window.scrollY;renderNav();var v={home:vHome,registry:vRegistry,stock:vStock,flow:vFlow,settings:vSettings}[S.page]||vHome;$('#view').innerHTML=v();bind();if(S.sel)drawer();window.scrollTo(0,y)}
 
 /* ---------- drawer ---------- */
 function drawer(){var m=D().meters[S.sel];var dr=$('#dr'),ov=$('#ov');if(!m){dr.classList.remove('on');ov.classList.remove('on');return}
@@ -388,6 +404,7 @@ function bind(){
   var lb=$('#liveBtn');if(lb)lb.onclick=toggleLive;
   var cp=$('#cpJ');if(cp)cp.onclick=function(){var m=D().msgs[S.selMsg];if(m)try{navigator.clipboard.writeText(JSON.stringify(m.payload,null,1));cp.textContent='✓ คัดลอกแล้ว'}catch(e){}};
   var ej=$('#expJ');if(ej)ej.onclick=function(){dlFile('smcv4-registry.json',JSON.stringify({schema:'smcv4.export/1',exportedAt:new Date().toISOString(),meters:list().map(function(m){return m.raw})},null,1))};
+  var es=$('#expStk');if(es)es.onclick=function(){var rows=[['meterId','uid','lot','model','sizeMm','firmware','status','stockAt']].concat(list().filter(inStock).map(function(m){return[m.id,m.uid,(m.test.batch&&m.test.batch.id)||'',m.model,m.size,m.fw,m.test.status,(m.stock&&m.stock.at)||'']}));dlFile('smcv4-stock.csv','\ufeff'+rows.map(function(r){return r.map(function(c){return'"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\n'),'text/csv')};
   var ec=$('#expC');if(ec)ec.onclick=function(){var rows=[['meterId','uid','sizeMm','firmware','status','tested','planned','worst_pct','kChanged','lastSeen']].concat(list().map(function(m){return[m.id,m.uid,m.size,m.fw,m.test.status,m.test.tested,m.test.planned,m.test.worst,m.kChanged,new Date(m.last).toISOString()]}));dlFile('smcv4-registry.csv','\ufeff'+rows.map(function(r){return r.map(function(c){return'"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\n'),'text/csv')};
   var sc=$('#sConn');if(sc)sc.onclick=function(){S.set.url=$('#sUrl').value.trim();S.set.user=$('#sUser').value.trim();S.set.topic=$('#sTopic').value.trim()||'smcv4';S.set.sim=$('#sSim').value==='1';var pw=$('#sPass').value;if(pw){PASS=pw;try{sessionStorage.setItem('cdw.smcv4.pw',pw)}catch(e){}}saveSet();connect()};
   var ag=$('#aGo');if(ag)ag.onclick=function(){S.set.aws=$('#aUrl').value.trim();var k=$('#aKey').value.trim();if(k)AKEY=k;S.set.awsRem=$('#aRem').checked;try{sessionStorage.setItem('cdw.smcv4.ak',AKEY);if(S.set.awsRem)localStorage.setItem('cdw.smcv4.ak',AKEY);else localStorage.removeItem('cdw.smcv4.ak')}catch(e){}saveSet();fetchAws()};
@@ -400,8 +417,8 @@ function bind(){
 document.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target===$('#ov')){S.sel='';$('#dr').classList.remove('on');$('#ov').classList.remove('on')}var t=e.target.closest('[data-dt]');if(t){S.tab=t.dataset.dt;drawer()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&S.sel){S.sel='';$('#dr').classList.remove('on');$('#ov').classList.remove('on')}});
 $('#mDemo').onclick=function(){setMode('demo')};$('#mReal').onclick=function(){setMode('real')};
-window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(['home','registry','flow','settings'].indexOf(h)>=0){S.page=h;render()}});
-var h0=location.hash.slice(1);if(['home','registry','flow','settings'].indexOf(h0)>=0)S.page=h0;
+window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(['home','registry','stock','flow','settings'].indexOf(h)>=0){S.page=h;render()}});
+var h0=location.hash.slice(1);if(['home','registry','stock','flow','settings'].indexOf(h0)>=0)S.page=h0;
 window.__cdw={S:S,ingest:ingest,render:render,connect:connect,fetchAws:fetchAws};
 render();
 if(S.mode==='real'&&S.set.url&&PASS)connect();
