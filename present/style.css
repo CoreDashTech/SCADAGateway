@@ -197,3 +197,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:28px}
   .tools button{padding:6px 10px;white-space:nowrap;font-size:.76rem}
   #bAuto{display:none}
 }
+
+.homebtn{display:inline-flex;align-items:center;border:1px solid var(--amber);background:rgba(255,179,71,.12);color:var(--amber);padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:600;text-decoration:none;backdrop-filter:blur(6px)}
+.homebtn:hover{background:var(--amber);color:#2a1700}
+@media (max-width:820px){.homebtn{padding:6px 10px;font-size:.76rem;white-space:nowrap}.brand{display:none}}

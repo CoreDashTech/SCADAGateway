@@ -15,8 +15,9 @@
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <div class="hud top">
-  <a class="brand" href="../" style="color:inherit;text-decoration:none" aria-label="กลับหน้าแรก CoreDash">← CoreDash<small>TECHNOLOGY</small></a>
+  <div class="brand">CoreDash<small>TECHNOLOGY</small></div>
   <div class="tools">
+    <a class="homebtn" href="../">← กลับหน้าหลัก</a>
     <button id="bNotes" aria-pressed="false" title="กด N">โหมดเซลล์ · สคริปต์</button>
     <button id="bAuto" aria-pressed="false">เล่นอัตโนมัติ</button>
     <button id="bFs" title="กด F">เต็มจอ</button>
@@ -218,7 +219,8 @@
         <div class="stp"><b>เพิ่มความฉลาด</b><span>แจ้งเตือนอัตโนมัติ คาดการณ์ก่อนเครื่องเสีย และต่อยอดสั่งงานระยะไกล</span></div>
       </div>
       <p class="sell">นัดเดโมกับข้อมูลจริงของคุณ · ผู้ติดต่อ: <span contenteditable="true" id="sellName" spellcheck="false" role="textbox" aria-label="ชื่อและเบอร์เซลล์">พิมพ์ชื่อและเบอร์ที่นี่</span></p>
-      <button class="btn" data-go="0">กลับไปหน้าแรก</button>
+      <button class="btn ghost" data-go="0">เริ่มดูใหม่ตั้งแต่ต้น</button>
+      <a class="btn" href="../" style="margin-left:10px;text-decoration:none">← กลับหน้าหลัก CoreDash</a>
     </div>
     <div></div>
   </div>
