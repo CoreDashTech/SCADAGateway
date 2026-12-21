@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreDash — นำเสนอระบบ · CoreDash Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../app/icons/favicon.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div class="hud top">
+  <a class="brand" href="../" style="color:inherit;text-decoration:none" aria-label="กลับหน้าแรก CoreDash">← CoreDash<small>TECHNOLOGY</small></a>
+  <div class="tools">
+    <button id="bNotes" aria-pressed="false" title="กด N">โหมดเซลล์ · สคริปต์</button>
+    <button id="bAuto" aria-pressed="false">เล่นอัตโนมัติ</button>
+    <button id="bFs" title="กด F">เต็มจอ</button>
+  </div>
+</div>
+
+<main id="deck" tabindex="-1">
+
+<!-- 0 · เปิด -->
+<section class="slide" id="s0" aria-label="เปิดเรื่อง">
+  <div class="wrap">
+    <div class="txt">
+      <div class="eyebrow">CoreDash Technology</div>
+      <h1>มองเห็นเครื่องจักร<br>และอุปกรณ์ ทุกจุด<br><em>จากหน้าจอเดียว</em></h1>
+      <p class="lead">มอเตอร์ ปั๊ม ถัง ตู้ควบคุม มิเตอร์ และเซนเซอร์ ข้อมูลจากทุกอุปกรณ์ไหลมารวมกันที่เดียว <b>ดูได้ทั้งบนเว็บและมือถือ</b></p>
+      <div class="chips">
+        <span class="chip"><b id="meterCount" data-count="6660">6,660</b> มิเตอร์ที่จัดการในระบบแล้ว (จุดเริ่มต้น)</span>
+        <span class="chip">แตะ NFC แล้วข้อมูลขึ้นจอ</span>
+        <span class="chip">ส่งเข้า Google Sheet และ AWS</span>
+      </div>
+      <button class="btn" data-go="1">เริ่มดูกัน <span aria-hidden="true">→</span></button>
+      <p class="hint">ปุ่ม ← → หรือปัดซ้ายขวา · กด N เปิดสคริปต์เซลล์ · กด F เต็มจอ</p>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<!-- 1 · ปัญหา -->
+<section class="slide" id="s1" aria-label="ปัญหาวันนี้">
+  <div class="big" aria-hidden="true">01</div>
+  <div class="wrap">
+    <div class="txt">
+      <div class="eyebrow">ปัญหาที่เจอทุกวัน</div>
+      <h2>ข้อมูลเครื่องจักร ยังอยู่<em>บนกระดาษ</em></h2>
+      <ul class="list">
+        <li data-i="1"><b>เดินตรวจ จดมือ แล้วพิมพ์ซ้ำ</b><span>ทุกครั้งที่คัดลอก ตัวเลขมีโอกาสเพี้ยน</span></li>
+        <li data-i="2"><b>รู้ว่าเครื่องมีปัญหา ตอนมันหยุดไปแล้ว</b><span>ซ่อมแบบฉุกเฉิน แพงกว่าและเสียเวลากว่า</span></li>
+        <li data-i="3"><b>หาประวัติซ่อมเครื่องเดียว ต้องรื้อแฟ้ม</b><span>ใครจำได้ก็รู้ ใครไม่อยู่ก็หาไม่เจอ</span></li>
+        <li data-i="4"><b>ข้อมูลกระจาย ไม่มีใครเห็นภาพรวม</b><span>ตัดสินใจจากความรู้สึก ไม่ใช่ตัวเลข</span></li>
+      </ul>
+      <p class="quote">เครื่องจักรเดิมยังใช้งานได้ดี ไม่ต้องทิ้ง สิ่งที่ขาดคือ <b>ช่องทางส่งข้อมูลออกมา</b></p>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<!-- 2 · SCADA -->
+<section class="slide" id="s2" aria-label="SCADA คืออะไร">
+  <div class="big" aria-hidden="true">02</div>
+  <div class="wrap">
+    <div class="txt">
+      <div class="eyebrow">คำศัพท์ที่ 1</div>
+      <h2><em>SCADA</em> คืออะไร</h2>
+      <div class="def">
+        <span class="full">Supervisory Control And Data Acquisition</span>
+        <span class="th">ระบบควบคุมสั่งการและเก็บข้อมูลระยะไกล</span>
+      </div>
+      <p class="lead">ลองนึกถึง<b>หอบังคับการบิน</b> เห็นเครื่องบินทุกลำบนจอเดียว สั่งงานได้ และมีบันทึกทุกอย่างไว้ย้อนดู SCADA ก็คือหอบังคับการสำหรับโรงงาน สถานีสูบน้ำ ระบบประปา และสายการผลิต</p>
+      <div class="pillars">
+        <div class="pillar"><i>เห็น</i><b>Monitor</b><span>ค่าสดจากทุกจุด บนจอเดียว</span></div>
+        <div class="pillar"><i>สั่ง</i><b>Control</b><span>ส่งคำสั่งกลับไปยังอุปกรณ์</span></div>
+        <div class="pillar"><i>จำ</i><b>Record</b><span>เก็บประวัติ ค้นย้อนหลังได้</span></div>
+      </div>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<!-- 3 · AMR -->
+<section class="slide" id="s3" aria-label="AMR คืออะไร">
+  <div class="big" aria-hidden="true">03</div>
+  <div class="wrap">
+    <div class="txt">
+      <div class="eyebrow">คำศัพท์ที่ 2</div>
+      <h2><em>AMR</em> อ่านค่าอัตโนมัติ</h2>
+      <div class="def">
+        <span class="full">Automatic Meter Reading</span>
+        <span class="th">การอ่านมิเตอร์อัตโนมัติ · แนวคิดเดียวกันใช้กับเครื่องจักรอื่นได้</span>
+      </div>
+      <p class="lead">เหมือนมี<b>ช่างเดินตรวจที่ไม่ต้องเดิน</b> ไม่เหนื่อย ไม่จดผิด เครื่องจักรและอุปกรณ์ส่งค่ามาเองตามรอบ</p>
+      <div class="seg" role="group" aria-label="เปรียบเทียบ">
+        <button data-amr="manual" aria-pressed="false">เดินตรวจ จดมือ</button>
+        <button data-amr="auto" aria-pressed="true">AMR อัตโนมัติ</button>
+      </div>
+      <div class="cmp" id="amrCmp" aria-live="polite"></div>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<!-- 4 · อภิธานศัพท์ -->
+<section class="slide" id="s4" aria-label="คำศัพท์">
+  <div class="wrap full">
+    <div>
+      <div class="gl-head">
+        <div><div class="eyebrow">เปิดการ์ดดูความหมาย</div><h2>คำศัพท์ <em>12 คำ</em> ที่ลูกค้าจะได้ยิน</h2></div>
+        <p class="hint">แตะการ์ดเพื่อพลิก</p>
+      </div>
+      <div class="gl" id="gl4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · CoreDash ทำอะไรได้ -->
+<section class="slide" id="s5" aria-label="CoreDash ทำอะไรได้">
+  <div class="big" aria-hidden="true">05</div>
+  <div class="wrap">
+    <div class="txt">
+      <div class="eyebrow">สิ่งที่ CoreDash ทำได้วันนี้</div>
+      <h2>ทำได้วันนี้ และ <em>ต่อยอดสู่เครื่องจักรอื่น</em></h2>
+      <div class="mods" id="mods" role="group" aria-label="โมดูล"></div>
+      <div class="mdetail" id="mdetail" aria-live="polite"></div>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<!-- 6 · ดูและสั่งงาน -->
+<section class="slide" id="s6" aria-label="ดูและสั่งงานผ่านเว็บหรือมือถือ">
+  <div class="big" aria-hidden="true">06</div>
+  <div class="wrap w3">
+    <div class="txt">
+      <div class="eyebrow">ดูและสั่งงาน</div>
+      <h2>เว็บหรือมือถือ <em>ได้เหมือนกัน</em><span class="tag">ภาพจำลอง</span></h2>
+      <p class="lead">เปิดดูสถานะปั๊ม มอเตอร์ ถัง และอุปกรณ์อื่น ดูกราฟ รับแจ้งเตือน และเปิดดูประวัติรายเครื่อง จากหน้าจอไหนก็ได้ ลองกดปุ่มด้านล่าง เหมือนสั่งหยุดปั๊มจากห้องควบคุม</p>
+      <div class="panel valve">
+        <button id="bValve" data-open="true" aria-pressed="false">หยุดปั๊ม สาย A</button>
+        <small id="valveTxt">ปั๊มกำลังทำงาน ปกติ</small>
+      </div>
+      <p class="fine">ข้อมูลและการสั่งงานในหน้านี้เป็นตัวอย่างจำลอง เพื่ออธิบายแนวคิด</p>
+    </div>
+    <div></div>
+    <div class="rcol">
+      <div class="phone" aria-label="ตัวอย่างหน้าจอมือถือ">
+        <h4>เครื่องจักรในโซน A</h4>
+        <div id="phRows" style="display:grid;gap:8px"></div>
+        <div class="ph-row" style="margin-top:auto"><b>ปั๊ม สาย A</b><span class="pill ok" id="phValve">เดิน</span><small>สั่งจากมือถือหรือเว็บ</small></div>
+      </div>
+      <div class="web">
+        <h4>แดชบอร์ดบนเว็บ</h4>
+        <div class="kpis"><div><b id="kA">0</b><span>เครื่องออนไลน์</span></div><div><b id="kB">0</b><span>แจ้งเตือน</span></div><div><b id="kC">0.0</b><span>โหลดรวม kW</span></div></div>
+        <svg class="spark" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><polyline id="spk" fill="none" stroke="#35d0ff" stroke-width="2" points=""/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · สี่ชั้น -->
+<section class="slide" id="s7" aria-label="ข้อมูลไหลอย่างไร">
+  <div class="big" aria-hidden="true">07</div>
+  <div class="wrap">
+    <div class="txt">
+      <div class="eyebrow">เบื้องหลัง</div>
+      <h2>ข้อมูลไหลผ่าน <em>4 ชั้น</em> มาถึงจอของคุณ</h2>
+      <div class="layers" id="layers" role="group" aria-label="4 ชั้น"></div>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<!-- 8 · คุ้มไหม -->
+<section class="slide" id="s8" aria-label="ประมาณการความคุ้มค่า">
+  <div class="big" aria-hidden="true">08</div>
+  <div class="wrap">
+    <div class="txt" style="max-width:640px">
+      <div class="eyebrow">ลองคิดเลขกับลูกค้า</div>
+      <h2>ระบบนี้ <em>คุ้มแค่ไหน</em></h2>
+      <div class="panel calc">
+        <div class="fld"><label for="cN">จำนวนเครื่องจักร/อุปกรณ์ <output id="oN"></output></label><input id="cN" type="range" min="10" max="5000" step="10" value="200"></div>
+        <div class="fld"><label for="cM">นาทีต่อการตรวจ 1 เครื่อง (รวมเดิน) <output id="oM"></output></label><input id="cM" type="range" min="1" max="30" step="1" value="10"></div>
+        <div class="fld"><label for="cR">ตรวจปีละกี่รอบ <output id="oR"></output></label><input id="cR" type="range" min="1" max="365" step="1" value="52"></div>
+        <div class="fld"><label for="cC">ค่าแรง บาทต่อชั่วโมง <output id="oC"></output></label><input id="cC" type="range" min="50" max="500" step="10" value="150"></div>
+        <div class="fld"><label for="cK">งานเดินตรวจที่ลดได้ <output id="oK"></output></label><input id="cK" type="range" min="0" max="100" step="5" value="80"></div>
+        <div class="fld"><label for="cU">ชั่วโมงเครื่องหยุดต่อเครื่องต่อปี <output id="oU"></output></label><input id="cU" type="range" min="1" max="100" step="1" value="10"></div>
+        <div class="fld"><label for="cP">ความเสียหายต่อชั่วโมงที่หยุด (บาท) <output id="oP"></output></label><input id="cP" type="range" min="500" max="50000" step="500" value="2000"></div>
+        <div class="fld"><label for="cX">เวลาหยุดที่ลดได้ จากแจ้งเตือนล่วงหน้า <output id="oX"></output></label><input id="cX" type="range" min="0" max="50" step="1" value="10"></div>
+      </div>
+      <div class="res" aria-live="polite">
+        <div class="a"><small>ประหยัดค่าแรงเดินตรวจ ต่อปี</small><b id="rA">0</b></div>
+        <div class="b"><small>ลดความเสียหายจากเครื่องหยุด ต่อปี</small><b id="rB">0</b></div>
+        <div class="tot"><small>รวมประมาณการต่อปี (บาท)</small><b id="rT">0</b></div>
+      </div>
+      <p class="fine">ประมาณการจากตัวเลขที่ปรับได้ด้านบน ให้ใส่ตัวเลขจริงของลูกค้า ไม่ใช่การรับประกันผล</p>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<!-- 9 · ปิดการขาย -->
+<section class="slide" id="s9" aria-label="เริ่มต้นอย่างไร">
+  <div class="big" aria-hidden="true">09</div>
+  <div class="wrap">
+    <div class="txt">
+      <div class="eyebrow">เริ่มต้นง่ายๆ</div>
+      <h2>ไม่ต้องเปลี่ยนทั้งระบบ <em>เริ่มจากโซนเล็ก</em></h2>
+      <div class="steps">
+        <div class="stp"><b>ทดลองนำร่อง</b><span>เลือกหนึ่งสายการผลิตหรือหนึ่งโซน เห็นข้อมูลจริงบนจอภายในไม่กี่วัน</span></div>
+        <div class="stp"><b>ขยายทั้งพื้นที่</b><span>เพิ่มเครื่องจักรและอุปกรณ์เข้าระบบเดิม ใช้ฐานข้อมูลและหน้าจอเดียวกัน</span></div>
+        <div class="stp"><b>เพิ่มความฉลาด</b><span>แจ้งเตือนอัตโนมัติ คาดการณ์ก่อนเครื่องเสีย และต่อยอดสั่งงานระยะไกล</span></div>
+      </div>
+      <p class="sell">นัดเดโมกับข้อมูลจริงของคุณ · ผู้ติดต่อ: <span contenteditable="true" id="sellName" spellcheck="false" role="textbox" aria-label="ชื่อและเบอร์เซลล์">พิมพ์ชื่อและเบอร์ที่นี่</span></p>
+      <button class="btn" data-go="0">กลับไปหน้าแรก</button>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+</main>
+
+<aside id="notes" aria-live="polite" aria-label="สคริปต์เซลล์"></aside>
+
+<div class="hud bot">
+  <button class="nav" id="bPrev" aria-label="ก่อนหน้า">←</button>
+  <div class="pipe" id="pipe" aria-label="ความคืบหน้า"><div class="fillp" id="pFill"></div><div class="ticks" id="pTicks"></div><div class="drop" id="pDrop"></div></div>
+  <span class="cnt" id="cnt">1 / 10</span>
+  <button class="nav" id="bNext" aria-label="ถัดไป">→</button>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

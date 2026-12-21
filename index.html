@@ -24,6 +24,7 @@ a{color:#7FB0FF}a:hover{color:#B9D3FF}
 @keyframes cdtGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(255,200,110,0.45))}50%{filter:drop-shadow(0 0 10px rgba(255,200,110,0.95)) drop-shadow(0 0 24px rgba(255,160,60,0.45))}}
 @keyframes cdtShine{0%{background-position:160% 0}55%,100%{background-position:-60% 0}}
 @media (prefers-reduced-motion: reduce){.cdt .a,.cdt .b,.cdt .s{animation:none}.cdt .s{display:none}}
+.stg-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:14px;background:linear-gradient(90deg,#2E6BFF,#22D3EE);color:#fff;font:700 17px/1 'Sarabun',sans-serif;text-decoration:none;box-shadow:0 12px 30px -8px rgba(34,211,238,.5);transition:transform .2s}.stg-btn:hover{transform:translateY(-2px);color:#fff}
 </style>
 <style>html{scroll-behavior:smooth}</style>
 <style>
@@ -195,7 +196,44 @@ html,body{overflow-x:clip}
 .cdt-sol .pn a i{font-style:normal;font-size:20px;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#EAF0FF;flex:none}
 .cdt-sol .pn,.cdt-sol .pn *{white-space:normal!important}.cdt-sol .pn a>div{min-width:0;flex:1}.cdt-sol .pn a b{display:block;font-size:14px}.cdt-sol .pn a span{display:block;font-size:12.5px;font-weight:500;color:#4A5878;line-height:1.4;margin-top:2px}
 .cdt-sol .pn .hd{grid-column:1/-1;font-size:12px;font-weight:700;color:#5a6a93;padding:2px 10px 6px;letter-spacing:.04em}
-@media(max-width:760px){.cdt-sol{display:block;width:calc(100vw - 24px);max-width:100%}.cdt-sol .pn{position:static;width:calc(100vw - 24px);max-width:100%;box-sizing:border-box;margin-top:6px;grid-template-columns:1fr;box-shadow:none}}</style><style>.cdt-ng{display:flex;align-items:center;gap:14px;margin-right:auto;flex-wrap:wrap}.cdt-ng a.news{margin-right:0!important}.cdt-ng .try{background:linear-gradient(180deg,#2F6BFF,#1F5FFF);color:#fff!important;text-decoration:none;font-weight:800;font-size:13.5px;padding:6px 16px;border-radius:999px;box-shadow:0 4px 12px rgba(31,95,255,.35);white-space:nowrap;transition:transform .15s,box-shadow .15s}.cdt-ng .try:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(31,95,255,.5)}@media(max-width:760px){.cdt-ng{flex-basis:100%;flex-wrap:nowrap;gap:8px}.cdt-ng a.news{font-size:12.5px;white-space:nowrap;gap:6px}.cdt-ng .try{padding:6px 12px;font-size:12.5px}}</style><style id="navy-fix">.cdt-util,.cdt-util span,.cdt-util a:not(.news):not(.try){color:#0A2463!important;font-weight:600}.cdt-lbl{color:#0A2463!important}.cdt-tab:not(.feat) .cdt-tx b{color:#0A2463!important}.cdt-tab:not(.feat) .cdt-tx small{color:#1E3A8A!important;font-weight:500}.cdt-tab:not(.feat):hover .cdt-tx b{color:#0A2463!important}.cdt-tab:not(.feat):hover .cdt-tx small{color:#1E3A8A!important}.pl-tabs a:not(.pl){color:#0A2463!important}.cdt-sol>button{color:#0A2463!important}.cdt-sol .pn a b{color:#0A2463}.cdt-sol .pn a span{color:#1E3A8A!important}.cdt-sol .pn .hd{color:#1E3A8A!important}.cdt-mn>span,.cdt-mn>a:not(.try){color:#0A2463}.cdt-ng a.news{color:#0A2463!important;font-weight:700}.cdt-util a.news i{background:#2F6BFF;box-shadow:0 0 0 3px rgba(47,107,255,.2)}</style><style id="pc-fix">.pc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:none}.pc .r{display:flex;gap:16px;align-items:center;font-weight:700;font-size:14px}.pc .cdt-tel{font-size:14px!important;display:inline-flex!important;color:#0A2463!important}.pc .cdt-tel svg{width:14px;height:14px}@media(min-width:1180px) and (max-width:1259px){.pc .cdt-tel{display:inline-flex!important}}</style><style id="learn-tab">.cdt-ng .learn{color:#0A2463!important;text-decoration:none;font-weight:800;font-size:13.5px;padding:5px 14px;border-radius:999px;border:1.5px solid #9DB8FF;background:#EAF0FF;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:transform .15s,background .15s}.cdt-ng .learn:hover{background:#fff;transform:translateY(-1px)}.cdt-ng .learn b{font-size:10px;color:#fff;background:#0E9F8E;border-radius:99px;padding:1px 6px}@media(max-width:760px){.cdt-ng{flex-wrap:wrap!important}.cdt-ng .learn{padding:5px 11px;font-size:12.5px}}.cdt-ng{flex-wrap:nowrap!important;overflow-x:auto;flex:1 1 0;min-width:0;max-width:100%;scrollbar-width:thin;padding-bottom:3px}.cdt-ng>*{flex:none}.cdt-ng{gap:7px!important}.cdt-ng .learn{padding:4px 9px!important;font-size:12.5px!important;gap:4px!important}.cdt-ng .try{padding:5px 11px!important;font-size:12.5px!important}.cdt-ng a.news{font-size:12px!important}.cdt-util{gap:12px!important}.cdt-ng{gap:6px!important}.cdt-ng .learn{padding:4px 8px!important}.cdt-util{padding-left:14px!important;padding-right:14px!important}</style></head>
+@media(max-width:760px){.cdt-sol{display:block;width:calc(100vw - 24px);max-width:100%}.cdt-sol .pn{position:static;width:calc(100vw - 24px);max-width:100%;box-sizing:border-box;margin-top:6px;grid-template-columns:1fr;box-shadow:none}}</style><style>.cdt-ng{display:flex;align-items:center;gap:14px;margin-right:auto;flex-wrap:wrap}.cdt-ng a.news{margin-right:0!important}.cdt-ng .try{background:linear-gradient(180deg,#2F6BFF,#1F5FFF);color:#fff!important;text-decoration:none;font-weight:800;font-size:13.5px;padding:6px 16px;border-radius:999px;box-shadow:0 4px 12px rgba(31,95,255,.35);white-space:nowrap;transition:transform .15s,box-shadow .15s}.cdt-ng .try:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(31,95,255,.5)}@media(max-width:760px){.cdt-ng{flex-basis:100%;flex-wrap:nowrap;gap:8px}.cdt-ng a.news{font-size:12.5px;white-space:nowrap;gap:6px}.cdt-ng .try{padding:6px 12px;font-size:12.5px}}</style><style id="navy-fix">.cdt-util,.cdt-util span,.cdt-util a:not(.news):not(.try){color:#0A2463!important;font-weight:600}.cdt-lbl{color:#0A2463!important}.cdt-tab:not(.feat) .cdt-tx b{color:#0A2463!important}.cdt-tab:not(.feat) .cdt-tx small{color:#1E3A8A!important;font-weight:500}.cdt-tab:not(.feat):hover .cdt-tx b{color:#0A2463!important}.cdt-tab:not(.feat):hover .cdt-tx small{color:#1E3A8A!important}.pl-tabs a:not(.pl){color:#0A2463!important}.cdt-sol>button{color:#0A2463!important}.cdt-sol .pn a b{color:#0A2463}.cdt-sol .pn a span{color:#1E3A8A!important}.cdt-sol .pn .hd{color:#1E3A8A!important}.cdt-mn>span,.cdt-mn>a:not(.try){color:#0A2463}.cdt-ng a.news{color:#0A2463!important;font-weight:700}.cdt-util a.news i{background:#2F6BFF;box-shadow:0 0 0 3px rgba(47,107,255,.2)}</style><style id="pc-fix">.pc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:none}.pc .r{display:flex;gap:16px;align-items:center;font-weight:700;font-size:14px}.pc .cdt-tel{font-size:14px!important;display:inline-flex!important;color:#0A2463!important}.pc .cdt-tel svg{width:14px;height:14px}@media(min-width:1180px) and (max-width:1259px){.pc .cdt-tel{display:inline-flex!important}}</style><style id="learn-tab">.cdt-ng .learn{color:#0A2463!important;text-decoration:none;font-weight:800;font-size:13.5px;padding:5px 14px;border-radius:999px;border:1.5px solid #9DB8FF;background:#EAF0FF;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:transform .15s,background .15s}.cdt-ng .learn:hover{background:#fff;transform:translateY(-1px)}.cdt-ng .learn b{font-size:10px;color:#fff;background:#0E9F8E;border-radius:99px;padding:1px 6px}@media(max-width:760px){.cdt-ng{flex-wrap:wrap!important}.cdt-ng .learn{padding:5px 11px;font-size:12.5px}}.cdt-ng{flex-wrap:nowrap!important;overflow-x:auto;flex:1 1 0;min-width:0;max-width:100%;scrollbar-width:thin;padding-bottom:3px}.cdt-ng>*{flex:none}.cdt-ng{gap:7px!important}.cdt-ng .learn{padding:4px 9px!important;font-size:12.5px!important;gap:4px!important}.cdt-ng .try{padding:5px 11px!important;font-size:12.5px!important}.cdt-ng a.news{font-size:12px!important}.cdt-util{gap:12px!important}.cdt-ng{gap:6px!important}.cdt-ng .learn{padding:4px 8px!important}.cdt-util{padding-left:14px!important;padding-right:14px!important}</style><style id="stg-css">
+.stg{position:relative;background:radial-gradient(1100px 600px at 50% 0%,rgba(46,107,255,.28),rgba(46,107,255,0) 65%),radial-gradient(900px 520px at 85% 100%,rgba(34,211,238,.16),rgba(34,211,238,0) 60%),#06123A;color:#EEF3FF;font-family:'Sarabun','Space Grotesk',system-ui,sans-serif;overflow:hidden;padding:72px 0 80px}
+.stg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(122,162,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(122,162,255,.05) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;mask-image:linear-gradient(#000,transparent 85%);-webkit-mask-image:linear-gradient(#000,transparent 85%)}
+.stg-in{position:relative;max-width:1320px;margin:0 auto;padding:0 32px}
+.stg-eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;font:600 13px/1 'Space Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#22D3EE}
+.stg-eyebrow::before,.stg-eyebrow::after{content:"";width:32px;height:2px;background:linear-gradient(90deg,#22D3EE,#FFB347)}
+.stg h2{margin:16px auto 0;text-align:center;max-width:900px;font-family:'Space Grotesk','Sarabun',sans-serif;font-weight:700;font-size:clamp(30px,4vw,52px);line-height:1.18;color:#fff}
+.stg h2 em{font-style:normal;background:linear-gradient(90deg,#8DBBFF,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stg-sub{margin:16px auto 0;max-width:720px;text-align:center;font-size:18px;line-height:1.7;color:#A9B6D6}
+#stgStage{position:relative;height:clamp(420px,62vw,680px);margin:18px auto 0}
+#stgGL{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stg-nogl #stgGL{display:none}
+.stg-nogl::after{content:"CoreDash";position:absolute;inset:0;display:grid;place-items:center;font:700 64px 'Space Grotesk',sans-serif;color:#22D3EE;opacity:.5}
+.stg-names{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px auto 0;max-width:1000px;padding:0}
+.stg-names li{list-style:none;padding:6px 14px;border-radius:999px;border:1px solid rgba(122,162,255,.28);background:rgba(10,18,48,.55);font-size:14px;color:#C8D6F5}
+/* coverflow of real screens */
+.stg-h3{margin:72px 0 0;text-align:center;font:700 clamp(24px,3vw,36px)/1.25 'Space Grotesk','Sarabun',sans-serif;color:#fff}
+.stg-h3 small{display:block;margin-top:10px;font:400 17px/1.6 'Sarabun',sans-serif;color:#A9B6D6}
+.stg-flow{position:relative;height:clamp(300px,42vw,520px);margin-top:36px;perspective:1600px;perspective-origin:50% 40%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stg-card{position:absolute;left:50%;top:0;width:min(62%,760px);aspect-ratio:16/10;margin-left:calc(min(62%,760px) / -2);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s,filter .9s;transform-style:preserve-3d;cursor:pointer;will-change:transform}
+.stg-mon{position:absolute;inset:0;border-radius:16px;background:linear-gradient(145deg,#1b2650,#090f26);padding:10px;box-shadow:0 40px 80px -20px rgba(0,0,0,.75),0 0 0 1px rgba(160,190,255,.18),inset 0 0 0 1px rgba(255,255,255,.06);-webkit-box-reflect:below 6px linear-gradient(transparent 68%,rgba(255,255,255,.22))}
+.stg-mon::before{content:"";position:absolute;top:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#2a3a74;z-index:3}
+.stg-scr{position:relative;width:100%;height:100%;border-radius:8px;overflow:hidden;background:#0b1430}
+.stg-scr img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.stg-scr::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 62%,rgba(255,255,255,.07) 100%);pointer-events:none}
+.stg-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;background:linear-gradient(transparent,rgba(5,10,30,.88));font:600 16px/1.35 'Sarabun',sans-serif;color:#fff;z-index:2}
+.stg-floor{position:absolute;left:50%;bottom:-6px;width:70%;height:60px;margin-left:-35%;background:radial-gradient(closest-side,rgba(34,211,238,.35),rgba(34,211,238,0));filter:blur(8px);pointer-events:none}
+.stg-ctl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:30px}
+.stg-ctl button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(122,162,255,.4);background:rgba(10,18,48,.7);color:#fff;font-size:22px;cursor:pointer}
+.stg-ctl button:hover{background:#1F5FFF}
+.stg-dots{display:flex;gap:8px}
+.stg-dots i{width:9px;height:9px;border-radius:50%;background:rgba(160,190,255,.3);cursor:pointer;transition:.3s}
+.stg-dots i.on{width:28px;border-radius:6px;background:linear-gradient(90deg,#22D3EE,#2E6BFF)}
+.stg-desc{margin:18px auto 0;max-width:680px;text-align:center;font-size:17px;line-height:1.7;color:#C8D6F5;min-height:3.4em}
+@media (max-width:760px){.stg{padding:48px 0 56px}.stg-in{padding:0 16px}.stg-card{width:80%;margin-left:-40%}.stg-flow{perspective:1000px}.stg-cap{font-size:13px;padding:24px 12px 10px}.stg-names li{font-size:12.5px;padding:5px 10px}.stg-sub{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.stg-card{transition:none}}
+</style>
+</head>
 <body>
 <div lang="th" style="font-family: 'Sarabun', 'Space Grotesk', system-ui, sans-serif; color: #E7ECF7; background: #060B1A; min-width: 0">
 
@@ -587,6 +625,20 @@ s.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();}
 }
 @media (prefers-reduced-motion:reduce){.wow-shot,.wow-frame,.wow-tab{transition:none!important}.wow-shot img+img{animation:none}.wow-shot.on .wow-call{animation:none;opacity:1;transform:none}.wow-eye i{animation:none}}
 </style>
+<section id="stage" class="stg" aria-labelledby="stg-h">
+<div class="stg-in">
+<div class="stg-eyebrow">CoreDash Stage</div>
+<h2 id="stg-h">ทุกเครื่องจักร ทุกอุปกรณ์ <em>ไหลมารวมที่ CoreDash</em></h2>
+<p class="stg-sub">ปั๊ม มอเตอร์ เครื่อง CNC มิเตอร์น้ำและไฟ กล้อง หลอดไฟ สายพาน และเครื่องตรวจวัดต่างๆ ส่งข้อมูลเข้าจอเดียว แล้วเปิดดูได้จากเว็บและมือถือ</p>
+<div id="stgStage" role="img" aria-label="ภาพ 3 มิติ โลโก้ CoreDash อยู่กลาง มีเครื่องจักรและอุปกรณ์ 20 ชนิดโคจรรอบ"><canvas id="stgGL"></canvas></div>
+<ul class="stg-names" aria-label="อุปกรณ์ในภาพ" id="stgNames"></ul>
+<p style="text-align:center;margin:26px 0 0"><a class="stg-btn" href="present/">เปิดโหมดนำเสนอลูกค้า — 10 สไลด์ 3 มิติ <span aria-hidden="true">→</span></a></p>
+<h3 class="stg-h3">หน้าจอจริงของระบบ<small>ภาพจากงานที่ CoreDash ทำไว้ ปัดหรือกดลูกศรเพื่อดูทีละหน้าจอ</small></h3>
+<div class="stg-flow" id="stgFlow" aria-roledescription="carousel" aria-label="ตัวอย่างหน้าจอระบบ"></div>
+<div class="stg-ctl"><button type="button" id="stgPrev" aria-label="ภาพก่อนหน้า">‹</button><div class="stg-dots" id="stgDots"></div><button type="button" id="stgNext" aria-label="ภาพถัดไป">›</button></div>
+<p class="stg-desc" id="stgDesc" aria-live="polite"></p>
+</div>
+</section>
 <section id="showcase" class="wow" aria-labelledby="wow-h">
 <div class="wow-in">
 <span class="wow-eye"><i></i>ลองของจริงได้เลย · ไม่ต้องสมัคร</span>
@@ -1125,5 +1177,203 @@ show(0);})();</script>
 <script id="cd-astro-js">(function(){var a=document.querySelector('.cd-astro');if(!a)return;var f=a.querySelector('.fl'),raf=0,mx=0,my=0;
 document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(function(){raf=0;var r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=mx-cx,dy=my-cy,d=Math.sqrt(dx*dx+dy*dy);
 if(d<260){a.classList.add('near');var k=Math.max(0,1-d/260)*14;a.style.transform='translate('+(dx/d*k||0)+'px,'+(dy/d*k||0)+'px)'}else{a.classList.remove('near');a.style.transform=''}})},{passive:true});})();</script>
+<script id="stg-flow-js">
+(function(){
+var S=[
+['showcase/twin.webp','ห้องควบคุมเสมือน 3 มิติ','ห้องควบคุมเสมือน 3 มิติของโรงงาน เห็นทั้งไซต์ในภาพเดียว'],
+['showcase/power.webp','โรงชุบและโรงรีด','ภาพโรงชุบและโรงรีดพร้อมค่า PF และฮาร์มอนิก'],
+['showcase/pq.webp','ศูนย์คุณภาพไฟฟ้า','ศูนย์คุณภาพไฟฟ้าและการวินิจฉัยอัตโนมัติ'],
+['showcase/iot.webp','ไซต์ IoT 3 มิติ','ไซต์ IoT แบบ 3 มิติ ห้องวัคซีนและโรงน้ำแข็ง'],
+['showcase/water.webp','มาตรน้ำดิจิทัล','ภาพรวมการใช้น้ำของมาตรน้ำดิจิทัล'],
+['showcase/chill.webp','CoreDash Chill','ภาพรวมห้องเย็นและห้องแช่แข็ง'],
+['hydrolink/assets/shot-overview.png','CoreDash HydroLink','หน้าภาพรวมสถานีสูบน้ำ']
+];
+var fl=document.getElementById('stgFlow'),dots=document.getElementById('stgDots'),desc=document.getElementById('stgDesc'); if(!fl)return;
+var names=(window.__heroDevices||['ปั๊ม','มอเตอร์','กล้อง','หลอดไฟ','เครื่องกลึง CNC','สายพาน','มิเตอร์น้ำ','มิเตอร์ไฟ','เกจวัดแรงดัน','เซนเซอร์อุณหภูมิ','โฟลว์มิเตอร์','ถังเก็บ','วาล์ว','ตู้ PLC','แขนหุ่นยนต์','พัดลมระบายอากาศ','หม้อแปลงไฟ','โซลาร์เซลล์','เสาสัญญาณ Gateway','เซนเซอร์การสั่น']);
+var nl=document.getElementById('stgNames'); nl.innerHTML=names.map(function(n){return '<li>'+n+'</li>'}).join('');
+var cards=[],cur=0,timer=0,hover=false;
+S.forEach(function(s,i){
+  var c=document.createElement('div');c.className='stg-card';c.setAttribute('role','group');c.setAttribute('aria-label',(i+1)+' จาก '+S.length+' '+s[1]);
+  c.innerHTML='<div class="stg-mon"><div class="stg-scr"><img src="'+s[0]+'" alt="'+s[2]+'" loading="'+(i<3?'eager':'lazy')+'" decoding="async" draggable="false"><div class="stg-cap">'+s[1]+'</div></div></div>';
+  c.addEventListener('click',function(){ if(i!==cur)go(i) });
+  fl.appendChild(c);cards.push(c);
+  var d=document.createElement('i');d.addEventListener('click',function(){go(i)});dots.appendChild(d);
+});
+var fo=document.createElement('div');fo.className='stg-floor';fl.appendChild(fo);
+function layout(){
+  var m=innerWidth<760,W=fl.clientWidth;
+  cards.forEach(function(c,i){
+    var d=i-cur; if(d>S.length/2)d-=S.length; if(d<-S.length/2)d+=S.length; var a=Math.abs(d);
+    var x=d*(m?W*.34:W*.27), z=-a*(m?120:210), ry=-d*(m?32:36), sc=a===0?1:.88;
+    c.style.transform='translate3d('+x+'px,0,'+z+'px) rotateY('+ry+'deg) scale('+sc+')';
+    c.style.opacity=a>2?0:(a===0?1:Math.max(.3,1-a*.32)); c.style.zIndex=10-a; c.style.pointerEvents=a>2?'none':'auto';
+    c.style.filter=a===0?'none':'brightness('+(1-a*.18)+')'; c.setAttribute('aria-hidden',a>0?'true':'false');
+  });
+  Array.prototype.forEach.call(dots.children,function(d,i){d.className=i===cur?'on':''});
+  desc.textContent=S[cur][1]+' · '+S[cur][2];
+}
+function go(i){cur=(i+S.length)%S.length;layout();restart()}
+function restart(){clearInterval(timer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(function(){if(!hover&&!document.hidden)go(cur+1)},5200)}
+document.getElementById('stgPrev').onclick=function(){go(cur-1)};document.getElementById('stgNext').onclick=function(){go(cur+1)};
+fl.addEventListener('mouseenter',function(){hover=true});fl.addEventListener('mouseleave',function(){hover=false});
+var sx=null;fl.addEventListener('pointerdown',function(e){sx=e.clientX});
+addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1))});
+fl.setAttribute('tabindex','0');fl.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1)});
+addEventListener('resize',layout);layout();restart();
+})();
+</script>
+<script id="stg-gl-js">
+(function(){
+var cv=document.getElementById('stgGL'),box=document.getElementById('stgStage'); if(!cv)return;
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var lite=innerWidth<900||(navigator.hardwareConcurrency||8)<=4;
+var CDN='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import(CDN).then(function(THREE){ try{ boot(THREE) }catch(e){ box.classList.add('stg-nogl'); try{console.warn('stage',e)}catch(_){} } }).catch(function(){ box.classList.add('stg-nogl'); });
+function boot(THREE){
+const AQUA = 0x35d0ff, AMBER = 0xffb347, DEEP = 0x14315f, ICE = 0xe8f4ff;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+function glowTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+}
+
+function textTexture(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+}
+
+
+  var STG={}, N=function(k){return Math.round(k*(lite?.55:1))};
+  var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:!lite,alpha:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,lite?1.5:1.75)); renderer.setClearColor(0,0);
+  var scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x06122e,.012);
+  var camera=new THREE.PerspectiveCamera(40,1,.1,120); camera.position.set(0,1,16);
+  scene.add(new THREE.HemisphereLight(0x9fd8ff,0x0b1b3f,1.15));
+  var key=new THREE.DirectionalLight(0xffffff,1.6); key.position.set(4,6,5); scene.add(key);
+  var rim=new THREE.PointLight(AQUA,38,24); rim.position.set(-4,2,4); scene.add(rim);
+  var root=new THREE.Group(); scene.add(root); var glowTex=glowTexture();
+  // ---------- helpers ----------
+  const mat = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, metalness: .45, roughness: .4, emissive: color, emissiveIntensity: .16 }, o));
+  const glowMat = (color, op = 1) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op });
+  function sprite(color, s, op = .9) {
+    const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending }));
+    m.scale.set(s, s, 1); return m;
+  }
+  function pointsMat(color, size, op = .95) {
+    return new THREE.PointsMaterial({ map: glowTex, color, size, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+  }
+  function flow(n, len, r, color, size) {
+    const pos = new Float32Array(n * 3), ph = [];
+    for (let i = 0; i < n; i++) { ph.push({ x: rnd(-len / 2, len / 2), a: rnd(0, 6.28), r: rnd(.1, r), s: rnd(.7, 1.3) }); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const p = new THREE.Points(geo, pointsMat(color, size));
+    const api = {
+      points: p, speed: 1,
+      update(dt, t) {
+        for (let i = 0; i < n; i++) {
+          const q = ph[i]; q.x += dt * 2.2 * q.s * api.speed; if (q.x > len / 2) q.x -= len;
+          const a = q.a + t * 1.6 * q.s;
+          pos[i * 3] = q.x; pos[i * 3 + 1] = Math.sin(a) * q.r; pos[i * 3 + 2] = Math.cos(a) * q.r;
+        }
+        geo.attributes.position.needsUpdate = true;
+      }
+    };
+    api.update(0, 0); return api;
+  }
+
+
+  var upd=null;
+  function add(g,cam,shift,update){ root.add(g); upd=update; }
+  // ---------- 0 · hero: CoreDash logo + 20 orbiting devices ----------
+  (() => {
+    const g = new THREE.Group();
+    // logo
+    const logo = new THREE.Group();
+    const arc = new THREE.Mesh(new THREE.TorusGeometry(1.05, .15, 24, 90, Math.PI * 1.55), glowMat(AQUA)); arc.rotation.z = Math.PI * .22; logo.add(arc);
+    const arc2 = new THREE.Mesh(new THREE.TorusGeometry(1.45, .04, 12, 90, Math.PI * 1.2), glowMat(0x6aa3e8, .75)); arc2.rotation.z = Math.PI * 1.15; logo.add(arc2);
+    const dash = new THREE.Mesh(new THREE.BoxGeometry(.95, .2, .2), glowMat(AMBER)); dash.position.set(.45, 0, 0); logo.add(dash);
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(.17, 20, 20), glowMat(0xffffff)); dot.position.set(1.0, 0, 0); logo.add(dot);
+    const lh = sprite(AQUA, 4.2, .35); logo.add(lh);
+    logo.scale.setScalar(.85); logo.position.z = 1.8; g.add(logo);
+    const txt = textTexture(512, 160, (x, w, h) => { x.fillStyle = '#eaf4ff'; x.font = '800 96px Anuphan, "Noto Sans Thai", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = '#35d0ff'; x.shadowBlur = 24; x.fillText('CoreDash', w / 2, h / 2 + 4); });
+    const word = new THREE.Mesh(new THREE.PlaneGeometry(2.9, .9), new THREE.MeshBasicMaterial({ map: txt, transparent: true, depthWrite: false })); word.position.set(0, -1.55, 1.9); word.scale.setScalar(.95); g.add(word);
+
+    const M = (c, o) => mat(c, o), B = (w, h, d, c, o) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c, o));
+    const Cy = (r, h, c, o, s = 24) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, s), M(c, o));
+    const steel = 0x8fb4e0, navy = 0x173f78, blue = 0x2a6fb8;
+    const face = (r, draw) => new THREE.Mesh(new THREE.CircleGeometry(r, 36), new THREE.MeshBasicMaterial({ map: textTexture(128, 128, draw) }));
+    const dialDraw = (col) => (x, w) => { x.fillStyle = '#071a3d'; x.beginPath(); x.arc(64, 64, 62, 0, 7); x.fill(); x.strokeStyle = col; x.lineWidth = 4; x.beginPath(); x.arc(64, 64, 56, 0, 7); x.stroke(); x.fillStyle = col; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; x.fillRect(64 + Math.cos(a) * 44 - 2, 64 + Math.sin(a) * 44 - 2, 4, 4); } };
+    const kinds = [
+      ['ปั๊ม', () => { const m = new THREE.Group(); const v = new THREE.Mesh(new THREE.TorusGeometry(.38, .2, 16, 28), M(blue)); m.add(v); const o = Cy(.11, .95, steel); o.rotation.z = Math.PI / 2; o.position.set(.5, .2, 0); m.add(o); const mo = Cy(.22, .6, navy); mo.rotation.z = Math.PI / 2; mo.position.x = -.6; m.add(mo); return m; }],
+      ['มอเตอร์', () => { const m = new THREE.Group(); const b = Cy(.36, .9, 0x3d78c4); b.rotation.z = Math.PI / 2; m.add(b); for (let k = -3; k <= 3; k++) { const f = new THREE.Mesh(new THREE.TorusGeometry(.38, .03, 8, 24), M(0xbfe0ff)); f.rotation.y = Math.PI / 2; f.position.x = k * .13; m.add(f); } const sh = Cy(.07, .4, steel); sh.rotation.z = Math.PI / 2; sh.position.x = .65; m.add(sh); return m; }],
+      ['กล้อง', () => { const m = new THREE.Group(); const b = Cy(.2, .8, 0xe8f4ff, { metalness: .2 }); b.rotation.z = Math.PI / 2; m.add(b); const l = Cy(.17, .12, 0x111a2e); l.rotation.z = Math.PI / 2; l.position.x = .44; m.add(l); const e = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 12), glowMat(0xff4d4d)); e.position.set(-.25, .2, 0); m.add(e); const br = B(.1, .5, .1, steel); br.position.set(-.15, -.35, 0); m.add(br); m.userData.upd = t => { e.visible = Math.floor(t * 2) % 2 === 0; }; return m; }],
+      ['หลอดไฟ', () => { const m = new THREE.Group(); const bu = new THREE.Mesh(new THREE.SphereGeometry(.38, 24, 24), glowMat(0xffd27a, .95)); bu.position.y = .2; m.add(bu); const ba = Cy(.17, .3, 0x9aa9c0); ba.position.y = -.28; m.add(ba); const s = sprite(AMBER, 1.9, .55); s.position.y = .2; m.add(s); return m; }],
+      ['เครื่องกลึง CNC', () => { const m = new THREE.Group(); m.add(B(1.3, .16, .6, navy)); const hd = B(.4, .55, .55, blue); hd.position.set(-.45, .35, 0); m.add(hd); const ch = Cy(.22, .18, steel); ch.rotation.z = Math.PI / 2; ch.position.set(-.18, .35, 0); m.add(ch); const wk = Cy(.09, .6, 0xffb347); wk.rotation.z = Math.PI / 2; wk.position.set(.12, .35, 0); m.add(wk); const tl = B(.12, .1, .25, steel); tl.position.set(.3, .2, .12); m.add(tl); const door = B(.9, .5, .03, AQUA, { transparent: true, opacity: .25 }); door.position.set(.05, .38, .32); m.add(door); m.userData.upd = t => { wk.rotation.x = t * 8; }; return m; }],
+      ['สายพาน', () => { const m = new THREE.Group(); const belt = B(1.5, .08, .5, 0x1a2a4a); m.add(belt); [-.75, .75].forEach(x => { const r = Cy(.14, .5, steel); r.rotation.x = Math.PI / 2; r.position.set(x, 0, 0); m.add(r); }); const bx = []; for (let k = 0; k < 3; k++) { const q = B(.28, .24, .3, AMBER); q.position.set(-.5 + k * .5, .2, 0); m.add(q); bx.push(q); } m.userData.upd = t => bx.forEach((q, k) => { q.position.x = -.7 + (((t * .35 + k / 3) % 1)) * 1.4; }); return m; }],
+      ['มิเตอร์น้ำ', () => { const m = new THREE.Group(); const b = Cy(.42, .5, 0xc99a4a, { metalness: .8 }); b.rotation.x = Math.PI / 2; m.add(b); const f = face(.34, dialDraw('#35d0ff')); f.position.z = .26; m.add(f); const p = Cy(.13, 1.3, steel); p.rotation.z = Math.PI / 2; m.add(p); return m; }],
+      ['มิเตอร์ไฟ', () => { const m = new THREE.Group(); m.add(B(.75, .95, .4, 0xeaf2ff, { metalness: .1 })); const sc = B(.5, .16, .02, 0x071a3d); sc.position.set(0, .22, .21); m.add(sc); const d = new THREE.Mesh(new THREE.PlaneGeometry(.42, .1), glowMat(AMBER)); d.position.set(0, .22, .225); m.add(d); const dk = Cy(.2, .03, 0x6aa3e8); dk.rotation.x = Math.PI / 2; dk.position.set(0, -.12, .21); m.add(dk); const rt = B(.04, .15, .01, 0xff4d4d); rt.position.set(0, -.12, .24); m.add(rt); m.userData.upd = t => { rt.position.x = Math.cos(t * 3) * .0; rt.rotation.z = t * 3; }; return m; }],
+      ['เกจวัดแรงดัน', () => { const m = new THREE.Group(); const r = new THREE.Mesh(new THREE.TorusGeometry(.45, .07, 12, 36), M(steel)); m.add(r); const f = face(.43, dialDraw('#ffb347')); f.position.z = -.01; m.add(f); const nd = B(.03, .36, .01, 0xff6b6b); nd.geometry.translate(0, .16, 0); nd.position.z = .04; m.add(nd); const st = Cy(.07, .35, steel); st.position.y = -.6; m.add(st); m.userData.upd = t => { nd.rotation.z = -1 + Math.sin(t * 1.3) * .9; }; return m; }],
+      ['เซนเซอร์อุณหภูมิ', () => { const m = new THREE.Group(); const tu = Cy(.1, 1, 0xdbe9ff, { transparent: true, opacity: .8 }); tu.position.y = .1; m.add(tu); const bu = new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 16), glowMat(0xff5a4d)); bu.position.y = -.5; m.add(bu); const li = Cy(.05, .8, 0xff5a4d); li.position.y = -.05; m.add(li); return m; }],
+      ['โฟลว์มิเตอร์', () => { const m = new THREE.Group(); const p = Cy(.2, 1.3, steel); p.rotation.z = Math.PI / 2; m.add(p); const h = B(.5, .35, .4, navy); h.position.y = .4; m.add(h); const s = new THREE.Mesh(new THREE.PlaneGeometry(.34, .16), glowMat(AQUA)); s.position.set(0, .4, .21); m.add(s); [-.65, .65].forEach(x => { const f = Cy(.3, .08, blue); f.rotation.z = Math.PI / 2; f.position.x = x; m.add(f); }); return m; }],
+      ['ถังเก็บ', () => { const m = new THREE.Group(); m.add(new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, 1, 28, 1, true), M(blue, { side: THREE.DoubleSide, transparent: true, opacity: .6 }))); const w = Cy(.38, .55, AQUA, { transparent: true, opacity: .55, emissive: AQUA, emissiveIntensity: .35 }); w.position.y = -.2; m.add(w); const c = new THREE.Mesh(new THREE.SphereGeometry(.42, 24, 12, 0, 6.283, 0, 1.5), M(steel)); c.position.y = .5; m.add(c); m.userData.upd = t => { w.scale.y = .9 + Math.sin(t) * .12; }; return m; }],
+      ['วาล์ว', () => { const m = new THREE.Group(); const p = Cy(.14, 1.2, steel); p.rotation.z = Math.PI / 2; m.add(p); const bd = new THREE.Mesh(new THREE.SphereGeometry(.3, 18, 18), M(blue)); m.add(bd); const st = Cy(.05, .5, steel); st.position.y = .4; m.add(st); const wh = new THREE.Mesh(new THREE.TorusGeometry(.26, .04, 8, 24), glowMat(AMBER)); wh.rotation.x = Math.PI / 2; wh.position.y = .65; m.add(wh); m.userData.upd = t => { wh.rotation.z = t * 1.2; }; return m; }],
+      ['ตู้ PLC', () => { const m = new THREE.Group(); m.add(B(.75, 1, .4, 0x274c86)); const lds = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) { const l = new THREE.Mesh(new THREE.BoxGeometry(.1, .06, .02), glowMat((r + c) % 3 === 0 ? AMBER : AQUA)); l.position.set(-.2 + c * .2, .3 - r * .2, .21); m.add(l); lds.push(l); } m.userData.upd = t => lds.forEach((l, k) => { l.material.opacity = .4 + .6 * (Math.sin(t * 3 + k * 1.7) > 0 ? 1 : .2); }); return m; }],
+      ['แขนหุ่นยนต์', () => { const m = new THREE.Group(); const bs = Cy(.3, .2, navy); bs.position.y = -.5; m.add(bs); const a1 = B(.14, .7, .14, 0xffb347); a1.geometry.translate(0, .35, 0); a1.position.y = -.4; m.add(a1); const j = new THREE.Group(); j.position.y = .3; const a2 = B(.12, .6, .12, 0xffc46b); a2.geometry.translate(0, .3, 0); j.add(a2); const jn = new THREE.Mesh(new THREE.SphereGeometry(.12, 12, 12), M(steel)); j.add(jn); const gr = B(.24, .06, .1, steel); gr.position.y = .62; j.add(gr); m.add(j); m.userData.upd = t => { j.rotation.z = Math.sin(t * 1.4) * .9; a1.rotation.z = Math.sin(t * .7) * .25; }; return m; }],
+      ['พัดลมระบายอากาศ', () => { const m = new THREE.Group(); m.add(new THREE.Mesh(new THREE.TorusGeometry(.48, .07, 10, 32), M(steel))); const bl = new THREE.Group(); for (let k = 0; k < 4; k++) { const b = B(.5, .16, .03, 0x6aa3e8); b.position.x = .25; const w = new THREE.Group(); w.rotation.z = k * Math.PI / 2; w.add(b); bl.add(w); } bl.add(new THREE.Mesh(new THREE.SphereGeometry(.1, 12, 12), M(AMBER))); m.add(bl); m.userData.upd = t => { bl.rotation.z = t * 6; }; return m; }],
+      ['หม้อแปลงไฟ', () => { const m = new THREE.Group(); m.add(B(.8, .7, .55, 0x35557f)); [-.25, 0, .25].forEach(x => { const c = Cy(.07, .35, 0xe8f4ff); c.position.set(x, .5, 0); m.add(c); const e = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 10), glowMat(AMBER)); e.position.set(x, .72, 0); m.add(e); }); return m; }],
+      ['โซลาร์เซลล์', () => { const m = new THREE.Group(); const p = B(1.1, .05, .75, 0x0f2c66, { metalness: .8, roughness: .2, emissive: 0x12408a, emissiveIntensity: .5 }); p.rotation.x = -.5; m.add(p); const gl = new THREE.GridHelper(1, 6, 0x6aa3e8, 0x6aa3e8); gl.scale.set(1.05, 1, .72); gl.rotation.x = -.5; gl.position.y = .03; m.add(gl); const l = Cy(.04, .6, steel); l.position.y = -.4; m.add(l); return m; }],
+      ['เสาสัญญาณ Gateway', () => { const m = new THREE.Group(); const c = new THREE.Mesh(new THREE.ConeGeometry(.14, 1.2, 12), M(steel)); m.add(c); [.5, .8, 1.1].forEach((s, k) => { const r = new THREE.Mesh(new THREE.TorusGeometry(.3 + k * .12, .015, 6, 36), glowMat(AQUA, .7 - k * .15)); r.rotation.x = Math.PI / 2; r.position.y = .55; r.userData.k = k; m.add(r); }); const s = sprite(AQUA, 1, .9); s.position.y = .66; m.add(s); return m; }],
+      ['เซนเซอร์การสั่น', () => { const m = new THREE.Group(); m.add(Cy(.3, .25, steel)); const t = Cy(.2, .12, navy); t.position.y = .18; m.add(t); const rs = []; for (let k = 0; k < 3; k++) { const r = new THREE.Mesh(new THREE.TorusGeometry(.35, .02, 6, 36), glowMat(AMBER, .7)); r.rotation.x = Math.PI / 2; r.position.y = .3; m.add(r); rs.push(r); } m.userData.upd = t2 => rs.forEach((r, k) => { const q = ((t2 * .8 + k / 3) % 1); r.scale.setScalar(.6 + q * .9); r.material.opacity = .8 * (1 - q); }); return m; }]
+    ];
+    const wv = new THREE.Vector3(); const orb = new THREE.Group(); orb.rotation.x = .62; g.add(orb);
+    const items = kinds.map(([nm, fn], i) => {
+      const it = new THREE.Group(); const inner = fn(); inner.scale.setScalar(1); it.add(inner); it.userData.inner = inner;
+      const tier = i % 3; it.userData.a = i / kinds.length * Math.PI * 2; it.userData.r = 3.6 + tier * .55; it.userData.y = (tier - 1) * 1.0 + Math.sin(i * 2.3) * .25; it.userData.s = i % 2 ? 1 : -1;
+      orb.add(it);
+      const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: AQUA, transparent: true, opacity: .16 })); g.add(ln); it.userData.ln = ln; return it;
+    });
+    const n = N(160), pp = new Float32Array(n * 3), pe = []; for (let i = 0; i < n; i++) pe.push({ k: i % items.length, ph: rnd(0, 1), sp: rnd(.18, .4) });
+    const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3)); g.add(new THREE.Points(pg, pointsMat(AQUA, .13)));
+    const halo = sprite(AQUA, 11, .16); halo.position.z = -.8; g.add(halo);
+    STG.logo = logo; STG.word = word; STG.parts = [arc, arc2, dash, dot];
+    add(g, { p: [0, 1.0, 16] }, 2.5, (dt, t) => {
+      logo.rotation.y = Math.sin(t * .5) * .55; word.rotation.y = Math.sin(t * .5) * .3; arc.rotation.z = Math.PI * .22 + t * .6; arc2.rotation.z = Math.PI * 1.15 - t * .35;
+      dash.scale.x = 1 + Math.sin(t * 2) * .06; lh.scale.setScalar(4 + Math.sin(t * 1.6) * .3);
+      items.forEach(it => { const u = it.userData, a = u.a + t * .13 * u.s * (1 - (u.r - 3.6) * .1); it.position.set(Math.cos(a) * u.r, u.y, Math.sin(a) * u.r * .75);
+        it.rotation.y = t * .5 + u.a; it.rotation.x = Math.sin(t * .4 + u.a) * .25; if (u.inner.userData.upd) u.inner.userData.upd(t);
+        const p = u.ln.geometry.attributes.position; p.setXYZ(1, it.position.x, it.position.y, it.position.z); p.needsUpdate = true; });
+      pe.forEach((q, i) => { q.ph = (q.ph + dt * q.sp) % 1; const it = items[q.k], k = 1 - q.ph; pp[i * 3] = it.getWorldPosition(wv); pp[i * 3] = wv.x * k; pp[i * 3 + 1] = wv.y * k; pp[i * 3 + 2] = wv.z * k; });
+      pg.attributes.position.needsUpdate = true; g.rotation.x = -.12 + Math.sin(t * .3) * .04;
+    });
+    // expose the names for the page
+    window.__heroDevices = kinds.map(k => k[0]);
+  })();
+
+
+  // real logo (the site's own animated logo image) replaces the drawn placeholder if it loads
+  try{ new THREE.TextureLoader().load('app/icons/logo-green.webp',function(tx){
+      var im=tx.image,ar=(im&&im.width&&im.height)?im.width/im.height:1; tx.colorSpace=THREE.SRGBColorSpace; tx.anisotropy=4;
+      var h=3.0,pl=new THREE.Mesh(new THREE.PlaneGeometry(h*ar,h),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));
+      STG.parts.forEach(function(p){p.visible=false}); STG.word.visible=false; STG.logo.add(pl); STG.realLogo=true;
+    },undefined,function(){}); }catch(e){}
+  var mx=0,my=0; addEventListener('pointermove',function(e){var r=box.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5);my=((e.clientY-r.top)/r.height-.5)},{passive:true});
+  function size(){ var w=box.clientWidth||800,h=box.clientHeight||500; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); var f=Math.min(1,(w/h)/1.6); camera.position.z=11.5/Math.max(.72,f); }
+  new ResizeObserver(size).observe(box); size();
+  var vis=true,last=0,run=true; new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!raf0)loop()},{threshold:0}).observe(box);
+  var raf0=0;
+  function frame(dt,t){ upd(dt,t); camera.position.x=reduced?0:mx*1.6; camera.position.y=1+(reduced?0:-my*1.0); camera.lookAt(0,0,0); renderer.render(scene,camera); }
+  function loop(){ raf0=0; if(!vis||document.hidden){return} raf0=requestAnimationFrame(loop); var now=performance.now(); if(lite&&now-last<33)return; var dt=last?Math.min(.06,(now-last)/1000):.016; last=now; frame(dt,now/1000); }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden&&vis&&!raf0){last=0;loop()} });
+  if(reduced){ frame(.016,2); } else loop();
+  window.__stg={frame:frame};
+}
+})();
+</script>
 </body>
 </html>
