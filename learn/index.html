@@ -1362,5 +1362,6 @@ setBg(store.get('cd-bg')||BGS[0][0],false);setAc(+(store.get('cd-ac')||0),false)
 addEventListener('scroll',()=>$('#toTop').classList.toggle('show',scrollY>700),{passive:true});
 $('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 </script>
+<script id="cd-perf">(function(){if(!('IntersectionObserver' in window))return;var st=document.createElement('style');st.textContent='.cd-off,.cd-off *,.cd-off *::before,.cd-off *::after,.cd-hid *,.cd-hid *::before,.cd-hid *::after{animation-play-state:paused!important}';document.head.appendChild(st);var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('cd-off',!e.isIntersecting)})},{rootMargin:'150px 0px'});function go(){var n=document.querySelectorAll('section,header,footer');for(var i=0;i<n.length;i++)io.observe(n[i])}if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('cd-hid',document.hidden)})})();</script>
 </body>
 </html>

@@ -176,4 +176,6 @@ S.claims=S.token?jwt(S.token):null;if(S.claims&&S.claims.exp*1000<Date.now()){S.
 const qp=new URLSearchParams(location.search);if(qp.get('api')||qp.get('client')){S.cfg={api:qp.get('api')||S.cfg.api,client:qp.get('client')||S.cfg.client};LS.s('cdw.cloud.cfg',JSON.stringify(S.cfg));}
 if(qp.get('lang')==='en'||qp.get('lang')==='th')lang=qp.get('lang');
 render();setInterval(()=>{if((S.token||S.demo)&&!document.hidden&&!S.sel&&!document.activeElement.matches('input,select'))load();},10000);
-</script></body></html>
+</script><a id="cd-home" href="./" aria-label="กลับหน้าหลัก" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:rgba(15,23,42,.88);color:#fff;font:600 13px/1 system-ui,Sarabun,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)"><span aria-hidden="true">🏠</span><span class="cd-hl">หน้าหลัก</span></a>
+<script id="cd-home-js">(function(){var l,a=document.getElementById('cd-home');try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('cdw.lang')}catch(e){}if(l&&/^en/i.test(l)){a.querySelector('.cd-hl').textContent='Home';a.setAttribute('aria-label','Home');a.setAttribute('href',a.getAttribute('href')+'en.html')}})();</script>
+</body></html>

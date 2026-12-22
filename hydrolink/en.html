@@ -203,9 +203,9 @@ html[lang=th] .eyebrow,html[lang=th] .strip span.t,html[lang=th] .step .n{letter
 <div class="stage">
 <div class="browser">
 <div class="bar"><i></i><i></i><i></i><span>coredashtech.com/hydrolink/app</span></div>
-<img src="assets/en/shot-overview.png" alt="Station overview: live P&ID, pressure, flow and control logic" width="1440" height="900" fetchpriority="high">
+<img src="assets/en/shot-overview.webp" alt="Station overview: live P&ID, pressure, flow and control logic" width="1440" height="900" fetchpriority="high">
 </div>
-<div class="phone"><img src="assets/en/shot-mobile.png" alt="Mobile screen" width="780" height="1688" loading="lazy"></div>
+<div class="phone"><img src="assets/en/shot-mobile.webp" alt="Mobile screen" width="780" height="1688" loading="lazy"></div>
 <div class="live" aria-live="off">
 <small><i></i>Discharge pressure · live</small>
 <b><span id="lvP">4.00</span><em>bar</em></b>
@@ -269,7 +269,7 @@ html[lang=th] .eyebrow,html[lang=th] .strip span.t,html[lang=th] .step .n{letter
 <div class="wrap">
 <div class="head reveal"><span class="eyebrow">Screens</span><h2 style="margin-top:12px">Every screen your team will use</h2></div>
 <div class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true" data-shot="overview" data-cap="Live P&ID · KPIs · control logic">Overview</button><button class="tab" role="tab" aria-selected="false" data-shot="station" data-cap="Orbit the view, click a pump to command it">3D station</button><button class="tab" role="tab" aria-selected="false" data-shot="pumps" data-cap="Hz · A · kW · run hours · faults">Pumps & inverters</button><button class="tab" role="tab" aria-selected="false" data-shot="alarms" data-cap="Severity · ACK · delivery channels">Alarms</button><button class="tab" role="tab" aria-selected="false" data-shot="history" data-cap="Trends · CSV export">History & trends</button><button class="tab" role="tab" aria-selected="false" data-shot="api" data-cap="API keys · scopes · try it in the browser">REST API</button></div>
-<div class="shotframe"><img id="shotImg" src="assets/en/shot-overview.png" alt="Overview" width="1440" height="900" loading="lazy"></div>
+<div class="shotframe"><img id="shotImg" src="assets/en/shot-overview.webp" alt="Overview" width="1440" height="900" loading="lazy"></div>
 <p class="cap" id="shotCap">Live P&ID · KPIs · control logic</p>
 </div>
 </section>
@@ -322,7 +322,7 @@ html[lang=th] .eyebrow,html[lang=th] .strip span.t,html[lang=th] .step .n{letter
   document.querySelectorAll('.tab').forEach(function(b){ b.addEventListener('click',function(){
     document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});
     b.classList.add('on'); b.setAttribute('aria-selected','true');
-    img.style.opacity=.2; var n=new Image(); n.onload=function(){img.src=n.src;img.alt=b.textContent;img.style.opacity=1}; n.src='assets/en/shot-'+b.dataset.shot+'.png';
+    img.style.opacity=.2; var n=new Image(); n.onload=function(){img.src=n.src;img.alt=b.textContent;img.style.opacity=1}; n.src='assets/en/shot-'+b.dataset.shot+'.webp';
     cap.textContent=b.dataset.cap;
   }) });
   // live pressure card (demo values around the 4.0 bar set-point)

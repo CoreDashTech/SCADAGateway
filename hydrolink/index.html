@@ -203,9 +203,9 @@ html[lang=th] .eyebrow,html[lang=th] .strip span.t,html[lang=th] .step .n{letter
 <div class="stage">
 <div class="browser">
 <div class="bar"><i></i><i></i><i></i><span>coredashtech.com/hydrolink/app</span></div>
-<img src="assets/shot-overview.png" alt="หน้าภาพรวมสถานี: P&ID แบบเรียลไทม์ ค่าแรงดัน อัตราการไหล และลอจิกควบคุม" width="1440" height="900" fetchpriority="high">
+<img src="assets/shot-overview.webp" alt="หน้าภาพรวมสถานี: P&ID แบบเรียลไทม์ ค่าแรงดัน อัตราการไหล และลอจิกควบคุม" width="1440" height="900" fetchpriority="high">
 </div>
-<div class="phone"><img src="assets/shot-mobile.png" alt="หน้าจอบนมือถือ" width="780" height="1688" loading="lazy"></div>
+<div class="phone"><img src="assets/shot-mobile.webp" alt="หน้าจอบนมือถือ" width="780" height="1688" loading="lazy"></div>
 <div class="live" aria-live="off">
 <small><i></i>แรงดันจ่าย · สด</small>
 <b><span id="lvP">4.00</span><em>bar</em></b>
@@ -269,7 +269,7 @@ html[lang=th] .eyebrow,html[lang=th] .strip span.t,html[lang=th] .step .n{letter
 <div class="wrap">
 <div class="head reveal"><span class="eyebrow">หน้าจอ</span><h2 style="margin-top:12px">ทุกหน้าจอที่ทีมคุณจะได้ใช้</h2></div>
 <div class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true" data-shot="overview" data-cap="P&ID เรียลไทม์ · KPI · ลอจิกควบคุม">ภาพรวมสถานี</button><button class="tab" role="tab" aria-selected="false" data-shot="station" data-cap="หมุนมุมมอง คลิกปั๊มสั่ง ON/OFF ได้">สถานี 3 มิติ</button><button class="tab" role="tab" aria-selected="false" data-shot="pumps" data-cap="Hz · A · kW · ชั่วโมงทำงาน · Fault">ปั๊ม & Inverter</button><button class="tab" role="tab" aria-selected="false" data-shot="alarms" data-cap="ระดับความรุนแรง · ACK · ช่องทางส่ง">แจ้งเตือน</button><button class="tab" role="tab" aria-selected="false" data-shot="history" data-cap="กราฟย้อนหลัง · ส่งออก CSV">ประวัติ & แนวโน้ม</button><button class="tab" role="tab" aria-selected="false" data-shot="api" data-cap="API Key · Scope · ทดลองเรียกในหน้าเว็บ">REST API</button></div>
-<div class="shotframe"><img id="shotImg" src="assets/shot-overview.png" alt="ภาพรวมสถานี" width="1440" height="900" loading="lazy"></div>
+<div class="shotframe"><img id="shotImg" src="assets/shot-overview.webp" alt="ภาพรวมสถานี" width="1440" height="900" loading="lazy"></div>
 <p class="cap" id="shotCap">P&ID เรียลไทม์ · KPI · ลอจิกควบคุม</p>
 </div>
 </section>
@@ -322,7 +322,7 @@ html[lang=th] .eyebrow,html[lang=th] .strip span.t,html[lang=th] .step .n{letter
   document.querySelectorAll('.tab').forEach(function(b){ b.addEventListener('click',function(){
     document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});
     b.classList.add('on'); b.setAttribute('aria-selected','true');
-    img.style.opacity=.2; var n=new Image(); n.onload=function(){img.src=n.src;img.alt=b.textContent;img.style.opacity=1}; n.src='assets/shot-'+b.dataset.shot+'.png';
+    img.style.opacity=.2; var n=new Image(); n.onload=function(){img.src=n.src;img.alt=b.textContent;img.style.opacity=1}; n.src='assets/shot-'+b.dataset.shot+'.webp';
     cap.textContent=b.dataset.cap;
   }) });
   // live pressure card (demo values around the 4.0 bar set-point)
@@ -337,5 +337,6 @@ html[lang=th] .eyebrow,html[lang=th] .strip span.t,html[lang=th] .step .n{letter
   document.querySelectorAll('.reveal').forEach(function(el){ io ? io.observe(el) : el.classList.add('in') });
 })();
 </script>
+<script id="cd-perf">(function(){if(!('IntersectionObserver' in window))return;var st=document.createElement('style');st.textContent='.cd-off,.cd-off *,.cd-off *::before,.cd-off *::after,.cd-hid *,.cd-hid *::before,.cd-hid *::after{animation-play-state:paused!important}';document.head.appendChild(st);var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('cd-off',!e.isIntersecting)})},{rootMargin:'150px 0px'});function go(){var n=document.querySelectorAll('section,header,footer');for(var i=0;i<n.length;i++)io.observe(n[i])}if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('cd-hid',document.hidden)})})();</script>
 </body>
 </html>
