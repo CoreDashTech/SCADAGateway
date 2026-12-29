@@ -1,11 +1,11 @@
 {
-  "record_id": "LEG-20261229-095355",
-  "created_utc": "2026-12-29T02:53:55Z",
+  "record_id": "LEG-20261229-174449",
+  "created_utc": "2026-12-29T10:44:49Z",
   "generator": "CoreDash Live Earth evidence bot (GitHub Actions)",
   "run": {
     "repo": "CoreDashTech/SCADAGateway",
-    "run_id": "52436611839",
-    "commit_before": "cd957513f94d5fcd5f318ca02d47a65c327029fe"
+    "run_id": "52503705255",
+    "commit_before": "f07855bdaf0fe824b2eb8ddf81c88677b2209e4e"
   },
   "sources": [
     {
@@ -13,9 +13,9 @@
       "provider": "NASA GIBS",
       "satellite": "Himawari-9 (JMA, geostationary 140.7E)",
       "instrument": "AHI Band 13 clean IR 10.4um",
-      "data_time_utc": "2026-12-29T02:30:00Z",
-      "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/Himawari_AHI_Band13_Clean_Infrared/default/2026-12-29T02:30:00Z/GoogleMapsCompatible_Level6/0/0/0.png",
-      "tile_sha256": "788644bec57e40cdbaf19a5345c5a015592e39b77e00e9ff6bd9c1cd400ef19b",
+      "data_time_utc": "2026-12-29T10:10:00Z",
+      "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/Himawari_AHI_Band13_Clean_Infrared/default/2026-12-29T10:10:00Z/GoogleMapsCompatible_Level6/0/0/0.png",
+      "tile_sha256": "6c682d8df64b0ed83429df4c326a62b9398ae57f85a6cc7991b6f6c7ff986651",
       "status": "ok"
     },
     {
@@ -24,8 +24,8 @@
       "satellite": "GPM constellation (NASA/JAXA)",
       "instrument": "IMERG precipitation rate",
       "product": "IMERG_Precipitation_Rate_30min",
-      "data_time_utc": "2026-12-28T21:00:00Z",
-      "tile_sha256": "65dd19f3d0439952a62f4a036b798b537cf98d30fabcad4012a1c8a95974b7a8",
+      "data_time_utc": "2026-12-29T04:30:00Z",
+      "tile_sha256": "1610c0387d5190f0f1ab9262ef7ae3c89dd887006ea94ae8ab78eb775d31c29d",
       "status": "ok"
     },
     {
@@ -33,16 +33,16 @@
       "provider": "RainViewer",
       "satellite": null,
       "instrument": "ground weather radar composite",
-      "data_time_utc": "2026-12-29T02:50:00Z",
-      "url": "https://tilecache.rainviewer.com/v2/radar/6931f1e945b6",
+      "data_time_utc": "2026-12-29T10:40:00Z",
+      "url": "https://tilecache.rainviewer.com/v2/radar/fcbc6d9030d0",
       "status": "ok"
     }
   ],
   "earthquakes": {
     "status": "ok",
     "source": "USGS 2.5_week.geojson",
-    "feed_generated_utc": "2026-12-29T02:53:14Z",
-    "count_7d": 366,
+    "feed_generated_utc": "2026-12-29T10:44:22Z",
+    "count_7d": 365,
     "m45_24h": 11,
     "near_thailand_1000km": [
       {
@@ -73,239 +73,227 @@
   },
   "storms": {
     "status": "ok",
-    "list": [
-      {
-        "eonet_id": "EONET_27376",
-        "title": "Tropical Cyclone 08P",
-        "source": "JTWC",
-        "position_time_utc": "2026-12-25T06:00:00Z",
-        "lat": -15.3,
-        "lon": -148.9,
-        "wind_kt": 35,
-        "nearest_city": "อุบลราชธานี",
-        "distance_km": 12149
-      }
-    ]
+    "list": []
   },
   "weather": {
     "status": "ok",
     "source": "Open-Meteo (model, not station)",
     "open_meteo_error": null,
     "air_quality_error": null,
-    "model_time": "2026-12-29T09:45",
+    "model_time": "2026-12-29T17:30",
     "cities": [
       {
         "city": "กรุงเทพฯ",
-        "temp_c": 25.6,
-        "rain_mm": 0,
-        "wmo": 3,
-        "symbol": null,
-        "pm25": 27.6
-      },
-      {
-        "city": "เชียงใหม่",
-        "temp_c": 21.6,
-        "rain_mm": 0,
-        "wmo": 0,
-        "symbol": null,
-        "pm25": 32.7
-      },
-      {
-        "city": "เชียงราย",
-        "temp_c": 19.7,
-        "rain_mm": 0,
-        "wmo": 0,
-        "symbol": null,
-        "pm25": 22.6
-      },
-      {
-        "city": "แม่ฮ่องสอน",
-        "temp_c": 22.3,
-        "rain_mm": 0,
-        "wmo": 0,
-        "symbol": null,
-        "pm25": 8.6
-      },
-      {
-        "city": "น่าน",
-        "temp_c": 20.5,
-        "rain_mm": 0,
-        "wmo": 1,
-        "symbol": null,
-        "pm25": 16.5
-      },
-      {
-        "city": "ลำปาง",
-        "temp_c": 20.4,
-        "rain_mm": 0,
-        "wmo": 45,
-        "symbol": null,
-        "pm25": 20.6
-      },
-      {
-        "city": "ตาก",
-        "temp_c": 23.3,
-        "rain_mm": 0,
-        "wmo": 2,
-        "symbol": null,
-        "pm25": 12.5
-      },
-      {
-        "city": "พิษณุโลก",
-        "temp_c": 22.9,
-        "rain_mm": 0,
-        "wmo": 2,
-        "symbol": null,
-        "pm25": 21.1
-      },
-      {
-        "city": "นครสวรรค์",
-        "temp_c": 23.3,
-        "rain_mm": 0,
-        "wmo": 1,
-        "symbol": null,
-        "pm25": 25.1
-      },
-      {
-        "city": "ขอนแก่น",
-        "temp_c": 21.3,
-        "rain_mm": 0,
-        "wmo": 3,
-        "symbol": null,
-        "pm25": 15.1
-      },
-      {
-        "city": "อุดรธานี",
-        "temp_c": 20.7,
-        "rain_mm": 0,
-        "wmo": 2,
-        "symbol": null,
-        "pm25": 17.9
-      },
-      {
-        "city": "หนองคาย",
-        "temp_c": 20.5,
-        "rain_mm": 0,
-        "wmo": 2,
-        "symbol": null,
-        "pm25": 38.4
-      },
-      {
-        "city": "อุบลราชธานี",
-        "temp_c": 21.6,
-        "rain_mm": 0,
-        "wmo": 3,
-        "symbol": null,
-        "pm25": 10.8
-      },
-      {
-        "city": "นครราชสีมา",
-        "temp_c": 21.7,
-        "rain_mm": 0,
-        "wmo": 3,
-        "symbol": null,
-        "pm25": 11.5
-      },
-      {
-        "city": "สุรินทร์",
-        "temp_c": 22.2,
-        "rain_mm": 0,
-        "wmo": 3,
-        "symbol": null,
-        "pm25": 8.8
-      },
-      {
-        "city": "ชลบุรี",
-        "temp_c": 24.8,
-        "rain_mm": 0,
-        "wmo": 2,
-        "symbol": null,
-        "pm25": 8.9
-      },
-      {
-        "city": "ระยอง",
-        "temp_c": 25.5,
-        "rain_mm": 0,
-        "wmo": 2,
-        "symbol": null,
-        "pm25": 7.9
-      },
-      {
-        "city": "ตราด",
-        "temp_c": 26.1,
-        "rain_mm": 0,
-        "wmo": 2,
-        "symbol": null,
-        "pm25": 7.5
-      },
-      {
-        "city": "กาญจนบุรี",
-        "temp_c": 24.6,
-        "rain_mm": 0,
-        "wmo": 0,
-        "symbol": null,
-        "pm25": 14.6
-      },
-      {
-        "city": "ประจวบฯ",
-        "temp_c": 26.8,
-        "rain_mm": 0,
-        "wmo": 1,
-        "symbol": null,
-        "pm25": 10.9
-      },
-      {
-        "city": "ชุมพร",
-        "temp_c": 27.1,
-        "rain_mm": 0,
-        "wmo": 1,
-        "symbol": null,
-        "pm25": 12.1
-      },
-      {
-        "city": "สุราษฎร์ธานี",
         "temp_c": 28.7,
         "rain_mm": 0,
         "wmo": 3,
         "symbol": null,
-        "pm25": 9.4
+        "pm25": 29.2
       },
       {
-        "city": "ภูเก็ต",
-        "temp_c": 28.4,
+        "city": "เชียงใหม่",
+        "temp_c": 24.3,
         "rain_mm": 0,
         "wmo": 2,
         "symbol": null,
-        "pm25": 14.9
+        "pm25": 20.1
+      },
+      {
+        "city": "เชียงราย",
+        "temp_c": 23.2,
+        "rain_mm": 0,
+        "wmo": 0,
+        "symbol": null,
+        "pm25": 18.9
+      },
+      {
+        "city": "แม่ฮ่องสอน",
+        "temp_c": 25.6,
+        "rain_mm": 0,
+        "wmo": 0,
+        "symbol": null,
+        "pm25": 8.4
+      },
+      {
+        "city": "น่าน",
+        "temp_c": 24.2,
+        "rain_mm": 0,
+        "wmo": 0,
+        "symbol": null,
+        "pm25": 16.9
+      },
+      {
+        "city": "ลำปาง",
+        "temp_c": 25.2,
+        "rain_mm": 0,
+        "wmo": 1,
+        "symbol": null,
+        "pm25": 27.8
+      },
+      {
+        "city": "ตาก",
+        "temp_c": 25.2,
+        "rain_mm": 0,
+        "wmo": 0,
+        "symbol": null,
+        "pm25": 13.2
+      },
+      {
+        "city": "พิษณุโลก",
+        "temp_c": 24.4,
+        "rain_mm": 0,
+        "wmo": 1,
+        "symbol": null,
+        "pm25": 16.8
+      },
+      {
+        "city": "นครสวรรค์",
+        "temp_c": 25.2,
+        "rain_mm": 0,
+        "wmo": 0,
+        "symbol": null,
+        "pm25": 18
+      },
+      {
+        "city": "ขอนแก่น",
+        "temp_c": 23.2,
+        "rain_mm": 0,
+        "wmo": 3,
+        "symbol": null,
+        "pm25": 20.2
+      },
+      {
+        "city": "อุดรธานี",
+        "temp_c": 22.6,
+        "rain_mm": 0,
+        "wmo": 2,
+        "symbol": null,
+        "pm25": 21
+      },
+      {
+        "city": "หนองคาย",
+        "temp_c": 22.5,
+        "rain_mm": 0,
+        "wmo": 0,
+        "symbol": null,
+        "pm25": 26.2
+      },
+      {
+        "city": "อุบลราชธานี",
+        "temp_c": 24.1,
+        "rain_mm": 0,
+        "wmo": 3,
+        "symbol": null,
+        "pm25": 10.9
+      },
+      {
+        "city": "นครราชสีมา",
+        "temp_c": 24.2,
+        "rain_mm": 0,
+        "wmo": 3,
+        "symbol": null,
+        "pm25": 11.6
+      },
+      {
+        "city": "สุรินทร์",
+        "temp_c": 24.6,
+        "rain_mm": 0,
+        "wmo": 3,
+        "symbol": null,
+        "pm25": 10
+      },
+      {
+        "city": "ชลบุรี",
+        "temp_c": 27.1,
+        "rain_mm": 0,
+        "wmo": 3,
+        "symbol": null,
+        "pm25": 13.6
+      },
+      {
+        "city": "ระยอง",
+        "temp_c": 27.5,
+        "rain_mm": 0,
+        "wmo": 3,
+        "symbol": null,
+        "pm25": 7.7
+      },
+      {
+        "city": "ตราด",
+        "temp_c": 26.6,
+        "rain_mm": 0,
+        "wmo": 2,
+        "symbol": null,
+        "pm25": 11
+      },
+      {
+        "city": "กาญจนบุรี",
+        "temp_c": 26.2,
+        "rain_mm": 0,
+        "wmo": 1,
+        "symbol": null,
+        "pm25": 11.9
+      },
+      {
+        "city": "ประจวบฯ",
+        "temp_c": 27.5,
+        "rain_mm": 0,
+        "wmo": 3,
+        "symbol": null,
+        "pm25": 15.5
+      },
+      {
+        "city": "ชุมพร",
+        "temp_c": 26.5,
+        "rain_mm": 0,
+        "wmo": 3,
+        "symbol": null,
+        "pm25": 11.7
+      },
+      {
+        "city": "สุราษฎร์ธานี",
+        "temp_c": 27.8,
+        "rain_mm": 0,
+        "wmo": 3,
+        "symbol": null,
+        "pm25": 7.8
+      },
+      {
+        "city": "ภูเก็ต",
+        "temp_c": 30.3,
+        "rain_mm": 0.05,
+        "wmo": 51,
+        "symbol": null,
+        "pm25": 9.8
       },
       {
         "city": "นครศรีฯ",
-        "temp_c": 29.2,
+        "temp_c": 28.1,
         "rain_mm": 0,
-        "wmo": 3,
+        "wmo": 2,
         "symbol": null,
-        "pm25": 15.4
+        "pm25": 9.8
       },
       {
         "city": "หาดใหญ่",
-        "temp_c": 29.3,
+        "temp_c": 28.3,
         "rain_mm": 0,
-        "wmo": 3,
+        "wmo": 2,
         "symbol": null,
-        "pm25": 20.3
+        "pm25": 16.2
       },
       {
         "city": "นราธิวาส",
-        "temp_c": 28.9,
-        "rain_mm": 0.03,
-        "wmo": 51,
+        "temp_c": 28.1,
+        "rain_mm": 0,
+        "wmo": 1,
         "symbol": null,
-        "pm25": 6.5
+        "pm25": 18.3
       }
     ]
   },
   "disclaimer": "ข้อมูลจากแหล่งเปิด บันทึกอัตโนมัติ อาจล่าช้า/คลาดเคลื่อน ไม่ใช่ประกาศทางการ",
-  "prev_record_id": "LEG-20261229-025715",
-  "prev_sha256": "998815a3980b7a7c181701fa0c84d06337b3c2c31093fe5a1ea38309f96cf61d",
-  "sha256": "ef1f8c5e78c3eb494d8eee0b6c03b64dfba06d979adc617c8fe8cb7edc01e492"
+  "prev_record_id": "LEG-20261229-095355",
+  "prev_sha256": "ef1f8c5e78c3eb494d8eee0b6c03b64dfba06d979adc617c8fe8cb7edc01e492",
+  "sha256": "77788c74552e69c6f83d1c41c728cc194b405a5aaeeb434474f1e536953da263"
 }
