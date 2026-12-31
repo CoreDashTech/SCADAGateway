@@ -82,3 +82,17 @@
 .pctl button{font:600 .85rem Prompt,Sarabun,sans-serif;background:rgba(6,11,26,.8);color:#e4ecff;border:1px solid #37508f;border-radius:99px;padding:6px 12px;cursor:pointer}
 .pctl button.on{background:#1F5FFF;border-color:#7fb0ff;color:#fff}.pctl .lab{color:#b9c6e6;font-size:.8rem}
 .pcap2{color:#9fb2dd;font-size:.85rem;text-align:center;max-width:680px;margin:0}
+
+.ptint,#pfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ptint{transition:background .5s}
+#pimg{transition:filter .6s}
+#pov{z-index:2}#pfx{z-index:3}.pclock,.plive{z-index:4}
+.wxpanel{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;background:#0d1736;border:1px solid #243566;border-radius:16px;padding:14px}
+.wxc label{display:flex;justify-content:space-between;color:#b9c6e6;font-size:.88rem;margin-bottom:6px}.wxc label b{color:#fff}
+.wxc input[type=range]{width:100%}
+.qb{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.qb button{font:600 .8rem Prompt,Sarabun,sans-serif;background:#111e47;color:#dbe5ff;border:1px solid #37508f;border-radius:99px;padding:5px 10px;cursor:pointer}
+.qb button:hover{background:#17265a}.qb button.on{background:#1F5FFF;border-color:#7fb0ff;color:#fff}
+.wxnote{color:#8fa0c8;font-size:.8rem;margin:8px 2px 0}
+@media(max-width:900px){.wxpanel{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wxpanel{grid-template-columns:1fr}}

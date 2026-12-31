@@ -10,8 +10,8 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/farm.css?v=6">
-<link rel="stylesheet" href="css/sim.css?v=6">
+<link rel="stylesheet" href="css/farm.css?v=7">
+<link rel="stylesheet" href="css/sim.css?v=7">
 </head>
 <body id="top">
 
@@ -163,10 +163,12 @@
     <div class="pbox" id="pbox">
       <img src="img/smartfarm.jpg" alt="ภาพร่างแนวคิดระบบคันนาอัจฉริยะ สร้างด้วย AI" id="pimg">
       <svg id="pov" viewBox="0 0 952 1269" aria-hidden="false"></svg>
+      <div class="ptint" id="ptint"></div>
+      <canvas id="pfx"></canvas>
       <div class="pclock" id="pClk"></div>
       <div class="plive" id="plive"></div>
     </div>
-    <div class="pctl"><span class="lab">เร่งเวลา</span><button data-sp2="60">×60</button><button data-sp2="300" class="on">×300</button><button data-sp2="1200">×1200</button><button data-sp2="3600">×3600</button><button id="pRain">🌧 ฝนตก</button><button id="pPause">⏸ หยุด</button></div>
+
     <p class="pcap2">ภาพนี้สร้างด้วย AI เป็นภาพร่างแนวคิด ไม่ใช่ภาพถ่ายแปลงจริง ตัวเลขและจุดที่ขยับบนภาพเป็นข้อมูลจำลอง กดวงกลมเลข 1–4 บนท่อเพื่อสั่งรดโซนนั้น</p>
   </div>
   <div class="stage" id="stage" hidden>
@@ -188,6 +190,14 @@
     <div class="hint">ลากเพื่อหมุน · เลื่อนล้อเพื่อซูม · คลิกตัววาล์ว (กล่องดำมีไฟ) เพื่อสั่งรดมือ</div>
   </div>
 
+  <div class="wxpanel">
+    <div class="wxc"><label>🕒 เวลา <b id="wxT">07:30</b></label><input type="range" id="sTime" min="0" max="24" step="0.25" value="7.5" aria-label="เวลา"><div class="qb"><button data-t="6.5">เช้า</button><button data-t="12">เที่ยง</button><button data-t="17.8">เย็น</button><button data-t="22">กลางคืน</button></div></div>
+    <div class="wxc"><label>🌧 ฝน <b id="wxR">ไม่ตก</b></label><input type="range" id="sRain" min="0" max="100" step="5" value="0" aria-label="ความแรงของฝน"><div class="qb"><button data-r="0">หยุดฝน</button><button data-r="25">เบา</button><button data-r="55">ปานกลาง</button><button data-r="100">หนัก</button></div></div>
+    <div class="wxc"><label>💨 ลม <b id="wxW">ลมเบา</b></label><input type="range" id="sWind" min="0" max="100" step="5" value="15" aria-label="ความแรงของลม"><div class="qb"><button data-w="0">สงบ</button><button data-w="35">ปานกลาง</button><button data-w="70">แรง</button><button data-w="100">พายุ</button></div></div>
+    <div class="wxc"><label>💧 ปล่อยน้ำ (สั่งมือ 15 นาที)</label><div class="qb"><button data-rz="0">โซน 1</button><button data-rz="1">โซน 2</button><button data-rz="2">โซน 3</button><button data-rz="3">โซน 4</button><button id="wStop">■ หยุดรด</button></div>
+      <label style="margin-top:8px">⏱ เร่งเวลา · อื่นๆ</label><div class="qb"><button data-sp3="60">×60</button><button data-sp3="300" class="on">×300</button><button data-sp3="1200">×1200</button><button data-sp3="3600">×3600</button><button id="wPause">⏸ หยุด</button><button id="wCloud">☁ เมฆบังแดด</button></div></div>
+  </div>
+  <p class="wxnote">ฝนที่ตรวจพบจะทำให้ระบบงดรดอัตโนมัติ 6 ชม. ฝนยิ่งหนักดินยิ่งชื้นเร็ว ลมแรงทำให้ดินแห้งเร็วขึ้น (ตัวจำลองประมาณค่าเอง ยังไม่ได้ปรับกับสภาพจริง) ฟ้าแลบเป็นแค่ภาพประกอบ</p>
   <div class="dgrid">
     <div class="dweb">
       <div class="dtop"><span class="dlogo"><i></i>CoreDash Farm · แปลงตัวอย่าง</span><span class="dpill" id="dLive">● ออนไลน์ (จำลอง)</span></div>
@@ -334,7 +344,7 @@
   <p class="refs">ข้อมูลอ้างอิง: <a href="https://www.khaosod.co.th/technologychaoban/?p=206486" target="_blank" rel="noopener">ข่าวสด กล้วยน้ำว้า</a> · <a href="https://www.thairath.co.th/news/local/1349938" target="_blank" rel="noopener">ไทยรัฐ</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=155383" target="_blank" rel="noopener">ข่าวสด ชะอม</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=155942" target="_blank" rel="noopener">ข่าวสด มะรุม</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=310768" target="_blank" rel="noopener">ข่าวสด กระชาย</a> · <a href="https://www.homepro.co.th/p/136917" target="_blank" rel="noopener">Homepro</a> · <a href="https://www.lazada.co.th/products/pdp-i4292849597-s17059902987.html" target="_blank" rel="noopener">Lazada</a> · <a href="https://orgweb.ldd.go.th/sources/img/part_lesson/FILES_13252_66deaa528ceae.pdf" target="_blank" rel="noopener">กรมพัฒนาที่ดิน (สระ)</a><br>ตัวเลขทั้งหมดเป็นค่าประมาณเพื่อการวางแผน ไม่ใช่คำรับรองรายได้</p>
 </div></footer>
 
-<script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="js/sim.js"></script><script src="js/farm3d.js?v=6"></script><script src="js/simui.js?v=6"></script>
+<script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="js/sim.js"></script><script src="js/farm3d.js?v=7"></script><script src="js/simui.js?v=7"></script>
 <script src="js/calc.js"></script>
 </body>
 </html>

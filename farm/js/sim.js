@@ -112,7 +112,7 @@ const Sim = (function () {
   const S = {
     minute: 450, dayIndex: 1, now: 0, paused: false, speed: 300,
     moist: [44, 36, 31, 41], valve: [false, false, false, false], pump: false,
-    tankL: 760, tankPct: 38, pondCm: 140, flow: 0, sun: 0, solarOk: false, rain: false, rainLeft: 0,
+    tankL: 760, tankPct: 38, pondCm: 140, flow: 0, sun: 0, solarOk: false, rain: false, rainLeft: 0, rainLevel: 0, wind: 0.15,
     dailyDrop: 6, mode: 'AUTO', faults: 0, zoneActive: -1,
     inj: { pondDry: false, sensor: false, noFlow: false, cloud: false },
     hist: [], log: [], cfg: ctl.cfg
@@ -172,11 +172,11 @@ const Sim = (function () {
     S.tankPct = S.tankL / 20;
 
     // ดิน
-    const evap = S.dailyDrop / 86400 * (0.3 + 1.4 * sun) / 0.745;
+    const evap = S.dailyDrop / 86400 * (0.3 + 1.4 * sun) / 0.745 * (1 + 0.8 * S.wind);
     for (let z = 0; z < NZ; z++) {
       let d = -evap * kZone[z];
       if (S.zoneActive === z && drawing) d += 0.04;
-      if (S.rain) d += 0.08;
+      if (S.rain) d += 0.006 + 0.045 * S.rainLevel;
       S.moist[z] = Math.max(0, Math.min(100, S.moist[z] + d));
     }
 
@@ -210,7 +210,9 @@ const Sim = (function () {
     setMinute(m) { S.minute = m; },
     setMode(m) { ctl.setMode(m, S.now, 'ผู้ใช้'); S.mode = ctl.mode; while (ctl.events.length) pushLog(ctl.events.shift()); },
     manualZone(z, sec) { ctl.manualZone(z, sec, S.now); while (ctl.events.length) pushLog(ctl.events.shift()); },
-    rainNow() { S.rainLeft = 1200; },
+    rainNow() { Sim.setRain(0.55, 1200); },
+    setRain(level, dur) { S.rainLevel = Math.max(0, Math.min(1, level)); S.rainLeft = S.rainLevel > 0 ? (dur || 1e9) : 0; if (!S.rainLeft) S.rain = false; },
+    setWind(v) { S.wind = Math.max(0, Math.min(1, v)); },
     clearFaults() { ctl.clearFaults(S.now); while (ctl.events.length) pushLog(ctl.events.shift()); },
     setInj(k, v) { S.inj[k] = v; },
     onLog: null

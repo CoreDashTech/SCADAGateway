@@ -680,6 +680,7 @@ const Farm3D = (function () {
   /* ---------- วงจรอัปเดตทุกเฟรม ---------- */
   const tmpC = new THREE.Color(), cTop = new THREE.Color(), cHor = new THREE.Color();
   const nightTop = new THREE.Color(0x070d24), nightHor = new THREE.Color(0x1d2b4d), dawnTop = new THREE.Color(0x4f78b5), dawnHor = new THREE.Color(0xf2a36e), dayTop = new THREE.Color(0x5b9be6), dayHor = new THREE.Color(0xd2e8f6), rainTop = new THREE.Color(0x5d6b7c), rainHor = new THREE.Color(0x9aa7b3);
+  let flash = 0;
   let T = 0, smooth = { tank: 38, pond: 140, wet: [0.4, 0.4, 0.4, 0.4], rain: 0 };
   const flowOffs = [], hoseOffs = []; for (let i = 0; i < NP; i++) flowOffs.push(i / NP); for (let i = 0; i < 30; i++) hoseOffs.push(i / 30);
   const dropPh = []; for (let i = 0; i < ND; i++) dropPh.push(rnd());
@@ -690,7 +691,7 @@ const Farm3D = (function () {
     resize();
     // เวลา → ดวงอาทิตย์
     const m = S.minute, sunH = Math.max(0, Math.sin(Math.PI * Math.max(0, Math.min(1, (m - 360) / 720)))), day = sunH, th = Math.PI * (m - 360) / 720;
-    const rain = S.rain ? 1 : 0; smooth.rain += (rain - smooth.rain) * Math.min(1, dt * 1.5);
+    const rain = S.rain ? (0.35 + 0.65 * S.rainLevel) : 0; smooth.rain += (rain - smooth.rain) * Math.min(1, dt * 1.5);
     const cloud = S.inj.cloud ? 1 : 0;
     const elev = Math.asin(Math.min(1, Math.max(0.02, day))) * 0.92;
     const sx = Math.cos(th) * Math.cos(elev) * 120, sy = Math.sin(elev) * 120, sz = 36;
@@ -710,7 +711,8 @@ const Farm3D = (function () {
     renderer.toneMappingExposure = 0.55 + 0.55 * dayK;
     clouds.forEach((c, i) => { c.position.x += dt * (1.2 + i * 0.1); if (c.position.x > 320) c.position.x = -320; c.material.opacity = (0.35 + 0.5 * dayK) * (0.5 + 0.5 * Math.max(smooth.rain, cloud)); c.material.color.setScalar(1 - 0.5 * Math.max(smooth.rain, cloud)).multiplyScalar(0.35 + 0.65 * dayK); });
     // ลม
-    U.uWind.value = 0.8 + 0.5 * Math.sin(T * 0.3) + smooth.rain * 1.4;
+    U.uWind.value = 0.15 + S.wind * 3.4 + 0.25 * Math.sin(T * 0.3);
+    if (S.rain && S.rainLevel > 0.7 && Math.random() < dt * 0.2) flash = 1; flash *= Math.exp(-dt * 7); hemi.intensity += flash * 1.6;
     cups.rotation.y += dt * (2 + 5 * U.uWind.value);
     // โซลาร์
     panelMat.emissiveIntensity = Math.min(0.9, day * (S.inj.cloud ? 0.25 : 1)) * 0.9;
@@ -757,10 +759,11 @@ const Farm3D = (function () {
       sp.material.opacity = (ph < 0.6 ? Math.sin(ph / 0.6 * Math.PI) : 0) * 0.9; sp.material.color.setHex(bad ? 0xff5a5a : 0x5ee6b0); const sc = 0.4 + ph * 0.5; sp.scale.set(sc, sc, 1);
     }
     // ฝน
-    const ra = smooth.rain; rainLines.material.opacity = ra * 0.55; rainLines.visible = ra > 0.02;
+    const ra = smooth.rain; rainLines.material.opacity = Math.min(0.8, ra * 0.7); rainLines.visible = ra > 0.02;
     if (rainLines.visible) {
-      const cx = controls.target.x, cz = controls.target.z, a = rainGeo.attributes.position.array;
-      for (let i = 0; i < NR; i++) { const s = rainSeed[i], y = 18 - ((s[2] * 18 + T * 22) % 18), x = cx + (s[0] - 0.5) * 60 + y * 0.12, z = cz + (s[1] - 0.5) * 50; a[i * 6] = x; a[i * 6 + 1] = y; a[i * 6 + 2] = z; a[i * 6 + 3] = x - 0.04; a[i * 6 + 4] = y - 0.6; a[i * 6 + 5] = z; }
+      const cx = controls.target.x, cz = controls.target.z, a = rainGeo.attributes.position.array, sl = 0.05 + S.wind * 0.6, fall = 18 + 12 * S.rainLevel, lenY = 0.5 + 0.7 * S.rainLevel;
+      rainGeo.setDrawRange(0, Math.max(2, Math.floor(NR * (0.12 + 0.88 * S.rainLevel))) * 2);
+      for (let i = 0; i < NR; i++) { const s = rainSeed[i], y = 18 - ((s[2] * 18 + T * fall) % 18), x = cx + (s[0] - 0.5) * 60 + y * sl, z = cz + (s[1] - 0.5) * 50; a[i * 6] = x; a[i * 6 + 1] = y; a[i * 6 + 2] = z; a[i * 6 + 3] = x - 0.04 - sl * 0.5; a[i * 6 + 4] = y - lenY; a[i * 6 + 5] = z; }
       rainGeo.attributes.position.needsUpdate = true;
     }
     // ใบไม้โยกทิศ

@@ -21,6 +21,10 @@
   function el(n, a, par) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (par || pov).appendChild(e); return e; }
   const pipe = el('path', { d: PIPE, fill: 'none', stroke: 'none' }), hose = el('path', { d: HOSE, fill: 'none', stroke: 'none' });
   const pl = pipe.getTotalLength(), hl = hose.getTotalLength();
+  const wetP = [], zrng = [[0, 0.22], [0.22, 0.46], [0.46, 0.72], [0.72, 1]], zw = [70, 50, 36, 22];
+  zrng.forEach((r, z) => { let d = ''; for (let k = 0; k <= 8; k++) { const pt = pipe.getPointAtLength(pl * (r[0] + (r[1] - r[0]) * k / 8)); d += (k ? 'L' : 'M') + pt.x.toFixed(1) + ',' + pt.y.toFixed(1); } wetP.push(el('path', { d, fill: 'none', stroke: '#24140a', 'stroke-width': zw[z], 'stroke-linecap': 'round', opacity: 0, style: 'mix-blend-mode:multiply' })); });
+  const anem = el('g', { transform: 'translate(883,277)' }); [0, 120, 240].forEach(a => { el('line', { x1: 0, y1: 0, x2: 13 * Math.cos(a * Math.PI / 180), y2: 13 * Math.sin(a * Math.PI / 180), stroke: '#fff', 'stroke-width': 2 }, anem); el('circle', { cx: 13 * Math.cos(a * Math.PI / 180), cy: 13 * Math.sin(a * Math.PI / 180), r: 4.5, fill: '#fff', stroke: '#333', 'stroke-width': 1 }, anem); });
+  let anemA = 0;
   const beads = [], hbeads = [];
   for (let i = 0; i < 26; i++) beads.push(el('circle', { r: 4.5, fill: '#7fe8ff', stroke: '#0b4a5c', 'stroke-width': 1, opacity: 0 }));
   for (let i = 0; i < 14; i++) hbeads.push(el('circle', { r: 4, fill: '#bff4ff', opacity: 0 }));
@@ -40,30 +44,76 @@
     const e0 = pipe.getPointAtLength(0); drops.forEach((d, i) => { if (act < 0) { d.setAttribute('opacity', 0); return; } const k = (pT * 1.2 + i / 6) % 1; d.setAttribute('cx', e0.x - 6 + Math.sin(i) * 3); d.setAttribute('cy', e0.y + 6 + k * 46); d.setAttribute('opacity', 1 - k); });
     sens.forEach((s, z) => { const bad = S.inj.sensor && z === 2, ph = (pT * 0.7 + z * 0.25) % 1; s.ring.setAttribute('r', 8 + ph * 14); s.ring.setAttribute('opacity', 1 - ph); s.ring.setAttribute('stroke', bad ? '#ff5a5a' : S.valve[z] ? '#7fe8ff' : S.moist[z] < S.cfg.dryPct[z] ? '#ff9d6c' : '#5ee6b0'); });
     rainTag.setAttribute('opacity', S.rain ? 1 : 0);
+    anemA += dt * (60 + S.wind * 1100); anem.setAttribute('transform', 'translate(883,277) rotate(' + (anemA % 360) + ')');
+    fxDraw(dt);
+  }
+  const fx = $('pfx'), fg = fx.getContext('2d'), RP = [], WP = []; for (let i = 0; i < 700; i++) RP.push([Math.random(), Math.random(), 0.7 + Math.random() * 0.6]); for (let i = 0; i < 18; i++) WP.push([Math.random(), Math.random(), 0.6 + Math.random() * 0.8]);
+  let fxFlash = 0;
+  function fxDraw(dt) {
+    const w = fx.clientWidth, h = fx.clientHeight; if (!w) return; if (fx.width !== w || fx.height !== h) { fx.width = w; fx.height = h; }
+    fg.clearRect(0, 0, w, h);
+    const lv = S.rain ? S.rainLevel : 0;
+    if (lv > 0) {
+      fg.fillStyle = `rgba(118,132,148,${0.06 + 0.3 * lv})`; fg.fillRect(0, 0, w, h);
+      const n = Math.floor(700 * (0.12 + 0.88 * lv)), sl = 0.06 + S.wind * 0.9, len = 10 + 26 * lv; fg.strokeStyle = `rgba(225,238,255,${0.3 + 0.3 * lv})`; fg.lineWidth = lv > 0.6 ? 1.6 : 1.1; fg.beginPath();
+      for (let i = 0; i < n; i++) { const r = RP[i]; r[1] += dt * (0.7 + 0.9 * lv) * r[2]; r[0] += dt * sl * (0.7 + 0.9 * lv) * r[2] * 0.6; if (r[1] > 1) { r[1] -= 1; r[0] = Math.random(); } if (r[0] > 1) r[0] -= 1; const x = r[0] * w, y = r[1] * h; fg.moveTo(x, y); fg.lineTo(x - sl * len * 0.6, y - len); }
+      fg.stroke();
+      if (lv > 0.7 && Math.random() < dt * 0.2) fxFlash = 1;
+    }
+    if (S.wind > 0.3) { fg.lineWidth = 1.4; fg.strokeStyle = `rgba(255,255,255,${0.1 + 0.22 * S.wind})`; WP.forEach(r => { r[0] += dt * (0.25 + 0.9 * S.wind) * r[2]; if (r[0] > 1.2) { r[0] = -0.2; r[1] = Math.random(); } const x = r[0] * w, y = r[1] * h, L = 50 + 90 * S.wind; fg.beginPath(); fg.moveTo(x - L, y); fg.quadraticCurveTo(x - L / 2, y - 6 - 8 * S.wind, x, y); fg.stroke(); }); }
+    if (fxFlash > 0.02) { fg.fillStyle = `rgba(235,242,255,${fxFlash * 0.55})`; fg.fillRect(0, 0, w, h); fxFlash *= Math.exp(-dt * 7); }
   }
   function photoSlow() {
     sens.forEach((s, z) => { s.tag.textContent = (S.inj.sensor && z === 2) ? 'เสีย!' : 'ดิน ' + Math.round(S.moist[z]) + '%'; });
     hsEl.forEach((c, z) => c.setAttribute('fill', S.valve[z] ? '#1fb36b' : '#6a7279'));
-    $('pClk').textContent = Sim.hh(S.minute) + ' น. · ' + (S.rain ? '🌧 ฝนตก' : S.inj.cloud ? '☁ เมฆบังแดด' : S.sun > 0.05 ? '☀ แดดดี' : '🌙 กลางคืน');
+    $('pClk').textContent = Sim.hh(S.minute) + ' น. · ' + (S.rain ? '🌧 ' + rainTxt(S.rainLevel * 100) : S.inj.cloud ? '☁ เมฆบังแดด' : S.sun > 0.05 ? '☀ แดดดี' : '🌙 กลางคืน') + (S.wind > 0.6 ? ' · 💨 ' + windTxt(S.wind * 100) : '');
+    { const day = S.sun / (S.inj.cloud ? 0.12 : 1), dk = Math.min(1, day * 2.2), grey = Math.max(S.rain ? 0.35 + 0.65 * S.rainLevel : 0, S.inj.cloud ? 0.5 : 0);
+      $('pimg').style.filter = `brightness(${(0.3 + 0.7 * dk) * (1 - 0.35 * grey)}) saturate(${(0.45 + 0.55 * dk) * (1 - 0.5 * grey)}) hue-rotate(${(1 - dk) * -8}deg)`;
+      const warm = day > 0.02 && day < 0.4 ? 0.3 * (1 - Math.abs(day - 0.2) / 0.2) : 0;
+      $('ptint').style.background = `linear-gradient(rgba(255,140,60,${warm}),rgba(255,140,60,${warm * 0.6})),rgba(12,28,90,${0.4 * (1 - dk)})`; }
+    hsEl.forEach((c, z) => c.setAttribute('stroke', S.sun < 0.05 ? '#ffe08a' : '#fff'));
+    wetP.forEach((w, z) => w.setAttribute('opacity', Math.max(0, Math.min(0.35, (S.moist[z] - 30) / 110))));
     const fl = [1, 2, 4, 8, 16].filter(b => S.faults & b).length, avg = S.moist.reduce((a, b) => a + b, 0) / 4;
     $('plive').innerHTML = `<h5>CoreDash Farm <small>· จำลอง</small></h5><div class="g"><div>ความชื้นดิน <b>${Math.round(avg)}%</b></div><div>น้ำในสระ <b>${Math.min(100, Math.round(S.pondCm / 1.7))}%</b></div><div>น้ำในถัง <b>${Math.round(S.tankPct)}%</b></div><div>วาล์ว <b style="color:${S.zoneActive >= 0 ? '#16915a' : '#5b6a93'}">${S.zoneActive >= 0 ? 'เปิดโซน ' + (S.zoneActive + 1) : 'ปิด'}</b></div><div>โหมด <b>${S.mode === 'AUTO' ? 'อัตโนมัติ' : S.mode === 'MANUAL' ? 'สั่งมือ' : 'ปิดระบบ'}</b></div><div>สถานะ <b style="color:${fl ? '#c0392b' : '#16915a'}">${fl ? 'ผิดปกติ' : 'ปกติ'}</b></div></div>`;
   }
-  setInterval(photoSlow, 250);
-  $('pstage').querySelectorAll('[data-sp2]').forEach(b => b.onclick = () => { S.speed = +b.dataset.sp2; $('pstage').querySelectorAll('[data-sp2]').forEach(x => x.classList.toggle('on', x === b)); stage.querySelectorAll('[data-sp]').forEach(x => x.classList.toggle('on', +x.dataset.sp === S.speed)); });
-  $('pRain').onclick = () => Sim.rainNow();
-  $('pPause').onclick = () => { S.paused = !S.paused; $('pPause').textContent = S.paused ? '▶ เล่น' : '⏸ หยุด'; $('pPause').classList.toggle('on', S.paused); };
+  setInterval(() => { photoSlow(); syncPanel(); }, 250);
   function setMode3d(on) { mode3d = on; $('stage').hidden = !on; $('pstage').hidden = on; $('t3d').classList.toggle('on', on); $('tPhoto').classList.toggle('on', !on); }
   $('t3d').onclick = () => setMode3d(true); $('tPhoto').onclick = () => setMode3d(false);
+
+  /* ===== แผงควบคุมสภาพอากาศ (ใช้ร่วมกันทั้งภาพจริงและ 3D) ===== */
+  function setSpeed(v) { S.speed = v; document.querySelectorAll('[data-sp],[data-sp3]').forEach(x => x.classList.toggle('on', +(x.dataset.sp || x.dataset.sp3) === v)); }
+  function togglePause() { S.paused = !S.paused; $('bPause').textContent = S.paused ? '▶ เล่น' : '⏸ หยุด'; $('wPause').textContent = S.paused ? '▶ เล่น' : '⏸ หยุด'; $('bPause').classList.toggle('on', S.paused); $('wPause').classList.toggle('on', S.paused); }
+  function toggleCloud() { S.inj.cloud = !S.inj.cloud; $('bCloud').classList.toggle('on', S.inj.cloud); $('wCloud').classList.toggle('on', S.inj.cloud); }
+  document.querySelectorAll('[data-sp3]').forEach(b => b.onclick = () => setSpeed(+b.dataset.sp3));
+  $('wPause').onclick = togglePause; $('wCloud').onclick = toggleCloud;
+  let drag = null; ['sTime', 'sRain', 'sWind'].forEach(id => { const e = $(id); e.addEventListener('pointerdown', () => drag = id); e.addEventListener('pointerup', () => drag = null); e.addEventListener('blur', () => drag = null); });
+  $('sTime').oninput = e => Sim.setMinute(+e.target.value * 60);
+  $('sRain').oninput = e => Sim.setRain(+e.target.value / 100);
+  $('sWind').oninput = e => Sim.setWind(+e.target.value / 100);
+  document.querySelectorAll('[data-t]').forEach(b => { if (b.closest('.wxpanel')) b.onclick = () => Sim.setMinute(+b.dataset.t * 60); });
+  document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => Sim.setRain(+b.dataset.r / 100));
+  document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => Sim.setWind(+b.dataset.w / 100));
+  document.querySelectorAll('[data-rz]').forEach(b => b.onclick = () => Sim.manualZone(+b.dataset.rz, 900));
+  $('wStop').onclick = () => { Sim.setMode('OFF'); Sim.setMode('AUTO'); };
+  const rainTxt = v => v <= 0 ? 'ไม่ตก' : v <= 30 ? 'ฝนเบา' : v <= 70 ? 'ฝนปานกลาง' : 'ฝนหนัก / พายุ';
+  const windTxt = v => v < 10 ? 'สงบ' : v < 35 ? 'ลมเบา' : v < 65 ? 'ลมปานกลาง' : v < 90 ? 'ลมแรง' : 'พายุ';
+  function syncPanel() {
+    const rl = Math.round(S.rainLevel * 100), wd = Math.round(S.wind * 100), hr = S.minute / 60;
+    if (drag !== 'sTime') $('sTime').value = (Math.round(hr * 4) / 4) % 24; if (drag !== 'sRain') $('sRain').value = rl; if (drag !== 'sWind') $('sWind').value = wd;
+    $('wxT').textContent = Sim.hh(S.minute) + ' น.'; $('wxR').textContent = rainTxt(rl); $('wxW').textContent = windTxt(wd) + ' · ' + (S.wind * 20).toFixed(0) + ' ม./วิ';
+    $('bRain').classList.toggle('on', S.rainLevel > 0); $('bRain').textContent = S.rainLevel > 0 ? '🌧 หยุดฝน' : '🌧 ทำให้ฝนตก';
+    document.querySelectorAll('[data-rz]').forEach(b => b.classList.toggle('on', S.mode === 'MANUAL' && S.zoneActive === +b.dataset.rz));
+  }
 
   /* ปุ่มบนฉาก */
   stage.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { stage.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === b)); $('bWalk').classList.remove('on'); Farm3D.view(b.dataset.v); });
   let walking = false;
   $('bWalk').onclick = () => { walking = !walking; $('bWalk').classList.toggle('on', walking); stage.querySelectorAll('[data-v]').forEach(x => x.classList.remove('on')); Farm3D.walk(walking); };
   if (Farm3D.onUserMove) Farm3D.onUserMove(() => { walking = false; $('bWalk').classList.remove('on'); });
-  stage.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { S.speed = +b.dataset.sp; stage.querySelectorAll('[data-sp]').forEach(x => x.classList.toggle('on', x === b)); });
-  $('bPause').onclick = () => { S.paused = !S.paused; $('bPause').textContent = S.paused ? '▶ เล่น' : '⏸ หยุด'; $('bPause').classList.toggle('on', S.paused); };
-  $('bRain').onclick = () => Sim.rainNow();
-  $('bCloud').onclick = () => { S.inj.cloud = !S.inj.cloud; $('bCloud').classList.toggle('on', S.inj.cloud); };
+  stage.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => setSpeed(+b.dataset.sp));
+  $('bPause').onclick = () => togglePause();
+  $('bRain').onclick = () => Sim.setRain(S.rainLevel > 0 ? 0 : 0.55);
+  $('bCloud').onclick = () => toggleCloud();
   let lbl = true; $('bLbl').onclick = () => { lbl = !lbl; $('bLbl').classList.toggle('on', lbl); Farm3D.setLabels(lbl); };
   let cone = false; $('bCone').onclick = () => { cone = !cone; $('bCone').classList.toggle('on', cone); Farm3D.setCone(cone); };
   Farm3D.onPick = z => { Sim.manualZone(z, 900); };
