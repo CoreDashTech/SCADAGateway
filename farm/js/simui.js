@@ -95,9 +95,13 @@
   document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => Sim.setWind(+b.dataset.w / 100));
   document.querySelectorAll('[data-rz]').forEach(b => b.onclick = () => Sim.manualZone(+b.dataset.rz, 900));
   $('wStop').onclick = () => { Sim.setMode('OFF'); Sim.setMode('AUTO'); };
+  if (typeof Sim.setRain !== 'function' || typeof S.wind !== 'number') { const w = document.querySelector('.wxnote'); if (w) { w.style.cssText = 'color:#ffd27a;font-weight:700;font-size:1rem'; w.textContent = '⚠ เบราว์เซอร์ยังใช้ไฟล์เก่า (cache) — กด Ctrl+Shift+R (มือถือ: ล้างแคชหรือเปิดหน้าใหม่) แล้วลองอีกครั้ง'; } }
   const rainTxt = v => v <= 0 ? 'ไม่ตก' : v <= 30 ? 'ฝนเบา' : v <= 70 ? 'ฝนปานกลาง' : 'ฝนหนัก / พายุ';
   const windTxt = v => v < 10 ? 'สงบ' : v < 35 ? 'ลมเบา' : v < 65 ? 'ลมปานกลาง' : v < 90 ? 'ลมแรง' : 'พายุ';
   function syncPanel() {
+    document.querySelectorAll('[data-r]').forEach(b => b.classList.toggle('on', Math.abs(+b.dataset.r - S.rainLevel * 100) < 8 && (S.rainLevel > 0 || +b.dataset.r === 0)));
+    document.querySelectorAll('[data-w]').forEach(b => b.classList.toggle('on', Math.abs(+b.dataset.w - S.wind * 100) < 8));
+    document.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', Math.abs(+b.dataset.t - S.minute / 60) < 1.2));
     const rl = Math.round(S.rainLevel * 100), wd = Math.round(S.wind * 100), hr = S.minute / 60;
     if (drag !== 'sTime') $('sTime').value = (Math.round(hr * 4) / 4) % 24; if (drag !== 'sRain') $('sRain').value = rl; if (drag !== 'sWind') $('sWind').value = wd;
     $('wxT').textContent = Sim.hh(S.minute) + ' น.'; $('wxR').textContent = rainTxt(rl); $('wxW').textContent = windTxt(wd) + ' · ' + (S.wind * 20).toFixed(0) + ' ม./วิ';

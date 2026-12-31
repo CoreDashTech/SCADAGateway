@@ -96,3 +96,6 @@
 .wxnote{color:#8fa0c8;font-size:.8rem;margin:8px 2px 0}
 @media(max-width:900px){.wxpanel{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.wxpanel{grid-template-columns:1fr}}
+
+.qb button{font-size:.95rem;padding:9px 15px;min-height:42px;touch-action:manipulation}.qb button.on{box-shadow:0 0 0 2px #9cc4ff}
+.wxpanel input[type=range]{height:28px}
