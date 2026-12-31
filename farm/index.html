@@ -25,7 +25,7 @@
     </div>
   </div></div>
   <nav class="sec" aria-label="เมนูในหน้านี้"><div class="tw1">
-    <a href="#plot">แปลงจริง</a><a href="#steps">เริ่มยังไง</a><a href="#crops">ปลูกอะไรดี</a><a href="#water">ระบบน้ำ</a><a href="#calc">คิดเลขเอง</a><a href="#cam">ดูแปลงทางไกล</a><a href="#why">ทำไมเกษตรกรไทยจน</a><a href="#care">ข้อควรระวัง</a>
+    <a href="#plot">แปลงจริง</a><a href="#steps">เริ่มยังไง</a><a href="#crops">ปลูกอะไรดี</a><a href="#water">ระบบน้ำ</a><a href="#sim">จำลอง 3D</a><a href="#calc">คิดเลขเอง</a><a href="#cam">ดูแปลงทางไกล</a><a href="#why">ทำไมเกษตรกรไทยจน</a><a href="#care">ข้อควรระวัง</a>
   </div></nav>
 </header>
 
@@ -44,7 +44,7 @@
 <section id="plot"><div class="wrap">
   <div class="kicker">แปลงจริง</div>
   <h2>แปลงที่เรามีอยู่แล้ว</h2>
-  <p class="lead">ทุกภาพในหน้านี้ถ่ายจากแปลงจริง ไม่ได้วาดขึ้นมา ข้อมูลพื้นฐาน: ทำนาปีละ 2 ครั้ง มีสระที่รัฐขุดให้ มีน้ำตลอดปี ยางนาปลูกอยู่บนคัน 17 ต้น</p>
+  <p class="lead">ทุกภาพในหน้านี้ถ่ายจากแปลงจริง ไม่ได้วาดขึ้นมา ข้อมูลพื้นฐาน: ทำนาปีละ 2 ครั้ง มีสระที่รัฐขุดให้ มีน้ำตลอดปี</p>
   <div class="photos">
     <figure><img src="img/bund_new.jpg" alt="คันนาที่ยกดินใหม่คลุมฟาง" loading="lazy"><figcaption><b>คันนายกดินใหม่</b> คลุมฟางไว้ทั้งแนว ท่อน้ำหยดวางใต้ฟางได้เลย ยังไม่มีพืชชั้นล่าง จึงจัดรูปทรงได้ง่ายที่สุดตอนนี้</figcaption></figure>
     <figure><img src="img/pond_bund.jpg" alt="ขอบสระน้ำและต้นไม้ริมสระ" loading="lazy"><figcaption><b>สระน้ำ</b> แหล่งน้ำของระบบ ขนาดมาตรฐานโครงการสระชุมชนราว 1,260 ลบ.ม. (เรายังไม่ได้วัดสระจริง ต้องวัดความลึกหน้าแล้งก่อนออกแบบ)</figcaption></figure>
@@ -151,6 +151,82 @@
   <div class="note">เราเขียนโปรแกรมควบคุมและทดสอบกับอุปกรณ์จำลองในคอมพิวเตอร์เท่านั้น ยังไม่ได้ทดสอบกับปั๊ม วาล์ว และเซนเซอร์จริง ต้องทดลองกับของจริงที่แปลงและเริ่มจากเปิดปิดด้วยมือก่อน</div>
 </div></section>
 
+<section id="sim" class="simsec"><div class="wrap">
+  <div class="kicker" style="color:#7fb0ff">จำลอง 3 มิติ · ควบคุมผ่านเว็บและมือถือ</div>
+  <h2 style="color:#fff">ดูคันนาทำงาน แล้วลองสั่งเองได้</h2>
+  <p class="lead" style="color:#b9c6e6">หมุนดู ซูม หรือกดวาล์วในฉากเพื่อสั่งรด ทุกอย่างที่เห็นเคลื่อนไหวตามตัวจำลองที่ใช้ตรรกะเดียวกับโปรแกรมใน ESP32: น้ำถูกสูบจากสระขึ้นถัง ไหลไปโซนที่ดินแห้ง ฝนตกแล้วงดรด แล้วหน้าจอเว็บและมือถือด้านล่างแสดงค่าเดียวกัน</p>
+  <div class="simnote"><b>ต้องรู้ก่อน:</b> นี่คือภาพจำลองเพื่อให้เห็นภาพการทำงาน ไม่ได้ต่อกับปั๊ม วาล์ว หรือระบบ CoreDash จริง หน้าจอเว็บและมือถือเป็นแบบร่างของสิ่งที่เราจะทำ ตัวเลขน้ำ แดด ความชื้นเป็นค่าที่จำลองขึ้น รูปทรงในฉากเป็นการออกแบบของเรา (แผงโซลาร์บนบก + ปั๊มจุ่ม) ไม่ใช่ปั๊มลอยน้ำแบบในภาพร่าง AI</div>
+
+  <div class="stage" id="stage">
+    <canvas id="c3d"></canvas>
+    <div id="lblLayer"></div>
+    <div class="nogl" id="nogl" hidden>เครื่องนี้แสดงภาพ 3 มิติไม่ได้ (WebGL ปิดอยู่) ใช้หน้าจอควบคุมด้านล่างแทนได้ตามปกติ</div>
+    <div class="hud tl"><span id="hClock">07:30 น.</span><span id="hWx">☀ แดดดี</span></div>
+    <div class="hud tr">
+      <button data-v="overview" class="on">ภาพรวม</button><button data-v="station">สถานีสูบ</button><button data-v="tank">ถังน้ำ</button><button data-v="bund">ตามคัน</button><button data-v="top">มองจากบน</button><button id="bWalk">🚶 เดินชม</button>
+    </div>
+    <div class="hud bl">
+      <span class="lab">เร่งเวลา</span>
+      <button data-sp="60">×60</button><button data-sp="300" class="on">×300</button><button data-sp="1200">×1200</button><button data-sp="3600">×3600</button>
+      <button id="bPause">⏸ หยุด</button>
+    </div>
+    <div class="hud br">
+      <button id="bRain">🌧 ทำให้ฝนตก</button><button id="bCloud">☁ เมฆบังแดด</button><button id="bLbl" class="on">🏷 ป้าย</button><button id="bCone">📷 มุมกล้อง</button>
+    </div>
+    <div class="hint">ลากเพื่อหมุน · เลื่อนล้อเพื่อซูม · คลิกตัววาล์ว (กล่องดำมีไฟ) เพื่อสั่งรดมือ</div>
+  </div>
+
+  <div class="dgrid">
+    <div class="dweb">
+      <div class="dtop"><span class="dlogo"><i></i>CoreDash Farm · แปลงตัวอย่าง</span><span class="dpill" id="dLive">● ออนไลน์ (จำลอง)</span></div>
+      <div class="drow" id="zRings"></div>
+      <div class="dkpi">
+        <div><small>น้ำในถัง</small><b id="vTank">–</b><div class="bar"><i id="bTank"></i></div></div>
+        <div><small>น้ำในสระ</small><b id="vPond">–</b></div>
+        <div><small>ปั๊มโซลาร์</small><b id="vPump">–</b></div>
+        <div><small>แสงแดด</small><b id="vSolar">–</b></div>
+        <div><small>อัตราไหล</small><b id="vFlow">–</b></div>
+        <div><small>สถานะ</small><b id="vFault">–</b></div>
+      </div>
+      <div class="dctl">
+        <div class="cg"><label>โหมด</label><div class="seg" id="modes"><button data-m="AUTO">อัตโนมัติ</button><button data-m="OFF">ปิดระบบ</button></div><span class="cur" id="vMode"></span></div>
+        <div class="cg"><label>รดมือ (15 นาที)</label><div class="seg" id="manual"><button data-z="0">โซน 1</button><button data-z="1">โซน 2</button><button data-z="2">โซน 3</button><button data-z="3">โซน 4</button></div></div>
+        <div class="cg"><label>เริ่มรดเมื่อดินแห้งกว่า <b id="sDryV">35</b>%</label><input type="range" id="sDry" min="15" max="50" value="35"></div>
+        <div class="cg"><label>หยุดรดเมื่อชื้นถึง <b id="sTgtV">55</b>%</label><input type="range" id="sTgt" min="40" max="80" value="55"></div>
+      </div>
+      <div class="dfault"><label>ลองให้เกิดปัญหา (ดูว่าระบบกันอย่างไร)</label>
+        <button id="fPond">สระแห้ง</button><button id="fSens">เซนเซอร์โซน 3 เสีย</button><button id="fFlow">ปั๊มไม่มีน้ำไหล</button><button id="fClr">ล้างล็อก</button>
+      </div>
+      <canvas id="trend" width="900" height="170"></canvas>
+      <div class="dlog" id="log"></div>
+    </div>
+
+    <div class="phonewrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pscr">
+          <div class="psb"><span id="pClock">07:30</span><span>4G ▂▄▆ 🔋</span></div>
+          <div class="phead"><span class="dlogo"><i></i>CoreDash Farm</span><small>แปลงตัวอย่าง</small></div>
+          <div class="ptab on" id="tabHome">
+            <div class="palert" id="pAlert" hidden></div>
+            <div class="psum"><div><small>น้ำในถัง</small><b id="pTank">–</b></div><div><small>ดินเฉลี่ย</small><b id="pMoist">–</b></div></div>
+            <div class="pz" id="pZones"></div>
+            <div class="pmode"><div class="seg" id="pModes"><button data-m="AUTO">อัตโนมัติ</button><button data-m="OFF">ปิดระบบ</button></div></div>
+            <div class="pnote">แตะโซนเพื่อสั่งรด 15 นาที</div>
+          </div>
+          <div class="ptab" id="tabCam">
+            <div class="cam"><canvas id="cctv"></canvas><span class="rec">● สด (จำลอง)</span><span class="ts" id="cTs"></span></div>
+            <div class="pnote">ภาพจากกล้อง 4G โซลาร์บนเสา (ฉากจำลอง) กล้องจริงใช้ดูสภาพแปลงและพืช ไม่ได้วัดความชื้น</div>
+          </div>
+          <div class="ptab" id="tabLog"><div class="plog" id="pLog"></div></div>
+          <div class="pbar"><button data-t="tabHome" class="on">🏠<small>หน้าหลัก</small></button><button data-t="tabCam">📷<small>กล้อง</small></button><button data-t="tabLog">🕘<small>ประวัติ</small></button></div>
+        </div>
+      </div>
+      <p class="pcap">จอมือถือแบบร่าง ใช้ข้อมูลเดียวกับหน้าเว็บ กดสั่งแล้วฉาก 3 มิติเปลี่ยนตามทันที</p>
+    </div>
+  </div>
+</div></section>
+
 <section id="calc"><div class="wrap">
   <div class="kicker">คิดเลขเอง</div>
   <h2>ลงทุนเท่าไร คืนทุนกี่ปี</h2>
@@ -246,6 +322,7 @@
   <p class="refs">ข้อมูลอ้างอิง: <a href="https://www.khaosod.co.th/technologychaoban/?p=206486" target="_blank" rel="noopener">ข่าวสด กล้วยน้ำว้า</a> · <a href="https://www.thairath.co.th/news/local/1349938" target="_blank" rel="noopener">ไทยรัฐ</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=155383" target="_blank" rel="noopener">ข่าวสด ชะอม</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=155942" target="_blank" rel="noopener">ข่าวสด มะรุม</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=310768" target="_blank" rel="noopener">ข่าวสด กระชาย</a> · <a href="https://www.homepro.co.th/p/136917" target="_blank" rel="noopener">Homepro</a> · <a href="https://www.lazada.co.th/products/pdp-i4292849597-s17059902987.html" target="_blank" rel="noopener">Lazada</a> · <a href="https://orgweb.ldd.go.th/sources/img/part_lesson/FILES_13252_66deaa528ceae.pdf" target="_blank" rel="noopener">กรมพัฒนาที่ดิน (สระ)</a><br>ตัวเลขทั้งหมดเป็นค่าประมาณเพื่อการวางแผน ไม่ใช่คำรับรองรายได้</p>
 </div></footer>
 
+<script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="js/sim.js"></script><script src="js/farm3d.js"></script><script src="js/simui.js"></script>
 <script src="js/calc.js"></script>
 </body>
 </html>
