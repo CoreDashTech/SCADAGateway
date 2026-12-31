@@ -94,16 +94,16 @@ const Farm3D = (function () {
   }
   function flat(g, col) { const n = g.attributes.position.count, c = new Float32Array(n * 3), k = new THREE.Color(col); for (let i = 0; i < n; i++) { c[i * 3] = k.r; c[i * 3 + 1] = k.g; c[i * 3 + 2] = k.b; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; }
   function merge(list) {
-    const P = [], N = [], C = [], I = []; let off = 0;
+    const P = [], N = [], C = [], U = [], I = []; let off = 0, hasUV = false;
     list.forEach(g => {
       if (!g.attributes.normal) g.computeVertexNormals();
-      const p = g.attributes.position, n = g.attributes.normal, c = g.attributes.color;
-      for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(n.getX(i), n.getY(i), n.getZ(i)); if (c) C.push(c.getX(i), c.getY(i), c.getZ(i)); else C.push(1, 1, 1); }
+      const p = g.attributes.position, n = g.attributes.normal, c = g.attributes.color, uv = g.attributes.uv; if (uv) hasUV = true;
+      for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(n.getX(i), n.getY(i), n.getZ(i)); if (c) C.push(c.getX(i), c.getY(i), c.getZ(i)); else C.push(1, 1, 1); U.push(uv ? uv.getX(i) : 0, uv ? uv.getY(i) : 0); }
       if (g.index) for (let i = 0; i < g.index.count; i++) I.push(g.index.getX(i) + off); else for (let i = 0; i < p.count; i++) I.push(i + off);
       off += p.count;
     });
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); geo.setIndex(I); return geo;
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); if (hasUV) geo.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); geo.setIndex(I); return geo;
   }
   function jitter(g, a) {
     const p = g.attributes.position;
@@ -139,6 +139,85 @@ const Farm3D = (function () {
   function tube(pts, r, mt, seg, rad) {
     const c = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], p[1], p[2])), false, 'catmullrom', 0.08);
     const m = new THREE.Mesh(new THREE.TubeGeometry(c, seg || pts.length * 6, r, rad || 6, false), mt); m.castShadow = true; return m;
+  }
+
+  /* ---------- พื้นผิวใบไม้ เปลือกไม้ วาดเอง + ชุดสร้างเรือนยอดแบบการ์ดใบ ---------- */
+  function leafCanvas(kind) {
+    return canv(256, 256, (g, w, h) => {
+      const small = kind === 'small', N = small ? 130 : 75;
+      for (let i = 0; i < N; i++) {
+        const x = w * 0.12 + Math.random() * w * 0.76, y = h * 0.12 + Math.random() * h * 0.76, a = Math.random() * TAU;
+        const L = (small ? 22 : 46) + Math.random() * (small ? 12 : 24), W = L * (small ? 0.46 : 0.3);
+        g.save(); g.translate(x, y); g.rotate(a);
+        const gr = g.createLinearGradient(0, 0, 0, -L), l = 30 + Math.random() * 16;
+        gr.addColorStop(0, `hsl(${100 + Math.random() * 20},50%,${l - 8}%)`); gr.addColorStop(1, `hsl(${88 + Math.random() * 28},58%,${l + 14}%)`);
+        g.fillStyle = gr; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(W, -L * 0.45, 0, -L); g.quadraticCurveTo(-W, -L * 0.45, 0, 0); g.fill();
+        g.strokeStyle = 'rgba(20,50,12,.4)'; g.lineWidth = 0.9; g.stroke();
+        g.strokeStyle = 'rgba(235,245,190,.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -L * 0.92); g.stroke();
+        g.restore();
+      }
+    });
+  }
+  const leafTexBroad = tex(leafCanvas('broad')), leafTexSmall = tex(leafCanvas('small'));
+  const bananaLeafTex = tex(canv(512, 160, (g, w, h) => {
+    const hw = x => h * 0.47 * Math.pow(Math.sin(Math.PI * (0.03 + 0.94 * x)), 0.6);
+    g.beginPath(); g.moveTo(0, h / 2); for (let x = 0; x <= w; x += 4) g.lineTo(x, h / 2 - hw(x / w)); for (let x = w; x >= 0; x -= 4) g.lineTo(x, h / 2 + hw(x / w)); g.closePath();
+    const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, '#4d9a35'); gr.addColorStop(0.6, '#6db648'); gr.addColorStop(1, '#8cc65a'); g.fillStyle = gr; g.fill();
+    g.save(); g.clip();
+    for (let x = 8; x < w - 10; x += 7) { g.strokeStyle = `rgba(${200 + Math.random() * 30},235,150,.28)`; g.lineWidth = 1.1; [-1, 1].forEach(s => { g.beginPath(); g.moveTo(x, h / 2); g.lineTo(x + 38, h / 2 + s * hw((x + 38) / w) * 1.05); g.stroke(); }); }
+    g.restore();
+    g.strokeStyle = '#c9de7a'; g.lineWidth = 3.2; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w * 0.97, h / 2); g.stroke();
+    g.globalCompositeOperation = 'destination-out';
+    for (let i = 0; i < 16; i++) { const x = 30 + Math.random() * (w - 70), s = Math.random() < 0.5 ? -1 : 1, e = h / 2 + s * hw(x / w); g.beginPath(); g.moveTo(x, e); g.lineTo(x + 6, e - s * (10 + Math.random() * 22)); g.lineTo(x + 22, e + s * 2); g.closePath(); g.fill(); }
+  }));
+  const palmFrondTex = tex(canv(512, 128, (g, w, h) => {
+    for (let x = 14; x < w - 6; x += 4.2) {
+      const u = x / w, L = (h / 2 - 3) * (1 - Math.pow(u, 2.3) * 0.8);
+      [-1, 1].forEach(s => { const gr = g.createLinearGradient(x, h / 2, x + 22, h / 2 + s * L); gr.addColorStop(0, '#3f7a2c'); gr.addColorStop(1, '#6fae45'); g.strokeStyle = gr; g.lineWidth = 3.4; g.beginPath(); g.moveTo(x, h / 2); g.quadraticCurveTo(x + 10, h / 2 + s * L * 0.55, x + 24, h / 2 + s * L); g.stroke(); });
+    }
+    g.strokeStyle = '#8a9a3e'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+  }));
+  const papayaLeafTex = tex(canv(256, 256, (g, w, h) => {
+    g.translate(w / 2, h / 2);
+    for (let k = 0; k < 9; k++) { g.save(); g.rotate(k / 9 * TAU); const gr = g.createLinearGradient(0, 0, 0, -118); gr.addColorStop(0, '#3f8a35'); gr.addColorStop(1, '#78b84c'); g.fillStyle = gr; g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(26, -30, 30, -80, 0, -120); g.bezierCurveTo(-30, -80, -26, -30, 0, 0); g.fill(); g.strokeStyle = 'rgba(220,240,160,.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -108); g.stroke(); g.restore(); }
+    g.fillStyle = '#3f8a35'; g.beginPath(); g.arc(0, 0, 30, 0, TAU); g.fill();
+  }));
+  const barkTex = tex(canv(128, 256, (g, w, h) => {
+    g.fillStyle = '#6b5b49'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { const x = Math.random() * w, l = 20 + Math.random() * 80, y = Math.random() * h; g.strokeStyle = `hsla(${25 + Math.random() * 10},${12 + Math.random() * 12}%,${22 + Math.random() * 28}%,${0.4 + Math.random() * 0.4})`; g.lineWidth = 1 + Math.random() * 2.2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (Math.random() - 0.5) * 4, y + l); g.stroke(); }
+  }), 2, 3);
+  const ringTex = tex(canv(128, 64, (g, w, h) => {
+    g.fillStyle = '#9a8a72'; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 16) { const gr = g.createLinearGradient(x, 0, x + 16, 0); gr.addColorStop(0, 'rgba(60,45,30,.0)'); gr.addColorStop(0.7, 'rgba(60,45,30,.12)'); gr.addColorStop(1, 'rgba(50,38,25,.55)'); g.fillStyle = gr; g.fillRect(x, 0, 16, h); }
+    for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(${90 + Math.random() * 60},${80 + Math.random() * 50},${60 + Math.random() * 40},.25)`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+  }));
+  const barkMat = new THREE.MeshStandardMaterial({ map: barkTex, roughness: 1 });
+  function foliageMat(map, amp) {
+    const m = new THREE.MeshStandardMaterial({ map, vertexColors: true, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.78 });
+    sway(m, amp, 0); const prev = m.onBeforeCompile;
+    m.onBeforeCompile = function (sh) { prev(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;', 'float faceDirection = 1.0;')); };
+    m.customProgramCacheKey = () => 'fol' + amp; return m;
+  }
+  function depthFor(map) { return new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map, alphaTest: 0.5 }); }
+  // เรือนยอดจากการ์ดใบจำนวนมาก (ทิศแสงคิดจากกึ่งกลางเรือนยอด ให้มีมิติแบบก้อนใบ)
+  function crownGeo(o) {
+    const list = [], cTop = new THREE.Color(o.top), cBot = new THREE.Color(o.bot), cc = new THREE.Color();
+    for (let i = 0; i < o.n; i++) {
+      let dx, dy, dz, l; do { dx = rnd() * 2 - 1; dy = rnd() * 2 - 1; dz = rnd() * 2 - 1; l = dx * dx + dy * dy + dz * dz; } while (l > 1 || l < 0.05);
+      const nl = Math.sqrt(l); dx /= nl; dy /= nl; dz /= nl; const rad = 0.5 + 0.5 * rnd();
+      const p = [o.c[0] + dx * o.r[0] * rad, o.c[1] + dy * o.r[1] * rad, o.c[2] + dz * o.r[2] * rad], s = o.size * rr(0.8, 1.35), g = new THREE.PlaneGeometry(s, s);
+      g.rotateX(rnd() * Math.PI); g.rotateY(rnd() * TAU); g.rotateZ(rnd() * TAU); g.translate(p[0], p[1], p[2]);
+      let nx = dx / o.r[0], ny = dy / o.r[1], nz = dz / o.r[2]; const nn = Math.hypot(nx, ny, nz) || 1; nx /= nn; ny /= nn; nz /= nn;
+      const nrm = new Float32Array(12), col = new Float32Array(12), t = Math.max(0, Math.min(1, (dy * rad + 1) / 2)), v = 0.8 + 0.3 * rnd(); cc.copy(cBot).lerp(cTop, t);
+      for (let k = 0; k < 4; k++) { nrm[k * 3] = nx; nrm[k * 3 + 1] = ny; nrm[k * 3 + 2] = nz; col[k * 3] = cc.r * v; col[k * 3 + 1] = cc.g * v; col[k * 3 + 2] = cc.b * v; }
+      g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); list.push(g);
+    }
+    return merge(list);
+  }
+  function trunkGeo(h, r0, r1, branches) {
+    const list = [new THREE.CylinderGeometry(r1, r0, h, 10)]; list[0].translate(0, h / 2, 0);
+    for (let i = 0; i < (branches || 0); i++) { const a = rnd() * TAU, y = h * rr(0.5, 0.85), len = rr(0.8, 1.6) * (h / 6), g = new THREE.CylinderGeometry(r1 * 0.5, r1 * 0.9, len, 6); g.translate(0, len / 2, 0); list.push(xf(g, 0, y, 0, a, 1, 1, 1, 0, -rr(0.6, 1.0))); }
+    return merge(list);
   }
 
   /* ---------- แสง ท้องฟ้า หมอก ---------- */
@@ -205,14 +284,11 @@ const Farm3D = (function () {
   for (let z = 0; z < 4; z++) strawMats.push(new THREE.MeshStandardMaterial({ color: 0x2a190c, roughness: 1, transparent: true, opacity: 0.05, depthWrite: false }));
 
   /* ---------- ยางนา ---------- */
-  const yangMats = [sway(M(0x4f8a3a, { side: THREE.DoubleSide, roughness: 0.8 }), 0.012, 0), sway(M(0x6aa244, { roughness: 0.8 }), 0.012, 0), sway(M(0x3f7633, { roughness: 0.8 }), 0.012, 0), sway(M(0xb2b548, { roughness: 0.8 }), 0.012, 0)];
-  const barkM = M(0x7e6e5a, { roughness: 1 });
-  const yangs = [];
+  const yangs = [], yangLeaf = foliageMat(leafTexBroad, 0.0035), yangDepth = depthFor(leafTexBroad);
   for (let i = 0; i < 9; i++) {
-    const x = -19.6 + i * 4.7 + rr(-0.3, 0.3), H = rr(6.2, 8.4), g = new THREE.Group();
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.17, H, 8), barkM); trunk.position.y = H / 2; trunk.castShadow = true; g.add(trunk);
-    const crown = new THREE.Group(); crown.position.y = H * 0.72; g.add(crown); const R = H * 0.28;
-    for (let k = 0; k < 11; k++) { const geo = jitter(new THREE.IcosahedronGeometry(1, 1), 0.35), s = new THREE.Mesh(geo, yangMats[k % 4 === 3 && rnd() > 0.5 ? 3 : k % 3]); const a = rnd() * TAU, r = k === 0 ? 0 : R * (0.35 + rnd() * 0.65); s.position.set(Math.cos(a) * r, rr(-0.3, 0.7) * R, Math.sin(a) * r); s.scale.set(R * rr(0.42, 0.65), R * rr(0.32, 0.46), R * rr(0.42, 0.65)); s.castShadow = true; crown.add(s); }
+    const x = -19.6 + i * 4.7 + rr(-0.3, 0.3), H = rr(7, 9.2), g = new THREE.Group();
+    const tr = new THREE.Mesh(trunkGeo(H * 0.86, 0.24, 0.1, 5), barkMat); tr.castShadow = true; g.add(tr);
+    const cr = new THREE.Mesh(crownGeo({ c: [0, H * 0.76, 0], r: [H * 0.2, H * 0.28, H * 0.2], n: 90, size: 1.35, top: 0xe4f6c8, bot: 0x7d9c68 }), yangLeaf); cr.castShadow = true; cr.customDepthMaterial = yangDepth; g.add(cr);
     g.position.set(x, BH, -1.05 + rr(-0.08, 0.08)); scene.add(g); yangs.push(g);
   }
 
@@ -239,23 +315,20 @@ const Farm3D = (function () {
     return merge(list);
   }
   const moGeos = [moringa(), moringa(), moringa()];
-  function papayaGeo() {
-    const list = [], H = rr(1.7, 2.2);
-    list.push(flat(xf(new THREE.CylinderGeometry(0.05, 0.085, H, 7), 0, H / 2, 0), 0x9bb36a));
+  function papayaParts() {
+    const solid = [], leaves = [], H = rr(1.7, 2.2);
+    solid.push(flat(xf(new THREE.CylinderGeometry(0.05, 0.085, H, 7), 0, H / 2, 0), 0x9bb36a));
     for (let i = 0; i < 9; i++) {
-      const a = i / 9 * TAU + rr(-0.15, 0.15), L = rr(0.75, 1.0), pet = flat(new THREE.CylinderGeometry(0.01, 0.018, L, 4), 0x8fb058); pet.translate(0, L / 2, 0); xf(pet, 0, H, 0, a, 1, 1, 1, 0, -1.05);
-      list.push(pet);
-      const ex = Math.cos(a) * Math.sin(1.05) * L, ez = -Math.sin(a) * Math.sin(1.05) * L, ey = H + Math.cos(1.05) * L, lf = tint(new THREE.CircleGeometry(rr(0.36, 0.46), 7), 0x6bb04a, 0x3e8a35); lf.rotateX(-Math.PI / 2); list.push(xf(lf, ex, ey, ez, a, 1, 1, 1, rr(-0.2, 0.1), rr(-0.25, 0.15)));
+      const a = i / 9 * TAU + rr(-0.15, 0.15), L = rr(0.75, 1.0), pet = flat(new THREE.CylinderGeometry(0.01, 0.018, L, 4), 0x8fb058); pet.translate(0, L / 2, 0); xf(pet, 0, H, 0, a, 1, 1, 1, 0, -1.05); solid.push(pet);
+      const ex = Math.cos(a) * Math.sin(1.05) * L, ez = -Math.sin(a) * Math.sin(1.05) * L, ey = H + Math.cos(1.05) * L, lf = new THREE.CircleGeometry(rr(0.42, 0.55), 18); lf.rotateX(-Math.PI / 2); flat(lf, 0xffffff); leaves.push(xf(lf, ex, ey, ez, a, 1, 1, 1, rr(-0.2, 0.1), rr(-0.25, 0.15)));
     }
-    for (let k = 0; k < 5; k++) { const f = flat(new THREE.SphereGeometry(0.1, 8, 6), k % 2 ? 0xd9a441 : 0x9ab85a); list.push(xf(f, Math.cos(k * 1.3) * 0.13, H - 0.12 - rnd() * 0.1, Math.sin(k * 1.3) * 0.13, 0, 1, 1.5, 1)); }
-    return merge(list);
+    for (let k = 0; k < 5; k++) { const f = flat(new THREE.SphereGeometry(0.1, 8, 6), k % 2 ? 0xd9a441 : 0x9ab85a); solid.push(xf(f, Math.cos(k * 1.3) * 0.13, H - 0.12 - rnd() * 0.1, Math.sin(k * 1.3) * 0.13, 0, 1, 1.5, 1)); }
+    return { solid: merge(solid), leaves: merge(leaves) };
   }
-  function fruitTree(h, cTop, cBot, fruitCol, nf) {
-    const list = [], th = h * 0.4;
-    list.push(flat(xf(new THREE.CylinderGeometry(0.04, 0.09, th, 7), 0, th / 2, 0), 0x6f5a3e));
-    for (let i = 0; i < 8; i++) { const a = rnd() * TAU, r = i ? h * 0.2 * rnd() + 0.1 : 0, g = tint(jitter(new THREE.IcosahedronGeometry(1, 1), 0.35), cTop, cBot); list.push(xf(g, Math.cos(a) * r, th + rr(0.05, 0.5) * h * 0.5, Math.sin(a) * r, rnd() * TAU, h * 0.22, h * 0.17, h * 0.22)); }
-    for (let i = 0; i < nf; i++) { const a = rnd() * TAU, r = h * 0.2 + rnd() * 0.12, f = flat(new THREE.SphereGeometry(0.05, 6, 5), fruitCol); list.push(xf(f, Math.cos(a) * r, th + rr(0.0, 0.45) * h * 0.5, Math.sin(a) * r)); }
-    return merge(list);
+  function fruitParts(h, top, bot, fruitCol, nf) {
+    const th = h * 0.42, solid = [trunkGeo(th, 0.09, 0.05, 3)];
+    for (let i = 0; i < nf; i++) { const a = rnd() * TAU, r = h * 0.28 + rnd() * 0.1, f = flat(new THREE.SphereGeometry(0.055, 6, 5), fruitCol); solid.push(xf(f, Math.cos(a) * r, th + rr(0, 0.5) * h * 0.55, Math.sin(a) * r)); }
+    return { solid: merge(solid), leaves: crownGeo({ c: [0, th + h * 0.3, 0], r: [h * 0.4, h * 0.3, h * 0.4], n: Math.round(26 + h * 12), size: h * 0.42, top, bot }) };
   }
   const chiliGeo = (function () {
     const list = [];
@@ -270,22 +343,25 @@ const Farm3D = (function () {
     for (let i = 0; i < 3; i++) { const a = i * 2.1, f = flat(new THREE.SphereGeometry(0.05, 8, 6), 0x4b1f5e); list.push(xf(f, Math.cos(a) * 0.1, 0.2 + i * 0.07, Math.sin(a) * 0.1, 0, 1, 2.2, 1)); }
     return merge(list);
   })();
-  const bnLeafMat = sway(VC({ roughness: 0.7 }), 0.09, 1);
+  const bnLeafMat = new THREE.MeshStandardMaterial({ map: bananaLeafTex, vertexColors: true, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.6 }); sway(bnLeafMat, 0.09, 1);
+  const bnDepth = depthFor(bananaLeafTex), bnStemMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 });
   function bananaPlant(Hs, nl) {
-    const list = []; list.push(flat(xf(new THREE.CylinderGeometry(0.1, 0.17, Hs, 9), 0, Hs / 2, 0), 0xa9bf74));
-    for (let i = 0; i < nl; i++) { const L = rr(2.1, 2.7), lf = tint(leaf(L, 0.78, rr(0.9, 1.4), rr(1.2, 1.9), 10, true), 0x78bb48, 0x3f8a2e); list.push(xf(lf, 0, Hs - 0.05, 0, (i / nl) * TAU + rr(-0.3, 0.3), 1, 1, 1)); }
-    return list;
+    const stem = [flat(xf(new THREE.CylinderGeometry(0.1, 0.17, Hs, 9), 0, Hs / 2, 0), 0xa9bf74)], leaves = [];
+    for (let i = 0; i < nl; i++) { const L = rr(2.2, 2.8), lf = flat(leaf(L, 0.9, rr(0.9, 1.4), rr(1.2, 1.9), 10, true), 0xffffff); leaves.push(xf(lf, 0, Hs - 0.05, 0, (i / nl) * TAU + rr(-0.3, 0.3), 1, 1, 1)); }
+    return { stem, leaves };
   }
   const bunchGeo = (function () { const len = 0.7, list = []; list.push(flat(xf(new THREE.CylinderGeometry(0.02, 0.03, len, 5), 0, -len / 2, 0), 0x7a8a3a));
     for (let h = 0; h < 8; h++) { const y = -0.1 - h * (len - 0.2) / 8; for (let f = 0; f < 8; f++) { const a = (f / 8) * TAU + h * 0.5, gg = flat(new THREE.CylinderGeometry(0.022, 0.03, 0.2, 5), h < 3 ? 0xb9cf5a : 0xa5c24a); xf(gg, Math.cos(a) * 0.09, y, Math.sin(a) * 0.09, a, 1, 1, 1, 0, 0.9); list.push(gg); } }
     list.push(flat(xf(new THREE.SphereGeometry(0.07, 8, 6), 0, -len - 0.05, 0, 0, 0.8, 1.6, 0.8), 0x6b2a4c)); return merge(list); })();
   const bunchMat = M(0xffffff, { vertexColors: true, roughness: 0.6 });
-  function addBanana(x, z, n) {
-    const g = new THREE.Group(); g.position.set(x, BH, z);
+  function addBanana(x, z, n, y0) {
+    const g = new THREE.Group(); g.position.set(x, y0 == null ? BH : y0, z);
     for (let k = 0; k < n; k++) {
-      const Hs = k === 0 ? rr(2.1, 2.5) : rr(0.8, 1.7), geo = merge(bananaPlant(Hs, k === 0 ? 8 : 5)), m = new THREE.Mesh(geo, bnLeafMat), a = k / n * TAU + rr(0, 1);
-      m.position.set(Math.cos(a) * 0.34 * (k ? 1 : 0), 0, Math.sin(a) * 0.34 * (k ? 1 : 0)); m.rotation.y = rnd() * TAU; m.castShadow = true; g.add(m);
-      if (k === 0) { const b = new THREE.Mesh(bunchGeo, bunchMat); b.position.set(Math.cos(m.rotation.y) * 0.2, Hs - 0.25, -Math.sin(m.rotation.y) * 0.2); b.rotation.y = rnd() * TAU; b.rotation.z = 0.12; b.castShadow = true; g.add(b); }
+      const Hs = k === 0 ? rr(2.1, 2.5) : rr(0.8, 1.7), pl = bananaPlant(Hs, k === 0 ? 8 : 5), a = k / n * TAU + rr(0, 1), ry = rnd() * TAU;
+      const px = Math.cos(a) * 0.34 * (k ? 1 : 0), pz = Math.sin(a) * 0.34 * (k ? 1 : 0);
+      const ms = new THREE.Mesh(merge(pl.stem), bnStemMat); ms.position.set(px, 0, pz); ms.rotation.y = ry; ms.castShadow = true; g.add(ms);
+      const ml = new THREE.Mesh(merge(pl.leaves), bnLeafMat); ml.position.set(px, 0, pz); ml.rotation.y = ry; ml.castShadow = true; ml.customDepthMaterial = bnDepth; g.add(ml);
+      if (k === 0) { const b = new THREE.Mesh(bunchGeo, bunchMat); b.position.set(Math.cos(ry) * 0.2, Hs - 0.25, -Math.sin(ry) * 0.2); b.rotation.y = rnd() * TAU; b.rotation.z = 0.12; b.castShadow = true; g.add(b); }
     }
     scene.add(g);
   }
@@ -324,10 +400,14 @@ const Farm3D = (function () {
   PL.banana.forEach(p => addBanana(p.x, p.z, 3));
   const smallMat = sway(VC({ roughness: 0.8 }), 0.28, 0), treeMat = sway(VC({ roughness: 0.8 }), 0.05, 1);
   const P3 = (arr, y) => arr.map(p => ({ x: p.x, y: BH, z: p.z, s: rr(0.9, 1.15) }));
-  inst(papayaGeo(), treeMat, P3(PL.papaya), true);
-  inst(fruitTree(2.6, 0x4f8f3a, 0x2c6a2a, 0xe3a537, 12), treeMat, P3(PL.mango), true);
-  inst(fruitTree(2.0, 0x7fbf4a, 0x4a8a35, 0xcfe070, 10), treeMat, P3(PL.guava), true);
-  inst(fruitTree(1.5, 0x5fa83a, 0x2f6e2a, 0xb6d84a, 14), treeMat, P3(PL.lime), true);
+  const solidMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }); sway(solidMat, 0.02, 0);
+  function pair(parts, pts, leafMat, depth) { inst(parts.solid, solidMat, pts, true); const b = inst(parts.leaves, leafMat, pts, true); if (depth) b.customDepthMaterial = depth; }
+  const papayaLeafMat = new THREE.MeshStandardMaterial({ map: papayaLeafTex, vertexColors: true, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.7 }); sway(papayaLeafMat, 0.06, 1);
+  const mangoMat = foliageMat(leafTexBroad, 0.02), smallLeafMat = foliageMat(leafTexSmall, 0.025);
+  pair(papayaParts(), P3(PL.papaya), papayaLeafMat, depthFor(papayaLeafTex));
+  pair(fruitParts(2.8, 0xdcf0c0, 0x6c8c58, 0xe3a537, 12), P3(PL.mango), mangoMat, depthFor(leafTexBroad));
+  pair(fruitParts(2.1, 0xe8f6c8, 0x7b9a62, 0xcfe070, 10), P3(PL.guava), smallLeafMat, depthFor(leafTexSmall));
+  pair(fruitParts(1.6, 0xd8f0b8, 0x6f9558, 0xb6d84a, 14), P3(PL.lime), smallLeafMat, depthFor(leafTexSmall));
   inst(chiliGeo, smallMat, P3(PL.chili).map(p => (p.s *= 1.2, p)), true);
   inst(eggGeo, smallMat, P3(PL.egg).map(p => (p.s *= 1.2, p)), true);
   inst(lemGeo, sway(VC({ roughness: 0.8 }), 0.55, 0), P3(PL.lemon), true);
@@ -374,26 +454,76 @@ const Farm3D = (function () {
   /* ---------- สระ + ปั๊มโซลาร์ลอยน้ำ ---------- */
   const PC = { x: -27, z: 11.8, rx: 12, rz: 7.5 };
   const pondTex = waterTex.clone(); pondTex.needsUpdate = true;
-  const pondMat = new THREE.MeshStandardMaterial({ map: pondTex, roughness: 0.12, metalness: 0.2, transparent: true, opacity: 0.96 });
+  const waterU = { uT: U.uT, uTop: { value: new THREE.Color(0x5b9be6) }, uHor: { value: new THREE.Color(0xd2e8f6) }, uSun: { value: 1 }, uSunDir: { value: new THREE.Vector3(0.3, 0.8, 0.3) }, uDay: { value: 1 } };
+  const pondMat = new THREE.ShaderMaterial({ uniforms: waterU, transparent: true,
+    vertexShader: 'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+    fragmentShader: `uniform float uT;uniform vec3 uTop;uniform vec3 uHor;uniform float uSun;uniform vec3 uSunDir;uniform float uDay;varying vec3 vW;
+    void main(){vec3 V=normalize(cameraPosition-vW);vec2 p=vW.xz;
+    float a=sin(p.x*1.3+uT*0.8)+sin(p.y*1.9-uT*0.6)+0.6*sin((p.x*0.7+p.y*1.1)*2.6+uT*1.4)+0.35*sin((p.x-p.y)*5.2+uT*2.1);
+    float b=cos(p.x*1.6-uT*0.7)+cos(p.y*2.2+uT*0.9)+0.6*cos((p.x*1.2-p.y*0.8)*2.9-uT*1.2)+0.35*cos((p.x+p.y)*5.7-uT*1.8);
+    vec3 N=normalize(vec3(a*0.035,1.0,b*0.035));float fr=pow(1.0-clamp(dot(N,V),0.0,1.0),3.0);
+    vec3 deep=vec3(0.03,0.13,0.12)*(0.3+0.7*uDay);vec3 sh=vec3(0.07,0.22,0.18)*(0.3+0.7*uDay);
+    vec3 skyc=mix(uHor,uTop,clamp(reflect(-V,N).y*1.4,0.0,1.0))*0.38*(0.25+0.75*uDay);
+    vec3 col=mix(mix(deep,sh,0.5+0.4*sin(p.x*0.2+p.y*0.15)),skyc,clamp(0.1+0.85*fr,0.0,1.0));
+    vec3 R=reflect(-uSunDir,N);float sp=pow(max(dot(R,V),0.0),140.0)*uSun;col+=vec3(1.0,0.93,0.78)*sp*1.2;
+    gl_FragColor=vec4(col,0.97);
+    #include <tonemapping_fragment>
+    #include <encodings_fragment>
+    }` });
   const pond = new THREE.Mesh(new THREE.CircleGeometry(1, 64), pondMat); pond.scale.set(PC.rx, PC.rz, 1); pond.rotation.x = -Math.PI / 2; pond.position.set(PC.x, 0.05, PC.z); pond.receiveShadow = true; scene.add(pond);
   const mud = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshStandardMaterial({ color: 0x6d5236, roughness: 1 })); mud.scale.set(PC.rx + 1.6, PC.rz + 1.4, 1); mud.rotation.x = -Math.PI / 2; mud.position.set(PC.x, 0.02, PC.z); mud.receiveShadow = true; scene.add(mud);
   const bank = new THREE.Mesh(new THREE.RingGeometry(1.06, 1.16, 64), M(0x8b6a45)); bank.scale.set(PC.rx + 1.6, PC.rz + 1.4, 1); bank.rotation.x = -Math.PI / 2; bank.position.set(PC.x, 0.04, PC.z); scene.add(bank);
-  const frondMat = sway(new THREE.MeshStandardMaterial({ map: frondTex, color: 0x4d8a3a, side: THREE.DoubleSide, alphaTest: 0.45, roughness: 0.8 }), 0.025, 1);
-  const frondGeo = leaf(2.7, 0.9, 1.1, 2.0, 8, false);
+  const palmMat = new THREE.MeshStandardMaterial({ map: palmFrondTex, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.75 }); sway(palmMat, 0.02, 1);
+  const palmDepth = depthFor(palmFrondTex), frondGeo = leaf(3.8, 1.5, 1.5, 2.8, 12, true);
+  ringTex.repeat.set(24, 1); const trunkRing = new THREE.MeshStandardMaterial({ map: ringTex, roughness: 1 });
+  const pondTrees = [];
   function palm(x, z, H, lean) {
     const g = new THREE.Group(); g.position.set(x, 0, z);
-    const pts = []; for (let i = 0; i <= 6; i++) { const t = i / 6; pts.push([lean * t * t * 1.4, t * H, lean * 0.3 * t * t]); }
-    g.add(tube(pts, 0.17, M(0x8a7a62, { roughness: 1 }), 14, 7));
-    const top = new THREE.Group(); top.position.set(pts[6][0], pts[6][1], pts[6][2]); g.add(top);
-    for (let i = 0; i < 12; i++) { const f = new THREE.Mesh(frondGeo, frondMat); f.rotation.y = i / 12 * TAU + rr(-0.1, 0.1); f.rotation.z = rr(-0.15, 0.2); f.scale.setScalar(rr(0.9, 1.25)); f.castShadow = true; top.add(f); }
-    for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 6), M(0x6d8a2a)); c.position.set(rr(-0.25, 0.25), -0.25, rr(-0.25, 0.25)); top.add(c); }
-    scene.add(g);
+    const pts = []; for (let i = 0; i <= 8; i++) { const t = i / 8; pts.push([lean * t * t * 1.6, t * H, lean * 0.3 * t * t]); }
+    g.add(tube(pts, 0.19, trunkRing, 20, 8));
+    const top = new THREE.Group(); top.position.set(pts[8][0], pts[8][1], pts[8][2]); g.add(top);
+    for (let i = 0; i < 16; i++) { const f = new THREE.Mesh(frondGeo, palmMat); f.rotation.y = i / 16 * TAU + rr(-0.12, 0.12); f.rotation.z = rr(-0.25, 0.2); f.scale.setScalar(rr(0.85, 1.3)); f.castShadow = true; f.customDepthMaterial = palmDepth; top.add(f); }
+    for (let i = 0; i < 6; i++) { const c = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), M(i % 3 ? 0x6d8a2a : 0x8a6a2a)); c.position.set(rr(-0.28, 0.28), -0.3, rr(-0.28, 0.28)); top.add(c); }
+    scene.add(g); return g;
   }
-  [[-41, 9, 9, 1], [-38.5, 18, 8, -1], [-13.5, 18.5, 10, 0.7], [-15.5, 7.8, 9.5, -0.8], [-31, 21.5, 8.5, 0.5], [-42, 15, 7.5, 0.8]].forEach(a => palm(a[0], a[1], a[2], a[3]));
+  const bigLeaf = foliageMat(leafTexBroad, 0.004), bigDepth = depthFor(leafTexBroad);
+  function bigTree(x, z, H) {
+    const g = new THREE.Group(); g.position.set(x, 0, z);
+    const tr = new THREE.Mesh(trunkGeo(H * 0.55, 0.3, 0.12, 5), barkMat); tr.castShadow = true; g.add(tr);
+    const cr = new THREE.Mesh(crownGeo({ c: [0, H * 0.72, 0], r: [H * 0.4, H * 0.27, H * 0.4], n: 120, size: 1.8, top: 0xdff2c4, bot: 0x6f9158 }), bigLeaf); cr.castShadow = true; cr.customDepthMaterial = bigDepth; g.add(cr);
+    scene.add(g); return g;
+  }
+  const bambooLeaf = foliageMat(leafTexSmall, 0.006), bambooDepth = depthFor(leafTexSmall);
+  function bamboo(x, z) {
+    const solid = [], leaves = [];
+    for (let i = 0; i < 14; i++) {
+      const a = rnd() * TAU, r = rnd() * 0.9, h = rr(6, 9.5), t = rr(0.06, 0.16), culm = flat(new THREE.CylinderGeometry(0.03, 0.05, h, 6), 0x9aa84a); culm.translate(0, h / 2, 0); xf(culm, Math.cos(a) * r, 0, Math.sin(a) * r, a, 1, 1, 1, 0, -t); solid.push(culm);
+      const tx = Math.cos(a) * r + Math.cos(a) * Math.sin(t) * h * 0.9, tz = Math.sin(a) * r - Math.sin(a) * Math.sin(t) * h * 0.9;
+      leaves.push(crownGeo({ c: [tx, h * 0.86, tz], r: [1.0, 1.6, 1.0], n: 16, size: 0.6, top: 0xeaf4b8, bot: 0xa8c070 }));
+    }
+    const g = new THREE.Group(); g.position.set(x, 0, z);
+    const m1 = new THREE.Mesh(merge(solid), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 })); m1.castShadow = true; g.add(m1);
+    const m2 = new THREE.Mesh(merge(leaves), bambooLeaf); m2.castShadow = true; m2.customDepthMaterial = bambooDepth; g.add(m2); scene.add(g);
+  }
+  // หญ้าและกกริมสระ
+  (function pondEdge() {
+    const vm = sway(VC({ roughness: 0.85 }), 0.6, 0), reedGeo = clump(16, 1.9, 0.03, 0.12, 0.2, 0xb8cf7a, 0x5e8a3a, 0.4), bank = [], reed = [];
+    for (let i = 0; i < 170; i++) { const a = rnd() * TAU, f = 1.0 + rnd() * 0.25, x = PC.x + Math.cos(a) * (PC.rx + 1.6) * f, z = PC.z + Math.sin(a) * (PC.rz + 1.4) * f; if (z < 4.2) continue; bank.push({ x, y: 0.03, z, s: rr(0.9, 1.9) }); }
+    for (let i = 0; i < 70; i++) { const a = rnd() * TAU, f = 0.84 + rnd() * 0.14, x = PC.x + Math.cos(a) * PC.rx * f, z = PC.z + Math.sin(a) * PC.rz * f; if (z < 5) continue; reed.push({ x, y: 0.0, z, s: rr(0.8, 1.4) }); }
+    inst(vetGeo, vm, bank, false); inst(reedGeo, vm, reed, false);
+  })();
+  for (let k = 0; k < 10; k++) { const th = Math.PI * (-0.1 + 1.2 * k / 9), f = rr(1.3, 1.65); const p = palm(PC.x + Math.cos(th) * PC.rx * f, PC.z + Math.sin(th) * PC.rz * f, rr(8, 11), rr(-1, 1)); if (!pondTrees.length) pondTrees.push(p); }
+  for (let k = 0; k < 5; k++) { const th = Math.PI * (-0.05 + 1.1 * (k + 0.5) / 5), f = rr(1.75, 2.05); bigTree(PC.x + Math.cos(th) * PC.rx * f, PC.z + Math.sin(th) * PC.rz * f, rr(7, 9)); }
+  for (let k = 0; k < 5; k++) { const th = Math.PI * (0.15 + 0.7 * k / 4), f = 1.2; addBanana(PC.x + Math.cos(th) * PC.rx * f, PC.z + Math.sin(th) * PC.rz * f, 4, 0); }
+  bamboo(PC.x - 17, PC.z + 4); bamboo(PC.x + 17, PC.z + 6);
   (function forest() {
-    const n = 420, im = new THREE.InstancedMesh(jitter(new THREE.IcosahedronGeometry(1, 2), 0.3), M(0xffffff, { roughness: 1 }), n), m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
-    for (let i = 0; i < n; i++) { const a = rnd() * TAU, r = 100 + rnd() * 110, s = rr(3, 6.5); m.compose(new THREE.Vector3(Math.cos(a) * r - 5, s * 0.7, Math.sin(a) * r), q, new THREE.Vector3(s, s * rr(0.8, 1.2), s)); im.setMatrixAt(i, m); c.setHSL(0.27 + rnd() * 0.06, 0.4, 0.22 + rnd() * 0.12); im.setColorAt(i, c); }
-    scene.add(im);
+    const tpl = []; for (let k = 0; k < 3; k++) { const H = rr(9, 14); tpl.push({ tr: trunkGeo(H * 0.7, 0.3, 0.12, 3), cr: crownGeo({ c: [0, H * 0.78, 0], r: [H * 0.3, H * 0.26, H * 0.3], n: 70, size: 2.2, top: 0xdcefc0, bot: 0x6f8f58 }) }); }
+    const fm = foliageMat(leafTexBroad, 0.001), per = 70, mtx2 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
+    tpl.forEach(t => {
+      const it = new THREE.InstancedMesh(t.tr, barkMat, per), ic = new THREE.InstancedMesh(t.cr, fm, per);
+      for (let i = 0; i < per; i++) { const a = rnd() * TAU, r = 58 + rnd() * 120, s = rr(0.8, 1.6); e.set(0, rnd() * TAU, 0); q.setFromEuler(e); mtx2.compose(new THREE.Vector3(-5 + Math.cos(a) * r * 1.35, 0, Math.sin(a) * r), q, new THREE.Vector3(s, s, s)); it.setMatrixAt(i, mtx2); ic.setMatrixAt(i, mtx2); const v = rr(0.7, 1.0); c.setRGB(v, v * rr(0.95, 1.05), v * rr(0.8, 1)); ic.setColorAt(i, c); }
+      scene.add(it); scene.add(ic);
+    });
   })();
   const panelTex = tex(canv(256, 128, (g, w, h) => {
     g.fillStyle = '#0f1d4f'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(150,180,255,.55)'; g.lineWidth = 1;
@@ -490,6 +620,7 @@ const Farm3D = (function () {
   addLabel('ยางนา (เดิม)', () => [yangs[4].position.x, 9.2, -1.05]);
   [['banana', 'กล้วยน้ำว้า', 3.6], ['papaya', 'มะละกอ', 3.1], ['mango', 'มะม่วง', 3.8], ['guava', 'ฝรั่ง', 3.0], ['lime', 'มะนาว', 2.5], ['chili', 'พริก', 1.6], ['egg', 'มะเขือ', 1.6], ['lemon', 'ตะไคร้', 2.1], ['gal', 'ข่า/ขมิ้น', 1.6], ['moringa', 'มะรุม', 5.9], ['sha', 'ชะอม', 2.4]].forEach(([k, n, h]) => { const p = firstPos[k]; if (p) addLabel(n, () => [p[0], BH + h, p[1]]); });
   addLabel('หญ้าแฝก', () => [-5, 1.6, -2.2]);
+  addLabel('มะพร้าวรอบสระ', () => [pondTrees[0].position.x, 11, pondTrees[0].position.z]);
   let labelsOn = true;
   function updateLabels() {
     const w = canvas.clientWidth, h = canvas.clientHeight, v = new THREE.Vector3();
@@ -593,7 +724,7 @@ const Farm3D = (function () {
     tankWater.forEach(w => { const h = Math.max(0.001, smooth.tank / 100 * 1.04); w.scale.y = h; w.position.y = TK.y + 0.08 + h / 2; w.visible = smooth.tank > 0.3; w.material.emissiveIntensity = 0.3 + 0.5 * dayK; });
     const pk = Math.max(0.55, Math.min(1, smooth.pond / 140)); pond.scale.set(PC.rx * (0.82 + 0.18 * pk), PC.rz * (0.82 + 0.18 * pk), 1); pond.position.y = 0.05 - (1 - pk) * 0.1;
     pondTex.offset.x += dt * 0.012; pondTex.offset.y += dt * 0.006; ditchTex.offset.x -= dt * 0.04;
-    pondMat.color.setScalar(0.45 + 0.7 * dayK * (1 - 0.3 * smooth.rain)); ditchMat.color.setScalar(0.45 + 0.7 * dayK);
+    waterU.uTop.value.copy(cTop); waterU.uHor.value.copy(cHor); waterU.uDay.value = dayK * (1 - 0.4 * smooth.rain); waterU.uSun.value = (day > 0.05 && !S.rain) ? sunL.intensity * (S.inj.cloud ? 0.1 : 1) : 0.05; waterU.uSunDir.value.copy(sunL.position).sub(sunL.target.position).normalize(); ditchMat.color.setScalar(0.45 + 0.7 * dayK);
     // ปั๊ม
     const pumping = S.pump && S.flow > 1;
     pump.position.y = Math.sin(T * 2) * 0.01; pumpBody.rotation.y += pumping ? dt * 30 : 0;

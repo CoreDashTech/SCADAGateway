@@ -10,8 +10,8 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/farm.css?v=3">
-<link rel="stylesheet" href="css/sim.css?v=3">
+<link rel="stylesheet" href="css/farm.css?v=6">
+<link rel="stylesheet" href="css/sim.css?v=6">
 </head>
 <body id="top">
 
@@ -158,7 +158,18 @@
   <p class="lead" style="color:#b9c6e6">หมุนดู ซูม หรือกดวาล์วในฉากเพื่อสั่งรด ทุกอย่างที่เห็นเคลื่อนไหวตามตัวจำลองที่ใช้ตรรกะเดียวกับโปรแกรมใน ESP32: น้ำถูกสูบจากสระขึ้นถัง ไหลไปโซนที่ดินแห้ง ฝนตกแล้วงดรด แล้วหน้าจอเว็บและมือถือด้านล่างแสดงค่าเดียวกัน</p>
   <div class="simnote"><b>ต้องรู้ก่อน:</b> นี่คือภาพจำลองเพื่อให้เห็นภาพการทำงาน ไม่ได้ต่อกับปั๊ม วาล์ว หรือระบบ CoreDash จริง หน้าจอเว็บและมือถือเป็นแบบร่างของสิ่งที่เราจะทำ ตัวเลขน้ำ แดด ความชื้นเป็นค่าที่จำลองขึ้น ฉากทำตามภาพร่าง AI (ปั๊มโซลาร์ลอยน้ำ พืชผสมบนคัน) ส่วนถังยกสูง 2 ใบเป็นของที่เราเพิ่มตามแบบระบบควบคุมของเรา ราคาและการติดตั้งปั๊มลอยน้ำจริงยังไม่ได้ตรวจสอบ</div>
 
-  <div class="stage" id="stage">
+  <div class="vtabs"><button id="tPhoto" class="on">ภาพเหมือนจริง</button><button id="t3d">3D เคลื่อนไหว · หมุนดูได้</button></div>
+  <div class="pstage" id="pstage">
+    <div class="pbox" id="pbox">
+      <img src="img/smartfarm.jpg" alt="ภาพร่างแนวคิดระบบคันนาอัจฉริยะ สร้างด้วย AI" id="pimg">
+      <svg id="pov" viewBox="0 0 952 1269" aria-hidden="false"></svg>
+      <div class="pclock" id="pClk"></div>
+      <div class="plive" id="plive"></div>
+    </div>
+    <div class="pctl"><span class="lab">เร่งเวลา</span><button data-sp2="60">×60</button><button data-sp2="300" class="on">×300</button><button data-sp2="1200">×1200</button><button data-sp2="3600">×3600</button><button id="pRain">🌧 ฝนตก</button><button id="pPause">⏸ หยุด</button></div>
+    <p class="pcap2">ภาพนี้สร้างด้วย AI เป็นภาพร่างแนวคิด ไม่ใช่ภาพถ่ายแปลงจริง ตัวเลขและจุดที่ขยับบนภาพเป็นข้อมูลจำลอง กดวงกลมเลข 1–4 บนท่อเพื่อสั่งรดโซนนั้น</p>
+  </div>
+  <div class="stage" id="stage" hidden>
     <canvas id="c3d"></canvas>
     <div id="lblLayer"></div>
     <div class="nogl" id="nogl" hidden>เครื่องนี้แสดงภาพ 3 มิติไม่ได้ (WebGL ปิดอยู่) ใช้หน้าจอควบคุมด้านล่างแทนได้ตามปกติ</div>
@@ -323,7 +334,7 @@
   <p class="refs">ข้อมูลอ้างอิง: <a href="https://www.khaosod.co.th/technologychaoban/?p=206486" target="_blank" rel="noopener">ข่าวสด กล้วยน้ำว้า</a> · <a href="https://www.thairath.co.th/news/local/1349938" target="_blank" rel="noopener">ไทยรัฐ</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=155383" target="_blank" rel="noopener">ข่าวสด ชะอม</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=155942" target="_blank" rel="noopener">ข่าวสด มะรุม</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=310768" target="_blank" rel="noopener">ข่าวสด กระชาย</a> · <a href="https://www.homepro.co.th/p/136917" target="_blank" rel="noopener">Homepro</a> · <a href="https://www.lazada.co.th/products/pdp-i4292849597-s17059902987.html" target="_blank" rel="noopener">Lazada</a> · <a href="https://orgweb.ldd.go.th/sources/img/part_lesson/FILES_13252_66deaa528ceae.pdf" target="_blank" rel="noopener">กรมพัฒนาที่ดิน (สระ)</a><br>ตัวเลขทั้งหมดเป็นค่าประมาณเพื่อการวางแผน ไม่ใช่คำรับรองรายได้</p>
 </div></footer>
 
-<script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="js/sim.js"></script><script src="js/farm3d.js?v=3"></script><script src="js/simui.js?v=3"></script>
+<script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="js/sim.js"></script><script src="js/farm3d.js?v=6"></script><script src="js/simui.js?v=6"></script>
 <script src="js/calc.js"></script>
 </body>
 </html>

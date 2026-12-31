@@ -4,16 +4,56 @@
   const stage = $('stage');
   if (Farm3D.disabled) { $('nogl').hidden = false; }
   // วนเฟรม (เล่นเฉพาะตอนมองเห็นฉาก เพื่อไม่กินเครื่อง)
-  let vis = true, last = performance.now(), camView = false;
+  let vis = true, last = performance.now(), camView = false, mode3d = false;
   new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold: 0.02 }).observe(document.getElementById('sim'));
   function loop(t) {
     requestAnimationFrame(loop);
     const dt = Math.min(0.1, (t - last) / 1000); last = t;
     if (!vis) return;
     Sim.frame(dt);
-    if (!Farm3D.disabled) { Farm3D.update(dt); Farm3D.render(); }
+    if (mode3d) { if (!Farm3D.disabled) { Farm3D.update(dt); Farm3D.render(); } } else photoFrame(dt);
   }
   requestAnimationFrame(loop);
+
+  /* ===== มุมมองภาพเหมือนจริง: วางข้อมูลจำลองทับภาพ ===== */
+  const NS = 'http://www.w3.org/2000/svg', pov = $('pov');
+  const PIPE = 'M165,1100 L345,855 L430,750 L500,660 L565,585 L640,495 L700,390 L765,235', HOSE = 'M792,522 L735,500 L690,492 L640,492';
+  function el(n, a, par) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (par || pov).appendChild(e); return e; }
+  const pipe = el('path', { d: PIPE, fill: 'none', stroke: 'none' }), hose = el('path', { d: HOSE, fill: 'none', stroke: 'none' });
+  const pl = pipe.getTotalLength(), hl = hose.getTotalLength();
+  const beads = [], hbeads = [];
+  for (let i = 0; i < 26; i++) beads.push(el('circle', { r: 4.5, fill: '#7fe8ff', stroke: '#0b4a5c', 'stroke-width': 1, opacity: 0 }));
+  for (let i = 0; i < 14; i++) hbeads.push(el('circle', { r: 4, fill: '#bff4ff', opacity: 0 }));
+  const rip = [0, 1, 2].map(() => el('ellipse', { cx: 835, cy: 545, rx: 10, ry: 4, fill: 'none', stroke: '#fff', 'stroke-width': 2, opacity: 0 }));
+  const SPOT = [[325, 825], [395, 718], [468, 735], [570, 562]], sens = [];
+  SPOT.forEach((p, z) => { const g = el('g', {}), ring = el('circle', { cx: p[0], cy: p[1] - 26, r: 10, fill: 'none', stroke: '#5ee6b0', 'stroke-width': 3 }, g), tag = el('text', { x: p[0] + 16, y: p[1] - 22, 'font-size': 15, fill: '#fff', stroke: '#0a1230', 'stroke-width': 3.5, 'paint-order': 'stroke' }, g); sens.push({ ring, tag }); });
+  const hsFrac = [0.1, 0.34, 0.58, 0.84], hsEl = [];
+  hsFrac.forEach((f, z) => { const pt = pipe.getPointAtLength(pl * f), g = el('g', { class: 'hs', tabindex: 0, role: 'button', 'aria-label': 'สั่งรดโซน ' + (z + 1) }), c = el('circle', { cx: pt.x, cy: pt.y, r: 17, fill: '#6a7279', stroke: '#fff', 'stroke-width': 3 }, g), t = el('text', { x: pt.x, y: pt.y + 6, 'text-anchor': 'middle', 'font-size': 18, fill: '#fff' }, g); t.textContent = z + 1; g.onclick = () => Sim.manualZone(z, 900); hsEl.push(c); });
+  const drops = []; for (let i = 0; i < 6; i++) drops.push(el('circle', { r: 3.2, fill: '#9fe6ff', opacity: 0 }));
+  const rainTag = el('text', { x: 862, y: 322, 'text-anchor': 'middle', 'font-size': 26, opacity: 0 }); rainTag.textContent = '🌧';
+  let pT = 0;
+  function photoFrame(dt) {
+    pT += dt; const act = S.zoneActive, pumping = S.pump && S.flow > 1;
+    beads.forEach((b, i) => { if (act < 0) { b.setAttribute('opacity', 0); return; } const f = ((i / beads.length) + pT * 0.12) % 1, lim = hsFrac[act] + 0.07, d = f * Math.min(1, lim) * pl, pt = pipe.getPointAtLength(d); b.setAttribute('cx', pt.x); b.setAttribute('cy', pt.y); b.setAttribute('opacity', 0.95); });
+    hbeads.forEach((b, i) => { if (!pumping) { b.setAttribute('opacity', 0); return; } const pt = hose.getPointAtLength(((i / hbeads.length) + pT * 0.25) % 1 * hl); b.setAttribute('cx', pt.x); b.setAttribute('cy', pt.y); b.setAttribute('opacity', 0.95); });
+    rip.forEach((r, i) => { if (!pumping) { r.setAttribute('opacity', 0); return; } const k = (pT * 0.5 + i / 3) % 1; r.setAttribute('rx', 12 + k * 48); r.setAttribute('ry', 4 + k * 16); r.setAttribute('opacity', (1 - k) * 0.7); });
+    const e0 = pipe.getPointAtLength(0); drops.forEach((d, i) => { if (act < 0) { d.setAttribute('opacity', 0); return; } const k = (pT * 1.2 + i / 6) % 1; d.setAttribute('cx', e0.x - 6 + Math.sin(i) * 3); d.setAttribute('cy', e0.y + 6 + k * 46); d.setAttribute('opacity', 1 - k); });
+    sens.forEach((s, z) => { const bad = S.inj.sensor && z === 2, ph = (pT * 0.7 + z * 0.25) % 1; s.ring.setAttribute('r', 8 + ph * 14); s.ring.setAttribute('opacity', 1 - ph); s.ring.setAttribute('stroke', bad ? '#ff5a5a' : S.valve[z] ? '#7fe8ff' : S.moist[z] < S.cfg.dryPct[z] ? '#ff9d6c' : '#5ee6b0'); });
+    rainTag.setAttribute('opacity', S.rain ? 1 : 0);
+  }
+  function photoSlow() {
+    sens.forEach((s, z) => { s.tag.textContent = (S.inj.sensor && z === 2) ? 'เสีย!' : 'ดิน ' + Math.round(S.moist[z]) + '%'; });
+    hsEl.forEach((c, z) => c.setAttribute('fill', S.valve[z] ? '#1fb36b' : '#6a7279'));
+    $('pClk').textContent = Sim.hh(S.minute) + ' น. · ' + (S.rain ? '🌧 ฝนตก' : S.inj.cloud ? '☁ เมฆบังแดด' : S.sun > 0.05 ? '☀ แดดดี' : '🌙 กลางคืน');
+    const fl = [1, 2, 4, 8, 16].filter(b => S.faults & b).length, avg = S.moist.reduce((a, b) => a + b, 0) / 4;
+    $('plive').innerHTML = `<h5>CoreDash Farm <small>· จำลอง</small></h5><div class="g"><div>ความชื้นดิน <b>${Math.round(avg)}%</b></div><div>น้ำในสระ <b>${Math.min(100, Math.round(S.pondCm / 1.7))}%</b></div><div>น้ำในถัง <b>${Math.round(S.tankPct)}%</b></div><div>วาล์ว <b style="color:${S.zoneActive >= 0 ? '#16915a' : '#5b6a93'}">${S.zoneActive >= 0 ? 'เปิดโซน ' + (S.zoneActive + 1) : 'ปิด'}</b></div><div>โหมด <b>${S.mode === 'AUTO' ? 'อัตโนมัติ' : S.mode === 'MANUAL' ? 'สั่งมือ' : 'ปิดระบบ'}</b></div><div>สถานะ <b style="color:${fl ? '#c0392b' : '#16915a'}">${fl ? 'ผิดปกติ' : 'ปกติ'}</b></div></div>`;
+  }
+  setInterval(photoSlow, 250);
+  $('pstage').querySelectorAll('[data-sp2]').forEach(b => b.onclick = () => { S.speed = +b.dataset.sp2; $('pstage').querySelectorAll('[data-sp2]').forEach(x => x.classList.toggle('on', x === b)); stage.querySelectorAll('[data-sp]').forEach(x => x.classList.toggle('on', +x.dataset.sp === S.speed)); });
+  $('pRain').onclick = () => Sim.rainNow();
+  $('pPause').onclick = () => { S.paused = !S.paused; $('pPause').textContent = S.paused ? '▶ เล่น' : '⏸ หยุด'; $('pPause').classList.toggle('on', S.paused); };
+  function setMode3d(on) { mode3d = on; $('stage').hidden = !on; $('pstage').hidden = on; $('t3d').classList.toggle('on', on); $('tPhoto').classList.toggle('on', !on); }
+  $('t3d').onclick = () => setMode3d(true); $('tPhoto').onclick = () => setMode3d(false);
 
   /* ปุ่มบนฉาก */
   stage.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { stage.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === b)); $('bWalk').classList.remove('on'); Farm3D.view(b.dataset.v); });
