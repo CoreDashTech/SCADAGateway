@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreDash Farm · คันนาหาเงิน ทำเองได้</title>
+<meta name="description" content="แผนคันนาเศรษฐกิจสำหรับชาวนา: ปลูกพืชบนคันนา ดึงน้ำจากสระด้วยโซลาร์ ต้นทุนที่ทำเองได้ พร้อมขั้นตอนเริ่มต้นและข้อควรระวัง">
+<meta name="claude:search" content="CoreDash Farm แผนคันนาเศรษฐกิจสำหรับเกษตรกรไทย แปลงตัวอย่าง ยางนา กล้วยน้ำว้า ตะไคร้ ชะอม มะรุม กระชาย ระบบน้ำโซลาร์จากสระ ESP32 กล้อง 4G ซิม เครื่องคิดต้นทุนรายได้ ทำไมเกษตรกรไทยจน">
+<meta name="theme-color" content="#0A1230">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/farm.css">
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="top1"><div class="tw1">
+    <a class="brand" href="#top" aria-label="CoreDash Farm">
+      <span class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 8.8V5M15.2 12H19M12 15.2V19M8.8 12H5"/></svg></span>
+      <span class="bn">CoreDash<span> Farm</span></span>
+    </a>
+    <div class="prod" role="navigation" aria-label="ผลิตภัณฑ์ CoreDash">
+      <a href="../">← CoreDash Nexus</a><a href="../hydrolink/">💧 HydroLink</a><a href="../plantlink/">🏭 PlantLink</a><a class="on" href="./">🌾 Farm<b>ใหม่</b></a>
+    </div>
+  </div></div>
+  <nav class="sec" aria-label="เมนูในหน้านี้"><div class="tw1">
+    <a href="#plot">แปลงจริง</a><a href="#steps">เริ่มยังไง</a><a href="#crops">ปลูกอะไรดี</a><a href="#water">ระบบน้ำ</a><a href="#calc">คิดเลขเอง</a><a href="#cam">ดูแปลงทางไกล</a><a href="#why">ทำไมเกษตรกรไทยจน</a><a href="#care">ข้อควรระวัง</a>
+  </div></nav>
+</header>
+
+<header class="hero">
+  <img src="img/row_sunset.jpg" alt="แถวยางนาบนคันนาตอนเย็น">
+  <div class="shade"></div>
+  <div class="inner wrap">
+    <div class="eyebrow">CoreDash Farm</div>
+    <h1>คันนาที่ <em>หาเงินได้</em><br>ด้วยต้นทุนที่ชาวนาทำเองได้</h1>
+    <p>ปลูกพืชบนคันนาที่ยกใหม่ ใช้น้ำจากสระที่รัฐขุดให้ ดึงขึ้นมาด้วยโซลาร์ แล้วเปิดปิดน้ำจากมือถือ แปลงในเว็บนี้เป็นแปลงตัวอย่างจริง</p>
+    <div class="cta"><a class="p" href="#steps">ดูวิธีเริ่ม 4 ขั้น</a><a href="#crops">พืช 5 ชนิดที่แนะนำ</a><a href="#calc">คิดต้นทุนเอง</a></div>
+    <span class="pill">ตอนนี้เป็นแผนและตัวเลขประมาณ ยังไม่ได้ทดลองจริงในแปลง</span>
+  </div>
+</header>
+
+<section id="plot"><div class="wrap">
+  <div class="kicker">แปลงจริง</div>
+  <h2>แปลงที่เรามีอยู่แล้ว</h2>
+  <p class="lead">ทุกภาพในหน้านี้ถ่ายจากแปลงจริง ไม่ได้วาดขึ้นมา ข้อมูลพื้นฐาน: นา 9 ไร่ ทำนาปีละ 2 ครั้ง มีสระที่รัฐขุดให้ มีน้ำตลอดปี ยางนาปลูกอยู่บนคัน 17 ต้น</p>
+  <div class="photos">
+    <figure><img src="img/bund_new.jpg" alt="คันนาที่ยกดินใหม่คลุมฟาง" loading="lazy"><figcaption><b>คันนายกดินใหม่</b> คลุมฟางไว้ทั้งแนว ท่อน้ำหยดวางใต้ฟางได้เลย ยังไม่มีพืชชั้นล่าง จึงจัดรูปทรงได้ง่ายที่สุดตอนนี้</figcaption></figure>
+    <figure><img src="img/pond_bund.jpg" alt="ขอบสระน้ำและต้นไม้ริมสระ" loading="lazy"><figcaption><b>สระน้ำ</b> แหล่งน้ำของระบบ ขนาดมาตรฐานโครงการสระชุมชนราว 1,260 ลบ.ม. (เรายังไม่ได้วัดสระจริง ต้องวัดความลึกหน้าแล้งก่อนออกแบบ)</figcaption></figure>
+    <figure><img src="img/pond_sala.jpg" alt="ศาลาริมสระ" loading="lazy"><figcaption><b>ศาลาริมสระ</b> ตั้งตู้ควบคุมใต้หลังคาได้ กันฝนกันแดด แผงโซลาร์วางข้างสระโล่งๆ ห่างเงาไม้</figcaption></figure>
+    <figure><img src="img/pond_path.jpg" alt="ทางเดินริมสระ" loading="lazy"><figcaption><b>ทางเดินริมสระ</b> วางท่อตามแนวนี้ได้ ต้องวัดความสูงจากผิวน้ำถึงถังก่อนเลือกปั๊ม</figcaption></figure>
+    <figure><img src="img/coco_pond.jpg" alt="มะพร้าวรอบสระ" loading="lazy"><figcaption><b>มะพร้าวรอบสระ</b> มีอยู่แล้ว ใช้เป็นรายได้เสริมและกันลม ไม่ต้องย้าย</figcaption></figure>
+    <figure><img src="img/bamboo.jpg" alt="มะพร้าวและกอไผ่ข้างนาข้าว" loading="lazy"><figcaption><b>มะพร้าวและไผ่</b> ข้างนาข้าว ไผ่ขายหน่อได้แต่รากแผ่ ควรกั้นรากให้ห่างท่อน้ำหยด ในภาพนี้ไม่มีกล้วย</figcaption></figure>
+    <figure><img src="img/coco_road.jpg" alt="ถนนข้างแปลงและมะพร้าว" loading="lazy"><figcaption><b>ถนนข้างแปลง</b> รถขนผลผลิตเข้าถึงได้ ลดต้นทุนขนส่ง</figcaption></figure>
+    <figure><img src="img/row.jpg" alt="แถวยางนาบนคันนา" loading="lazy"><figcaption><b>แถวยางนา</b> ปลูกห่างกันราว 6 เมตร (ประมาณจากภาพ ยังไม่ได้วัด) พอให้ปลูกพืชแซมระหว่างต้นได้</figcaption></figure>
+  </div>
+  <h3>ยางนาในแปลงโตไม่เท่ากัน</h3>
+  <div class="photos">
+    <figure><img src="img/tree_sapling.jpg" alt="ยางนาต้นเล็ก" loading="lazy"><figcaption><b>ต้นเล็ก</b> ยังไม่บังแดดใคร</figcaption></figure>
+    <figure><img src="img/tree_bund.jpg" alt="ยางนาต้นกลางบนคัน" loading="lazy"><figcaption><b>ต้นกลาง</b> เริ่มแตกเรือนยอด ใต้ต้นยังโล่ง</figcaption></figure>
+    <figure><img src="img/tree_young.jpg" alt="ยางนาต้นโตกว่า" loading="lazy"><figcaption><b>ต้นโตกว่า</b> เงาเริ่มยาว ต้องคิดเรื่องเงาตกลงนาข้าว</figcaption></figure>
+  </div>
+  <div class="note"><b>เรื่องน้ำ:</b> นาปรัง 2 ครั้งต่อปีใช้น้ำสระเป็นหลัก ให้ข้าวมาก่อน ระบบน้ำของคันนาใช้น้ำน้อยมากเมื่อเทียบกับนา เพราะน้ำหยดเฉพาะโคนต้น แต่ต้องคำนวณปริมาณน้ำจริงก่อนขยาย</div>
+</div></section>
+
+<section id="steps" class="alt"><div class="wrap">
+  <div class="kicker">ทำได้จริง</div>
+  <h2>เริ่มยังไง 4 ขั้น</h2>
+  <p class="lead">อย่าเริ่มทั้งแปลง เริ่มคันยาว 100 เมตรที่ใกล้สระที่สุด ถ้าได้ผลค่อยขยาย ถ้าไม่ได้ผล เสียแค่ส่วนเล็ก</p>
+  <ol class="steps">
+    <li><div><h3>ลองก่อน 100 เมตร</h3><p>เลือกคันที่ใกล้สระและอยู่ติดถนน งบรวมตามแบบจำลองราว <b>45,000 บาท</b> (ค่าประมาณ รวมงานดิน ระบบน้ำ ต้นพันธุ์ ยังไม่รวมค่าแรงตัวเอง)</p></div></li>
+    <li><div><h3>ติดระบบน้ำ ทดสอบด้วยมือก่อน</h3><p>แผงโซลาร์ ปั๊ม ถัง และท่อน้ำหยด ราว <b>24,000 บาท</b> (ค่าประมาณ ดูรายการซื้อด้านล่าง) เปิดปิดน้ำด้วยมือให้ครบ 2–3 สัปดาห์ ก่อนเปิดโหมดอัตโนมัติ</p></div></li>
+    <li><div><h3>ปลูกทีละอย่าง</h3><p>เริ่มจากกล้วยน้ำว้ากับตะไคร้ ส่วนชะอม มะรุม กระชาย ลองอย่างละ 10–20 ต้นก่อน ดูว่าดินทรายแปลงนี้เป็นอย่างไร</p></div></li>
+    <li><div><h3>ดูผล 1 ฤดู แล้วค่อยขยาย</h3><p>จดรายรับรายจ่ายทุกเดือน หาคนรับซื้อล่วงหน้า ถ้ายังไม่มีคนรับซื้อ อย่าเพิ่งขยาย</p></div></li>
+  </ol>
+</div></section>
+
+<section id="crops"><div class="wrap">
+  <div class="kicker">พืช 5 ชนิด</div>
+  <h2>ปลูกอะไรดี: ราคาดี ดูแลน้อย เก็บง่าย</h2>
+  <p class="lead">คัดจากโจทย์: ทนน้ำน้อยและแดดแรง ไม่อยากพ่นยา เห็นจากกล้องได้ เก็บเกี่ยวง่าย ทั้ง 5 ชนิดรดน้ำทางไกลได้ในระบบเดียวกัน แต่ <b>ไม่มีพืชชนิดไหนปลอดแมลง 100%</b> ถ้าไม่พ่นยาก็ต้องยอมรับรอยกัดบ้าง</p>
+
+  <div class="grid gc">
+  <article class="card crop"><h3>1. กล้วยน้ำว้า <span class="rank">เริ่มก่อน</span></h3>
+    <div class="pc"><div class="pro"><b>ข้อดี</b><ul><li>ราคาเริ่มต้นราวหวีละ 30 บาท ตามที่สื่อรายงาน</li><li>เก็บเครือแรกราว 1 ปีกว่า แล้วทยอยออกต่อเนื่อง</li><li>กล้องเห็นเครือสุกชัด</li></ul></div>
+    <div class="con"><b>ข้อเสีย</b><ul><li>โรคตายพรายและด้วงงวงเป็นความเสี่ยงหลัก</li><li>เครือหนัก ต้องตัดสองคน</li><li>ลงวันเดียวกันจะสุกพร้อมกัน ควรทยอยปลูก</li><li>ยางนาโตแล้วบังแดด ต้องลดจำนวนกอลง</li></ul></div></div>
+    <div class="dots"><span>ดูแลน้อย <i>●●●○</i></span><span>เห็นจากกล้อง <i>●●●●</i></span><span>เก็บง่าย <i>●●○○</i></span></div>
+    <p><small>แหล่ง: <a href="https://www.khaosod.co.th/technologychaoban/?p=206486" target="_blank" rel="noopener">ข่าวสด</a> · <a href="https://www.thairath.co.th/news/local/1349938" target="_blank" rel="noopener">ไทยรัฐ</a></small></p></article>
+
+  <article class="card crop"><h3>2. ตะไคร้ <span class="rank">เริ่มก่อน</span></h3>
+    <div class="pc"><div class="pro"><b>ข้อดี</b><ul><li>ทนแดดและแล้งได้ดีกว่าพืชอื่นในรายการ</li><li>แมลงรบกวนน้อย</li><li>ปลูกเป็นแนวไหล่คัน ช่วยกันหญ้าและกันดินพัง</li><li>ตัดเก็บเร็ว ไม่ต้องใช้แรงมาก</li></ul></div>
+    <div class="con"><b>ข้อเสีย</b><ul><li>ราคาแกว่งตามฤดู เรายังไม่ได้ค้นราคาท้องถิ่น</li><li>กล้องเห็นแค่กอ ไม่รู้ว่าพร้อมตัดหรือยัง</li><li>ร่มมากผลผลิตลด</li></ul></div></div>
+    <div class="dots"><span>ดูแลน้อย <i>●●●●</i></span><span>เห็นจากกล้อง <i>●●○○</i></span><span>เก็บง่าย <i>●●●○</i></span></div>
+    <p><small>ข้อมูลส่วนนี้เป็นความรู้ทั่วไป ยังไม่ได้ตรวจกับแหล่งอ้างอิง</small></p></article>
+
+  <article class="card crop"><h3>3. ชะอมไร้หนาม <span class="rank">ลองก่อนเล็กๆ</span></h3>
+    <div class="pc"><div class="pro"><b>ข้อดี</b><ul><li>ปลูกครั้งเดียว เก็บยอดขายได้ตลอดปี</li><li>ปลูกห่างต้นละ 1 เมตร ชิดไหล่คันได้</li><li>เด็ดยอดด้วยมือ ไม่ต้องใช้เครื่องมือ</li><li>กล้องเห็นยอดงอก</li></ul></div>
+    <div class="con"><b>ข้อเสีย</b><ul><li>ให้ยอดตลอดปีต้องฉีดฮอร์โมนทางใบ (ไม่ใช่ยาฆ่าแมลง แต่ก็เป็นการพ่น)</li><li>ต้องมีผู้รับซื้อประจำ</li><li>เรายังไม่พบราคาที่ใช้ได้ ต้องถามตลาดท้องถิ่น</li></ul></div></div>
+    <div class="dots"><span>ดูแลน้อย <i>●●●○</i></span><span>เห็นจากกล้อง <i>●●●○</i></span><span>เก็บง่าย <i>●●●○</i></span></div>
+    <p><small>แหล่ง: <a href="https://www.khaosod.co.th/technologychaoban/?p=155383" target="_blank" rel="noopener">ข่าวสด</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=190351" target="_blank" rel="noopener">ข่าวสด (ฮอร์โมน)</a> · <a href="https://www.khaosod.co.th/sentangsedtee/?p=38673" target="_blank" rel="noopener">ระยะปลูก</a></small></p></article>
+
+  <article class="card crop"><h3>4. มะรุม <span class="rank">ลองก่อนเล็กๆ</span></h3>
+    <div class="pc"><div class="pro"><b>ข้อดี</b><ul><li>ปลูกง่าย โตเร็ว ทนโรค</li><li>ขายได้หลายส่วน ทั้งฝัก ใบ และดอก</li><li>ฝักห้อยให้เห็นจากกล้อง</li></ul></div>
+    <div class="con"><b>ข้อเสีย</b><ul><li>ต้องให้ดินชุ่มอยู่เสมอ และพบหนอนกัดใบ</li><li>กิ่งเปราะ หักง่าย ต้องตัดแต่งให้เตี้ยจะเก็บฝักง่าย</li><li>ยังไม่พบราคาที่เชื่อถือได้ และยังไม่ได้ตรวจว่าแถวบ้านมีตลาดหรือไม่</li></ul></div></div>
+    <div class="dots"><span>ดูแลน้อย <i>●●●○</i></span><span>เห็นจากกล้อง <i>●●●○</i></span><span>เก็บง่าย <i>●●○○</i></span></div>
+    <p><small>แหล่ง: <a href="https://www.khaosod.co.th/technologychaoban/?p=155942" target="_blank" rel="noopener">ข่าวสด</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=271946" target="_blank" rel="noopener">ข่าวสด (การดูแล)</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=198586" target="_blank" rel="noopener">ข่าวสด (กิ่งเปราะ)</a></small></p></article>
+
+  <article class="card crop"><h3>5. กระชาย / ขมิ้น ใต้ร่มยางนา <span class="rank">ลองก่อนเล็กๆ</span></h3>
+    <div class="pc"><div class="pro"><b>ข้อดี</b><ul><li>ขึ้นใต้ร่มได้ เหมาะกับใต้ยางนาที่โตแล้ว</li><li>กรมส่งเสริมการเกษตรแนะให้คลุมแปลงด้วยฟาง ซึ่งแปลงตัวอย่างคลุมอยู่แล้ว</li><li>เหง้าอยู่ใต้ดิน แมลงกินใบน้อย</li></ul></div>
+    <div class="con"><b>ข้อเสีย</b><ul><li>หน้าแล้งต้องรดทุก 2–3 วัน</li><li>ผู้ปลูก 3 ไร่ที่ให้สัมภาษณ์ลงทุน 15,000–20,000 บาท/ไร่ ได้ผลรุ่นแรกใน 7 เดือน และได้แค่เท่าทุน</li><li>ต้องขุดเก็บ กล้องมองไม่เห็นผลผลิตใต้ดิน</li></ul></div></div>
+    <div class="dots"><span>ดูแลน้อย <i>●●○○</i></span><span>เห็นจากกล้อง <i>●○○○</i></span><span>เก็บง่าย <i>●●○○</i></span></div>
+    <p><small>แหล่ง: <a href="https://www.khaosod.co.th/technologychaoban/?p=310768" target="_blank" rel="noopener">ข่าวสด (กรมส่งเสริมการเกษตร)</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=194655" target="_blank" rel="noopener">ข่าวสด กระชาย 3 ไร่</a></small></p></article>
+  </div>
+
+  <div class="note"><b>วิธีอ่านจุดคะแนน:</b> ● คือคะแนนที่เราประเมินเอง เต็ม 4 ไม่ใช่ตัวเลขที่วัดมา ใช้เทียบกันเองเท่านั้น</div>
+  <div class="note warn"><b>เรื่องราคา:</b> ราคาตลาดที่เราค้นเจอเป็นตลาดสี่มุมเมืองกรุงเทพฯ ไม่ใช่ตลาดในพื้นที่ของคุณ และราคาแกว่งมาก (เช่น ต้นหอมแกว่งตั้งแต่ 40 ถึง 130 บาท/กก. ในสัปดาห์เดียว) ก่อนปลูกพืชไหน ให้ <b>โทรถามร้านรับซื้อในตลาดใกล้บ้านอย่างน้อย 3 เจ้า</b> ว่ารับไหม ราคาเท่าไร ต้องส่งขั้นต่ำเท่าไร
+  <a href="https://www.thairath.co.th/news/local/2925582" target="_blank" rel="noopener">ตัวอย่างรายงานราคา ไทยรัฐ</a></div>
+</div></section>
+
+<section id="water" class="alt"><div class="wrap">
+  <div class="kicker">ระบบน้ำ</div>
+  <h2>ดึงน้ำจากสระด้วยโซลาร์ ทำเองได้ ราคาไม่สูง</h2>
+  <p class="lead">ระบบจ้างช่างที่เราเสนอตอนแรกแพงเกินไปสำหรับชาวนา รอบนี้ลดเหลือชิ้นส่วนที่หาซื้อได้ทั่วไป และชุดควบคุมที่ประกอบเองได้</p>
+  <div class="flow"><span>แผงโซลาร์ 12 V</span><i>→</i><span>ปั๊ม DC ในสระ</span><i>→</i><span>ถัง 1,000 ลิตร ×2 (ยกสูง)</span><i>→</i><span>วาล์ว 4 โซน</span><i>→</i><span>ท่อน้ำหยดใต้ฟาง</span></div>
+  <p>กล่องควบคุม ESP32 อ่านความชื้นดินของแต่ละโซน เปิดวาล์วเมื่อดินแห้ง ปิดเมื่อชื้นพอ และหยุดปั๊มอัตโนมัติถ้าน้ำในสระต่ำเกินไป ถ้านาฬิกาในกล่องเสียหรือไม่มีเวลา ระบบจะไม่รดเอง (ออกแบบให้ปลอดภัยไว้ก่อน)</p>
+
+  <h3>รายการซื้อ สำหรับคัน 100 เมตร</h3>
+  <div class="tbl"><table>
+  <thead><tr><th>รายการ</th><th class="n">ราคาประมาณ (บาท)</th><th>หมายเหตุ</th></tr></thead>
+  <tbody>
+  <tr><td>แผงโซลาร์ 12 V ×2 (รวม ~250 W)</td><td class="n">3,000</td><td>เราประมาณเอง ต้องเช็คราคาจริง</td></tr>
+  <tr><td>ปั๊ม DC 12 V ~180 W</td><td class="n">1,800</td><td>ตัวอย่างรุ่น DELTON ราคาป้าย 2,190 บาท ลดเหลือ 699 บาทใน <a href="https://www.lazada.co.th/products/pdp-i4292849597-s17059902987.html" target="_blank" rel="noopener">Lazada</a> ตามที่เห็นตอนค้น</td></tr>
+  <tr><td>ที่ยึด ฟิวส์ สวิตช์ สายไฟ</td><td class="n">1,200</td><td>ประมาณ</td></tr>
+  <tr><td>ถังน้ำ 1,000 ลิตร ×2</td><td class="n">5,000</td><td>ประมาณ เราไม่ได้เห็นราคาจริง</td></tr>
+  <tr><td>ฐานยกถังสูง ~2.5 ม.</td><td class="n">2,000</td><td>ประมาณ ต้องแข็งแรง ถังเต็มหนักราว 2 ตัน</td></tr>
+  <tr><td>โซลินอยด์วาล์ว 12 V ×4 + กรอง + ข้อต่อ</td><td class="n">1,800</td><td>ประมาณ</td></tr>
+  <tr><td>ชุดควบคุม ESP32 (นาฬิกา DS3231 รีเลย์ เซนเซอร์ กล่อง)</td><td class="n">3,200</td><td>ประมาณ ประกอบเอง</td></tr>
+  <tr><td>แบตเตอรี่ 12 V + ชาร์จคอนโทรลเลอร์ + ฟิวส์</td><td class="n">1,800</td><td>ประมาณ</td></tr>
+  <tr><td>ท่อ PE 25 มม. (100 ม.)</td><td class="n">650</td><td>ตัวอย่าง <a href="https://www.homepro.co.th/p/1170922" target="_blank" rel="noopener">Homepro 200 ม. ราคา 1,190</a></td></tr>
+  <tr><td>สายน้ำหยด (100 ม.)</td><td class="n">1,050</td><td><a href="https://www.homepro.co.th/p/136917" target="_blank" rel="noopener">Homepro 100 ม. ราคา 1,050</a></td></tr>
+  <tr><td>ข้อต่อท่อ</td><td class="n">300</td><td>ประมาณ</td></tr>
+  </tbody>
+  <tfoot><tr><td>รวมก่อนสำรอง</td><td class="n">21,800</td><td>บวกสำรองหน้างาน 10% ได้ราว <b>23,980 บาท</b></td></tr></tfoot>
+  </table></div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>ทำเองได้</h3><p>บัดกรีและประกอบกล่อง ESP32 กับเซนเซอร์ ลงโปรแกรม ตั้งเวลา ต่อท่อ PE และสายน้ำหยด วางใต้ฟาง ติดตั้งแผงและถัง</p></div>
+    <div class="card"><h3>ควรให้ช่างหรือคนมีประสบการณ์ตรวจ</h3><p>สายไฟหนาและฟิวส์ฝั่งแบตเตอรี่ (ลัดวงจรแล้วไหม้ได้) รีเลย์ปั๊มต้องเป็นแบบ 30 A ชนิดรถยนต์ บอร์ดรีเลย์ทั่วไป 10 A ไม่พอ และโครงยกถังที่ต้องรับน้ำหนักมาก ระบบนี้ใช้ไฟ 12 V ทั้งหมด ไม่มีไฟ 220 V ในกล่อง</p></div>
+  </div>
+  <div class="note">เราเขียนโปรแกรมควบคุมและทดสอบกับอุปกรณ์จำลองในคอมพิวเตอร์เท่านั้น ยังไม่ได้ทดสอบกับปั๊ม วาล์ว และเซนเซอร์จริง ต้องทดลองกับของจริงที่แปลงและเริ่มจากเปิดปิดด้วยมือก่อน</div>
+</div></section>
+
+<section id="calc"><div class="wrap">
+  <div class="kicker">คิดเลขเอง</div>
+  <h2>ลงทุนเท่าไร คืนทุนกี่ปี</h2>
+  <p class="lead">แก้ตัวเลขในช่องเป็นราคาจริงที่ถามมาได้เลย ตัวเลขตั้งต้นเป็นค่าประมาณจากแบบจำลองของเรา ไม่ใช่ราคาที่ยืนยันแล้ว ชะอมกับมะรุมตั้งไว้ 0 เพราะยังไม่มีราคาอ้างอิง ใส่เองเมื่อรู้ราคา</p>
+  <div class="card calc">
+    <div class="tbl" style="border:0"><table>
+      <thead><tr><th>พืช (ต่อคัน 100 ม.)</th><th class="n">รายได้ต่อปี (บาท)</th><th class="n">ค่าดูแลต่อปี (บาท)</th><th>ที่มาของตัวเลขตั้งต้น</th></tr></thead>
+      <tbody>
+      <tr><td>กล้วยน้ำว้า</td><td class="n"><input id="r1" type="number" value="6900" min="0" step="100"></td><td class="n"><input id="o1" type="number" value="900" min="0" step="50"></td><td>33 กอ × 10 หวี × 30 บาท หัก 30% สูญเสีย</td></tr>
+      <tr><td>ตะไคร้</td><td class="n"><input id="r2" type="number" value="4000" min="0" step="100"></td><td class="n"><input id="o2" type="number" value="500" min="0" step="50"></td><td>เราประมาณ ราคา ~10 บาท/กก. 4 รอบ/ปี</td></tr>
+      <tr><td>กระชาย/ขมิ้น</td><td class="n"><input id="r3" type="number" value="2880" min="0" step="100"></td><td class="n"><input id="o3" type="number" value="800" min="0" step="50"></td><td>เราประมาณ 80 ตร.ม. × 2 กก. × 18 บาท ความมั่นใจต่ำ</td></tr>
+      <tr><td>ชะอมไร้หนาม</td><td class="n"><input id="r4" type="number" value="0" min="0" step="100"></td><td class="n"><input id="o4" type="number" value="0" min="0" step="50"></td><td>ยังไม่มีราคา ใส่เอง</td></tr>
+      <tr><td>มะรุม</td><td class="n"><input id="r5" type="number" value="0" min="0" step="100"></td><td class="n"><input id="o5" type="number" value="0" min="0" step="50"></td><td>ยังไม่มีราคา ใส่เอง</td></tr>
+      <tr><td>บำรุงระบบน้ำ</td><td class="n">—</td><td class="n"><input id="ow" type="number" value="500" min="0" step="50"></td><td>ประมาณ 2% ของค่าระบบน้ำ</td></tr>
+      </tbody></table></div>
+    <label for="cap" style="display:block;margin:8px 0">เงินลงทุนครั้งแรก (บาท) ตั้งต้นจากแบบจำลอง ~45,425 &nbsp;<input id="cap" type="number" value="45000" min="0" step="1000"></label>
+    <div class="kpis">
+      <div class="kpi"><small>รายได้รวมต่อปี</small><b id="kRev">—</b></div>
+      <div class="kpi"><small>กำไรสุทธิต่อปี (หลังค่าดูแล)</small><b id="kNet">—</b></div>
+      <div class="kpi"><small>คืนทุนในเวลา (แบบง่าย)</small><b id="kPay">—</b></div>
+    </div>
+    <p id="kMsg"></p>
+  </div>
+  <div class="note warn">ตัวเลขนี้เป็น <b>ผลผลิตเต็มที่</b> ไม่รวมปีแรกที่ยังไม่มีผลผลิต และไม่คิดค่าแรงตัวเอง ยางนาโตขึ้นจะบังแดด ผลผลิตพืชล่างจะลดลงหลังปีที่ 4–5 แบบจำลองเต็มของเราที่คิดทั้งหมดนี้ได้คืนทุนราว 4.2 ปี แต่ยังเป็นค่าประมาณ ใช้เป็นแนวคิด ไม่ใช่คำสัญญา</div>
+</div></section>
+
+<section id="cam" class="alt"><div class="wrap">
+  <div class="kicker">ดูแปลงทางไกล</div>
+  <h2>กล้องและซิม: ดูแปลงจากบ้านได้</h2>
+  <p class="lead">แปลงอยู่กลางนา ไม่มี Wi-Fi ไม่มีเสาไฟ จึงใช้ซิม 4G ทั้งกล้องและกล่องควบคุม</p>
+  <div class="grid g2">
+    <div class="card"><h3>📷 กล้อง 4G โซลาร์</h3><p>รุ่นที่มีแผงโซลาร์และซิมในตัว ราคาที่เห็นในตลาดราว 2,300–4,000 บาท (เช่น Watashi 2,290 บาทใน Lazada, RECO 3,990 บาท) รุ่นซูมไกลสูงถึง 11,990 บาท เราตั้งงบ 3,500 บาท ซิมรายปีสำหรับกล้องมีขาย เช่น AIS Gadget SIM ราว 1,500 บาท/ปี ตามข่าวเปิดตัว ควรเช็คราคาและเงื่อนไขล่าสุดก่อนซื้อ</p></div>
+    <div class="card"><h3>🔌 กล่องควบคุม + เราเตอร์ 4G</h3><p>ส่งค่าความชื้น ระดับสระ และสถานะปั๊มขึ้นระบบ ใช้ซิมอีก 1 ซิม ถ้าตั้งใจใช้โหมดไม่ต้องมีเน็ต ก็ไม่ต้องมีซิมตัวนี้ แต่จะสั่งหรือดูจากมือถือไม่ได้</p></div>
+  </div>
+  <h3 style="margin-top:20px">กล้องช่วยอะไรได้ และช่วยไม่ได้</h3>
+  <div class="pc" style="max-width:none">
+    <div class="pro"><b>ช่วยได้</b><ul><li>ดูว่าปั๊ม ถัง แผงโซลาร์ ยังอยู่ครบ (ของหายเป็นความเสี่ยงจริงของแปลงกลางนา)</li><li>ดูฝนตก ถังเต็ม เทียบกับตัวเลขเซนเซอร์</li><li>ดูเครือกล้วยสุก ยอดชะอม ฝักมะรุม</li></ul></div>
+    <div class="con"><b>ช่วยไม่ได้</b><ul><li>เห็นหัวใต้ดิน (กระชาย ขมิ้น)</li><li>รู้ว่าดินแห้งแค่ไหน ต้องใช้เซนเซอร์</li><li>รดน้ำหรือเก็บเกี่ยวแทนคน การควบคุมทางไกลทำได้เฉพาะน้ำ (วาล์วและปั๊ม) ไม่ใช่ตัวพืช</li></ul></div>
+  </div>
+  <div class="note warn">กล้องราคาถูกส่วนใหญ่ใช้แอปของผู้ผลิตเอง เรายังไม่ทราบว่ารุ่นไหนส่งภาพเข้า CoreDash ได้ ต้องมีมาตรฐาน RTSP/ONVIF ในรุ่นนั้น จึงเริ่มด้วยการดูผ่านแอปของกล้องก่อน</div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <div class="kicker">คำถามใหญ่</div>
+  <h2>ทำไมเกษตรกรต่างประเทศรวย แต่เกษตรกรไทยจน</h2>
+  <p class="lead">ข้อมูลที่เราหามาไม่ได้บอกว่าคนไทยขี้เกียจ แต่ชี้ไปที่หลายปัจจัยซ้อนกัน</p>
+  <div class="num">
+    <div><b>~20×</b><small>มูลค่าที่แรงงานเกษตรในประเทศรายได้สูงสร้างได้ เทียบกับประเทศยากจน · <a href="https://www.pptvhd36.com/news/Wealth/288415" target="_blank" rel="noopener">PPTV</a></small></div>
+    <div><b>77%</b><small>ของที่ใช้ทำเกษตรไทยอยู่นอกเขตชลประทาน (114.66 จาก 149.25 ล้านไร่) · <a href="https://policywatch.thaipbs.or.th/article/agriculture-2" target="_blank" rel="noopener">Thai PBS Policy Watch</a></small></div>
+    <div><b>437 กก./ไร่</b><small>ผลผลิตข้าวนาปีที่ สศก. คาดการณ์ ปี 2569/70 · <a href="https://www.opsmoac.go.th/chonburi-warning-files-481391791028" target="_blank" rel="noopener">สศก.</a></small></div>
+    <div><b>฿25 ล้าน</b><small>มูลค่าส่งออกสินค้าเกษตรต่อเกษตรกร 1 คน/ปี ของเนเธอร์แลนด์ (เป็นมูลค่าส่งออก ไม่ใช่รายได้สุทธิ) · <a href="https://www.longtunman.com/67012" target="_blank" rel="noopener">ลงทุนแมน</a></small></div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>🚜 ที่ดิน เครื่องจักร เงินทุน</h3><p>PPTV สรุปว่าความต่างไม่ได้อยู่ที่ความขยัน แต่อยู่ที่พื้นที่ต่อแรงงาน เครื่องจักร เทคโนโลยี และเงินทุน</p></div>
+    <div class="card"><h3>💧 น้ำ</h3><p>ส่วนใหญ่ยังพึ่งฝน ฝนทิ้งช่วงคือความเสี่ยงโดยตรง สระน้ำที่มีอยู่จึงเป็นความได้เปรียบจริง</p></div>
+    <div class="card"><h3>🌾 พึ่งข้าวอย่างเดียว</h3><p>ตลาดข้าวไทยวนอยู่กับการแทรกแซงราคามานาน ทำให้พึ่งข้าวอย่างเดียวเสี่ยง · <a href="https://www.matichon.co.th/economy/news_1929592" target="_blank" rel="noopener">มติชน</a></p></div>
+    <div class="card"><h3>🤝 พ่อค้าคนกลางและหนี้</h3><p>ความเห็นใน Bangkok Biz News ระบุว่าผู้ส่งออกรายใหญ่ไม่กี่รายมีอิทธิพลต่อราคารับซื้อ และเกษตรกรจำนวนมากเป็นหนี้ · <a href="https://www.bangkokbiznews.com/blog/detail/646452" target="_blank" rel="noopener">อ่านต้นฉบับ</a></p></div>
+    <div class="card"><h3>🏭 มูลค่าหลังเก็บเกี่ยว</h3><p>ประเทศที่รวยจากเกษตรไม่ได้ขายแค่วัตถุดิบ แต่แปรรูปและส่งออกสินค้ามูลค่าสูง</p></div>
+    <div class="card"><h3>❓ สิ่งที่เราไม่รู้</h3><p>เราไม่ได้ค้นเงินอุดหนุนเกษตรกรต่างประเทศ ภาษี และราคาที่ดิน ซึ่งมีผลต่อการเทียบ และไม่ได้ตรวจว่าปัจจัยไหนอธิบายช่องว่างได้มากที่สุด</p></div>
+  </div>
+  <h3 style="margin-top:22px">แล้วคันนาแบบนี้ช่วยตรงไหน</h3>
+  <div class="tbl"><table>
+  <thead><tr><th>ปัญหา</th><th>สิ่งที่คันนาแบบนี้ทำ</th><th>ช่วยได้แค่ไหน (ตามที่เราประเมิน)</th></tr></thead>
+  <tbody>
+  <tr><td>น้ำ</td><td>สูบจากสระด้วยโซลาร์ รดตามความชื้นดิน</td><td>ช่วยพืชบนคันให้รอดหน้าแล้ง ไม่ได้แทนชลประทานของทั้งแปลง</td></tr>
+  <tr><td>พึ่งข้าวอย่างเดียว</td><td>เพิ่มรายได้บนคันเดิม ไม่แย่งที่ทำนา</td><td>คัน 100 เมตรให้รายได้เสริมหลักหมื่นต่อปี ไม่ใช่ทางพ้นจนด้วยตัวเอง</td></tr>
+  <tr><td>ต้นทุนเทคโนโลยีสูง</td><td>ชุดทำเอง ใช้ชิ้นส่วนหาซื้อง่าย</td><td>ลดเงินลงทุนได้มาก แต่ต้องมีคนทำวงจรเป็น ชาวนาทั่วไปต้องมีคนช่วย</td></tr>
+  <tr><td>พ่อค้ากำหนดราคา</td><td>ขายตรง รวมกลุ่ม (แนวคิด)</td><td>ยังไม่ได้ทำจริง ต้องทดสอบตลาดก่อน</td></tr>
+  <tr><td>มูลค่าเพิ่มต่ำ</td><td>แปรรูป เช่น กล้วยตาก ผงขมิ้น ชาตะไคร้</td><td>มีโอกาส แต่ต้องทดลองแปรรูปและหาลูกค้าก่อน</td></tr>
+  </tbody></table></div>
+  <div class="note"><b>สรุปตรงๆ:</b> ปัญหาของเกษตรกรไทยเป็นเรื่องโครงสร้าง แปลงนำร่อง 100 เมตรไม่ได้แก้ทั้งหมด สิ่งที่ทำได้คือเป็นต้นแบบที่ราคาถูกพอ ตรวจสอบได้ และให้เพื่อนบ้านลอกแบบได้</div>
+</div></section>
+
+<section id="care" class="alt"><div class="wrap">
+  <div class="kicker">ความจริงที่ต้องรู้</div>
+  <h2>ข้อควรระวังก่อนลงเงิน</h2>
+  <div class="grid g2">
+    <div class="card"><h3>ตัวเลขทั้งหมดยังเป็นค่าประมาณ</h3><p>ราคาอุปกรณ์หลายรายการเราประมาณเอง ราคาพืชในพื้นที่เรายังไม่ได้ตรวจ ให้ถามหน้างานก่อนซื้อและก่อนปลูก</p></div>
+    <div class="card"><h3>ยังไม่ได้ทดลองจริง</h3><p>โปรแกรมควบคุมทดสอบกับอุปกรณ์จำลองเท่านั้น ยังไม่เคยรันกับปั๊ม วาล์ว เซนเซอร์ และแผงโซลาร์จริง</p></div>
+    <div class="card"><h3>ดินแปลงนี้ยังไม่ได้ตรวจ</h3><p>จากภาพดูเป็นดินร่วนปนทราย เก็บน้ำน้อย ควรส่งตรวจดินหรืออย่างน้อยลองปลูกจำนวนน้อยก่อน</p></div>
+    <div class="card"><h3>เงาของยางนา</h3><p>ยางนาโตขึ้นจะบังแดดพืชชั้นล่างและเงาจะตกลงนาข้าว ต้องคิดแนวปลูกและตัดแต่งในระยะยาว</p></div>
+    <div class="card"><h3>ความปลอดภัยของไฟ</h3><p>ฟิวส์ สายไฟ รีเลย์ที่ไม่ได้ขนาดทำให้ไหม้ได้ ให้คนมีประสบการณ์ตรวจก่อนเปิดใช้</p></div>
+    <div class="card"><h3>ของหาย</h3><p>แผงโซลาร์และปั๊มกลางนามีความเสี่ยงโดนขโมย กล้องช่วยดูได้ แต่ควรผูกยึดและเลือกที่ตั้งที่ปลอดภัย</p></div>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="tw1">
+  <img src="img/logo-green.webp" alt="CoreDash Technology" width="28" height="34">
+  <b class="fb">CoreDash Farm</b>
+  <span>แผนต้นแบบคันนาเศรษฐกิจ พัฒนาโดย CoreDash Technology</span>
+  <a href="tel:0819232380">โทร 081-923-2380</a>
+  <span class="cp">© 2026 CoreDash Technology</span>
+  <p class="refs">ข้อมูลอ้างอิง: <a href="https://www.khaosod.co.th/technologychaoban/?p=206486" target="_blank" rel="noopener">ข่าวสด กล้วยน้ำว้า</a> · <a href="https://www.thairath.co.th/news/local/1349938" target="_blank" rel="noopener">ไทยรัฐ</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=155383" target="_blank" rel="noopener">ข่าวสด ชะอม</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=155942" target="_blank" rel="noopener">ข่าวสด มะรุม</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=310768" target="_blank" rel="noopener">ข่าวสด กระชาย</a> · <a href="https://www.homepro.co.th/p/136917" target="_blank" rel="noopener">Homepro</a> · <a href="https://www.lazada.co.th/products/pdp-i4292849597-s17059902987.html" target="_blank" rel="noopener">Lazada</a> · <a href="https://orgweb.ldd.go.th/sources/img/part_lesson/FILES_13252_66deaa528ceae.pdf" target="_blank" rel="noopener">กรมพัฒนาที่ดิน (สระ)</a><br>ตัวเลขทั้งหมดเป็นค่าประมาณเพื่อการวางแผน ไม่ใช่คำรับรองรายได้</p>
+</div></footer>
+
+<script src="js/calc.js"></script>
+</body>
+</html>
