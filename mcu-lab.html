@@ -53,7 +53,8 @@ section{padding:22px 0}h2{margin:0 0 .3rem;font-size:1.5rem}h2+p{color:var(--mut
 #cvbox{position:relative;background:#0e1626;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 #cv{width:100%;height:520px;display:block}
 .cvbar{position:absolute;right:8px;top:8px;display:flex;gap:6px;z-index:3}.cvbar button{background:rgba(23,35,59,.9);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:.15rem .7rem;font:inherit;font-size:.78rem;cursor:pointer}.cvbar button:hover{background:var(--am);color:#1a1200}
-.modebtn{background:#0e9f8e!important;color:#fff!important;font-weight:700}.manbar{position:relative;z-index:3;background:rgba(14,22,38,.95);border-top:1px solid var(--line);padding:.5rem .7rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:space-between}.manbar[hidden]{display:none}.manmsg{font-size:.82rem;color:var(--tx);flex:1 1 240px}.manbtns{display:flex;gap:6px;flex-wrap:wrap}.manbtns button{background:rgba(23,35,59,.9);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:.15rem .7rem;font:inherit;font-size:.78rem;cursor:pointer}.manbtns button:hover{background:var(--am);color:#1a1200}.wtab .ok{color:#39d353;font-weight:700}.wtab .no{color:#ff6b5f;font-weight:700}.wtab .wt{color:#ffb020;font-weight:700}.wtab .rm{background:none;border:1px solid var(--line);color:var(--mut);border-radius:6px;cursor:pointer}.wsum{margin:.4rem 0;font-weight:700}.cvbox-man .cvtip{display:none}
+.modebtn{background:#0e9f8e!important;color:#fff!important;font-weight:700}.manbar{position:relative;z-index:3;background:rgba(14,22,38,.95);border-top:1px solid var(--line);padding:.5rem .7rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:space-between}.manbar[hidden]{display:none}.manmsg{font-size:.82rem;color:var(--tx);flex:1 1 240px}.manbtns{display:flex;gap:6px;flex-wrap:wrap}.manbtns button{background:rgba(23,35,59,.9);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:.15rem .7rem;font:inherit;font-size:.78rem;cursor:pointer}.manbtns button:hover{background:var(--am);color:#1a1200}.wtab .ok{color:#39d353;font-weight:700}.wtab .no{color:#ff6b5f;font-weight:700}.wtab .wt{color:#ffb020;font-weight:700}.wtab .rm{background:none;border:1px solid var(--line);color:var(--mut);border-radius:6px;cursor:pointer}.wsum{margin:.4rem 0;font-weight:700}.cvbox-man .kitbar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.2rem 0 .7rem}.kitbtn{background:#0e9f8e;color:#fff;border:0;border-radius:999px;padding:.45rem 1rem;font:inherit;font-weight:700;cursor:pointer}.kitbtn:hover{filter:brightness(1.1)}
+.cvtip{display:none}
 .cvtip{position:absolute;left:10px;bottom:8px;font-size:.78rem;color:var(--mut)}
 .prow{display:grid;grid-template-columns:150px 1fr 150px;gap:8px;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--line);font-size:.88rem}
 .prow input[type=range]{width:100%;accent-color:var(--am)}.hint{font-size:.74rem;color:var(--mut)}
@@ -1735,7 +1736,7 @@ function renderWorkspace(){
   $('#ws-board-note').innerHTML=extra.map(function(x){return '<p class="warn">⚠ '+esc(x)+'</p>'}).join('');
   var items=[{t:T(bo.buy[0].t),q:bo.buy[0].q,e:bo.buy[0].e}].concat(lab.parts.map(function(p){var o={t:T(p.t),q:p.q,e:p.e};if(p.pick)o.pick=p.pick;return o}));
   CDParts.base='/';
-  $('#ws-parts').innerHTML=CDParts.list(items,S.lang)+'<p class="cdp-d">'+L('ทดลองที่แรงดันต่ำ (5–12 V) เท่านั้น ห้ามต่อไฟบ้าน 220 V เข้ากับวงจรเหล่านี้ งานไฟบ้านให้ช่างไฟที่มีใบอนุญาตทำ','Experiment at low voltage (5–12 V) only. Never connect 220 V mains to these circuits; mains work is for a licensed electrician.')+'</p>';
+  $('#ws-parts').innerHTML='<div class="kitbar"><button type="button" id="kitAll" class="kitbtn">🛒 '+L('ใส่อุปกรณ์ทั้งชุดของแล็บนี้ลงตะกร้า','Add this lab\'s whole kit to my list')+'</button><span class="mut">'+L('บอร์ด + อุปกรณ์ทุกชิ้นของบทนี้ แล้วเลือกร้านซื้อรวมในตะกร้า ปรับจำนวนได้','Board + every part of this lab; pick a shop and adjust quantities in the list')+'</span></div>'+CDParts.list(items,S.lang)+'<p class="cdp-d">'+L('ทดลองที่แรงดันต่ำ (5–12 V) เท่านั้น ห้ามต่อไฟบ้าน 220 V เข้ากับวงจรเหล่านี้ งานไฟบ้านให้ช่างไฟที่มีใบอนุญาตทำ','Experiment at low voltage (5–12 V) only. Never connect 220 V mains to these circuits; mains work is for a licensed electrician.')+'</p>';
   $('#ws-next').innerHTML='<p>'+esc(T(lab.next))+'</p>'+(lab.link?'<p><a class="lk" href="/picks/?lang='+S.lang+'#p-'+lab.link+'">'+L('ดูโปรเจกต์และรายการอุปกรณ์ใน Picks →','See the project and parts list in Picks →')+'</a></p>':'');
   renderPanel();
   syncBtns();
@@ -1952,6 +1953,10 @@ $('#panel').addEventListener('change',function(e){var t=e.target;if(!t.classList
   SIM.repin(t.dataset.role,t.value);syncConsts();SIM.stop();SIM.start(editor.value);build3D(true);renderWorkspace();
   var kind=S.lab.roles[t.dataset.role];if(kind==='pwm'&&!SIM.isPwm(t.value))$('#err').textContent='';
 });
+document.addEventListener('click',function(e){var k=e.target.closest('#kitAll');if(!k)return;
+  var bs=$$('#ws-parts .cdp-add');var n=0;bs.forEach(function(b){if(!b.classList.contains('on')){b.click();n++}});
+  var fab=document.getElementById('cdp-fab');if(fab)setTimeout(function(){fab.click()},150);
+  k.textContent='✓ '+L('ใส่ครบ '+bs.length+' รายการแล้ว (เปิดตะกร้าให้แล้ว)','Added '+bs.length+' items (list opened)')});
 /* ---------- init ---------- */
 function modeLabel(){var b=$('#bMode');if(b)b.textContent=S.manual?L('⚡ กลับโหมดต่ออัตโนมัติ','⚡ Back to auto-wiring'):L('🔌 ต่อสายเอง','🔌 Wire it yourself')}
 function init(){
