@@ -849,9 +849,9 @@ H.buildBoard=function(bid){
   var chipName=d.decor(g,L);
   // silkscreen + pin labels drawn into one transparent texture
   var tex=H.flat(L,W,PX,function(c,px){
-    c.fillStyle='rgba(255,255,255,.9)';c.font='bold '+Math.round(0.85*px)+'px Arial,sans-serif';c.textAlign='left';c.textBaseline='middle';
+    c.fillStyle='rgba(255,255,255,.9)';c.font='bold '+Math.round(0.95*px)+'px Arial,sans-serif';c.textAlign='left';c.textBaseline='middle';
     c.fillText(d.name,L*px*0.30,W*px*0.5);
-    c.font='bold '+Math.round(0.62*px)+'px Arial,sans-serif';
+    c.font='bold '+Math.round(0.74*px)+'px Arial,sans-serif';
     function row(pins,z,up){pins.forEach(function(p){var x=(p.x)*px,y=(z+W/2)*px;
       c.save();c.translate(x,y+(up?-0.55*px:0.55*px));c.rotate(-Math.PI/2);c.textAlign=up?'left':'right';
       var col=/^(GND|AGND)$/.test(p.l)?'#ffd4d4':/^(5V|3V3|3V3E|VIN|VBUS|VSYS|VB|IOREF|VREF)$/.test(p.l)?'#ffe08a':'#ffffff';
@@ -1766,7 +1766,7 @@ function build3D(keepCam){
 }
 function setView(kind){
   if(!R.ready||!S.circ)return;var b=S.circ.bounds,B=S.circ.board,cx=(b.x0+b.x1)/2,cz=(b.z0+b.z1)/2,t,pos;
-  if(kind==='board'){var d=Math.max(B.len*0.95,B.wid*2.2,22);t=[0,0,0];pos=[0,d*0.95,d*0.62]}
+  if(kind==='board'){var d=Math.max(B.len*0.78,B.wid*1.9,22);t=[0,0,0];pos=[0,d*1.0,d*0.08]}
   else if(kind==='plate'){var w=b.x1-b.x0,zz=S.circ.z0+(b.z1-S.circ.z0)/2,d2=Math.max(w*0.8,(b.z1-S.circ.z0)*1.5,30);t=[0,0,zz];pos=[0,d2*0.95,zz+d2*0.6]}
   else if(kind==='top'){var w2=b.x1-b.x0,d3=Math.max(w2*0.95,(b.z1-b.z0)*1.6,40);t=[cx,0,cz];pos=[cx,d3*1.15,cz+0.1]}
   else{var w3=b.x1-b.x0,d4=Math.max(w3*0.82,(b.z1-b.z0)*1.5,40);t=[cx,0,cz];pos=[cx,d4*0.95,cz+d4*0.58]}
