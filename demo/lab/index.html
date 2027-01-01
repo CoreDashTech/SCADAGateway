@@ -222,7 +222,7 @@ pre .k{color:#ff7ab6}pre .s{color:#9cf0b4}pre .c{color:#5a6a8f}pre .n{color:#ffc
 <div id="sr" class="sr-only" aria-live="polite" role="status"></div>
 <div id="dark" class="dark" hidden><div><b>🌑 โหมดโลกมืด</b><br>หลับตา แล้วใช้หูนำทาง — แบบที่ผู้พิการทางสายตาใช้งานจริง<br><small>Esc ออก · ← → เปลี่ยนอุปกรณ์ · 1–5 เลือกสถานการณ์ · T สลับสวิตช์ · S ฟังสถานะ · G ฟังกราฟ</small></div></div>
 <div class="wrap">
-  <div class="eyebrow">CoreDash Demo Lab · จำลองการทำงานแบบ 3 มิติ</div>
+  <div class="eyebrow">CoreDash Demo Lab · จำลองการทำงานแบบ 3 มิติ <span id="cdLang" style="float:right;font-size:13px"><a href="?lang=th" data-l="th" style="color:inherit">ไทย</a> | <a href="?lang=en" data-l="en" style="color:inherit">EN</a></span></div>
   <h1>ห้องแล็บ IoT <span>81 อุปกรณ์</span> สำหรับเด็กประถม–มัธยม</h1>
   <p class="lead">เลือกจาก 81 อุปกรณ์ใน 11 หมวด (รวมโหมด LifeGuard พิทักษ์ชีวิต, SafeZone คัดกรองภัย และหมวดเชื่อมทุกสังคม) แล้วลองปรับสถานการณ์ดูได้เลย ระบบจะจำลองให้เห็นทั้งเซ็นเซอร์อ่านค่า บอร์ด ESP32 ประมวลผล ข้อมูลวิ่งผ่าน Wi‑Fi / MQTT เข้า CoreDash Cloud และแอปมือถือที่อัปเดตเรียลไทม์ ลากเพื่อหมุนดูมุมต่าง ๆ ได้รอบทิศ</p>
 
@@ -2405,6 +2405,9 @@ camera.position.set(...DEV[hi>=0?hi:0].cam);camAnim=null;controls.target.set(...
 frame();
 })();
 </script>
+<script id="cd-en-loader">(function(){var en=false;try{var l=new URLSearchParams(location.search).get('lang');if(l)localStorage.setItem('cdw.lang',/^en/i.test(l)?'en':'th');l=l||localStorage.getItem('cdw.lang');en=!!(l&&/^en/i.test(l))}catch(e){}
+document.querySelectorAll('#cdLang a').forEach(function(a){var on=(a.dataset.l==='en')===en;a.style.fontWeight=on?'800':'400';a.style.textDecoration=on?'underline':'none'});
+if(en){var s=document.createElement('script');s.src='en.js';document.body.appendChild(s)}})();</script>
 <a id="cd-home" href="../../" aria-label="กลับหน้าหลัก" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:rgba(15,23,42,.88);color:#fff;font:600 13px/1 system-ui,Sarabun,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)"><span aria-hidden="true">🏠</span><span class="cd-hl">หน้าหลัก</span></a>
 <script id="cd-home-js">(function(){var l,a=document.getElementById('cd-home');try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('cdw.lang')}catch(e){}if(l&&/^en/i.test(l)){a.querySelector('.cd-hl').textContent='Home';a.setAttribute('aria-label','Home');a.setAttribute('href',a.getAttribute('href')+'en.html')}})();</script>
 </body>

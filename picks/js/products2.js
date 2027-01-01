@@ -158,7 +158,19 @@ window.PICK_PATHS=[
  {t:'ทำความเข้าใจ Modbus RTU/TCP|Understand Modbus RTU/TCP',items:[],link:['../modbus/','CoreDash Modbus']},
  {t:'ทดสอบอ่านค่าจากพีซี|Test reads from a PC',items:['usb485','rs485']},
  {t:'ต่อเซนเซอร์และมิเตอร์|Wire sensors and meters',items:['npk','pressure','clamp','psu','enclosure']},
- {t:'ส่งขึ้น SCADA|Send it to SCADA',items:[],link:['../hydrolink/','CoreDash HydroLink']}]}];
+ {t:'ส่งขึ้น SCADA|Send it to SCADA',items:[],link:['../hydrolink/','CoreDash HydroLink']}]},
+{n:'เส้นทาง 5: จาก ESP32 ไปเกตเวย์อุตสาหกรรม (ต่อจากเส้นทาง 4)|Path 5: From ESP32 to an industrial gateway',a:['i','m','t','s'],steps:[
+ {t:'เริ่มที่ ESP32: ส่งเซนเซอร์ขึ้น AWS สั่งรีเลย์กลับ|Start with the ESP32: send sensors to AWS, switch relays back',items:['esp32','relay','usbttl'],link:['../esp32-lab.html?lang=','ESP32 Lab']},
+ {t:'ลองจำลอง 81 อุปกรณ์ให้เห็นภาพก่อนซื้อ|Try 81 simulated devices before you buy anything',items:[],link:['../demo/lab/index.html?lang=','Demo Lab']},
+ {t:'เรียน Modbus RTU/TCP และทดสอบอ่านค่า|Learn Modbus RTU/TCP and test reads',items:['usb485','rs485','multimeter'],link:['../modbus/?lang=','Modbus']},
+ {t:'ทำเกตเวย์ด้วย Raspberry Pi ใช้ SSD กันการ์ดเสีย|Build the gateway on a Raspberry Pi, use an SSD to avoid card wear',items:['rpi','ssd','enclosure'],link:['../pi-lab.html?lang=','Pi Lab']},
+ {t:'เลือกเกตเวย์ให้ตรงงาน (Pi, ESP32, มินิพีซี) และทำทีละแล็บ|Choose the right gateway (Pi, ESP32, mini PC) and build one lab at a time',items:[],link:['../gateway-lab.html?lang=','Gateway Lab']},
+ {t:'ส่งขึ้น SCADA หรือให้ CoreDash ช่วยออกแบบ|Send it to SCADA or ask CoreDash to design it',items:[],link:['../hydrolink/','HydroLink'],more:[['../','ปรึกษา CoreDash|Ask CoreDash']]}]},
+{n:'เส้นทาง 6: ครูและห้องเรียน IoT|Path 6: Teachers and the IoT classroom',a:['t','s'],steps:[
+ {t:'เปิดดูตัวอย่าง 81 อุปกรณ์ให้นักเรียนลองปรับค่า|Let students play with 81 simulated devices',items:[],link:['../demo/lab/index.html?lang=','Demo Lab']},
+ {t:'ทำจริงด้วย ESP32 ที่แรงดันต่ำ 5–12 V เท่านั้น|Build it for real with an ESP32, 5 to 12 V only',items:['esp32','breadboard','multimeter'],link:['../esp32-lab.html?lang=','ESP32 Lab']},
+ {t:'ดูรายการอุปกรณ์และงบของโปรเจกต์ห้องเรียน|See the parts list and budget for the classroom project',items:[],link:['#p-classroom','โปรเจกต์ห้องเรียน|Classroom project']},
+ {t:'ต่อยอดเป็นสถานีอากาศประจำโรงเรียน|Extend it into a school weather station',items:['dht','raingauge','lux'],link:['#p-weather','สถานีอากาศ|Weather station']}]}];
 /* ---------- demos ---------- */
 window.PICK_DEMOS=[
  {i:'❄️',n:'จำลอง 3 มิติ: ระบบโซลาร์ปั๊มน้ำสั่งงานทางไกล|3D simulator: remote solar pump system',d:'ลองเปิด-ปิดปั๊มและวาล์ว ดูน้ำไหลเหมือนจริง|Switch the pump and valves and watch water flow',h:'../farm/#install'},

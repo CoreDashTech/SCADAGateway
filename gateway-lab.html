@@ -2327,9 +2327,22 @@ function updLive(){const l=lab();['','P'].forEach(s=>{const b=$('lvBig'+s);if(b)
  const lc=document.querySelectorAll('#p_labs [data-lc]');lc.forEach(b=>{b.classList.toggle('ghost',(b.dataset.lc==='on')!==LV.on);});}
 /* ---------- panels ---------- */
 function tagOf(l){return (l.g==='in'?'⬆️ '+T('อินพุต','Input'):l.g==='out'?'⬇️ '+T('เอาต์พุต','Output'):'↕️ '+T('อินพุต+เอาต์พุต','In + Out'))+(l.bat?' · 🔋':'');}
+function labParts(l){
+ if(!window.CDParts)return '';CDParts.base='/';
+ const TH=/[\u0e00-\u0e7f]/,RISK=/contactor|แมกเนติก|mains|ไฟบ้าน|\b(220|230|380) ?V|triac|SSR/i;
+ const items=(l.parts||[]).map(p=>{
+  let th=p,en=p;if(TH.test(p)&&p.indexOf(' / ')>0){const k=p.indexOf(' / ');th=p.slice(0,k).trim();en=p.slice(k+3).trim();}
+  else if(TH.test(p)){en=p.replace(/[\u0e00-\u0e7f]+/g,' ').replace(/\s+/g,' ').trim()||p;}
+  const t=lang==='th'?th:en;
+  if(/^ESP32 devkit/i.test(en))return{t:T('บอร์ด ESP32 DevKit','ESP32 DevKit board'),q:'ESP32 DevKit 30 ขา',e:'ESP32 DevKit 30 pin',pick:'esp32'};
+  if(RISK.test(en)||RISK.test(th))return{t:t,nobuy:true};
+  const q=en.replace(/\s*\(.*?\)\s*/g,' ').replace(/\s+/g,' ').trim()||en;
+  return{t:t,q:q,e:q};});
+ const mw=(l.cat==='energy'||l.id==='ct')?`<div class="warnb">⚡ ${T('Lab นี้เกี่ยวกับกระแสไฟฟ้า: การคล้อง CT หรือวัดสายไฟบ้านต้องให้ช่างไฟที่มีใบอนุญาตทำ ลองกับสายแรงดันต่ำก่อน','This lab is about electrical current: clamping a CT or measuring mains wiring must be done by a licensed electrician. Practise on low-voltage wiring first.')}</div>`:'';
+ return `<div class="vcard">${mw}<h3>🛍 ${T('อุปกรณ์ของ Lab นี้','Parts for this lab')}</h3>${CDParts.list(items,lang)}<p class="cdp-d">${T('ทดลองที่แรงดันต่ำก่อนเสมอ งานไฟ 220 V ให้ช่างไฟที่มีใบอนุญาตทำ · ดูแคตตาล็อกเพิ่มเติม','Always test at low voltage first. Mains (220 V) work is for a licensed electrician · more parts in the ')}<a href="/picks/?lang=${lang}#catalog">${T('แคตตาล็อก Picks →','Picks catalogue →')}</a></p></div>`;}
 function pLABS(){const l=lab(),bat=isBat();
  const chips=[['all',T('ทั้งหมด','All')+' '+LABS.length],['in','⬆️ '+T('อินพุต','Inputs')],['out','⬇️ '+T('เอาต์พุต','Outputs')],['bat','🔋 '+T('ใช้แบตเตอรี่ได้','Battery-capable')]];
- const secs=[['sim','🧊',T('จำลอง 3D','3D simulation')],['wire','🔌',T('ต่อสาย','Wiring')],['mcu','💻',T('โค้ด ESP32','ESP32 code')],['broker','☁️',T('ฝั่ง AWS','AWS side')],['steps','📋',T('ทีละขั้น','Step by step')]];
+ const secs=[['sim','🧊',T('จำลอง 3D','3D simulation')],['wire','🔌',T('ต่อสาย','Wiring')],['mcu','💻',T('โค้ด ESP32','ESP32 code')],['broker','☁️',T('ฝั่ง AWS','AWS side')],['steps','📋',T('ทีละขั้น','Step by step')],['buy','🛍',T('ซื้ออุปกรณ์','Parts')]];
  let body='';
  if(LB.sec==='sim')body=`<div class="stg"><div><div class="vcard" style="padding:.6rem"><canvas id="cvl" width="1000" height="640" style="width:100%;height:auto;border-radius:12px;display:block;touch-action:pan-y;cursor:grab" aria-label="3D lab"></canvas><div class="vtm" style="margin-top:.5rem"><button id="bAutoL"></button><button data-rot="-1">⟲</button><button data-rot="1">⟳</button></div></div>${bat?`<div class="vcard"><h3>🔋 ${T('แบตเตอรี่จำลอง','Simulated battery')}</h3><div id="lvBat"></div><p style="margin:.4rem 0"><b>${T('ประมาณอายุใช้งาน','Estimated life')}:</b> ≈ ${estDays().toFixed(0)} ${T('วัน','days')} <span class="why">(${avgmA().toFixed(2)} mA ${T('เฉลี่ย','avg')} · ${CS.mah} mAh · ${T('ตื่นทุก','wake every')} ${LB.iv} ${T('นาที','min')})</span></p><p class="why">${T('คำนวณจากค่าในแท็บ "ไฟ/แบตเตอรี่" เป็นตัวเลขสมมติ ต้องวัดจริง','Computed from the numbers in the Power tab; they are assumptions, measure yours.')}</p></div>`:''}</div>
 <div><div class="vcard"><h3>🖥️ ${T('มุมมอง CoreDash (เว็บ)','CoreDash view (web)')}</h3>${cdCard('')}</div><div class="vcard"><h3>📱 ${T('มุมมองแอปมือถือ','Phone app view')}</h3><div class="lph">${cdCard('P')}</div></div></div></div>
@@ -2337,6 +2350,7 @@ function pLABS(){const l=lab(),bat=isBat();
 <div class="warnb">🧪 ${T('ค่าและการ์ดในภาพนี้เป็นการจำลอง การ์ดจริงอยู่ที่หน้า cloud.html (CoreDash Cloud) ซึ่งต้องใช้ Backend v1.1','Values and cards here are simulated. The real cards are on the cloud.html page (CoreDash Cloud), which needs Backend v1.1.')}</div>`;
  else if(LB.sec==='wire')body=`<div class="vcard"><h3>🔌 ${T('ผังต่อสาย','Wiring')}</h3>${labWire(l)}${l.warn?box('warnb','⚠️ '+l.warn[lang==='th'?0:1]):''}</div><div class="vcard"><h3>💡 ${T('ไอเดียนำไปใช้','Where to use it')}</h3><p>${l.idea[L()]}</p></div><div class="vcard"><h3>🧰 ${T('รายการของ','Parts')}</h3>${ul(l.parts)}</div>`;
  else if(LB.sec==='mcu')body=`${l.bat?`<div class="vcard"><h3>🔋 ${T('เลือกโหมดไฟ','Power mode')}</h3>${modeBar()}</div>`:''}<div class="vcard"><h3>💻 ${T('โค้ด ESP32 (Arduino)','ESP32 code (Arduino)')}</h3><p>${T('ไลบรารีที่ต้องติดตั้ง','Libraries')}: ${['PubSubClient'].concat(l.libs).map(x=>ci(x)).join(' ')}</p>${CBK('esp32-'+l.id+(bat?'-deepsleep':'')+'.ino','cpp',mcuCode(l,bat,LB.iv))}</div>${bat?box('tip','💡 '+T('ตอนหลับลึก ESP32 รับคำสั่งจาก CoreDash ไม่ได้ และข้อความ QoS 0 ที่ส่งมาตอนนั้นจะหายไป เหมาะกับงานที่ "ส่งค่ารายงาน" เท่านั้น ถ้าต้องสั่งงานให้ใช้ไฟบ้านหรือโหมด light sleep','While in deep sleep the ESP32 cannot receive commands and QoS 0 messages sent then are lost, so this suits “report only” jobs. For control use mains power or light sleep.')):''}`;
+ else if(LB.sec==='buy')body=labParts(l);
  else if(LB.sec==='broker')body=brokerHTML(l);
  else body=`${l.bat?`<div class="vcard"><h3>🔋 ${T('เลือกโหมดไฟ','Power mode')}</h3>${modeBar()}</div>`:''}${steps('glb_'+l.id+(bat?'b':'m'),stepsFor(l,LB.mode==='batt',LB.iv))}`;
  return `<h2>🧪 ${T(LABS.length+' Lab ESP32 → AWS IoT Core → CoreDash',LABS.length+' ESP32 labs → AWS IoT Core → CoreDash')}</h2>
