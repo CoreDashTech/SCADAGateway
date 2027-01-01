@@ -1,8 +1,8 @@
 /* ยางพารา */
-#rubber .rbtabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 16px}
-#rubber .rbtabs button{font:600 .98rem 'Prompt','Sarabun',sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
-#rubber .rbtabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-#rubber .rbtabs button:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+#rubber .rbtabs,#real .rbtabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 16px}
+#rubber .rbtabs button,#real .rbtabs button{font:600 .98rem 'Prompt','Sarabun',sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+#rubber .rbtabs button.on,#real .rbtabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#rubber .rbtabs button:focus-visible,#real .rbtabs button:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
 .rbp[hidden]{display:none}
 .rb-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:12px 0}
 .rb-gal figure{margin:0;background:#fff;border:1px solid #E3E7EF;border-radius:14px;overflow:hidden;box-shadow:var(--sh)}

@@ -1,0 +1,38 @@
+/* ทำจริง · ปลูกอะไรดี · หาตลาด · พึ่งพาตัวเอง  (ตัวอักษรใหญ่ อ่านง่าย) */
+#real{background:#fff;border-top:1px solid #E3E7EF}
+#real .lead{font-size:1.2rem;color:#2c3a63}
+#real p,#real li{font-size:1.06rem;line-height:1.75}
+#real h3{font-size:1.3rem;margin:.2em 0 .5em}
+.rl-clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;margin:14px 0}
+.rl-clip{margin:0;background:#fff;border:1px solid #dfe5f2;border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
+.rl-v{background:#000;aspect-ratio:9/16;max-height:520px}
+.rl-v video{width:100%;height:100%;object-fit:cover;display:block}
+.rl-clip figcaption{padding:12px 14px 14px}
+.rl-clip h3{font-size:1.15rem;line-height:1.35;margin:0 0 6px}
+.rl-clip p{margin:.3em 0;font-size:1rem}
+.rl-big{background:var(--okbg);border:2px solid #bfe6d4;border-radius:14px;padding:14px 18px;font-size:1.12rem;line-height:1.8;color:#0b4d37}
+.rl-crops{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.rl-crop{background:#fff;border:1px solid #dfe5f2;border-radius:14px;padding:12px 14px}
+.rl-crop h4{margin:0 0 4px;font:600 1.1rem 'Prompt',sans-serif;color:var(--navy)}
+.rl-crop p{margin:.2em 0;font-size:.98rem;line-height:1.6}
+.rl-tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.rl-tags span{background:var(--soft);color:var(--navy);border-radius:999px;padding:2px 10px;font-size:.85rem}
+.rl-top{background:#fff;border:2px solid var(--blue);border-radius:16px;padding:14px 16px;margin:0 0 10px}
+.rl-top h4{margin:0 0 4px;font:600 1.2rem 'Prompt',sans-serif;color:var(--navy)}
+.rl-top .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-right:8px}
+.rl-top p{margin:.25em 0}
+.rl-top .w{color:#8d1a1a}
+.rl-stp li{font-size:1.06rem}
+.rl-layers{display:grid;gap:8px}
+.rl-l{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-radius:14px;color:#fff;font-size:1.08rem}
+.rl-l b{font:600 1.2rem 'Prompt',sans-serif;min-width:120px}
+.rl-l.l1{background:#0E9F8E;width:70%}.rl-l.l2{background:#1F8F5A;width:80%}.rl-l.l3{background:#1F5FFF;width:90%}.rl-l.l4{background:#0A2463;width:100%}
+@media(max-width:700px){.rl-l.l1,.rl-l.l2,.rl-l.l3,.rl-l.l4{width:100%}}
+.rl-ul{margin:6px 0;padding-left:1.2em}.rl-ul li{margin:.35em 0}
+.rl-todo label{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #dfe5f2;border-radius:12px;padding:12px 14px;margin:0 0 8px;font-size:1.06rem;cursor:pointer}
+.rl-todo input{width:24px;height:24px;flex:none;margin-top:3px}
+.rl-todo input:checked+span{text-decoration:line-through;color:#6b7691}
+.rl-msg{width:100%;font:inherit;font-size:1rem;padding:10px;border:1.5px solid #c9d3ea;border-radius:10px;background:#f7faff;margin-top:8px;resize:vertical}
+#buyTbl input{font:inherit;width:100%;min-width:120px;padding:6px 8px;border:1.5px solid #c9d3ea;border-radius:8px;min-height:38px}
+#buyTbl td:first-child{white-space:nowrap;font-weight:600}
+@media print{body *{visibility:hidden}#buyTbl,#buyTbl *{visibility:visible}#buyTbl{position:absolute;left:0;top:0;width:100%}}
