@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/sim.css?v=11">
 <link rel="stylesheet" href="css/rubber.css?v=13">
 <link rel="stylesheet" href="css/real.css?v=13">
+<link rel="stylesheet" href="css/carbon.css?v=16">
 </head>
 <body id="top">
 
@@ -28,7 +29,7 @@
     </div>
   </div></div>
   <nav class="sec" aria-label="เมนูในหน้านี้"><div class="tw1">
-    <a href="#plot">แปลงจริง</a><a href="#steps">เริ่มยังไง</a><a href="#crops">ปลูกอะไรดี</a><a href="#water">ระบบน้ำ</a><a href="#sim">จำลอง 3D</a><a href="#real">ทำจริง/ตลาด</a><a href="#rubber">ยางพารา</a><a href="#calc">คิดเลขเอง</a><a href="#cam">ดูแปลงทางไกล</a><a href="#why">ทำไมเกษตรกรไทยจน</a><a href="#care">ข้อควรระวัง</a>
+    <a href="#plot">แปลงจริง</a><a href="#steps">เริ่มยังไง</a><a href="#crops">ปลูกอะไรดี</a><a href="#water">ระบบน้ำ</a><a href="#sim">จำลอง 3D</a><a href="#real">ทำจริง/ตลาด</a><a href="#rubber">ยางพารา</a><a href="#carbon">คาร์บอนเครดิต</a><a href="#calc">คิดเลขเอง</a><a href="#cam">ดูแปลงทางไกล</a><a href="#why">ทำไมเกษตรกรไทยจน</a><a href="#care">ข้อควรระวัง</a>
   </div></nav>
 </header>
 
@@ -534,6 +535,149 @@
   <div class="rb-lb" id="rbLb"><button aria-label="ปิด">✕</button><img alt=""></div>
 </div></section>
 
+<section id="carbon"><div class="wrap">
+  <div class="kicker">คาร์บอนเครดิต · ต้นไม้ที่เข้าข่าย · ขั้นตอนจริง · CoreDash ช่วยอะไร</div>
+  <h2>ต้นไม้ในสวน เป็นรายได้เสริมจากคาร์บอนได้แค่ไหน</h2>
+  <p class="lead">คาร์บอนเครดิตคือใบรับรองว่าต้นไม้ดูดก๊าซเรือนกระจกไว้จริงตามปริมาณที่ตรวจสอบแล้ว ซื้อขายได้ แต่ไม่ใช่เงินง่าย ๆ สวน 5 ไร่ต้องรวมกลุ่มกับโครงการใหญ่ ส่วนนี้บอกตามจริงว่า ต้นไหนเข้าข่าย ใครตรวจ ต้องทำอะไร และคำนวณให้เห็นว่าได้เท่าไร</p>
+  <div class="cb-alert"><b>อ่านก่อน:</b> ตัวเลขในส่วนนี้เป็นค่าประมาณจากข่าวและคู่มือของหน่วยงานรัฐ ไม่ใช่คำรับรองรายได้ ก่อนลงมือจริงต้องโทรถาม อบก. หรือ กยท. เพื่อยืนยันเงื่อนไขล่าสุดเสมอ</div>
+
+  <div class="rbtabs" role="tablist" aria-label="หัวข้อคาร์บอนเครดิต">
+    <button role="tab" data-p="trees" class="on" aria-selected="true">🌳 ต้นไหนเข้าข่าย</button>
+    <button role="tab" data-p="d3" aria-selected="false">🧊 3D ต้นไม้ดูดคาร์บอน</button>
+    <button role="tab" data-p="steps" aria-selected="false">🧭 ขั้นตอนและหน่วยงาน</button>
+    <button role="tab" data-p="calc" aria-selected="false">🧮 คิดเลขสวนของคุณ</button>
+    <button role="tab" data-p="cd" aria-selected="false">🛰️ CoreDash ช่วยอะไร</button>
+  </div>
+
+  <!-- 1 ต้นไหน -->
+  <div class="rbp" id="cbp-trees">
+    <div class="cb-two">
+      <div>
+        <h3>พืชในสวนของคุณ แต่ละชนิดสถานะเป็นอย่างไร</h3>
+        <div class="cb-cards">
+          <div class="cb-card ok"><h4>🌳 ยางพารา <span class="cb-st">มีโครงการจริงแล้ว</span></h4><p>กยท. ทำโครงการนำร่องในสวนยาง 3 จังหวัด รวมประมาณ 43,000 ไร่ และส่งเข้า อบก. แล้ว มีตัวเลขการดูดซับตามอายุต้นชัดเจน ต้นอายุ 16–20 ปีเฉลี่ยประมาณ 1.08 ตัน CO₂ ต่อไร่ต่อปี</p><p><b>สวนคุณ (อายุประมาณ 18 ปี):</b> อยู่ในกลุ่มนี้ แต่ต้องเข้าผ่าน กยท. หรือกลุ่มที่มีโครงการอยู่ ไม่ควรยื่นเองคนเดียว</p></div>
+          <div class="cb-card ok"><h4>🌲 ยางนา และไม้ยืนต้นป่า <span class="cb-st">เข้าข่ายตามหลักการ</span></h4><p>โครงการปลูกต้นไม้และฟื้นฟูป่าเป็นกิจกรรมที่ T-VER รองรับ ไม้โตยาวอย่างยางนาสะสมคาร์บอนในเนื้อไม้ได้มาก</p><p><b>ที่ยังไม่รู้:</b> ผมไม่พบตัวเลขดูดซับของยางนาที่หน่วยงานรับรอง ต้องให้ผู้ประเมินวัดจริงในสวนคุณ และต้องถาม อบก. เรื่องขนาดแปลงขั้นต่ำ ต้นบนคันนาน้อยต้นมักต้องรวมกับแปลงอื่น</p></div>
+          <div class="cb-card wn"><h4>🥥 มะพร้าว <span class="cb-st">ยังไม่ยืนยัน</span></h4><p>เป็นไม้ยืนต้นที่เก็บคาร์บอนในลำต้นและทางใบ แต่หน้าคู่มือ T-VER ภาคเกษตรที่ผมอ่านไม่ได้กล่าวถึงมะพร้าวโดยตรง ต้องถาม อบก. ว่ามีวิธีคำนวณที่รองรับหรือยัง</p><p><b>อย่าวางแผนเงินจากมะพร้าว</b> จนกว่าจะได้คำตอบเป็นลายลักษณ์อักษร</p></div>
+          <div class="cb-card wn"><h4>🎋 ไผ่ ไม้ผล ผักหวาน <span class="cb-st">ต้องตรวจเป็นรายชนิด</span></h4><p>คู่มือภาคเกษตรของกรมวิชาการเกษตรกล่าวถึงไม้ผลยืนต้น เช่น ทุเรียน มะม่วง ยางพารา ปาล์ม แต่เงื่อนไขและวิธีคำนวณของแต่ละพืชต่างกัน</p></div>
+        </div>
+        <h3 style="margin-top:18px">เงื่อนไขที่ต้องมีแน่ ๆ</h3>
+        <ul class="rl-ul">
+          <li>มีสิทธิ์ในที่ดินตามกฎหมาย (โฉนด นส.3 หรือสิทธิที่ใช้ประโยชน์ได้) และมีพิกัดแปลง</li>
+          <li>ภาคเกษตรตามคู่มือ ต้องลดการใช้ปุ๋ยเคมีไนโตรเจนอย่างน้อย 5% เทียบกับช่วงฐาน</li>
+          <li>ต้องรักษาต้นไม้ไว้ตลอดอายุโครงการ ห้ามตัดก่อนครบรอบตัดฟันที่กำหนด</li>
+          <li>ต้องมีข้อมูลต้นไม้เป็นระบบ วัดซ้ำได้ ตรวจย้อนหลังได้</li>
+        </ul>
+      </div>
+      <figure class="cb-fig"><img src="img/carbon_trunk.jpg" alt="ลำต้นยางพาราของจริง มีรอยกรีดและเปลือกต้น" loading="lazy"><figcaption><b>ข้อมูลคาร์บอนเริ่มจากลำต้นจริง</b>ผู้ประเมินจะวัดเส้นรอบวงลำต้นที่ความสูงระดับอก และความสูงต้น แล้วนำไปคำนวณเป็นมวลคาร์บอน ยิ่งสวนจดขนาดต้นไว้สม่ำเสมอ การตรวจยิ่งง่าย</figcaption></figure>
+    </div>
+    <p class="rb-cite">ที่มา: <a href="https://www.bangkokbiznews.com/environment/1034920" target="_blank" rel="noopener">กรุงเทพธุรกิจ โครงการคาร์บอนสวนยาง กยท.</a> · <a href="https://www.opsmoac.go.th/chiangmai-manual-files-462991791802" target="_blank" rel="noopener">กรมวิชาการเกษตร คู่มือ T-VER ภาคเกษตร</a> · <a href="https://ghgreduction.tgo.or.th" target="_blank" rel="noopener">อบก. (TGO)</a></p>
+  </div>
+
+  <!-- 2 3D -->
+  <div class="rbp" id="cbp-d3" hidden>
+    <div class="cb-two2">
+      <div>
+        <div class="rb-3d cb3d" id="cb3d"><div class="rb-msg" id="cb3dmsg" hidden>เครื่องนี้แสดงฉาก 3 มิติไม่ได้ ใช้ตารางด้านข้างแทนได้</div><div class="rb-hud" id="cbHud"></div><div class="rb-tag">ลากเพื่อหมุน · บีบนิ้วเพื่อซูม</div></div>
+      </div>
+      <div class="rb-ctl">
+        <h3>ปรับดูว่าต้นไม้โตแล้วเกิดอะไร</h3>
+        <label>ชนิดต้นไม้</label>
+        <div class="cb-seg" id="cbKind"><button data-k="rubber" class="on">ยางพารา</button><button data-k="yang">ยางนา</button><button data-k="coco">มะพร้าว</button></div>
+        <label for="cbAge">อายุต้น: <b id="cbAgeV">18</b> ปี</label>
+        <input type="range" id="cbAge" min="1" max="25" value="18">
+        <div class="cb-read" id="cbRead"></div>
+        <p class="cb-small">เม็ดสีเทาที่ลอยเข้าหาเรือนยอดคือ CO₂ ยิ่งดูดซับมาก เม็ดยิ่งเยอะ ภาพนี้ใช้เพื่อเข้าใจหลักการ ไม่ใช่การวัดจริง</p>
+      </div>
+    </div>
+    <h3 style="margin-top:16px">ยางพารา ดูดซับต่างกันตามอายุ (ตันCO₂ต่อไร่ต่อปี)</h3>
+    <div class="cb-bars" id="cbBars"></div>
+    <p class="cb-small">ต้นอายุ 6–10 ปีดูดซับมากสุด ต้นแก่ดูดซับรายปีลดลง แต่ตัวเลขนี้เป็นค่าเฉลี่ยจากการศึกษา ไม่ใช่ค่าของสวนคุณ</p>
+    <p class="rb-cite">ที่มา: <a href="https://www.bangkokbiznews.com/environment/1034920" target="_blank" rel="noopener">กรุงเทพธุรกิจ (ค่าเฉลี่ยตามอายุจาก กยท.)</a></p>
+  </div>
+
+  <!-- 3 ขั้นตอน -->
+  <div class="rbp" id="cbp-steps" hidden>
+    <h3>7 ขั้นตอน ตั้งแต่วันนี้จนขายเครดิต</h3>
+    <ol class="cb-steps">
+      <li><b>ถามก่อน (สัปดาห์นี้)</b><p>โทร กยท. สำนักงานในพื้นที่ ถามว่าสวนยาง 5 ไร่ ขึ้นทะเบียนกับ กยท. แล้วหรือยัง และมีโครงการคาร์บอนที่รับสมาชิกเพิ่มไหม</p><span class="who">ใคร: กยท. ในพื้นที่ · ค่าใช้จ่าย: 0 บาท</span></li>
+      <li><b>เตรียมเอกสารที่ดินและพิกัด</b><p>หนังสือสิทธิที่ดิน ขอบเขตแปลง พิกัด GPS จำนวนต้นแยกตามชนิดและอายุ</p><span class="who">ใคร: คุณเอง (CoreDash ช่วยจัดข้อมูลได้) · 0 บาท</span></li>
+      <li><b>เลือกทาง: เข้ากลุ่ม หรือทำโครงการเอง</b><p>สวนเล็กเกือบทั้งหมดควรเข้ากลุ่ม เพราะค่าตรวจและค่าจัดทำเอกสารเท่ากันไม่ว่าสวนใหญ่หรือเล็ก</p><span class="who">ใคร: กยท. / กลุ่มเกษตรกร / ผู้รวบรวมโครงการ</span></li>
+      <li><b>สำรวจและตั้ง "กรณีฐาน"</b><p>ตรวจว่าวันนี้สวนมีคาร์บอนสะสมเท่าไร ส่วนที่เพิ่มขึ้นหลังจากนี้คือส่วนที่ขอเครดิตได้ ภาคเกษตรต้องมีข้อมูลย้อนหลังอย่างน้อย 3 ปีตามคู่มือ</p><span class="who">ใคร: ผู้ประเมิน/ที่ปรึกษา</span></li>
+      <li><b>ทำเอกสารโครงการ (PDD) และให้ผู้ตรวจอิสระรับรองความใช้ได้</b><p>ผู้ประเมินภายนอก (VVB) เป็นบุคคลที่สาม ไม่ใช่ อบก. และไม่ใช่ที่ปรึกษา</p><span class="who">ใคร: VVB ที่ อบก. ยอมรับ</span></li>
+      <li><b>ขึ้นทะเบียนโครงการกับ อบก. (TGO)</b><p>ขึ้นทะเบียนเป็น T-VER (มาตรฐานปกติ หรือ Premium T-VER ให้ถามว่าแบบไหนเหมาะกับสวนคุณ)</p><span class="who">ใคร: อบก. · ค่าขึ้นทะเบียนประมาณ 5,000 บาทต่อโครงการ</span></li>
+      <li><b>ติดตามผลทุกปี → ทวนสอบ → รับรองเครดิต → ขาย</b><p>วัดต้นไม้ซ้ำ เก็บหลักฐาน ให้ VVB ทวนสอบ แล้วขอรับรองเครดิตและขายในตลาดสมัครใจ ช่วงเวลาคิดเครดิตของป่าไม้คือ 10 ปี ต่ออายุได้ (ภาคเกษตรตามคู่มือ 7 ปี)</p><span class="who">ใคร: VVB + อบก. · ค่ารับรองเครดิตประมาณ 5,000 บาท</span></li>
+    </ol>
+    <h3>ค่าใช้จ่ายโดยประมาณ (ตามคู่มือภาคเกษตร กรมวิชาการเกษตร)</h3>
+    <table class="rb-tbl cb-tbl"><thead><tr><th>รายการ</th><th>ประมาณ</th></tr></thead><tbody>
+      <tr><td>ขึ้นทะเบียนโครงการกับ อบก.</td><td>5,000 บาท/โครงการ</td></tr>
+      <tr><td>ขอรับรองเครดิต</td><td>5,000 บาท/ครั้ง</td></tr>
+      <tr><td>ผู้ตรวจ VVB (ตรวจความใช้ได้ + ทวนสอบ)</td><td>ตามจำนวนคน-วัน ตัวอย่างตารางประมาณ 15,000 บาท/3–6 คน-วัน ต่อครั้ง</td></tr>
+      <tr><td>ที่ปรึกษาจัดทำเอกสาร</td><td>50,000–100,000 บาท</td></tr>
+    </tbody></table>
+    <p class="cb-small">ค่าใช้จ่ายของโครงการป่าไม้อาจต่างจากตารางนี้ และตัวเลขเปลี่ยนได้ ต้องถาม อบก. และ VVB ที่เลือกอีกครั้ง</p>
+    <div class="cb-agency">
+      <div><h4>อบก. (TGO)</h4><p>ผู้ขึ้นทะเบียนและรับรองเครดิต T-VER ดูคู่มือและรายชื่อ VVB ที่เว็บ</p><a href="https://ghgreduction.tgo.or.th" target="_blank" rel="noopener">ghgreduction.tgo.or.th</a></div>
+      <div><h4>กยท.</h4><p>การยางแห่งประเทศไทย ทำโครงการคาร์บอนในสวนยาง เกษตรกรสมัครผ่านสำนักงานในพื้นที่</p></div>
+      <div><h4>กรมป่าไม้ / ป่าไม้จังหวัด</h4><p>เรื่องทะเบียนไม้เศรษฐกิจ eTree และไม้หวงห้ามอย่างยางนา</p></div>
+      <div><h4>เกษตรอำเภอ / กรมวิชาการเกษตร</h4><p>คู่มือ T-VER ภาคเกษตร และการอบรมเกษตรกร</p></div>
+    </div>
+    <p class="rb-cite">ที่มา: <a href="https://www.opsmoac.go.th/chiangmai-manual-files-462991791802" target="_blank" rel="noopener">กรมวิชาการเกษตร คู่มือ T-VER ภาคเกษตร</a> · <a href="https://ghgreduction.tgo.or.th" target="_blank" rel="noopener">อบก.</a></p>
+  </div>
+
+  <!-- 4 คิดเลข -->
+  <div class="rbp" id="cbp-calc" hidden>
+    <div class="cb-two2">
+      <div class="rb-ctl">
+        <h3>ใส่ตัวเลขสวนของคุณ</h3>
+        <label for="ccRai">พื้นที่ยางพารา (ไร่)</label><input type="number" id="ccRai" value="5" min="1" max="2000">
+        <label for="ccAge">อายุต้นยาง</label>
+        <select id="ccAge"><option value="1.07">1–5 ปี (1.07)</option><option value="1.34">6–10 ปี (1.34)</option><option value="1.21">11–15 ปี (1.21)</option><option value="1.08" selected>16–20 ปี (1.08)</option><option value="0.96">21–25 ปี (0.96)</option></select>
+        <label for="ccPrice">ราคาขายเครดิต (บาท/ตัน CO₂) <span class="cb-small">ช่วงที่พบ 120–175</span></label><input type="number" id="ccPrice" value="150" min="1">
+        <label for="ccShare">ส่วนที่ตกถึงเกษตรกรหลังหักกลุ่ม/ผู้ดำเนินการ (%)</label><input type="number" id="ccShare" value="70" min="1" max="100">
+        <label for="ccCost">ค่าใช้จ่ายของโครงการต่อปี ที่สวนคุณต้องรับ (บาท)</label><input type="number" id="ccCost" value="0" min="0">
+        <p class="cb-small">ถ้าเข้ากลุ่ม ปกติกลุ่มหารค่าตรวจกัน ใส่ 0 ได้ แต่ต้องถามสัญญากลุ่มก่อนว่าหักส่วนแบ่งเท่าไร</p>
+      </div>
+      <div>
+        <div class="cb-out" id="ccOut"></div>
+      </div>
+    </div>
+    <h3>ถ้าทำโครงการเองคนเดียว ต้องมีกี่ไร่ถึงคุ้มค่าตรวจ</h3>
+    <div class="cb-out" id="ccSolo"></div>
+    <p class="cb-small">ตัวเลขราคา: กยท. เคยอ้างค่าเฉลี่ยประมาณ 120 บาท/ตัน ปี 2565 และตลาดซื้อขายนอกตลาด (OTC) ไตรมาส 1 ปีงบ 2568 เฉลี่ยประมาณ 174.52 บาท/ตัน ราคาจริงขึ้นกับคุณภาพโครงการและผู้ซื้อ</p>
+    <p class="rb-cite">ที่มา: <a href="https://www.bangkokbiznews.com/environment/1034920" target="_blank" rel="noopener">อัตราดูดซับตามอายุ</a> · <a href="https://www.opsmoac.go.th/chiangmai-manual-files-462991791802" target="_blank" rel="noopener">ค่าใช้จ่ายตามคู่มือ</a></p>
+  </div>
+
+  <!-- 5 CoreDash -->
+  <div class="rbp" id="cbp-cd" hidden>
+    <div class="cb-big">CoreDash <b>ไม่ใช่</b> ผู้ตรวจรับรอง และออกคาร์บอนเครดิตเองไม่ได้ สิ่งที่ทำได้คือ "ทำให้ข้อมูลของสวนเชื่อถือได้ เป็นระบบ และส่งให้ผู้ตรวจได้ง่าย" ซึ่งเป็นงานที่เกษตรกรรายเล็กทำเองยากที่สุด</div>
+    <div class="cb-two">
+      <div>
+        <h3>CoreDash ช่วยได้ชัด ๆ 5 เรื่อง</h3>
+        <div class="cb-help">
+          <div><span>1</span><div><b>ทะเบียนต้นไม้รายต้น/รายแปลง</b><p>บันทึกชนิด อายุ ขนาดลำต้น พิกัด และภาพถ่ายทุกรอบ เก็บเป็นลำดับเวลา ผู้ประเมินเปิดดูย้อนหลังได้</p></div></div>
+          <div><span>2</span><div><b>เซ็นเซอร์ความชื้นดินและสภาพอากาศ</b><p>วัดดิน ฝน อุณหภูมิ ส่งเข้าแดชบอร์ด ช่วยดูแลต้นให้โตดี ซึ่งคือสิ่งที่ทำให้คาร์บอนเพิ่ม</p></div></div>
+          <div><span>3</span><div><b>แดชบอร์ดดูสวนทางไกล</b><p>ดูสถานะแปลงจากมือถือ เห็นว่าแปลงไหนแล้งหรือน้ำขัง รวมกับระบบน้ำและกล้องที่คุณวางแผนอยู่แล้ว</p></div></div>
+          <div><span>4</span><div><b>บันทึกข้อมูลต่อเนื่อง ส่งออกเป็นไฟล์</b><p>ข้อมูลไม่หาย มีวันที่เวลา ส่งออก CSV ให้ที่ปรึกษาและ VVB ใช้ทำรายงานติดตามผลประจำปี</p></div></div>
+          <div><span>5</span><div><b>รวมหลายสวนเป็นกลุ่ม</b><p>ถ้าเพื่อนบ้านหรือกลุ่มเกษตรกรเข้าด้วยกัน ใช้ระบบเดียวดูหลายแปลง ช่วยให้โครงการรวมกลุ่มจัดการง่ายขึ้น</p></div></div>
+        </div>
+      </div>
+      <div>
+        <h3>ชุดข้อมูลที่ควรเก็บเริ่มวันนี้</h3>
+        <ul class="rl-ul cb-ck">
+          <li>จำนวนต้นยางจริง แยกแปลง แยกปีที่ปลูก</li>
+          <li>เส้นรอบวงลำต้นที่ระดับอก ตัวอย่าง 20–30 ต้น ปีละครั้ง</li>
+          <li>ภาพถ่ายแปลงจุดเดิม มุมเดิม ทุก 6 เดือน</li>
+          <li>ตารางกรีด ปริมาณน้ำยาง การใส่ปุ๋ย (ใช้พิสูจน์เงื่อนไขการลดปุ๋ยเคมี)</li>
+          <li>ประวัติการตัดต้น/ตายของต้นไม้</li>
+          <li>เอกสารที่ดินและพิกัดแปลง</li>
+        </ul>
+        <div class="cb-note"><b>สิ่งที่ผมยืนยันไม่ได้:</b> ผมยังไม่ได้ตรวจว่าอุปกรณ์ของ CoreDash รุ่นไหนเหมาะกับงานนี้โดยตรง และไม่ได้แจ้งราคา ต้องคุยกับทีม CoreDash เรื่องชุดอุปกรณ์และงบ และต้องถาม VVB ว่าข้อมูลรูปแบบไหนที่เขายอมรับ</div>
+        <p><a class="cb-btn" href="https://www.coredashtech.com" target="_blank" rel="noopener">ติดต่อ CoreDash</a></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
 <section id="calc"><div class="wrap">
   <div class="kicker">คิดเลขเอง</div>
   <h2>ลงทุนเท่าไร คืนทุนกี่ปี</h2>
@@ -630,6 +774,6 @@
 </div></footer>
 
 <script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="js/sim.js?v=11"></script><script src="js/farm3d.js?v=11"></script><script src="js/simui.js?v=11"></script>
-<script src="js/photozoom.js?v=11"></script><script src="js/walkvid.js?v=11"></script><script src="js/calc.js?v=11"></script><script src="js/rubber.js?v=12"></script><script src="js/real.js?v=13"></script>
+<script src="js/photozoom.js?v=11"></script><script src="js/walkvid.js?v=11"></script><script src="js/calc.js?v=11"></script><script src="js/rubber.js?v=12"></script><script src="js/real.js?v=13"></script><script src="js/carbon.js?v=16"></script>
 </body>
 </html>
