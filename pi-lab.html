@@ -270,6 +270,8 @@ table.tb{width:100%;border-collapse:collapse}.tb th,.tb td{border-bottom:1px sol
 </main>
 <footer id="foot"></footer>
 
+<script src="/picks/js/links.js"></script>
+<script src="/picks/js/lab-parts.js"></script>
 <script>
 "use strict";
 /* ============ basics ============ */
@@ -632,6 +634,17 @@ function pBUY(){
  [T('ซื้อร้าน IT ให้เขาลงให้ได้ไหม','Can a computer shop set it up?'),T('ร้านน่าจะลงระบบพื้นฐานให้ได้ (ข้อ 1–4 ของคู่มือ) แต่ชุดเกตเวย์ของเราและการเชื่อม AWS ต้องทำเอง ถามร้านก่อนว่าทำให้ไหมและคิดเท่าไร','A shop can probably do the base system (steps 1 to 4), but our gateway stack and the AWS link are yours to do. Ask the shop first whether they do it and what it costs.')]];
  return `<h2>🛒 ${T('รายการซื้อและคำถามที่พบบ่อย','Shopping list and FAQ')}</h2><p class="lead">${T('ผมไม่ใส่ราคา เพราะเปลี่ยนบ่อยและต่างกันตามร้าน ตรวจราคาที่ร้านก่อนสั่ง','No prices here: they change often and differ by shop. Check with the shop before ordering.')}</p>
 <div class="vcard"><div class="tw"><table class="tb"><tr><th>${T('รายการ','Item')}</th><th>${T('ใช้กับ','For')}</th><th>${T('หมายเหตุ','Note')}</th></tr>${rows.map(r=>`<tr><td>${r[L()]}</td><td>${r[2+L()]}</td><td>${r[4+L()]}</td></tr>`).join('')}</table></div></div>
+<div class="vcard"><h3>🛍 ${T("ซื้ออุปกรณ์","Get the parts")}</h3>${window.CDParts?(CDParts.base="/",CDParts.list([
+{t:T("Raspberry Pi 4 (หรือใหม่กว่า)","Raspberry Pi 4 (or newer)"),q:"Raspberry Pi 4",e:"Raspberry Pi 4 Model B",pick:"rpi"},
+{t:T("อะแดปเตอร์ USB-C 5V 3A","USB-C 5V 3A power supply"),q:"อะแดปเตอร์ USB-C 5V 3A Raspberry Pi",e:"Raspberry Pi USB-C 5V 3A power supply"},
+{t:T("การ์ด microSD 16–32 GB ยี่ห้อมีชื่อ","Branded microSD card 16–32 GB"),q:"microSD 32GB SanDisk",e:"microSD card 32GB"},
+{t:T("เคส + ฮีตซิงก์ Raspberry Pi 4","Raspberry Pi 4 case + heatsink"),q:"เคส Raspberry Pi 4 ฮีตซิงก์",e:"Raspberry Pi 4 case heatsink"},
+{t:T("Zigbee USB dongle (ที่ Zigbee2MQTT รองรับ)","Zigbee USB dongle (supported by Zigbee2MQTT)"),q:"Zigbee USB dongle",e:"Zigbee USB dongle Zigbee2MQTT"},
+{t:T("USB-RS485 แบบมีฉนวนแยกไฟ + สายคู่บิดเกลียว","Isolated USB-RS485 adapter + twisted pair"),q:"USB RS485 isolated",e:"USB to RS485 isolated converter"},
+{t:T("สาย LAN","LAN cable"),q:"สาย LAN CAT6",e:"CAT6 ethernet cable"},
+{t:T("บอร์ด ESP32","ESP32 board"),q:"ESP32 DevKit 30 ขา",e:"ESP32 DevKit 30 pin",pick:"esp32"},
+{t:T("SSD ภายนอก (ถ้าใช้ถาวร แทนการ์ด SD)","External SSD (for permanent use instead of the SD card)"),q:"SSD USB 3.0 120GB",e:"USB SSD 120GB",pick:"ssd"}
+],lang)):""}</div>
 <div class="vcard"><h3>❓ ${T('ถามบ่อย','FAQ')}</h3>${faq.map(f=>`<details class="fq"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>
 <div class="warnb">⚡ ${T('งานไฟ 220/380 V ให้ช่างไฟทำเสมอ · อย่าใช้ระบบนี้เป็นระบบหยุดฉุกเฉินหรือความปลอดภัยของชีวิต · วาล์วใช้กับน้ำเท่านั้น','Mains work (220/380 V) is for an electrician · never use this as an emergency-stop or life-safety system · valves are for water only')}</div>`;}
 /* ============ chrome / events ============ */

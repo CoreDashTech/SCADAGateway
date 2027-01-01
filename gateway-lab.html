@@ -290,6 +290,8 @@ table.tb{width:100%;border-collapse:collapse}.tb th,.tb td{border-bottom:1px sol
  <section class="panel" id="p_buy"></section>
 </main>
 <footer id="foot"></footer>
+<script src="/picks/js/links.js"></script>
+<script src="/picks/js/lab-parts.js"></script>
 <script>
 "use strict";
 /* ============ basics ============ */
@@ -607,6 +609,17 @@ ${row('🌐 '+T('หลังจาก AWS (เหมือนกันหมด
 function pBUY(){const faq=[[T('ควรเริ่มจากตัวไหน','Which one should I start with?'),T('ถ้ามี Zigbee หรืออุปกรณ์หลายตัว เริ่มจาก Pi 4 หรือ Pi Zero 2 W ถ้าอ่านมิเตอร์ Modbus 1–3 ตัวและพอเขียนโค้ดได้ ESP32 ถูกและกินไฟน้อยที่สุด','With Zigbee or many devices start with a Pi 4 or Pi Zero 2 W. For 1–3 Modbus meters and a bit of coding, an ESP32 is the cheapest and lowest power.')],[T('ESP32 ทำ Zigbee ได้ไหม','Can an ESP32 do Zigbee?'),T('รุ่นคลาสสิกไม่ได้ ต้องใช้ชิปที่มีวิทยุ 802.15.4 เช่น ESP32-H2 หรือ C6 เกตเวย์ Zigbee แบบ ESP32 ทำได้แต่ใช้ชุดพัฒนาของ Espressif ไม่ใช่ Zigbee2MQTT และชุดของเราไม่รองรับ','Not the classic ESP32; you need a chip with an 802.15.4 radio such as the ESP32-H2 or C6. A Zigbee gateway on ESP32 is possible but uses Espressif’s SDK, not Zigbee2MQTT, and our pack does not cover it.')],[T('ทำไมไม่ใช้ Pi Zero 2 W ทุกงาน','Why not a Pi Zero 2 W everywhere?'),T('RAM 512 MB แน่นถ้ารัน Docker หลายตัว และมีพอร์ต USB เดียว ต้องทดสอบก่อนใช้จริง','512 MB RAM is tight with several Docker containers and it has a single USB port, so test first.')],[T('ราคาเท่าไร','What do they cost?'),T('ราคาเปลี่ยนตามร้านและช่วงเวลา ให้เช็คที่ร้านก่อนซื้อ อ้างอิงเท่าที่ค้นเจอ: Pi Zero 2 W เปิดตัวที่ 15 ดอลลาร์ และ Olimex ESP32-POE รุ่นเดิมเปิดตัวที่ 17.50 ยูโร','Prices vary by shop and time, so check before buying. For reference: the Pi Zero 2 W launched at $15 and the original Olimex ESP32-POE at 17.50 EUR.')],[T('ESP32 ต้องมีใบรับรอง AWS จริงไหม','Does an ESP32 need a real AWS certificate?'),T('ต้อง เป็นการยืนยันตัวตนสองทาง (mutual TLS) ด้วยใบรับรอง กุญแจ และใบรับรองหลักของ Amazon','Yes. AWS uses mutual TLS with a device certificate, a private key and the Amazon root CA.')]];
  return `<h2>🛒 ${T('ซื้ออะไร / ถามบ่อย','What to buy / FAQ')}</h2>
 <div class="vcard"><h3>📋 ${T('ชุดทำเอง ESP32 + RS485','DIY ESP32 + RS485 kit')}</h3>${ul([T('บอร์ด ESP32 พัฒนา 1 ตัว (หรือ ESP32-POE ถ้าต้องการสาย LAN)','1 ESP32 dev board (or an ESP32-POE if you want Ethernet)'),T('โมดูล TTL เป็น RS485 แบบ MAX485 1 ตัว','1 MAX485 TTL-to-RS485 module'),T('อะแดปเตอร์ 5 V และสาย USB','A 5 V adapter and USB cable'),T('กล่องพลาสติกและขั้วต่อสาย','A plastic enclosure and terminals'),T('สายคู่บิดเกลียวสำหรับ RS485','Twisted-pair cable for RS485')])}</div>
+<div class="vcard"><h3>🛍 ${T("ซื้ออุปกรณ์","Get the parts")}</h3>${window.CDParts?(CDParts.base="/",CDParts.list([
+{t:T("บอร์ด ESP32 พัฒนา","ESP32 dev board"),q:"ESP32 DevKit 30 ขา",e:"ESP32 DevKit 30 pin",pick:"esp32"},
+{t:T("ESP32-POE (ถ้าต้องการสาย LAN + PoE)","ESP32-POE (if you want Ethernet + PoE)"),q:"Olimex ESP32-POE",e:"Olimex ESP32-POE"},
+{t:T("โมดูล TTL เป็น RS485 MAX485","MAX485 TTL-to-RS485 module"),q:"MAX485 โมดูล RS485 TTL",e:"MAX485 TTL to RS485 module"},
+{t:T("อะแดปเตอร์ 5 V + สาย USB","5 V adapter + USB cable"),q:"อะแดปเตอร์ 5V 2A สาย USB",e:"5V 2A adapter USB cable"},
+{t:T("กล่องพลาสติก + ขั้วต่อสาย","Plastic enclosure + terminals"),q:"กล่องพลาสติก กันน้ำ ขั้วต่อสาย",e:"plastic project enclosure terminal blocks",pick:"enclosure"},
+{t:T("สายคู่บิดเกลียวสำหรับ RS485","Twisted-pair cable for RS485"),q:"สาย RS485 คู่บิดเกลียว",e:"RS485 twisted pair cable"},
+{t:T("Raspberry Pi 4 / 5","Raspberry Pi 4 / 5"),q:"Raspberry Pi 4",e:"Raspberry Pi 4 Model B",pick:"rpi"},
+{t:T("Raspberry Pi Zero 2 W","Raspberry Pi Zero 2 W"),q:"Raspberry Pi Zero 2 W",e:"Raspberry Pi Zero 2 W"},
+{t:T("Zigbee USB dongle","Zigbee USB dongle"),q:"Zigbee USB dongle",e:"Zigbee USB dongle Zigbee2MQTT"}
+],lang)):""}</div>
 ${faq.map(f=>`<details class="fq vcard"><summary><b>${f[0]}</b></summary><p>${f[1]}</p></details>`).join('')}`;}
 /* ============ 20 LABS ============ */
 const R=String.raw;
