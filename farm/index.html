@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="css/rubber.css?v=13">
 <link rel="stylesheet" href="css/real.css?v=13">
 <link rel="stylesheet" href="css/carbon.css?v=16">
-<link rel="stylesheet" href="css/install.css?v=20">
+<link rel="stylesheet" href="css/install.css?v=22">
 </head>
 <body id="top">
 
@@ -168,11 +168,26 @@
     <button role="tab" data-p="how" aria-selected="false">🎛️ เหตุผลการตัดสินใจ</button>
     <button role="tab" data-p="size" aria-selected="false">⚡ วัตต์ · แรงม้า · สายไฟ</button>
     <button role="tab" data-p="do" aria-selected="false">🔧 ขั้นตอนและความปลอดภัย</button>
+    <button role="tab" data-p="price" aria-selected="false">💰 ราคาและงบประมาณ</button>
   </div>
 
   <!-- ภาพ -->
   <div class="rbp" id="inp-pic">
-    <h3>1) ภาพตัดขวางทั้งระบบ (กดปุ่มดูน้ำไหล)</h3>
+    <h3>ระบบจริงหน้าตาเป็นแบบนี้ (คลิปที่คุณส่งมา)</h3>
+    <div class="ins-two">
+      <figure class="ins-vid"><video src="img/real_solar_pond.mp4" poster="img/real_solar_pond.jpg" playsinline muted loop controls preload="none"></video></figure>
+      <div>
+        <ol class="ins-seen">
+          <li><b>แผงโซลาร์บนเสาเดี่ยว</b> ตั้งริมสระในที่โล่ง ไม่มีต้นไม้บังแสง</li>
+          <li><b>ปั๊มหอยโข่งตั้งบนแท่นปูน</b> ริมคัน ท่อดูดเป็นท่ออ่อนลงสระ ปลายมีลูกลอยและตะแกรง ช่วยให้ดูดน้ำชั้นบน ไม่ดูดโคน</li>
+          <li><b>ท่อ PE สีดำวิ่งตามสันคัน</b> มีวาล์วปิดเปิดเป็นช่วง ๆ</li>
+          <li><b>น้ำพุ่งจากปลายท่อ</b> ลงคูน้ำข้างคัน</li>
+          <li><b>สายน้ำหยดเล็ก ๆ</b> เดินเข้าโคนต้นไม้บนคัน</li>
+        </ol>
+        <div class="ins-card wn"><h4>ข้อสังเกต</h4><p>ผมดูได้เฉพาะภาพ ไม่ทราบว่าปั๊มตัวนี้ใช้ไฟจากแผงโดยตรงหรือไฟบ้าน และไม่ทราบขนาดวัตต์ ต้องถามเจ้าของระบบ ที่เห็นชัดคือหน้าตาการวางอุปกรณ์ ซึ่งเป็นแนวเดียวกับที่เราออกแบบ</p></div>
+      </div>
+    </div>
+    <h3 style="margin-top:20px">1) ภาพตัดขวางทั้งระบบ (กดปุ่มดูน้ำไหล)</h3>
     <div class="ins-svgbox">
       <svg id="insSvg" viewBox="0 0 900 470" role="img" aria-label="ภาพตัดขวางระบบโซลาร์ปั๊ม ตั้งแต่สระ ปั๊ม แผงโซลาร์ กล่องควบคุม ถังน้ำบนฐานสูง ไปจนถึงท่อน้ำหยดในแปลง">
         <defs>
@@ -262,11 +277,11 @@
 
   <!-- 3D สั่งงานทางไกล -->
   <div class="rbp" id="inp-rc" hidden>
-    <div class="ins-big">กดปุ่มในโทรศัพท์ด้านขวา แล้วดูในฉาก 3 มิติว่า ปั๊มดูดน้ำจากสระ ขึ้นถังสูง ปล่อยลงวาล์ว ไปรดแต่ละแปลง ลากเมาส์หรือใช้นิ้วหมุนดูได้ทุกมุม</div>
+    <div class="ins-big">กดปุ่มในโทรศัพท์ด้านขวา แล้วดูในฉาก 3 มิติว่า ปั๊มดูดน้ำจากสระผ่านท่อลูกลอย ขึ้นถังบนหอสูง แล้วปล่อยด้วยแรงโน้มถ่วงลงท่อบนสันคัน ผ่านตะแกรงกรอง มิเตอร์ และวาล์วแต่ละโซน ไปหยดที่โคนต้นไม้ มีเลขกำกับอุปกรณ์ครบทั้งระบบ ลากเมาส์หรือใช้นิ้วหมุนดูได้ทุกมุม</div>
     <div class="rc-grid">
       <div>
-        <div class="rb-3d rc3d" id="rc3d"><div class="rb-msg" id="rc3dmsg" hidden>เครื่องนี้แสดงฉาก 3 มิติไม่ได้</div><div class="rb-hud" id="rcHud"></div><div class="rb-tag">ลากเพื่อหมุน · บีบนิ้วเพื่อซูม</div></div>
-        <div class="rc-cams" id="rcCams"><button data-c="all" class="on">🏞️ ภาพรวม</button><button data-c="pond">💧 สระและปั๊ม</button><button data-c="tank">🛢️ ถังสูง</button><button data-c="solar">☀️ แผงโซลาร์</button><button data-c="field">🌱 แปลง</button><button data-c="top">🛰️ มองจากบน</button></div>
+        <div class="rb-3d rc3d" id="rc3d"><div class="rb-msg" id="rc3dmsg" hidden>เครื่องนี้แสดงฉาก 3 มิติไม่ได้</div><div class="rb-hud" id="rcHud"></div><div class="rb-tag">ลากเพื่อหมุน · บีบนิ้วเพื่อซูม</div><div class="rc-pins" id="rcPins"></div></div>
+        <div class="rc-cams" id="rcCams"><button data-c="all" class="on">🏞️ ภาพรวม</button><button data-c="pond">💧 สระและปั๊ม</button><button data-c="pump">⚙️ ปั๊มและท่อ</button><button data-c="tank">🛢️ ถังสูง</button><button data-c="solar">☀️ แผงโซลาร์</button><button data-c="field">🌱 แปลง</button><button data-c="top">🛰️ มองจากบน</button><button data-c="fly">🚁 บินชม</button><button data-c="tags" class="on">🏷️ ป้ายเลข</button></div>
         <div class="rc-log" id="rcLog" aria-live="polite"></div>
       </div>
       <div class="rc-phone" aria-label="จำลองหน้าจอโทรศัพท์สั่งงานทางไกล">
@@ -288,8 +303,25 @@
         </div>
       </div>
     </div>
+    <h3 style="margin-top:14px">อุปกรณ์ในฉาก (เลขตรงกับป้ายในภาพ กดเลขบนภาพเพื่อดูคำอธิบาย)</h3>
+    <ol class="rc-leg" id="rcLeg">
+      <li id="rcLeg1"><b>แผงโซลาร์บนเสาเดี่ยว</b> หันทิศใต้ ไม่มีเงาบัง</li>
+      <li id="rcLeg2"><b>กล่องฟิวส์/สวิตช์ตัดไฟ DC</b> ตัดไฟจากแผงเวลาซ่อมบำรุงและเมื่อลัดวงจร</li>
+      <li id="rcLeg3"><b>กล่องชาร์จคอนโทรลเลอร์ + ESP32</b> สมองของระบบ ไฟสีฟ้ากะพริบเมื่อออนไลน์</li>
+      <li id="rcLeg4"><b>แบตเตอรี่</b> จ่ายไฟให้กล่องควบคุมและวาล์วตอนไม่มีแดด</li>
+      <li id="rcLeg5"><b>สายดินและอุปกรณ์กันฟ้าผ่า</b> เสาแผงต่อลงแท่งทองแดงฝังดิน</li>
+      <li id="rcLeg6"><b>ปั๊มหอยโข่งบนแท่นปูน + เช็ควาล์ว</b> เช็ควาล์วกันน้ำไหลย้อนกลับลงสระเมื่อปั๊มหยุด</li>
+      <li id="rcLeg7"><b>ท่อดูด + ลูกลอย + ตะแกรง</b> ดูดน้ำชั้นบน ไม่ดูดโคลนก้นสระ</li>
+      <li id="rcLeg8"><b>ถังสูง 2 ใบ + ลูกลอยตัดปั๊ม</b> เก็บน้ำไว้รดด้วยแรงโน้มถ่วง ถังเต็มลูกลอยสั่งปั๊มหยุด</li>
+      <li id="rcLeg9"><b>ท่อล้น + วาล์วระบายท้องถัง</b> น้ำล้นไหลลงพื้นไม่ท่วมหอ ล้างตะกอนออกได้</li>
+      <li id="rcLeg10"><b>ตะแกรงกรอง + มิเตอร์น้ำ</b> กันเศษอุดสายหยด และวัดว่ารดไปกี่ลิตร</li>
+      <li id="rcLeg11"><b>วาล์วแต่ละโซน</b> วงล้อแดง = ปิด เขียว = เปิด</li>
+      <li id="rcLeg12"><b>เซนเซอร์ความชื้นดิน</b> ปักใกล้โคนต้น ส่งค่าให้ ESP32 ตัดสินใจ</li>
+      <li id="rcLeg13"><b>สายน้ำหยด</b> ดำเส้นเล็ก วางที่โคนต้นไม้ใต้ฟางคลุม</li>
+      <li id="rcLeg14"><b>คูน้ำข้างคัน</b> ระบายน้ำ และเป็นสำรองถ้าสระแห้ง</li>
+    </ol>
     <div class="ins-two2">
-      <div class="ins-card"><h4>ลองทำตามนี้ (5 นาที)</h4><ol class="rl-ul"><li>กด <b>สั่งมือ</b> → เปิดปั๊ม ดูน้ำขึ้นถัง</li><li>เปิดวาล์วโซน 1 ดูน้ำไหลลงแปลง ความชื้นดินขึ้น</li><li>ลดเมฆเป็น 0% ดูแผงผลิตไฟ เพิ่มเมฆ 100% ดูปั๊มอ่อนแรงและกินแบต</li><li>กด <b>อัตโนมัติ</b> แล้วเร่งเวลา ×60 ดูระบบตัดสินใจเอง</li><li>ปิด <b>สัญญาณเน็ต</b> ดูว่าสั่งจากมือถือไม่ได้ แต่โหมดอัตโนมัติยังทำงาน</li></ol></div>
+      <div class="ins-card"><h4>ลองทำตามนี้ (5 นาที)</h4><ol class="rl-ul"><li>กด <b>สั่งมือ</b> → เปิดปั๊ม ดูน้ำขึ้นถัง (ถังเต็มแล้วลูกลอยตัดปั๊มเอง)</li><li>เปิดวาล์วโซน 1 ดูน้ำจากถังไหลลงท่อบนคันไปหยดโคนต้น ความชื้นดินขึ้น</li><li>ลดเมฆเป็น 0% ดูแผงผลิตไฟ เพิ่มเมฆ 100% ดูปั๊มอ่อนแรงและกินแบต</li><li>กด <b>อัตโนมัติ</b> แล้วเร่งเวลา ×60 ดูระบบตัดสินใจเอง</li><li>ปิด <b>สัญญาณเน็ต</b> ดูว่าสั่งจากมือถือไม่ได้ แต่โหมดอัตโนมัติยังทำงาน</li></ol></div>
       <div class="ins-card wn"><h4>สิ่งนี้คือการจำลอง</h4><p>ตัวเลขน้ำ แสง แบตเตอรี่ เป็นแบบจำลองง่าย ๆ เพื่อให้เห็นหลักการ ไม่ใช่ผลวัดจริง การสั่งงานจากโทรศัพท์จริงต้องมีกล่อง ESP32 ต่ออินเทอร์เน็ต และรูปแบบเชื่อมกับแพลตฟอร์ม CoreDash ที่ต้องคุยกับทีม CoreDash ผมยังไม่ได้ทดสอบกับอุปกรณ์จริง</p></div>
     </div>
   </div>
@@ -371,6 +403,38 @@
       <div class="ins-card ok"><h4>โครงถังน้ำ</h4><p>ถัง 2 ใบเต็มหนักราว 2 ตัน โครงต้องแข็งแรงและฐานต้องไม่ทรุด ให้ช่างหรือผู้มีประสบการณ์ตรวจ</p></div>
     </div>
     <div class="ins-note"><b>สถานะการทดสอบ:</b> โปรแกรมควบคุมเราทดสอบกับอุปกรณ์จำลองในคอมพิวเตอร์เท่านั้น ยังไม่ได้ทดสอบกับปั๊ม วาล์ว และเซนเซอร์จริง ให้เริ่มจากสั่งมือก่อนเสมอ ตัวเลขในหน้านี้ไม่ใช่คำรับรองผลจริง</div>
+  </div>
+
+  <!-- ราคา -->
+  <div class="rbp" id="inp-price" hidden>
+    <div class="ins-big">ราคาที่ผมค้นเจอเมื่อ 1 ม.ค. 2570 เป็นราคาป้ายหรือราคาลดที่เห็นตอนค้น ไม่ใช่ราคาที่ยืนยันว่าซื้อได้วันนี้ ตารางด้านล่างแยกให้ว่า รายการไหน <b>พบราคาจริง</b> รายการไหน <b>ประมาณเอง</b> แก้ตัวเลขเป็นราคาที่ร้านเสนอจริงได้ แล้วยอดรวมจะเปลี่ยนตาม</div>
+    <h3 style="margin-top:14px">ราคากำลังลดลงจริงไหม</h3>
+    <div class="ins-two2">
+      <div class="ins-card wn"><h4>แผงโซลาร์: ยังไม่น่าลดมาก</h4><ul class="rl-ul"><li>ราคาแผงในตลาดโลกขยับขึ้นช่วงต้นปี 2569 ราคาส่งออกจีนแบบ TOPCon พุ่งกว่า 30% ภายในเดือนแรก</li><li>ช่วงกลางปีราคาย่อตัวลงจากจุดสูงสุดเล็กน้อย แต่ผู้ซื้อขายยังเห็นไม่ตรงกันเรื่องทิศทางที่เหลือของปี</li><li>นักวิเคราะห์ Intertek CEA คาดว่าราคาแผงจีนจะสูงขึ้นในปี 2569–2570</li><li>ไทยนำเข้าแผง 7 เดือนแรกของปี 2569 เพิ่ม 88.7% เพราะนโยบายโซลาร์รูฟท็อป ความต้องการสูง</li></ul></div>
+      <div class="ins-card ok"><h4>แบตเตอรี่: ยังมีแนวโน้มถูกลง</h4><ul class="rl-ul"><li>รายงานราคาตลาดสหรัฐไตรมาส 1 ปี 2569 ระบุว่า ราคาระบบกักเก็บพลังงานลดลงต่อเนื่อง สวนทางกับแผง</li><li>สรุปใช้งานจริง: อย่ารอให้แผงถูกลง ให้ประหยัดด้วยการเลือกขนาดพอดี ไม่ซื้อแบตใหญ่เกินจำเป็น และใช้ระบบ 24 V ลดค่าสายไฟ</li></ul></div>
+    </div>
+
+    <h3 style="margin-top:16px">ราคาที่พบ</h3>
+    <table class="rb-tbl ins-tbl"><thead><tr><th>อุปกรณ์</th><th>ราคาที่เห็น</th><th>ข้อควรระวัง</th></tr></thead><tbody>
+      <tr><td>แผง 550 W (Luxen) ที่โฮมโปร</td><td>2,477 บาท (ป้ายเดิม 6,400)</td><td>สินค้าหมดตอนที่ผมดู แผงใหญ่ หนัก 27.5 กก. ขนาด 2.28×1.13 ม. ดูแรงดันในแผ่นข้อมูลก่อนจับคู่ควบคุม</td></tr>
+      <tr><td>MPPT 40 A (SUOER ST-MP40A) ที่ไทวัสดุ</td><td>7,430 บาท</td><td>ราคาจากผลค้น หน้าสินค้าเปิดตรวจซ้ำไม่ได้</td></tr>
+      <tr><td>MPPT 40 A (PowMR) จากเว็บผู้ผลิต</td><td>72 ดอลลาร์สหรัฐ</td><td>ยังไม่รวมค่าส่ง ภาษี และอัตราแลกเปลี่ยน</td></tr>
+      <tr><td>MPPT 60 A (LiTime) ผ่าน Newegg</td><td>15,866 บาท</td><td>ส่งจากฮ่องกง 10–17 วัน ราคาสูงกว่าที่ต้องใช้</td></tr>
+      <tr><td>ปั๊มจุ่ม DC บัสเลส 370 W 24 V (2 นิ้ว) บน Lazada</td><td>2,750 บาท (ป้ายเดิม 3,499)</td><td>ร้านรับประกัน 1 สัปดาห์ และเป็นร้านขายเฉพาะปั๊ม ไม่มีแผง ต้องตรวจป้ายก่อนซื้อ</td></tr>
+      <tr><td>ปั๊มบาดาลโซลาร์ DC 750 W 4 นิ้ว ที่โฮมโปร</td><td>21,450 บาท</td><td>สำหรับบ่อบาดาล ใหญ่เกินงานสูบสระ</td></tr>
+      <tr><td>แบต LiFePO4 12.8 V 100 Ah (PowMR)</td><td>224 ดอลลาร์สหรัฐ (ป้ายเดิม 299)</td><td>100 Ah ใหญ่เกินจำเป็นสำหรับระบบที่ใช้ไฟปั๊มเฉพาะกลางวัน</td></tr>
+    </tbody></table>
+    <p class="ins-sm">ปั๊ม 370 W รุ่นนี้ใช้ไฟได้ 18–72 V จึงต่อแผง 550 W ผ่านตัวควบคุมของปั๊มได้ในทางทฤษฎี แต่ต้องยืนยันกับผู้ขายว่าจับคู่กับแผงและ MPPT ตัวไหนได้</p>
+
+    <h3 style="margin-top:16px">ประมาณงบ เลือกแบบ แล้วแก้ราคาเองได้</h3>
+    <div class="ins-seg" id="prTier"><button data-t="A" class="on">แบบ A · 12 V ประหยัด</button><button data-t="B">แบบ B · 24 V มาตรฐาน</button></div>
+    <div class="ins-tblwrap"><table class="rb-tbl ins-tbl" id="prTbl"><thead><tr><th>รายการ</th><th>จำนวน</th><th>ราคา/หน่วย</th><th>รวม</th><th>ที่มา</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+    <div class="ins-out" id="prOut"></div>
+    <div class="ins-two2">
+      <div class="ins-card"><h4>แบบ A · 12 V ประหยัด</h4><p>ปั๊ม 180 W แผงรวม ~250 W เหมาะสวนคัน 100 ม. และถังน้ำ 2,000 ลิตร ข้อเสียคือกระแสสูง สายไฟต้องใหญ่ (ดูแท็บวัตต์ · สายไฟ)</p></div>
+      <div class="ins-card"><h4>แบบ B · 24 V มาตรฐาน</h4><p>แผง 550 W หนึ่งแผง ปั๊ม 370 W รดได้มากขึ้นและแรงพอรับแปลงเพิ่ม ใช้สายเล็กลง ตัวควบคุมแพงกว่า แต่ไม่ต้องเปลี่ยนเมื่อขยายระบบ</p></div>
+    </div>
+    <p class="rb-cite">ที่มา: <a href="https://www.homepro.co.th/p/1229293" target="_blank" rel="noopener">โฮมโปร แผง 550 W</a> · <a href="https://powmr.com/th/products/mppt-solar-charge-controller-40amp-12v-24v" target="_blank" rel="noopener">PowMR MPPT 40 A</a> · <a href="https://www.newegg.com/global/th-en/p/0ZK-0G4B-00C36" target="_blank" rel="noopener">Newegg MPPT 60 A</a> · <a href="https://www.lazada.co.th/products/pdp-i2784964057-s10134174362.html" target="_blank" rel="noopener">Lazada ปั๊มบัสเลส</a> · <a href="https://www.homepro.co.th/p/1171151" target="_blank" rel="noopener">โฮมโปร ปั๊มบาดาล DC</a> · <a href="https://powmr.com/th/products/lithium-battery-100ah-12-8v" target="_blank" rel="noopener">PowMR แบต LiFePO4</a> · <a href="https://www.pv-magazine.com/2026/01/23/china-topcon-module-prices-climb-over-30-since-mid-december/" target="_blank" rel="noopener">pv magazine ราคาแผงจีน</a> · <a href="https://www.pv-tech.org/solar-module-price-hikes-expected-through-2029-intertek-cea/" target="_blank" rel="noopener">PV Tech คาดราคาแผง</a> · <a href="https://www.opis.com/resources/energy-market-news-from-opis/asias-downstream-solar-prices-slip-from-ytd-high-on-softer-costs-weak-demand/" target="_blank" rel="noopener">OPIS ราคาแผงเอเชีย</a> · <a href="https://www.bangkokbiznews.com/economics/1252744" target="_blank" rel="noopener">กรุงเทพธุรกิจ นำเข้าแผง</a> · <a href="https://www.pv-magazine.com/?p=338173" target="_blank" rel="noopener">pv magazine ราคาแบตและแผง</a></p>
   </div>
 </div></section>
 
@@ -993,6 +1057,6 @@
 </div></footer>
 
 <script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="js/sim.js?v=11"></script><script src="js/farm3d.js?v=11"></script><script src="js/simui.js?v=11"></script>
-<script src="js/photozoom.js?v=11"></script><script src="js/walkvid.js?v=11"></script><script src="js/calc.js?v=11"></script><script src="js/rubber.js?v=12"></script><script src="js/real.js?v=13"></script><script src="js/carbon.js?v=16"></script><script src="js/install.js?v=17"></script><script src="js/remote3d.js?v=2"></script>
+<script src="js/photozoom.js?v=11"></script><script src="js/walkvid.js?v=11"></script><script src="js/calc.js?v=11"></script><script src="js/rubber.js?v=12"></script><script src="js/real.js?v=13"></script><script src="js/carbon.js?v=16"></script><script src="js/install.js?v=17"></script><script src="js/remote3d.js?v=6"></script><script src="js/price.js?v=2"></script>
 </body>
 </html>

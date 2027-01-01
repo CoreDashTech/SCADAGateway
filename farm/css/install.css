@@ -94,3 +94,22 @@
 .rc-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;color:#cfe0ff;flex-wrap:wrap}
 .rc-sw,.rc-mini{border:0;border-radius:999px;background:#4a5578;color:#fff;font:600 .9rem 'Prompt',sans-serif;min-height:38px;padding:4px 14px;cursor:pointer}
 .rc-sw.on{background:#12724a}.rc-mini{background:#26335c;padding:4px 10px}
+.ins-vid{margin:0;background:#000;border-radius:14px;overflow:hidden;max-width:340px;justify-self:center;width:100%;aspect-ratio:9/16;box-shadow:var(--sh)}
+.ins-vid video{width:100%;height:100%;object-fit:cover;display:block}
+.ins-seen{margin:0 0 10px;padding-left:1.3em}.ins-seen li{margin:.4em 0;font-size:1.04rem}
+.ins-seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ins-seg button{font:600 .98rem 'Prompt',sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid #c9d3ea;background:#fff;color:var(--navy);cursor:pointer}
+.ins-seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ins-tblwrap{overflow-x:auto;margin:8px 0}
+.ins-tblwrap table{min-width:640px}
+#prTbl input{font:inherit;width:96px;padding:6px 8px;border:1.5px solid #c9d3ea;border-radius:8px;min-height:38px;text-align:right}
+#prTbl input.q{width:60px}
+#prTbl .tag{font-size:.8rem;border-radius:999px;padding:2px 8px;background:#e9edf6;color:#2c3a63;white-space:nowrap}
+#prTbl .tag.f{background:var(--okbg);color:#0b4d37}
+#prTbl tfoot td{font-weight:700;background:#f7faff}
+.rc3d{position:relative}.rc-pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rc-pin{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:#0A2463;color:#fff;border:2px solid #fff;font:700 .78rem 'Prompt',sans-serif;display:grid;place-items:center;pointer-events:auto;cursor:pointer;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.rc-leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;list-style:none;counter-reset:lg;margin:8px 0;padding:0}
+.rc-leg li{counter-increment:lg;position:relative;background:#fff;border:1px solid #dfe5f2;border-radius:12px;padding:9px 12px 9px 46px;font-size:1rem;line-height:1.55}
+.rc-leg li:before{content:counter(lg);position:absolute;left:10px;top:9px;width:26px;height:26px;border-radius:50%;background:#0A2463;color:#fff;display:grid;place-items:center;font:700 .85rem 'Prompt',sans-serif}
+.rc-leg li.hl{background:var(--amberbg);border-color:#e3b94c}
