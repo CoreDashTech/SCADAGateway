@@ -20,7 +20,7 @@ html[data-theme=light] .hold,html[data-theme=light] .btn{background:#e4ebf6}html
 html[data-theme=light] #err{color:#b3261e;background:#fdeceb}
 html[data-theme=light] .ctl input.rin,html[data-theme=light] .ctl select{background:#fff}
 html[data-theme=light] .pci .bad{color:#c0281d}html[data-theme=light] .pci .warn2{color:#9a6200}
-html[data-theme=light] .pop{position:absolute;left:8px;top:48px;width:min(310px,62%);max-height:72%;overflow:auto;z-index:4;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:.4rem .5rem;box-shadow:0 6px 22px rgba(0,0,0,.28)}.pop[hidden]{display:none}.pop .pcard{border:0;padding:.2rem;margin:0;background:none}.popx{position:absolute;right:6px;top:4px;background:none;border:0;color:var(--mut);font-size:1rem;cursor:pointer}
+html[data-theme=light] .pop{position:absolute;left:8px;top:48px;width:min(310px,62%);max-height:72%;overflow:auto;z-index:4;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:.4rem .5rem;box-shadow:0 6px 22px rgba(0,0,0,.28)}.pop[hidden]{display:none}.pophd{cursor:move;font-size:11px;color:var(--mut);padding:2px 4px 4px;margin-right:26px;user-select:none;touch-action:none}.pop .pcard{border:0;padding:.2rem;margin:0;background:none}.popx{position:absolute;right:6px;top:4px;background:none;border:0;color:var(--mut);font-size:1rem;cursor:pointer}
 .ctl .rv{color:var(--acd);margin-left:.3rem}
 .cvtip{color:#56647c}
 #thm{background:none;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:.15rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
@@ -48,7 +48,7 @@ section{padding:22px 0}h2{margin:0 0 .3rem;font-size:1.5rem}h2+p{color:var(--mut
 .bcard{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--tx);cursor:pointer;font:inherit;display:grid;gap:.15rem}
 .bcard small{color:var(--mut)}.bcard.on{border-color:var(--am);box-shadow:0 0 0 2px rgba(245,166,35,.35)}
 .dot{display:inline-block;width:16px;height:16px;border-radius:5px;margin-bottom:.2rem}
-.d-uno{background:#1b6f9a}.d-esp8266{background:#4b5563}.d-esp32c3{background:#7c3aed}.d-pico{background:#2e8b57}.d-bluepill{background:#1a4fa0}.d-mega2560{background:#0b5f87}.d-atmega128{background:#1f7a3a}.d-msp430{background:#b02a2a}.d-stm32u0{background:#2c3a54}.d-esp32{background:#1d2430}.sinbar{display:flex;gap:6px;margin-top:6px}.sinbar input{flex:1;min-width:0;padding:6px 8px;border-radius:8px;border:1px solid #888;background:transparent;color:inherit;font:13px monospace}.bootbox{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(120,160,255,.4);background:rgba(90,130,255,.08);font-size:13px;line-height:1.6}.bootbox b{display:block;margin-bottom:4px}
+.d-uno{background:#1b6f9a}.d-esp8266{background:#4b5563}.d-esp32c3{background:#7c3aed}.d-pico{background:#2e8b57}.d-bluepill{background:#1a4fa0}.d-mega2560{background:#0b5f87}.d-atmega128{background:#1f7a3a}.d-msp430{background:#b02a2a}.d-stm32u0{background:#2c3a54}.d-esp32{background:#1d2430}.d-nano{background:#1b4f8a}.d-dip328{background:#2a2f39}.d-stm32f4{background:#2c3a54}.sinbar{display:flex;gap:6px;margin-top:6px}.sinbar input{flex:1;min-width:0;padding:6px 8px;border-radius:8px;border:1px solid #888;background:transparent;color:inherit;font:13px monospace}.bootbox{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(120,160,255,.4);background:rgba(90,130,255,.08);font-size:13px;line-height:1.6}.bootbox b{display:block;margin-bottom:4px}
 .bdetail{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:14px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .panel h3,.panel h4{margin:.1rem 0 .4rem}
@@ -539,6 +539,25 @@ var BOARDS=[
  best:'Wi‑Fi + Bluetooth แรงสองแกน ขาเยอะ เหมาะงาน IoT จริงจังและ MQTT§Dual-core with Wi‑Fi and Bluetooth and plenty of pins. Good for serious IoT and MQTT work.',
  caut:'ขา GPIO 0, 2, 12, 15 มีผลตอนบูต ขา 34–39 เป็นอินพุตอย่างเดียว ADC2 ใช้ไม่ได้ขณะเปิด Wi‑Fi ผังขาในภาพเป็นรุ่น 30 ขา (DevKit V1) รุ่นอื่นต่างได้§GPIO 0, 2, 12 and 15 affect boot, pins 34–39 are input only, and ADC2 cannot be used while Wi‑Fi is on. The drawn pinout is the 30-pin DevKit V1; other versions differ.',
  buy:[{t:'ESP32 DevKit V1 (30 ขา)§ESP32 DevKit V1 (30-pin)',q:'ESP32 DevKit V1',e:'ESP32 DevKit V1 30 pin'}]}
+
+,{id:'nano',n:'Arduino Nano',chip:'ATmega328P (AVR 8-bit)',clk:'16 MHz',v:5,logic:'5 V',adc:10,flash:'32 KB flash / 2 KB RAM',wifi:false,
+ lang:'C/C++ (Arduino IDE)',bi:'13',biInv:false,
+ pools:{do:['8','7','6','4'],di:['2','3','4','7'],pwm:['9','10','11','5'],ai:['A0','A1','A2']},aiN:3,consts:{},gp:['8','7','6','4','12','2','3','5','9','10','11'],i2c:{sda:'A4',scl:'A5'},imax:20,ids:['0','1','2','3','4','5','6','7','8','9','10','11','12','13','A0','A1','A2','A3','A4','A5','A6','A7'],
+ best:'ขนาดเล็กเสียบเบรดบอร์ดได้เลย ใช้ชิปและโค้ดเดียวกับ Uno เหมาะกับงานที่ต้องประหยัดที่§Small enough to plug straight into a breadboard, with the same chip and code as the Uno. Good when space is tight.',
+ caut:'A6 และ A7 อ่านอนาล็อกได้อย่างเดียว ใช้เป็นขาดิจิทัลไม่ได้ บอร์ดเทียบเท่าบางรุ่นใช้ชิป USB CH340 ต้องลงไดรเวอร์และใช้บูตโหลดเดอร์รุ่นเก่า§A6 and A7 are analog-input only. Clone boards often use a CH340 USB chip that needs a driver, and may need the old bootloader option.',
+ buy:[{t:'Arduino Nano (หรือบอร์ดเทียบเท่า)§Arduino Nano (or compatible)',q:'Arduino Nano',e:'Arduino Nano board'}]}
+,{id:'dip328',n:'ATmega328P เปล่า (DIP-28)',chip:'ATmega328P (AVR 8-bit)',clk:'16 MHz',v:5,logic:'5 V',adc:10,flash:'32 KB flash / 2 KB RAM',wifi:false,
+ lang:'C/C++ (Arduino IDE / AVR-GCC)',bi:'13',biInv:false,
+ pools:{do:['8','7','6','4'],di:['2','3','4','7'],pwm:['9','10','11','5'],ai:['A0','A1','A2']},aiN:3,consts:{},gp:['8','7','6','4','12','2','3','5','9','10','11'],i2c:{sda:'A4',scl:'A5'},imax:20,ids:['0','1','2','3','4','5','6','7','8','9','10','11','12','13','A0','A1','A2','A3','A4','A5'],
+ best:'ต่อชิปเปล่าบนเบรดบอร์ดเอง เรียนรู้ว่า Arduino จริง ๆ คือชิปกับคริสตัล และใช้ทำผลิตภัณฑ์ต้นทุนต่ำได้§Wire the bare chip on a breadboard yourself. Shows that an Arduino is really a chip and a crystal, and suits low-cost products.',
+ caut:'ภาพนี้ต่อไฟ คริสตัล 16 MHz และรีเซ็ตให้แล้วเพื่อความง่าย แต่ของจริงต้องเพิ่มคริสตัล ตัวเก็บประจุ 22 pF สองตัว ตัวต้านทานดึงรีเซ็ต 10 kΩ และคาปาซิเตอร์ตัดสัญญาณรบกวนข้างขาไฟ ชิปใหม่ต้องเบิร์นบูตโหลดเดอร์ด้วยตัวโปรแกรม ISP ก่อน§This picture already supplies power, the 16 MHz crystal and reset to keep things simple. A real build needs the crystal, two 22 pF capacitors, a 10 kΩ reset pull-up and decoupling capacitors near the power pins. A new chip needs the bootloader burned with an ISP programmer first.',
+ buy:[{t:'ATmega328P-PU (DIP-28) + คริสตัล 16 MHz + ตัวเก็บประจุ 22 pF§ATmega328P-PU (DIP-28) + 16 MHz crystal + 22 pF capacitors',q:'ATmega328P-PU',e:'ATmega328P-PU DIP-28'},{t:'ตัวโปรแกรม USBasp (ISP)§USBasp (ISP) programmer',q:'USBasp programmer',e:'USBasp programmer'}]}
+,{id:'stm32f4',n:'STM32F4 Nucleo-64 (F446RE)',chip:'STM32F446RE (Cortex-M4F)',clk:'180 MHz',v:3.3,logic:'3.3 V (หลายขาทน 5 V§many pins 5 V tolerant)',adc:12,flash:'512 KB flash / 128 KB RAM',wifi:false,
+ lang:'C/C++ (STM32duino) · STM32Cube · Zephyr · MicroPython',bi:'13',biInv:false,
+ pools:{do:['8','7','6','4'],di:['2','3','4','7'],pwm:['9','10','11','5'],ai:['A0','A1','A2']},aiN:6,consts:{},gp:['8','7','6','4','12','2','3','5','9','10','11','13'],i2c:{sda:'14',scl:'15'},imax:8,ids:['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','A0','A1','A2','A3','A4','A5'],
+ best:'แรงกว่า Uno หลายเท่า มีหน่วยคำนวณทศนิยม เหมาะงานควบคุมมอเตอร์ เสียง และประมวลผลสัญญาณ มี ST-LINK ในตัว§Many times faster than an Uno, with a hardware floating-point unit. Good for motor control, audio and signal processing, with a built-in ST-LINK.',
+ caut:'ชื่อขาในภาพใช้ชื่อหัว Arduino ตรวจตารางจับคู่กับ PAx/PBx และขาที่มี PWM จริงของบอร์ดที่คุณซื้อ ขากระแสต่อขาน้อยกว่า Uno§Pin names follow the Arduino header. Check the mapping to PAx/PBx and which pins really have PWM on your board. Each pin sources less current than an Uno.',
+ buy:[{t:'ST NUCLEO-F446RE (พร้อม ST-LINK ในตัว)§ST NUCLEO-F446RE (ST-LINK included)',q:'NUCLEO-F446RE',e:'NUCLEO-F446RE'}]}
 ];
 
 var BOOT={
@@ -551,9 +570,12 @@ var BOOT={
  esp32c3:{how:'กดปุ่ม BOOT (GPIO9) ค้างไว้ขณะเสียบ USB หรือกดรีเซ็ต จะเข้าโหมดดาวน์โหลดของ ROM บอร์ดนี้มี USB ในตัวชิป ไม่ต้องใช้ชิปแปลง§Hold the BOOT button (GPIO9) while plugging in USB or pressing reset to enter the ROM download mode. The chip has native USB, so no converter chip is needed.',tool:'esptool.py / Arduino IDE§esptool.py / Arduino IDE',note:'ปุ่มและขา BOOT ต่างกันตามรุ่นที่ซื้อ ตรวจกับบอร์ดจริง§Buttons and the BOOT pin differ by board; check yours.'},
  esp32:{how:'กดปุ่ม BOOT ค้าง แตะ EN (รีเซ็ต) แล้วปล่อย BOOT จะเข้าโหมดดาวน์โหลดของ ROM (GPIO0 ต่ำตอนรีเซ็ต) บอร์ดส่วนใหญ่ทำอัตโนมัติผ่าน DTR/RTS§Hold BOOT, tap EN (reset), then release BOOT to enter the ROM download mode (GPIO0 low at reset). Most boards do this automatically through DTR/RTS.',tool:'esptool.py / Arduino IDE§esptool.py / Arduino IDE',note:'ถ้าอัปโหลดไม่ผ่านให้ลองกดปุ่ม BOOT เองตอนเริ่มอัปโหลด§If an upload fails, press BOOT yourself when the upload starts.'},
  pico:{how:'กดปุ่ม BOOTSEL ค้างขณะเสียบ USB บอร์ดจะปรากฏเป็นไดรฟ์ RPI-RP2 ลากไฟล์ .uf2 ไปวางได้เลย ไม่ต้องใช้ตัวโปรแกรม§Hold BOOTSEL while plugging in USB; the board shows up as the RPI-RP2 drive. Drag a .uf2 file onto it; no programmer needed.',tool:'ลากไฟล์ UF2 / picotool§Drag a UF2 file / picotool',note:'บูตโหลดเดอร์นี้อยู่ใน ROM ของชิป จึงลบไม่ได้โดยไม่ตั้งใจ§This bootloader lives in the chip ROM, so it cannot be erased by accident.'},
- bluepill:{how:'ตั้งจัมเปอร์ BOOT0 เป็น 1 แล้วรีเซ็ต ชิปจะรันบูตโหลดเดอร์ใน ROM รับโปรแกรมทาง USART1 (PA9/PA10) หรือใช้ ST-LINK ผ่าน SWD (ไม่ต้องสลับจัมเปอร์)§Set the BOOT0 jumper to 1 and reset; the chip runs the ROM bootloader and accepts a program over USART1 (PA9/PA10). Or use an ST-LINK over SWD (no jumper change).',tool:'STM32CubeProgrammer / ST-LINK§STM32CubeProgrammer / ST-LINK',note:'บอร์ดจำนวนมากไม่มีบูตโหลดเดอร์ USB มาให้ ต้องลงเองผ่าน ST-LINK ก่อน§Many boards ship without a USB bootloader; flash one yourself via ST-LINK first.'}
+ bluepill:{how:'ตั้งจัมเปอร์ BOOT0 เป็น 1 แล้วรีเซ็ต ชิปจะรันบูตโหลดเดอร์ใน ROM รับโปรแกรมทาง USART1 (PA9/PA10) หรือใช้ ST-LINK ผ่าน SWD (ไม่ต้องสลับจัมเปอร์)§Set the BOOT0 jumper to 1 and reset; the chip runs the ROM bootloader and accepts a program over USART1 (PA9/PA10). Or use an ST-LINK over SWD (no jumper change).',tool:'STM32CubeProgrammer / ST-LINK§STM32CubeProgrammer / ST-LINK',note:'บอร์ดจำนวนมากไม่มีบูตโหลดเดอร์ USB มาให้ ต้องลงเองผ่าน ST-LINK ก่อน§Many boards ship without a USB bootloader; flash one yourself via ST-LINK first.'} ,
+ nano:{how:'เหมือน Uno: Arduino IDE รีเซ็ตอัตโนมัติผ่าน DTR แล้วบูตโหลดเดอร์รับโปรแกรม บอร์ดเทียบเท่าจำนวนมากใช้บูตโหลดเดอร์รุ่นเก่า (Old Bootloader) ความเร็ว 57600 ถ้าอัปโหลดไม่ผ่านให้เลือกตัวเลือกนี้§Like the Uno: the IDE resets the board through DTR and the bootloader takes the program. Many clones use the older bootloader at 57600 baud; pick the Old Bootloader option if uploads fail.',tool:'avrdude (-c arduino) ผ่าน Serial§avrdude (-c arduino) over serial',note:'ชิป USB บนบอร์ดเทียบเท่า (CH340) ต้องมีไดรเวอร์§The USB chip on clones (CH340) needs a driver.'},
+ dip328:{how:'ชิปเปล่าไม่มีบูตโหลดเดอร์ ใช้ตัวโปรแกรม ISP (USBasp หรือใช้ Arduino อีกตัวเป็น ISP) เบิร์นบูตโหลดเดอร์ครั้งแรก แล้วตั้งฟิวส์ให้ใช้คริสตัล 16 MHz หลังจากนั้นอัปโหลดผ่านโมดูล USB-Serial ได้§A blank chip has no bootloader. Burn one the first time with an ISP programmer (a USBasp, or another Arduino acting as ISP) and set the fuses for the 16 MHz crystal. After that you can upload through a USB-serial module.',tool:'avrdude (-c usbasp) หรือ Arduino IDE > Burn Bootloader§avrdude (-c usbasp) or Arduino IDE > Burn Bootloader',note:'ตั้งฟิวส์ผิดอาจทำให้ชิปไม่รับสัญญาณนาฬิกา แก้ได้ด้วยสัญญาณคริสตัลจากภายนอก§Wrong fuses can leave the chip without a clock. An external clock signal can rescue it.'},
+ stm32f4:{how:'มี 3 ทาง: (1) ST-LINK บนบอร์ดอัปโหลดผ่าน SWD หรือลากไฟล์ลงไดรฟ์ที่บอร์ดแสดง (2) บูตโหลดเดอร์ในชิป ตั้ง BOOT0 เป็น 1 ตอนรีเซ็ต แล้วใช้ USART หรือ USB DFU ผ่าน STM32CubeProgrammer (ตามเอกสาร AN2606 ของรุ่น)§Three ways: (1) the on-board ST-LINK flashes over SWD or by dropping a file on the drive the board shows; (2) the in-chip bootloader: set BOOT0 to 1 at reset and use USART or USB DFU through STM32CubeProgrammer (see AN2606 for your part).',tool:'STM32CubeProgrammer§STM32CubeProgrammer',note:'บน Nucleo ขา USB ของชิปไม่ได้ต่อกับขั้วต่อ USB ของบอร์ด การใช้ DFU ผ่าน USB ต้องต่อสายเพิ่มเอง§On a Nucleo the chip USB pins are not wired to the board USB connector, so USB DFU needs your own wiring.'}
 };
-BOARDS.forEach(function(b){b.boot=BOOT[b.id];b.v5=({uno:'5V',esp8266:'VIN',esp32c3:'5V',pico:'VBUS',bluepill:'5V',mega2560:'5V',atmega128:'5V',msp430:'5V',stm32u0:'5V',esp32:'VIN'})[b.id]});
+BOARDS.forEach(function(b){b.boot=BOOT[b.id];b.v5=({uno:'5V',esp8266:'VIN',esp32c3:'5V',pico:'VBUS',bluepill:'5V',mega2560:'5V',nano:'5V',dip328:'5V',stm32f4:'5V',atmega128:'5V',msp430:'5V',stm32u0:'5V',esp32:'VIN'})[b.id]});
 var LEVELS={1:'พื้นฐาน§Basics',2:'ประยุกต์§Intermediate',3:'ใช้งานจริง§Real work'};
 var P_LED={t:'LED 5 มม. + ตัวต้านทาน 220 Ω§5 mm LEDs + 220 Ω resistors',q:'LED 5mm ตัวต้านทาน 220 โอห์ม',e:'5mm LED 220 ohm resistor kit'};
 var P_BB={t:'เบรดบอร์ด + สายจัมเปอร์ (ไม่ต้องบัดกรี)§Breadboard + jumper wires (no soldering)',q:'เบรดบอร์ด สายจัมเปอร์',e:'breadboard jumper wires kit',pick:'breadboard'};
@@ -993,10 +1015,31 @@ B.esp32={len:22,wid:11,col:0x1d2430,hdr:'m',
   g.add(H.box(1.6,0.3,1.6,0x151515,-L/2+5.6,0.8,0));
   g.add(H.box(1.2,0.6,1.2,0x2a2a2a,-L/2+3.6,0.9,-3.3));g.add(H.box(1.2,0.6,1.2,0x2a2a2a,-L/2+3.6,0.9,3.3));
   return 'ESP-WROOM-32'}};
+
+B.nano={len:18,wid:7.2,col:0x1b4f8a,hdr:'m',
+ top:seq(['D1','D0','RST','GND','D2','D3','D4','D5','D6','D7','D8','D9','D10','D11','D12'],1.6),
+ bot:seq(['VIN','GND','RST','5V','A7','A6','A5','A4','A3','A2','A1','A0','AREF','3V3','D13'],1.6),
+ zt:-3.0,zb:3.0,name:'ARDUINO NANO',bled:{x:13.5,z:-1.0,c:0xffb000},
+ i2c:{sda:'A4',scl:'A5'},imax:20,
+ decor:function(g,L){
+  g.add(H.box(2.6,1.2,3.2,0xc9ccd1,-L/2+1.2,1.0,0,{metalness:.7}));
+  g.add(H.box(3.6,0.6,3.6,0x161616,L/2-5.0,0.9,0));
+  g.add(H.box(1.2,0.5,1.6,0xbcbcbc,L/2-9.0,0.9,0,{metalness:.8}));
+  g.add(H.box(1.6,0.6,1.6,0x2a2a2a,-L/2+6.0,0.9,0));
+  return 'ATmega328P'}};
+B.dip328={len:20,wid:9,col:0x2a2f39,hdr:'m',
+ top:seq(['RST','D0','D1','D2','D3','D4','5V','GND','XT1','XT2','D5','D6','D7','D8'],3.0),
+ bot:seq(['A5','A4','A3','A2','A1','A0','AREF','GND','5V','D13','D12','D11','D10','D9'],3.0),
+ zt:-3.8,zb:3.8,name:'ATmega328P DIP-28',bled:{x:2.0,z:0,c:0xff3030},
+ i2c:{sda:'A4',scl:'A5'},imax:20,
+ decor:function(g,L){
+  g.add(H.box(16.0,1.2,2.2,0x161616,0,1.2,0));g.add(H.box(0.4,0.3,0.4,0x777777,-7.2,1.9,-0.7));
+  return 'ATmega328P (DIP)'}};
+B.stm32f4=Object.assign({},B.stm32u0,{name:'NUCLEO-F446RE',decor:function(g,L){B.stm32u0.decor(g,L);return 'STM32F446RE'}});
 /* code pin id -> header label */
 H.labelOf=function(bid,id){
   id=String(id);
-  if(bid==='uno'||bid==='mega2560'||bid==='stm32u0')return /^A\d+$/.test(id)?id:'D'+id;
+  if(bid==='uno'||bid==='mega2560'||bid==='stm32u0'||bid==='stm32f4'||bid==='nano'||bid==='dip328')return /^A\d+$/.test(id)?id:'D'+id;
   if(bid==='atmega128')return id;
   if(bid==='msp430'){var mp={'2':'P1.0','3':'P1.1','4':'P1.2','5':'P1.3','6':'P1.4','7':'P1.5','8':'P2.0','9':'P2.1','10':'P2.2','11':'P2.3','12':'P2.4','13':'P2.5','14':'P1.6','15':'P1.7','A0':'P1.0','A1':'P1.1','A2':'P1.2','A3':'P1.3','A4':'P1.4','A5':'P1.5','A6':'P1.6','A7':'P1.7'};return mp[id]||('P?'+id)}
   if(bid==='esp32')return 'IO'+id;
@@ -1651,7 +1694,7 @@ function preamble(lab,board,asg){
 
 /* ---- pin helpers, re-pinning (auto mode) and manual wiring ---- */
 var UNO_PWM={'3':1,'5':1,'6':1,'9':1,'10':1,'11':1};
-function isPwm(id,b){b=b||Sx.board;id=String(id);if(b.id==='uno'||b.id==='stm32u0')return !!UNO_PWM[id];if(b.id==='mega2560'){var n=+id;return n>=2&&n<=13||n>=44&&n<=46}if(b.id==='msp430')return ['9','10','12','13','14','15'].indexOf(id)>-1;if(b.id==='atmega128')return ['PB4','PB5','PB6','PB7','PE3','PE4','PE5','PG3'].indexOf(id)>-1;if(b.id==='bluepill')return b.pools.pwm.concat(['PB0','PB1','PA6','PA7']).indexOf(id)>-1;return true}
+function isPwm(id,b){b=b||Sx.board;id=String(id);if(b.id==='uno'||b.id==='stm32u0'||b.id==='stm32f4'||b.id==='nano'||b.id==='dip328')return !!UNO_PWM[id];if(b.id==='mega2560'){var n=+id;return n>=2&&n<=13||n>=44&&n<=46}if(b.id==='msp430')return ['9','10','12','13','14','15'].indexOf(id)>-1;if(b.id==='atmega128')return ['PB4','PB5','PB6','PB7','PE3','PE4','PE5','PG3'].indexOf(id)>-1;if(b.id==='bluepill')return b.pools.pwm.concat(['PB0','PB1','PA6','PA7']).indexOf(id)>-1;return true}
 function boardIds(b){b=b||Sx.board;if(b.ids)return b.ids.slice();var a=(b.gp||[]).concat(b.pools.di,b.pools.do,b.pools.pwm,b.pools.ai);if(b.i2c)a.push(b.i2c.sda,b.i2c.scl);if(b.id==='uno')a=a.concat(['13','A0','A1','A2','A3','A4','A5']);var o=[],seen={};a.forEach(function(x){x=String(x);if(!seen[x]){seen[x]=1;o.push(x)}});return o}
 function idOfLabel(L){var ids=boardIds(),hit=[];for(var i=0;i<ids.length;i++)if(G3.labelOf(Sx.board.id,ids[i])===L)hit.push(ids[i]);if(!hit.length)return null;var want=Object.keys(Sx.assign||{}).map(function(r){return String(Sx.assign[r])});for(var j=0;j<hit.length;j++)if(want.indexOf(hit[j])>-1)return hit[j];return hit[0]}
 function powerKind(L){var b=String(L||'').replace(/#\d+$/,'');if(b==='GND'||b==='AGND')return 'gnd';if(b==='5V'||b==='VCC'||b==='VIN'||b==='VBUS'||b==='VSYS')return '5v';if(b==='3V3'||b==='3V3E')return '3v3';return null}
@@ -2044,7 +2087,7 @@ function syncRange(p,k,v){$$('input[type=range][data-i="'+p.i+'"][data-k="'+k+'"
 function placePop(){var pop=$('#pop');if(!pop||pop.hidden||S.popI===null||S.popI===undefined||!R.ready)return;var p=selPart(S.popI);if(!p||!p.g)return;
   var cv=$('#cv'),w=cv.clientWidth,h=cv.clientHeight,v=new THREE.Vector3();p.g.getWorldPosition(v);v.project(R.cam);
   var px=(v.x+1)/2*w,py=(1-v.y)/2*h,pw=pop.offsetWidth||280,ph=pop.offsetHeight||160,left=px+34;if(left+pw>w-8)left=px-34-pw;left=Math.max(8,left);
-  var top=Math.max(46,Math.min(h-ph-8,py-ph/2));pop.style.left=left+'px';pop.style.top=top+'px'}
+  var top=Math.max(46,Math.min(h-ph-8,py-ph/2));if(S.popFix){left=Math.max(0,Math.min(w-60,S.popFix.l));top=Math.max(0,Math.min(h-40,S.popFix.t))}pop.style.left=left+'px';pop.style.top=top+'px'}
 function pressPart(e){var p=partAt(e);if(!p)return;
   var c=(p.def.ctl||[]).filter(function(x){return x.t==='hold'})[0];
   if(c){p.in[c.k]=true;p.m3dHold=c.k;return}
@@ -2060,7 +2103,7 @@ function pick(e){
   hidePop();
 }
 function showPop(pi){var pop=$('#pop');if(!pop)return;var key=pi<0?'b':pi,p=selPart(key);if(!p){hidePop();return}
-  S.popI=key;pop.innerHTML='<button type="button" class="popx" aria-label="close">✕</button>'+partCard(p,key).replace('id="pi'+key+'"','id="pp'+key+'"').replace(' data-card="'+key+'"','');pop.hidden=false}
+  S.popI=key;pop.innerHTML='<div class="pophd" title="'+L('ลากเพื่อย้าย · ดับเบิลคลิกเพื่อให้กลับไปอยู่ข้างอุปกรณ์','Drag to move · double-click to snap back beside the part')+'">⠿ '+L('ลากหัวข้อนี้เพื่อย้ายกล่อง','Drag here to move this box')+'</div><button type="button" class="popx" aria-label="close">✕</button>'+partCard(p,key).replace('id="pi'+key+'"','id="pp'+key+'"').replace(' data-card="'+key+'"','');pop.hidden=false}
 function hidePop(){var pop=$('#pop');if(pop){pop.hidden=true;pop.innerHTML=''}S.popI=null}
 function selectCard(pi){
   $$('.pcard.sel').forEach(function(c){c.classList.remove('sel')});
@@ -2251,6 +2294,12 @@ function init(){
   var home=$('#cd-home');if(home&&S.lang==='en'){home.setAttribute('href','/en.html');$('.cd-hl',home).textContent='Home'}
 }
 window.addEventListener('hashchange',function(){var m2=/^#lab-(\w+)/.exec(location.hash||'');if(m2&&(!S.lab||S.lab.id!==m2[1]))loadLab(m2[1],false)});
+(function(){var d=null;
+document.addEventListener('pointerdown',function(e){var h=e.target.closest('.pophd');if(!h)return;var pop=$('#pop');d={x:e.clientX,y:e.clientY,l:pop.offsetLeft,t:pop.offsetTop};e.preventDefault();try{h.setPointerCapture(e.pointerId)}catch(er){}});
+window.addEventListener('pointermove',function(e){if(!d)return;S.popFix={l:d.l+e.clientX-d.x,t:d.t+e.clientY-d.y};placePop()});
+window.addEventListener('pointerup',function(){d=null});
+document.addEventListener('dblclick',function(e){if(e.target.closest('.pophd')){S.popFix=null;placePop()}});
+})();
 window.__mcu={partAt:partAt,S:S,loadLab:loadLab,R:R,view:setView};
 init();
 })();
