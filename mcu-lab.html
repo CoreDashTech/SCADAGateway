@@ -1831,9 +1831,20 @@ function init3D(){
   R.ray=new THREE.Raycaster();
   R.ready=true;
   window.addEventListener('resize',function(){var w2=cv.clientWidth,h2=cv.clientHeight;if(!w2)return;R.ren.setSize(w2,h2,false);R.cam.aspect=w2/h2;R.cam.updateProjectionMatrix()});
-  var dn=null;cv.addEventListener('pointerdown',function(e){dn=[e.clientX,e.clientY]});
+  var dn=null;cv.addEventListener('pointerdown',function(e){dn=[e.clientX,e.clientY];pressPart(e)});
   cv.addEventListener('pointerup',function(e){if(!dn)return;var mv=Math.abs(e.clientX-dn[0])+Math.abs(e.clientY-dn[1]);dn=null;if(mv<5)pick(e)});
 }
+function partAt(e){var cv=$('#cv'),r=cv.getBoundingClientRect(),m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+  R.ray.setFromCamera(m,R.cam);
+  if(S.manual&&S.circ&&S.circ.hot&&R.ray.intersectObjects(S.circ.hot,false).length)return null;
+  var hits=R.ray.intersectObjects(R.grp.children,true);
+  for(var i=0;i<hits.length;i++){var o=hits[i].object;if(o.userData&&o.userData.hot)continue;while(o){if(o.userData&&o.userData.pi!==undefined&&o.userData.pi>=0)return S.parts[o.userData.pi];o=o.parent}}
+  return null}
+function pressPart(e){var p=partAt(e);if(!p)return;
+  var c=(p.def.ctl||[]).filter(function(x){return x.t==='hold'})[0];
+  if(c){p.in[c.k]=true;p.m3dHold=c.k;return}
+  var pc=(p.def.ctl||[]).filter(function(x){return x.t==='pulse'})[0];
+  if(pc&&p.def.pulse)p.def.pulse(p,pc.k,SIM.X)}
 function hiPick(){if(!S.circ||!S.circ.hot)return;S.circ.hot.forEach(function(h){var u=h.userData,sel=S.pick&&((S.pick.side==='part'&&u.side==='part'&&S.pick.key===u.hot.key)||(S.pick.side==='board'&&u.side==='board'&&S.pick.label===u.hot.label));h.material.color.setHex(sel?0xffe600:(u.on?0x39d353:u.base));h.scale.setScalar(sel?1.6:1)})}
 function pick(e){
   var cv=$('#cv'),r=cv.getBoundingClientRect(),m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
