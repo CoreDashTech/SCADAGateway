@@ -1,15 +1,21 @@
 (function(){
 var D=document,$=function(i){return D.getElementById(i)},LK=window.PICK_LINKS||{},PK=window.PICKS;
-var lang='th';try{var u=new URLSearchParams(location.search).get('lang');lang=(u==='en'||u==='th')?u:(localStorage.getItem('pk_lang')||'th')}catch(e){}
-var st={cat:'all',q:'',sort:'rec',bud:'all',wish:[],cmp:[],open:null};
+var lang='th',cur='thb';try{var u=new URLSearchParams(location.search).get('lang');var sv=localStorage.getItem('pk_lang');lang=(u==='en'||u==='th')?u:(sv||((navigator.language||'th').toLowerCase().indexOf('th')===0?'th':'en'));cur=localStorage.getItem('pk_cur')||(lang==='en'?'usd':'thb')}catch(e){}
+var FX=window.PICK_FX||35;
+var st={cat:'all',q:'',sort:'rec',bud:'all',aud:'all',mode:'all',wish:[],cmp:[],open:null};try{st.aud=localStorage.getItem('pk_aud')||'all'}catch(e){}
 try{st.wish=JSON.parse(localStorage.getItem('pk_wish')||'[]').filter(function(i){return byId(i)})}catch(e){}
 function t(s){if(s==null)return '';var i=String(s).indexOf('|');if(i<0)return s;return lang==='en'?s.slice(i+1):s.slice(0,i)}
 function byId(id){return PK.filter(function(p){return p.id===id})[0]}
 function el(tag,cls,txt){var e=D.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function fmt(n){return Math.round(n).toLocaleString(lang==='th'?'th-TH':'en-US')+' ฿'}
+function fmt(n){if(cur==='usd'){var v=n/FX;return '≈ $'+(v<10?v.toFixed(1):Math.round(v).toLocaleString('en-US'))}return Math.round(n).toLocaleString(lang==='th'?'th-TH':'en-US')+' ฿'}
 function rng(b){return fmt(b[0])+' – '+fmt(b[1])}
-function link(p,shop){var l=LK[p.id]&&LK[p.id][shop];if(l)return{h:l,aff:true};var k=encodeURIComponent(p.q);return{h:shop==='shopee'?'https://shopee.co.th/search?keyword='+k:'https://www.lazada.co.th/catalog/?q='+k,aff:false}}
-function shopBtn(p,shop){var L=link(p,shop),a=el('a',shop==='shopee'?'sh':'lz',shop==='shopee'?t('ดูที่ Shopee|View on Shopee'):t('ดูที่ Lazada|View on Lazada'));a.href=L.h;a.target='_blank';a.rel=(L.aff?'sponsored ':'')+'nofollow noopener';return a}
+function enName(p){var i=p.n.indexOf('|');return i<0?p.n:p.n.slice(i+1)}
+function link(p,shop){var l=LK[p.id]&&LK[p.id][shop];if(l)return{h:l,aff:true};var k=encodeURIComponent(p.q),e=encodeURIComponent(enName(p));
+ var m={shopee:'https://shopee.co.th/search?keyword='+k,lazada:'https://www.lazada.co.th/catalog/?q='+k,ali:'https://www.aliexpress.com/wholesale?SearchText='+e,amazon:'https://www.amazon.com/s?k='+e};return{h:m[shop],aff:false}}
+var SHOPN={shopee:['ดูที่ Shopee|View on Shopee','sh'],lazada:['ดูที่ Lazada|View on Lazada','lz'],ali:['AliExpress|AliExpress','al'],amazon:['Amazon|Amazon','am']};
+function shopBtn(p,shop){var L=link(p,shop),a=el('a',SHOPN[shop][1],t(SHOPN[shop][0]));a.href=L.h;a.target='_blank';a.rel=(L.aff?'sponsored ':'')+'nofollow noopener';return a}
+function shops(p){var w=el('div','buy');if(lang==='en'){['ali','amazon','shopee','lazada'].forEach(function(k){w.appendChild(shopBtn(p,k))});w.classList.add('buy4');return w}
+ w.appendChild(shopBtn(p,'shopee'));w.appendChild(shopBtn(p,'lazada'));var d=el('details','more');d.appendChild(el('summary',null,t('ร้านอื่น|Other shops')));var r=el('div','buy');r.appendChild(shopBtn(p,'ali'));r.appendChild(shopBtn(p,'amazon'));d.appendChild(r);w.appendChild(d);return w}
 function save(){try{localStorage.setItem('pk_wish',JSON.stringify(st.wish))}catch(e){}}
 
 /* ---------- static text ---------- */
@@ -21,6 +27,9 @@ function applyStatic(){D.documentElement.lang=lang;
  $('lgTH').classList.toggle('on',lang==='th');$('lgEN').classList.toggle('on',lang==='en')}
 
 /* ---------- cards ---------- */
+var LVN=['','เริ่มต้น|Beginner','ปานกลาง|Intermediate','ขั้นสูง|Advanced'];
+var MDN={diy:'🔧 DIY|🔧 DIY',learn:'📘 เรียนรู้|📘 Learn',pro:'🏭 Pro|🏭 Pro',ready:'📦 พร้อมใช้|📦 Ready'};
+function badges(p){var w=el('div','bdg');if(p.lv)w.appendChild(el('span','lv lv'+p.lv,t(LVN[p.lv])));(p.md||[]).forEach(function(m){w.appendChild(el('span','md',t(MDN[m])))});return w}
 function specMini(p){var ul=el('ul','mini');p.s.slice(0,3).forEach(function(s){var li=el('li');var b=el('b',null,t(s[0])+': ');li.appendChild(b);li.appendChild(D.createTextNode(t(s[1])));ul.appendChild(li)});return ul}
 function card(p){var d=el('article','card');
  var top=el('div','ph');top.innerHTML=window.pickArt(p.id,p.c);if(p.tag){top.appendChild(el('span','tag',t(p.tag)))}
@@ -31,19 +40,21 @@ function card(p){var d=el('article','card');
  bd.appendChild(el('div','bud',t('งบประเมิน|Est. budget')+' '+rng(p.b)));
  var row=el('div','acts');var ob=el('button','btn2',t('ดูรายละเอียด|Details'));ob.onclick=function(){openItem(p.id)};row.appendChild(ob);
  var cl=el('label','cmp');var cb=el('input');cb.type='checkbox';cb.checked=st.cmp.indexOf(p.id)>-1;cb.onchange=function(){toggleCmp(p.id,cb)};cl.appendChild(cb);cl.appendChild(D.createTextNode(' '+t('เทียบ|Compare')));row.appendChild(cl);bd.appendChild(row);
- var buy=el('div','buy');buy.appendChild(shopBtn(p,'shopee'));buy.appendChild(shopBtn(p,'lazada'));bd.appendChild(buy);d.appendChild(bd);return d}
+ bd.insertBefore(badges(p),bd.children[1]);bd.appendChild(shops(p));d.appendChild(bd);return d}
 function list(){var a=PK.filter(function(p){
   if(st.cat!=='all'&&p.c!==st.cat)return false;
+  if(st.aud!=='all'&&(p.a||[]).indexOf(st.aud)<0)return false;
+  if(st.mode!=='all'&&(p.md||[]).indexOf(st.mode)<0)return false;
   if(st.q&&(t(p.n)+' '+t(p.use)+' '+p.id).toLowerCase().indexOf(st.q)<0)return false;
   if(st.bud==='lt1'&&p.b[0]>=1000)return false;if(st.bud==='mid'&&(p.b[1]<1000||p.b[0]>5000))return false;if(st.bud==='hi'&&p.b[1]<=5000)return false;return true});
  if(st.sort==='low')a.sort(function(x,y){return x.b[0]-y.b[0]});else if(st.sort==='high')a.sort(function(x,y){return y.b[1]-x.b[1]});else if(st.sort==='name')a.sort(function(x,y){return t(x.n).localeCompare(t(y.n),lang)});return a}
 function renderGrid(){var g=$('grid');g.innerHTML='';var a=list();a.forEach(function(p){g.appendChild(card(p))});$('empty').style.display=a.length?'none':'block';$('cnt').textContent=a.length+' / '+PK.length}
 function renderChips(){var c=$('chips');c.innerHTML='';window.PICK_CATS.forEach(function(x){var b=el('button','chip'+(st.cat===x.k?' on':''),t(x.n));b.onclick=function(){st.cat=x.k;renderChips();renderGrid()};c.appendChild(b)})}
-function renderKits(){var k=$('kitList');k.innerHTML='';window.PICK_KITS.forEach(function(kit,ki){var d=el('div','kit');d.id='kit'+ki;d.appendChild(el('div','ic',kit.i));d.appendChild(el('h3',null,t(kit.n)));
+function renderKits(){var k=$('kitList');k.innerHTML='';window.PICK_KITS.forEach(function(kit,ki){if(st.aud!=='all'&&kit.a&&kit.a.indexOf(st.aud)<0)return;var d=el('div','kit');d.id='kit'+ki;d.appendChild(el('div','ic',kit.i));d.appendChild(el('h3',null,t(kit.n)));
  var tot=[0,0];var ul=el('ul');kit.items.forEach(function(id){var p=byId(id);tot[0]+=p.b[0];tot[1]+=p.b[1];var li=el('li');var a=el('a',null,t(p.n));a.href='#';a.onclick=function(e){e.preventDefault();openItem(id)};li.appendChild(a);ul.appendChild(li)});d.appendChild(ul);
  d.appendChild(el('div','bud',t('รวมประเมิน|Total est.')+' '+rng(tot)));d.appendChild(el('small',null,t(kit.note)));
  var b=el('button','btn',t('เพิ่มทั้งชุดในรายการของฉัน|Add whole kit to my list'));b.onclick=function(){kit.items.forEach(function(id){if(st.wish.indexOf(id)<0)st.wish.push(id)});save();refresh();openWish()};d.appendChild(b);k.appendChild(d)})}
-function renderWiz(){var w=$('wiz');w.innerHTML='';var q=window.PICK_WIZ[0];w.appendChild(el('h3',null,t(q.q)));var row=el('div','wrow');q.o.forEach(function(o){var b=el('button','chip big',t(o[0]));b.onclick=function(){var kit=$('kit'+o[1]);if(kit){kit.scrollIntoView({behavior:'smooth',block:'center'});kit.classList.add('hl');setTimeout(function(){kit.classList.remove('hl')},2200)}};row.appendChild(b)});w.appendChild(row)}
+function renderWizOld(){var w=$('wiz');w.innerHTML='';var q=window.PICK_WIZ[0];w.appendChild(el('h3',null,t(q.q)));var row=el('div','wrow');q.o.forEach(function(o){var b=el('button','chip big',t(o[0]));b.onclick=function(){var kit=$('kit'+o[1]);if(kit){kit.scrollIntoView({behavior:'smooth',block:'center'});kit.classList.add('hl');setTimeout(function(){kit.classList.remove('hl')},2200)}};row.appendChild(b)});w.appendChild(row)}
 
 /* ---------- system diagram ---------- */
 function renderSys(){var N=[['panel',20,20],['mppt',190,20],['lifepo4',360,20],['dcpump',530,20],['tank',530,140],['solenoid',360,140],['drip',190,140],['rtc',20,165],['soil',20,290],['esp32',190,290],['relay',360,290],['ina',530,290]];
@@ -61,6 +72,20 @@ function renderSys(){var N=[['panel',20,20],['mppt',190,20],['lifepo4',360,20],[
  s+='</svg>';$('sys').innerHTML=s;
  [].forEach.call($('sys').querySelectorAll('.nd'),function(g){g.onclick=function(){openItem(g.getAttribute('data-id'))};g.onkeydown=function(e){if(e.key==='Enter')openItem(g.getAttribute('data-id'))}})}
 
+
+/* ---------- audience, paths, demos, data, shops ---------- */
+function renderAud(){var w=$('aud');w.innerHTML='';window.PICK_AUD.forEach(function(x){var b=el('button','abtn'+(st.aud===x.k?' on':''));b.appendChild(el('span','ai',x.i));b.appendChild(el('span',null,t(x.n)));
+ b.onclick=function(){st.aud=x.k;try{localStorage.setItem('pk_aud',x.k)}catch(e){}refresh()};w.appendChild(b)})}
+function hrefL(h){return h.indexOf('lang=')>-1&&h.slice(-5)==='lang='?h+lang:h}
+function chipItem(id){var q=byId(id);if(!q)return null;var a=el('button','chip sm',t(q.n));a.onclick=function(){openItem(id)};return a}
+function renderPaths(){var w=$('paths');w.innerHTML='';window.PICK_PATHS.forEach(function(pa){if(st.aud!=='all'&&pa.a.indexOf(st.aud)<0)return;var c=el('div','path');c.appendChild(el('h3',null,t(pa.n)));var ol=el('ol');
+ pa.steps.forEach(function(sp){var li=el('li');li.appendChild(el('div','st',t(sp.t)));var row=el('div','chips2');sp.items.forEach(function(i){var a=chipItem(i);if(a)row.appendChild(a)});
+  if(sp.link){var a=el('a','btn2 sm',t(sp.link[1])+' →');a.href=hrefL(sp.link[0]);row.appendChild(a)}li.appendChild(row);ol.appendChild(li)});c.appendChild(ol);w.appendChild(c)});
+ if(!w.children.length)w.appendChild(el('p','mut',t('เลือก "ทุกคน" เพื่อดูเส้นทางทั้งหมด|Choose "Everyone" to see all paths')))}
+function renderDemos(){var w=$('demos');w.innerHTML='';window.PICK_DEMOS.forEach(function(d){var a=el('a','demo');a.href=hrefL(d.h);a.appendChild(el('div','di',d.i));a.appendChild(el('b',null,t(d.n)));a.appendChild(el('span',null,t(d.d)));a.appendChild(el('em',null,t('เปิดดู →|Open →')));w.appendChild(a)})}
+function renderData(){var w=$('dataList');w.innerHTML='';window.PICK_DATA.forEach(function(d){var a=el('a','demo');a.href=d.h;a.target='_blank';a.rel='noopener';a.appendChild(el('b',null,t(d.n)));a.appendChild(el('span',null,t(d.d)));a.appendChild(el('span','use','💡 '+t(d.u)));a.appendChild(el('em',null,t('เปิดเว็บไซต์ →|Open site →')));w.appendChild(a)})}
+function renderShops(){var w=$('shopList');w.innerHTML='';window.PICK_SHOPS.forEach(function(d){var c=el('div','demo');c.appendChild(el('b',null,d.n));c.appendChild(el('span',null,t(d.d)));c.appendChild(el('span','use',d.r==='th'?t('🇹🇭 ในไทย|🇹🇭 Thailand'):t('🌍 ทั่วโลก|🌍 Worldwide')));w.appendChild(c)})}
+
 /* ---------- modal ---------- */
 var dlg=$('dlg');
 function openItem(id){var p=byId(id);if(!p)return;st.open=id;var c=$('dc');c.innerHTML='';
@@ -68,10 +93,10 @@ function openItem(id){var p=byId(id);if(!p)return;st.open=id;var c=$('dc');c.inn
  var hd=el('div','dh');var art=el('div','dart');art.innerHTML=window.pickArt(p.id,p.c,true);hd.appendChild(art);
  var ti=el('div','dt');ti.appendChild(el('h2',null,t(p.n)));if(p.tag)ti.appendChild(el('span','tag',t(p.tag)));ti.appendChild(el('p',null,t(p.use)));
  ti.appendChild(el('div','bud',t('งบประเมิน|Est. budget')+' '+rng(p.b)));ti.appendChild(el('small','note',t('ช่วงงบเป็นการประเมินคร่าวๆ ไม่ใช่ราคาจริง ตรวจราคาล่าสุดที่ร้านก่อนสั่ง|Budget is a rough estimate, not a live price. Check the current price at the shop.')));
- var b=el('div','buy');b.appendChild(shopBtn(p,'shopee'));b.appendChild(shopBtn(p,'lazada'));ti.appendChild(b);
+ ti.appendChild(badges(p));ti.appendChild(shops(p));
  var r=el('div','acts');var wb=el('button','btn2',st.wish.indexOf(id)>-1?t('♥ อยู่ในรายการแล้ว|♥ In my list'):t('♡ เก็บไว้ในรายการ|♡ Save to my list'));wb.onclick=function(){toggleWish(id);openItem(id)};r.appendChild(wb);
  var cb=el('button','btn2',st.cmp.indexOf(id)>-1?t('✓ เลือกเทียบแล้ว|✓ Selected to compare'):t('⚖ เลือกไว้เทียบ|⚖ Add to compare'));cb.onclick=function(){toggleCmp(id);openItem(id)};r.appendChild(cb);ti.appendChild(r);hd.appendChild(ti);c.appendChild(hd);
- var sec=el('section','ds');sec.appendChild(el('h3',null,t('🔌 ต่อเข้ากับระบบยังไง|🔌 How it connects')));sec.appendChild(el('p','hw',t(p.how)));c.appendChild(sec);
+ var sec=el('section','ds');var au=(p.a||[]).map(function(k){var x=window.PICK_AUD.filter(function(y){return y.k===k})[0];return x?x.i+' '+t(x.n):''}).join(' · ');if(au)sec.appendChild(el('p','mut',t('เหมาะกับ|Good for')+': '+au));sec.appendChild(el('h3',null,t('🔌 ต่อเข้ากับระบบยังไง|🔌 How it connects')));sec.appendChild(el('p','hw',t(p.how)));c.appendChild(sec);
  sec=el('section','ds');sec.appendChild(el('h3',null,t('📋 สเปกที่ควรดูก่อนซื้อ|📋 Specs to check before buying')));var tb=el('table','spt');p.s.forEach(function(s){var tr=el('tr');tr.appendChild(el('th',null,t(s[0])));tr.appendChild(el('td',null,t(s[1])));tb.appendChild(tr)});sec.appendChild(tb);c.appendChild(sec);
  sec=el('section','ds');sec.appendChild(el('h3',null,t('✅ เลือกยังไงไม่ให้พลาด|✅ How to choose well')));var ul=el('ul');p.tips.forEach(function(x){ul.appendChild(el('li',null,t(x)))});sec.appendChild(ul);c.appendChild(sec);
  sec=el('section','ds warn');sec.appendChild(el('h3',null,t('⚠ ข้อผิดพลาดที่พบบ่อย|⚠ Common mistakes')));ul=el('ul');p.m.forEach(function(x){ul.appendChild(el('li',null,t(x)))});sec.appendChild(ul);c.appendChild(sec);
@@ -106,16 +131,20 @@ function openCmp(){if(st.cmp.length<2){alert(t('เลือกอย่าง�
  row('หน้าที่|Purpose',function(p,td){td.textContent=t(p.use)});row('งบประเมิน|Est. budget',function(p,td){td.textContent=rng(p.b)});row('ต่อกับระบบ|Connection',function(p,td){td.textContent=t(p.how)});
  row('สเปกที่ควรดู|Key specs',function(p,td){var ul=el('ul');p.s.forEach(function(s){var li=el('li');li.appendChild(el('b',null,t(s[0])+': '));li.appendChild(D.createTextNode(t(s[1])));ul.appendChild(li)});td.appendChild(ul)});
  row('ข้อผิดพลาดที่พบบ่อย|Common mistakes',function(p,td){var ul=el('ul');p.m.forEach(function(m){ul.appendChild(el('li',null,t(m)))});td.appendChild(ul)});
- row('ซื้อ|Buy',function(p,td){var bb=el('div','buy');bb.appendChild(shopBtn(p,'shopee'));bb.appendChild(shopBtn(p,'lazada'));td.appendChild(bb)});
+ row('ซื้อ|Buy',function(p,td){td.appendChild(shops(p))});
  var wrap=el('div','cmpw');wrap.appendChild(tb);c.appendChild(wrap);if(!dlg.open)dlg.showModal?dlg.showModal():dlg.setAttribute('open','')}
 $('cmpGo').onclick=openCmp;$('cmpClr').onclick=function(){st.cmp=[];renderCmpBar();renderGrid()};
 
 /* ---------- controls ---------- */
 $('s').addEventListener('input',function(){st.q=this.value.trim().toLowerCase();renderGrid()});
 $('sort').onchange=function(){st.sort=this.value;renderGrid()};$('bud').onchange=function(){st.bud=this.value;renderGrid()};
+$('mode').onchange=function(){st.mode=this.value;renderGrid()};
+$('cTHB').onclick=function(){setCur('thb')};$('cUSD').onclick=function(){setCur('usd')};
+function setCur(c){cur=c;try{localStorage.setItem('pk_cur',c)}catch(e){}refresh();if(st.open&&dlg.open)openItem(st.open)}
 $('lgTH').onclick=function(){setLang('th')};$('lgEN').onclick=function(){setLang('en')};
 function setLang(l){lang=l;try{localStorage.setItem('pk_lang',l)}catch(e){}refresh();if(st.open&&dlg.open)openItem(st.open)}
-function refresh(){applyStatic();renderChips();renderGrid();renderKits();renderWiz();renderSys();renderWish();renderCmpBar()}
+function fillMode(){var m=$('mode'),v=st.mode;m.innerHTML='';window.PICK_MODES.forEach(function(x){var o=el('option',null,t(x.n));o.value=x.k;m.appendChild(o)});m.value=v}
+function refresh(){applyStatic();renderAud();renderChips();fillMode();renderGrid();renderKits();renderPaths();renderSys();renderDemos();renderData();renderShops();renderWish();renderCmpBar();$('cTHB').classList.toggle('on',cur==='thb');$('cUSD').classList.toggle('on',cur==='usd')}
 refresh();
 function fromHash(){var h=(location.hash||'').slice(1);if(h&&byId(h))openItem(h)}
 fromHash();addEventListener('hashchange',function(){var h=(location.hash||'').slice(1);if(h&&byId(h)&&st.open!==h)openItem(h)});

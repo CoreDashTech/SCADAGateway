@@ -1,6 +1,6 @@
 /* ภาพประกอบสินค้า วาดเป็น SVG เอง (ภาพเพื่ออธิบายรูปร่างและหน้าที่ ไม่ใช่รูปถ่ายสินค้ารุ่นใดรุ่นหนึ่ง) */
 (function(){
-var BG={farm:['#E3F7EA','#BDEBCF'],iot:['#E2ECFF','#C2D6FF'],dev:['#EFE8FF','#D8CBFF'],tool:['#FFF1DA','#FFDFA6']};
+var BG={water:['#DDF1FF','#B5DEF7'],solar:['#FFF4CC','#FFE08A'],field:['#EAF5D8','#CDE7A3'],sense:['#E4F7F4','#BCE9E0'],farm:['#E3F7EA','#BDEBCF'],iot:['#E2ECFF','#C2D6FF'],dev:['#EFE8FF','#D8CBFF'],tool:['#FFF1DA','#FFDFA6']};
 function R(x,y,w,h,f,r,s){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||0)+'" fill="'+f+'"'+(s?' stroke="'+s+'" stroke-width="1.5"':'')+'/>'}
 function C(x,y,r,f,s){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+(s?' stroke="'+s+'" stroke-width="1.5"':'')+'/>'}
 function L(a,b,c,d,s,w){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+s+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'}
@@ -41,6 +41,7 @@ ssd:function(){return R(56,34,128,84,'#94a3b8',14,'#64748b')+R(64,42,112,68,'#cb
 usbttl:function(){return R(24,58,44,34,'#c0c7d1',3,'#64748b')+R(30,66,32,18,'#111827',2)+R(68,44,110,62,'#1d4ed8',6)+R(92,58,30,22,'#111827',3)+T(107,72,'CP2102',6)+pins(190,50,6,9,true)+T(214,62,'3V3',6,'#0f172a','start')+C(84,52,3,'#ef4444')+C(84,98,3,'#22c55e')},
 stand:function(){return P('M70 104 L116 52 H190 L160 104 Z','#94a3b8','#64748b',2)+R(78,104,84,8,'#475569',3)+R(112,54,72,44,'#0b1320',3)+R(116,58,64,36,'#38bdf8',2)+T(148,81,'{ }',16,'#0b1320')+R(56,118,128,12,'#e5e7eb',3,'#94a3b8')+R(62,121,116,6,'#94a3b8',1)}
 };
+window.__H={R:R,C:C,L:L,T:T,P:P,pins:pins};window.__A=A;
 window.pickArt=function(id,cat,big){var g=BG[cat]||BG.farm,f=A[id];
  return '<svg class="art" viewBox="0 0 240 150" role="img" aria-label="ภาพประกอบ" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g'+id+(big?'b':'')+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+g[0]+'"/><stop offset="1" stop-color="'+g[1]+'"/></linearGradient></defs><rect width="240" height="150" fill="url(#g'+id+(big?'b':'')+')"/>'+(f?f():'')+'</svg>'};
 })();
