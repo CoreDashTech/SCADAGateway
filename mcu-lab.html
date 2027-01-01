@@ -44,11 +44,11 @@ section{padding:22px 0}h2{margin:0 0 .3rem;font-size:1.5rem}h2+p{color:var(--mut
 .path{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .path div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.path b{display:block;margin-bottom:.2rem}
 .path .p1{border-top:4px solid #34c759}.path .p2{border-top:4px solid var(--cy)}.path .p3{border-top:4px solid var(--am)}.path .p4{border-top:4px solid #c58cff}
-#bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+#bgrid{margin-bottom:8px}.bsel{display:grid;gap:4px;max-width:520px}.bsel span{color:var(--mut);font-size:13px}.bsel select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:15px}.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.intro h4{margin:.7rem 0 .25rem;font-size:14px}.intro h4:first-child{margin-top:0}.intro p{margin:.1rem 0;line-height:1.6}.skl{display:flex;flex-wrap:wrap;gap:6px}.skl span{background:rgba(52,199,89,.14);border:1px solid rgba(52,199,89,.4);border-radius:99px;padding:2px 10px;font-size:12.5px}.stp{margin:.4rem 0 0;padding-left:1.2rem;line-height:1.7;font-size:13.5px}.sch{width:100%;height:auto;max-height:420px}.schb{fill:rgba(120,150,200,.10);stroke:rgba(120,150,200,.55)}.scht{fill:currentColor;font:600 11px sans-serif}.schp{fill:currentColor;font:11px sans-serif}.old{}#bgrid.x{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .bcard{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--tx);cursor:pointer;font:inherit;display:grid;gap:.15rem}
 .bcard small{color:var(--mut)}.bcard.on{border-color:var(--am);box-shadow:0 0 0 2px rgba(245,166,35,.35)}
 .dot{display:inline-block;width:16px;height:16px;border-radius:5px;margin-bottom:.2rem}
-.d-uno{background:#1b6f9a}.d-esp8266{background:#4b5563}.d-esp32c3{background:#7c3aed}.d-pico{background:#2e8b57}.d-bluepill{background:#1a4fa0}
+.d-uno{background:#1b6f9a}.d-esp8266{background:#4b5563}.d-esp32c3{background:#7c3aed}.d-pico{background:#2e8b57}.d-bluepill{background:#1a4fa0}.d-mega2560{background:#0b5f87}.d-atmega128{background:#1f7a3a}.d-msp430{background:#b02a2a}.d-stm32u0{background:#2c3a54}.d-esp32{background:#1d2430}.sinbar{display:flex;gap:6px;margin-top:6px}.sinbar input{flex:1;min-width:0;padding:6px 8px;border-radius:8px;border:1px solid #888;background:transparent;color:inherit;font:13px monospace}.bootbox{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(120,160,255,.4);background:rgba(90,130,255,.08);font-size:13px;line-height:1.6}.bootbox b{display:block;margin-bottom:4px}
 .bdetail{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:14px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .panel h3,.panel h4{margin:.1rem 0 .4rem}
@@ -130,6 +130,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 80px;color:var(--mut);fon
 <section id="ws" hidden>
 <div class="wsh"><h2 id="ws-title"></h2><span class="lvtag" id="ws-lv"></span></div>
 <p id="ws-desc" style="color:var(--mut);margin:.2rem 0"></p><p id="ws-note" class="warn" style="display:none"></p>
+<div id="ws-intro" class="panel"></div>
 <div class="wsgrid">
 <div><div id="cvbox"><canvas id="cv"></canvas><div class="cvbar"><button data-v="all" data-t="ทั้งหมด§All"></button><button data-v="board" data-t="ซูมบอร์ด§Board"></button><button data-v="plate" data-t="ซูมวงจร§Circuit"></button><button data-v="top" data-t="มองจากบน§Top view"></button><button id="bMode" class="modebtn"></button></div><div id="manbar" class="manbar" hidden><div id="manmsg" class="manmsg"></div><div class="manbtns"><button id="mAuto" data-t="ต่อไฟ GND/VCC ให้§Wire power for me"></button><button id="mSolve" data-t="เฉลย (ต่อให้ครบ)§Show answer (wire all)"></button><button id="mClear" data-t="ล้างสาย§Clear wires"></button></div></div><div id="pop" class="pop" hidden></div><div class="cvtip" data-t="ลากที่ว่างเพื่อหมุนภาพ · ลากที่ตัวอุปกรณ์ (LDR, ปุ่มหมุน, เซนเซอร์) เพื่อปรับค่า · คลิกเพื่อดูค่า§Drag empty space to rotate · drag a part (LDR, knob, sensor) to change its value · click to inspect"></div></div>
 <div class="panel" style="margin-top:12px"><h4 data-t="อุปกรณ์ในวงจร (แก้ค่าได้)§Circuit parts (edit the values)"></h4><div id="panel"></div></div></div>
@@ -137,7 +138,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 80px;color:var(--mut);fon
 <div class="edbar"><button class="btn go" id="bRun" data-t="▶ รัน§▶ Run"></button><button class="btn stp" id="bStop" data-t="■ หยุด§■ Stop"></button><button class="btn" id="bReset" data-t="↺ โค้ดเดิม§↺ Reset code"></button><button class="btn" id="bCopy" data-t="คัดลอก§Copy"></button><button class="btn" id="bDl">.ino</button><button class="btn" id="bSnd">🔈</button><select class="btn" id="spd"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select><span id="state"></span></div>
 <textarea id="code" spellcheck="false"></textarea>
 <div id="err" hidden></div>
-<div class="edbar" style="margin-top:10px"><b data-t="Serial Monitor§Serial Monitor"></b><button class="btn" id="bClr" data-t="ล้าง§Clear"></button></div><pre id="ser"></pre>
+<div class="edbar" style="margin-top:10px"><b data-t="Serial Monitor§Serial Monitor"></b><button class="btn" id="bClr" data-t="ล้าง§Clear"></button></div><pre id="ser"></pre><div class="sinbar"><input id="sIn" autocomplete="off" data-ph="พิมพ์ข้อความส่งเข้าบอร์ด แล้วกด Enter§Type text to send to the board, then Enter"><button class="btn" id="bSend" data-t="ส่ง§Send"></button></div>
 </div></div>
 <div class="cols"><div class="panel"><h4 data-t="ผังการต่อสาย (ขาจริงของบอร์ด)§Wiring (real board pins)"></h4><div id="ws-wire"></div><div id="ws-board-note"></div></div><div class="panel"><h4 data-t="อ่านโค้ดให้เข้าใจ§Understand the code"></h4><ul class="nt" id="ws-notes"></ul></div></div>
 <div class="cols"><div class="panel"><h4 data-t="อุปกรณ์ที่ต้องใช้§Parts you need"></h4><div id="ws-parts"></div></div><div class="panel"><h4 data-t="ต่อยอดสู่งานจริง§Taking it to real work"></h4><div id="ws-next"></div></div></div>
@@ -418,7 +419,7 @@ VM.prototype={
       switch(n.m){case 'begin':case 'flush':case 'setTimeout':return 0;
         case 'print':this.out(this.fmt(args[0],args[1],n.a[0],sc));return 0;
         case 'println':this.out((args.length?this.fmt(args[0],args[1],n.a[0],sc):'')+'\n');return 0;
-        case 'available':return 0;case 'read':return -1;case 'write':this.out(String.fromCharCode(args[0]));return 0;case 'printf':this.out(String(args[0]));return 0}
+        case 'available':return this.hw.sIn?this.hw.sIn.length:0;case 'read':return this.hw.sIn&&this.hw.sIn.length?this.hw.sIn.shift():-1;case 'peek':return this.hw.sIn&&this.hw.sIn.length?this.hw.sIn[0]:-1;case 'readStringUntil':case 'readString':{var r='';while(this.hw.sIn&&this.hw.sIn.length){var ch=this.hw.sIn.shift();if(n.m==='readStringUntil'&&ch===args[0])break;r+=String.fromCharCode(ch)}return r}case 'parseInt':{var t='';while(this.hw.sIn&&this.hw.sIn.length&&!/[-0-9]/.test(String.fromCharCode(this.hw.sIn[0])))this.hw.sIn.shift();while(this.hw.sIn&&this.hw.sIn.length&&/[-0-9]/.test(String.fromCharCode(this.hw.sIn[0])))t+=String.fromCharCode(this.hw.sIn.shift());return parseInt(t,10)||0}case 'write':this.out(String.fromCharCode(args[0]));return 0;case 'printf':this.out(String(args[0]));return 0}
       throw new Error('Serial.'+n.m+'() is not supported in this simulator')}
     if(o.t==='id'&&o.n==='Wire'){return 0}
     var sv=yield* this.ev(o,sc);
@@ -507,7 +508,52 @@ var BOARDS=[
  best:'ตัวควบคุมตระกูลอุตสาหกรรมราคาประหยัด มีไทเมอร์/ADC เยอะ เป็นก้าวแรกสู่ STM32 ขนาดใหญ่§A low-cost taste of the industrial STM32 family, with plenty of timers and ADC. A first step toward larger STM32 parts.',
  caut:'บอร์ดเลียนแบบบางรุ่นมีชิปไม่ตรงสเปกหรือบูตโหลดเดอร์ไม่มี แนะนำซื้อพร้อมตัวโปรแกรม ST‑Link§Some clone boards have off-spec chips or no bootloader. Buy it with an ST‑Link programmer.',
  buy:[{t:'บอร์ด STM32 Blue Pill (STM32F103C8T6)§STM32 Blue Pill board (STM32F103C8T6)',q:'STM32F103C8T6 Blue Pill',e:'STM32F103C8T6 Blue Pill'},{t:'ตัวโปรแกรม ST‑Link V2§ST‑Link V2 programmer',q:'ST-Link V2',e:'ST-Link V2 programmer'}]}
+
+,{id:'mega2560',n:'Arduino Mega 2560',chip:'ATmega2560 (AVR 8-bit)',clk:'16 MHz',v:5,logic:'5 V',adc:10,flash:'256 KB flash / 8 KB RAM',wifi:false,
+ lang:'C/C++ (Arduino IDE)',bi:'13',biInv:false,
+ pools:{do:['8','7','6','4'],di:['2','3','4','7'],pwm:['9','10','11','5'],ai:['A0','A1','A2','A3']},aiN:16,consts:{},gp:['8','7','6','4','12','2','3','5','9','10','11','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37'],i2c:{sda:'20',scl:'21'},imax:20,ids:['2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','52','53','A0','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15'],
+ best:'ขาเยอะที่สุดในตระกูล Arduino (54 ขาดิจิทัล 16 ขาอนาล็อก 4 พอร์ตอนุกรม) เหมาะงานที่ต้องต่ออุปกรณ์หลายตัวพร้อมกัน§The biggest Arduino pin count (54 digital, 16 analog, 4 serial ports). Good when many devices must be connected at once.',
+ caut:'ขา D22–D53 อยู่แถวคู่ด้านข้างของบอร์ด ภาพนี้วาดเฉพาะส่วนที่ใช้ในแล็บ ตรวจผังขาของบอร์ดจริงก่อนต่อสายเสมอ§D22–D53 sit in the double rows at the board edge. Always check the pinout of your real board before wiring.',
+ buy:[{t:'Arduino Mega 2560 R3 (หรือบอร์ดเทียบเท่า)§Arduino Mega 2560 R3 (or compatible)',q:'Arduino Mega 2560',e:'Arduino Mega 2560 R3 board'}]}
+,{id:'atmega128',n:'ATmega128 (AVR 8-bit)',chip:'ATmega128 (AVR 8-bit)',clk:'16 MHz',v:5,logic:'5 V',adc:10,flash:'128 KB flash / 4 KB RAM',wifi:false,
+ lang:'C (AVR-GCC, Microchip Studio) · Arduino (MegaCore)',bi:'PB0',biInv:false,
+ pools:{do:['PA0','PA1','PA2','PA3'],di:['PC0','PC1','PC2','PC3'],pwm:['PB5','PB6','PB7','PB4'],ai:['PF0','PF1','PF2','PF3']},aiN:8,consts:{PA0:'PA0',PA1:'PA1',PA2:'PA2',PA3:'PA3',PA4:'PA4',PA5:'PA5',PA6:'PA6',PA7:'PA7',PB0:'PB0',PB1:'PB1',PB2:'PB2',PB3:'PB3',PB4:'PB4',PB5:'PB5',PB6:'PB6',PB7:'PB7',PC0:'PC0',PC1:'PC1',PC2:'PC2',PC3:'PC3',PC4:'PC4',PC5:'PC5',PC6:'PC6',PC7:'PC7',PD0:'PD0',PD1:'PD1',PD2:'PD2',PD3:'PD3',PD4:'PD4',PD5:'PD5',PD6:'PD6',PD7:'PD7',PE0:'PE0',PE1:'PE1',PE2:'PE2',PE3:'PE3',PE4:'PE4',PE5:'PE5',PE6:'PE6',PE7:'PE7',PF0:'PF0',PF1:'PF1',PF2:'PF2',PF3:'PF3',PF4:'PF4',PF5:'PF5',PF6:'PF6',PF7:'PF7',PG0:'PG0',PG1:'PG1',PG2:'PG2',PG3:'PG3',PG4:'PG4'},gp:['PA0','PA1','PA2','PA3','PA4','PA5','PA6','PA7','PC0','PC1','PC2','PC3','PC4','PC5','PC6','PC7','PB1','PB2','PB3','PB4','PB5','PB6','PB7','PE2','PE3','PE4','PE5','PE6','PE7','PG0','PG1','PG2'],i2c:{sda:'PD1',scl:'PD0'},imax:20,ids:['PA0','PA1','PA2','PA3','PA4','PA5','PA6','PA7','PB0','PB1','PB2','PB3','PB4','PB5','PB6','PB7','PC0','PC1','PC2','PC3','PC4','PC5','PC6','PC7','PD0','PD1','PD2','PD3','PD4','PD5','PD6','PD7','PE0','PE1','PE2','PE3','PE4','PE5','PE6','PE7','PF0','PF1','PF2','PF3','PF4','PF5','PF6','PF7','PG0','PG1','PG2','PG3','PG4'],
+ best:'ชิปรุ่นเก่าที่ยังเจอมากในงานอุตสาหกรรมและบอร์ดสอน มี 6 พอร์ตเต็ม ๆ เรียนการเขียนรีจิสเตอร์ได้ดี§An older chip still common in industrial gear and teaching boards, with six full ports. Good for learning register-level programming.',
+ caut:'ไม่มีบอร์ดมาตรฐานตัวเดียว ผังขาและ LED บนบอร์ดต่างกันตามผู้ผลิต ภาพนี้เป็นบอร์ดตัวอย่างที่เรียงขาตามพอร์ต ตรวจคู่มือบอร์ดของคุณก่อนต่อสาย§There is no single standard board. Pin layout and the on-board LED differ by maker. This is a sample board laid out by port; check your own board manual before wiring.',
+ buy:[{t:'บอร์ดพัฒนา ATmega128 + ตัวโปรแกรม USBasp§ATmega128 dev board + USBasp programmer',q:'ATmega128 development board',e:'ATmega128 development board'},{t:'ตัวโปรแกรม USBasp (ISP)§USBasp (ISP) programmer',q:'USBasp programmer',e:'USBasp programmer'}]}
+,{id:'msp430',n:'TI MSP430 LaunchPad (G2553)',chip:'MSP430G2553 (16-bit RISC)',clk:'16 MHz',v:3.3,logic:'3.3 V',adc:10,flash:'16 KB flash / 512 B RAM',wifi:false,
+ lang:'C/C++ (Energia) · Code Composer Studio · IAR',bi:'2',biInv:false,
+ pools:{do:['8','10','11','13'],di:['5','6','7','9'],pwm:['14','12','9','13'],ai:['A0','A1','A2','A3']},aiN:6,consts:{},gp:['8','9','10','11','12','13','5','6','7','14','15','4','3'],i2c:{sda:'15',scl:'14'},imax:6,ids:['2','3','4','5','6','7','8','9','10','11','12','13','14','15','A0','A1','A2','A3','A4','A5','A6','A7'],
+ best:'ไมโครคอนโทรลเลอร์กินไฟต่ำมาก ใช้แบตเตอรี่เหรียญได้นาน เหมาะงานเซนเซอร์แบตเตอรี่และเรียนการประหยัดพลังงาน§Very low power: can run on a coin cell for a long time. Good for battery sensors and learning low-power design.',
+ caut:'RAM เพียง 512 ไบต์ เลขขาในโค้ด (Energia) คือหมายเลขขาบนหัว BoosterPack (2–15) ไม่ใช่ชื่อ P1.x ขารับกระแสได้น้อย ขา 5V ในภาพคือไฟจาก USB ซึ่งบนบอร์ดจริงอยู่ที่จุดต่อแยก ตรวจตำแหน่งจากคู่มือบอร์ด ภาพนี้หมุนบอร์ดให้ USB อยู่ด้านซ้าย§Only 512 bytes of RAM. In Energia the pin numbers are the BoosterPack header numbers (2–15), not the P1.x names. Pins source little current. The 5V pin drawn here is the USB supply, which on the real board is on a separate connection point, so check your board manual. The board is drawn rotated with USB on the left.',
+ buy:[{t:'TI MSP-EXP430G2 LaunchPad (พร้อมชิป MSP430G2553)§TI MSP-EXP430G2 LaunchPad (with MSP430G2553)',q:'MSP430 LaunchPad G2553',e:'MSP-EXP430G2 LaunchPad'}]}
+,{id:'stm32u0',n:'STM32U0 Nucleo-64 (U031R8)',chip:'STM32U031R8 (Cortex-M0+)',clk:'56 MHz',v:3.3,logic:'3.3 V (หลายขาทน 5 V§many pins 5 V tolerant)',adc:12,flash:'64 KB flash / 12 KB RAM',wifi:false,
+ lang:'C/C++ (STM32duino) · STM32Cube · Zephyr',bi:'13',biInv:false,
+ pools:{do:['8','7','6','4'],di:['2','3','4','7'],pwm:['9','10','11','5'],ai:['A0','A1','A2']},aiN:6,consts:{},gp:['8','7','6','4','12','2','3','5','9','10','11','13'],i2c:{sda:'14',scl:'15'},imax:8,ids:['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','A0','A1','A2','A3','A4','A5'],
+ best:'STM32 รุ่นประหยัดพลังงานจาก ST มีหัว Arduino ต่อชิลด์ได้ และมี ST-LINK ในตัวอัปโหลดโค้ดได้ทันที§An ultra-low-power STM32 with Arduino headers for shields and a built-in ST-LINK that flashes code right away.',
+ caut:'ชื่อขาในภาพใช้ชื่อหัว Arduino (D0–D15, A0–A5) ตามบอร์ด Nucleo-64 ตรวจตารางจับคู่กับชื่อ PAx/PBx ของรุ่นที่คุณซื้อ และตรวจว่าขาไหนมี PWM จริง§Pin names follow the Arduino header (D0–D15, A0–A5) of the Nucleo-64. Check the mapping to PAx/PBx for your exact board and which pins really have PWM.',
+ buy:[{t:'ST NUCLEO-U031R8 (พร้อม ST-LINK ในตัว)§ST NUCLEO-U031R8 (ST-LINK included)',q:'NUCLEO-U031R8',e:'NUCLEO-U031R8'}]}
+,{id:'esp32',n:'ESP32 DevKit (ESP-WROOM-32)',chip:'ESP32 (Xtensa LX6 dual-core)',clk:'240 MHz',v:3.3,logic:'3.3 V',adc:12,flash:'4 MB flash / 520 KB RAM',wifi:true,
+ lang:'C/C++ (Arduino core / ESP-IDF) · MicroPython',bi:'2',biInv:false,
+ pools:{do:['13','14','16','17'],di:['25','26','27','33'],pwm:['13','14','16','17'],ai:['34','35','32','33']},aiN:4,consts:{},gp:['13','14','16','17','25','26','27','18','19','23','5','4'],i2c:{sda:'21',scl:'22'},imax:12,ids:['13','14','16','17','25','26','27','18','19','23','5','4','21','22','32','33','34','35','36','39'],
+ best:'Wi‑Fi + Bluetooth แรงสองแกน ขาเยอะ เหมาะงาน IoT จริงจังและ MQTT§Dual-core with Wi‑Fi and Bluetooth and plenty of pins. Good for serious IoT and MQTT work.',
+ caut:'ขา GPIO 0, 2, 12, 15 มีผลตอนบูต ขา 34–39 เป็นอินพุตอย่างเดียว ADC2 ใช้ไม่ได้ขณะเปิด Wi‑Fi ผังขาในภาพเป็นรุ่น 30 ขา (DevKit V1) รุ่นอื่นต่างได้§GPIO 0, 2, 12 and 15 affect boot, pins 34–39 are input only, and ADC2 cannot be used while Wi‑Fi is on. The drawn pinout is the 30-pin DevKit V1; other versions differ.',
+ buy:[{t:'ESP32 DevKit V1 (30 ขา)§ESP32 DevKit V1 (30-pin)',q:'ESP32 DevKit V1',e:'ESP32 DevKit V1 30 pin'}]}
 ];
+
+var BOOT={
+ uno:{how:'ใช้ได้เลย: Arduino IDE สั่งรีเซ็ตผ่านสาย DTR ของชิป USB แล้วบูตโหลดเดอร์ (Optiboot) รอรับโปรแกรมในช่วงสั้น ๆ หลังรีเซ็ต ไฟ D13 จะกระพริบเมื่อบูตโหลดเดอร์ทำงาน§Works out of the box: the IDE resets the board through the USB chip’s DTR line and the bootloader (Optiboot) listens briefly after reset. The D13 LED blinks when it runs.',tool:'avrdude (-c arduino) ผ่าน Serial§avrdude (-c arduino) over serial',note:'ถ้าเบิร์นบูตโหลดเดอร์หาย ต้องใช้ตัวโปรแกรม ISP เขียนกลับ§If the bootloader is erased you need an ISP programmer to write it back.'},
+ mega2560:{how:'เหมือน Uno: รีเซ็ตอัตโนมัติผ่าน DTR แล้วบูตโหลดเดอร์รับโปรแกรมทาง USB (ใช้โปรโตคอล STK500v2 แบบ Wiring)§Like the Uno: an automatic reset through DTR, then the bootloader accepts the program over USB (Wiring-style STK500v2 protocol).',tool:'avrdude (-c wiring) ผ่าน Serial§avrdude (-c wiring) over serial',note:'ชิป USB บนบอร์ดแยกจากตัวหลัก ตัวหลักไม่มี USB ในตัว§The USB chip is separate from the main MCU, which has no native USB.'},
+ atmega128:{how:'ชิปเปล่ามักไม่มีบูตโหลดเดอร์ ต้องเขียนครั้งแรกด้วยตัวโปรแกรม ISP (เช่น USBasp) แล้วตั้งฟิวส์ BOOTRST ให้เริ่มที่พื้นที่บูต หลังจากนั้นอัปโหลดทาง UART ได้§A fresh chip usually has no bootloader. Write one first with an ISP programmer (e.g. USBasp) and set the BOOTRST fuse so reset starts in the boot section; after that you can upload over UART.',tool:'avrdude (-c usbasp) สำหรับ ISP§avrdude (-c usbasp) for ISP',note:'ตั้งฟิวส์ผิดอาจทำให้ชิปเข้าถึงไม่ได้ อ่านค่าฟิวส์ซ้ำก่อนเขียน§A wrong fuse setting can lock you out. Re-check fuse values before writing.'},
+ msp430:{how:'บูตโหลดเดอร์ในชิปเรียกว่า BSL ต้องป้อนลำดับสัญญาณที่ขา RST และ TEST (กด RST ค้างต่ำ แล้วกระตุกขา TEST สองครั้ง ก่อนปล่อย RST) ใช้งานปกติคือให้ TEST ต่ำตอนปล่อย RST§The on-chip bootloader is the BSL. Apply a sequence on RST and TEST (hold RST low, pulse TEST twice, then release RST). Normal start keeps TEST low while RST is released.',tool:'MSP430 BSL Scripter หรือโปรแกรมเมอร์ในบอร์ด (Spy-Bi-Wire)§MSP430 BSL Scripter, or the on-board programmer (Spy-Bi-Wire)',note:'LaunchPad ใช้โปรแกรมเมอร์ในบอร์ดอยู่แล้ว ไม่ต้องใช้ BSL ในงานเรียนทั่วไป§The LaunchPad has an on-board programmer, so the BSL is rarely needed in ordinary learning.'},
+ stm32u0:{how:'มี 2 ทาง: (1) ST-LINK บนบอร์ดอัปโหลดผ่าน SWD หรือลากไฟล์ลงไดรฟ์ที่บอร์ดแสดง (2) บูตโหลดเดอร์ในชิป ตั้งขา BOOT0 เป็น 1 ตอนรีเซ็ต แล้วใช้ STM32CubeProgrammer ผ่าน USART (รายละเอียดอินเทอร์เฟซตามเอกสาร AN2606 ของรุ่น)§Two ways: (1) the on-board ST-LINK flashes over SWD or by dropping a file on the drive the board shows; (2) the in-chip bootloader: set BOOT0 to 1 during reset and use STM32CubeProgrammer over USART (see AN2606 for the exact interfaces of your part).',tool:'STM32CubeProgrammer§STM32CubeProgrammer',note:'ตรวจเอกสาร AN2606 ของรุ่นที่คุณใช้ เพราะรุ่นต่างกันมีอินเทอร์เฟซและลำดับเปิดต่างกัน§Check AN2606 for your exact part; interfaces and entry methods differ between families.'},
+ esp8266:{how:'ต่อขา GPIO0 ลงกราวด์แล้วรีเซ็ตเพื่อเข้าโหมดดาวน์โหลดของ ROM บอร์ด NodeMCU ทำให้อัตโนมัติผ่านสาย DTR/RTS หรือกดปุ่ม FLASH§Pull GPIO0 low and reset to enter the ROM download mode. NodeMCU boards do this automatically through DTR/RTS or with the FLASH button.',tool:'esptool.py / Arduino IDE§esptool.py / Arduino IDE',note:'ขา GPIO0, 2, 15 มีผลตอนบูต อย่าดึงค่าผิดระดับ§GPIO0, 2 and 15 affect boot; do not pull them to the wrong level.'},
+ esp32c3:{how:'กดปุ่ม BOOT (GPIO9) ค้างไว้ขณะเสียบ USB หรือกดรีเซ็ต จะเข้าโหมดดาวน์โหลดของ ROM บอร์ดนี้มี USB ในตัวชิป ไม่ต้องใช้ชิปแปลง§Hold the BOOT button (GPIO9) while plugging in USB or pressing reset to enter the ROM download mode. The chip has native USB, so no converter chip is needed.',tool:'esptool.py / Arduino IDE§esptool.py / Arduino IDE',note:'ปุ่มและขา BOOT ต่างกันตามรุ่นที่ซื้อ ตรวจกับบอร์ดจริง§Buttons and the BOOT pin differ by board; check yours.'},
+ esp32:{how:'กดปุ่ม BOOT ค้าง แตะ EN (รีเซ็ต) แล้วปล่อย BOOT จะเข้าโหมดดาวน์โหลดของ ROM (GPIO0 ต่ำตอนรีเซ็ต) บอร์ดส่วนใหญ่ทำอัตโนมัติผ่าน DTR/RTS§Hold BOOT, tap EN (reset), then release BOOT to enter the ROM download mode (GPIO0 low at reset). Most boards do this automatically through DTR/RTS.',tool:'esptool.py / Arduino IDE§esptool.py / Arduino IDE',note:'ถ้าอัปโหลดไม่ผ่านให้ลองกดปุ่ม BOOT เองตอนเริ่มอัปโหลด§If an upload fails, press BOOT yourself when the upload starts.'},
+ pico:{how:'กดปุ่ม BOOTSEL ค้างขณะเสียบ USB บอร์ดจะปรากฏเป็นไดรฟ์ RPI-RP2 ลากไฟล์ .uf2 ไปวางได้เลย ไม่ต้องใช้ตัวโปรแกรม§Hold BOOTSEL while plugging in USB; the board shows up as the RPI-RP2 drive. Drag a .uf2 file onto it; no programmer needed.',tool:'ลากไฟล์ UF2 / picotool§Drag a UF2 file / picotool',note:'บูตโหลดเดอร์นี้อยู่ใน ROM ของชิป จึงลบไม่ได้โดยไม่ตั้งใจ§This bootloader lives in the chip ROM, so it cannot be erased by accident.'},
+ bluepill:{how:'ตั้งจัมเปอร์ BOOT0 เป็น 1 แล้วรีเซ็ต ชิปจะรันบูตโหลดเดอร์ใน ROM รับโปรแกรมทาง USART1 (PA9/PA10) หรือใช้ ST-LINK ผ่าน SWD (ไม่ต้องสลับจัมเปอร์)§Set the BOOT0 jumper to 1 and reset; the chip runs the ROM bootloader and accepts a program over USART1 (PA9/PA10). Or use an ST-LINK over SWD (no jumper change).',tool:'STM32CubeProgrammer / ST-LINK§STM32CubeProgrammer / ST-LINK',note:'บอร์ดจำนวนมากไม่มีบูตโหลดเดอร์ USB มาให้ ต้องลงเองผ่าน ST-LINK ก่อน§Many boards ship without a USB bootloader; flash one yourself via ST-LINK first.'}
+};
+BOARDS.forEach(function(b){b.boot=BOOT[b.id];b.v5=({uno:'5V',esp8266:'VIN',esp32c3:'5V',pico:'VBUS',bluepill:'5V',mega2560:'5V',atmega128:'5V',msp430:'5V',stm32u0:'5V',esp32:'VIN'})[b.id]});
 var LEVELS={1:'พื้นฐาน§Basics',2:'ประยุกต์§Intermediate',3:'ใช้งานจริง§Real work'};
 var P_LED={t:'LED 5 มม. + ตัวต้านทาน 220 Ω§5 mm LEDs + 220 Ω resistors',q:'LED 5mm ตัวต้านทาน 220 โอห์ม',e:'5mm LED 220 ohm resistor kit'};
 var P_BB={t:'เบรดบอร์ด + สายจัมเปอร์ (ไม่ต้องบัดกรี)§Breadboard + jumper wires (no soldering)',q:'เบรดบอร์ด สายจัมเปอร์',e:'breadboard jumper wires kit',pick:'breadboard'};
@@ -744,6 +790,36 @@ var LABS2=[
 ];
 LABS2.forEach(function(l){LABS.push(l)});
 
+/* ===== Bootloader labs 34-37 (behaviour-level simulation; not a real bootloader) ===== */
+var P_USBSER={t:'สาย USB หรือโมดูล USB-Serial (CP2102 / CH340)§USB cable or USB-serial module (CP2102 / CH340)',q:'CP2102 USB TTL',e:'CP2102 USB to TTL module'};
+var LABS3=[
+{id:'bootwin',lvl:2,ico:'🔧',t:'หน้าต่างบูต: กดปุ่มค้างตอนรีเซ็ตเข้าโหมดบูตโหลดเดอร์§Boot window: hold a button at reset to enter the bootloader',
+ d:'บอร์ดจริงมักเปิดช่วงสั้น ๆ หลังรีเซ็ตให้เข้าบูตโหลดเดอร์ (เช่น กด BOOTSEL บน Pico หรือ BOOT บน ESP32) ถ้าไม่กดก็วิ่งเข้าแอปปกติ กดปุ่มค้างในภาพสามมิติแล้วกด ▶ รัน เพื่อเห็นความต่าง§Real boards open a short window after reset for the bootloader (BOOTSEL on a Pico, BOOT on an ESP32). If you do not press, the normal app starts. Hold the button in the 3D view and press ▶ Run to see the difference.',
+ roles:{LED:'do',BTN:'di'},comps:[{c:'led',pin:'LED',col:'#34c759'},{c:'btn',pin:'BTN'}],
+ code:'const unsigned long WINDOW_MS = 2000;   // how long the bootloader listens after reset\nbool bootloaderMode = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED, OUTPUT);\n  pinMode(BTN, INPUT_PULLUP);\n  Serial.println("[boot] reset, listening for 2 s");\n\n  // the boot window: fast blink so the user knows it is listening\n  unsigned long t0 = millis();\n  while (millis() - t0 < WINDOW_MS) {\n    digitalWrite(LED, (millis() / 80) % 2);\n    if (digitalRead(BTN) == LOW) {\n      bootloaderMode = true;\n    }\n    delay(10);\n  }\n  digitalWrite(LED, LOW);\n  if (bootloaderMode) {\n    Serial.println("[boot] BOOTLOADER MODE: waiting for a new program");\n  } else {\n    Serial.println("[boot] no request, jumping to the application");\n  }\n}\n\nvoid loop() {\n  if (bootloaderMode) {\n    // steady double pulse = "ready to receive firmware"\n    digitalWrite(LED, HIGH); delay(120);\n    digitalWrite(LED, LOW);  delay(120);\n    digitalWrite(LED, HIGH); delay(120);\n    digitalWrite(LED, LOW);  delay(900);\n  } else {\n    // the normal application: slow heartbeat\n    digitalWrite(LED, HIGH); delay(500);\n    digitalWrite(LED, LOW);  delay(500);\n  }\n}',
+ notes:['หลักการเดียวกับ Optiboot, BOOTSEL ของ Pico และปุ่ม BOOT ของ ESP: โค้ดเล็ก ๆ ที่รันก่อนแอปเสมอ แล้วตัดสินว่าจะรับโปรแกรมใหม่หรือกระโดดเข้าแอป§Same idea as Optiboot, Pico BOOTSEL and the ESP BOOT button: a small piece of code always runs before the app and decides whether to take a new program or jump to the app','บอร์ดแต่ละรุ่นใช้วิธีต่างกัน (ดูการ์ดบอร์ดด้านบน) โค้ดนี้เป็นการจำลองพฤติกรรม ไม่ใช่บูตโหลดเดอร์จริง§Each board does it differently (see the board card above). This code imitates the behaviour; it is not a real bootloader','ปุ่มกดค้างไว้ในภาพสามมิติ แล้วกด ▶ รัน ภายใน 2 วินาทีแรก§Hold the button in the 3D view, then press ▶ Run and keep it pressed for the first 2 seconds'],
+ parts:[P_LED,P_BTN,P_BB],next:'ต่อยอด: โหมดบำรุงรักษาที่เปิดด้วยปุ่มตอนเปิดเครื่อง§Next: a maintenance mode opened by a button at power-up.'},
+{id:'uartboot',lvl:2,ico:'🖥',t:'บูตโหลดเดอร์ผ่าน Serial: รับคำสั่งและ "เขียนแฟลช"§Serial bootloader: take commands and “write flash”',
+ d:'จำลองบูตโหลดเดอร์ที่คุยผ่าน UART: พิมพ์คำสั่งในช่อง Serial ใต้โค้ด เช่น i (ข้อมูล) w12 (เขียนค่า 12 ลงแฟลชจำลอง) r (อ่านกลับ) g (รันแอป) ลองพิมพ์ดู§Imitates a bootloader that talks over UART. Type commands in the Serial box under the code, for example i (info), w12 (write 12 to the fake flash), r (read back) and g (go, run the app).',
+ roles:{LED:'do'},comps:[{c:'led',pin:'LED',col:'#ffb000'}],
+ code:'const int PAGE = 8;\nint flashMem[PAGE];       // pretend flash page (a real chip erases before writing)\nint used = 0;\nbool running = false;\n\nvoid prompt() {\n  Serial.print("boot> ");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED, OUTPUT);\n  for (int i = 0; i < PAGE; i++) flashMem[i] = 255;   // erased flash reads 0xFF\n  Serial.println("Mini UART bootloader v1  (i, w<num>, r, e, g)");\n  prompt();\n}\n\nvoid loop() {\n  if (running) {\n    // the "application": blink as many times as the first byte says\n    int n = flashMem[0];\n    if (n > 5) n = 5;\n    for (int k = 0; k < n; k++) {\n      digitalWrite(LED, HIGH); delay(150);\n      digitalWrite(LED, LOW);  delay(150);\n    }\n    delay(1000);\n    return;\n  }\n\n  if (Serial.available() > 0) {\n    int c = Serial.read();\n    if (c == 10 || c == 13) return;\n    if (c == 105) {            // i\n      Serial.println("chip: (your board)");\n      Serial.print("page size: "); Serial.println(PAGE);\n    } else if (c == 119) {     // w<number>\n      int v = Serial.parseInt();\n      if (used < PAGE) {\n        flashMem[used] = v;\n        used++;\n        Serial.print("wrote "); Serial.println(v);\n      } else {\n        Serial.println("page full, erase first (e)");\n      }\n    } else if (c == 114) {     // r\n      for (int i = 0; i < PAGE; i++) {\n        Serial.print(flashMem[i]); Serial.print(" ");\n      }\n      Serial.println("");\n    } else if (c == 101) {     // e\n      for (int i = 0; i < PAGE; i++) flashMem[i] = 255;\n      used = 0;\n      Serial.println("erased");\n    } else if (c == 103) {     // g\n      Serial.println("jumping to application");\n      running = true;\n      return;\n    } else {\n      Serial.println("?");\n    }\n    prompt();\n  }\n}',
+ notes:['ลำดับที่ลอง: i → w3 → r → g (LED กะพริบ 3 ครั้งตามค่าที่เขียน) ลอง e แล้ว w แล้ว g อีกรอบ§Try: i → w3 → r → g (the LED blinks 3 times, the value you wrote), then e, w, g again','บูตโหลดเดอร์จริงใช้โปรโตคอลที่มีเช็กซัมและการยืนยัน (เช่น STK500 หรือ UART ของ ST) ที่นี่ย่อให้เห็นแนวคิด§Real bootloaders use protocols with checksums and acknowledgements (such as STK500 or the ST UART protocol). This is cut down to show the idea','แฟลชจริงต้องลบเป็นหน้าก่อนเขียน ค่าที่ลบแล้วอ่านได้ 0xFF (255)§Real flash is erased in pages before writing, and erased bytes read 0xFF (255)'],
+ parts:[P_LED,P_USBSER,P_BB],next:'ต่อยอด: เพิ่มเช็กซัมต่อบรรทัดแล้วปฏิเสธข้อมูลเสีย§Next: add a per-line checksum and reject corrupt data.'},
+{id:'crcboot',lvl:3,ico:'🔢',t:'ตรวจความถูกต้องของเฟิร์มแวร์ก่อนรัน (เช็กซัม)§Verify the firmware before running it (checksum)',
+ d:'บูตโหลดเดอร์ที่ดีตรวจภาพเฟิร์มแวร์ก่อนกระโดดเข้าแอป กดปุ่มค้างตอนรีเซ็ตเพื่อ "ทำให้บิตหนึ่งเสีย" แล้วดูว่าบูตโหลดเดอร์ปฏิเสธและไฟกะพริบแจ้งข้อผิดพลาด§A good bootloader checks the firmware image before jumping to it. Hold the button at reset to flip one bit and watch the bootloader refuse and flash an error.',
+ roles:{LED:'do',BTN:'di'},comps:[{c:'led',pin:'LED',col:'#ff453a'},{c:'btn',pin:'BTN'}],
+ code:'// a pretend firmware image and the checksum stored with it\nbyte image[8] = {0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC, 0xDE, 0xF0};\nconst int STORED_SUM = 0x38;    // 8-bit sum of the bytes, computed at build time\nbool ok = false;\n\nint checksum() {\n  int s = 0;\n  for (int i = 0; i < 8; i++) {\n    s = (s + image[i]) & 255;\n  }\n  return s;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED, OUTPUT);\n  pinMode(BTN, INPUT_PULLUP);\n\n  // hold the button at reset = simulate a bit flip in flash\n  if (digitalRead(BTN) == LOW) {\n    image[3] = image[3] ^ 16;\n    Serial.println("[test] one bit flipped in the image");\n  }\n\n  int sum = checksum();\n  Serial.print("computed sum = "); Serial.println(sum);\n  Serial.print("stored sum   = "); Serial.println(STORED_SUM);\n  ok = (sum == STORED_SUM);\n  Serial.println(ok ? "image OK, starting application" : "image CORRUPT, staying in bootloader");\n}\n\nvoid loop() {\n  if (ok) {\n    digitalWrite(LED, HIGH); delay(200);\n    digitalWrite(LED, LOW);  delay(800);\n  } else {\n    // error code: three short flashes, long pause\n    for (int k = 0; k < 3; k++) {\n      digitalWrite(LED, HIGH); delay(120);\n      digitalWrite(LED, LOW);  delay(120);\n    }\n    delay(1200);\n  }\n}',
+ notes:['ผลรวมง่าย ๆ จับบิตเพี้ยนได้ แต่ไม่ดีเท่า CRC-32 ซึ่งระบบจริงใช้กันมาก§A plain sum catches a flipped bit but is weaker than the CRC-32 that real systems commonly use','ระบบที่ปลอดภัยยังใช้ลายเซ็นดิจิทัลเพื่อกันคนสลับเฟิร์มแวร์ ซึ่งเกินระดับแล็บนี้§Secure systems also use digital signatures to stop firmware swaps. That is beyond this lab','ทดสอบโดยกดปุ่มค้าง แล้วกด ▶ รัน§To test, hold the button and press ▶ Run'],
+ parts:[P_LED,P_BTN,P_BB],next:'ต่อยอด: อัปเดตเฟิร์มแวร์ผ่านเครือข่าย (OTA) พร้อมตรวจก่อนสลับ§Next: over-the-air updates that verify before switching.'},
+{id:'abboot',lvl:3,ico:'🔔',t:'สองแบงก์ A/B และถอยกลับอัตโนมัติ§A/B banks with automatic fallback',
+ d:'อุปกรณ์ภาคสนามควรมีเฟิร์มแวร์ 2 ชุด ถ้าชุดใหม่ (A) ไม่ยืนยันตัวเองว่าทำงานปกติภายในเวลา ตัวนับบูตจะเต็มแล้วถอยกลับไปชุดเก่า (B) ที่เสถียร กดปุ่มใน 3 วินาทีแรกของแต่ละรอบเพื่อ "ยืนยัน" ชุด A§Field devices should carry two firmware images. If the new one (A) does not confirm it is healthy in time, the boot counter runs out and the device falls back to the stable one (B). Press the button within the first 3 seconds of a cycle to “confirm” bank A.',
+ roles:{LED:'do',BTN:'di'},comps:[{c:'led',pin:'LED',col:'#0a84ff'},{c:'btn',pin:'BTN'}],
+ code:'const int MAX_TRIES = 3;\nint bank = 0;              // 0 = A (new), 1 = B (old, stable)\nint tries = 0;             // boot counter (real chips keep it in EEPROM or flash)\nbool confirmed = false;\nunsigned long bootAt = 0;\n\nvoid startBoot() {\n  bootAt = millis();\n  confirmed = false;\n  if (bank == 0) {\n    tries++;\n    Serial.print("[boot] bank A, attempt "); Serial.println(tries);\n  } else {\n    Serial.println("[boot] bank B (fallback)");\n  }\n}\n\nvoid blinkBank() {\n  // bank A = 1 blink, bank B = 2 blinks\n  int n = (bank == 0) ? 1 : 2;\n  for (int k = 0; k < n; k++) {\n    digitalWrite(LED, HIGH); delay(150);\n    digitalWrite(LED, LOW);  delay(200);\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED, OUTPUT);\n  pinMode(BTN, INPUT_PULLUP);\n  startBoot();\n}\n\nvoid loop() {\n  blinkBank();\n  delay(500);\n\n  // bank B is trusted; bank A must be confirmed by a button press\n  if (bank == 1) confirmed = true;\n  if (digitalRead(BTN) == LOW) confirmed = true;\n\n  if (confirmed) {\n    if (bank == 0) tries = 0;            // healthy: reset the counter\n  } else if (millis() - bootAt > 3000) {\n    // the watchdog would reset the chip here\n    Serial.println("[wdt] no confirmation, resetting");\n    if (bank == 0 && tries >= MAX_TRIES) {\n      Serial.println("[boot] too many failed starts, switching to bank B");\n      bank = 1;\n    }\n    startBoot();\n  }\n}',
+ notes:['อย่าแตะปุ่ม: ไฟ 1 ครั้งสามรอบ แล้วเปลี่ยนเป็น 2 ครั้ง (ถอยกลับไป B) กดปุ่มค้างไว้: ยังอยู่ที่ A§Leave the button alone: three rounds of 1 blink, then 2 blinks (fell back to B). Hold the button: it stays on A','ของจริงใช้ watchdog timer รีเซ็ตชิป และเก็บตัวนับไว้ในหน่วยความจำไม่ลบ (EEPROM หรือแฟลช)§Real devices use a watchdog timer to reset the chip and keep the counter in non-volatile memory (EEPROM or flash)','รูปแบบนี้เหมือน MCUboot และอัปเดตแบบ A/B ของอุปกรณ์ IoT จำนวนมาก§This pattern resembles MCUboot and the A/B updates used in many IoT devices'],
+ parts:[P_LED,P_BTN,P_BB],next:'ต่อยอด: ส่งสถานะเวอร์ชันขึ้นเซิร์ฟเวอร์หลังอัปเดตสำเร็จ§Next: report the version to a server after a successful update.'}
+];
+LABS3.forEach(function(l){LABS.push(l)});
+
 /* ===== 3D helpers + realistic boards (real header pinouts, USB, chips). Unit = 2.54 mm (one header pitch). ===== */
 var G3=(function(){
 var H={};
@@ -851,10 +927,79 @@ B.bluepill={len:20.9,wid:9.0,col:0x1a3f99,hdr:'m',
   g.add(H.box(3.0,0.5,3.0,0x141414,L/2-8.0,0.85,0));g.add(H.box(1.5,0.6,0.6,0xbcbcbc,-L/2+11.6,0.9,1.4,{metalness:.8}));
   g.add(H.box(1.2,0.5,1.2,0x2a2a2a,-L/2+3.4,0.85,-2.0));g.add(H.box(1.2,0.5,1.2,0xe6b800,-L/2+5.0,0.85,2.6));
   return 'STM32F103'}};
+
+/* ----- extra boards ----- */
+function cols2(rows,xl,xr,z0){var o=[];rows.forEach(function(r,i){var z=z0+i;o.push({l:r[0],x:xl,z:z,side:'l'});o.push({l:r[1],x:xr,z:z,side:'r'})});return o}
+var megaRows=[['5V','5V']];for(var mi=22;mi<=52;mi+=2)megaRows.push(['D'+mi,'D'+(mi+1)]);megaRows.push(['GND','GND']);
+var megaAn=[];for(var ma=0;ma<16;ma++)megaAn.push('A'+ma);
+B.mega2560={len:44,wid:21,col:0x1b6f9a,hdr:'f',
+ top:seq(['SCL','SDA','AREF','GND','D13','D12','D11','D10','D9','D8'],9.0).concat(seq(['D7','D6','D5','D4','D3','D2','D1','D0'],19.6)).concat(seq(['D14','D15','D16','D17','D18','D19','D20','D21'],28.2)),
+ bot:seq(['NC','IOREF','RST','3V3','5V','GND','GND','VIN'],9.9).concat(seq(megaAn,19.5)),
+ cols:cols2(megaRows,39.0,40.0,-8.5),
+ zt:-9.3,zb:9.3,name:'ARDUINO MEGA 2560',bled:{x:8.0,z:-6.6,c:0xffb000},
+ i2c:{sda:'D20',scl:'D21'},imax:20,
+ decor:function(g,L){
+  g.add(H.box(5.6,4.6,4.4,0xc9ccd1,-L/2+2.6,2.5,-0.2,{metalness:.7,roughness:.35}));
+  g.add(H.box(4.2,3.2,5.0,0x1a1a1a,-L/2+2.2,1.9,7.0));
+  g.add(H.box(6.4,0.9,6.4,0x161616,-L/2+24.0,1.0,0));                                        // ATmega2560 TQFP
+  g.add(H.box(1.1,0.7,1.6,0xbcbcbc,-L/2+12.4,1.0,2.3,{metalness:.8}));
+  g.add(H.box(2.2,0.35,2.2,0x222222,-L/2+10.2,0.8,-0.5));
+  g.add(H.cyl(0.55,0.5,0xd33,-L/2+9.3,0.85,-5.3));
+  return 'ATmega2560'}};
+var a128=function(a,p){var o=[];for(var i=0;i<8;i++)o.push(p+i);return o};
+B.atmega128={len:36,wid:20,col:0x1f7a3a,hdr:'m',
+ top:seq(['PA0','PA1','PA2','PA3','PA4','PA5','PA6','PA7'],3.0).concat(seq(['PB0','PB1','PB2','PB3','PB4','PB5','PB6','PB7'],12.0)).concat(seq(['PC0','PC1','PC2','PC3','PC4','PC5','PC6','PC7'],21.0)).concat(seq(['5V','GND','AREF'],30.0)),
+ bot:seq(['PD0','PD1','PD2','PD3','PD4','PD5','PD6','PD7'],3.0).concat(seq(['PE0','PE1','PE2','PE3','PE4','PE5','PE6','PE7'],12.0)).concat(seq(['PF0','PF1','PF2','PF3','PF4','PF5','PF6','PF7'],21.0)).concat(seq(['PG0','PG1','PG2','PG3','PG4'],30.0)),
+ zt:-8.0,zb:8.0,name:'ATmega128 DevBoard',bled:{x:4.0,z:-3.6,c:0xff3030},
+ i2c:{sda:'PD1',scl:'PD0'},imax:20,
+ decor:function(g,L){
+  g.add(H.box(7.0,0.9,7.0,0x161616,L/2-1,1.0,0.2));                                        // TQFP-64
+  g.add(H.box(1.4,0.7,3.0,0xbcbcbc,L/2-8.0,1.0,2.6,{metalness:.8}));                        // crystal
+  g.add(H.box(3.0,0.6,2.0,0x222222,-L/2+3.0,0.9,0));                                        // ISP header block
+  g.add(H.cyl(0.55,0.5,0xd33,-L/2+6.0,0.85,-3.6));                                          // reset
+  return 'ATmega128'}};
+B.msp430={len:30,wid:21,col:0xb02a2a,hdr:'m',
+ top:seq(['P2.3','P2.4','P2.5','P1.6','P1.7','RST','TEST','P2.7','P2.6','GND','5V'],12.0),
+ bot:seq(['P2.2','P2.1','P2.0','P1.5','P1.4','P1.3','P1.2','P1.1','P1.0','3V3'],12.0),
+ zt:-8.5,zb:8.5,name:'MSP-EXP430G2',bled:{x:7.0,z:-5.0,c:0xff2a2a},
+ i2c:{sda:'15',scl:'14'},imax:6,
+ decor:function(g,L){
+  g.add(H.box(2.6,1.2,3.0,0xc9ccd1,-L/2+1.3,1.0,0,{metalness:.7}));                        // mini-USB
+  g.add(H.box(1.4,0.4,1.4,0x151515,-L/2+6.0,0.8,-3.0));                                    // emulator
+  g.add(H.box(2.6,1.0,7.6,0x222222,L/2-10.0,1.1,0));g.add(H.box(2.0,0.5,6.8,0x151515,L/2-10.0,1.7,0));  // DIP-20 socket + chip
+  g.add(H.box(1.6,0.5,1.6,0xe6e6e6,-L/2+9.0,0.9,5.0));g.add(H.box(1.6,0.5,1.6,0xe6e6e6,-L/2+9.0,0.9,-5.0+0.2));  // buttons
+  g.add(H.box(0.7,0.3,0.7,0x33ff66,-L/2+11.0,0.78,-5.0,{emissive:0x22aa44,emissiveIntensity:.3}));
+  return 'MSP430G2553'}};
+B.stm32u0={len:32,wid:27,col:0x2c3a54,hdr:'f',
+ top:seq(['D15','D14','AREF','GND','D13','D12','D11','D10','D9','D8'],9.0).concat(seq(['D7','D6','D5','D4','D3','D2','D1','D0'],19.6)),
+ bot:seq(['NC','IOREF','RST','3V3','5V','GND','GND','VIN'],9.9).concat(seq(['A0','A1','A2','A3','A4','A5'],19.5)),
+ zt:-9.3,zb:9.3,name:'NUCLEO-U031R8',bled:{x:8.0,z:-6.6,c:0x33ff66},
+ i2c:{sda:'D14',scl:'D15'},imax:8,
+ decor:function(g,L){
+  g.add(H.box(6.0,0.25,25.0,0x4a5a7c,-L/2+4.0,0.7,0));                                      // ST-LINK section
+  g.add(H.box(3.2,1.2,4.0,0xc9ccd1,-L/2+1.6,1.0,0,{metalness:.7}));                         // USB-C
+  g.add(H.box(5.2,0.9,5.2,0x161616,L/2-8.0,1.0,0));                                          // STM32U0 LQFP-48
+  g.add(H.box(1.6,0.6,1.6,0x2060d0,-L/2+13.0,0.9,8.6));g.add(H.box(1.6,0.6,1.6,0x222222,-L/2+13.0,0.9,-8.6+6.0));
+  g.add(H.box(26.0,0.5,0.9,0x151515,0,0.85,-12.6));g.add(H.box(26.0,0.5,0.9,0x151515,0,0.85,12.6)); // morpho strips
+  return 'STM32U031R8'}};
+B.esp32={len:22,wid:11,col:0x1d2430,hdr:'m',
+ top:seq(['VIN','GND','IO13','IO12','IO14','IO27','IO26','IO25','IO33','IO32','IO35','IO34','IO39','IO36','EN'],3.2),
+ bot:seq(['3V3','GND','IO15','IO2','IO4','IO16','IO17','IO5','IO18','IO19','IO21','RX0','TX0','IO22','IO23'],3.2),
+ zt:-4.5,zb:4.5,name:'ESP32 DevKit',bled:{x:9.5,z:2.2,c:0x3aa0ff},
+ i2c:{sda:'IO21',scl:'IO22'},imax:12,
+ decor:function(g,L){
+  g.add(H.box(2.8,1.3,3.4,0xc9ccd1,-L/2+1.4,1.0,0,{metalness:.7}));
+  g.add(H.box(7.0,0.5,5.4,0x9aa0a8,L/2-5.0,0.9,0,{metalness:.8,roughness:.35}));g.add(H.box(2.4,0.12,5.0,0xd8d8c8,L/2-1.7,0.62,0));
+  g.add(H.box(1.6,0.3,1.6,0x151515,-L/2+5.6,0.8,0));
+  g.add(H.box(1.2,0.6,1.2,0x2a2a2a,-L/2+3.6,0.9,-3.3));g.add(H.box(1.2,0.6,1.2,0x2a2a2a,-L/2+3.6,0.9,3.3));
+  return 'ESP-WROOM-32'}};
 /* code pin id -> header label */
 H.labelOf=function(bid,id){
   id=String(id);
-  if(bid==='uno')return /^A\d$/.test(id)?id:'D'+id;
+  if(bid==='uno'||bid==='mega2560'||bid==='stm32u0')return /^A\d+$/.test(id)?id:'D'+id;
+  if(bid==='atmega128')return id;
+  if(bid==='msp430'){var mp={'2':'P1.0','3':'P1.1','4':'P1.2','5':'P1.3','6':'P1.4','7':'P1.5','8':'P2.0','9':'P2.1','10':'P2.2','11':'P2.3','12':'P2.4','13':'P2.5','14':'P1.6','15':'P1.7','A0':'P1.0','A1':'P1.1','A2':'P1.2','A3':'P1.3','A4':'P1.4','A5':'P1.5','A6':'P1.6','A7':'P1.7'};return mp[id]||('P?'+id)}
+  if(bid==='esp32')return 'IO'+id;
   if(bid==='esp8266'){var m={'16':'D0','5':'D1','4':'D2','0':'D3','2':'D4','14':'D5','12':'D6','13':'D7','15':'D8'};return id==='A0'?'A0':(m[id]||'D?')}
   if(bid==='esp32c3')return 'IO'+id;
   if(bid==='pico')return 'GP'+id;
@@ -876,6 +1021,9 @@ H.buildBoard=function(bid){
       var col=/^(GND|AGND)$/.test(p.l)?'#ffd4d4':/^(5V|3V3|3V3E|VIN|VBUS|VSYS|VB|IOREF|VREF)$/.test(p.l)?'#ffe08a':'#ffffff';
       c.fillStyle=col;c.fillText(p.l,0,0);c.restore()})}
     row(d.top,d.zt,false);row(d.bot,d.zb,true);
+    (d.cols||[]).forEach(function(p){var x=p.x*px,y=(p.z+W/2)*px;c.textAlign=p.side==='l'?'right':'left';c.textBaseline='middle';
+      c.fillStyle=/^(GND)$/.test(p.l)?'#ffd4d4':/^(5V|3V3)$/.test(p.l)?'#ffe08a':'#ffffff';c.font='bold '+Math.round(0.62*px)+'px Arial,sans-serif';
+      c.fillText(p.l,x+(p.side==='l'?-0.62*px:0.62*px),y)});
   });
   tex.position.set(0,0.62,0);g.add(tex);
   // register first occurrence under bare label and keep duplicates under @n
@@ -884,6 +1032,9 @@ H.buildBoard=function(bid){
     if(d.hdr==='f'){g.add(H.box(0.92,0.95,0.92,0x151515,x,1.07,z));g.add(H.box(0.42,0.05,0.42,0x030303,x,1.56,z));pin[key]=[x,1.7,z]}
     else{g.add(H.box(0.95,0.3,0.95,0x151515,x,0.75,z));g.add(H.box(0.28,1.15,0.28,0xd4af37,x,1.1,z,{metalness:.8,roughness:.3}));pin[key]=[x,1.75,z]}})}
   reg(d.top,d.zt);reg(d.bot,d.zb);
+  (d.cols||[]).forEach(function(p){var x=p.x-L/2;seen[p.l]=(seen[p.l]||0)+1;var key=seen[p.l]===1?p.l:p.l+'#'+seen[p.l];
+    if(d.hdr==='f'){g.add(H.box(0.92,0.95,0.92,0x151515,x,1.07,p.z));g.add(H.box(0.42,0.05,0.42,0x030303,x,1.56,p.z));pin[key]=[x,1.7,p.z]}
+    else{g.add(H.box(0.95,0.3,0.95,0x151515,x,0.75,p.z));g.add(H.box(0.28,1.15,0.28,0xd4af37,x,1.1,p.z,{metalness:.8,roughness:.3}));pin[key]=[x,1.75,p.z]}});
   // built-in LED
   var bl=H.box(0.7,0.3,0.7,d.bled.c,d.bled.x-L/2,0.78,d.bled.z,{emissive:d.bled.c,emissiveIntensity:0});g.add(bl);
   // power LED
@@ -1413,7 +1564,7 @@ function build3D(S,bd,parts,group,opts){
   }
   if(!man&&rails.gnd)boardSrc('GND','gnd',0);
   if(!man&&rails.vcc)boardSrc(bd.v>4?'5V':'3V3','vcc',1.6);
-  if(!man&&rails.v5)boardSrc(({uno:'5V',esp8266:'VIN',esp32c3:'5V',pico:'VBUS',bluepill:'5V'})[bd.id],'v5',3.2);
+  if(!man&&rails.v5)boardSrc(bd.v5,'v5',3.2);
   // part wires
   var si=0;
   list.forEach(function(p){
@@ -1500,10 +1651,10 @@ function preamble(lab,board,asg){
 
 /* ---- pin helpers, re-pinning (auto mode) and manual wiring ---- */
 var UNO_PWM={'3':1,'5':1,'6':1,'9':1,'10':1,'11':1};
-function isPwm(id,b){b=b||Sx.board;id=String(id);if(b.id==='uno')return !!UNO_PWM[id];if(b.id==='bluepill')return b.pools.pwm.concat(['PB0','PB1','PA6','PA7']).indexOf(id)>-1;return true}
-function boardIds(b){b=b||Sx.board;var a=(b.gp||[]).concat(b.pools.di,b.pools.do,b.pools.pwm,b.pools.ai);if(b.i2c)a.push(b.i2c.sda,b.i2c.scl);if(b.id==='uno')a=a.concat(['13','A0','A1','A2','A3','A4','A5']);var o=[],seen={};a.forEach(function(x){x=String(x);if(!seen[x]){seen[x]=1;o.push(x)}});return o}
-function idOfLabel(L){var ids=boardIds();for(var i=0;i<ids.length;i++)if(G3.labelOf(Sx.board.id,ids[i])===L)return ids[i];return null}
-function powerKind(L){var b=String(L||'').replace(/#\d+$/,'');if(b==='GND'||b==='AGND')return 'gnd';if(b==='5V'||b==='VIN'||b==='VBUS'||b==='VSYS')return '5v';if(b==='3V3'||b==='3V3E')return '3v3';return null}
+function isPwm(id,b){b=b||Sx.board;id=String(id);if(b.id==='uno'||b.id==='stm32u0')return !!UNO_PWM[id];if(b.id==='mega2560'){var n=+id;return n>=2&&n<=13||n>=44&&n<=46}if(b.id==='msp430')return ['9','10','12','13','14','15'].indexOf(id)>-1;if(b.id==='atmega128')return ['PB4','PB5','PB6','PB7','PE3','PE4','PE5','PG3'].indexOf(id)>-1;if(b.id==='bluepill')return b.pools.pwm.concat(['PB0','PB1','PA6','PA7']).indexOf(id)>-1;return true}
+function boardIds(b){b=b||Sx.board;if(b.ids)return b.ids.slice();var a=(b.gp||[]).concat(b.pools.di,b.pools.do,b.pools.pwm,b.pools.ai);if(b.i2c)a.push(b.i2c.sda,b.i2c.scl);if(b.id==='uno')a=a.concat(['13','A0','A1','A2','A3','A4','A5']);var o=[],seen={};a.forEach(function(x){x=String(x);if(!seen[x]){seen[x]=1;o.push(x)}});return o}
+function idOfLabel(L){var ids=boardIds(),hit=[];for(var i=0;i<ids.length;i++)if(G3.labelOf(Sx.board.id,ids[i])===L)hit.push(ids[i]);if(!hit.length)return null;var want=Object.keys(Sx.assign||{}).map(function(r){return String(Sx.assign[r])});for(var j=0;j<hit.length;j++)if(want.indexOf(hit[j])>-1)return hit[j];return hit[0]}
+function powerKind(L){var b=String(L||'').replace(/#\d+$/,'');if(b==='GND'||b==='AGND')return 'gnd';if(b==='5V'||b==='VCC'||b==='VIN'||b==='VBUS'||b==='VSYS')return '5v';if(b==='3V3'||b==='3V3E')return '3v3';return null}
 function pinOptions(kind){var b=Sx.board,lab=Sx.lab,i2c=lab&&usesI2C(lab)&&b.i2c?[String(b.i2c.sda),String(b.i2c.scl)]:[];
   var ids=boardIds(b).filter(function(x){return i2c.indexOf(x)<0});
   if(kind==='ai'){var ai=b.id==='uno'?['A0','A1','A2','A3']:b.pools.ai.slice();return ai.filter(function(x){return i2c.indexOf(String(x))<0})}
@@ -1538,7 +1689,7 @@ function applyManual(conn){
   });
   indexParts();
 }
-function powerLabelFor(p,pn){var b=Sx.board,r=CIRC.railOf(p,pn,b);if(r==='gnd')return 'GND';if(r==='vcc')return b.v>4?'5V':'3V3';if(r==='v5')return ({uno:'5V',esp8266:'VIN',esp32c3:'5V',pico:'VBUS',bluepill:'5V'})[b.id];return null}
+function powerLabelFor(p,pn){var b=Sx.board,r=CIRC.railOf(p,pn,b);if(r==='gnd')return 'GND';if(r==='vcc')return b.v>4?'5V':'3V3';if(r==='v5')return b.v5;return null}
 function autoPower(conn){Sx.parts.forEach(function(p,i){Object.keys(p.def.rail||{}).forEach(function(pn){var L=powerLabelFor(p,pn);if(L)conn[i+':'+pn]=L})});return conn}
 function solve(conn){autoPower(conn);Sx.parts.forEach(function(p,i){(p.def.sig||[]).forEach(function(nm){var id=p.exp[nm];if(id!==undefined&&id!=='undefined')conn[i+':'+nm]=G3.labelOf(Sx.board.id,id)})});return conn}
 function setup(lab){
@@ -1556,7 +1707,7 @@ function onPin(id){return Sx.byPin[String(id)]||[]}
 function partOfType(t,pinId){for(var i=0;i<Sx.parts.length;i++){var p=Sx.parts[i];if(p.type===t&&!p.dead&&(pinId===undefined||Object.keys(p.pins).some(function(k){return String(p.pins[k])===String(pinId)})))return p}
   if(Sx.manual)return null;for(var j=0;j<Sx.parts.length;j++)if(Sx.parts[j].type===t&&!Sx.parts[j].dead)return Sx.parts[j];return null}
 var hw={
-  builtin:null,
+  builtin:null,sIn:[],
   now:function(){return (performance.now()-Sx.t0)*Sx.speed},
   pinMode:function(id,m){var p=pin(id);p.mode=m;if(m==='INPUT_PULLUP'||m==='INPUT'){p.out=0;p.duty=0;}},
   dWrite:function(id,v){var p=pin(id);p.out=v;p.duty=v?255:0;p.pwm=false},
@@ -1604,8 +1755,10 @@ var hw={
 };
 Object.defineProperty(hw,'adcBits',{get:function(){return Sx.adcBits},set:function(v){Sx.adcBits=v}});
 X.now=hw.now;
+function serialIn(str){for(var k=0;k<str.length;k++)hw.sIn.push(str.charCodeAt(k))}
 function serialOut(s){Sx.serialBuf.push(s);Sx.serialDirty=true}
 function compile(src){
+  hw.sIn.length=0;
   hw.builtin=String(Sx.board.bi);
   Sx.pins={};Sx.servos={};Sx.err='';Sx.adcBits=Sx.board.adc;
   Sx.parts.forEach(function(p){CIRC.resetState(p)});
@@ -1655,7 +1808,7 @@ function start(src){
 }
 function stop(){Sx.running=false;Object.keys(Sx.pins).forEach(function(k){var p=Sx.pins[k];p.out=0;p.duty=0;p.tone=0});if(SIM.onState)SIM.onState()}
 if(typeof requestAnimationFrame!=='undefined')requestAnimationFrame(frame);
-return {isPwm:isPwm,pinOptions:pinOptions,repin:repin,setManual:setManual,applyManual:applyManual,autoPower:autoPower,solve:solve,powerKind:powerKind,idOfLabel:idOfLabel,S:Sx,X:X,T:T,pin:pin,assign:assign,compatible:compatible,aiNeeded:aiNeeded,preamble:preamble,setup:setup,indexParts:indexParts,start:start,stop:stop,snd:snd,hw:hw,tickParts:tickParts,onFrame:null,onState:null};
+return {serialIn:serialIn,isPwm:isPwm,pinOptions:pinOptions,repin:repin,setManual:setManual,applyManual:applyManual,autoPower:autoPower,solve:solve,powerKind:powerKind,idOfLabel:idOfLabel,S:Sx,X:X,T:T,pin:pin,assign:assign,compatible:compatible,aiNeeded:aiNeeded,preamble:preamble,setup:setup,indexParts:indexParts,start:start,stop:stop,snd:snd,hw:hw,tickParts:tickParts,onFrame:null,onState:null};
 })();
 
 /* ===== UI + 3D scene ===== */
@@ -1672,20 +1825,19 @@ function L(th,en){return S.lang==='th'?th:en}
 function renderStatic(){
   document.documentElement.lang=S.lang;
   $$('[data-t]').forEach(function(e){e.innerHTML=T(e.getAttribute('data-t')).replace(/\{N\}/g,LABS.length)});
+  $$('[data-ph]').forEach(function(e){e.placeholder=T(e.getAttribute('data-ph'))});
   $$('#lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===S.lang)});
   document.title=L('MCU Lab · Arduino, ESP, Pico, STM32 เรียนรู้และจำลองบนเว็บ | CoreDash','MCU Lab · Arduino, ESP, Pico, STM32 learn and simulate in the browser | CoreDash');
 }
 /* ---------- boards ---------- */
 function renderBoards(){
   var h='';
-  BOARDS.forEach(function(b){
-    h+='<button class="bcard'+(b.id===S.board.id?' on':'')+'" data-b="'+b.id+'"><span class="dot d-'+b.id+'"></span><b>'+esc(b.n)+'</b><small>'+esc(b.chip)+'</small></button>';
-  });
+  h='<label class="bsel"><span>'+L('เลือกบอร์ด / ชิป','Choose board / chip')+'</span><select id="bsel">'+BOARDS.map(function(b){return '<option value="'+b.id+'"'+(b.id===S.board.id?' selected':'')+'>'+esc(b.n)+' — '+esc(b.chip)+'</option>'}).join('')+'</select></label>';
   $('#bgrid').innerHTML=h;
   var b=S.board;
   var rows=[['ชิป§Chip',b.chip],['ความเร็ว§Clock',b.clk],['ไฟลอจิก§Logic level',T(b.logic)],['ADC§ADC',b.adc+' bit'],['หน่วยความจำ§Memory',b.flash],['Wi‑Fi/BLE§Wi‑Fi/BLE',b.wifi?L('มี','Yes'):L('ไม่มีในตัว','Not built in')],['ภาษา§Languages',b.lang],['ขาอนาล็อก (ในหน้านี้)§Analog pins (this page)',String(b.aiN)]];
   var t='<table class="tb">'+rows.map(function(r){return '<tr><th>'+T(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table>';
-  $('#binfo').innerHTML='<h3>'+esc(b.n)+'</h3><p>'+esc(T(b.best))+'</p><p class="warn">⚠ '+esc(T(b.caut))+'</p>'+t;
+  $('#binfo').innerHTML='<h3>'+esc(b.n)+'</h3><p>'+esc(T(b.best))+'</p><p class="warn">⚠ '+esc(T(b.caut))+'</p>'+t+(b.boot?'<div class="bootbox"><b>'+L('วิธีเข้าบูตโหลดเดอร์ / อัปโหลดโค้ด','Bootloader and how to upload')+'</b>'+esc(T(b.boot.how))+'<br><i>'+L('เครื่องมือ: ','Tool: ')+esc(T(b.boot.tool))+'</i><br>⚠ '+esc(T(b.boot.note))+'</div>':'');
   var items=b.buy.map(function(x){return {t:T(x.t),q:x.q,e:x.e}});
   CDParts.base='/';
   $('#bbuy').innerHTML='<h4>'+L('ซื้อบอร์ดนี้','Get this board')+'</h4>'+CDParts.list(items,S.lang);
@@ -1737,7 +1889,7 @@ function wiringAuto(){
       rows+='<tr><td>'+esc(T(p.def.nm))+'</td><td><code>'+esc(nm.toUpperCase())+'</code></td><td><b>'+esc(lab)+'</b></td><td>'+(/^I2C/.test(code)?'<span class="mut">'+esc(code)+'</span>':'<code>'+esc(code)+'</code>')+'</td></tr>'});
     Object.keys(p.def.rail||{}).forEach(function(pn){var r=railOfP(p,pn);if(r&&r!=='extsrc')rails[r]=1});
   });
-  var src={gnd:'GND',vcc:b.v>4?'5V':'3V3',v5:({uno:'5V',esp8266:'VIN',esp32c3:'5V',pico:'VBUS',bluepill:'5V'})[b.id]};
+  var src={gnd:'GND',vcc:b.v>4?'5V':'3V3',v5:b.v5};
   var rr='';['gnd','vcc','v5'].forEach(function(k){if(rails[k])rr+='<tr><td>'+L('ไฟเลี้ยง§Supply').split('§')[0]+'</td><td><code>'+(k==='gnd'?'GND −':k==='vcc'?(b.v>4?'5V +':'3V3 +'):'5V +')+'</code></td><td><b>'+esc(src[k])+'</b></td><td><span class="mut">'+L('ผ่านรางบนแผ่นทดลอง','via the rail on the plate')+'</span></td></tr>'});
   if(rails.ext)rr+='<tr><td>'+L('ไฟภายนอก','External supply')+'</td><td><code>EXT +</code></td><td><b>'+L('แบตเตอรี่แยก','separate battery')+'</b></td><td><span class="mut">'+L('− ของแบตต่อ GND ร่วมกับบอร์ด','battery − joins the board GND')+'</span></td></tr>';
   var power=[];
@@ -1745,12 +1897,51 @@ function wiringAuto(){
   if(S.parts.some(function(p){return p.type==='us'})&&b.v<4)power.push(L('HC-SR04 ใช้ไฟ 5 V สัญญาณ ECHO ต้องแบ่งแรงดัน (ในภาพมีตัวต้านทาน 1k/2k)','HC-SR04 runs at 5 V; ECHO must be divided down (1k/2k shown in the picture)'));
   return '<table class="tb wtab"><tr><th>'+L('อุปกรณ์','Part')+'</th><th>'+L('ขาอุปกรณ์','Part pin')+'</th><th>'+L('ขาบอร์ดจริง','Real board pin')+'</th><th>'+L('ชื่อในโค้ด','Name in code')+'</th></tr>'+rows+rr+'</table>'+(power.length?'<ul class="nt">'+power.map(function(p){return '<li>'+esc(p.replace(/§.*$/,''))+'</li>'}).join('')+'</ul>':'')+'<p class="mut">'+L('ตำแหน่งและชื่อขาในภาพอิงผังขาแบบทั่วไปของบอร์ดรุ่นนี้ บอร์ดเลียนแบบหรือคนละรุ่นอาจต่างกัน ตรวจผังขาของบอร์ดที่ซื้อทุกครั้งก่อนต่อสาย','Pin positions and names follow the common pinout of this board. Clones and other versions may differ. Always check the pinout of the board you bought before wiring.')+'</p>';
 }
+function skillsOf(lab){
+  var c=lab.code,o=[];
+  var M=[[/digitalWrite/,'สั่งเอาต์พุตดิจิทัล','Drive digital outputs'],[/digitalRead/,'อ่านอินพุตดิจิทัล / ปุ่ม','Read digital inputs and buttons'],[/analogRead/,'อ่านค่าอนาล็อกด้วย ADC','Read analog values with the ADC'],[/analogWrite/,'ควบคุมกำลังด้วย PWM','Control power with PWM'],[/millis\(/,'จับเวลาด้วย millis()','Timing with millis()'],[/Serial\.(read|available|parseInt)/,'รับคำสั่งทาง Serial','Take commands over Serial'],[/Serial\.print/,'ดีบักด้วย Serial Monitor','Debug with the Serial Monitor'],[/map\(|constrain\(/,'แปลงช่วงค่า map()','Scale ranges with map()'],[/Servo|servo/,'คุมเซอร์โว','Drive a servo'],[/tone\(/,'สร้างเสียงด้วย tone()','Make sound with tone()'],[/Wire|LiquidCrystal|lcd\./,'สื่อสารแบบ I2C','I2C communication'],[/\[[0-9A-Za-z_]*\]/,'ใช้อาร์เรย์','Use arrays']];
+  M.forEach(function(m){if(m[0].test(c))o.push(L(m[1],m[2]))});
+  return o.slice(0,6);}
+function schematic(){
+  var b=S.board,conns=[],pw={};
+  S.parts.forEach(function(p,pi){
+    var nm=T(p.def.nm).replace(/ \+.*$/,'').slice(0,22),pins=[];
+    (p.def.sig||[]).forEach(function(n){var id=(p.exp||p.pins)[n];if(id===undefined)return;pins.push({n:n.toUpperCase(),bl:G3.labelOf(b.id,id),k:'sig'})});
+    Object.keys(p.def.rail||{}).forEach(function(pn){var r=railOfP(p,pn);if(!r||r==='extsrc')return;if(r==='ext'){pins.push({n:pn.toUpperCase(),bl:L('แบตแยก','Ext. batt'),k:'ext'});return}
+      pins.push({n:pn.toUpperCase(),bl:r==='gnd'?'GND':r==='vcc'?(b.v>4?'5V':'3V3'):b.v5,k:r==='gnd'?'gnd':'pwr'})});
+    conns.push({nm:nm,pins:pins});});
+  var bl=[];conns.forEach(function(c){c.pins.forEach(function(q){if(bl.indexOf(q.bl)<0)bl.push(q.bl)})});
+  var rank=function(x){return x==='GND'?2:(/^(3V3|5V|VIN|VBUS)$/.test(x)?1:0)};bl.sort(function(a,c){return rank(a)-rank(c)});
+  var W=520,rowH=22,by={};bl.forEach(function(x,i){by[x]=34+i*rowH});
+  var py=14,boxes=[];conns.forEach(function(c){var h=Math.max(1,c.pins.length)*rowH+14;boxes.push({c:c,y:py,h:h});py+=h+12});
+  var H=Math.max(py,34+bl.length*rowH+14);
+  var col={sig:'#0a84ff',gnd:'#8a8f98',pwr:'#e5484d',ext:'#f5a623'};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" class="sch" role="img" aria-label="schematic"><rect x="4" y="8" width="118" height="'+(H-16)+'" rx="8" class="schb"/><text x="63" y="24" text-anchor="middle" class="scht">'+esc(b.n.split(' (')[0].slice(0,18))+'</text>';
+  bl.forEach(function(x){s+='<text x="116" y="'+(by[x]+4)+'" text-anchor="end" class="schp">'+esc(x)+'</text><circle cx="122" cy="'+by[x]+'" r="3" fill="#f5a623"/>'});
+  boxes.forEach(function(bx){
+    s+='<rect x="340" y="'+bx.y+'" width="170" height="'+bx.h+'" rx="8" class="schb"/><text x="425" y="'+(bx.y+11)+'" text-anchor="middle" class="scht" style="font-size:10px">'+esc(bx.c.nm)+'</text>';
+    bx.c.pins.forEach(function(q,i){var y=bx.y+22+i*rowH-4+4;var x1=122,y1=by[q.bl],x2=340,y2=y;var mx=150+((bl.indexOf(q.bl)*13)%150);
+      s+='<path d="M'+x1+' '+y1+' H'+mx+' V'+y2+' H'+x2+'" fill="none" stroke="'+col[q.k]+'" stroke-width="2" stroke-linejoin="round"/><circle cx="340" cy="'+y2+'" r="3" fill="'+col[q.k]+'"/><text x="350" y="'+(y2+4)+'" class="schp">'+esc(q.n)+'</text>'});
+  });
+  return s+'</svg>';
+}
+function introHtml(lab){
+  var sk=skillsOf(lab),mins=[0,15,25,40][lab.lvl]||20;
+  var parts=S.parts.map(function(p){return T(p.def.nm).replace(/ \+.*$/,'')}).filter(function(x,i,a){return a.indexOf(x)===i});
+  return '<div class="intro"><div><h4>🎯 '+L('เป้าหมายของแล็บนี้','Goal of this lab')+'</h4><p>'+esc(T(lab.d))+'</p>'+
+   (sk.length?'<h4>🧠 '+L('จะได้ฝึก','You will practise')+'</h4><div class="skl">'+sk.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>':'')+
+   '<h4>🧩 '+L('ใช้อุปกรณ์','Parts used')+'</h4><p>'+esc(parts.join(' · '))+'</p>'+
+   '<h4>⏱ '+L('ใช้เวลาประมาณ','Time')+'</h4><p>'+mins+' '+L('นาที · ระดับ: ','min · level: ')+esc(T(LEVELS[lab.lvl]))+'</p>'+
+   '<ol class="stp">'+[L('เลือกบอร์ดของคุณจากเมนูด้านบน','Pick your board from the menu above'),L('ดูผังวงจรทางขวา แล้วต่อสายในภาพสามมิติ (กด “ต่อสายเอง” เพื่อลองลากสาย)','Read the schematic on the right, then wire it in the 3D view (press “Wire it yourself” to drag wires)'),L('กด ▶ รัน แล้วลองกดปุ่ม/ลากค่าอุปกรณ์','Press ▶ Run, then press buttons and drag part values'),L('แก้โค้ดเล็กน้อย ดูว่าผลเปลี่ยนอย่างไร','Tweak the code and watch what changes'),L('พร้อมแล้วสั่งซื้ออุปกรณ์จริงไปต่อบนแผ่นทดลอง','When ready, order the real parts and build it')].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>'+
+   '<div><h4>📐 '+L('ผังวงจร (สัญลักษณ์การต่อ)','Circuit diagram')+'</h4>'+schematic()+'<p class="mut" style="font-size:12px;margin:.3rem 0">'+L('เส้นน้ำเงิน = สัญญาณ · แดง = ไฟเลี้ยง · เทา = GND · ส้ม = แบตภายนอก','Blue = signal · red = power · grey = GND · orange = external battery')+'</p><button type="button" class="kitbtn" id="kitTop">🛒 '+L('ใส่อุปกรณ์ทั้งชุดลงตะกร้า','Add the whole kit to the cart')+'</button></div></div>';
+}
 function renderWorkspace(){
   var lab=S.lab;if(!lab)return;
   $('#ws').hidden=false;hidePop();
   $('#ws-title').innerHTML=lab.ico+' '+(LABS.indexOf(lab)+1)+'. '+esc(T(lab.t));
   $('#ws-lv').textContent=T(LEVELS[lab.lvl])+' · '+S.board.n;
   $('#ws-desc').textContent=T(lab.d);
+  $('#ws-intro').innerHTML=introHtml(lab);
   $('#ws-wire').innerHTML=wiring();
   $('#ws-notes').innerHTML=lab.notes.map(function(n){return '<li>'+esc(T(n))+'</li>'}).join('');
   var bo=S.board;
@@ -1908,6 +2099,8 @@ function update3D(dt){
 SIM.onFrame=function(dt){updatePanel();update3D(dt);placePop()};
 SIM.onState=syncBtns;
 /* ---------- events ---------- */
+document.addEventListener('change',function(e){if(e.target.id!=='bsel')return;pickBoard(e.target.value)});
+function pickBoard(id){S.board=BOARDS.filter(function(x){return x.id===id})[0];renderBoards();renderLabs();if(S.lab)loadLab(S.lab.id,true);try{var u=new URL(location);u.searchParams.set('board',S.board.id);history.replaceState(null,'',u)}catch(er){}}
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-b]');if(b){S.board=BOARDS.filter(function(x){return x.id===b.dataset.b})[0];renderBoards();renderLabs();if(S.lab)loadLab(S.lab.id,true);try{var u=new URL(location);u.searchParams.set('board',S.board.id);history.replaceState(null,'',u)}catch(er){}return}
   var l=e.target.closest('[data-l]');if(l&&l.classList.contains('lcard')){loadLab(l.dataset.l);return}
@@ -1920,6 +2113,8 @@ $('#bRun').onclick=function(){S.serialBuf=[];$('#ser').textContent='';SIM.stop()
 $('#bStop').onclick=function(){SIM.stop();syncBtns()};
 $('#bReset').onclick=function(){if(S.lab)loadLab(S.lab.id,true)};
 $('#bClr').onclick=function(){$('#ser').textContent=''};
+function sendSer(){var e=$('#sIn'),v=e.value;if(!v)return;SIM.serialIn(v+'\n');S.serialBuf.push(v+'\n');S.serialDirty=true;e.value=''}
+$('#bSend').onclick=sendSer;$('#sIn').onkeydown=function(ev){if(ev.key==='Enter')sendSer()};
 $('#bCopy').onclick=function(){try{navigator.clipboard.writeText(editor.value)}catch(e){editor.select();document.execCommand('copy')}};
 $('#bDl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([editor.value],{type:'text/plain'}));a.download=(S.lab?S.lab.id:'sketch')+'.ino';a.click()};
 $('#bSnd').onclick=function(){S.soundOn=!S.soundOn;if(S.soundOn)SIM.snd();this.textContent=S.soundOn?L('🔊 เสียงเปิด','🔊 Sound on'):L('🔈 เปิดเสียง','🔈 Sound off');};
@@ -1965,7 +2160,7 @@ function wiringManual(){
     Object.keys(p.def.rail||{}).forEach(function(pn){var r=CIRC.railOf(p,pn,b);if(r&&r!=='ext'&&r!=='extsrc')pins.push({nm:pn,pw:true,r:r})});
     pins.forEach(function(q){
       var key=i+':'+q.nm,Lc=S.conn[key]||null,exp,st,cls;if(!q.pw){var e0=expectedId(p,q.nm);if(e0===undefined||e0==='undefined'){if(!Lc)return}}tot++;
-      if(q.pw){var want=q.r==='gnd'?'GND':(q.r==='v5'?({uno:'5V',esp8266:'VIN',esp32c3:'5V',pico:'VBUS',bluepill:'5V'})[b.id]:(b.v>4?'5V':'3V3'));exp=want;var k=SIM.powerKind(Lc);
+      if(q.pw){var want=q.r==='gnd'?'GND':(q.r==='v5'?b.v5:(b.v>4?'5V':'3V3'));exp=want;var k=SIM.powerKind(Lc);
         var good=Lc&&Lc!=='SHORT'&&(q.r==='gnd'?k==='gnd':(k&&k!=='gnd'&&!(q.r==='v5'&&k==='3v3')));
         if(!Lc){st=hasNode('p:'+key)?L('ต่อถึงรางแล้ว แต่รางยังไม่ต่อบอร์ด','reaches the rail, but the rail is not wired to the board'):L('ยังไม่ต่อ','not wired');cls='wt'}else if(good){st='✔';cls='ok';ok++}else{st=L('ต่อผิด','wrong');cls='no'}}
       else{var eid=expectedId(p,q.nm);exp=(eid!==undefined&&eid!=='undefined')?G3.labelOf(b.id,eid):'—';
@@ -2002,7 +2197,7 @@ function hasNode(n){return S.wires.some(function(w){return w.a===n||w.b===n})}
 function addWire(a,b){if(a===b)return;if(S.wires.some(function(w){return (w.a===a&&w.b===b)||(w.a===b&&w.b===a)}))return;S.wires.push({a:a,b:b})}
 function removeNode(n){S.wires=S.wires.filter(function(w){return w.a!==n&&w.b!==n})}
 function slotNear(k,x){var a=S.circ.slots&&S.circ.slots[k];if(!a)return 0;var best=0,bd=1e9;a.forEach(function(sx,i){if(Math.abs(sx-x)<bd){bd=Math.abs(sx-x);best=i}});return best}
-function powerSrc(k){return k==='gnd'?'GND':(k==='vcc'?(S.board.v>4?'5V':'3V3'):({uno:'5V',esp8266:'VIN',esp32c3:'5V',pico:'VBUS',bluepill:'5V'})[S.board.id])}
+function powerSrc(k){return k==='gnd'?'GND':(k==='vcc'?(S.board.v>4?'5V':'3V3'):S.board.v5)}
 function autoPowerW(){var used={};
   S.parts.forEach(function(p,i){Object.keys(p.def.rail||{}).forEach(function(pn){var r=CIRC.railOf(p,pn,S.board);if(!r||r==='ext'||r==='extsrc'||!S.circ.slots||!S.circ.slots[r])return;var q=p.built.pin[pn];if(!q)return;used[r]=1;addWire('r:'+r+'@'+slotNear(r,p.cx+q[0]),'p:'+i+':'+pn)})});
   Object.keys(used).forEach(function(r){addWire('r:'+r+'@0','b:'+powerSrc(r))})}
@@ -2036,7 +2231,7 @@ bindP('change',function(e){var t=e.target;if(!t.classList||!t.classList.contains
   SIM.repin(t.dataset.role,t.value);syncConsts();SIM.stop();SIM.start(editor.value);build3D(true);renderWorkspace();
   var kind=S.lab.roles[t.dataset.role];if(kind==='pwm'&&!SIM.isPwm(t.value))$('#err').textContent='';
 });
-document.addEventListener('click',function(e){var k=e.target.closest('#kitAll');if(!k)return;
+document.addEventListener('click',function(e){var k=e.target.closest('#kitAll,#kitTop');if(!k)return;
   var bs=$$('#ws-parts .cdp-add');var n=0;bs.forEach(function(b){if(!b.classList.contains('on')){b.click();n++}});
   var fab=document.getElementById('cdp-fab');if(fab)setTimeout(function(){fab.click()},150);
   k.textContent='✓ '+L('ใส่ครบ '+bs.length+' รายการแล้ว (เปิดตะกร้าให้แล้ว)','Added '+bs.length+' items (list opened)')});
