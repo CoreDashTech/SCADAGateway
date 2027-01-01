@@ -20,7 +20,7 @@ html[data-theme=light] .hold,html[data-theme=light] .btn{background:#e4ebf6}html
 html[data-theme=light] #err{color:#b3261e;background:#fdeceb}
 html[data-theme=light] .ctl input.rin,html[data-theme=light] .ctl select{background:#fff}
 html[data-theme=light] .pci .bad{color:#c0281d}html[data-theme=light] .pci .warn2{color:#9a6200}
-html[data-theme=light] .pop{position:absolute;left:8px;top:48px;width:min(310px,62%);max-height:72%;overflow:auto;z-index:4;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:.4rem .5rem;box-shadow:0 6px 22px rgba(0,0,0,.28)}.pop[hidden]{display:none}.pophd{cursor:move;font-size:11px;color:var(--mut);padding:2px 4px 4px;margin-right:26px;user-select:none;touch-action:none}.pop .pcard{border:0;padding:.2rem;margin:0;background:none}.popx{position:absolute;right:6px;top:4px;background:none;border:0;color:var(--mut);font-size:1rem;cursor:pointer}
+html[data-theme=light] .pop{position:absolute;left:8px;top:48px;width:min(310px,62%);max-height:72%;overflow:auto;z-index:4;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:.4rem .5rem;box-shadow:0 6px 22px rgba(0,0,0,.28)}.pop[hidden]{display:none}.fullonly{display:none}#cvbox.full .fullonly{display:inline-block}#cvbox.full{position:fixed;inset:0;z-index:60;border-radius:0;border:0;height:100vh}#cvbox.full #cv{height:100vh!important;width:100%!important}body.nofs{overflow:hidden}.kgrid{display:grid;gap:5px}.keyb{padding:.55rem 0;font-weight:700}.nrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.35rem 0;font-size:13px}.nrow input:not([type=checkbox]){padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;min-width:0;font:13px monospace}.nst{margin:.3rem 0;font-size:13px;font-weight:600}.nlog{max-height:180px;overflow:auto;font:12px monospace;border:1px solid var(--line);border-radius:8px;padding:6px}.nl{padding:1px 0}.nl span{opacity:.55}.nl.up b{color:#0a84ff}.nl.down b{color:#34c759}.nl.err{color:#e5484d}.nsh{font-size:13px}.pophd{cursor:move;font-size:11px;color:var(--mut);padding:2px 4px 4px;margin-right:26px;user-select:none;touch-action:none}.pop .pcard{border:0;padding:.2rem;margin:0;background:none}.popx{position:absolute;right:6px;top:4px;background:none;border:0;color:var(--mut);font-size:1rem;cursor:pointer}
 .ctl .rv{color:var(--acd);margin-left:.3rem}
 .cvtip{color:#56647c}
 #thm{background:none;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:.15rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
@@ -121,7 +121,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 80px;color:var(--mut);fon
 <div class="chips"><span class="chip" data-t="✓ เขียน/แก้โค้ดและรันในเบราว์เซอร์§✓ Write, edit and run code in the browser"></span><span class="chip" data-t="✓ บอร์ดจริง ขาจริง สายจัมเปอร์ และตัวต้านทานแถบสี§✓ Real boards, real pins, jumper wires and colour-banded resistors"></span><span class="chip" data-t="✓ แก้ค่า R และอุปกรณ์ได้ ผลคำนวณตามจริง§✓ Edit R and part values; the maths is real"></span><span class="chip" data-t="✓ Serial Monitor§✓ Serial Monitor"></span><span class="chip" data-t="✓ เปลี่ยนบอร์ด โค้ดและขาอัปเดตให้§✓ Switch board; code and pins update"></span><span class="chip" data-t="✓ ฟรี ไม่ต้องติดตั้ง§✓ Free, nothing to install"></span></div>
 <div class="warn" data-t="⚠ นี่คือตัวจำลองการทำงานของโค้ดสไตล์ Arduino เพื่อการเรียนรู้ ไม่ใช่การจำลองระดับชิป ไม่คำนวณจังหวะเวลาระดับไมโครวินาที และไม่ได้รองรับทุกไลบรารี ควรทดสอบกับบอร์ดจริงเสมอก่อนใช้งาน§⚠ This simulates Arduino-style code for learning. It is not a chip-level simulator, does not model microsecond timing and does not support every library. Always test on a real board before relying on it."></div>
 </div>
-<section><h2 data-t="เส้นทางเรียน§Learning path"></h2><div class="path"><div class="p1"><b data-t="1 พื้นฐาน (บท 1–8)§1 Basics (labs 1–8)"></b><span data-t="LED ปุ่ม PWM ค่าอนาล็อก เสียง เซอร์โว§LEDs, buttons, PWM, analog, sound, servos"></span></div><div class="p2"><b data-t="2 ประยุกต์ (บท 9–15)§2 Intermediate (labs 9–15)"></b><span data-t="เซนเซอร์จริง millis รีเลย์ PIR เครื่องสถานะ§Real sensors, millis, relays, PIR, state machines"></span></div><div class="p3"><b data-t="3 ใช้งานจริง (บท 16–20)§3 Real work (labs 16–20)"></b><span data-t="โรงเรือน ระดับน้ำ บันทึกข้อมูล ระบบกันพัง ส่งข้อมูล JSON§Greenhouse, tank level, logging, fail-safes, JSON data"></span></div><div class="p4"><b data-t="4 อุปกรณ์เพิ่มเติม (บท 21–{N})§4 More parts (labs 21–{N})"></b><span data-t="ตัวต้านทาน RGB 7-segment LCD NeoPixel DHT11 จอยสติ๊ก encoder แก๊ส/เปลวไฟ§Resistors, RGB, 7-segment, LCD, NeoPixel, DHT11, joystick, encoder, gas/flame"></span></div></div></section>
+<section><h2 data-t="เส้นทางเรียน§Learning path"></h2><div class="path"><div class="p1"><b data-t="1 พื้นฐาน (บท 1–8)§1 Basics (labs 1–8)"></b><span data-t="LED ปุ่ม PWM ค่าอนาล็อก เสียง เซอร์โว§LEDs, buttons, PWM, analog, sound, servos"></span></div><div class="p2"><b data-t="2 ประยุกต์ (บท 9–15)§2 Intermediate (labs 9–15)"></b><span data-t="เซนเซอร์จริง millis รีเลย์ PIR เครื่องสถานะ§Real sensors, millis, relays, PIR, state machines"></span></div><div class="p3"><b data-t="3 ใช้งานจริง (บท 16–20)§3 Real work (labs 16–20)"></b><span data-t="โรงเรือน ระดับน้ำ บันทึกข้อมูล ระบบกันพัง ส่งข้อมูล JSON§Greenhouse, tank level, logging, fail-safes, JSON data"></span></div><div class="p4"><b data-t="4 อุปกรณ์เพิ่มเติม (บท 21–{N})§4 More parts (labs 21–{N})"></b><span data-t="ตัวต้านทาน RGB 7-segment LCD NeoPixel DHT11 จอยสติ๊ก encoder แก๊ส/เปลวไฟ คีย์แพด ดอตเมทริกซ์ บูตโหลดเดอร์ Wi‑Fi MQTT AWS IoT NETPIE§Resistors, RGB, 7-segment, LCD, NeoPixel, DHT11, joystick, encoder, gas/flame, keypad, dot matrix, bootloaders, Wi‑Fi, MQTT, AWS IoT, NETPIE"></span></div></div></section>
 <section id="boards"><h2 data-t="1) เลือกบอร์ด§1) Pick a board"></h2><p data-t="เปลี่ยนบอร์ดแล้วเลขขา ช่วงค่า ADC และแรงดันในโค้ดเปลี่ยนตาม§Switch the board and the pin numbers, ADC range and voltage in the code change with it."></p>
 <div id="bgrid"></div>
 <div class="bdetail"><div class="panel"><div id="binfo"></div></div><div class="panel"><div id="bbuy"></div></div></div>
@@ -132,14 +132,14 @@ footer{border-top:1px solid var(--line);padding:22px 0 80px;color:var(--mut);fon
 <p id="ws-desc" style="color:var(--mut);margin:.2rem 0"></p><p id="ws-note" class="warn" style="display:none"></p>
 <div id="ws-intro" class="panel"></div>
 <div class="wsgrid">
-<div><div id="cvbox"><canvas id="cv"></canvas><div class="cvbar"><button data-v="all" data-t="ทั้งหมด§All"></button><button data-v="board" data-t="ซูมบอร์ด§Board"></button><button data-v="plate" data-t="ซูมวงจร§Circuit"></button><button data-v="top" data-t="มองจากบน§Top view"></button><button id="bMode" class="modebtn"></button></div><div id="manbar" class="manbar" hidden><div id="manmsg" class="manmsg"></div><div class="manbtns"><button id="mAuto" data-t="ต่อไฟ GND/VCC ให้§Wire power for me"></button><button id="mSolve" data-t="เฉลย (ต่อให้ครบ)§Show answer (wire all)"></button><button id="mClear" data-t="ล้างสาย§Clear wires"></button></div></div><div id="pop" class="pop" hidden></div><div class="cvtip" data-t="ลากที่ว่างเพื่อหมุนภาพ · ลากที่ตัวอุปกรณ์ (LDR, ปุ่มหมุน, เซนเซอร์) เพื่อปรับค่า · คลิกเพื่อดูค่า§Drag empty space to rotate · drag a part (LDR, knob, sensor) to change its value · click to inspect"></div></div>
+<div><div id="cvbox"><canvas id="cv"></canvas><div class="cvbar"><button data-v="all" data-t="ทั้งหมด§All"></button><button data-v="board" data-t="ซูมบอร์ด§Board"></button><button data-v="plate" data-t="ซูมวงจร§Circuit"></button><button data-v="top" data-t="มองจากบน§Top view"></button><button id="bMode" class="modebtn"></button><button id="bFull"></button><button id="fRun" class="fullonly">▶</button><button id="fStop" class="fullonly">■</button></div><div id="manbar" class="manbar" hidden><div id="manmsg" class="manmsg"></div><div class="manbtns"><button id="mAuto" data-t="ต่อไฟ GND/VCC ให้§Wire power for me"></button><button id="mSolve" data-t="เฉลย (ต่อให้ครบ)§Show answer (wire all)"></button><button id="mClear" data-t="ล้างสาย§Clear wires"></button></div></div><div id="pop" class="pop" hidden></div><div class="cvtip" data-t="ลากที่ว่างเพื่อหมุนภาพ · ลากที่ตัวอุปกรณ์ (LDR, ปุ่มหมุน, เซนเซอร์) เพื่อปรับค่า · คลิกเพื่อดูค่า§Drag empty space to rotate · drag a part (LDR, knob, sensor) to change its value · click to inspect"></div></div>
 <div class="panel" style="margin-top:12px"><h4 data-t="อุปกรณ์ในวงจร (แก้ค่าได้)§Circuit parts (edit the values)"></h4><div id="panel"></div></div></div>
 <div>
 <div class="edbar"><button class="btn go" id="bRun" data-t="▶ รัน§▶ Run"></button><button class="btn stp" id="bStop" data-t="■ หยุด§■ Stop"></button><button class="btn" id="bReset" data-t="↺ โค้ดเดิม§↺ Reset code"></button><button class="btn" id="bCopy" data-t="คัดลอก§Copy"></button><button class="btn" id="bDl">.ino</button><button class="btn" id="bSnd">🔈</button><select class="btn" id="spd"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select><span id="state"></span></div>
 <textarea id="code" spellcheck="false"></textarea>
 <div id="err" hidden></div>
 <div class="edbar" style="margin-top:10px"><b data-t="Serial Monitor§Serial Monitor"></b><button class="btn" id="bClr" data-t="ล้าง§Clear"></button></div><pre id="ser"></pre><div class="sinbar"><input id="sIn" autocomplete="off" data-ph="พิมพ์ข้อความส่งเข้าบอร์ด แล้วกด Enter§Type text to send to the board, then Enter"><button class="btn" id="bSend" data-t="ส่ง§Send"></button></div>
-</div></div>
+<div id="netbox" class="panel" hidden style="margin-top:10px"></div></div></div>
 <div class="cols"><div class="panel"><h4 data-t="ผังการต่อสาย (ขาจริงของบอร์ด)§Wiring (real board pins)"></h4><div id="ws-wire"></div><div id="ws-board-note"></div></div><div class="panel"><h4 data-t="อ่านโค้ดให้เข้าใจ§Understand the code"></h4><ul class="nt" id="ws-notes"></ul></div></div>
 <div class="cols"><div class="panel"><h4 data-t="อุปกรณ์ที่ต้องใช้§Parts you need"></h4><div id="ws-parts"></div></div><div class="panel"><h4 data-t="ต่อยอดสู่งานจริง§Taking it to real work"></h4><div id="ws-next"></div></div></div>
 </section>
@@ -155,8 +155,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 80px;color:var(--mut);fon
 <script>
 /* ===== Mini Arduino-C interpreter (subset) — runs student code in the browser ===== */
 var ArduinoVM=(function(){
-var TYPES={int:1,long:1,short:1,byte:1,char:1,bool:1,boolean:1,float:1,double:1,void:1,unsigned:1,signed:1,const:1,volatile:1,static:1,uint8_t:1,uint16_t:1,uint32_t:1,int8_t:1,int16_t:1,int32_t:1,size_t:1,String:1,Servo:1,DHT:1,LiquidCrystal_I2C:1,Adafruit_NeoPixel:1};
-var OBJT={DHT:1,LiquidCrystal_I2C:1,Adafruit_NeoPixel:1};
+var TYPES={int:1,long:1,short:1,byte:1,char:1,bool:1,boolean:1,float:1,double:1,void:1,unsigned:1,signed:1,const:1,volatile:1,static:1,uint8_t:1,uint16_t:1,uint32_t:1,int8_t:1,int16_t:1,int32_t:1,size_t:1,String:1,Servo:1,DHT:1,LiquidCrystal_I2C:1,Adafruit_NeoPixel:1,WiFiClient:1,WiFiClientSecure:1,PubSubClient:1,LedControl:1};
+var OBJT={DHT:1,LiquidCrystal_I2C:1,Adafruit_NeoPixel:1,WiFiClient:1,WiFiClientSecure:1,PubSubClient:1,LedControl:1};
 var FLOATT={float:1,double:1};
 function tokenize(src){
   var t=[],i=0,n=src.length,line=1;
@@ -177,7 +177,7 @@ function tokenize(src){
       t.push({k:'num',v:v,f:fl,l:line});i+=s.length;continue}
     if(/[A-Za-z_]/.test(c)){var j2=i;while(j2<n&&/[A-Za-z0-9_]/.test(src[j2]))j2++;t.push({k:'id',v:src.slice(i,j2),l:line});i=j2;continue}
     if(c==='"'){var j3=i+1,s3='';while(j3<n&&src[j3]!=='"'){if(src[j3]==='\\'){var e=src[j3+1];s3+=e==='n'?'\n':e==='t'?'\t':e==='r'?'\r':e;j3+=2}else s3+=src[j3++]}t.push({k:'str',v:s3,l:line});i=j3+1;continue}
-    if(c==="'"){var ch=src[i+1],j4=i+2;if(ch==='\\'){var e2=src[i+2];ch=e2==='n'?'\n':e2==='t'?'\t':e2==='0'?'\0':e2;j4=i+3}t.push({k:'num',v:ch.charCodeAt(0),f:false,l:line});i=j4+1;continue}
+    if(c==="'"){var ch=src[i+1],j4=i+2;if(ch==='\\'){var e2=src[i+2];ch=e2==='n'?'\n':e2==='t'?'\t':e2==='0'?'\0':e2;j4=i+3}t.push({k:'num',v:ch.charCodeAt(0),f:false,ch:true,l:line});i=j4+1;continue}
     var three=src.substr(i,3),two=src.substr(i,2);
     if(three==='<<='||three==='>>='){t.push({k:'op',v:three,l:line});i+=3;continue}
     if(['==','!=','<=','>=','&&','||','++','--','+=','-=','*=','/=','%=','&=','|=','^=','<<','>>'].indexOf(two)>-1){t.push({k:'op',v:two,l:line});i+=2;continue}
@@ -193,7 +193,7 @@ Parser.prototype={
   eat:function(v){if(this.is(v)){return this.nx()}return null},
   need:function(v){var x=this.nx();if(x.v!==v)throw new Error('Line '+x.l+': expected "'+v+'" but found "'+(x.v||'end')+'"');return x},
   isType:function(o){var x=this.pk(o||0);return x.k==='id'&&TYPES[x.v]===1},
-  type:function(){var ty=[];while(this.isType()){ty.push(this.nx().v)}var f=ty.some(function(x){return FLOATT[x]});return {name:ty.join(' '),f:f,void:ty.length===1&&ty[0]==='void',cls:ty[ty.length-1]}},
+  type:function(){var ty=[],ptr=false;while(this.isType()){ty.push(this.nx().v)}while(this.is('*')&&this.pk().k==='op'){this.nx();ptr=true}var f=!ptr&&ty.some(function(x){return FLOATT[x]});return {name:ty.join(' '),f:f,ptr:ptr,void:ty.length===1&&ty[0]==='void'&&!ptr,cls:ptr?'ptr':ty[ty.length-1]}},
   program:function(){
     var defs={},globals=[],funcs={},classes=[];
     while(this.pk().k!=='eof'){
@@ -203,7 +203,7 @@ Parser.prototype={
       var ty=this.type(),nm=this.nx();if(nm.k!=='id')throw new Error('Line '+nm.l+': name expected');
       if(this.is('(')&&!OBJT[ty.cls]){
         this.nx();var ps=[];
-        if(!this.is(')')){do{if(this.is('void')&&this.is(')',1)){this.nx();break}var pt=this.type(),pn=this.nx();var pa=false;if(this.eat('[')){this.need(']');pa=true}ps.push({n:pn.v,f:pt.f,arr:pa})}while(this.eat(','))}
+        if(!this.is(')')){do{if(this.is('void')&&this.is(')',1)){this.nx();break}var pt=this.type(),pn=this.nx();var pa=false;if(this.eat('[')){this.need(']');pa=true}if(/\bchar\b/.test(pt.name))(this.chn||(this.chn={}))[pn.v]=1;ps.push({n:pn.v,f:pt.f,arr:pa||pt.ptr})}while(this.eat(','))}
         this.need(')');var body=this.block();funcs[nm.v]={ps:ps,body:body,ret:ty};
       }else{this.p--;globals.push(this.decl(ty));this.need(';')}
     }
@@ -213,7 +213,7 @@ Parser.prototype={
     var items=[];
     do{
       var nm=this.nx();if(nm.k!=='id')throw new Error('Line '+nm.l+': variable name expected');
-      var it={n:nm.v,f:ty.f,cls:ty.cls,l:nm.l,init:null,size:null,arr:false,list:null};
+      if(/\bchar\b/.test(ty.name))(this.chn||(this.chn={}))[nm.v]=1;var it={n:nm.v,f:ty.f,ptr:ty.ptr,cls:ty.cls,l:nm.l,init:null,size:null,arr:false,list:null};
       if(this.eat('[')){it.arr=true;if(!this.is(']'))it.size=this.expr();this.need(']')}
       if(this.eat('=')){
         if(this.is('{')){this.nx();it.list=[];if(!this.is('}')){do{if(this.is('}'))break;it.list.push(this.expr())}while(this.eat(','))}this.need('}')}
@@ -279,7 +279,7 @@ Parser.prototype={
   },
   prim:function(){
     var x=this.nx();
-    if(x.k==='num')return {t:'num',v:x.v,f:x.f};
+    if(x.k==='num')return {t:'num',v:x.v,f:x.f,ch:x.ch};
     if(x.k==='str')return {t:'str',v:x.v};
     if(x.k==='id')return {t:'id',n:x.v,ln:x.l};
     if(x.v==='('){var e=this.expr();this.need(')');return e}
@@ -289,7 +289,7 @@ Parser.prototype={
 function Brk(){}function Cont(){}function Ret(v){this.v=v}
 function VM(src,opts){
   this.o=opts;this.hw=opts.hw;this.out=opts.serial||function(){};
-  var prog=new Parser(tokenize(src)).program();
+  var PR=new Parser(tokenize(src));var prog=PR.program();this.chn=PR.chn||{};
   this.prog=prog;this.funcs=prog.funcs;this.defs=prog.defs;
   if(!this.funcs.setup||!this.funcs.loop)throw new Error('Need both setup() and loop()');
   this.globals={};this.gtypes={};this.steps=0;this.gen=null;this.waitUntil=0;this.done=false;
@@ -309,7 +309,7 @@ VM.prototype={
   builtinConst:function(n){
     if(n in this.consts)return this.consts[n];
     if(/^A\d+$/.test(n))return n;
-    switch(n){case 'HIGH':case 'true':return 1;case 'LOW':case 'false':return 0;case 'INPUT':return 'INPUT';case 'OUTPUT':return 'OUTPUT';case 'INPUT_PULLUP':return 'INPUT_PULLUP';case 'PI':return Math.PI;case 'DHT11':return 11;case 'DHT22':return 22;case 'NEO_GRB':return 1;case 'NEO_RGB':return 2;case 'NEO_KHZ800':return 4;case 'NEO_KHZ400':return 8;case 'LCD_BACKLIGHT':return 1;
+    switch(n){case 'HIGH':case 'true':return 1;case 'LOW':case 'false':return 0;case 'INPUT':return 'INPUT';case 'OUTPUT':return 'OUTPUT';case 'INPUT_PULLUP':return 'INPUT_PULLUP';case 'PI':return Math.PI;case 'DHT11':return 11;case 'DHT22':return 22;case 'NEO_GRB':return 1;case 'NEO_RGB':return 2;case 'NEO_KHZ800':return 4;case 'NEO_KHZ400':return 8;case 'LCD_BACKLIGHT':return 1;case 'WL_CONNECTED':return 3;case 'WL_IDLE_STATUS':return 0;case 'WL_NO_SSID_AVAIL':return 1;case 'WL_CONNECT_FAILED':return 4;case 'WL_CONNECTION_LOST':return 5;case 'WL_DISCONNECTED':return 6;case 'WIFI_STA':return 1;case 'WIFI_AP':return 2;case 'MSBFIRST':return 1;case 'LSBFIRST':return 0;
       case 'LED_BUILTIN':return this.hw.builtin;case 'NULL':return 0;case 'CHANGE':return 2}
     if(this.defs[n]!==undefined){var d=this.defs[n];var nv=Number(d);return isNaN(nv)?this.builtinConst(d)||d:nv}
     return undefined;
@@ -342,10 +342,11 @@ VM.prototype={
       var it=d.items[i],v;
       if(it.cls==='Servo'){v={servo:true,pin:null,ang:90};}
       else if(OBJT[it.cls]){var ca=[];for(var q=0;q<(it.ctor||[]).length;q++)ca.push(yield* this.ev(it.ctor[q],sc));v={obj:it.cls,args:ca};if(this.hw.objNew)this.hw.objNew(v)}
+      else if(it.ptr||it.cls==='ptr'){v=it.init?(yield* this.ev(it.init,sc)):0}
       else if(it.cls==='String'){v=it.init?String(yield* this.ev(it.init,sc)):''}
       else if(it.arr){
         var sz=it.size?yield* this.ev(it.size,sc):(it.list?it.list.length:0);v=new Array(sz).fill(0);
-        if(it.list)for(var k=0;k<it.list.length;k++)v[k]=this.trunc(yield* this.ev(it.list[k],sc),it.f);
+        if(it.list)for(var k=0;k<it.list.length;k++){var ev0=yield* this.ev(it.list[k],sc);v[k]=(typeof ev0==='string'||it.ptr)?ev0:this.trunc(ev0,it.f)}
       }else{v=it.init?this.trunc(yield* this.ev(it.init,sc),it.f):0}
       sc.v[it.n]=v;sc.t[it.n]=it.f;
     }
@@ -384,7 +385,7 @@ VM.prototype={
   ev:function*(n,sc){
     switch(n.t){
       case 'num':return n.v;case 'str':return n.v;
-      case 'id':{var s=this.lookup(n.n,sc);if(s)return s.v[n.n];var c=this.builtinConst(n.n);if(c!==undefined)return c;throw new Error('Line '+n.ln+': "'+n.n+'" is not declared')}
+      case 'id':{var s=this.lookup(n.n,sc);if(s)return s.v[n.n];var c=this.builtinConst(n.n);if(c!==undefined)return c;if(this.funcs[n.n])return {fnref:n.n};throw new Error('Line '+n.ln+': "'+n.n+'" is not declared')}
       case 'un':{var v=yield* this.ev(n.e,sc);return n.o==='!'?(v?0:1):n.o==='-'?-v:n.o==='~'?~v:v}
       case 'cast':{var cv=yield* this.ev(n.e,sc);return n.ty.f?+cv:Math.trunc(cv)}
       case 'tern':return (yield* this.ev(n.c,sc))?(yield* this.ev(n.a,sc)):(yield* this.ev(n.b,sc));
@@ -392,14 +393,14 @@ VM.prototype={
         if(n.o==='&&'){return (yield* this.ev(n.l,sc))&&(yield* this.ev(n.r,sc))?1:0}
         if(n.o==='||'){return (yield* this.ev(n.l,sc))||(yield* this.ev(n.r,sc))?1:0}
         var a=yield* this.ev(n.l,sc),b=yield* this.ev(n.r,sc);
-        switch(n.o){case '+':return (typeof a==='string'||typeof b==='string')?String(a)+String(b):a+b;case '-':return a-b;case '*':return a*b;
+        switch(n.o){case '+':if(typeof a==='string'||typeof b==='string'){var sa=(typeof a==='number'&&this.isCh(n.l))?String.fromCharCode(a):String(a),sb=(typeof b==='number'&&this.isCh(n.r))?String.fromCharCode(b):String(b);return sa+sb}return a+b;case '-':return a-b;case '*':return a*b;
           case '/':if(b===0){if(this.isF(n,sc))return a/b;throw new Error('Line '+n.ln+': division by zero')}return this.isF(n,sc)?a/b:Math.trunc(a/b);
           case '%':return a%b;case '==':return a===b?1:0;case '!=':return a!==b?1:0;case '<':return a<b?1:0;case '>':return a>b?1:0;case '<=':return a<=b?1:0;case '>=':return a>=b?1:0;
           case '&':return a&b;case '|':return a|b;case '^':return a^b;case '<<':return a<<b;case '>>':return a>>b}
         throw new Error('Unknown operator '+n.o)}
       case 'asg':{var val=yield* this.ev(n.r,sc);
         if(n.op!=='='){var cur=yield* this.ev(n.l,sc),o=n.op.slice(0,-1),isf=this.isF(n.l,sc)||this.isF(n.r,sc);
-          switch(o){case '+':val=(typeof cur==='string')?cur+val:cur+val;break;case '-':val=cur-val;break;case '*':val=cur*val;break;case '/':val=isf?cur/val:Math.trunc(cur/val);break;case '%':val=cur%val;break;case '&':val=cur&val;break;case '|':val=cur|val;break;case '^':val=cur^val;break;case '<<':val=cur<<val;break;case '>>':val=cur>>val}}
+          switch(o){case '+':val=(typeof cur==='string')?cur+((typeof val==='number'&&this.isCh(n.r))?String.fromCharCode(val):val):cur+val;break;case '-':val=cur-val;break;case '*':val=cur*val;break;case '/':val=isf?cur/val:Math.trunc(cur/val);break;case '%':val=cur%val;break;case '&':val=cur&val;break;case '|':val=cur|val;break;case '^':val=cur^val;break;case '<<':val=cur<<val;break;case '>>':val=cur>>val}}
         return yield* this.store(n.l,val,sc)}
       case 'pre':{var c1=yield* this.ev(n.e,sc);return yield* this.store(n.e,n.o==='++'?c1+1:c1-1,sc)}
       case 'postinc':{var c2=yield* this.ev(n.e,sc);yield* this.store(n.e,n.o==='++'?c2+1:c2-1,sc);return c2}
@@ -422,19 +423,25 @@ VM.prototype={
         case 'available':return this.hw.sIn?this.hw.sIn.length:0;case 'read':return this.hw.sIn&&this.hw.sIn.length?this.hw.sIn.shift():-1;case 'peek':return this.hw.sIn&&this.hw.sIn.length?this.hw.sIn[0]:-1;case 'readStringUntil':case 'readString':{var r='';while(this.hw.sIn&&this.hw.sIn.length){var ch=this.hw.sIn.shift();if(n.m==='readStringUntil'&&ch===args[0])break;r+=String.fromCharCode(ch)}return r}case 'parseInt':{var t='';while(this.hw.sIn&&this.hw.sIn.length&&!/[-0-9]/.test(String.fromCharCode(this.hw.sIn[0])))this.hw.sIn.shift();while(this.hw.sIn&&this.hw.sIn.length&&/[-0-9]/.test(String.fromCharCode(this.hw.sIn[0])))t+=String.fromCharCode(this.hw.sIn.shift());return parseInt(t,10)||0}case 'write':this.out(String.fromCharCode(args[0]));return 0;case 'printf':this.out(String(args[0]));return 0}
       throw new Error('Serial.'+n.m+'() is not supported in this simulator')}
     if(o.t==='id'&&o.n==='Wire'){return 0}
+    if(o.t==='id'&&(o.n==='WiFi'||o.n==='ESP')&&this.hw.wifi){return this.hw.wifi(o.n,n.m,args)}
     var sv=yield* this.ev(o,sc);
     if(sv&&sv.obj){
+      if(sv.obj==='PubSubClient'){
+        if(n.m==='setCallback'){sv.cb=args[0]&&args[0].fnref;return 0}
+        if(n.m==='loop'){var ms=this.hw.mqttTake?this.hw.mqttTake(sv):[];for(var mi=0;mi<ms.length;mi++){if(sv.cb&&this.funcs[sv.cb]){var by=[];for(var bi=0;bi<ms[mi].payload.length;bi++)by.push(ms[mi].payload.charCodeAt(bi)&255);yield* this.call(sv.cb,[ms[mi].topic,by,by.length])}}return this.hw.objCall(sv,'loop',[])}}
       if(n.m==='print'||n.m==='println')return this.hw.objCall(sv,'print',[this.fmt(args[0],args[1],n.a[0],sc)]);
       return this.hw.objCall(sv,n.m,args)}
     if(sv&&sv.servo){
       switch(n.m){case 'attach':sv.pin=String(args[0]);this.hw.servoAttach(sv.pin);return 0;case 'detach':this.hw.servoDetach(sv.pin);return 0;
         case 'write':sv.ang=Math.max(0,Math.min(180,args[0]));this.hw.servoWrite(sv.pin,sv.ang);return 0;case 'read':return sv.ang;case 'attached':return sv.pin?1:0;case 'writeMicroseconds':return 0}
     }
-    if(typeof sv==='string'){switch(n.m){case 'length':return sv.length;case 'toInt':return parseInt(sv)||0;case 'toFloat':return parseFloat(sv)||0;case 'indexOf':return sv.indexOf(args[0])}}
+    if(typeof sv==='string'){switch(n.m){case 'length':return sv.length;case 'toInt':return parseInt(sv)||0;case 'toFloat':return parseFloat(sv)||0;case 'c_str':case 'toString':return sv;case 'toCharArray':return 0;case 'startsWith':return sv.indexOf(args[0])===0?1:0;case 'equals':return sv===String(args[0])?1:0;case 'substring':return sv.substring(args[0],args.length>1?args[1]:undefined);case 'indexOf':return sv.indexOf(args[0])}}
     throw new Error('Method .'+n.m+'() is not supported here');
   },
+  isCh:function(n){if(!n)return false;switch(n.t){case 'num':return !!n.ch;case 'id':return !!this.chn[n.n];case 'idx':return n.e.t==='id'&&!!this.chn[n.e.n];case 'call':return n.n==='char';case 'cast':return /\bchar\b/.test(n.ty.name);case 'tern':return this.isCh(n.a)||this.isCh(n.b)}return false},
   fmt:function(v,f,node,sc){
     if(typeof v==='string')return v;
+    if(typeof v==='number'&&f===undefined&&this.isCh(node))return String.fromCharCode(v);
     if(f==='HEX'||f===16)return Math.trunc(v).toString(16).toUpperCase();if(f==='BIN'||f===2)return Math.trunc(v).toString(2);
     var fl=this.isF(node,sc);
     if(fl||!Number.isInteger(v)){var d=(typeof f==='number'&&f<=8)?f:2;return Number(v).toFixed(d)}
@@ -466,7 +473,7 @@ VM.prototype={
       case 'random':return a.length===1?Math.floor(Math.random()*a[0]):a[0]+Math.floor(Math.random()*(a[1]-a[0]));
       case 'randomSeed':return 0;
       case 'bitRead':return (a[0]>>a[1])&1;case 'bitWrite':return 0;
-      case 'String':return String(a[0]);
+      case 'String':return (typeof a[0]==='number'&&a.length>1&&a[1]<=1000&&n.a[0]&&this.isF(n.a[0],sc))?a[0].toFixed(a[1]):String(a[0]);case 'char':return String.fromCharCode(a[0]);case 'strcmp':return String(a[0])===String(a[1])?0:(String(a[0])<String(a[1])?-1:1);case 'strlen':return String(a[0]).length;case 'isnan':return isNaN(a[0])?1:0;
       case 'isnan':return isNaN(a[0])?1:0;
     }
     throw new Error('Line '+n.ln+': function "'+nm+'" is not supported in this simulator');
@@ -841,6 +848,22 @@ var LABS3=[
  parts:[P_LED,P_BTN,P_BB],next:'ต่อยอด: ส่งสถานะเวอร์ชันขึ้นเซิร์ฟเวอร์หลังอัปเดตสำเร็จ§Next: report the version to a server after a successful update.'}
 ];
 LABS3.forEach(function(l){LABS.push(l)});
+
+/* ===== Labs 38-45: keypad, dot matrix, Wi-Fi / MQTT / AWS IoT / NETPIE ===== */
+var P_KP4={t:"คีย์แพดเมทริกซ์ 4x4§4x4 matrix keypad",q:"keypad 4x4 matrix",e:"4x4 matrix keypad membrane"};
+var P_KP3={t:"คีย์แพดเมทริกซ์ 3x4§3x4 matrix keypad",q:"keypad 3x4 matrix",e:"3x4 matrix keypad"};
+var P_DMX={t:"โมดูลดอตเมทริกซ์ 8x8 MAX7219§8x8 MAX7219 dot matrix module",q:"MAX7219 8x8 dot matrix",e:"MAX7219 8x8 dot matrix module"};
+var P_BUZ={t:"บัซเซอร์แบบมีวงจรขับ§Active or passive buzzer",q:"buzzer arduino",e:"passive buzzer module"};
+var P_ESP={t:"ESP32 DevKit (มี Wi‑Fi)§ESP32 DevKit (with Wi‑Fi)",q:"ESP32 DevKit V1",e:"ESP32 DevKit V1 30 pin"};
+var LABS4=[{"id":"keypad4","lvl":2,"ico":"🔢","t":"คีย์แพด 4x4: สแกนแถวและคอลัมน์§4x4 keypad: scanning rows and columns","d":"ปุ่ม 16 ปุ่มใช้แค่ 8 ขา ด้วยการสแกนแถวทีละแถว กดแป้นในภาพสามมิติหรือในแผงด้านล่าง แล้วดู Serial Monitor§16 keys on only 8 pins by scanning one row at a time. Press keys in the 3D view or the panel below and watch the Serial Monitor.","roles":{"R1": "do", "R2": "do", "R3": "do", "R4": "do", "C1": "di", "C2": "di", "C3": "di", "C4": "di"},"comps":[{"c": "keypad4", "pins": {"r1": "R1", "r2": "R2", "r3": "R3", "r4": "R4", "c1": "C1", "c2": "C2", "c3": "C3", "c4": "C4"}}],"code":"const int R_PIN[4] = {R1, R2, R3, R4};    // row pins: driven LOW one at a time\nconst int C_PIN[4] = {C1, C2, C3, C4};    // column pins: read with INPUT_PULLUP\nconst char* KEYS = \"123A456B789C*0#D\";\n\nchar lastKey = 0;\n\nchar scanKeypad() {\n  for (int r = 0; r < 4; r++) {\n    digitalWrite(R_PIN[r], LOW);           // select this row\n    for (int c = 0; c < 4; c++) {\n      if (digitalRead(C_PIN[c]) == LOW) {  // a pressed key joins the row to the column\n        digitalWrite(R_PIN[r], HIGH);\n        return KEYS[r * 4 + c];\n      }\n    }\n    digitalWrite(R_PIN[r], HIGH);          // release the row\n  }\n  return 0;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 4; i++) {\n    pinMode(R_PIN[i], OUTPUT);\n    digitalWrite(R_PIN[i], HIGH);\n    pinMode(C_PIN[i], INPUT_PULLUP);\n  }\n  Serial.println(\"Press keys on the keypad...\");\n}\n\nvoid loop() {\n  char k = scanKeypad();\n  if (k != 0 && k != lastKey) {            // report each press once\n    Serial.print(\"key = \");\n    Serial.println(k);\n  }\n  lastKey = k;\n  delay(20);                               // also acts as a simple debounce\n}","notes":["แถวเป็นเอาต์พุต คอลัมน์เป็นอินพุตแบบ PULLUP กดแป้นแล้วคอลัมน์ต่อกับแถวที่เป็น LOW§Rows are outputs and columns are pulled-up inputs; a pressed key joins a column to the row that is LOW", "แถว + คอลัมน์ ใช้ 8 ขาแทน 16 ขา§Rows + columns: 8 pins instead of 16", "ของจริงควรเพิ่มการกันเด้ง และถ้ากดหลายปุ่มพร้อมกันอาจเกิดภาพหลอน (ghosting) ในคีย์แพดราคาถูก§Real code adds debouncing, and cheap keypads can show ghost keys when several are pressed together"],"next":"ต่อยอด: แป้นพิมพ์ใส่รหัสตู้ หรือเมนูตั้งค่าเครื่อง§Next: a code-entry pad or a machine settings menu.","parts":[P_KP4]},
+{"id":"keylock","lvl":2,"ico":"🔔","t":"ตู้ล็อกรหัส (คีย์แพด 3x4)§Code lock (3x4 keypad)","d":"พิมพ์ 1 2 3 4 แล้วกด # เพื่อปลดล็อก (ไฟเขียวติด 3 วินาที) พิมพ์ผิดจะมีเสียงเตือน กด * เพื่อล้างที่พิมพ์§Type 1 2 3 4 then # to unlock (the green LED stays on for 3 seconds). A wrong code beeps, and * clears what you typed.","roles":{"R1": "do", "R2": "do", "R3": "do", "R4": "do", "C1": "di", "C2": "di", "C3": "di", "LED": "do", "BUZ": "pwm"},"comps":[{"c": "keypad3", "pins": {"r1": "R1", "r2": "R2", "r3": "R3", "r4": "R4", "c1": "C1", "c2": "C2", "c3": "C3"}}, {"c": "led", "pin": "LED", "col": "#34c759"}, {"c": "buzzer", "pin": "BUZ"}],"code":"const String SECRET = \"1234#\";          // the code, # = enter\nconst char* KEYS = \"123456789*0#\";\nconst int R_PIN[4] = {R1, R2, R3, R4};\nconst int C_PIN[3] = {C1, C2, C3};\n\nString entered = \"\";\nchar lastKey = 0;\nunsigned long openUntil = 0;\n\nchar scanKeypad() {\n  for (int r = 0; r < 4; r++) {\n    digitalWrite(R_PIN[r], LOW);\n    for (int c = 0; c < 3; c++) {\n      if (digitalRead(C_PIN[c]) == LOW) {\n        digitalWrite(R_PIN[r], HIGH);\n        return KEYS[r * 3 + c];\n      }\n    }\n    digitalWrite(R_PIN[r], HIGH);\n  }\n  return 0;\n}\n\nvoid beep(int hz, int ms) {\n  tone(BUZ, hz, ms);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 4; i++) { pinMode(R_PIN[i], OUTPUT); digitalWrite(R_PIN[i], HIGH); }\n  for (int i = 0; i < 3; i++) pinMode(C_PIN[i], INPUT_PULLUP);\n  pinMode(LED, OUTPUT);\n  Serial.println(\"Enter code then #\");\n}\n\nvoid loop() {\n  char k = scanKeypad();\n  if (k != 0 && k != lastKey) {\n    beep(1500, 60);\n    if (k == '#') {\n      if (entered + \"#\" == SECRET) {\n        Serial.println(\"OPEN\");\n        digitalWrite(LED, HIGH);\n        openUntil = millis() + 3000;      // stay open 3 s\n        beep(2200, 300);\n      } else {\n        Serial.println(\"WRONG CODE\");\n        beep(300, 500);\n      }\n      entered = \"\";\n    } else if (k == '*') {\n      entered = \"\";                        // * clears what was typed\n      Serial.println(\"cleared\");\n    } else {\n      entered += k;\n      Serial.print(\"typed: \");\n      Serial.println(entered.length());\n    }\n  }\n  lastKey = k;\n  if (openUntil != 0 && millis() > openUntil) {\n    digitalWrite(LED, LOW);                // lock again\n    openUntil = 0;\n  }\n  delay(20);\n}","notes":["เก็บรหัสเป็นสตริง เทียบเมื่อกด # การสแกนเหมือนแล็บคีย์แพด 4x4§The code is kept as a string and compared at #. The scan is the same as the 4x4 lab", "ตู้จริงควรใช้รีเลย์หรือโซลินอยด์ล็อกผ่านทรานซิสเตอร์ และไม่ควรฝังรหัสไว้ในโค้ดที่ใครก็อ่านได้§A real lock uses a relay or solenoid through a transistor, and the code should not sit in code anyone can read", "ใช้ millis() จับเวลาเปิด 3 วินาทีโดยไม่บล็อกการสแกนแป้น§millis() times the 3 s open period without blocking the key scan"],"next":"ต่อยอด: ล็อกกล่องพัสดุหรือตู้เก็บเครื่องมือ พร้อมบันทึกความพยายามใส่รหัสผิด§Next: a parcel box or tool cabinet lock that logs wrong attempts.","parts":[P_KP3,P_LED,P_BUZ]},
+{"id":"dotmx","lvl":2,"ico":"🖥","t":"ดอตเมทริกซ์ 8x8 (MAX7219): วาดภาพและแอนิเมชัน§8x8 dot matrix (MAX7219): images and animation","d":"จอ 64 จุดคุมด้วยสายเพียง 3 เส้น (DIN, CS, CLK) วาดหน้ายิ้ม หัวใจเต้น และจุดวิ่ง ลองแก้ตัวเลขฐานสิบหกเพื่อวาดรูปของคุณเอง§64 dots driven by only 3 wires (DIN, CS, CLK). Draw a smiley, a beating heart and a moving dot, then edit the hex numbers to draw your own picture.","roles":{"DIN": "do", "CS": "do", "CLK": "do"},"comps":[{"c": "dmx", "pins": {"din": "DIN", "cs": "CS", "clk": "CLK"}}],"code":"LedControl lc = LedControl(DIN, CLK, CS, 1);   // one MAX7219 chip\n\nbyte smile[8]  = {0x3C, 0x42, 0xA5, 0x81, 0xA5, 0x99, 0x42, 0x3C};\nbyte heartA[8] = {0x00, 0x66, 0xFF, 0xFF, 0xFF, 0x7E, 0x3C, 0x18};\nbyte heartB[8] = {0x00, 0x00, 0x24, 0x7E, 0x7E, 0x3C, 0x18, 0x00};\n\nvoid show(byte img[]) {\n  for (int row = 0; row < 8; row++) {\n    lc.setRow(0, row, img[row]);           // one byte = one row of 8 dots\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  lc.shutdown(0, false);                   // wake the chip up\n  lc.setIntensity(0, 8);                   // 0..15\n  lc.clearDisplay(0);\n}\n\nvoid loop() {\n  show(smile);\n  delay(1500);\n  for (int i = 0; i < 4; i++) {            // beating heart\n    show(heartA); delay(300);\n    show(heartB); delay(300);\n  }\n  // draw a moving dot with setLed(addr, row, col, on)\n  lc.clearDisplay(0);\n  for (int c = 0; c < 8; c++) {\n    lc.setLed(0, 3, c, true);\n    delay(80);\n    lc.setLed(0, 3, c, false);\n  }\n}","notes":["หนึ่งไบต์คือหนึ่งแถว บิตที่เป็น 1 คือจุดที่ติด 0x3C = 00111100§One byte is one row and each 1 bit is a lit dot; 0x3C = 00111100", "MAX7219 เริ่มต้นอยู่ในโหมดปิด ต้องสั่ง shutdown(0, false) ก่อนจึงจะเห็นภาพ§The MAX7219 starts shut down, so call shutdown(0, false) before anything shows", "ต่อหลายโมดูลแบบอนุกรมกันได้ เปลี่ยนเลข 1 ในตัวสร้างเป็นจำนวนโมดูล (แล็บนี้จำลองโมดูลเดียว)§Modules chain together: change the 1 in the constructor to the module count (this lab simulates one module)"],"next":"ต่อยอด: ป้ายแสดงสถานะเครื่องจักรหรือคิวขนาดเล็ก§Next: a small status sign for machines or queues.","parts":[P_DMX,P_BB,P_MM]},
+{"id":"dotscroll","lvl":3,"ico":"🖥","t":"ดอตเมทริกซ์: ข้อความวิ่ง + ปุ่มหมุนปรับความเร็ว§Dot matrix: scrolling text with a speed knob","d":"เก็บฟอนต์ไว้ในอาร์เรย์ แล้วเลื่อนหน้าต่าง 8 คอลัมน์ไปตามแถบข้อความ หมุนโพเทนชิโอมิเตอร์เพื่อเร็ว/ช้า§Keep a font in an array and slide an 8-column window along the text strip. Turn the pot to change speed.","roles":{"DIN": "do", "CS": "do", "CLK": "do", "POT": "ai"},"comps":[{"c": "dmx", "pins": {"din": "DIN", "cs": "CS", "clk": "CLK"}}, {"c": "pot", "pin": "POT"}],"code":"LedControl lc = LedControl(DIN, CLK, CS, 1);\n\n// 5-column font, 1 byte per column (bit 7 = top dot, as in LedControl). H E L O space\nconst byte FONT[] = {\n  0xFE, 0x10, 0x10, 0x10, 0xFE,    // H\n  0xFE, 0x92, 0x92, 0x92, 0x82,    // E\n  0xFE, 0x02, 0x02, 0x02, 0x02,    // L\n  0x7C, 0x82, 0x82, 0x82, 0x7C,    // O\n  0x00, 0x00, 0x00, 0x00, 0x00     // space\n};\nconst int TEXT[] = {0, 1, 2, 2, 3, 4};     // HELLO + space, indexes into FONT\nconst int N_CHARS = 6;\nconst int TOTAL_COLS = N_CHARS * 6;        // 5 columns + 1 blank column per letter\n\nbyte colAt(int x) {                        // x = column index in the long strip\n  if (x < 0 || x >= TOTAL_COLS) return 0;\n  int ch = x / 6, sub = x % 6;\n  if (sub == 5) return 0;\n  return FONT[TEXT[ch] * 5 + sub];\n}\n\nvoid setup() {\n  lc.shutdown(0, false);\n  lc.setIntensity(0, 6);\n  lc.clearDisplay(0);\n}\n\nvoid loop() {\n  for (int offset = -8; offset < TOTAL_COLS; offset++) {\n    for (int c = 0; c < 8; c++) {\n      lc.setColumn(0, c, colAt(offset + c));   // slide the window along the strip\n    }\n    int wait = map(analogRead(POT), 0, ADC_MAX, 40, 300);\n    delay(wait);                               // the knob changes the speed\n  }\n}","notes":["setColumn ส่งหนึ่งไบต์ต่อหนึ่งคอลัมน์ บิต 7 คือจุดบนสุด§setColumn takes one byte per column; bit 7 is the top dot", "เพิ่มตัวอักษรได้โดยเติมแถวฟอนต์ 5 ไบต์ แล้วเพิ่มดัชนีใน TEXT§Add letters by appending 5-byte font rows and indexes in TEXT", "ฟอนต์จริงทั้งชุดอยู่ในไลบรารีอย่าง MD_Parola ที่เลื่อนข้อความให้เอง§Full fonts and scrolling come ready-made in libraries such as MD_Parola"],"next":"ต่อยอด: ป้ายประชาสัมพันธ์ที่รับข้อความผ่าน Wi‑Fi§Next: a notice sign that takes its text over Wi‑Fi.","parts":[P_DMX,P_POT,P_BB]},
+{"id":"wifi","lvl":2,"ico":"🌀","net":{"kind": "wifi"},"t":"ESP เชื่อม Wi‑Fi: สถานะ IP และเชื่อมใหม่เมื่อหลุด§ESP on Wi‑Fi: status, IP and reconnecting","d":"เชื่อม Wi‑Fi แล้วอ่านสถานะ ลองปิดเราเตอร์ เปลี่ยนรหัสผ่าน หรือเปลี่ยน SSID ในกล่องคลาวด์ใต้ Serial Monitor เพื่อดูว่าโค้ดตอบสนองอย่างไร§Connect to Wi‑Fi and read the status. Switch the router off, change the password or the SSID in the cloud box under the Serial Monitor and see how the code reacts.","roles":{"LED": "do"},"comps":[{"c": "led", "pin": "LED", "col": "#0a84ff"}],"code":"const char* WIFI_SSID = \"CoreDash-WiFi\";    // must match the router in the cloud box\nconst char* WIFI_PASS = \"12345678\";\n\nbool wasUp = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  WiFi.begin(WIFI_SSID, WIFI_PASS);\n  Serial.print(\"Connecting to \");\n  Serial.println(WIFI_SSID);\n}\n\nvoid loop() {\n  int st = WiFi.status();\n  bool up = (st == WL_CONNECTED);\n  if (up && !wasUp) {\n    Serial.println(\"Wi-Fi connected\");\n    Serial.print(\"IP address: \");\n    Serial.println(WiFi.localIP());\n    Serial.print(\"signal (RSSI): \");\n    Serial.println(WiFi.RSSI());\n  }\n  if (!up && wasUp) {\n    Serial.println(\"Wi-Fi LOST, retrying\");\n    WiFi.begin(WIFI_SSID, WIFI_PASS);      // simple auto-reconnect\n  }\n  wasUp = up;\n\n  if (up) {\n    digitalWrite(LED, HIGH);               // steady = online\n    delay(200);\n  } else {\n    digitalWrite(LED, HIGH); delay(150);   // fast blink = offline\n    digitalWrite(LED, LOW);  delay(150);\n    if (st == 1) Serial.println(\"SSID not found\");\n    if (st == 4) Serial.println(\"wrong password\");\n  }\n}","notes":["WiFi.begin() ไม่บล็อก ต้องวนอ่าน WiFi.status() จนเป็น WL_CONNECTED§WiFi.begin() does not block; poll WiFi.status() until it is WL_CONNECTED", "ESP32 และ ESP8266 ใช้ Wi‑Fi 2.4 GHz เท่านั้น ใช้เครือข่าย 5 GHz ไม่ได้§ESP32 and ESP8266 use 2.4 GHz Wi‑Fi only; 5 GHz networks do not work", "อย่าฝังรหัส Wi‑Fi จริงในโค้ดที่แชร์ เก็บไว้ในไฟล์ secrets.h ที่ไม่อัปขึ้น GitHub§Do not put a real Wi‑Fi password in shared code; keep it in a secrets.h file that never goes to GitHub", "เครื่องจำลองนี้จำลองพฤติกรรม เราเตอร์จริงอาจตอบสถานะต่างจากนี้เล็กน้อย§This simulator imitates the behaviour; a real router can report slightly different statuses"],"next":"ต่อยอด: ส่งข้อมูลขึ้นโบรกเกอร์ MQTT ในแล็บถัดไป§Next: send data to an MQTT broker in the following labs.","parts":[P_LED,P_RES]},
+{"id":"mqtt","lvl":3,"ico":"🌀","net":{"kind": "mqtt", "downTopic": "coredash/demo/led", "downPay": "ON", "presets": [{"l": "ส่ง ON§Send ON", "topic": "coredash/demo/led", "payload": "ON"}, {"l": "ส่ง OFF§Send OFF", "topic": "coredash/demo/led", "payload": "OFF"}]},"t":"MQTT พื้นฐาน: ส่งอุณหภูมิขึ้นโบรกเกอร์และรับคำสั่งเปิดไฟ§MQTT basics: publish temperature and receive an LED command","d":"ส่งค่า DHT11 ทุก 3 วินาทีไปที่หัวข้อ (topic) และสมัครรับหัวข้อคำสั่ง กดปุ่มส่ง ON/OFF ในกล่องคลาวด์เพื่อสั่งไฟบนบอร์ด§Publish the DHT11 reading every 3 seconds to a topic and subscribe to a command topic. Press Send ON/OFF in the cloud box to control the LED.","roles":{"LED": "do", "DHTP": "di"},"comps":[{"c": "led", "pin": "LED", "col": "#34c759"}, {"c": "dht", "pin": "DHTP"}],"code":"const char* MQTT_HOST = \"test.mosquitto.org\";   // a public test broker: anyone can read it!\nconst int   MQTT_PORT = 1883;\nconst char* WIFI_SSID = \"CoreDash-WiFi\";\nconst char* WIFI_PASS = \"12345678\";\n\nWiFiClient espClient;\nPubSubClient client(espClient);\n\nDHT dht(DHTP, DHT11);\nunsigned long lastSend = 0;\n\nvoid onMessage(char* topic, byte* payload, unsigned int length) {\n  String msg = \"\";\n  for (int i = 0; i < length; i++) {\n    msg += char(payload[i]);\n  }\n  Serial.print(\"[cloud -> board] \");\n  Serial.print(topic);\n  Serial.print(\" = \");\n  Serial.println(msg);\n  if (msg == \"ON\")  digitalWrite(LED, HIGH);\n  if (msg == \"OFF\") digitalWrite(LED, LOW);\n}\n\nvoid connectWiFi() {\n  WiFi.mode(WIFI_STA);\n  WiFi.begin(WIFI_SSID, WIFI_PASS);\n  Serial.print(\"Wi-Fi\");\n  while (WiFi.status() != WL_CONNECTED) {\n    delay(300);\n    Serial.print(\".\");\n  }\n  Serial.println(\" connected\");\n}\n\nvoid connectBroker() {\n  while (!client.connected()) {\n    Serial.print(\"Connecting to broker... \");\n    if (client.connect(\"coredash-esp-demo\")) {\n      Serial.println(\"OK\");\n      client.subscribe(\"coredash/demo/led\");\n    } else {\n      Serial.print(\"failed, rc=\");\n      Serial.println(client.state());\n      delay(2000);\n    }\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED, OUTPUT);\n  dht.begin();\n  client.setServer(MQTT_HOST, MQTT_PORT);\n  client.setCallback(onMessage);\n  connectWiFi();\n}\n\nvoid loop() {\n  if (WiFi.status() != WL_CONNECTED) connectWiFi();\n  if (!client.connected()) connectBroker();\n  client.loop();                           // receive messages\n\n  if (millis() - lastSend > 3000) {\n    lastSend = millis();\n    float t = dht.readTemperature();\n    float h = dht.readHumidity();\n    if (isnan(t) || isnan(h)) return;\n    String json = \"{\\\"temp\\\":\" + String(t) + \",\\\"humi\\\":\" + String(h) + \"}\";\n    client.publish(\"coredash/demo/telemetry\", json.c_str());\n    Serial.print(\"sent: \");\n    Serial.println(json);\n  }\n}","notes":["MQTT ทำงานแบบ publish/subscribe: บอร์ดส่งไปหัวข้อหนึ่ง ใครสมัครหัวข้อนั้นก็ได้รับ§MQTT is publish/subscribe: the board publishes to a topic and anyone subscribed receives it", "ต้องเรียก client.loop() บ่อย ๆ ไม่งั้นรับข้อความไม่ได้ และหลีกเลี่ยง delay() ยาว§Call client.loop() often or nothing arrives, and avoid long delay() calls", "โบรกเกอร์สาธารณะ (test.mosquitto.org) ไม่มีรหัสผ่าน ใครก็อ่านได้ ใช้ทดสอบเท่านั้นห้ามส่งข้อมูลจริง§A public broker has no password and anyone can read it. Test only, never real data", "ในเครื่องจำลองนี้ โบรกเกอร์และเราเตอร์เป็นของจำลองในหน้าเว็บ ไม่มีข้อมูลออกเน็ตจริง§Here the broker and router are simulated in the page; nothing goes online"],"next":"ต่อยอด: ต่อ AWS IoT Core หรือ NETPIE ในสองแล็บถัดไป§Next: connect to AWS IoT Core or NETPIE in the next two labs.","parts":[P_ESP,P_DHT,P_LED]},
+{"id":"awsiot","lvl":3,"ico":"🌀","net":{"kind": "aws", "downTopic": "coredash/esp32-demo-01/cmd", "downPay": "ON", "presets": [{"l": "ส่ง ON§Send ON", "topic": "coredash/esp32-demo-01/cmd", "payload": "ON"}, {"l": "ส่ง OFF§Send OFF", "topic": "coredash/esp32-demo-01/cmd", "payload": "OFF"}]},"t":"ESP32 ต่อ AWS IoT Core ด้วย TLS และใบรับรอง§ESP32 to AWS IoT Core with TLS and certificates","d":"AWS IoT รับเฉพาะอุปกรณ์ที่มีใบรับรองของตัวเองผ่านพอร์ต 8883 ลองลบบรรทัด setCertificate ออกแล้วดูว่าการเชื่อมต่อล้มเหลวอย่างไร§AWS IoT accepts only devices with their own certificate on port 8883. Delete the setCertificate line and see how the connection fails.","roles":{"LED": "do", "DHTP": "di"},"comps":[{"c": "led", "pin": "LED", "col": "#ff9f0a"}, {"c": "dht", "pin": "DHTP"}],"code":"const char* MQTT_HOST = \"a1b2c3d4e5f6g7-ats.iot.ap-southeast-1.amazonaws.com\";   // your endpoint (placeholder)\nconst int   MQTT_PORT = 8883;                                              // TLS port of AWS IoT\nconst char* THING_NAME = \"esp32-demo-01\";\n\n// Placeholders: get the real files from AWS IoT (Thing > Certificates).\n// NEVER paste real certificates or private keys into shared code or GitHub.\nconst char* CA_CERT  = \"-----BEGIN CERTIFICATE-----\\n...Amazon Root CA 1...\\n-----END CERTIFICATE-----\\n\";\nconst char* DEV_CERT = \"-----BEGIN CERTIFICATE-----\\n...device certificate...\\n-----END CERTIFICATE-----\\n\";\nconst char* DEV_KEY  = \"-----BEGIN RSA PRIVATE KEY-----\\n...private key...\\n-----END RSA PRIVATE KEY-----\\n\";\nconst char* WIFI_SSID = \"CoreDash-WiFi\";\nconst char* WIFI_PASS = \"12345678\";\n\nWiFiClientSecure net;              // TLS is required by AWS IoT\nPubSubClient client(net);\n\nDHT dht(DHTP, DHT11);\nunsigned long lastSend = 0;\n\nvoid onMessage(char* topic, byte* payload, unsigned int length) {\n  String msg = \"\";\n  for (int i = 0; i < length; i++) {\n    msg += char(payload[i]);\n  }\n  Serial.print(\"[cloud -> board] \");\n  Serial.print(topic);\n  Serial.print(\" = \");\n  Serial.println(msg);\n  if (msg == \"ON\")  digitalWrite(LED, HIGH);\n  if (msg == \"OFF\") digitalWrite(LED, LOW);\n}\n\nvoid connectWiFi() {\n  WiFi.mode(WIFI_STA);\n  WiFi.begin(WIFI_SSID, WIFI_PASS);\n  Serial.print(\"Wi-Fi\");\n  while (WiFi.status() != WL_CONNECTED) {\n    delay(300);\n    Serial.print(\".\");\n  }\n  Serial.println(\" connected\");\n}\n\nvoid connectBroker() {\n  while (!client.connected()) {\n    Serial.print(\"Connecting to broker... \");\n    if (client.connect(THING_NAME)) {\n      Serial.println(\"OK\");\n      client.subscribe(\"coredash/esp32-demo-01/cmd\");\n    } else {\n      Serial.print(\"failed, rc=\");\n      Serial.println(client.state());\n      delay(2000);\n    }\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED, OUTPUT);\n  dht.begin();\n  net.setCACert(CA_CERT);\n  net.setCertificate(DEV_CERT);\n  net.setPrivateKey(DEV_KEY);\n  client.setServer(MQTT_HOST, MQTT_PORT);\n  client.setCallback(onMessage);\n  connectWiFi();\n}\n\nvoid loop() {\n  if (WiFi.status() != WL_CONNECTED) connectWiFi();\n  if (!client.connected()) connectBroker();\n  client.loop();                           // receive messages\n\n  if (millis() - lastSend > 3000) {\n    lastSend = millis();\n    float t = dht.readTemperature();\n    float h = dht.readHumidity();\n    if (isnan(t) || isnan(h)) return;\n    String json = \"{\\\"temp\\\":\" + String(t) + \",\\\"humi\\\":\" + String(h) + \"}\";\n    client.publish(\"coredash/esp32-demo-01/telemetry\", json.c_str());\n    Serial.print(\"sent: \");\n    Serial.println(json);\n  }\n}","notes":["ขั้นตอนจริง: สร้าง Thing ใน AWS IoT Core → สร้างใบรับรอง → แนบ Policy ที่อนุญาตเฉพาะหัวข้อของอุปกรณ์ → ดาวน์โหลดไฟล์§Real steps: create a Thing in AWS IoT Core, create a certificate, attach a Policy that allows only that device topics, then download the files", "Policy ควรเป็นสิทธิ์ขั้นต่ำ (least privilege) เฉพาะ iot:Connect, Publish, Subscribe ของหัวข้อตัวเอง§Use least-privilege policies: only iot:Connect, Publish and Subscribe on the device own topics", "คีย์ส่วนตัวห้ามหลุด ถ้าหลุดให้ยกเลิกใบรับรองในคอนโซล AWS ทันที§Never leak the private key; if it leaks, revoke the certificate in the AWS console immediately", "ข้อมูลใน AWS คิดค่าบริการตามปริมาณข้อความ ตรวจราคาล่าสุดที่เว็บ AWS§AWS bills by message volume; check current pricing on the AWS site", "แล็บนี้จำลองเฉพาะการเชื่อมต่อและข้อความ ไม่ได้ตรวจความถูกต้องของใบรับรองจริง§This lab simulates the connection and messages only; it does not validate real certificates"],"next":"ต่อยอด: Device Shadow, กฎ (Rules) ส่งข้อมูลเข้า DynamoDB หรือ Lambda§Next: Device Shadow and Rules that route data to DynamoDB or Lambda.","parts":[P_ESP,P_DHT,P_LED]},
+{"id":"netpie","lvl":3,"ico":"🌀","net":{"kind": "netpie", "downTopic": "@msg/led", "downPay": "ON", "presets": [{"l": "ส่ง ON§Send ON", "topic": "@msg/led", "payload": "ON"}, {"l": "ส่ง OFF§Send OFF", "topic": "@msg/led", "payload": "OFF"}]},"t":"ESP32 ต่อ NETPIE 2020: Shadow และข้อความสั่งงาน§ESP32 to NETPIE 2020: Shadow and command messages","d":"NETPIE ใช้ MQTT แบบใส่ ClientID เป็นไอดี Token เป็นชื่อผู้ใช้ และ Secret เป็นรหัสผ่าน ส่งข้อมูลเข้า @shadow/data/update และรับคำสั่งจาก @msg/...§NETPIE uses plain MQTT: ClientID as the id, Token as the username and Secret as the password. Publish to @shadow/data/update and receive commands on @msg/....","roles":{"LED": "do", "DHTP": "di"},"comps":[{"c": "led", "pin": "LED", "col": "#34c759"}, {"c": "dht", "pin": "DHTP"}],"code":"const char* MQTT_HOST = \"mqtt.netpie.io\";\nconst int   MQTT_PORT = 1883;\n// From NETPIE 2020 > Device > Credential. These three are FAKE examples; use your own.\nconst char* NP_CLIENT = \"00000000-demo-0000-0000-clientid0000\";\nconst char* NP_TOKEN  = \"demoToken00000000000000000000000\";\nconst char* NP_SECRET = \"demoSecret0000000000000000000000\";\nconst char* WIFI_SSID = \"CoreDash-WiFi\";\nconst char* WIFI_PASS = \"12345678\";\n\nWiFiClient espClient;\nPubSubClient client(espClient);\n\nDHT dht(DHTP, DHT11);\nunsigned long lastSend = 0;\n\nvoid onMessage(char* topic, byte* payload, unsigned int length) {\n  String msg = \"\";\n  for (int i = 0; i < length; i++) {\n    msg += char(payload[i]);\n  }\n  Serial.print(\"[cloud -> board] \");\n  Serial.print(topic);\n  Serial.print(\" = \");\n  Serial.println(msg);\n  if (msg == \"ON\")  digitalWrite(LED, HIGH);\n  if (msg == \"OFF\") digitalWrite(LED, LOW);\n}\n\nvoid connectWiFi() {\n  WiFi.mode(WIFI_STA);\n  WiFi.begin(WIFI_SSID, WIFI_PASS);\n  Serial.print(\"Wi-Fi\");\n  while (WiFi.status() != WL_CONNECTED) {\n    delay(300);\n    Serial.print(\".\");\n  }\n  Serial.println(\" connected\");\n}\n\nvoid connectBroker() {\n  while (!client.connected()) {\n    Serial.print(\"Connecting to broker... \");\n    if (client.connect(NP_CLIENT, NP_TOKEN, NP_SECRET)) {\n      Serial.println(\"OK\");\n      client.subscribe(\"@msg/led\");\n    } else {\n      Serial.print(\"failed, rc=\");\n      Serial.println(client.state());\n      delay(2000);\n    }\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED, OUTPUT);\n  dht.begin();\n  client.setServer(MQTT_HOST, MQTT_PORT);\n  client.setCallback(onMessage);\n  connectWiFi();\n}\n\nvoid loop() {\n  if (WiFi.status() != WL_CONNECTED) connectWiFi();\n  if (!client.connected()) connectBroker();\n  client.loop();                           // receive messages\n\n  if (millis() - lastSend > 3000) {\n    lastSend = millis();\n    float t = dht.readTemperature();\n    float h = dht.readHumidity();\n    if (isnan(t) || isnan(h)) return;\n    String json = \"{\\\"data\\\":{\\\"temp\\\":\" + String(t) + \",\\\"humi\\\":\" + String(h) + \"}}\";\n    client.publish(\"@shadow/data/update\", json.c_str());\n    Serial.print(\"sent: \");\n    Serial.println(json);\n  }\n}","notes":["รูปแบบข้อมูลของ Shadow คือ {\"data\":{\"ชื่อ\":ค่า}} ระบบจะรวมค่าเข้ากับ Shadow ของอุปกรณ์§A Shadow update is {\"data\":{\"name\":value}}; the platform merges it into the device shadow", "ค่า ClientID / Token / Secret ในโค้ดเป็นของปลอม ให้คัดลอกของจริงจากหน้า Device ใน NETPIE§The ClientID, Token and Secret here are fake. Copy your real ones from the NETPIE Device page", "ถ้าใส่ค่าไม่ถูก (เช่น ขึ้นต้นด้วย YOUR) โบรกเกอร์จำลองจะปฏิเสธด้วย rc=5 ลองดู§If a value is wrong (for example starts with YOUR) the simulated broker refuses with rc=5; try it", "Token/Secret เป็นความลับ ห้ามโพสต์ลงเว็บ GitHub หรือแชต ถ้าหลุดให้สร้างใหม่§Treat Token and Secret as secrets: never post them on the web, GitHub or chat; regenerate them if leaked", "แล็บนี้จำลองพฤติกรรมตามเอกสาร NETPIE ตรวจรายละเอียดล่าสุดที่เว็บ NETPIE§This lab imitates the NETPIE documentation; check the NETPIE site for the latest details"],"next":"ต่อยอด: แดชบอร์ดและการแจ้งเตือนบน NETPIE§Next: dashboards and notifications on NETPIE.","parts":[P_ESP,P_DHT,P_LED]}];
+LABS4.forEach(function(l){LABS.push(l)});
 
 /* ===== 3D helpers + realistic boards (real header pinouts, USB, chips). Unit = 2.54 mm (one header pitch). ===== */
 var G3=(function(){
@@ -1512,13 +1535,65 @@ P.batt={nm:'แบตเตอรี่ภายนอก (แยกจากบ
   return {g:g,pin:{pos:[5.2,1.2,-2.4],neg:[5.9,1.2,-2.4]},lbl:'EXT'}},
  info:function(p){return [info(tx('แรงดันภายนอก§External voltage'),p.v.V+' V'),info('',tx('ไฟเลี้ยงโหลดแยกจากบอร์ด และต้องต่อ GND ร่วมกัน§Loads use their own supply; grounds must be common'),'mut')]}};
 
+/* ---------- matrix keypad 3x4 / 4x4 ---------- */
+function mkKeypad(cols){
+  var labels=cols===4?['1','2','3','A','4','5','6','B','7','8','9','C','*','0','#','D']:['1','2','3','4','5','6','7','8','9','*','0','#'];
+  var sig=['r1','r2','r3','r4'].concat(['c1','c2','c3','c4'].slice(0,cols));
+  var W=cols*3.0+3,D=4*3.0+5;
+  return {nm:cols===4?'คีย์แพดเมทริกซ์ 4x4§4x4 matrix keypad':'คีย์แพดเมทริกซ์ 3x4§3x4 matrix keypad',w:W,d:D,sig:sig,rail:{},
+   init:function(){return {}},in0:{},keys:true,
+   ctl:[{k:'keys',t:'keys',n:labels.length,cols:cols,labels:labels,l:'แป้นกด (กดค้างได้)§Keys (hold to press)'}],
+   build:function(p){
+    var g=new THREE.Group(),pin={};g.add(box(W,0.5,D,0x1d5fae,0,0.5,0,{roughness:.7}));p.m.caps=[];
+    var x0=-(cols-1)*1.5,z0=-D/2+5.2;
+    for(var r=0;r<4;r++)for(var c=0;c<cols;c++){var i=r*cols+c;var cap=box(2.2,0.9,2.2,0xdfe3ea,x0+c*3.0,1.05,z0+r*3.0);cap.userData.key=i;g.add(cap);p.m.caps.push(cap)}
+    var lbl=H.flat(W,D,40,function(cx,px){cx.font='bold '+Math.round(1.25*px)+'px Arial,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#17304f';
+      for(var r2=0;r2<4;r2++)for(var c2=0;c2<cols;c2++){cx.fillText(labels[r2*cols+c2],(W/2+x0+c2*3.0)*px,(D/2+z0+r2*3.0)*px+2)}
+      cx.font='bold '+Math.round(.5*px)+'px Arial,sans-serif';cx.fillStyle='#ffe08a';
+      sig.forEach(function(n,i2){cx.fillText(n.toUpperCase(),(W/2+(i2-(sig.length-1)/2)*1.0)*px,0.95*px)})});
+    lbl.position.set(0,1.53,0);g.add(lbl);
+    sig.forEach(function(n,i3){var x=(i3-(sig.length-1)/2)*1.0,z=-D/2+0.6;g.add(box(0.95,0.3,0.95,0x151515,x,0.85,z));g.add(box(0.26,1.1,0.26,0xd4af37,x,1.2,z,{metalness:.8,roughness:.3}));pin[n]=[x,1.75,z]});
+    return {g:g,pin:pin,lbl:cols===4?'Keypad 4x4':'Keypad 3x4'};
+   },
+   dread:function(p,role,mode,X){
+    var hit=false,cols2=cols;
+    if(role[0]==='c'){var ci=+role[1]-1;for(var r=0;r<4;r++){if(p.in['k'+(r*cols2+ci)]){var st=X.pin(p.pins['r'+(r+1)]);if(st&&st.mode==='OUTPUT'&&!st.out)hit=true}}}
+    else if(role[0]==='r'){var ri=+role[1]-1;for(var c=0;c<cols2;c++){if(p.in['k'+(ri*cols2+c)]){var st2=X.pin(p.pins['c'+(c+1)]);if(st2&&st2.mode==='OUTPUT'&&!st2.out)hit=true}}}
+    if(hit)return 0;
+    if(mode==='INPUT_PULLUP')return 1;
+    p.st.floating=1;return Math.random()<.5?1:0},
+   vis:function(p){for(var i=0;i<p.m.caps.length;i++)p.m.caps[i].position.y=p.in['k'+i]?0.8:1.05},
+   info:function(p){var pr=[];for(var i=0;i<labels.length;i++)if(p.in['k'+i])pr.push(labels[i]);
+    var o=[info(tx('แป้นที่กดอยู่§Keys held'),pr.length?pr.join(' '):'—'),info('',tx('หลักการสแกน: ตั้งแถวทีละแถวเป็น LOW แล้วอ่านคอลัมน์ (INPUT_PULLUP) ถ้าคอลัมน์เป็น LOW แสดงว่าแป้นที่จุดตัดถูกกด§Scanning: drive one row LOW at a time and read the columns (INPUT_PULLUP). A LOW column means the key at the crossing is pressed.'),'mut')];
+    if(p.st.floating)o.push(info('',tx('มีขาอ่านแบบไม่ใช้ PULLUP ค่าจะสุ่ม§A pin is read without a pull-up, so it reads random values'),'bad'));return o}};
+}
+P.keypad4=mkKeypad(4);P.keypad3=mkKeypad(3);
+
+/* ---------- 8x8 dot matrix (MAX7219) ---------- */
+P.dmx={nm:'จอดอตเมทริกซ์ 8x8 (MAX7219)§8x8 dot matrix (MAX7219)',w:13,d:14,sig:['din','cs','clk'],rail:{vcc:'v5',gnd:'gnd'},
+ init:function(){return {}},in0:{},ctl:[],
+ build:function(p){
+  var m=mod(13,14,0x1b3a8c,'MAX7219',['vcc','gnd','din','cs','clk'],{lblDown:0});var g=m.g;
+  g.add(box(10.4,0.7,10.4,0x151515,0,1.0,1.4));
+  var cv=document.createElement('canvas');cv.width=256;cv.height=256;p.m.cv=cv;p.m.tex=new THREE.CanvasTexture(cv);
+  var pl=new THREE.Mesh(new THREE.PlaneGeometry(9.6,9.6),new THREE.MeshBasicMaterial({map:p.m.tex}));pl.rotation.x=-Math.PI/2;pl.position.set(0,1.4,1.4);g.add(pl);
+  p.st.rows=[0,0,0,0,0,0,0,0];p.st.on=0;p.st.inten=8;
+  return {g:g,pin:m.pin,lbl:'8x8 Matrix'}},
+ vis:function(p){var c=p.m.cv.getContext('2d'),s=p.st;c.fillStyle='#120606';c.fillRect(0,0,256,256);var br=(s.on&&!s.test)?.35+.65*(s.inten||8)/15:0;
+  for(var r=0;r<8;r++)for(var k=0;k<8;k++){var lit=s.test||((s.rows[r]>>(7-k))&1);var on=lit&&s.on;c.fillStyle=on?'rgb('+(110+145*br|0)+','+(20+30*br|0)+','+(20+30*br|0)+')':'#2a1010';c.beginPath();c.arc(16+k*32,16+r*32,11,0,6.3);c.fill()}
+  p.m.tex.needsUpdate=true},
+ info:function(p){var n=0;(p.st.rows||[]).forEach(function(b){for(var i=0;i<8;i++)n+=(b>>i)&1});
+  return [info(tx('จุดที่ติด§LEDs lit'),String(p.st.on?n:0)+' / 64'),info(tx('สถานะชิป§Chip'),p.st.on?tx('ทำงาน§running'):tx('ปิด (shutdown) ต้องสั่ง shutdown(0, false)§shut down, call shutdown(0, false)')),info(tx('ความสว่าง§Brightness'),String(p.st.inten||8)+' / 15'),
+   info('',tx('MAX7219 จริงหลังเปิดไฟอาจติดหมดหรือสุ่มจนกว่าจะสั่ง clearDisplay§A real MAX7219 may show garbage after power-up until you call clearDisplay'),'mut')]}};
+
+
 return P;
 })();
 
 /* ===== Circuit: turn a lab's component list into parts (electrical) and a laid-out 3D scene with real wires ===== */
 var CIRC=(function(){
 var H=G3;
-var ALIAS={led:'led',btn:'btn',pot:'pot',ldr:'ldr',temp:'temp',soil:'soil',us:'us',servo:'servo',relay:'relay',motor:'motor',buzzer:'buzzer',pir:'pir',rgb:'rgb',seg7:'seg7',ntc:'ntc',dht:'dht',lcd:'lcd',neo:'neo',joy:'joy',enc:'enc',ir:'ir',flame:'flame',gas:'gas',sound:'sound'};
+var ALIAS={led:'led',btn:'btn',pot:'pot',ldr:'ldr',temp:'temp',soil:'soil',us:'us',servo:'servo',relay:'relay',motor:'motor',buzzer:'buzzer',pir:'pir',rgb:'rgb',seg7:'seg7',ntc:'ntc',dht:'dht',lcd:'lcd',neo:'neo',joy:'joy',enc:'enc',ir:'ir',flame:'flame',gas:'gas',sound:'sound',keypad4:'keypad4',keypad3:'keypad3',dmx:'dmx'};
 function copy(o){var r={};Object.keys(o||{}).forEach(function(k){r[k]=o[k]});return r}
 function resetState(p){p.st={};if(p.type==='lcd'&&p.drawLcd){p.st.buf=[' '.repeat(16).split(''),' '.repeat(16).split('')];p.st.bl=1;p.st.cx=0;p.st.cy=0;p.drawLcd()}}
 /* ---- parts (no 3D needed; used by the simulator) ---- */
@@ -1678,6 +1753,7 @@ function assign(lab,board){
 }
 function aiNeeded(lab){var n=0;Object.keys(lab.roles).forEach(function(r){if(lab.roles[r]==='ai')n++});return n}
 function compatible(lab,board){
+  if(lab.net&&!board.wifi)return false;
   if(aiNeeded(lab)>board.aiN)return false;
   if(usesI2C(lab)&&!board.i2c)return false;
   var gp=(board.gp||[]).length-(usesI2C(lab)?2:0);var non=Object.keys(lab.roles).filter(function(r){return lab.roles[r]!=='ai'}).length;
@@ -1749,6 +1825,26 @@ var X={bd:null,pin:pin,now:null,Sx:Sx};
 function onPin(id){return Sx.byPin[String(id)]||[]}
 function partOfType(t,pinId){for(var i=0;i<Sx.parts.length;i++){var p=Sx.parts[i];if(p.type===t&&!p.dead&&(pinId===undefined||Object.keys(p.pins).some(function(k){return String(p.pins[k])===String(pinId)})))return p}
   if(Sx.manual)return null;for(var j=0;j<Sx.parts.length;j++)if(Sx.parts[j].type===t&&!Sx.parts[j].dead)return Sx.parts[j];return null}
+
+/* ---- simulated network: Wi-Fi router + MQTT broker (no real traffic) ---- */
+var NET={wifiOn:true,inet:true,ssid:'CoreDash-WiFi',pass:'12345678',want:null,t0:0,log:[],shadow:{},subs:[],inbox:[],dirty:true};
+function netLog(dir,topic,payload){NET.log.push({t:Math.round(hw.now()),dir:dir,topic:topic,payload:payload});if(NET.log.length>80)NET.log.shift();NET.dirty=true}
+function wifiStatus(){if(!NET.want)return 6;if(hw.now()-NET.t0<1500)return 0;if(!NET.wifiOn||NET.want.ssid!==NET.ssid)return 1;if(NET.want.pass!==NET.pass)return 4;return 3}
+function topicMatch(f,t){var a=f.split('/'),b=t.split('/');for(var i=0;i<a.length;i++){if(a[i]==='#')return true;if(i>=b.length)return false;if(a[i]!=='+'&&a[i]!==b[i])return false}return a.length===b.length}
+function netReset(){NET.want=null;NET.log=[];NET.shadow={};NET.subs=[];NET.inbox=[];NET.dirty=true}
+function mergeShadow(topic,payload){var j;try{j=JSON.parse(payload)}catch(e){return}
+  var d=null;if(j&&j.data&&typeof j.data==='object')d=j.data;else if(j&&j.state&&j.state.reported)d=j.state.reported;else if(j&&typeof j==='object'&&/shadow|telemetry|data/i.test(topic))d=j;
+  if(d){Object.keys(d).forEach(function(k){if(typeof d[k]!=='object')NET.shadow[k]=d[k]});NET.dirty=true}}
+function mqttConnect(o,a){
+  var cfg=(Sx.lab&&Sx.lab.net)||{kind:'mqtt'},host=String(o.host||''),port=o.port|0;
+  if(wifiStatus()!==3||!NET.inet){o.st=-2;netLog('err','CONNECT','ไม่มีเครือข่าย§no network');return 0}
+  var okHost=cfg.kind==='netpie'?/(^|\.)netpie\.io$/.test(host):cfg.kind==='aws'?/\.iot\.[a-z0-9-]+\.amazonaws\.com$/.test(host):host.length>0;
+  var okPort=cfg.kind==='netpie'?(port===1883||port===1884):cfg.kind==='aws'?port===8883:port>0;
+  if(!okHost||!okPort){o.st=-2;netLog('err','CONNECT','ต่อ '+host+':'+port+' ไม่ได้ (ชื่อโฮสต์หรือพอร์ตไม่ตรงกับบริการ)§cannot reach '+host+':'+port+' (host or port does not match the service)');return 0}
+  if(cfg.kind==='aws'){var sc=o.args[0]||{};if(!(sc.ca&&sc.cert&&sc.key)){o.st=-2;netLog('err','TLS','จับมือ TLS ไม่สำเร็จ: ต้องตั้ง CA + ใบรับรองอุปกรณ์ + คีย์ส่วนตัว§TLS handshake failed: set the CA, device certificate and private key');return 0}}
+  var id=String(a[0]||''),user=a.length>1?String(a[1]):'',pw=a.length>2?String(a[2]):'';
+  if(cfg.kind==='netpie'){var bad=function(x){return !x||/^(YOUR|xxx|<)/i.test(x)};if(bad(id)||bad(user)||bad(pw)){o.st=5;netLog('err','CONNECT','NETPIE ปฏิเสธ: ClientID / Token / Secret ไม่ถูกต้อง§NETPIE refused: bad ClientID / Token / Secret');return 0}}
+  o.connected=1;o.st=0;netLog('sys','CONNECT','client='+id+(user?' user='+user.slice(0,4)+'…':''));return 1}
 var hw={
   builtin:null,sIn:[],
   now:function(){return (performance.now()-Sx.t0)*Sx.speed},
@@ -1767,13 +1863,44 @@ var hw={
   tone:function(id,f,d){var p=pin(id);p.tone=f;p.toneUntil=d?hw.now()+d:0},
   pulseIn:function(id,lvl){var l=onPin(id);for(var i=0;i<l.length;i++){if(l[i].p.def.pulse&&l[i].role==='echo')return l[i].p.def.pulse(l[i].p,l[i].role,X)}return 0},
   servoAttach:function(id){Sx.servos[id]=Sx.servos[id]||90},servoDetach:function(id){delete Sx.servos[id]},servoWrite:function(id,a){Sx.servos[id]=a},
+  wifi:function(cls,m,a){
+    if(cls==='ESP')return 0;
+    switch(m){case 'begin':NET.want={ssid:String(a[0]),pass:String(a.length>1?a[1]:'')};NET.t0=hw.now();NET.dirty=true;return 0;
+      case 'status':return wifiStatus();case 'isConnected':return wifiStatus()===3?1:0;
+      case 'localIP':return wifiStatus()===3?'192.168.1.42':'0.0.0.0';case 'RSSI':return wifiStatus()===3?-58:0;
+      case 'SSID':return NET.want?NET.want.ssid:'';case 'macAddress':return '24:6F:28:AB:CD:EF';
+      case 'disconnect':NET.want=null;NET.dirty=true;return 0}
+    return 0},
+  mqttTake:function(o){var out=[],keep=[];NET.inbox.forEach(function(m){if(o.connected&&NET.subs.some(function(f){return topicMatch(f,m.topic)}))out.push(m);else keep.push(m)});NET.inbox=keep;return out},
   objNew:function(o){
+    if(o.obj==='PubSubClient'){o.connected=0;o.st=-1;o.host='';o.port=1883;return}
+    if(o.obj==='WiFiClientSecure'||o.obj==='WiFiClient'){o.ca=0;o.cert=0;o.key=0;return}
+    if(o.obj==='LedControl'){o.part=partOfType('dmx',o.args[0]);return}
     if(o.obj==='DHT')o.part=partOfType('dht',o.args[0]);
     else if(o.obj==='LiquidCrystal_I2C')o.part=partOfType('lcd');
     else if(o.obj==='Adafruit_NeoPixel'){o.part=partOfType('neo',o.args[1]);o.n=o.args[0]||8;o.buf=new Array(o.n).fill(0);o.bri=255}
   },
   objCall:function(o,m,a){
     var p=o.part;if(p&&p.dead)p=null;
+    if(o.obj==='WiFiClientSecure'||o.obj==='WiFiClient'){
+      if(m==='setCACert')o.ca=a[0]?1:0;else if(m==='setCertificate')o.cert=a[0]?1:0;else if(m==='setPrivateKey')o.key=a[0]?1:0;else if(m==='setInsecure'){o.ca=1}
+      return m==='connected'?0:0}
+    if(o.obj==='PubSubClient'){
+      switch(m){case 'setServer':o.host=String(a[0]);o.port=a[1]|0;return 0;
+        case 'connect':return mqttConnect(o,a);
+        case 'connected':if(o.connected&&(wifiStatus()!==3||!NET.inet)){o.connected=0;o.st=-3;netLog('err','LINK','หลุดการเชื่อมต่อ§connection lost')}return o.connected?1:0;
+        case 'state':return o.st;case 'loop':return o.connected?1:0;case 'disconnect':o.connected=0;o.st=-1;return 0;
+        case 'publish':if(!o.connected)return 0;netLog('up',String(a[0]),String(a[1]));mergeShadow(String(a[0]),String(a[1]));return 1;
+        case 'subscribe':if(!o.connected)return 0;if(NET.subs.indexOf(String(a[0]))<0)NET.subs.push(String(a[0]));netLog('sys','SUBSCRIBE',String(a[0]));return 1;
+        case 'unsubscribe':return 1}
+      return 0}
+    if(o.obj==='LedControl'){
+      if(!p)return 0;var s2=p.st;if(!s2.rows)s2.rows=[0,0,0,0,0,0,0,0];
+      switch(m){case 'shutdown':s2.on=a[1]?0:1;break;case 'setIntensity':s2.inten=Math.max(0,Math.min(15,a[1]|0));break;case 'clearDisplay':s2.rows=[0,0,0,0,0,0,0,0];break;
+        case 'setLed':{var r=a[1]|0,c=a[2]|0;if(r>=0&&r<8&&c>=0&&c<8){var bit=1<<(7-c);s2.rows[r]=a[3]?(s2.rows[r]|bit):(s2.rows[r]&~bit)}break}
+        case 'setRow':if((a[1]|0)>=0&&(a[1]|0)<8)s2.rows[a[1]|0]=a[2]&255;break;
+        case 'setColumn':{var cc=a[1]|0;if(cc>=0&&cc<8)for(var rr=0;rr<8;rr++){var b2=1<<(7-cc);s2.rows[rr]=((a[2]>>(7-rr))&1)?(s2.rows[rr]|b2):(s2.rows[rr]&~b2)}break}}
+      return 0}
     if(o.obj==='DHT'){
       if(m==='readTemperature'||m==='readTemperatureC'){if(!p)return NaN;var t=Math.round(p.in.temp);return a[0]?t*1.8+32:t}
       if(m==='readHumidity'){return p?Math.round(p.in.hum):NaN}
@@ -1801,6 +1928,7 @@ X.now=hw.now;
 function serialIn(str){for(var k=0;k<str.length;k++)hw.sIn.push(str.charCodeAt(k))}
 function serialOut(s){Sx.serialBuf.push(s);Sx.serialDirty=true}
 function compile(src){
+  netReset();
   hw.sIn.length=0;
   hw.builtin=String(Sx.board.bi);
   Sx.pins={};Sx.servos={};Sx.err='';Sx.adcBits=Sx.board.adc;
@@ -1851,7 +1979,8 @@ function start(src){
 }
 function stop(){Sx.running=false;Object.keys(Sx.pins).forEach(function(k){var p=Sx.pins[k];p.out=0;p.duty=0;p.tone=0});if(SIM.onState)SIM.onState()}
 if(typeof requestAnimationFrame!=='undefined')requestAnimationFrame(frame);
-return {serialIn:serialIn,isPwm:isPwm,pinOptions:pinOptions,repin:repin,setManual:setManual,applyManual:applyManual,autoPower:autoPower,solve:solve,powerKind:powerKind,idOfLabel:idOfLabel,S:Sx,X:X,T:T,pin:pin,assign:assign,compatible:compatible,aiNeeded:aiNeeded,preamble:preamble,setup:setup,indexParts:indexParts,start:start,stop:stop,snd:snd,hw:hw,tickParts:tickParts,onFrame:null,onState:null};
+function mqttSend(topic,payload){NET.inbox.push({topic:topic,payload:payload});netLog('down',topic,payload)}
+return {wifiStatus:wifiStatus,NET:NET,mqttSend:mqttSend,serialIn:serialIn,isPwm:isPwm,pinOptions:pinOptions,repin:repin,setManual:setManual,applyManual:applyManual,autoPower:autoPower,solve:solve,powerKind:powerKind,idOfLabel:idOfLabel,S:Sx,X:X,T:T,pin:pin,assign:assign,compatible:compatible,aiNeeded:aiNeeded,preamble:preamble,setup:setup,indexParts:indexParts,start:start,stop:stop,snd:snd,hw:hw,tickParts:tickParts,onFrame:null,onState:null};
 })();
 
 /* ===== UI + 3D scene ===== */
@@ -1940,6 +2069,27 @@ function wiringAuto(){
   if(S.parts.some(function(p){return p.type==='us'})&&b.v<4)power.push(L('HC-SR04 ใช้ไฟ 5 V สัญญาณ ECHO ต้องแบ่งแรงดัน (ในภาพมีตัวต้านทาน 1k/2k)','HC-SR04 runs at 5 V; ECHO must be divided down (1k/2k shown in the picture)'));
   return '<table class="tb wtab"><tr><th>'+L('อุปกรณ์','Part')+'</th><th>'+L('ขาอุปกรณ์','Part pin')+'</th><th>'+L('ขาบอร์ดจริง','Real board pin')+'</th><th>'+L('ชื่อในโค้ด','Name in code')+'</th></tr>'+rows+rr+'</table>'+(power.length?'<ul class="nt">'+power.map(function(p){return '<li>'+esc(p.replace(/§.*$/,''))+'</li>'}).join('')+'</ul>':'')+'<p class="mut">'+L('ตำแหน่งและชื่อขาในภาพอิงผังขาแบบทั่วไปของบอร์ดรุ่นนี้ บอร์ดเลียนแบบหรือคนละรุ่นอาจต่างกัน ตรวจผังขาของบอร์ดที่ซื้อทุกครั้งก่อนต่อสาย','Pin positions and names follow the common pinout of this board. Clones and other versions may differ. Always check the pinout of the board you bought before wiring.')+'</p>';
 }
+var NETX={};
+function netInit(){var nb=$('#netbox');if(!nb)return;var n=S.lab&&S.lab.net;if(!n){nb.hidden=true;nb.innerHTML='';return}
+  var NT=SIM.NET;nb.hidden=false;
+  var title={mqtt:L('โบรกเกอร์ MQTT จำลอง','Simulated MQTT broker'),aws:L('AWS IoT Core จำลอง','Simulated AWS IoT Core'),netpie:L('NETPIE 2020 จำลอง','Simulated NETPIE 2020'),wifi:L('เราเตอร์ Wi‑Fi จำลอง','Simulated Wi‑Fi router')}[n.kind]||'Cloud';
+  var pre=(n.presets||[]).map(function(x,i){return '<button type="button" class="btn npre" data-np="'+i+'">'+esc(T(x.l))+'</button>'}).join('');
+  nb.innerHTML='<h4>☁ '+title+'</h4><div class="nrow"><label><input type="checkbox" id="nWifi"'+(NT.wifiOn?' checked':'')+'> '+L('เราเตอร์ Wi‑Fi เปิดอยู่','Wi‑Fi router is on')+'</label><label><input type="checkbox" id="nInet"'+(NT.inet?' checked':'')+'> '+L('อินเทอร์เน็ตใช้ได้','Internet works')+'</label></div>'+
+   '<div class="nrow"><span>SSID <input id="nSsid" value="'+esc(NT.ssid)+'"></span><span>'+L('รหัสผ่าน','Password')+' <input id="nPass" value="'+esc(NT.pass)+'"></span></div>'+
+   '<div id="nSt" class="nst"></div>'+
+   (n.kind!=='wifi'?'<div class="nrow"><span>'+L('ส่งจากคลาวด์ถึงบอร์ด','Send from cloud to board')+'</span></div><div class="nrow"><input id="nTopic" value="'+esc(n.downTopic||'')+'" placeholder="topic"><input id="nPay" value="'+esc(n.downPay||'')+'" placeholder="payload"><button type="button" class="btn" id="nSend">'+L('ส่ง','Send')+'</button></div><div class="nrow">'+pre+'</div>'+
+   '<div class="nrow"><b>'+L('ค่าที่เก็บไว้ (Shadow / Data)','Stored values (Shadow / Data)')+'</b></div><div id="nShadow" class="nsh"></div><div class="nrow"><b>'+L('บันทึกข้อความ','Message log')+'</b></div><div id="nLog" class="nlog"></div>':'')+
+   '<p class="mut" style="font-size:12px;margin:.4rem 0 0">'+L('นี่คือโบรกเกอร์จำลองในหน้าเว็บ ไม่มีข้อมูลออกอินเทอร์เน็ตจริง ค่า Token / Secret / ใบรับรองในโค้ดเป็นตัวอย่าง ของจริงห้ามโพสต์ลงเว็บหรือ GitHub','This is a simulated broker inside the page; nothing leaves your browser. Tokens, secrets and certificates in the code are placeholders. Never post real ones on the web or GitHub.')+'</p>';
+  NT.dirty=true}
+function netTick(){var nb=$('#netbox');if(!nb||nb.hidden)return;var NT=SIM.NET,st=SIM.wifiStatus();
+  var stx={0:L('กำลังเชื่อมต่อ…','connecting…'),1:L('ไม่พบ SSID นี้ (WL_NO_SSID_AVAIL)','SSID not found (WL_NO_SSID_AVAIL)'),3:L('เชื่อมต่อแล้ว · IP 192.168.1.42 (WL_CONNECTED)','connected · IP 192.168.1.42 (WL_CONNECTED)'),4:L('รหัสผ่านไม่ถูกต้อง (WL_CONNECT_FAILED)','wrong password (WL_CONNECT_FAILED)'),6:L('ยังไม่ได้เริ่มเชื่อมต่อ','not connecting yet')}[st]||String(st);
+  var e=$('#nSt');if(e&&e.textContent!==stx)e.textContent='📶 '+stx;
+  if(!NT.dirty)return;NT.dirty=false;
+  var lg=$('#nLog');if(lg)lg.innerHTML=NT.log.slice().reverse().map(function(m){var ic={up:'⬆',down:'⬇',sys:'•',err:'⚠'}[m.dir];return '<div class="nl '+m.dir+'"><span>'+(m.t/1000).toFixed(1)+'s</span> '+ic+' <b>'+esc(T(m.topic))+'</b> '+esc(T(m.payload))+'</div>'}).join('');
+  var sh=$('#nShadow');if(sh){var ks=Object.keys(NT.shadow);sh.innerHTML=ks.length?'<table class="tb">'+ks.map(function(k){return '<tr><th>'+esc(k)+'</th><td>'+esc(String(NT.shadow[k]))+'</td></tr>'}).join('')+'</table>':'<span class="mut">'+L('ยังไม่มีข้อมูล','No data yet')+'</span>'}}
+document.addEventListener('change',function(e){var NT=SIM.NET,id=e.target.id;if(id==='nWifi')NT.wifiOn=e.target.checked;else if(id==='nInet')NT.inet=e.target.checked;else if(id==='nSsid')NT.ssid=e.target.value;else if(id==='nPass')NT.pass=e.target.value;NT.dirty=true});
+document.addEventListener('click',function(e){var b=e.target.closest('#nSend,.npre');if(!b)return;var n=S.lab&&S.lab.net;if(!n)return;
+  if(b.id==='nSend'){SIM.mqttSend($('#nTopic').value,$('#nPay').value)}else{var x=n.presets[+b.dataset.np];$('#nTopic').value=x.topic;$('#nPay').value=x.payload;SIM.mqttSend(x.topic,x.payload)}});
 function skillsOf(lab){
   var c=lab.code,o=[];
   var M=[[/digitalWrite/,'สั่งเอาต์พุตดิจิทัล','Drive digital outputs'],[/digitalRead/,'อ่านอินพุตดิจิทัล / ปุ่ม','Read digital inputs and buttons'],[/analogRead/,'อ่านค่าอนาล็อกด้วย ADC','Read analog values with the ADC'],[/analogWrite/,'ควบคุมกำลังด้วย PWM','Control power with PWM'],[/millis\(/,'จับเวลาด้วย millis()','Timing with millis()'],[/Serial\.(read|available|parseInt)/,'รับคำสั่งทาง Serial','Take commands over Serial'],[/Serial\.print/,'ดีบักด้วย Serial Monitor','Debug with the Serial Monitor'],[/map\(|constrain\(/,'แปลงช่วงค่า map()','Scale ranges with map()'],[/Servo|servo/,'คุมเซอร์โว','Drive a servo'],[/tone\(/,'สร้างเสียงด้วย tone()','Make sound with tone()'],[/Wire|LiquidCrystal|lcd\./,'สื่อสารแบบ I2C','I2C communication'],[/\[[0-9A-Za-z_]*\]/,'ใช้อาร์เรย์','Use arrays']];
@@ -1984,7 +2134,7 @@ function renderWorkspace(){
   $('#ws-title').innerHTML=lab.ico+' '+(LABS.indexOf(lab)+1)+'. '+esc(T(lab.t));
   $('#ws-lv').textContent=T(LEVELS[lab.lvl])+' · '+S.board.n;
   $('#ws-desc').textContent=T(lab.d);
-  $('#ws-intro').innerHTML=introHtml(lab);
+  $('#ws-intro').innerHTML=introHtml(lab);netInit();
   $('#ws-wire').innerHTML=wiring();
   $('#ws-notes').innerHTML=lab.notes.map(function(n){return '<li>'+esc(T(n))+'</li>'}).join('');
   var bo=S.board;
@@ -2006,6 +2156,7 @@ function ctlHtml(p,i,c){
   if(c.t==='res')return '<div class="ctl">'+lab+'<input class="rin" list="rvals"'+id+' value="'+esc(G3.fmtR(p.v[c.k]))+'" inputmode="decimal" aria-label="resistance">'+hint+'</div>';
   if(c.t==='sel')return '<div class="ctl">'+lab+'<select'+id+'>'+c.o.map(function(k){return '<option value="'+esc(k)+'"'+(String(p.v[c.k])===String(k)?' selected':'')+'>'+esc(c.ol?c.ol(k):k)+'</option>'}).join('')+'</select></div>';
   if(c.t==='range'){lab='<label>'+esc(T(c.l))+' <b class="rv" data-i="'+i+'" data-k="'+c.k+'">'+(Math.round(p.in[c.k]*100)/100)+'</b></label>';var lo=c.lo?T(c.lo):'',hi=c.hi?T(c.hi):'';return '<div class="ctl">'+lab+'<input type="range" data-in="1" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||1)+'" value="'+p.in[c.k]+'"'+id+'>'+((lo||hi)?'<span class="hint">'+esc(lo)+(lo&&hi?' ← → ':'')+esc(hi)+'</span>':'')+'</div>'}
+  if(c.t==='keys')return '<div class="ctl kctl"><label>'+esc(T(c.l))+'</label><div class="kgrid" style="grid-template-columns:repeat('+c.cols+',1fr)">'+c.labels.map(function(l,n){return '<button class="hold keyb" data-hold="1" data-i="'+i+'" data-k="k'+n+'">'+esc(l)+'</button>'}).join('')+'</div></div>';
   if(c.t==='hold')return '<div class="ctl"><span></span><button class="hold" data-hold="1"'+id+'>'+esc(T(c.l))+'</button></div>';
   if(c.t==='pulse')return '<div class="ctl"><span></span><button class="hold" data-pulse="1"'+id+'>'+esc(T(c.l))+'</button></div>';
   if(c.t==='check')return '<div class="ctl"><span></span><label style="color:inherit"><input type="checkbox" data-chk="1"'+id+(p.v[c.k]?' checked':'')+'> '+esc(T(c.l))+'</label></div>';
@@ -2088,7 +2239,10 @@ function placePop(){var pop=$('#pop');if(!pop||pop.hidden||S.popI===null||S.popI
   var cv=$('#cv'),w=cv.clientWidth,h=cv.clientHeight,v=new THREE.Vector3();p.g.getWorldPosition(v);v.project(R.cam);
   var px=(v.x+1)/2*w,py=(1-v.y)/2*h,pw=pop.offsetWidth||280,ph=pop.offsetHeight||160,left=px+34;if(left+pw>w-8)left=px-34-pw;left=Math.max(8,left);
   var top=Math.max(46,Math.min(h-ph-8,py-ph/2));if(S.popFix){left=Math.max(0,Math.min(w-60,S.popFix.l));top=Math.max(0,Math.min(h-40,S.popFix.t))}pop.style.left=left+'px';pop.style.top=top+'px'}
+function keyAt(e,p){var cv=$('#cv'),r=cv.getBoundingClientRect(),m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);R.ray.setFromCamera(m,R.cam);
+  var hits=R.ray.intersectObjects(p.g.children,true);for(var i=0;i<hits.length;i++){var o=hits[i].object;while(o&&o!==p.g.parent){if(o.userData&&o.userData.key!==undefined)return o.userData.key;o=o.parent}}return null}
 function pressPart(e){var p=partAt(e);if(!p)return;
+  if(p.def.keys){var kk=keyAt(e,p);if(kk!==null)p.in['k'+kk]=true;return}
   var c=(p.def.ctl||[]).filter(function(x){return x.t==='hold'})[0];
   if(c){p.in[c.k]=true;p.m3dHold=c.k;return}
   var pc=(p.def.ctl||[]).filter(function(x){return x.t==='pulse'})[0];
@@ -2102,7 +2256,7 @@ function pick(e){
   for(var i=0;i<hits.length;i++){var o=hits[i].object;while(o){if(o.userData&&o.userData.pi!==undefined){selectCard(o.userData.pi);return}o=o.parent}}
   hidePop();
 }
-function showPop(pi){var pop=$('#pop');if(!pop)return;var key=pi<0?'b':pi,p=selPart(key);if(!p){hidePop();return}
+function showPop(pi){var pop=$('#pop');if(!pop)return;var key=pi<0?'b':pi,p=selPart(key);if(!p||(p.def&&p.def.keys)){hidePop();return}
   S.popI=key;pop.innerHTML='<div class="pophd" title="'+L('ลากเพื่อย้าย · ดับเบิลคลิกเพื่อให้กลับไปอยู่ข้างอุปกรณ์','Drag to move · double-click to snap back beside the part')+'">⠿ '+L('ลากหัวข้อนี้เพื่อย้ายกล่อง','Drag here to move this box')+'</div><button type="button" class="popx" aria-label="close">✕</button>'+partCard(p,key).replace('id="pi'+key+'"','id="pp'+key+'"').replace(' data-card="'+key+'"','');pop.hidden=false}
 function hidePop(){var pop=$('#pop');if(pop){pop.hidden=true;pop.innerHTML=''}S.popI=null}
 function selectCard(pi){
@@ -2139,7 +2293,7 @@ function update3D(dt){
   if(R.ctl)R.ctl.update();
   R.ren.render(R.scene,R.cam);
 }
-SIM.onFrame=function(dt){updatePanel();update3D(dt);placePop()};
+SIM.onFrame=function(dt){updatePanel();update3D(dt);placePop();netTick()};
 SIM.onState=syncBtns;
 /* ---------- events ---------- */
 document.addEventListener('change',function(e){if(e.target.id!=='bsel')return;pickBoard(e.target.value)});
@@ -2181,7 +2335,7 @@ bindP('change',function(e){var t=e.target;
 bindP('pointerdown',function(e){var b=e.target.closest('[data-hold]');if(!b)return;var p=selPart(b.dataset.i);if(p)p.in[b.dataset.k]=true;e.preventDefault()});
 window.addEventListener('pointermove',function(e){var d=S.drag;if(!d)return;var dx=e.clientX-d.x0,dy=e.clientY-d.y0;if(!d.moved){if(Math.abs(dx)+Math.abs(dy)<5)return;d.moved=true;showPop(d.p.i)}
   var c=d.c,span=c.max-c.min,v=d.v0+((dx-dy)/170)*span;v=Math.max(c.min,Math.min(c.max,v));var st=c.step||1;v=Math.round(v/st)*st;v=Math.max(c.min,Math.min(c.max,v));d.p.in[c.k]=v;syncRange(d.p,c.k,v)});
-window.addEventListener('pointerup',function(){if(S.drag){S.drag=null;if(R.ctl)R.ctl.enabled=true}S.parts.forEach(function(p){(p.def.ctl||[]).forEach(function(c){if(c.t==='hold')p.in[c.k]=false})})});
+window.addEventListener('pointerup',function(){if(S.drag){S.drag=null;if(R.ctl)R.ctl.enabled=true}S.parts.forEach(function(p){(p.def.ctl||[]).forEach(function(c){if(c.t==='hold')p.in[c.k]=false;if(c.t==='keys')for(var kk=0;kk<c.n;kk++)p.in['k'+kk]=false})})});
 
 /* ---------- manual wiring mode ---------- */
 S.manual=false;S.conn={};S.wires=[];S.shorts=[];S.pick=null;
@@ -2294,6 +2448,12 @@ function init(){
   var home=$('#cd-home');if(home&&S.lang==='en'){home.setAttribute('href','/en.html');$('.cd-hl',home).textContent='Home'}
 }
 window.addEventListener('hashchange',function(){var m2=/^#lab-(\w+)/.exec(location.hash||'');if(m2&&(!S.lab||S.lab.id!==m2[1]))loadLab(m2[1],false)});
+(function(){var fb=$('#bFull');
+function setFull(on){var bx=$('#cvbox');bx.classList.toggle('full',on);document.body.classList.toggle('nofs',on);if(fb)fb.textContent=on?L('✕ ปิดเต็มจอ','✕ Exit full screen'):L('⛶ ขยายเต็มจอ','⛶ Full screen');setTimeout(function(){window.dispatchEvent(new Event('resize'))},50);setTimeout(function(){window.dispatchEvent(new Event('resize'))},300)}
+document.addEventListener('click',function(e){if(e.target.closest('#bFull')){setFull(!$('#cvbox').classList.contains('full'));return}if(e.target.closest('#fRun')){$('#bRun').click();return}if(e.target.closest('#fStop')){$('#bStop').click()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#cvbox').classList.contains('full'))setFull(false)});
+if(fb)fb.textContent=L('⛶ ขยายเต็มจอ','⛶ Full screen');
+})();
 (function(){var d=null;
 document.addEventListener('pointerdown',function(e){var h=e.target.closest('.pophd');if(!h)return;var pop=$('#pop');d={x:e.clientX,y:e.clientY,l:pop.offsetLeft,t:pop.offsetTop};e.preventDefault();try{h.setPointerCapture(e.pointerId)}catch(er){}});
 window.addEventListener('pointermove',function(e){if(!d)return;S.popFix={l:d.l+e.clientX-d.x,t:d.t+e.clientY-d.y};placePop()});
