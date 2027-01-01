@@ -1,7 +1,7 @@
 /* ข้อความทุกช่องใช้รูปแบบ "ไทย|English" (ถ้าไม่มี | ใช้ข้อความเดียวกันทั้งสองภาษา)
    b = ช่วงงบประเมิน (บาท) ไม่ใช่ราคาจริง · s = สเปกที่ควรดู [ชื่อ, ค่า] · box = ต้องซื้อคู่กัน · m = ข้อผิดพลาดที่พบบ่อย */
 window.PICK_CATS=[
- {k:'all',n:'ทั้งหมด|All'},{k:'farm',n:'🌱 เกษตร·โซลาร์|🌱 Farm · Solar'},{k:'iot',n:'🔌 IoT·ควบคุม|🔌 IoT · Control'},{k:'dev',n:'💻 โปรแกรมเมอร์|💻 Developer'},{k:'tool',n:'🧰 เครื่องมือช่าง|🧰 Tools'}];
+ {k:'all',n:'ทั้งหมด|All'},{k:'farm',n:'🌱 เกษตร·โซลาร์|🌱 Farm · Solar'},{k:'iot',n:'🔌 IoT·ควบคุม|🔌 IoT · Control'},{k:'dev',n:'💻 โปรแกรมเมอร์|💻 Developer'},{k:'tool',n:'🔧 เครื่องมือช่าง|🔧 Tools'}];
 window.PICKS=[
 {id:'panel',c:'farm',b:[2500,4500],n:'แผงโซลาร์เซลล์|Solar panel',tag:'ขายดีในสายเกษตร|Farm favourite',
  use:'ผลิตไฟให้ปั๊มน้ำและกล่องควบคุมกลางสวน|Generates power for the pump and the control box in the field',
@@ -121,7 +121,7 @@ window.PICKS=[
 window.PICK_KITS=[
  {n:'ชุดเริ่มต้น: ควบคุมน้ำ 1 โซน|Starter: 1-zone watering control',i:'🚿',items:['esp32','relay','solenoid','soil','rtc','enclosure'],note:'ทดลองบนโต๊ะก่อน แล้วค่อยออกไปสวน|Test on the desk first, then take it to the field'},
  {n:'ชุดโซลาร์ปั๊มน้ำ ขนาดเล็ก|Small solar pump set',i:'☀️',items:['panel','dcpump','mppt','lifepo4','crimp','multimeter'],note:'ดูตารางคำนวณวัตต์และสายไฟก่อนสั่งซื้อ|Check the watt/cable calculator before ordering'},
- {n:'ชุดโต๊ะทำงานโปรแกรมเมอร์|Developer desk set',i:'🧑‍💻',items:['esp32','usbttl','rpi','ssd','stand'],note:'สำหรับคนเริ่มเขียนโค้ดควบคุมบอร์ด|For people starting to code boards'}
+ {n:'ชุดโต๊ะทำงานโปรแกรมเมอร์|Developer desk set',i:'💻',items:['esp32','usbttl','rpi','ssd','stand'],note:'สำหรับคนเริ่มเขียนโค้ดควบคุมบอร์ด|For people starting to code boards'}
 ];
 /* ตัวช่วยเลือกชุด: โจทย์ → ชุด */
 window.PICK_WIZ=[

@@ -133,7 +133,7 @@ K.push(
 {n:'ชุดสถานีอากาศ/วัดค่าสำหรับเรียนรู้|Weather & measurement learning kit',i:'🌦️',a:['s','t','f'],items:['esp32','dht','raingauge','lux','ads1115','oled','breadboard'],note:'ทำสถานีอากาศเล็กๆ ที่บ้านหรือโรงเรียน|Build a small weather station for home or school'},
 {n:'ชุดเครื่องมือสวนยางและสวนผลไม้|Rubber & orchard tool kit',i:'🌳',a:['f'],items:['shears','tapknife','sprayer','phmeter','ecmeter','irtemp'],note:'เครื่องมือประจำสวนและตรวจดิน น้ำ|Everyday farm tools plus soil and water checks'},
 {n:'ชุดอ่าน Modbus เข้า SCADA (โรงงาน)|Modbus to SCADA starter (industry)',i:'🏭',a:['i','m'],items:['rs485','usb485','psu','enclosure','clamp','irtemp'],note:'เริ่มอ่านค่ามิเตอร์ เซนเซอร์ แล้วส่งขึ้น CoreDash|Start reading meters and sensors and send them to CoreDash'},
-{n:'ชุดห้องเรียนอิเล็กทรอนิกส์ (ครู)|Electronics classroom kit (teachers)',i:'🧑‍🏫',a:['t','s'],items:['arduino','breadboard','multimeter','solder','oled','esp32'],note:'ชุดพื้นฐานสำหรับสอน 1 กลุ่ม|A basic set for one teaching group'},
+{n:'ชุดห้องเรียนอิเล็กทรอนิกส์ (ครู)|Electronics classroom kit (teachers)',i:'📚',a:['t','s'],items:['arduino','breadboard','multimeter','solder','oled','esp32'],note:'ชุดพื้นฐานสำหรับสอน 1 กลุ่ม|A basic set for one teaching group'},
 {n:'ชุดสถานีไกลสัญญาณ โซลาร์ + LoRa/4G|Remote site kit: solar + LoRa / 4G',i:'📡',a:['f','i'],items:['panel','mppt','lifepo4','fusebox','ground','lora','lte','enclosure'],note:'จุดวัดที่ไม่มีไฟบ้านและไม่มี WiFi|Measuring points with no mains power or WiFi'});
 /* ---------- learning paths ---------- */
 window.PICK_PATHS=[
@@ -161,8 +161,8 @@ window.PICK_PATHS=[
  {t:'ส่งขึ้น SCADA|Send it to SCADA',items:[],link:['../hydrolink/','CoreDash HydroLink']}]}];
 /* ---------- demos ---------- */
 window.PICK_DEMOS=[
- {i:'🧊',n:'จำลอง 3 มิติ: ระบบโซลาร์ปั๊มน้ำสั่งงานทางไกล|3D simulator: remote solar pump system',d:'ลองเปิด-ปิดปั๊มและวาล์ว ดูน้ำไหลเหมือนจริง|Switch the pump and valves and watch water flow',h:'../farm/#install'},
- {i:'🧮',n:'เครื่องคำนวณวัตต์ แรงม้า สายไฟ|Watt, HP and cable calculator',d:'ใส่ตัวเลขของคุณ ได้ขนาดแผง ฟิวส์ สายไฟ|Enter your numbers for panel, fuse and cable size',h:'../farm/#install'},
+ {i:'❄️',n:'จำลอง 3 มิติ: ระบบโซลาร์ปั๊มน้ำสั่งงานทางไกล|3D simulator: remote solar pump system',d:'ลองเปิด-ปิดปั๊มและวาล์ว ดูน้ำไหลเหมือนจริง|Switch the pump and valves and watch water flow',h:'../farm/#install'},
+ {i:'🔢',n:'เครื่องคำนวณวัตต์ แรงม้า สายไฟ|Watt, HP and cable calculator',d:'ใส่ตัวเลขของคุณ ได้ขนาดแผง ฟิวส์ สายไฟ|Enter your numbers for panel, fuse and cable size',h:'../farm/#install'},
  {i:'🛰️',n:'ภาพจริงจากดาวเทียมและระบบสด|Live satellite and system view',d:'ตัวอย่างระบบที่ใช้งานจริงของ CoreDash|A working CoreDash system',h:'../demo/live/index.html'},
  {i:'📟',n:'CoreDash Modbus: อ่านอุปกรณ์อุตสาหกรรม|CoreDash Modbus: read industrial devices',d:'ดูวิธีต่อและอ่านค่าจริง|See how to wire and read real values',h:'../modbus/?lang='},
  {i:'💧',n:'HydroLink: SCADA สถานีสูบน้ำ|HydroLink: pumping-station SCADA',d:'ตัวอย่างงานควบคุมน้ำระดับมืออาชีพ|Professional water-control example',h:'../hydrolink/'},
@@ -180,6 +180,6 @@ window.PICK_SHOPS=[
  {n:'AliExpress',r:'global',d:'เหมาะกับบอร์ดและเซนเซอร์ราคาถูก รอส่ง 1–4 สัปดาห์ (โดยทั่วไป)|Good for cheap boards and sensors; shipping usually takes 1–4 weeks',k:'ali'},
  {n:'Amazon',r:'global',d:'ลูกค้าต่างประเทศเลือกร้านในประเทศตัวเองได้|International buyers can use their local store',k:'amazon'}];
 })();
-window.PICK_CATS=[{k:'all',n:'ทั้งหมด|All'},{k:'water',n:'💧 ระบบน้ำ|💧 Water'},{k:'solar',n:'☀️ โซลาร์·ไฟฟ้า|☀️ Solar & power'},{k:'sense',n:'📏 เครื่องวัด·เซนเซอร์|📏 Measuring'},{k:'iot',n:'🔌 IoT·ควบคุม|🔌 IoT & control'},{k:'field',n:'🌾 เครื่องมือเกษตร|🌾 Farm tools'},{k:'tool',n:'🧰 เครื่องมือช่าง|🧰 Workshop'},{k:'dev',n:'💻 เรียนรู้·โปรแกรมเมอร์|💻 Learning & dev'}];
-window.PICK_AUD=[{k:'all',n:'ทุกคน|Everyone',i:'🌍'},{k:'f',n:'เกษตรกร / ชาวบ้าน|Farmers & villagers',i:'👨‍🌾'},{k:'s',n:'นักเรียน / นักศึกษา|Students',i:'🎓'},{k:'t',n:'ครู / อาจารย์|Teachers',i:'🧑‍🏫'},{k:'i',n:'โรงงาน / อุตสาหกรรม|Industry',i:'🏭'},{k:'m',n:'คนทำเอง / โปรแกรมเมอร์|Makers & developers',i:'🛠️'}];
+window.PICK_CATS=[{k:'all',n:'ทั้งหมด|All'},{k:'water',n:'💧 ระบบน้ำ|💧 Water'},{k:'solar',n:'☀️ โซลาร์·ไฟฟ้า|☀️ Solar & power'},{k:'sense',n:'📏 เครื่องวัด·เซนเซอร์|📏 Measuring'},{k:'iot',n:'🔌 IoT·ควบคุม|🔌 IoT & control'},{k:'field',n:'🌾 เครื่องมือเกษตร|🌾 Farm tools'},{k:'tool',n:'🔧 เครื่องมือช่าง|🔧 Workshop'},{k:'dev',n:'💻 เรียนรู้·โปรแกรมเมอร์|💻 Learning & dev'}];
+window.PICK_AUD=[{k:'all',n:'ทุกคน|Everyone',i:'🌍'},{k:'f',n:'เกษตรกร / ชาวบ้าน|Farmers & villagers',i:'🌾'},{k:'s',n:'นักเรียน / นักศึกษา|Students',i:'🎓'},{k:'t',n:'ครู / อาจารย์|Teachers',i:'📚'},{k:'i',n:'โรงงาน / อุตสาหกรรม|Industry',i:'🏭'},{k:'m',n:'คนทำเอง / โปรแกรมเมอร์|Makers & developers',i:'🛠️'}];
 window.PICK_MODES=[{k:'all',n:'ทุกรูปแบบ|All types'},{k:'diy',n:'🔧 ทำเอง (DIY)|🔧 Build it yourself'},{k:'learn',n:'📘 เหมาะเรียนรู้|📘 Good for learning'},{k:'pro',n:'🏭 ระดับมืออาชีพ|🏭 Professional'},{k:'ready',n:'📦 ของพร้อมใช้|📦 Ready to use'}];

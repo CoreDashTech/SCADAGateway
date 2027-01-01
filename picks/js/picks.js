@@ -88,7 +88,7 @@ function renderShops(){var w=$('shopList');w.innerHTML='';window.PICK_SHOPS.forE
 
 /* ---------- modal ---------- */
 var dlg=$('dlg');
-function openItem(id){var p=byId(id);if(!p)return;st.open=id;var c=$('dc');c.innerHTML='';
+function openItem(id){var p=byId(id);if(!p)return;st.open=id;var c=$('dc');c.innerHTML='';var bkf=window.__pkBack;window.__pkBack=null;
  var x=el('button','x','✕');x.setAttribute('aria-label',t('ปิด|Close'));x.onclick=function(){closeDlg()};c.appendChild(x);
  var hd=el('div','dh');var art=el('div','dart');art.innerHTML=window.pickArt(p.id,p.c,true);hd.appendChild(art);
  var ti=el('div','dt');ti.appendChild(el('h2',null,t(p.n)));if(p.tag)ti.appendChild(el('span','tag',t(p.tag)));ti.appendChild(el('p',null,t(p.use)));
@@ -100,9 +100,11 @@ function openItem(id){var p=byId(id);if(!p)return;st.open=id;var c=$('dc');c.inn
  sec=el('section','ds');sec.appendChild(el('h3',null,t('📋 สเปกที่ควรดูก่อนซื้อ|📋 Specs to check before buying')));var tb=el('table','spt');p.s.forEach(function(s){var tr=el('tr');tr.appendChild(el('th',null,t(s[0])));tr.appendChild(el('td',null,t(s[1])));tb.appendChild(tr)});sec.appendChild(tb);c.appendChild(sec);
  sec=el('section','ds');sec.appendChild(el('h3',null,t('✅ เลือกยังไงไม่ให้พลาด|✅ How to choose well')));var ul=el('ul');p.tips.forEach(function(x){ul.appendChild(el('li',null,t(x)))});sec.appendChild(ul);c.appendChild(sec);
  sec=el('section','ds warn');sec.appendChild(el('h3',null,t('⚠ ข้อผิดพลาดที่พบบ่อย|⚠ Common mistakes')));ul=el('ul');p.m.forEach(function(x){ul.appendChild(el('li',null,t(x)))});sec.appendChild(ul);c.appendChild(sec);
- if(p.box&&p.box.length){sec=el('section','ds');sec.appendChild(el('h3',null,t('🧩 ซื้อคู่กับ|🧩 Usually bought with')));var ch=el('div','chips2');p.box.forEach(function(i){var q=byId(i);if(!q)return;var a=el('button','chip',q?t(q.n):i);a.onclick=function(){openItem(i)};ch.appendChild(a)});sec.appendChild(ch);c.appendChild(sec)}
- if(p.tool){var toolTxt={size:'🧮 เครื่องคำนวณวัตต์·แรงม้า·สายไฟ|🧮 Watt · HP · cable calculator',price:'💰 ตารางราคาและงบประมาณ|💰 Price table & budget',how:'🎛️ จำลองตรรกะตัดสินใจรดน้ำ|🎛️ Watering decision simulator',pic:'🖼️ ภาพติดตั้งทั้งระบบ|🖼️ Full installation picture',do:'🔧 ขั้นตอนและความปลอดภัย|🔧 Steps & safety'}[p.tool];
+ if(window.__pkItemExtra)window.__pkItemExtra(c,id);
+ if(p.box&&p.box.length){sec=el('section','ds');sec.appendChild(el('h3',null,t('🔗 ซื้อคู่กับ|🔗 Usually bought with')));var ch=el('div','chips2');p.box.forEach(function(i){var q=byId(i);if(!q)return;var a=el('button','chip',q?t(q.n):i);a.onclick=function(){openItem(i)};ch.appendChild(a)});sec.appendChild(ch);c.appendChild(sec)}
+ if(p.tool){var toolTxt={size:'🔢 เครื่องคำนวณวัตต์·แรงม้า·สายไฟ|🔢 Watt · HP · cable calculator',price:'💰 ตารางราคาและงบประมาณ|💰 Price table & budget',how:'🎛️ จำลองตรรกะตัดสินใจรดน้ำ|🎛️ Watering decision simulator',pic:'🖼️ ภาพติดตั้งทั้งระบบ|🖼️ Full installation picture',do:'🔧 ขั้นตอนและความปลอดภัย|🔧 Steps & safety'}[p.tool];
   var fa=el('a','btn2 wide',t(toolTxt));fa.href='/farm/#install';fa.style.display='block';c.appendChild(fa)}
+ if(bkf){var bk=el('button','btn2 sm backb','← '+t('กลับไปโปรเจกต์|Back to project'));bk.onclick=function(){bkf()};c.insertBefore(bk,c.children[1])}
  try{history.replaceState(null,'','#'+id)}catch(e){}
  if(!dlg.open){dlg.showModal?dlg.showModal():dlg.setAttribute('open','')}dlg.scrollTop=0}
 function closeDlg(){st.open=null;dlg.close?dlg.close():dlg.removeAttribute('open');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
@@ -144,7 +146,7 @@ function setCur(c){cur=c;try{localStorage.setItem('pk_cur',c)}catch(e){}refresh(
 $('lgTH').onclick=function(){setLang('th')};$('lgEN').onclick=function(){setLang('en')};
 function setLang(l){lang=l;try{localStorage.setItem('pk_lang',l)}catch(e){}refresh();if(st.open&&dlg.open)openItem(st.open)}
 function fillMode(){var m=$('mode'),v=st.mode;m.innerHTML='';window.PICK_MODES.forEach(function(x){var o=el('option',null,t(x.n));o.value=x.k;m.appendChild(o)});m.value=v}
-var CTX={t:t,el:el,$:$,byId:byId,rng:rng,fmt:fmt,st:st,chipItem:chipItem,openItem:function(i){openItem(i)},save:save,openWish:openWish,lang:function(){return lang},dlg:$('dlg'),closeDlg:function(){closeDlg()},refresh:function(){refresh()}};
+var CTX={t:t,el:el,$:$,byId:byId,rng:rng,fmt:fmt,st:st,chipItem:chipItem,openItem:function(i){openItem(i)},save:save,openWish:openWish,lang:function(){return lang},dlg:$('dlg'),closeDlg:function(){closeDlg()},refresh:function(){refresh()},diagram:function(sp,cb){return window.__pkDiagram(CTX,sp,cb)}};
 function refresh(){applyStatic();renderAud();renderChips();fillMode();renderGrid();renderKits();renderPaths();renderSys();renderDemos();renderData();renderShops();renderWish();renderCmpBar();if(window.__pkExtra)window.__pkExtra(CTX);$('cTHB').classList.toggle('on',cur==='thb');$('cUSD').classList.toggle('on',cur==='usd')}
 refresh();
 function fromHash(){var h=(location.hash||'').slice(1);if(h.indexOf('p-')===0&&window.__pkOpenProject){window.__pkOpenProject(h.slice(2));return}if(h&&byId(h))openItem(h)}

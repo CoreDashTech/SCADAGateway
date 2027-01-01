@@ -1,6 +1,6 @@
 /* ภาพประกอบสินค้า วาดเป็น SVG เอง (ภาพเพื่ออธิบายรูปร่างและหน้าที่ ไม่ใช่รูปถ่ายสินค้ารุ่นใดรุ่นหนึ่ง) */
 (function(){
-var BG={water:['#DDF1FF','#B5DEF7'],solar:['#FFF4CC','#FFE08A'],field:['#EAF5D8','#CDE7A3'],sense:['#E4F7F4','#BCE9E0'],farm:['#E3F7EA','#BDEBCF'],iot:['#E2ECFF','#C2D6FF'],dev:['#EFE8FF','#D8CBFF'],tool:['#FFF1DA','#FFDFA6']};
+var BG={water:['#DDF1FF','#B5DEF7'],solar:['#FFF4CC','#FFE08A'],field:['#EAF5D8','#CDE7A3'],sense:['#E4F7F4','#BCE9E0'],farm:['#E3F7EA','#BDEBCF'],iot:['#E2ECFF','#C2D6FF'],dev:['#EFE8FF','#D8CBFF'],tool:['#FFF1DA','#FFDFA6'],health:['#FFE4EC','#FFC4D6']};
 function R(x,y,w,h,f,r,s){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||0)+'" fill="'+f+'"'+(s?' stroke="'+s+'" stroke-width="1.5"':'')+'/>'}
 function C(x,y,r,f,s){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+(s?' stroke="'+s+'" stroke-width="1.5"':'')+'/>'}
 function L(a,b,c,d,s,w){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+s+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'}
