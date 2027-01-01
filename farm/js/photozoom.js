@@ -36,17 +36,15 @@
   function manual() { if (anim) { cancelAnimationFrame(anim); anim = null; } if (tourOn) tourStop(); cap.hidden = true; }
   /* แถบปุ่มใต้ภาพ */
   const bar = document.createElement('div'); bar.className = 'zbar';
-  bar.innerHTML = '<button id="zIn" aria-label="ซูมเข้า">＋ ซูมเข้า</button><button id="zOut" aria-label="ซูมออก">－ ซูมออก</button><button id="zReset">⟲ ภาพรวม</button><span class="zl">ซูม <b id="zLvl">100%</b></span>' +
-    '<span class="zsep"></span><button id="zPrev" aria-label="จุดก่อนหน้า">◀ ก่อนหน้า</button><button id="zTour" class="zmain">🚶 เดินชมอัตโนมัติ</button><button id="zNext" aria-label="จุดถัดไป">ถัดไป ▶</button>' +
-    '<span class="zsep"></span><button id="z3" class="zalt">🔄 หมุนดู 3 มิติ</button>';
+  bar.innerHTML = '<button id="zIn" aria-label="ซูมเข้า">＋ ซูมเข้า</button><button id="zOut" aria-label="ซูมออก">－ ซูมออก</button><button id="zReset">⟲ ภาพรวม</button><span class="zl">ซูม <b id="zLvl">100%</b></span><span class="zsep"></span><button id="zVid" class="zmain">🎬 ดูคลิปเดินชม</button><button id="z3" class="zalt">🧊 ไปแท็บ 3D</button>';
   box.after(bar);
   const ctr = () => { const d = dims(); return { x: d.w / 2, y: d.h / 2 }; };
   $('zIn').onclick = () => { manual(); const c = ctr(); zoomAt(c.x, c.y, s * 1.4); };
   $('zOut').onclick = () => { manual(); const c = ctr(); zoomAt(c.x, c.y, s / 1.4); };
   $('zReset').onclick = () => { manual(); flyTo(IW / 2, IH / 2, 1, 700); };
-  $('zTour').onclick = () => { tourOn ? tourStop() : tourStart(); };
-  $('zNext').onclick = () => { const was = tourOn; clearTimeout(tourTimer); go(tourIdx + 1); if (was) tourTimer = setTimeout(tourNext, 4200); };
+  /*$('zNext').onclick = () => { const was = tourOn; clearTimeout(tourTimer); go(tourIdx + 1); if (was) tourTimer = setTimeout(tourNext, 4200); };
   $('zPrev').onclick = () => { const was = tourOn; clearTimeout(tourTimer); go(tourIdx < 0 ? 0 : tourIdx - 1); if (was) tourTimer = setTimeout(tourNext, 4200); };
+  */$('zVid').onclick = () => { manual(); $('tVid').click(); };
   $('z3').onclick = () => { manual(); $('t3d').click(); };
   /* ลาก / บีบนิ้ว */
   const ptrs = new Map(); let pinch0 = 0, pinchS = 1, dragging = false, sx = 0, sy = 0;

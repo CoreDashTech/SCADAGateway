@@ -10,8 +10,8 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/farm.css?v=10">
-<link rel="stylesheet" href="css/sim.css?v=10">
+<link rel="stylesheet" href="css/farm.css?v=11">
+<link rel="stylesheet" href="css/sim.css?v=11">
 </head>
 <body id="top">
 
@@ -158,8 +158,21 @@
   <p class="lead" style="color:#b9c6e6">หมุนดู ซูม หรือกดวาล์วในฉากเพื่อสั่งรด ทุกอย่างที่เห็นเคลื่อนไหวตามตัวจำลองที่ใช้ตรรกะเดียวกับโปรแกรมใน ESP32: น้ำถูกสูบจากสระขึ้นถัง ไหลไปโซนที่ดินแห้ง ฝนตกแล้วงดรด แล้วหน้าจอเว็บและมือถือด้านล่างแสดงค่าเดียวกัน</p>
   <div class="simnote"><b>ต้องรู้ก่อน:</b> นี่คือภาพจำลองเพื่อให้เห็นภาพการทำงาน ไม่ได้ต่อกับปั๊ม วาล์ว หรือระบบ CoreDash จริง หน้าจอเว็บและมือถือเป็นแบบร่างของสิ่งที่เราจะทำ ตัวเลขน้ำ แดด ความชื้นเป็นค่าที่จำลองขึ้น ฉากทำตามภาพร่าง AI (ปั๊มโซลาร์ลอยน้ำ พืชผสมบนคัน) ส่วนถังยกสูง 2 ใบเป็นของที่เราเพิ่มตามแบบระบบควบคุมของเรา ราคาและการติดตั้งปั๊มลอยน้ำจริงยังไม่ได้ตรวจสอบ</div>
 
-  <div class="vtabs"><button id="tPhoto" class="on">ภาพเหมือนจริง</button><button id="t3d">3D เคลื่อนไหว · หมุนดูได้</button></div>
-  <div class="pstage" id="pstage">
+  <div class="vtabs"><button id="tVid" class="on">🎬 เดินชมแปลง (คลิป)</button><button id="tPhoto">ภาพเหมือนจริง</button><button id="t3d">3D เคลื่อนไหว · หมุนดูได้</button></div>
+  <div class="vstage" id="vstage">
+    <div class="vwrap">
+      <div class="vbox"><video id="walkVid" src="img/walk.mp4" poster="img/walk_poster.jpg" playsinline muted loop controls preload="metadata"></video>
+        <div class="vhud" id="vhud"></div><div class="vcap" id="vcap"></div></div>
+      <div class="vside">
+        <h4>เดินชมแปลงคันนา</h4>
+        <p class="vs-s">กดหัวข้อเพื่อข้ามไปดูช่วงนั้น คลิปเล่นวนซ้ำ เริ่มแบบปิดเสียง กดปุ่มเสียงเพื่อเปิด</p>
+        <div class="vch" id="vch"></div>
+        <div class="vbtns"><button id="vSnd">🔇 เปิดเสียง</button><button id="vFs">⛶ เต็มจอ</button></div>
+        <p class="vs-n">คลิปนี้สร้างด้วย AI เป็นภาพประกอบแนวคิด ไม่ใช่ภาพถ่ายแปลงจริง ปั๊มและวาล์วในคลิปเป็นตัวอย่างการออกแบบ อาจไม่ตรงกับอุปกรณ์ที่ใช้จริง ตัวเลข "ข้อมูลจำลอง" บนคลิปมาจากตัวจำลอง ไม่ใช่ค่าจากแปลงจริง แผงควบคุมฝน/ลม/เวลาด้านล่างใช้กับแท็บภาพเหมือนจริงและ 3D ไม่มีผลกับคลิป</p>
+      </div>
+    </div>
+  </div>
+  <div class="pstage" id="pstage" hidden>
     <div class="pbox" id="pbox">
       <img src="img/smartfarm.jpg" alt="ภาพร่างแนวคิดระบบคันนาอัจฉริยะ สร้างด้วย AI" id="pimg">
       <svg id="pov" viewBox="0 0 952 1269" aria-hidden="false"></svg>
@@ -344,7 +357,7 @@
   <p class="refs">ข้อมูลอ้างอิง: <a href="https://www.khaosod.co.th/technologychaoban/?p=206486" target="_blank" rel="noopener">ข่าวสด กล้วยน้ำว้า</a> · <a href="https://www.thairath.co.th/news/local/1349938" target="_blank" rel="noopener">ไทยรัฐ</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=155383" target="_blank" rel="noopener">ข่าวสด ชะอม</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=155942" target="_blank" rel="noopener">ข่าวสด มะรุม</a> · <a href="https://www.khaosod.co.th/technologychaoban/?p=310768" target="_blank" rel="noopener">ข่าวสด กระชาย</a> · <a href="https://www.homepro.co.th/p/136917" target="_blank" rel="noopener">Homepro</a> · <a href="https://www.lazada.co.th/products/pdp-i4292849597-s17059902987.html" target="_blank" rel="noopener">Lazada</a> · <a href="https://orgweb.ldd.go.th/sources/img/part_lesson/FILES_13252_66deaa528ceae.pdf" target="_blank" rel="noopener">กรมพัฒนาที่ดิน (สระ)</a><br>ตัวเลขทั้งหมดเป็นค่าประมาณเพื่อการวางแผน ไม่ใช่คำรับรองรายได้</p>
 </div></footer>
 
-<script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="js/sim.js?v=10"></script><script src="js/farm3d.js?v=10"></script><script src="js/simui.js?v=10"></script>
-<script src="js/photozoom.js?v=10"></script><script src="js/calc.js?v=10"></script>
+<script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="js/sim.js?v=11"></script><script src="js/farm3d.js?v=11"></script><script src="js/simui.js?v=11"></script>
+<script src="js/photozoom.js?v=11"></script><script src="js/walkvid.js?v=11"></script><script src="js/calc.js?v=11"></script>
 </body>
 </html>

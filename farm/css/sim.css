@@ -116,3 +116,22 @@
 .zbar .zl{color:#cfd8ff;font:500 .9rem Prompt,sans-serif}.zbar .zl b{color:#ffd96b}
 .zbar .zsep{width:1px;height:28px;background:#33498f}
 @media(max-width:600px){.zsep{display:none}.zbar button{flex:1 1 44%}}
+
+/* คลิปเดินชม */
+.vstage[hidden]{display:none}.vstage{display:block}
+.vwrap{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:22px;align-items:start;max-width:980px;margin:0 auto}
+.vbox{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid #243566;box-shadow:0 20px 60px rgba(0,0,0,.45);background:#000}
+.vbox video{width:100%;height:100%;object-fit:cover;display:block}
+.vhud{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:5px;z-index:3;pointer-events:none}
+.vhud span{background:rgba(8,14,40,.72);color:#fff;border-radius:10px;padding:4px 9px;font:600 12px Prompt,Sarabun,sans-serif}
+.vhud span i{font-style:normal;color:#ffd96b}.vhud span small{color:#9fb3ff;font-weight:500}
+.vcap{position:absolute;left:10px;right:10px;bottom:56px;z-index:3;background:rgba(8,14,40,.8);border:1px solid #f6d77a;color:#fff;border-radius:12px;padding:8px 12px;font:600 14px/1.35 Prompt,Sarabun,sans-serif;pointer-events:none}
+.vside h4{margin:0 0 6px;color:#fff;font:700 1.3rem Prompt,sans-serif}
+.vs-s{color:#b9c6ff;margin:0 0 12px}.vs-n{color:#9fb0e6;font-size:.85rem;line-height:1.55;margin:14px 0 0;border-top:1px solid #243566;padding-top:12px}
+.vch{display:grid;gap:8px}
+.vch button{text-align:left;font:600 1rem Prompt,Sarabun,sans-serif;background:#111e47;color:#e7edff;border:1.5px solid #37508f;border-radius:14px;padding:12px 14px;min-height:48px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.vch button b{color:#ffd96b;font-family:'Space Grotesk',sans-serif;min-width:42px}
+.vch button.on{background:#1F5FFF;border-color:#9cc4ff;box-shadow:0 0 0 2px #9cc4ff}
+.vbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.vbtns button{font:700 1rem Prompt,Sarabun,sans-serif;background:#16265f;color:#fff;border:1.5px solid #4a6bd0;border-radius:99px;padding:11px 18px;min-height:46px;cursor:pointer}
+@media(max-width:760px){.vwrap{grid-template-columns:1fr}.vbox{max-width:440px;margin:0 auto;width:100%}}
