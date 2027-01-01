@@ -5,8 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MCU Lab · CoreDash</title>
 <meta name="description" content="เรียน Arduino, ESP8266, ESP32-C3, Raspberry Pi Pico และ STM32 ด้วยแล็บ 30 กว่าบทที่เขียนโค้ด รันจำลอง และดูวงจร 3 มิติบนเว็บ / 30+ labs for Arduino, ESP, Pico and STM32 with code, simulation and 3D circuits in the browser">
+<script>try{var _t=localStorage.getItem("cdw.theme");document.documentElement.setAttribute("data-theme",_t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <style>
 :root{--bg:#0b1220;--card:#121b2e;--soft:#17233b;--line:#263553;--tx:#e8f0ff;--mut:#9fb0cc;--am:#f5a623;--acd:#ffd27a;--cy:#5ac8fa;--pbg:#0b1220;--ok:#34c759;--bad:#ff6b6b}
+html[data-theme=light]{--bg:#f2f5fa;--card:#ffffff;--soft:#eaf0f8;--line:#d3dbe8;--tx:#1b2433;--mut:#56647c;--am:#e8920b;--acd:#8a5a00;--cy:#0b6fc2;--pbg:#ffffff;--ok:#1a8f3a;--bad:#d43b2f}
+html[data-theme=light] code{background:#e6edf7}html[data-theme=light] header{background:rgba(255,255,255,.94)}
+html[data-theme=light] .warn{color:#7a4a00;background:#fff3d6;border-color:#efc56d}
+html[data-theme=light] #cvbox{background:#e7edf6}html[data-theme=light] .cvbar button,html[data-theme=light] .manbtns button{background:rgba(255,255,255,.95);color:#1b2433}
+html[data-theme=light] .cvbar button:hover,html[data-theme=light] .manbtns button:hover{background:var(--am);color:#1a1200}
+html[data-theme=light] .modebtn{background:#0e9f8e!important;color:#fff!important}
+html[data-theme=light] .manbar{background:rgba(255,255,255,.97)}
+html[data-theme=light] .wtab .ok{color:#1a8f3a}html[data-theme=light] .wtab .no{color:#d43b2f}html[data-theme=light] .wtab .wt{color:#b36b00}
+html[data-theme=light] .hold,html[data-theme=light] .btn{background:#e4ebf6}html[data-theme=light] .btn.go{background:#1f9a48;color:#fff;border-color:#1f9a48}html[data-theme=light] .btn.stp{background:#d9463a;color:#fff;border-color:#d9463a}
+html[data-theme=light] #err{color:#b3261e;background:#fdeceb}
+html[data-theme=light] .ctl input.rin,html[data-theme=light] .ctl select{background:#fff}
+html[data-theme=light] .pci .bad{color:#c0281d}html[data-theme=light] .pci .warn2{color:#9a6200}
+html[data-theme=light] .cvtip{color:#56647c}
+#thm{background:none;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:.15rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Noto Sans Thai","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--cy)}code{font-family:ui-monospace,Consolas,monospace;background:#0b1528;padding:0 .35em;border-radius:5px;font-size:.88em}
@@ -96,7 +111,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 80px;color:var(--mut);fon
 </head>
 <body>
 <header><div class="wrap"><div class="brand">CoreDash <span>MCU Lab</span></div>
-<nav><a class="hide" href="#boards" data-t="บอร์ด§Boards"></a><a class="hide" href="#labs" data-t="แล็บ {N} บท§{N} labs"></a><a class="hide" href="#bridge" data-t="ต่อยอดงานจริง§To real work"></a><a href="/picks/" data-t="Picks§Picks"></a><div id="lang"><button data-l="th">ไทย</button><button data-l="en">EN</button></div></nav></div></header>
+<nav><a class="hide" href="#boards" data-t="บอร์ด§Boards"></a><a class="hide" href="#labs" data-t="แล็บ {N} บท§{N} labs"></a><a class="hide" href="#bridge" data-t="ต่อยอดงานจริง§To real work"></a><a href="/picks/" data-t="Picks§Picks"></a><button id="thm" type="button" aria-label="theme"></button><div id="lang"><button data-l="th">ไทย</button><button data-l="en">EN</button></div></nav></div></header>
 <main class="wrap">
 <div class="hero">
 <h1 data-t="เรียนไมโครคอนโทรลเลอร์ <span>จากไฟกะพริบ สู่ระบบใช้งานจริง</span>§Learn microcontrollers <span>from a blinking LED to real systems</span>"></h1>
@@ -1806,11 +1821,11 @@ function init3D(){
   if(R.ready||typeof THREE==='undefined')return;
   var cv=$('#cv'),w=cv.clientWidth||600,h=cv.clientHeight||520;
   R.ren=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.ren.setSize(w,h,false);
-  R.scene=new THREE.Scene();R.scene.background=new THREE.Color(0x0e1626);
+  R.scene=new THREE.Scene();R.scene.background=new THREE.Color(0x0e1626);R.thm=function(){var lt=document.documentElement.getAttribute('data-theme')!=='dark';R.scene.background.setHex(lt?0xe7edf6:0x0e1626);if(R.floor)R.floor.material.color.setHex(lt?0xdde5f0:0x172238);if(R.grid){R.scene.remove(R.grid);R.grid=new THREE.GridHelper(200,80,lt?0xb9c6da:0x2a3b5e,lt?0xcdd8e8:0x1c2946);R.scene.add(R.grid)}};
   R.cam=new THREE.PerspectiveCamera(38,w/h,0.5,600);R.cam.position.set(0,60,75);
   R.scene.add(new THREE.AmbientLight(0xffffff,0.8));var dl=new THREE.DirectionalLight(0xffffff,0.85);dl.position.set(20,60,30);R.scene.add(dl);var dl2=new THREE.DirectionalLight(0xbfd6ff,0.35);dl2.position.set(-30,30,-20);R.scene.add(dl2);
-  var floor=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0x172238,roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.02;R.scene.add(floor);
-  var grid=new THREE.GridHelper(200,80,0x2a3b5e,0x1c2946);grid.position.y=0;R.scene.add(grid);
+  var floor=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0x172238,roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.02;R.scene.add(floor);R.floor=floor;
+  var grid=new THREE.GridHelper(200,80,0x2a3b5e,0x1c2946);grid.position.y=0;R.scene.add(grid);R.grid=grid;R.thm();
   R.grp=new THREE.Group();R.scene.add(R.grp);
   if(THREE.OrbitControls){R.ctl=new THREE.OrbitControls(R.cam,cv);R.ctl.enableDamping=true;R.ctl.maxPolarAngle=Math.PI*0.49;R.ctl.minDistance=8;R.ctl.maxDistance=220;R.ctl.update()}
   R.ray=new THREE.Raycaster();
@@ -1867,7 +1882,7 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-b]');if(b){S.board=BOARDS.filter(function(x){return x.id===b.dataset.b})[0];renderBoards();renderLabs();if(S.lab)loadLab(S.lab.id,true);try{var u=new URL(location);u.searchParams.set('board',S.board.id);history.replaceState(null,'',u)}catch(er){}return}
   var l=e.target.closest('[data-l]');if(l&&l.classList.contains('lcard')){loadLab(l.dataset.l);return}
   var f=e.target.closest('#flt button');if(f){filter=+f.dataset.f;renderLabs();return}
-  var lg=e.target.closest('#lang button');if(lg){S.lang=lg.dataset.l;try{localStorage.setItem('cdw.lang',S.lang)}catch(er){}renderStatic();modeLabel();renderBoards();renderLabs();if(S.lab){build3D(true);renderWorkspace();if(S.manual)manHint()}return}
+  var lg=e.target.closest('#lang button');if(lg){S.lang=lg.dataset.l;try{localStorage.setItem('cdw.lang',S.lang)}catch(er){}renderStatic();modeLabel();themeBtn();renderBoards();renderLabs();if(S.lab){build3D(true);renderWorkspace();if(S.manual)manHint()}return}
   var vb=e.target.closest('.cvbar [data-v]');if(vb){setView(vb.dataset.v);return}
   var pl=e.target.closest('[data-pulse]');if(pl){var pp=selPart(pl.dataset.i);if(pp&&pp.def.pulse)pp.def.pulse(pp,pl.dataset.k,SIM.X);return}
 });
@@ -1992,13 +2007,15 @@ document.addEventListener('click',function(e){var k=e.target.closest('#kitAll');
   var bs=$$('#ws-parts .cdp-add');var n=0;bs.forEach(function(b){if(!b.classList.contains('on')){b.click();n++}});
   var fab=document.getElementById('cdp-fab');if(fab)setTimeout(function(){fab.click()},150);
   k.textContent='✓ '+L('ใส่ครบ '+bs.length+' รายการแล้ว (เปิดตะกร้าให้แล้ว)','Added '+bs.length+' items (list opened)')});
+document.addEventListener('click',function(e){if(!e.target.closest('#thm'))return;var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',d);try{localStorage.setItem('cdw.theme',d)}catch(er){}themeBtn();if(R.ready&&R.thm)R.thm()});
 /* ---------- init ---------- */
+function themeBtn(){var b=$('#thm');if(!b)return;var d=document.documentElement.getAttribute('data-theme')==='dark';b.textContent=d?L('☀ โหมดสว่าง','☀ Light'):L('🌙 โหมดมืด','🌙 Dark')}
 function modeLabel(){var b=$('#bMode');if(b)b.textContent=S.manual?L('⚡ กลับโหมดต่ออัตโนมัติ','⚡ Back to auto-wiring'):L('🔌 ต่อสายเอง','🔌 Wire it yourself')}
 function init(){
   var q=null;try{q=new URLSearchParams(location.search).get('board')}catch(e){}
   var bb=BOARDS.filter(function(b){return b.id===q})[0];if(bb)S.board=bb;
   $('#ws').hidden=true;
-  renderStatic();modeLabel();renderBoards();renderLabs();
+  renderStatic();modeLabel();themeBtn();renderBoards();renderLabs();
   $$('#lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===S.lang)});
   var m=/^#lab-(\w+)/.exec(location.hash||'');
   var go=function(){if(m)loadLab(m[1],false)};
