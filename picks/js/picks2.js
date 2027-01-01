@@ -153,9 +153,10 @@ var cw=$("calcs");if(cw){cw.innerHTML="";
 var gw=$("guideList");if(gw){gw.innerHTML="";window.PICK_GUIDES.forEach(function(g){var d=el("details","gd");d.id="g-"+g.id;var s=el("summary");s.appendChild(el("span","gi",g.i));s.appendChild(el("b",null,t(g.n)));d.appendChild(s);var ul=el("ul");g.b.forEach(function(x){ul.appendChild(el("li",null,t(x)))});d.appendChild(ul);d.appendChild(el("p","mut",t("อุปกรณ์ที่เกี่ยวข้อง|Related gear")));d.appendChild(chips(g.items));gw.appendChild(d)})}
 if(!window.__pkRouted){window.__pkRouted=1;setTimeout(route,50)}
 var fq=$("faqList");if(fq){fq.innerHTML="";window.PICK_FAQ.forEach(function(q){var d=el("details","gd faq");d.appendChild(el("summary",null,t(q[0])));d.appendChild(el("p",null,t(q[1])));fq.appendChild(d)})}
+if(window.__pkCatalog)window.__pkCatalog(c);
 };
 
 /* ---------- ลิงก์ตรงไปโปรเจกต์/คู่มือ ---------- */
-function route(){var h=(location.hash||"").slice(1);if(h.indexOf("g-")===0){var d=document.getElementById(h);if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}}}
+function route(){var h=(location.hash||"").slice(1);if(h.indexOf("c-")===0&&window.__pkOpenCat){window.__pkOpenCat(parseInt(h.slice(2),10));return}if(h.indexOf("g-")===0){var d=document.getElementById(h);if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}}}
 addEventListener("hashchange",route);
 })();

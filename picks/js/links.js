@@ -7,3 +7,8 @@ window.PICK_LINKS = {
 };
 /* อัตราแลกเปลี่ยนโดยประมาณ (บาทต่อ 1 ดอลลาร์) ใช้แสดงผลเท่านั้น แก้ได้ | Approximate THB per USD, display only */
 window.PICK_FX = 35;
+/* ===== ลิงก์พันธมิตรทั้งแคตตาล็อกในบรรทัดเดียว (ถ้าแพลตฟอร์มมีตัวสร้างลิงก์แบบ deep link) =====
+   วางรูปแบบลิงก์โดยใส่ {URL} ตรงตำแหน่งที่ต้องการให้ใส่ที่อยู่ปลายทาง ถ้าเว้นว่างจะเป็นลิงก์ค้นหาธรรมดา
+   ตัวอย่างรูปแบบ (ให้ตรวจกับคู่มือของแพลตฟอร์มก่อนใช้): "https://ตัวสร้างลิงก์ของคุณ/?url={URL}"
+   Deep-link template for the whole catalog; put {URL} where the destination goes. Empty = plain search links. */
+window.PICK_WRAP = { shopee: "", lazada: "", ali: "", amazon: "" };
