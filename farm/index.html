@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="css/rubber.css?v=13">
 <link rel="stylesheet" href="css/real.css?v=13">
 <link rel="stylesheet" href="css/carbon.css?v=16">
-<link rel="stylesheet" href="css/install.css?v=19">
+<link rel="stylesheet" href="css/install.css?v=20">
 </head>
 <body id="top">
 
@@ -164,7 +164,8 @@
 
   <div class="rbtabs" role="tablist" aria-label="หัวข้อติดตั้งโซลาร์ปั๊ม">
     <button role="tab" data-p="pic" class="on" aria-selected="true">🖼️ ภาพติดตั้ง</button>
-    <button role="tab" data-p="how" aria-selected="false">🎛️ สั่งงานยังไง</button>
+    <button role="tab" data-p="rc" aria-selected="false">🎮 3D สั่งงานทางไกล</button>
+    <button role="tab" data-p="how" aria-selected="false">🎛️ เหตุผลการตัดสินใจ</button>
     <button role="tab" data-p="size" aria-selected="false">⚡ วัตต์ · แรงม้า · สายไฟ</button>
     <button role="tab" data-p="do" aria-selected="false">🔧 ขั้นตอนและความปลอดภัย</button>
   </div>
@@ -256,6 +257,40 @@
         <div class="ins-card wn"><h4>ข้อควรระวังจากรูปนี้</h4><p>ต้นไม้ใหญ่ริมสระทำเงาลงพื้นที่ แผงโซลาร์ที่โดนเงาเพียงบางส่วนจะผลิตไฟลดลงมาก ให้ไปยืนดูตอน 9 โมง เที่ยง และบ่าย 3 ว่าจุดไหนโล่งทั้งวัน ถ้าไม่มีจุดโล่งใกล้สระ วางแผงในที่โล่งแล้วเดินสายยาว (ซึ่งต้องใช้สายใหญ่ขึ้น ดูแท็บวัตต์ · สายไฟ)</p></div>
         <div class="ins-card ok"><h4>หลักวางตำแหน่ง</h4><ul class="rl-ul"><li>ปั๊มอยู่ลึกพอไม่โผล่พ้นน้ำตอนหน้าแล้ง</li><li>ถังอยู่สูงกว่าแปลงที่จะรด ยิ่งสูงแรงดันยิ่งดี 2.5 ม. ให้แรงดันประมาณ 0.25 บาร์ พอสำหรับน้ำหยดแบบไม่ต้องแรงดันสูง</li><li>กล่องไฟและแบตอยู่สูงพ้นระดับน้ำท่วมและไม่โดนฝนสาด</li></ul></div>
       </div>
+    </div>
+  </div>
+
+  <!-- 3D สั่งงานทางไกล -->
+  <div class="rbp" id="inp-rc" hidden>
+    <div class="ins-big">กดปุ่มในโทรศัพท์ด้านขวา แล้วดูในฉาก 3 มิติว่า ปั๊มดูดน้ำจากสระ ขึ้นถังสูง ปล่อยลงวาล์ว ไปรดแต่ละแปลง ลากเมาส์หรือใช้นิ้วหมุนดูได้ทุกมุม</div>
+    <div class="rc-grid">
+      <div>
+        <div class="rb-3d rc3d" id="rc3d"><div class="rb-msg" id="rc3dmsg" hidden>เครื่องนี้แสดงฉาก 3 มิติไม่ได้</div><div class="rb-hud" id="rcHud"></div><div class="rb-tag">ลากเพื่อหมุน · บีบนิ้วเพื่อซูม</div></div>
+        <div class="rc-cams" id="rcCams"><button data-c="all" class="on">🏞️ ภาพรวม</button><button data-c="pond">💧 สระและปั๊ม</button><button data-c="tank">🛢️ ถังสูง</button><button data-c="solar">☀️ แผงโซลาร์</button><button data-c="field">🌱 แปลง</button><button data-c="top">🛰️ มองจากบน</button></div>
+        <div class="rc-log" id="rcLog" aria-live="polite"></div>
+      </div>
+      <div class="rc-phone" aria-label="จำลองหน้าจอโทรศัพท์สั่งงานทางไกล">
+        <div class="rc-top"><b>CoreDash Farm</b><span class="rc-net on" id="rcNet">● ออนไลน์</span></div>
+        <div class="rc-seg" id="rcMode"><button data-m="auto" class="on">อัตโนมัติ</button><button data-m="manual">สั่งมือ</button></div>
+        <button class="rc-pump" id="rcPump">ปั๊มน้ำ: หยุด</button>
+        <div class="rc-valves" id="rcValves"></div>
+        <div class="rc-gauges">
+          <div><span>น้ำในถัง</span><b id="gTank">0%</b><i><u id="bTank"></u></i></div>
+          <div><span>น้ำในสระ</span><b id="gPond">0 ซม.</b><i><u id="bPond"></u></i></div>
+          <div><span>แบตเตอรี่</span><b id="gBat">0%</b><i><u id="bBat"></u></i></div>
+          <div><span>แผงโซลาร์</span><b id="gSol">0 W</b><i><u id="bSol"></u></i></div>
+        </div>
+        <div class="rc-ctl">
+          <label for="rcCloud">เมฆ: <b id="rcCloudV">20</b>%</label><input type="range" id="rcCloud" min="0" max="100" value="20">
+          <div class="rc-row"><span>เร่งเวลา</span><div class="rc-seg sm" id="rcSpd"><button data-s="1">×1</button><button data-s="10" class="on">×10</button><button data-s="60">×60</button></div></div>
+          <div class="rc-row"><span>สัญญาณเน็ต</span><button class="rc-sw on" id="rcNetBtn" aria-pressed="true">เปิด</button></div>
+          <div class="rc-row"><span>เวลาในระบบ</span><div><button class="rc-mini" id="rcT6">06:00</button> <button class="rc-mini" id="rcT12">12:00</button> <button class="rc-mini" id="rcT16">16:30</button></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ins-two2">
+      <div class="ins-card"><h4>ลองทำตามนี้ (5 นาที)</h4><ol class="rl-ul"><li>กด <b>สั่งมือ</b> → เปิดปั๊ม ดูน้ำขึ้นถัง</li><li>เปิดวาล์วโซน 1 ดูน้ำไหลลงแปลง ความชื้นดินขึ้น</li><li>ลดเมฆเป็น 0% ดูแผงผลิตไฟ เพิ่มเมฆ 100% ดูปั๊มอ่อนแรงและกินแบต</li><li>กด <b>อัตโนมัติ</b> แล้วเร่งเวลา ×60 ดูระบบตัดสินใจเอง</li><li>ปิด <b>สัญญาณเน็ต</b> ดูว่าสั่งจากมือถือไม่ได้ แต่โหมดอัตโนมัติยังทำงาน</li></ol></div>
+      <div class="ins-card wn"><h4>สิ่งนี้คือการจำลอง</h4><p>ตัวเลขน้ำ แสง แบตเตอรี่ เป็นแบบจำลองง่าย ๆ เพื่อให้เห็นหลักการ ไม่ใช่ผลวัดจริง การสั่งงานจากโทรศัพท์จริงต้องมีกล่อง ESP32 ต่ออินเทอร์เน็ต และรูปแบบเชื่อมกับแพลตฟอร์ม CoreDash ที่ต้องคุยกับทีม CoreDash ผมยังไม่ได้ทดสอบกับอุปกรณ์จริง</p></div>
     </div>
   </div>
 
@@ -958,6 +993,6 @@
 </div></footer>
 
 <script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="js/sim.js?v=11"></script><script src="js/farm3d.js?v=11"></script><script src="js/simui.js?v=11"></script>
-<script src="js/photozoom.js?v=11"></script><script src="js/walkvid.js?v=11"></script><script src="js/calc.js?v=11"></script><script src="js/rubber.js?v=12"></script><script src="js/real.js?v=13"></script><script src="js/carbon.js?v=16"></script><script src="js/install.js?v=17"></script>
+<script src="js/photozoom.js?v=11"></script><script src="js/walkvid.js?v=11"></script><script src="js/calc.js?v=11"></script><script src="js/rubber.js?v=12"></script><script src="js/real.js?v=13"></script><script src="js/carbon.js?v=16"></script><script src="js/install.js?v=17"></script><script src="js/remote3d.js?v=2"></script>
 </body>
 </html>
