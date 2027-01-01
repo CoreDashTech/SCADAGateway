@@ -353,6 +353,9 @@ pre .k{color:#ff7ab6}pre .s{color:#9cf0b4}pre .c{color:#5a6a8f}pre .n{color:#ffc
   <div class="foot">ข้อมูลทั้งหมดในหน้านี้เป็นการจำลองเพื่อการเรียนรู้ · โมดูลวัดชีพจรไม่ใช่อุปกรณ์การแพทย์</div>
 </div>
 
+<script src="../../picks/js/links.js"></script>
+<script src="../../picks/js/lab-parts.js"></script>
+<script src="../../picks/js/demo-lab-parts.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -2256,6 +2259,7 @@ function select(i){
   $('#wTag').textContent=d.chip;
   $('#wire').innerHTML='<tr><th>ขาโมดูล</th><th>ต่อเข้า ESP32</th></tr>'+d.wires.map(w=>`<tr><td><span class="wc" style="background:${w[2]}"></span>${w[0]}</td><td><code>${w[1]}</code></td></tr>`).join('');
   $('#learn').innerHTML='<p style="color:var(--am);font-weight:600;font-size:13px;margin-bottom:2px">สิ่งที่นักเรียนจะได้เรียนรู้</p>'+d.learn.map(l=>`<div>${l}</div>`).join('');
+  window.__cdBuy&&window.__cdBuy(d);
   $('#code').innerHTML=d.code;
   $('#log').innerHTML='';
   buildControls();
