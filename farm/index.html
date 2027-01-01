@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/farm.css?v=11">
 <link rel="stylesheet" href="css/sim.css?v=11">
+<link rel="stylesheet" href="css/rubber.css?v=12">
 </head>
 <body id="top">
 
@@ -26,7 +27,7 @@
     </div>
   </div></div>
   <nav class="sec" aria-label="เมนูในหน้านี้"><div class="tw1">
-    <a href="#plot">แปลงจริง</a><a href="#steps">เริ่มยังไง</a><a href="#crops">ปลูกอะไรดี</a><a href="#water">ระบบน้ำ</a><a href="#sim">จำลอง 3D</a><a href="#calc">คิดเลขเอง</a><a href="#cam">ดูแปลงทางไกล</a><a href="#why">ทำไมเกษตรกรไทยจน</a><a href="#care">ข้อควรระวัง</a>
+    <a href="#plot">แปลงจริง</a><a href="#steps">เริ่มยังไง</a><a href="#crops">ปลูกอะไรดี</a><a href="#water">ระบบน้ำ</a><a href="#sim">จำลอง 3D</a><a href="#rubber">ยางพารา</a><a href="#calc">คิดเลขเอง</a><a href="#cam">ดูแปลงทางไกล</a><a href="#why">ทำไมเกษตรกรไทยจน</a><a href="#care">ข้อควรระวัง</a>
   </div></nav>
 </header>
 
@@ -262,6 +263,175 @@
   </div>
 </div></section>
 
+<section id="rubber" class="alt"><div class="wrap">
+  <div class="kicker">สวนยางพารา · ตัวอย่าง 5 ไร่ อายุราว 18 ปี</div>
+  <h2>ยางพารา: กรีดให้ได้น้ำยาง บำรุงให้กรีดได้นาน</h2>
+  <p class="lead">เริ่มจากรูปสวนจริง แล้วดูรอยกรีดและวิธีใส่ปุ๋ยคอกเป็น 3 มิติ ลองปรับตัวเลขเองว่ากรีดถี่แค่ไหนจึงไม่เปลืองเปลือก และคิดรายได้ของ 5 ไร่</p>
+  <div class="note warn"><b>อ่านก่อน:</b> เนื้อหาเป็นแนวทางทั่วไปจากงานวิจัยและเอกสารของหน่วยงานยาง ไม่ใช่การตรวจสวนจริง และฉากจำลองเป็นภาพประกอบความเข้าใจ ไม่ใช่ผลวัดจริงของสวน สูตรปุ๋ยและปริมาณที่แน่นอนควรยืนยันกับเจ้าหน้าที่ กยท. และผลวิเคราะห์ดิน</div>
+
+  <div class="rbtabs" role="tablist" aria-label="หัวข้อยางพารา">
+    <button role="tab" data-p="photo" class="on" aria-selected="true">📷 ภาพจริงจากสวน</button>
+    <button role="tab" data-p="3d" aria-selected="false">🧊 3D รอยกรีด · ปุ๋ยคอก</button>
+    <button role="tab" data-p="care" aria-selected="false">🗓️ ปฏิทินบำรุง</button>
+    <button role="tab" data-p="sim" aria-selected="false">🎛️ วันนี้กรีดไหม · อายุหน้ากรีด</button>
+    <button role="tab" data-p="money" aria-selected="false">💰 รายได้ 5 ไร่</button>
+  </div>
+
+  <!-- 1 ภาพจริง -->
+  <div class="rbp" id="rbp-photo">
+    <div class="rb-two">
+      <div>
+        <h3>ภาพที่ถ่ายจากสวน</h3>
+        <div class="rb-gal">
+          <figure><img src="img/rub_cup1.jpg" alt="รอยกรีดและถ้วยรองน้ำยางที่มีน้ำยางสีขาว" loading="lazy"><figcaption><b>น้ำยางไหลลงถ้วยต่อเนื่อง</b>น้ำยางสีขาวข้น รางยื่นตรงลงถ้วย เป็นสัญญาณดีในวันที่ถ่าย</figcaption></figure>
+          <figure><img src="img/rub_cup2.jpg" alt="น้ำยางไหลซึมลงตามเปลือกใต้รอยกรีด" loading="lazy"><figcaption><b>น้ำยางสะอาดในถ้วย</b>สีขาวข้น ไม่เห็นเศษใบหรือสิ่งสกปรกปน เก็บให้ไวก่อนสายเพื่อรักษาคุณภาพ</figcaption></figure>
+          <figure><img src="img/rub_termite.jpg" alt="ลำต้นยางมีดินเกาะคล้ายรอยปลวกใกล้ถ้วย" loading="lazy"><figcaption><b>ดูเหมือนรอยดินปลวก</b>มีดินสีชมพูน้ำตาลเกาะที่ลำต้น ควรไปดูใกล้ ๆ ถ้ายืนยันว่าเป็นปลวก ให้กำจัดก่อนใส่ปุ๋ยคอก</figcaption></figure>
+          <figure><img src="img/rub_cup3.jpg" alt="ถ้วยรองน้ำยางสีดำบนต้นยาง มีหญ้าเขียวรอบโคน" loading="lazy"><figcaption><b>พื้นมีหญ้าและเศษใบ</b>ช่วยรักษาความชื้นผิวดิน ถ้วยมีคราบยางเก่าที่ขอบ ควรขูดและล้างตามรอบ</figcaption></figure>
+          <figure><img src="img/rub_zig.jpg" alt="ต้นยางที่มีรางน้ำยางและถ้วยรอง" loading="lazy"><figcaption><b>รอยกรีดโค้งลงราง</b>น้ำยางไหลเป็นเส้นขาวตามรอยและรางลงถ้วย ควรให้ปลายรางอยู่เหนือถ้วยพอดี น้ำยางจะไม่ไหลเลอะเปลือก</figcaption></figure>
+        </div>
+        <p class="rb-cite">สังเกตจากรูป 5 ใบเท่านั้น ไม่ได้ตรวจทั้ง 5 ไร่ ความเห็นในคำอธิบายรูปเป็นข้อสังเกต ควรยืนยันหน้างาน</p>
+      </div>
+      <div>
+        <h3>เดินชมแถวยางในสวน</h3>
+        <div class="rb-vid"><video id="rbVid" src="img/rubber_walk.mp4" poster="img/rubber_walk_poster.jpg" playsinline muted loop controls preload="metadata"></video></div>
+        <p class="rb-cite" style="text-align:center">คลิปจริงจากสวน เริ่มแบบปิดเสียง</p>
+        <h3 style="margin-top:14px">สิ่งที่เห็นและควรทำต่อ</h3>
+        <ul class="rb-find">
+          <li class="ok"><b>ดี:</b> ต้นตรง แถวโปร่ง มีแสงลอดถึงพื้น มีเศษใบและหญ้าคลุมดิน</li>
+          <li class="ok"><b>ดี:</b> น้ำยางสดขาวข้น ไหลลงถ้วยได้ในรูปที่ถ่าย</li>
+          <li class="wn"><b>ตรวจ:</b> รอยดินที่ลำต้นคล้ายปลวก ถ้าใช่ให้จัดการก่อน และอย่ากองปุ๋ยคอกหรือเศษไม้ชิดโคน</li>
+          <li class="wn"><b>ตรวจ:</b> ขูดคราบยางเก่าที่ขอบถ้วย ปรับรางให้น้ำยางลงถ้วยครบ และวัดความสูงหน้ากรีดว่าเหลืออีกกี่ปี (ดูแท็บ "วันนี้กรีดไหม")</li>
+          <li class="wn"><b>ตรวจ:</b> สวนอยู่บนที่ลาด ควรทำแนวคันเก็บน้ำฝนตามระดับ น้ำจะซึมเก็บในดินมากขึ้น</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 3D -->
+  <div class="rbp" id="rbp-3d" hidden>
+    <div class="rb-two">
+      <div>
+        <div class="rb-seg" id="rbMode"><button data-m="tap" class="on">🪵 รอยกรีดและน้ำยาง</button><button data-m="fert">🌱 ใส่ปุ๋ยคอกรอบต้น</button></div>
+        <div class="rb-3d" id="rb3d"><div class="rb-hud" id="rbHud"></div><div class="rb-tag">จำลองเพื่อให้เห็นภาพ · ลากหมุน บีบซูม</div><div class="rb-msg" id="rb3dmsg" hidden>เครื่องนี้แสดงฉาก 3 มิติไม่ได้ ดูภาพจริงและปฏิทินแทนได้ครับ</div></div>
+      </div>
+      <div>
+        <div id="rbCtlTap">
+          <div class="rb-ctl">
+            <label for="rbDepth">ความลึกรอยกรีด: <span id="rbDepthV"></span></label>
+            <input id="rbDepth" type="range" min="0" max="100" value="62">
+            <label for="rbMoist">น้ำในต้นและดิน (ความชื้น): <span id="rbMoistV"></span></label>
+            <input id="rbMoist" type="range" min="0" max="100" value="70">
+            <label>ความยาวรอยกรีด</label>
+            <div class="rb-seg" id="rbSpan"><button data-s="third" class="on">1 ใน 3 ของลำต้น</button><button data-s="half">ครึ่งลำต้น</button></div>
+            <div class="rb-verd ok" id="rbVerd"></div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>น้ำยางในถ้วย (จำลอง): <b id="rbFill">0%</b></span><div class="rb-seg" style="margin:0"><button id="rbReset">เริ่มใหม่ (เทน้ำยางออก)</button></div></div>
+          </div>
+          <svg id="rbSec" viewBox="0 0 320 120" role="img" aria-label="ภาพตัดขวางเปลือกยางและความลึกของมีดกรีด" style="width:100%;background:#fff;border:1px solid #E3E7EF;border-radius:12px"></svg>
+          <p class="rb-cite">ภาพตัดเปลือก: ชั้นนอกแข็ง ชั้นในนิ่มที่มีท่อน้ำยาง แล้วเยื่อเจริญสีเขียว ติดเนื้อไม้ มีดควรเหลือเปลือกบางมากก่อนถึงเยื่อเจริญ ถ้าลึกเกินจะทำให้ต้นเป็นแผลและเสียหน้ากรีด</p>
+        </div>
+        <div id="rbCtlFert" hidden>
+          <div class="rb-ctl">
+            <label for="rbKg">ปุ๋ยคอกหมักแล้วต่อต้นต่อปี: <span id="rbKgV"></span> กก.</label>
+            <input id="rbKg" type="range" min="0" max="20" value="8" step="1">
+            <div class="rb-verd ok" id="rbFertSum"></div>
+          </div>
+          <ol class="rb-stp">
+            <li><b>ตรวจปลวกก่อน</b> ถ้ามีรอยดินที่ลำต้น กำจัดให้เรียบร้อย แล้วจึงใส่</li>
+            <li><b>ใช้ปุ๋ยคอกหมักแล้ว</b> ไม่ร้อน ไม่ฉุน แห้งพอร่อนได้ ปุ๋ยคอกสดอาจเผารากและดึงดูดปลวก</li>
+            <li><b>ใส่เป็นวงรอบต้น</b> ห่างโคนอย่างน้อยครึ่งเมตร ไปจนถึงชายพุ่มใบ เพราะรากดูดอาหารอยู่ปลายราก ไม่ใช่ชิดโคน</li>
+            <li><b>แบ่งใส่ 2 ครั้ง</b> ต้นฝนเมื่อดินชุ่ม และปลายฝน ไม่ต้องใส่ทีเดียวหมด</li>
+            <li><b>กลบบาง ๆ แล้วคลุมด้วยเศษใบ</b> ช่วยลดการสูญเสียไนโตรเจนและเก็บความชื้น</li>
+            <li><b>ปุ๋ยคอกไม่ใช่ปุ๋ยเคมีแทนทั้งหมด</b> ธาตุอาหารต่ำ (ปุ๋ยอินทรีย์ทั่วไปรวม N-P-K ไม่เกิน 2%) ใช้ปรับสภาพดินและอุ้มน้ำ ส่วนสูตรเคมีให้ดูผลวิเคราะห์ดิน</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 ปฏิทิน -->
+  <div class="rbp" id="rbp-care" hidden>
+    <h3>ทำอะไรเดือนไหน ให้ต้นมีน้ำและกรีดได้นาน</h3>
+    <div class="rb-cal">
+      <div class="m dry"><h4>พ.ย. – ม.ค. · ต้นเย็นและเริ่มแล้ง</h4><ul><li>น้ำยางมากในช่วงแรก แล้วลดลงเมื่ออากาศแห้ง</li><li>คลุมโคนด้วยเศษใบ หญ้าตัด ความหนา 5–10 ซม. ห่างโคนหนึ่งคืบ</li><li>ตัดแนวกันไฟรอบสวน ไฟเผาเปลือกทำให้ต้นเสียหายหนัก</li></ul></div>
+      <div class="m rest"><h4>ก.พ. – มี.ค. · ผลัดใบ</h4><ul><li>พักกรีดจนใบใหม่เริ่มแก่ เพื่อให้ต้นฟื้น</li><li>ล้างถ้วย ซ่อมราง ลวดรัดถ้วย</li><li>ตรวจปลวกและแผลที่ลำต้น ถ้ามีแผลให้ทายาฆ่าเชื้อรา</li></ul></div>
+      <div class="m"><h4>เม.ย. – พ.ค. · ใบใหม่ ฝนแรก</h4><ul><li><b>ใส่ปุ๋ยครั้งที่ 1</b> เมื่อดินชุ่มหลังฝนแรก (เคมีตามผลดิน + ปุ๋ยคอกหมักแล้วครึ่งหนึ่ง)</li><li>เริ่มกรีดเมื่อใบแก่ กรีดเบาก่อน</li></ul></div>
+      <div class="m wet"><h4>มิ.ย. – ก.ย. · ฝนชุก</h4><ul><li>กรีดเมื่อเปลือกแห้ง ใช้ที่บังฝน (rain guard) ถ้ามี</li><li>ระวังโรคเปลือก เช่น ราสีชมพู เส้นดำ ถ้าพบ ให้ทายาตามเจ้าหน้าที่แนะนำ</li><li>ตัดหญ้าใต้ต้น เก็บเศษไม้ให้ห่างโคน</li></ul></div>
+      <div class="m top"><h4>ก.ย. – ต.ค. · ปลายฝน</h4><ul><li><b>ใส่ปุ๋ยครั้งที่ 2</b> (ปุ๋ยคอกหมักอีกครึ่ง + ปุ๋ยเคมีรอบสอง)</li><li>น้ำยางเริ่มดีขึ้นช่วงปลายฝนถึงต้นหนาว</li></ul></div>
+      <div class="m"><h4>ตลอดปี</h4><ul><li>ตรวจ <b>หน้ายางแห้ง</b> ถ้ามีเส้นน้ำยางขาดเป็นช่วง พักหน้านั้น อย่ากรีดลึกขึ้น</li><li>กรีดเวลาเช้ามืด เก็บน้ำยางก่อนสาย น้ำยางสะอาดขายได้ราคาดี</li><li>จดวันกรีด ยอดขาย ความถี่ เพื่อเทียบว่าทำอย่างไรได้ผล</li></ul></div>
+    </div>
+    <div class="rb-row" style="margin-top:16px">
+      <div class="rb-ctl"><h3>ทำให้ยางมีน้ำ</h3><ul style="margin:6px 0;padding-left:1.1em;font-size:.95rem;line-height:1.65"><li>คลุมโคนด้วยเศษใบให้หนา ลดการระเหย</li><li>ปุ๋ยคอกและเศษอินทรีย์เพิ่มอินทรียวัตถุ ดินอุ้มน้ำได้มากขึ้น</li><li>ทำคันดินหรือร่องเก็บน้ำฝนตามแนวระดับ เพราะสวนเป็นที่ลาด</li><li>ฤดูแล้งลดความถี่กรีด ให้ต้นได้พัก</li><li><b>ทางเลือกควรทดลอง:</b> ให้น้ำเสริมในฤดูแล้งกับบางร่องก่อน ใช้เซนเซอร์ความชื้นดินดูว่าน้ำยางดีขึ้นจริงหรือไม่ แล้วค่อยขยาย ยังไม่ควรลงทุนทั้ง 5 ไร่ทันที</li></ul></div>
+      <div class="rb-ctl"><h3>ข้อควรรู้ก่อนลงมือ</h3><ul style="margin:6px 0;padding-left:1.1em;font-size:.95rem;line-height:1.65"><li>เก็บตัวอย่างดินส่งวิเคราะห์ก่อนซื้อสูตรปุ๋ย ศูนย์วิจัยยางบุรีรัมย์ของ กยท. รับวิเคราะห์ดิน</li><li>สวนอายุ 18 ปี ใกล้ช่วงกลางของอายุกรีด ควรวางแผนหน้ากรีดที่เหลือตั้งแต่ตอนนี้</li><li>สารเร่งน้ำยางช่วยเพิ่มผลผลิตแต่ต้องใช้ตามคำแนะนำ และลดความถี่กรีดควบคู่ เพื่อไม่ให้ต้นโทรม</li></ul></div>
+    </div>
+  </div>
+
+  <!-- 4 จำลอง -->
+  <div class="rbp" id="rbp-sim" hidden>
+    <div class="rb-row" style="align-items:start">
+      <div class="rb-ctl">
+        <h3>วันนี้กรีดไหม</h3>
+        <p class="rb-cite" style="margin-top:0">ใส่สภาพวันนี้ ระบบช่วยตัดสินแบบง่าย ๆ ตามหลักที่ใช้กันทั่วไป</p>
+        <label for="dRain">ฝนและเปลือก</label>
+        <select id="dRain"><option value="dry">ไม่ตก เปลือกแห้ง</option><option value="damp">ฝนหยุดแล้ว เปลือกยังชื้น</option><option value="wet">ฝนตกอยู่ หรือเปลือกเปียกโชก</option></select>
+        <label for="dLeaf">สภาพใบ</label>
+        <select id="dLeaf"><option value="full">ใบเต็มต้น</option><option value="young">ใบอ่อน ยังไม่แก่</option><option value="fall">กำลังผลัดใบ</option></select>
+        <label for="dPlan">ระบบกรีดที่ใช้</label>
+        <select id="dPlan"><option value="3">ทุก 3 วัน (d/3)</option><option value="2">วันเว้นวัน (d/2)</option></select>
+        <label for="dGap">กรีดครั้งล่าสุด</label>
+        <select id="dGap"><option value="1">เมื่อวาน</option><option value="2">2 วันก่อน</option><option value="3" selected>3 วันก่อนหรือมากกว่า</option></select>
+        <label><input type="checkbox" id="dDry"> เห็นเส้นน้ำยางขาดเป็นช่วง หรือเปลือกใต้รอยกรีดแห้งเป็นสีน้ำตาล</label>
+        <label><input type="checkbox" id="dDrought"> ดินแล้งจัด ใบเริ่มเหี่ยว</label>
+        <div class="rb-verd ok" id="dOut"></div>
+      </div>
+      <div class="rb-ctl">
+        <h3>หน้ากรีดจะอยู่ได้กี่ปี</h3>
+        <p class="rb-cite" style="margin-top:0">เทียบความถี่กรีด จากเปลือกที่ปาดออกทุกครั้ง ตัวเลขเป็นสมมติ แก้ให้ตรงสวนได้</p>
+        <label for="bMm">เปลือกที่ปาดออกต่อครั้ง (มม.): <b id="bMmV"></b></label>
+        <input id="bMm" type="range" min="1" max="3" step="0.1" value="1.5">
+        <label for="bH">ความสูงเปลือกที่ยังกรีดได้ (ซม.): <b id="bHV"></b></label>
+        <input id="bH" type="range" min="40" max="150" step="5" value="100">
+        <label for="bRest">วันหยุดกรีดต่อปี (ฝน ผลัดใบ พัก): <b id="bRestV"></b></label>
+        <input id="bRest" type="range" min="20" max="140" step="5" value="70">
+        <div class="rb-bars" id="bBars"></div>
+        <div class="rb-verd ok" id="bOut"></div>
+      </div>
+    </div>
+    <p class="rb-cite">งานวิจัยกรีดความถี่ต่ำที่สถานีวิจัยเทพา จ.สงขลา (ยาง RRIM 600 อายุ 10 ปี) พบว่าบางระบบใช้เปลือกน้อยกว่าระบบอื่นอย่างมีนัยสำคัญ โดยไม่กระทบการเจริญทางลำต้นและเนื้อยางแห้ง แต่ใช้ร่วมกับสารเร่งน้ำยาง สวนของคุณอาจไม่เหมือนกัน ควรทดลองกับบางร่องก่อน</p>
+  </div>
+
+  <!-- 5 รายได้ -->
+  <div class="rbp" id="rbp-money" hidden>
+    <div class="rb-two">
+      <div class="rb-ctl">
+        <h3>ใส่ตัวเลขสวนของคุณ</h3>
+        <div class="rb-row">
+          <div><label for="mRai">พื้นที่ (ไร่)</label><input id="mRai" type="number" value="5" min="0.5" step="0.5"></div>
+          <div><label for="mTree">จำนวนต้นต่อไร่ (ที่ยังกรีดได้)</label><input id="mTree" type="number" value="50" min="10" step="1"></div>
+          <div><label for="mYld">ผลผลิตยางแห้ง (กก./ไร่/ปี)</label><input id="mYld" type="number" value="235" min="0" step="5"></div>
+          <div><label for="mPrice">ราคาเนื้อยางแห้ง (บาท/กก.)</label><input id="mPrice" type="number" value="79" min="0" step="1"></div>
+          <div><label for="mShare">ส่วนแบ่งคนกรีด (%)</label><input id="mShare" type="number" value="40" min="0" max="100" step="5"></div>
+          <div><label for="mFert">ปุ๋ยเคมี (บาท/ต้น/ปี)</label><input id="mFert" type="number" value="30" min="0" step="5"></div>
+          <div><label for="mOrgKg">ปุ๋ยคอก (กก./ต้น/ปี)</label><input id="mOrgKg" type="number" value="8" min="0" step="1"></div>
+          <div><label for="mOrgP">ราคาปุ๋ยคอก (บาท/กก.)</label><input id="mOrgP" type="number" value="3" min="0" step="0.5"></div>
+          <div><label for="mOth">อื่น ๆ เช่น ถ้วย ราง สารเร่ง (บาท/ไร่/ปี)</label><input id="mOth" type="number" value="500" min="0" step="50"></div>
+          <div><label for="mYr">กรีดต่อไปอีกกี่ปี</label><input id="mYr" type="number" value="8" min="1" max="20" step="1"></div>
+        </div>
+        <p class="rb-cite">ผลผลิต 235 กก./ไร่/ปี เป็นค่าเฉลี่ยชาวสวนที่ข่าวไทยรัฐอ้างจากนักวิชาการสถานีวิจัยยางฉะเชิงเทรา และ 300 กก. เป็นเป้าหมายเมื่อกรีดตามหลัก GAP ราคา 79 บาท คือยางก้อนถ้วย DRC 100% ตามกรอบที่ กยท. ประเมินสัปดาห์ 28 ธ.ค. 69 – 1 ม.ค. 70 (78.44–80.04) ถ้าขายยางแผ่นดิบราคาสูงกว่า (ประมาณ 86–88) ใส่ราคาที่ผู้ซื้อจ่ายจริงและยอดขายปีที่ผ่านมาจะแม่นกว่า</p>
+      </div>
+      <div>
+        <div style="overflow-x:auto"><table class="rb-tbl" id="mTbl"></table></div>
+        <div class="kpis" style="margin-top:12px">
+          <div class="kpi"><small>สุทธิต่อปี (ผลผลิตที่ใส่)</small><b id="mNet">—</b></div>
+          <div class="kpi"><small>สุทธิต่อเดือน</small><b id="mMo">—</b></div>
+          <div class="kpi"><small>รวมอีก <span id="mYrV"></span> ปี</small><b id="mTot">—</b></div>
+        </div>
+        <div class="note warn" style="margin-top:12px">ตัวเลขนี้ตัดค่าลงทุนรอบใหม่และความผันผวนของราคาออก ตั้งสมมติให้ผลผลิตและราคาคงที่ตลอดช่วงปี ของจริงเปลี่ยนตามฝน สภาพต้น และตลาด ใช้เพื่อเทียบว่าการบำรุงคุ้มหรือไม่ ไม่ใช่คำรับประกันรายได้</div>
+      </div>
+    </div>
+  </div>
+  <div class="rb-lb" id="rbLb"><button aria-label="ปิด">✕</button><img alt=""></div>
+</div></section>
+
 <section id="calc"><div class="wrap">
   <div class="kicker">คิดเลขเอง</div>
   <h2>ลงทุนเท่าไร คืนทุนกี่ปี</h2>
@@ -358,6 +528,6 @@
 </div></footer>
 
 <script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="js/sim.js?v=11"></script><script src="js/farm3d.js?v=11"></script><script src="js/simui.js?v=11"></script>
-<script src="js/photozoom.js?v=11"></script><script src="js/walkvid.js?v=11"></script><script src="js/calc.js?v=11"></script>
+<script src="js/photozoom.js?v=11"></script><script src="js/walkvid.js?v=11"></script><script src="js/calc.js?v=11"></script><script src="js/rubber.js?v=12"></script>
 </body>
 </html>
