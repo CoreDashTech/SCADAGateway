@@ -21,6 +21,7 @@ html[data-theme=light] #err{color:#b3261e;background:#fdeceb}
 html[data-theme=light] .ctl input.rin,html[data-theme=light] .ctl select{background:#fff}
 html[data-theme=light] .pci .bad{color:#c0281d}html[data-theme=light] .pci .warn2{color:#9a6200}
 html[data-theme=light] .pop{position:absolute;left:8px;top:48px;width:min(310px,62%);max-height:72%;overflow:auto;z-index:4;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:.4rem .5rem;box-shadow:0 6px 22px rgba(0,0,0,.28)}.pop[hidden]{display:none}.pop .pcard{border:0;padding:.2rem;margin:0;background:none}.popx{position:absolute;right:6px;top:4px;background:none;border:0;color:var(--mut);font-size:1rem;cursor:pointer}
+.ctl .rv{color:var(--acd);margin-left:.3rem}
 .cvtip{color:#56647c}
 #thm{background:none;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:.15rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -130,7 +131,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 80px;color:var(--mut);fon
 <div class="wsh"><h2 id="ws-title"></h2><span class="lvtag" id="ws-lv"></span></div>
 <p id="ws-desc" style="color:var(--mut);margin:.2rem 0"></p><p id="ws-note" class="warn" style="display:none"></p>
 <div class="wsgrid">
-<div><div id="cvbox"><canvas id="cv"></canvas><div class="cvbar"><button data-v="all" data-t="ทั้งหมด§All"></button><button data-v="board" data-t="ซูมบอร์ด§Board"></button><button data-v="plate" data-t="ซูมวงจร§Circuit"></button><button data-v="top" data-t="มองจากบน§Top view"></button><button id="bMode" class="modebtn"></button></div><div id="manbar" class="manbar" hidden><div id="manmsg" class="manmsg"></div><div class="manbtns"><button id="mAuto" data-t="ต่อไฟ GND/VCC ให้§Wire power for me"></button><button id="mSolve" data-t="เฉลย (ต่อให้ครบ)§Show answer (wire all)"></button><button id="mClear" data-t="ล้างสาย§Clear wires"></button></div></div><div id="pop" class="pop" hidden></div><div class="cvtip" data-t="ลากเพื่อหมุน เลื่อนล้อเพื่อซูม คลิกอุปกรณ์เพื่อดูค่า§Drag to rotate, scroll to zoom, click a part to inspect it"></div></div>
+<div><div id="cvbox"><canvas id="cv"></canvas><div class="cvbar"><button data-v="all" data-t="ทั้งหมด§All"></button><button data-v="board" data-t="ซูมบอร์ด§Board"></button><button data-v="plate" data-t="ซูมวงจร§Circuit"></button><button data-v="top" data-t="มองจากบน§Top view"></button><button id="bMode" class="modebtn"></button></div><div id="manbar" class="manbar" hidden><div id="manmsg" class="manmsg"></div><div class="manbtns"><button id="mAuto" data-t="ต่อไฟ GND/VCC ให้§Wire power for me"></button><button id="mSolve" data-t="เฉลย (ต่อให้ครบ)§Show answer (wire all)"></button><button id="mClear" data-t="ล้างสาย§Clear wires"></button></div></div><div id="pop" class="pop" hidden></div><div class="cvtip" data-t="ลากที่ว่างเพื่อหมุนภาพ · ลากที่ตัวอุปกรณ์ (LDR, ปุ่มหมุน, เซนเซอร์) เพื่อปรับค่า · คลิกเพื่อดูค่า§Drag empty space to rotate · drag a part (LDR, knob, sensor) to change its value · click to inspect"></div></div>
 <div class="panel" style="margin-top:12px"><h4 data-t="อุปกรณ์ในวงจร (แก้ค่าได้)§Circuit parts (edit the values)"></h4><div id="panel"></div></div></div>
 <div>
 <div class="edbar"><button class="btn go" id="bRun" data-t="▶ รัน§▶ Run"></button><button class="btn stp" id="bStop" data-t="■ หยุด§■ Stop"></button><button class="btn" id="bReset" data-t="↺ โค้ดเดิม§↺ Reset code"></button><button class="btn" id="bCopy" data-t="คัดลอก§Copy"></button><button class="btn" id="bDl">.ino</button><button class="btn" id="bSnd">🔈</button><select class="btn" id="spd"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select><span id="state"></span></div>
@@ -1770,7 +1771,7 @@ function ctlHtml(p,i,c){
   var id=' data-i="'+i+'" data-k="'+c.k+'"',lab='<label>'+esc(T(c.l))+'</label>',hint=c.hint?'<span class="hint">'+esc(T(c.hint))+'</span>':'';
   if(c.t==='res')return '<div class="ctl">'+lab+'<input class="rin" list="rvals"'+id+' value="'+esc(G3.fmtR(p.v[c.k]))+'" inputmode="decimal" aria-label="resistance">'+hint+'</div>';
   if(c.t==='sel')return '<div class="ctl">'+lab+'<select'+id+'>'+c.o.map(function(k){return '<option value="'+esc(k)+'"'+(String(p.v[c.k])===String(k)?' selected':'')+'>'+esc(c.ol?c.ol(k):k)+'</option>'}).join('')+'</select></div>';
-  if(c.t==='range'){var lo=c.lo?T(c.lo):'',hi=c.hi?T(c.hi):'';return '<div class="ctl">'+lab+'<input type="range" data-in="1" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||1)+'" value="'+p.in[c.k]+'"'+id+'>'+((lo||hi)?'<span class="hint">'+esc(lo)+(lo&&hi?' ← → ':'')+esc(hi)+'</span>':'')+'</div>'}
+  if(c.t==='range'){lab='<label>'+esc(T(c.l))+' <b class="rv" data-i="'+i+'" data-k="'+c.k+'">'+(Math.round(p.in[c.k]*100)/100)+'</b></label>';var lo=c.lo?T(c.lo):'',hi=c.hi?T(c.hi):'';return '<div class="ctl">'+lab+'<input type="range" data-in="1" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||1)+'" value="'+p.in[c.k]+'"'+id+'>'+((lo||hi)?'<span class="hint">'+esc(lo)+(lo&&hi?' ← → ':'')+esc(hi)+'</span>':'')+'</div>'}
   if(c.t==='hold')return '<div class="ctl"><span></span><button class="hold" data-hold="1"'+id+'>'+esc(T(c.l))+'</button></div>';
   if(c.t==='pulse')return '<div class="ctl"><span></span><button class="hold" data-pulse="1"'+id+'>'+esc(T(c.l))+'</button></div>';
   if(c.t==='check')return '<div class="ctl"><span></span><label style="color:inherit"><input type="checkbox" data-chk="1"'+id+(p.v[c.k]?' checked':'')+'> '+esc(T(c.l))+'</label></div>';
@@ -1833,20 +1834,32 @@ function init3D(){
   R.ray=new THREE.Raycaster();
   R.ready=true;
   window.addEventListener('resize',function(){var w2=cv.clientWidth,h2=cv.clientHeight;if(!w2)return;R.ren.setSize(w2,h2,false);R.cam.aspect=w2/h2;R.cam.updateProjectionMatrix()});
+  var hv=0;cv.addEventListener('pointermove',function(e){if(S.drag||e.buttons)return;var t=performance.now();if(t-hv<70)return;hv=t;var p=partAt(e);cv.style.cursor=!p?'':(rangeCtl(p)?'grab':'pointer')});
   var dn=null;cv.addEventListener('pointerdown',function(e){dn=[e.clientX,e.clientY];pressPart(e)});
   cv.addEventListener('pointerup',function(e){if(!dn)return;var mv=Math.abs(e.clientX-dn[0])+Math.abs(e.clientY-dn[1]);dn=null;if(mv<5)pick(e)});
 }
-function partAt(e){var cv=$('#cv'),r=cv.getBoundingClientRect(),m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
-  R.ray.setFromCamera(m,R.cam);
-  if(S.manual&&S.circ&&S.circ.hot&&R.ray.intersectObjects(S.circ.hot,false).length)return null;
-  var hits=R.ray.intersectObjects(R.grp.children,true);
-  for(var i=0;i<hits.length;i++){var o=hits[i].object;if(o.userData&&o.userData.hot)continue;while(o){if(o.userData&&o.userData.pi!==undefined&&o.userData.pi>=0)return S.parts[o.userData.pi];o=o.parent}}
+function partAt(e){var cv=$('#cv'),r=cv.getBoundingClientRect();
+  var offs=[[0,0],[6,0],[-6,0],[0,6],[0,-6],[5,5],[-5,5],[5,-5],[-5,-5]];
+  for(var k=0;k<offs.length;k++){
+    var m=new THREE.Vector2(((e.clientX+offs[k][0]-r.left)/r.width)*2-1,-((e.clientY+offs[k][1]-r.top)/r.height)*2+1);
+    R.ray.setFromCamera(m,R.cam);
+    if(S.manual&&S.circ&&S.circ.hot&&k===0&&R.ray.intersectObjects(S.circ.hot,false).length)return null;
+    var hits=R.ray.intersectObjects(R.grp.children,true);
+    for(var i=0;i<hits.length;i++){var o=hits[i].object;if(o.userData&&o.userData.hot)continue;while(o){if(o.userData&&o.userData.pi!==undefined&&o.userData.pi>=0)return S.parts[o.userData.pi];o=o.parent}}
+  }
   return null}
+function rangeCtl(p){return (p.def.ctl||[]).filter(function(x){return x.t==='range'})[0]}
+function syncRange(p,k,v){$$('input[type=range][data-i="'+p.i+'"][data-k="'+k+'"]').forEach(function(el){if(+el.value!==v)el.value=v});$$('.rv[data-i="'+p.i+'"][data-k="'+k+'"]').forEach(function(el){el.textContent=Math.round(v*100)/100})}
+function placePop(){var pop=$('#pop');if(!pop||pop.hidden||S.popI===null||S.popI===undefined||!R.ready)return;var p=selPart(S.popI);if(!p||!p.g)return;
+  var cv=$('#cv'),w=cv.clientWidth,h=cv.clientHeight,v=new THREE.Vector3();p.g.getWorldPosition(v);v.project(R.cam);
+  var px=(v.x+1)/2*w,py=(1-v.y)/2*h,pw=pop.offsetWidth||280,ph=pop.offsetHeight||160,left=px+34;if(left+pw>w-8)left=px-34-pw;left=Math.max(8,left);
+  var top=Math.max(46,Math.min(h-ph-8,py-ph/2));pop.style.left=left+'px';pop.style.top=top+'px'}
 function pressPart(e){var p=partAt(e);if(!p)return;
   var c=(p.def.ctl||[]).filter(function(x){return x.t==='hold'})[0];
   if(c){p.in[c.k]=true;p.m3dHold=c.k;return}
   var pc=(p.def.ctl||[]).filter(function(x){return x.t==='pulse'})[0];
-  if(pc&&p.def.pulse)p.def.pulse(p,pc.k,SIM.X)}
+  if(pc&&p.def.pulse){p.def.pulse(p,pc.k,SIM.X);return}
+  var rc=rangeCtl(p);if(rc){S.drag={p:p,c:rc,x0:e.clientX,y0:e.clientY,v0:p.in[rc.k],moved:false};if(R.ctl)R.ctl.enabled=false}}
 function hiPick(){if(!S.circ||!S.circ.hot)return;S.circ.hot.forEach(function(h){var u=h.userData,sel=S.pick&&((S.pick.side==='part'&&u.side==='part'&&S.pick.key===u.hot.key)||(S.pick.side==='board'&&u.side==='board'&&S.pick.label===u.hot.label));h.material.color.setHex(sel?0xffe600:(u.on?0x39d353:u.base));h.scale.setScalar(sel?1.6:1)})}
 function pick(e){
   var cv=$('#cv'),r=cv.getBoundingClientRect(),m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
@@ -1892,7 +1905,7 @@ function update3D(dt){
   if(R.ctl)R.ctl.update();
   R.ren.render(R.scene,R.cam);
 }
-SIM.onFrame=function(dt){updatePanel();update3D(dt)};
+SIM.onFrame=function(dt){updatePanel();update3D(dt);placePop()};
 SIM.onState=syncBtns;
 /* ---------- events ---------- */
 document.addEventListener('click',function(e){
@@ -1919,7 +1932,7 @@ function bindP(ev,fn){$('#panel').addEventListener(ev,fn);$('#pop').addEventList
 function needsRebuild(p,k){var c=(p.def.ctl||[]).filter(function(x){return x.k===k})[0];return (p.def.rebuild&&p.def.rebuild.indexOf(k)>-1)||(c&&c.rebuild)}
 bindP('input',function(e){var t=e.target;
   if(t.id==='fbk'){S.fb=t.checked;return}
-  if(t.type==='range'&&t.dataset.in){var p=selPart(t.dataset.i);if(p)p.in[t.dataset.k]=+t.value}});
+  if(t.type==='range'&&t.dataset.in){var p=selPart(t.dataset.i);if(p){p.in[t.dataset.k]=+t.value;syncRange(p,t.dataset.k,+t.value)}}});
 bindP('change',function(e){var t=e.target;
   if(t.id==='fbk'){S.fb=t.checked;return}
   var p=t.dataset&&t.dataset.i!==undefined?selPart(t.dataset.i):null;if(!p)return;var k=t.dataset.k;
@@ -1928,7 +1941,9 @@ bindP('change',function(e){var t=e.target;
   if(t.dataset.chk){p.v[k]=t.checked;if(needsRebuild(p,k)){build3D(true);renderPanel()}return}
 });
 bindP('pointerdown',function(e){var b=e.target.closest('[data-hold]');if(!b)return;var p=selPart(b.dataset.i);if(p)p.in[b.dataset.k]=true;e.preventDefault()});
-window.addEventListener('pointerup',function(){S.parts.forEach(function(p){(p.def.ctl||[]).forEach(function(c){if(c.t==='hold')p.in[c.k]=false})})});
+window.addEventListener('pointermove',function(e){var d=S.drag;if(!d)return;var dx=e.clientX-d.x0,dy=e.clientY-d.y0;if(!d.moved){if(Math.abs(dx)+Math.abs(dy)<5)return;d.moved=true;showPop(d.p.i)}
+  var c=d.c,span=c.max-c.min,v=d.v0+((dx-dy)/170)*span;v=Math.max(c.min,Math.min(c.max,v));var st=c.step||1;v=Math.round(v/st)*st;v=Math.max(c.min,Math.min(c.max,v));d.p.in[c.k]=v;syncRange(d.p,c.k,v)});
+window.addEventListener('pointerup',function(){if(S.drag){S.drag=null;if(R.ctl)R.ctl.enabled=true}S.parts.forEach(function(p){(p.def.ctl||[]).forEach(function(c){if(c.t==='hold')p.in[c.k]=false})})});
 
 /* ---------- manual wiring mode ---------- */
 S.manual=false;S.conn={};S.wires=[];S.shorts=[];S.pick=null;
@@ -2041,7 +2056,7 @@ function init(){
   var home=$('#cd-home');if(home&&S.lang==='en'){home.setAttribute('href','/en.html');$('.cd-hl',home).textContent='Home'}
 }
 window.addEventListener('hashchange',function(){var m2=/^#lab-(\w+)/.exec(location.hash||'');if(m2&&(!S.lab||S.lab.id!==m2[1]))loadLab(m2[1],false)});
-window.__mcu={S:S,loadLab:loadLab,R:R,view:setView};
+window.__mcu={partAt:partAt,S:S,loadLab:loadLab,R:R,view:setView};
 init();
 })();
 
