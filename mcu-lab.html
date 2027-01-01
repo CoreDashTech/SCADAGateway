@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MCU Lab · CoreDash</title>
-<meta name="description" content="เรียน Arduino, ESP8266, ESP32-C3, Raspberry Pi Pico และ STM32 ด้วยแล็บ 20 บทที่เขียนโค้ด รันจำลอง และดูวงจร 3 มิติบนเว็บ / 20 labs for Arduino, ESP, Pico and STM32 with code, simulation and 3D circuits in the browser">
+<meta name="description" content="เรียน Arduino, ESP8266, ESP32-C3, Raspberry Pi Pico และ STM32 ด้วยแล็บ 30 กว่าบทที่เขียนโค้ด รันจำลอง และดูวงจร 3 มิติบนเว็บ / 30+ labs for Arduino, ESP, Pico and STM32 with code, simulation and 3D circuits in the browser">
 <style>
 :root{--bg:#0b1220;--card:#121b2e;--soft:#17233b;--line:#263553;--tx:#e8f0ff;--mut:#9fb0cc;--am:#f5a623;--acd:#ffd27a;--cy:#5ac8fa;--pbg:#0b1220;--ok:#34c759;--bad:#ff6b6b}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -24,9 +24,9 @@ header nav a{color:var(--mut);text-decoration:none}header nav a:hover{color:var(
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .chip{border:1px solid var(--line);border-radius:999px;padding:.2rem .8rem;font-size:.84rem;color:var(--mut);background:var(--card)}
 section{padding:22px 0}h2{margin:0 0 .3rem;font-size:1.5rem}h2+p{color:var(--mut);margin:.2rem 0 1rem}
-.path{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .path div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.path b{display:block;margin-bottom:.2rem}
-.path .p1{border-top:4px solid #34c759}.path .p2{border-top:4px solid var(--cy)}.path .p3{border-top:4px solid var(--am)}
+.path .p1{border-top:4px solid #34c759}.path .p2{border-top:4px solid var(--cy)}.path .p3{border-top:4px solid var(--am)}.path .p4{border-top:4px solid #c58cff}
 #bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .bcard{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--tx);cursor:pointer;font:inherit;display:grid;gap:.15rem}
 .bcard small{color:var(--mut)}.bcard.on{border-color:var(--am);box-shadow:0 0 0 2px rgba(245,166,35,.35)}
@@ -51,7 +51,8 @@ section{padding:22px 0}h2{margin:0 0 .3rem;font-size:1.5rem}h2+p{color:var(--mut
 .lvtag{color:var(--mut);font-size:.9rem}
 .wsgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:10px}
 #cvbox{position:relative;background:#0e1626;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-#cv{width:100%;height:380px;display:block}
+#cv{width:100%;height:520px;display:block}
+.cvbar{position:absolute;right:8px;top:8px;display:flex;gap:6px;z-index:3}.cvbar button{background:rgba(23,35,59,.9);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:.15rem .7rem;font:inherit;font-size:.78rem;cursor:pointer}.cvbar button:hover{background:var(--am);color:#1a1200}
 .cvtip{position:absolute;left:10px;bottom:8px;font-size:.78rem;color:var(--mut)}
 .prow{display:grid;grid-template-columns:150px 1fr 150px;gap:8px;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--line);font-size:.88rem}
 .prow input[type=range]{width:100%;accent-color:var(--am)}.hint{font-size:.74rem;color:var(--mut)}
@@ -74,38 +75,52 @@ section{padding:22px 0}h2{margin:0 0 .3rem;font-size:1.5rem}h2+p{color:var(--mut
 .bridge a b{display:block;color:var(--acd)}.bridge a span{color:var(--mut);font-size:.88rem}
 footer{border-top:1px solid var(--line);padding:22px 0 80px;color:var(--mut);font-size:.85rem}
 #cd-home{position:fixed;left:12px;bottom:12px;z-index:50;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:.35rem .9rem;text-decoration:none;font-size:.85rem}
+
+.pcard{border:1px solid var(--line);border-radius:12px;padding:.55rem .7rem;margin-bottom:.6rem;background:var(--soft)}
+.pcard.sel{outline:2px solid var(--am)}
+.pch{display:flex;flex-wrap:wrap;gap:.4rem;align-items:baseline;margin-bottom:.3rem}.pch b{font-size:.95rem}.pch code{font-size:.74rem}
+.ctl{display:grid;grid-template-columns:150px 1fr;gap:6px;align-items:center;margin:.25rem 0;font-size:.84rem}
+.ctl label{color:var(--mut)}.ctl input[type=range]{width:100%;accent-color:var(--am)}
+.ctl input.rin{width:100%;background:#0a1222;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:.2rem .5rem;font:inherit}
+.ctl select{background:#0a1222;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:.2rem .4rem;font:inherit;max-width:100%}
+.ctl .hint{grid-column:2;font-size:.74rem;color:var(--mut);margin-top:-2px}
+.pci{margin-top:.3rem;border-top:1px dashed var(--line);padding-top:.3rem;font-size:.82rem}
+.pci div{display:flex;gap:.5rem;justify-content:space-between}.pci span:first-child{color:var(--mut)}.pci span:last-child{color:var(--acd);font-weight:600;text-align:right}
+.pci .bad{color:#ff9a9a;justify-content:flex-start}.pci .warn2{color:#ffd28a;justify-content:flex-start}.pci .mut{color:var(--mut);justify-content:flex-start;font-size:.78rem}
+.wtab td:nth-child(3) b{color:var(--acd)}
+@media(max-width:900px){.ctl{grid-template-columns:1fr}.ctl .hint{grid-column:1}}
 @media(max-width:900px){.bdetail,.wsgrid,.cols,.path{grid-template-columns:1fr}.prow{grid-template-columns:1fr}.ps{text-align:left}#cv{height:300px}header nav a.hide{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><div class="brand">CoreDash <span>MCU Lab</span></div>
-<nav><a class="hide" href="#boards" data-t="บอร์ด§Boards"></a><a class="hide" href="#labs" data-t="แล็บ 20 บท§20 labs"></a><a class="hide" href="#bridge" data-t="ต่อยอดงานจริง§To real work"></a><a href="/picks/" data-t="Picks§Picks"></a><div id="lang"><button data-l="th">ไทย</button><button data-l="en">EN</button></div></nav></div></header>
+<nav><a class="hide" href="#boards" data-t="บอร์ด§Boards"></a><a class="hide" href="#labs" data-t="แล็บ {N} บท§{N} labs"></a><a class="hide" href="#bridge" data-t="ต่อยอดงานจริง§To real work"></a><a href="/picks/" data-t="Picks§Picks"></a><div id="lang"><button data-l="th">ไทย</button><button data-l="en">EN</button></div></nav></div></header>
 <main class="wrap">
 <div class="hero">
 <h1 data-t="เรียนไมโครคอนโทรลเลอร์ <span>จากไฟกะพริบ สู่ระบบใช้งานจริง</span>§Learn microcontrollers <span>from a blinking LED to real systems</span>"></h1>
-<p data-t="20 แล็บบนเว็บเดียว เขียนโค้ดเอง กดรัน แล้วดูวงจร 3 มิติตอบสนองทันที ครอบคลุม Arduino, ESP8266, ESP32‑C3, Raspberry Pi Pico และ STM32 พร้อมอุปกรณ์ที่ต้องใช้ คำอธิบาย และลิงก์ค้นหาร้านซื้อ§20 labs on one web page. Write code, press run, and watch the 3D circuit react instantly. Covers Arduino, ESP8266, ESP32‑C3, Raspberry Pi Pico and STM32, with the parts you need, explanations and shop search links."></p>
-<div class="chips"><span class="chip" data-t="✓ เขียน/แก้โค้ดและรันในเบราว์เซอร์§✓ Write, edit and run code in the browser"></span><span class="chip" data-t="✓ วงจร 3 มิติหมุนดูได้§✓ Rotatable 3D circuit"></span><span class="chip" data-t="✓ Serial Monitor§✓ Serial Monitor"></span><span class="chip" data-t="✓ เปลี่ยนบอร์ด โค้ดและขาอัปเดตให้§✓ Switch board; code and pins update"></span><span class="chip" data-t="✓ ฟรี ไม่ต้องติดตั้ง§✓ Free, nothing to install"></span></div>
+<p data-t="{N} แล็บบนเว็บเดียว เขียนโค้ดเอง กดรัน แล้วดูวงจร 3 มิติตอบสนองทันที ครอบคลุม Arduino, ESP8266, ESP32‑C3, Raspberry Pi Pico และ STM32 พร้อมอุปกรณ์ที่ต้องใช้ คำอธิบาย และลิงก์ค้นหาร้านซื้อ§{N} labs on one web page. Write code, press run, and watch the 3D circuit react instantly. Covers Arduino, ESP8266, ESP32‑C3, Raspberry Pi Pico and STM32, with the parts you need, explanations and shop search links."></p>
+<div class="chips"><span class="chip" data-t="✓ เขียน/แก้โค้ดและรันในเบราว์เซอร์§✓ Write, edit and run code in the browser"></span><span class="chip" data-t="✓ บอร์ดจริง ขาจริง สายจัมเปอร์ และตัวต้านทานแถบสี§✓ Real boards, real pins, jumper wires and colour-banded resistors"></span><span class="chip" data-t="✓ แก้ค่า R และอุปกรณ์ได้ ผลคำนวณตามจริง§✓ Edit R and part values; the maths is real"></span><span class="chip" data-t="✓ Serial Monitor§✓ Serial Monitor"></span><span class="chip" data-t="✓ เปลี่ยนบอร์ด โค้ดและขาอัปเดตให้§✓ Switch board; code and pins update"></span><span class="chip" data-t="✓ ฟรี ไม่ต้องติดตั้ง§✓ Free, nothing to install"></span></div>
 <div class="warn" data-t="⚠ นี่คือตัวจำลองการทำงานของโค้ดสไตล์ Arduino เพื่อการเรียนรู้ ไม่ใช่การจำลองระดับชิป ไม่คำนวณจังหวะเวลาระดับไมโครวินาที และไม่ได้รองรับทุกไลบรารี ควรทดสอบกับบอร์ดจริงเสมอก่อนใช้งาน§⚠ This simulates Arduino-style code for learning. It is not a chip-level simulator, does not model microsecond timing and does not support every library. Always test on a real board before relying on it."></div>
 </div>
-<section><h2 data-t="เส้นทางเรียน§Learning path"></h2><div class="path"><div class="p1"><b data-t="1 พื้นฐาน (บท 1–8)§1 Basics (labs 1–8)"></b><span data-t="LED ปุ่ม PWM ค่าอนาล็อก เสียง เซอร์โว§LEDs, buttons, PWM, analog, sound, servos"></span></div><div class="p2"><b data-t="2 ประยุกต์ (บท 9–15)§2 Intermediate (labs 9–15)"></b><span data-t="เซนเซอร์จริง millis รีเลย์ PIR เครื่องสถานะ§Real sensors, millis, relays, PIR, state machines"></span></div><div class="p3"><b data-t="3 ใช้งานจริง (บท 16–20)§3 Real work (labs 16–20)"></b><span data-t="โรงเรือน ระดับน้ำ บันทึกข้อมูล ระบบกันพัง ส่งข้อมูล JSON§Greenhouse, tank level, logging, fail-safes, JSON data"></span></div></div></section>
+<section><h2 data-t="เส้นทางเรียน§Learning path"></h2><div class="path"><div class="p1"><b data-t="1 พื้นฐาน (บท 1–8)§1 Basics (labs 1–8)"></b><span data-t="LED ปุ่ม PWM ค่าอนาล็อก เสียง เซอร์โว§LEDs, buttons, PWM, analog, sound, servos"></span></div><div class="p2"><b data-t="2 ประยุกต์ (บท 9–15)§2 Intermediate (labs 9–15)"></b><span data-t="เซนเซอร์จริง millis รีเลย์ PIR เครื่องสถานะ§Real sensors, millis, relays, PIR, state machines"></span></div><div class="p3"><b data-t="3 ใช้งานจริง (บท 16–20)§3 Real work (labs 16–20)"></b><span data-t="โรงเรือน ระดับน้ำ บันทึกข้อมูล ระบบกันพัง ส่งข้อมูล JSON§Greenhouse, tank level, logging, fail-safes, JSON data"></span></div><div class="p4"><b data-t="4 อุปกรณ์เพิ่มเติม (บท 21–{N})§4 More parts (labs 21–{N})"></b><span data-t="ตัวต้านทาน RGB 7-segment LCD NeoPixel DHT11 จอยสติ๊ก encoder แก๊ส/เปลวไฟ§Resistors, RGB, 7-segment, LCD, NeoPixel, DHT11, joystick, encoder, gas/flame"></span></div></div></section>
 <section id="boards"><h2 data-t="1) เลือกบอร์ด§1) Pick a board"></h2><p data-t="เปลี่ยนบอร์ดแล้วเลขขา ช่วงค่า ADC และแรงดันในโค้ดเปลี่ยนตาม§Switch the board and the pin numbers, ADC range and voltage in the code change with it."></p>
 <div id="bgrid"></div>
 <div class="bdetail"><div class="panel"><div id="binfo"></div></div><div class="panel"><div id="bbuy"></div></div></div>
 <div class="panel" style="margin-top:14px"><h4 data-t="เปรียบเทียบบอร์ด§Compare boards"></h4><div id="bcmp"></div></div></section>
-<section id="labs"><h2 data-t="2) เลือกแล็บ§2) Pick a lab"></h2><div id="flt"><button data-f="0" class="on" data-t="ทั้งหมด 20§All 20"></button><button data-f="1" data-t="พื้นฐาน§Basics"></button><button data-f="2" data-t="ประยุกต์§Intermediate"></button><button data-f="3" data-t="ใช้งานจริง§Real work"></button></div><div id="lgrid"></div></section>
+<section id="labs"><h2 data-t="2) เลือกแล็บ§2) Pick a lab"></h2><div id="flt"><button data-f="0" class="on" data-t="ทั้งหมด {N}§All {N}"></button><button data-f="1" data-t="พื้นฐาน§Basics"></button><button data-f="2" data-t="ประยุกต์§Intermediate"></button><button data-f="3" data-t="ใช้งานจริง§Real work"></button></div><div id="lgrid"></div></section>
 <section id="ws" hidden>
 <div class="wsh"><h2 id="ws-title"></h2><span class="lvtag" id="ws-lv"></span></div>
 <p id="ws-desc" style="color:var(--mut);margin:.2rem 0"></p><p id="ws-note" class="warn" style="display:none"></p>
 <div class="wsgrid">
-<div><div id="cvbox"><canvas id="cv"></canvas><div class="cvtip" data-t="ลากเพื่อหมุน เลื่อนล้อเพื่อซูม§Drag to rotate, scroll to zoom"></div></div>
-<div class="panel" style="margin-top:12px"><h4 data-t="แผงควบคุมอินพุต/ดูเอาต์พุต§Inputs and outputs"></h4><div id="panel"></div></div></div>
+<div><div id="cvbox"><canvas id="cv"></canvas><div class="cvbar"><button data-v="all" data-t="ทั้งหมด§All"></button><button data-v="board" data-t="ซูมบอร์ด§Board"></button><button data-v="plate" data-t="ซูมวงจร§Circuit"></button><button data-v="top" data-t="มองจากบน§Top view"></button></div><div class="cvtip" data-t="ลากเพื่อหมุน เลื่อนล้อเพื่อซูม คลิกอุปกรณ์เพื่อดูค่า§Drag to rotate, scroll to zoom, click a part to inspect it"></div></div>
+<div class="panel" style="margin-top:12px"><h4 data-t="อุปกรณ์ในวงจร (แก้ค่าได้)§Circuit parts (edit the values)"></h4><div id="panel"></div></div></div>
 <div>
 <div class="edbar"><button class="btn go" id="bRun" data-t="▶ รัน§▶ Run"></button><button class="btn stp" id="bStop" data-t="■ หยุด§■ Stop"></button><button class="btn" id="bReset" data-t="↺ โค้ดเดิม§↺ Reset code"></button><button class="btn" id="bCopy" data-t="คัดลอก§Copy"></button><button class="btn" id="bDl">.ino</button><button class="btn" id="bSnd">🔈</button><select class="btn" id="spd"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select><span id="state"></span></div>
 <textarea id="code" spellcheck="false"></textarea>
 <div id="err" hidden></div>
 <div class="edbar" style="margin-top:10px"><b data-t="Serial Monitor§Serial Monitor"></b><button class="btn" id="bClr" data-t="ล้าง§Clear"></button></div><pre id="ser"></pre>
 </div></div>
-<div class="cols"><div class="panel"><h4 data-t="ผังการต่อสาย§Wiring"></h4><div id="ws-wire"></div><div id="ws-board-note"></div></div><div class="panel"><h4 data-t="อ่านโค้ดให้เข้าใจ§Understand the code"></h4><ul class="nt" id="ws-notes"></ul></div></div>
+<div class="cols"><div class="panel"><h4 data-t="ผังการต่อสาย (ขาจริงของบอร์ด)§Wiring (real board pins)"></h4><div id="ws-wire"></div><div id="ws-board-note"></div></div><div class="panel"><h4 data-t="อ่านโค้ดให้เข้าใจ§Understand the code"></h4><ul class="nt" id="ws-notes"></ul></div></div>
 <div class="cols"><div class="panel"><h4 data-t="อุปกรณ์ที่ต้องใช้§Parts you need"></h4><div id="ws-parts"></div></div><div class="panel"><h4 data-t="ต่อยอดสู่งานจริง§Taking it to real work"></h4><div id="ws-next"></div></div></div>
 </section>
 <section id="bridge"><h2 data-t="ต่อยอดที่ CoreDash§Keep going at CoreDash"></h2><p data-t="จบที่เดียว: เรียน เขียนโค้ด จำลอง เลือกอุปกรณ์ แล้วขยายไปงานอุตสาหกรรม§One place: learn, code, simulate, choose parts, then grow into industrial work."></p>
@@ -120,7 +135,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 80px;color:var(--mut);fon
 <script>
 /* ===== Mini Arduino-C interpreter (subset) — runs student code in the browser ===== */
 var ArduinoVM=(function(){
-var TYPES={int:1,long:1,short:1,byte:1,char:1,bool:1,boolean:1,float:1,double:1,void:1,unsigned:1,signed:1,const:1,volatile:1,static:1,uint8_t:1,uint16_t:1,uint32_t:1,int8_t:1,int16_t:1,int32_t:1,size_t:1,String:1,Servo:1};
+var TYPES={int:1,long:1,short:1,byte:1,char:1,bool:1,boolean:1,float:1,double:1,void:1,unsigned:1,signed:1,const:1,volatile:1,static:1,uint8_t:1,uint16_t:1,uint32_t:1,int8_t:1,int16_t:1,int32_t:1,size_t:1,String:1,Servo:1,DHT:1,LiquidCrystal_I2C:1,Adafruit_NeoPixel:1};
+var OBJT={DHT:1,LiquidCrystal_I2C:1,Adafruit_NeoPixel:1};
 var FLOATT={float:1,double:1};
 function tokenize(src){
   var t=[],i=0,n=src.length,line=1;
@@ -165,7 +181,7 @@ Parser.prototype={
       if(x.k==='pp'){this.nx();var m=/^#\s*define\s+(\w+)\s+(.+)$/.exec(x.v);if(m)defs[m[1]]=m[2].trim();continue}
       if(!this.isType())throw new Error('Line '+x.l+': unexpected "'+x.v+'"');
       var ty=this.type(),nm=this.nx();if(nm.k!=='id')throw new Error('Line '+nm.l+': name expected');
-      if(this.is('(')){
+      if(this.is('(')&&!OBJT[ty.cls]){
         this.nx();var ps=[];
         if(!this.is(')')){do{if(this.is('void')&&this.is(')',1)){this.nx();break}var pt=this.type(),pn=this.nx();var pa=false;if(this.eat('[')){this.need(']');pa=true}ps.push({n:pn.v,f:pt.f,arr:pa})}while(this.eat(','))}
         this.need(')');var body=this.block();funcs[nm.v]={ps:ps,body:body,ret:ty};
@@ -182,7 +198,7 @@ Parser.prototype={
       if(this.eat('=')){
         if(this.is('{')){this.nx();it.list=[];if(!this.is('}')){do{if(this.is('}'))break;it.list.push(this.expr())}while(this.eat(','))}this.need('}')}
         else it.init=this.expr();
-      }else if(this.is('(')&&ty.cls==='Servo'){}
+      }else if(this.is('(')&&OBJT[ty.cls]){this.nx();it.ctor=[];if(!this.is(')')){do{it.ctor.push(this.expr())}while(this.eat(','))}this.need(')')}
       items.push(it);
     }while(this.eat(','));
     return {t:'decl',items:items,f:ty.f};
@@ -273,7 +289,7 @@ VM.prototype={
   builtinConst:function(n){
     if(n in this.consts)return this.consts[n];
     if(/^A\d+$/.test(n))return n;
-    switch(n){case 'HIGH':case 'true':return 1;case 'LOW':case 'false':return 0;case 'INPUT':return 'INPUT';case 'OUTPUT':return 'OUTPUT';case 'INPUT_PULLUP':return 'INPUT_PULLUP';case 'PI':return Math.PI;
+    switch(n){case 'HIGH':case 'true':return 1;case 'LOW':case 'false':return 0;case 'INPUT':return 'INPUT';case 'OUTPUT':return 'OUTPUT';case 'INPUT_PULLUP':return 'INPUT_PULLUP';case 'PI':return Math.PI;case 'DHT11':return 11;case 'DHT22':return 22;case 'NEO_GRB':return 1;case 'NEO_RGB':return 2;case 'NEO_KHZ800':return 4;case 'NEO_KHZ400':return 8;case 'LCD_BACKLIGHT':return 1;
       case 'LED_BUILTIN':return this.hw.builtin;case 'NULL':return 0;case 'CHANGE':return 2}
     if(this.defs[n]!==undefined){var d=this.defs[n];var nv=Number(d);return isNaN(nv)?this.builtinConst(d)||d:nv}
     return undefined;
@@ -305,6 +321,7 @@ VM.prototype={
     for(var i=0;i<d.items.length;i++){
       var it=d.items[i],v;
       if(it.cls==='Servo'){v={servo:true,pin:null,ang:90};}
+      else if(OBJT[it.cls]){var ca=[];for(var q=0;q<(it.ctor||[]).length;q++)ca.push(yield* this.ev(it.ctor[q],sc));v={obj:it.cls,args:ca};if(this.hw.objNew)this.hw.objNew(v)}
       else if(it.cls==='String'){v=it.init?String(yield* this.ev(it.init,sc)):''}
       else if(it.arr){
         var sz=it.size?yield* this.ev(it.size,sc):(it.list?it.list.length:0);v=new Array(sz).fill(0);
@@ -384,7 +401,11 @@ VM.prototype={
         case 'println':this.out((args.length?this.fmt(args[0],args[1],n.a[0],sc):'')+'\n');return 0;
         case 'available':return 0;case 'read':return -1;case 'write':this.out(String.fromCharCode(args[0]));return 0;case 'printf':this.out(String(args[0]));return 0}
       throw new Error('Serial.'+n.m+'() is not supported in this simulator')}
+    if(o.t==='id'&&o.n==='Wire'){return 0}
     var sv=yield* this.ev(o,sc);
+    if(sv&&sv.obj){
+      if(n.m==='print'||n.m==='println')return this.hw.objCall(sv,'print',[this.fmt(args[0],args[1],n.a[0],sc)]);
+      return this.hw.objCall(sv,n.m,args)}
     if(sv&&sv.servo){
       switch(n.m){case 'attach':sv.pin=String(args[0]);this.hw.servoAttach(sv.pin);return 0;case 'detach':this.hw.servoDetach(sv.pin);return 0;
         case 'write':sv.ang=Math.max(0,Math.min(180,args[0]));this.hw.servoWrite(sv.pin,sv.ang);return 0;case 'read':return sv.ang;case 'attached':return sv.pin?1:0;case 'writeMicroseconds':return 0}
@@ -439,31 +460,31 @@ return {VM:VM,tokenize:tokenize};
 var BOARDS=[
 {id:'uno',n:'Arduino Uno / Nano',chip:'ATmega328P (AVR 8-bit)',clk:'16 MHz',v:5,logic:'5 V',adc:10,flash:'32 KB flash / 2 KB RAM',wifi:false,
  lang:'C/C++ (Arduino IDE)',bi:'13',biInv:false,
- pools:{do:['8','7','6','4'],di:['2','3','4','7'],pwm:['9','10','11','5'],ai:['A0','A1','A2']},aiN:3,consts:{},
+ pools:{do:['8','7','6','4'],di:['2','3','4','7'],pwm:['9','10','11','5'],ai:['A0','A1','A2']},aiN:3,consts:{},gp:['8','7','6','4','12','2','3','5','9','10','11'],i2c:{sda:'A4',scl:'A5'},imax:20,
  best:'เริ่มต้นง่ายที่สุด ตัวอย่างและหนังสือเยอะที่สุด ทนต่อการต่อผิด ๆ ถูก ๆ ได้ดี เหมาะกับพื้นฐานและงานสั่งงานง่าย ๆ§Easiest start, the most examples and books, forgiving of wiring mistakes. Good for basics and simple control jobs.',
  caut:'ไม่มี Wi‑Fi/Bluetooth ในตัว RAM น้อยมาก (2 KB) ส่งข้อมูลขึ้นเน็ตต้องเพิ่มโมดูล§No built-in Wi‑Fi/Bluetooth and very little RAM (2 KB). Going online needs an extra module.',
  buy:[{t:'Arduino Uno R3 (หรือบอร์ดเทียบเท่า) + สาย USB§Arduino Uno R3 (or compatible) + USB cable',q:'Arduino Uno R3',e:'Arduino Uno R3 board'},{t:'Arduino Nano (ตัวเล็ก เสียบเบรดบอร์ดได้)§Arduino Nano (small, fits a breadboard)',q:'Arduino Nano',e:'Arduino Nano board'}]},
 {id:'esp8266',n:'ESP8266 NodeMCU',chip:'ESP8266 (Tensilica L106 32-bit)',clk:'80/160 MHz',v:3.3,logic:'3.3 V',adc:10,flash:'4 MB flash / ~80 KB RAM',wifi:true,
  lang:'C/C++ (Arduino core) · MicroPython',bi:'2',biInv:true,
- pools:{do:['5','4','14','12'],di:['13','5','4','14'],pwm:['5','4','14','12'],ai:['A0']},aiN:1,consts:{D0:'16',D1:'5',D2:'4',D3:'0',D4:'2',D5:'14',D6:'12',D7:'13',D8:'15'},
+ pools:{do:['5','4','14','12'],di:['13','5','4','14'],pwm:['5','4','14','12'],ai:['A0']},aiN:1,consts:{D0:'16',D1:'5',D2:'4',D3:'0',D4:'2',D5:'14',D6:'12',D7:'13',D8:'15'},gp:['5','4','14','12','13','16','0','2','15'],i2c:{sda:'4',scl:'5'},imax:12,
  best:'Wi‑Fi ราคาประหยัด เหมาะงาน IoT ง่าย ๆ ส่งค่าขึ้นเซิร์ฟเวอร์§Low-cost Wi‑Fi. Good for simple IoT jobs that send readings to a server.',
  caut:'มีขาอนาล็อกตัวเดียว (A0) ขาใช้งานได้จำกัด ขาบางตัวมีผลตอนบูต ไฟ LED บนบอร์ดติดเมื่อขาเป็น LOW§Only one analog pin (A0) and few usable pins; some pins affect boot. The on-board LED lights when the pin is LOW.',
  buy:[{t:'บอร์ด ESP8266 NodeMCU (CP2102 หรือ CH340)§ESP8266 NodeMCU board (CP2102 or CH340)',q:'NodeMCU ESP8266',e:'NodeMCU ESP8266 development board'}]},
-{id:'esp32c3',ico:'🟪',n:'ESP32-C3 DevKit',chip:'ESP32-C3 (RISC-V 32-bit)',clk:'160 MHz',v:3.3,logic:'3.3 V',adc:12,flash:'4 MB flash / 400 KB RAM',wifi:true,
+{id:'esp32c3',ico:'🟪',n:'ESP32-C3 (Super Mini)',chip:'ESP32-C3 (RISC-V 32-bit)',clk:'160 MHz',v:3.3,logic:'3.3 V',adc:12,flash:'4 MB flash / 400 KB RAM',wifi:true,
  lang:'C/C++ (Arduino core / ESP-IDF) · MicroPython',bi:'8',biInv:true,
- pools:{do:['6','7','10','3'],di:['5','18','19','4'],pwm:['6','7','10','3'],ai:['0','1','4']},aiN:3,consts:{},
+ pools:{do:['6','7','10','3'],di:['5','21','20','4'],pwm:['6','7','10','3'],ai:['0','1','2']},aiN:3,consts:{},gp:['6','7','10','3','5','21','20','4','2','1','0'],i2c:{sda:'8',scl:'9'},imax:20,
  best:'Wi‑Fi + Bluetooth LE ราคาถูก ขนาดเล็ก รุ่นใหม่แทน ESP8266 ได้§Low-cost Wi‑Fi + Bluetooth LE in a small board; the modern replacement for ESP8266.',
- caut:'เลขขาและไฟ LED บนบอร์ดต่างกันตามรุ่นที่ซื้อ (บางรุ่นเป็น LED RGB) ตรวจผังขาของบอร์ดจริงก่อนต่อสาย ขาที่เลือกในหน้านี้เป็นตัวอย่าง§Pin numbers and the on-board LED differ by the exact board (some have an RGB LED). Check the pinout of your board before wiring; the pins here are examples.',
+ caut:'เลขขาและไฟ LED บนบอร์ดต่างกันตามรุ่นที่ซื้อ (บางรุ่นเป็น LED RGB) ตรวจผังขาของบอร์ดจริงก่อนต่อสาย ผังขาในหน้านี้อิงรุ่น Super Mini ซึ่งอาจต่างจากบอร์ดของคุณ§Pin numbers and the on-board LED differ by the exact board (some have an RGB LED). Check the pinout of your board before wiring; the pinout drawn here follows the Super Mini and may differ from yours.',
  buy:[{t:'ESP32-C3 DevKit (หรือ Super Mini)§ESP32-C3 DevKit (or Super Mini)',q:'ESP32-C3',e:'ESP32-C3 development board'}]},
 {id:'pico',ico:'🟩',n:'Raspberry Pi Pico (RP2040)',chip:'RP2040 (dual Cortex-M0+)',clk:'133 MHz',v:3.3,logic:'3.3 V',adc:10,flash:'2 MB flash / 264 KB RAM',wifi:false,
  lang:'C/C++ (Arduino‑Pico) · MicroPython',bi:'25',biInv:false,
- pools:{do:['15','14','13','12'],di:['16','17','18','19'],pwm:['15','14','13','12'],ai:['26','27','28']},aiN:3,consts:{A0:'26',A1:'27',A2:'28'},
+ pools:{do:['15','14','13','12'],di:['16','17','18','19'],pwm:['15','14','13','12'],ai:['26','27','28']},aiN:3,consts:{A0:'26',A1:'27',A2:'28'},gp:['15','14','13','12','11','10','9','8','7','6','3','2'],i2c:{sda:'4',scl:'5'},imax:12,
  best:'ราคาถูก แรง มี PIO ทำโปรโตคอลแปลก ๆ ได้ เรียน MicroPython ง่าย§Cheap and fast, with PIO for odd protocols and easy MicroPython learning.',
  caut:'ขา GPIO ทนได้ 3.3 V เท่านั้น ห้ามต่อสัญญาณ 5 V ตรง ๆ รุ่น Pico W มี Wi‑Fi§GPIO is 3.3 V only; never connect a 5 V signal directly. The Pico W adds Wi‑Fi.',
  buy:[{t:'Raspberry Pi Pico (หรือ Pico W ถ้าต้องการ Wi‑Fi)§Raspberry Pi Pico (or Pico W if you need Wi‑Fi)',q:'Raspberry Pi Pico',e:'Raspberry Pi Pico RP2040 board'}]},
 {id:'bluepill',ico:'🟦',n:'STM32 Blue Pill (F103)',chip:'STM32F103C8 (Cortex-M3 32-bit)',clk:'72 MHz',v:3.3,logic:'3.3 V (หลายขาทน 5 V§many pins 5 V tolerant)',adc:10,flash:'64 KB flash / 20 KB RAM',wifi:false,
  lang:'C/C++ (STM32duino) · STM32Cube',bi:'PC13',biInv:true,
- pools:{do:['PB12','PB13','PB14','PB15'],di:['PB8','PB9','PB5','PB4'],pwm:['PA8','PA9','PA10','PB6'],ai:['PA0','PA1','PA2']},aiN:3,consts:{PB12:'PB12',PB13:'PB13',PB14:'PB14',PB15:'PB15',PB8:'PB8',PB9:'PB9',PB5:'PB5',PB4:'PB4',PA8:'PA8',PA9:'PA9',PA10:'PA10',PB6:'PB6',PA0:'PA0',PA1:'PA1',PA2:'PA2',PC13:'PC13'},
+ pools:{do:['PB12','PB13','PB14','PB15'],di:['PB8','PB9','PB5','PB4'],pwm:['PA8','PA9','PA10','PB6'],ai:['PA0','PA1','PA2']},aiN:3,gp:['PB12','PB13','PB14','PB15','PA8','PA9','PA10','PB8','PB9','PB5','PB4','PB3'],i2c:{sda:'PB7',scl:'PB6'},imax:8,consts:{PB12:'PB12',PB13:'PB13',PB14:'PB14',PB15:'PB15',PB8:'PB8',PB9:'PB9',PB5:'PB5',PB4:'PB4',PA8:'PA8',PA9:'PA9',PA10:'PA10',PB6:'PB6',PA0:'PA0',PA1:'PA1',PA2:'PA2',PC13:'PC13'},
  best:'ตัวควบคุมตระกูลอุตสาหกรรมราคาประหยัด มีไทเมอร์/ADC เยอะ เป็นก้าวแรกสู่ STM32 ขนาดใหญ่§A low-cost taste of the industrial STM32 family, with plenty of timers and ADC. A first step toward larger STM32 parts.',
  caut:'บอร์ดเลียนแบบบางรุ่นมีชิปไม่ตรงสเปกหรือบูตโหลดเดอร์ไม่มี แนะนำซื้อพร้อมตัวโปรแกรม ST‑Link§Some clone boards have off-spec chips or no bootloader. Buy it with an ST‑Link programmer.',
  buy:[{t:'บอร์ด STM32 Blue Pill (STM32F103C8T6)§STM32 Blue Pill board (STM32F103C8T6)',q:'STM32F103C8T6 Blue Pill',e:'STM32F103C8T6 Blue Pill'},{t:'ตัวโปรแกรม ST‑Link V2§ST‑Link V2 programmer',q:'ST-Link V2',e:'ST-Link V2 programmer'}]}
@@ -607,76 +628,908 @@ var LABS=[
  parts:[P_TMP,P_SOIL,P_LDR,P_BB,P_MM],next:'ต่อยอด: ไปต่อที่ Gateway Lab (ESP32 → AWS → CoreDash) หรือ Modbus guide สำหรับงานโรงงาน§Next: continue to Gateway Lab (ESP32 → AWS → CoreDash) or the Modbus guide for plant work.',link:'modbus'}
 ];
 
-/* ===== Simulator: hardware model, components, runner ===== */
+/* ===== Extra labs 21-33: new inputs/outputs and real circuit values ===== */
+var P_RES={t:'ชุดตัวต้านทาน 1/4 W (47 Ω – 100 kΩ)§Resistor assortment 1/4 W (47 Ω – 100 kΩ)',q:'ชุดตัวต้านทาน 1/4W',e:'resistor assortment kit 1/4W'};
+var P_RGB={t:'RGB LED 5 มม. (ขั้วลบร่วม) + ตัวต้านทาน 220 Ω × 3§5 mm RGB LED (common cathode) + 3 × 220 Ω',q:'RGB LED 5mm common cathode',e:'RGB LED 5mm common cathode'};
+var P_7SEG={t:'7-segment 1 หลัก (ขั้วลบร่วม) + ตัวต้านทาน 220 Ω × 7§1-digit 7-segment (common cathode) + 7 × 220 Ω',q:'7 segment 1 หลัก common cathode',e:'1 digit 7 segment display common cathode'};
+var P_LCD={t:'จอ LCD 1602 พร้อมโมดูล I2C§LCD 1602 with I2C backpack',q:'LCD 1602 I2C',e:'LCD 1602 I2C module'};
+var P_NEO={t:'NeoPixel / WS2812B แบบแท่ง 8 ดวง§NeoPixel / WS2812B 8-LED stick',q:'WS2812B 8 bit stick',e:'WS2812B 8 LED stick'};
+var P_DHT={t:'DHT11 โมดูลวัดอุณหภูมิและความชื้น§DHT11 temperature and humidity module',q:'DHT11 โมดูล',e:'DHT11 sensor module'};
+var P_NTC={t:'เทอร์มิสเตอร์ NTC 10 kΩ + ตัวต้านทาน 10 kΩ§10 kΩ NTC thermistor + 10 kΩ resistor',q:'NTC 10k เทอร์มิสเตอร์',e:'NTC 10k thermistor'};
+var P_JOY={t:'โมดูลจอยสติ๊ก 2 แกน§2-axis joystick module',q:'joystick module arduino',e:'joystick module KY-023'};
+var P_ENC={t:'Rotary encoder โมดูล KY-040§KY-040 rotary encoder module',q:'rotary encoder KY-040',e:'KY-040 rotary encoder'};
+var P_IR={t:'โมดูลเซนเซอร์กีดขวางอินฟราเรด§IR obstacle avoidance sensor module',q:'IR obstacle sensor',e:'IR obstacle avoidance sensor module'};
+var P_GAS={t:'โมดูลเซนเซอร์แก๊ส MQ-2§MQ-2 gas sensor module',q:'MQ-2 gas sensor',e:'MQ-2 gas sensor module'};
+var P_FLAME={t:'โมดูลเซนเซอร์เปลวไฟ§Flame sensor module',q:'flame sensor module',e:'flame sensor module'};
+var P_SND={t:'โมดูลเซนเซอร์เสียง§Sound sensor module',q:'sound sensor module',e:'sound detection sensor module'};
+var P_NPN={t:'ทรานซิสเตอร์ 2N2222 + ไดโอด 1N4007 + ตัวต้านทาน 1 kΩ§2N2222 transistor + 1N4007 diode + 1 kΩ resistor',q:'2N2222 1N4007',e:'2N2222 transistor 1N4007 diode kit'};
+var LABS2=[
+{id:'rled',lvl:1,ico:'🔦',t:'ตัวต้านทานกับ LED (กฎของโอห์ม)§Resistors and LEDs (Ohm’s law)',
+ d:'ทำไม LED ต้องมีตัวต้านทาน ลองเปลี่ยนค่า R ในกล่อง "อุปกรณ์ในวงจร" แล้วดูกระแสที่คำนวณได้ เทียบกับค่าที่โค้ดคำนวณ§Why does an LED need a resistor? Change R in the "Circuit parts" card and compare the current with what the code calculates.',
+ roles:{LED:'do'},comps:[{c:'led',pin:'LED',col:'red',R:220}],
+ code:'const float VF = 2.0;        // red LED forward voltage (V)\nconst float R_OHM = 220.0;   // must match the resistor in the circuit\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED, OUTPUT);\n  digitalWrite(LED, HIGH);\n  // Ohm: I = (Vpin - Vf) / R\n  float amps = (VREF - VF) / R_OHM;\n  Serial.print("Expected current = ");\n  Serial.print(amps * 1000.0);\n  Serial.println(" mA");\n  Serial.println("Try R = 0, 47, 220, 10000 in the circuit card");\n}\n\nvoid loop() {\n}',
+ notes:['I = (V − Vf) ÷ R LED สีแดงมี Vf ≈ 2 V ถ้า R เล็ก กระแสพุ่ง§I = (V − Vf) ÷ R. A red LED has Vf ≈ 2 V, so a small R lets the current soar','ขาดิจิทัลรับกระแสได้จำกัด (ดูการ์ด LED ว่าเกินหรือไม่) ใส่ R 0 Ω แล้ว LED จะไหม้§A pin can only supply so much current (the LED card tells you); with R = 0 Ω the LED burns out','R สูงเกินไป (เช่น 10 kΩ) ทำให้ LED หรี่มาก§Too large an R (10 kΩ) makes the LED very dim'],
+ parts:[P_LED,P_RES,P_BB,P_MM],next:'ต่อยอด: เลือก R ให้เหมาะกับ LED สีอื่นและบอร์ดแรงดัน 3.3 V§Next: choose R for other LED colours and for 3.3 V boards.'},
+{id:'rgb',lvl:1,ico:'🌈',t:'ผสมสีด้วย RGB LED§Colour mixing with an RGB LED',
+ d:'RGB LED มี LED 3 ดวงในตัวเดียว ใช้ PWM 3 ขาผสมสี ลองเปลี่ยน R และดูว่าสีน้ำเงินต่างจากสีแดงอย่างไรที่ 3.3 V§An RGB LED holds three LEDs. Three PWM pins mix the colour. Change R and see how blue differs from red at 3.3 V.',
+ roles:{RP:'pwm',GP:'pwm',BP:'pwm'},comps:[{c:'rgb',pins:{r:'RP',g:'GP',b:'BP'}}],
+ code:'void setColor(int r, int g, int b) {\n  analogWrite(RP, r);\n  analogWrite(GP, g);\n  analogWrite(BP, b);\n}\n\n// pos 0..767 walks around the colour wheel\nvoid wheel(int pos) {\n  if (pos < 256) {\n    setColor(255 - pos, pos, 0);\n  } else if (pos < 512) {\n    pos -= 256;\n    setColor(0, 255 - pos, pos);\n  } else {\n    pos -= 512;\n    setColor(pos, 0, 255 - pos);\n  }\n}\n\nvoid setup() {\n  pinMode(RP, OUTPUT);\n  pinMode(GP, OUTPUT);\n  pinMode(BP, OUTPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i < 768; i += 6) {\n    wheel(i);\n    delay(15);\n  }\n}',
+ notes:['แต่ละสีมี Vf ต่างกัน (แดง ≈ 1.9 V, เขียว ≈ 2.2 V, น้ำเงิน ≈ 3 V) จึงต้องปรับ R ต่อสีจึงจะสมดุลจริง§Each colour has its own Vf (red ≈ 1.9 V, green ≈ 2.2 V, blue ≈ 3 V), so real builds tune R per colour','ที่ 3.3 V สีน้ำเงินแทบไม่ติด เพราะแรงดันเหลือเหนือ Vf น้อยมาก§At 3.3 V blue barely lights because there is little voltage above its Vf','ใช้ขา PWM เท่านั้น§Only PWM pins can mix the colour'],
+ parts:[P_RGB,P_RES,P_BB],next:'ต่อยอด: ไฟตกแต่งที่เปลี่ยนสีตามอุณหภูมิหรือสถานะระบบ§Next: mood lighting that changes colour with temperature or system state.'},
+{id:'irstop',lvl:1,ico:'🚧',t:'เซนเซอร์กีดขวาง IR หยุดพัดลม§IR obstacle sensor stops a fan',
+ d:'โมดูล IR ส่งสัญญาณ LOW เมื่อมีสิ่งกีดขวาง ใช้หยุดมอเตอร์ที่ขับด้วยทรานซิสเตอร์§The IR module outputs LOW when something blocks it; use it to stop a transistor-driven motor.',
+ roles:{IRS:'di',FAN:'pwm',LED:'do'},comps:[{c:'ir',pin:'IRS'},{c:'motor',pin:'FAN'},{c:'led',pin:'LED',col:'red'}],
+ code:'void setup() {\n  pinMode(IRS, INPUT);\n  pinMode(FAN, OUTPUT);\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(IRS) == LOW) {   // obstacle detected\n    analogWrite(FAN, 0);\n    digitalWrite(LED, HIGH);\n  } else {\n    analogWrite(FAN, 200);\n    digitalWrite(LED, LOW);\n  }\n}',
+ notes:['เอาต์พุตโมดูล IR เป็น active-LOW: พบวัตถุ = LOW§The IR module output is active-LOW: object = LOW','มอเตอร์ไม่ต่อตรงกับขาบอร์ด ใช้ทรานซิสเตอร์ขับ ดูแบตเตอรี่ภายนอกในวงจร§The motor is never wired straight to a pin: a transistor drives it from an external battery','ปรับความไวด้วยตัวต้านทานปรับค่าบนโมดูลจริง§On the real module you tune range with its trimmer'],
+ parts:[P_IR,P_FAN,P_LED,P_BB],next:'ต่อยอด: ระบบหยุดสายพานเมื่อมีสิ่งกีดขวาง (ต้องมีวงจรความปลอดภัยแยกต่างหาก)§Next: stop a conveyor when blocked (needs a separate safety circuit).'},
+{id:'clap',lvl:1,ico:'👏',t:'ปรบมือเปิด–ปิดไฟ§Clap to toggle a light',
+ d:'โมดูลเสียงส่ง HIGH เมื่อเสียงดังเกินระดับที่ตั้ง ใช้สลับสถานะไฟพร้อมหน่วงกันสัญญาณซ้ำ§The sound module goes HIGH above a set loudness; toggle a light and add a short delay to ignore echoes.',
+ roles:{SND:'di',LED:'do'},comps:[{c:'sound',pins:{do:'SND'}},{c:'led',pin:'LED',col:'yellow'}],
+ code:'int lightOn = 0;\n\nvoid setup() {\n  pinMode(SND, INPUT);\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(SND) == HIGH) {\n    lightOn = !lightOn;              // flip state\n    digitalWrite(LED, lightOn);\n    delay(300);                      // ignore echoes\n  }\n}',
+ notes:['ลองเลื่อนความดังเสียงให้เกินเส้นตั้งค่า แล้วดูไฟสลับ§Push the loudness above the threshold and watch the light toggle','delay(300) กันการนับเสียงก้องซ้ำ§delay(300) stops echoes counting twice','เซนเซอร์เสียงจริงไวต่อเสียงรบกวน ต้องปรับตัวต้านทานบนโมดูล§Real sound sensors are twitchy; tune the trimmer on the module'],
+ parts:[P_SND,P_LED,P_BB],next:'ต่อยอด: สวิตช์เสียงในห้องประชุม หรือสัญญาณเตือนเสียงดังเกิน§Next: a noise-level warning light.'},
+{id:'seg7',lvl:2,ico:'🔢',t:'นับเลข 0–9 บน 7-segment§Count 0–9 on a 7-segment display',
+ d:'ใช้ขาดิจิทัล 7 ขาคุมแต่ละเซกเมนต์ ตารางค่าบิตแทนรูปตัวเลข และ R ต่อเซกเมนต์ละตัว§Seven digital pins drive the segments. A bit table holds each digit shape, with one resistor per segment.',
+ roles:{SA:'do',SB:'do',SC:'do',SD:'do',SE:'do',SF:'do',SG:'do'},comps:[{c:'seg7',pins:{a:'SA',b:'SB',c:'SC',d:'SD',e:'SE',f:'SF',g:'SG'}}],
+ code:'// bit0 = segment a ... bit6 = segment g (common cathode)\nconst byte DIG[10] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F};\nint segPins[7] = {SA, SB, SC, SD, SE, SF, SG};\n\nvoid show(int n) {\n  for (int i = 0; i < 7; i++) {\n    digitalWrite(segPins[i], bitRead(DIG[n], i));\n  }\n}\n\nvoid setup() {\n  for (int i = 0; i < 7; i++) pinMode(segPins[i], OUTPUT);\n}\n\nvoid loop() {\n  for (int n = 0; n < 10; n++) {\n    show(n);\n    delay(600);\n  }\n}',
+ notes:['ขั้วลบร่วม (common cathode): ต่อ GND ร่วม แล้วส่ง HIGH เพื่อให้เซกเมนต์ติด§Common cathode: one shared GND; send HIGH to light a segment','ต้องมี R ทุกเซกเมนต์ ถ้าใช้ตัวเดียวร่วม ความสว่างจะเปลี่ยนตามจำนวนเซกเมนต์ที่ติด§Every segment needs its own R; one shared R makes brightness change with the number of segments lit','กินขาดิจิทัลถึง 7 ขา งานจริงมักใช้ชิป shift register หรือจอ I2C§It uses 7 pins; real projects often use a shift register or an I2C display'],
+ parts:[P_7SEG,P_RES,P_BB],next:'ต่อยอด: ตัวนับชิ้นงาน หรือแสดงค่า 0–9§Next: a piece counter or a single-digit readout.'},
+{id:'lcd',lvl:2,ico:'🖥',t:'จอ LCD 16x2 แสดงค่า (I2C)§16x2 LCD readout (I2C)',
+ d:'จอ LCD ต่อเพียง 4 สาย (I2C) แสดงข้อความและค่าจากโพเทนชิโอมิเตอร์แบบสด§The LCD needs only four wires (I2C) and shows text plus a live pot reading.',
+ roles:{POT:'ai'},comps:[{c:'lcd'},{c:'pot',pin:'POT'}],
+ code:'#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);   // I2C address, columns, rows\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n  lcd.setCursor(0, 0);\n  lcd.print("CoreDash MCU Lab");\n}\n\nvoid loop() {\n  int raw = analogRead(POT);\n  int pct = map(raw, 0, ADC_MAX, 0, 100);\n  lcd.setCursor(0, 1);\n  lcd.print("Pot = ");\n  lcd.print(pct);\n  lcd.print("%   ");          // spaces erase old digits\n  delay(200);\n}',
+ notes:['I2C ใช้ 2 สาย SDA/SCL ขาตายตัวตามบอร์ด (ดูผังการต่อสาย)§I2C uses two wires, SDA/SCL, on fixed pins per board (see the wiring table)','ที่อยู่ 0x27 บางโมดูลเป็น 0x3F ถ้าจอไม่ขึ้นให้ลองเปลี่ยน§The address is 0x27; some modules use 0x3F. Try the other if the screen stays blank','จอ 16x2 ใช้ไฟ 5 V บนบอร์ด 3.3 V ให้ต่อขา VCC เข้า 5 V§The LCD runs on 5 V; on 3.3 V boards connect VCC to the 5 V pin'],
+ parts:[P_LCD,P_POT,P_BB],next:'ต่อยอด: หน้าจอแสดงสถานะในตู้ควบคุม§Next: a status display on a control box.'},
+{id:'neo',lvl:2,ico:'📶',t:'แถบไฟ NeoPixel วัดระดับ§NeoPixel level meter',
+ d:'NeoPixel ใช้สายข้อมูลเส้นเดียวคุม LED หลายดวง หมุนโพเทนชิโอมิเตอร์เพื่อเลื่อนระดับสีเขียว–ส้ม–แดง§NeoPixels take one data wire for many LEDs. Turn the pot to move a green–orange–red bar.',
+ roles:{DIN:'do',POT:'ai'},comps:[{c:'neo',pin:'DIN'},{c:'pot',pin:'POT'}],
+ code:'#include <Adafruit_NeoPixel.h>\n\nAdafruit_NeoPixel strip(8, DIN, NEO_GRB + NEO_KHZ800);\n\nvoid setup() {\n  strip.begin();\n  strip.setBrightness(60);     // keep current low\n  strip.show();\n}\n\nvoid loop() {\n  int lit = map(analogRead(POT), 0, ADC_MAX, 0, 8);\n  for (int i = 0; i < 8; i++) {\n    if (i < lit) {\n      int c = i < 5 ? strip.Color(0, 255, 0) : (i < 7 ? strip.Color(255, 140, 0) : strip.Color(255, 0, 0));\n      strip.setPixelColor(i, c);\n    } else {\n      strip.setPixelColor(i, 0);\n    }\n  }\n  strip.show();\n  delay(30);\n}',
+ notes:['LED แต่ละดวงกินได้ถึง ~60 mA ที่สีขาวเต็มความสว่าง จึงใช้ setBrightness ลดกระแส§Each LED can draw about 60 mA at full white, so setBrightness keeps current down','WS2812 ใช้ไฟ 5 V บอร์ด 3.3 V ควรมีตัวแปลงระดับสัญญาณ§WS2812 runs on 5 V; a 3.3 V board should use a level shifter','ไลบรารีจริงคือ Adafruit NeoPixel ตัวจำลองนี้รองรับคำสั่งหลักเท่านั้น§The real library is Adafruit NeoPixel; this simulator supports the main calls only'],
+ parts:[P_NEO,P_POT,P_BB],next:'ต่อยอด: ไฟแสดงระดับน้ำ หรือระดับแบตเตอรี่§Next: a water or battery level bar.'},
+{id:'dht',lvl:2,ico:'🌡',t:'DHT11 วัดอุณหภูมิและความชื้น§DHT11 temperature and humidity',
+ d:'อ่านเซนเซอร์ดิจิทัลผ่านไลบรารี DHT แล้วแสดงบนจอ LCD และ Serial§Read a digital sensor through the DHT library and show it on the LCD and Serial.',
+ roles:{DPIN:'di'},comps:[{c:'dht',pin:'DPIN'},{c:'lcd'}],
+ code:'#include <DHT.h>\n#include <LiquidCrystal_I2C.h>\n\nDHT dht(DPIN, DHT11);\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid setup() {\n  Serial.begin(115200);\n  dht.begin();\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  float t = dht.readTemperature();\n  float h = dht.readHumidity();\n  lcd.setCursor(0, 0);\n  lcd.print("Temp: ");\n  lcd.print(t, 0);\n  lcd.print(" C   ");\n  lcd.setCursor(0, 1);\n  lcd.print("Humid: ");\n  lcd.print(h, 0);\n  lcd.print(" %  ");\n  Serial.print("T="); Serial.print(t);\n  Serial.print(" H="); Serial.println(h);\n  delay(1000);                 // DHT11 is slow: about 1 reading per second\n}',
+ notes:['DHT11 ใช้สายข้อมูลเส้นเดียว และอ่านได้ช้า (ราว 1 ครั้ง/วินาที)§DHT11 uses one data wire and is slow (about one reading per second)','ความละเอียด 1 °C ความคลาดเคลื่อน ±2 °C งานที่ต้องแม่นกว่านี้ใช้ DHT22 หรือ SHT31§1 °C resolution and ±2 °C error; use DHT22 or SHT31 when you need better','ค่าที่เห็นมาจากแถบเลื่อนในการ์ดเซนเซอร์§The values come from the sliders on the sensor card'],
+ parts:[P_DHT,P_LCD,P_BB],next:'ต่อยอด: ส่งค่าอุณหภูมิ/ความชื้นขึ้นระบบ (บทที่ 20) และเฝ้าโรงเรือน§Next: send the readings online (lab 20) and watch a greenhouse.'},
+{id:'ntc',lvl:2,ico:'🧮',t:'เทอร์มิสเตอร์ NTC คำนวณอุณหภูมิ§NTC thermistor temperature maths',
+ d:'แปลงค่า ADC เป็นความต้านทานแล้วเป็นอุณหภูมิด้วยสมการ B-parameter เปลี่ยน R อนุกรมในวงจรแล้วดูว่าโค้ดผิดเพราะอะไร§Turn an ADC reading into resistance and then temperature with the B-parameter equation. Change the series R in the circuit and see why the code goes wrong.',
+ roles:{NTC:'ai'},comps:[{c:'ntc',pin:'NTC'}],
+ code:'const float R_FIXED = 10000.0;   // must equal the series resistor in the circuit\nconst float R0 = 10000.0;        // NTC at 25 C\nconst float B_VAL = 3950.0;\nconst float T0 = 298.15;         // 25 C in kelvin\n\nvoid setup() {\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  int raw = analogRead(NTC);\n  // NTC is on the GND side of the divider\n  float rn = R_FIXED * raw / (ADC_MAX - raw);\n  float tK = 1.0 / (1.0 / T0 + log(rn / R0) / B_VAL);\n  float tC = tK - 273.15;\n  Serial.print("raw="); Serial.print(raw);\n  Serial.print("  Rntc="); Serial.print(rn);\n  Serial.print("  T="); Serial.print(tC);\n  Serial.println(" C");\n  delay(500);\n}',
+ notes:['แรงดันที่ขา = Vcc × Rntc ÷ (Rfixed + Rntc) ความร้อนเพิ่ม R ของ NTC ลด แรงดันจึงลดลง§Pin voltage = Vcc × Rntc ÷ (Rfixed + Rntc); hotter means lower Rntc, so the voltage drops','ถ้าแก้ R ในวงจรเป็น 1 kΩ แต่ไม่แก้ R_FIXED ในโค้ด ค่าอุณหภูมิจะผิด§If you change R to 1 kΩ in the circuit but not in R_FIXED, the temperature is wrong','NTC ไม่เป็นเส้นตรง สมการ B-parameter ใช้ได้ดีใกล้ 25 °C§An NTC is non-linear; the B equation is best near 25 °C'],
+ parts:[P_NTC,P_RES,P_BB,P_MM],next:'ต่อยอด: เทอร์โมมิเตอร์ราคาถูกสำหรับตู้แช่ หรือกันความร้อนเกิน§Next: a cheap thermometer for a cold box or an over-temperature guard.'},
+{id:'joy',lvl:2,ico:'🕹',t:'จอยสติ๊กคุมเซอร์โว§Joystick controls a servo',
+ d:'จอยสติ๊กมีโพเทนชิโอมิเตอร์ 2 ตัว (แกน X/Y) และปุ่มกด อ่านด้วย ADC สองช่อง§A joystick is two potentiometers (X/Y) plus a button, read with two ADC channels.',
+ roles:{JX:'ai',JY:'ai',JS:'di',SRV:'pwm'},comps:[{c:'joy',pins:{vrx:'JX',vry:'JY',sw:'JS'}},{c:'servo',pin:'SRV'}],
+ code:'#include <Servo.h>\nServo arm;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(JS, INPUT_PULLUP);\n  arm.attach(SRV);\n}\n\nvoid loop() {\n  int x = analogRead(JX);\n  int y = analogRead(JY);\n  int angle = map(x, 0, ADC_MAX, 0, 180);\n  if (digitalRead(JS) == LOW) {\n    angle = 90;                       // press = centre\n  }\n  arm.write(angle);\n  Serial.print("x="); Serial.print(x);\n  Serial.print(" y="); Serial.print(y);\n  Serial.print(" angle="); Serial.println(angle);\n  delay(50);\n}',
+ notes:['กลางจอยให้ค่าประมาณครึ่งหนึ่งของ ADC_MAX§The stick at rest reads about half of ADC_MAX','ปุ่มกดของจอยสติ๊กเป็น active-LOW ใช้ INPUT_PULLUP§The joystick button is active-LOW, so use INPUT_PULLUP','ใช้ขาอนาล็อก 2 ขา บอร์ด ESP8266 จึงทำบทนี้ไม่ได้§It needs two analog pins, so the ESP8266 cannot run this lab'],
+ parts:[P_JOY,P_SRV,P_BB],next:'ต่อยอด: แขนกลเล็ก ๆ หรือรีโมตควบคุมหุ่นยนต์§Next: a small robot arm or a remote control.'},
+{id:'enc',lvl:2,ico:'🎚',t:'Rotary encoder ปรับความสว่าง§Rotary encoder dimmer',
+ d:'Encoder ส่งสัญญาณ 2 เฟสตามทิศทางการหมุน เทียบ CLK กับ DT เพื่อรู้ว่าหมุนซ้ายหรือขวา§An encoder gives two phase-shifted signals. Compare CLK with DT to know the turning direction.',
+ roles:{CLK:'di',DT:'di',SW:'di',LED:'pwm'},comps:[{c:'enc',pins:{clk:'CLK',dt:'DT',sw:'SW'}},{c:'led',pin:'LED',col:'orange'}],
+ code:'int value = 50;\nint lastClk = HIGH;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(CLK, INPUT_PULLUP);\n  pinMode(DT, INPUT_PULLUP);\n  pinMode(SW, INPUT_PULLUP);\n  pinMode(LED, OUTPUT);\n  analogWrite(LED, value);\n}\n\nvoid loop() {\n  int clk = digitalRead(CLK);\n  if (clk != lastClk && clk == LOW) {      // CLK falling edge\n    if (digitalRead(DT) == HIGH) value += 10;   // clockwise\n    else value -= 10;                            // counter-clockwise\n    value = constrain(value, 0, 255);\n    analogWrite(LED, value);\n    Serial.println(value);\n  }\n  lastClk = clk;\n  if (digitalRead(SW) == LOW) {             // press = off\n    value = 0;\n    analogWrite(LED, 0);\n    delay(200);\n  }\n}',
+ notes:['ใช้ปุ่ม "หมุนตามเข็ม/ทวนเข็ม" ในการ์ด Encoder§Use the clockwise / counter-clockwise buttons on the Encoder card','งานจริงมักใช้ interrupt เพื่อไม่พลาดการหมุนเร็ว ตัวจำลองนี้ใช้การ polling§Real projects often use interrupts so fast turns are not missed; this simulator uses polling','ปุ่มหมุนมีสัญญาณกระเด้ง (bounce) ควรกรองด้วยโค้ดหรือตัวเก็บประจุ§Encoders bounce; filter with code or a capacitor'],
+ parts:[P_ENC,P_LED,P_BB],next:'ต่อยอด: ปุ่มปรับค่าบนหน้าจอเมนูของเครื่อง§Next: a menu dial for a machine front panel.'},
+{id:'gas',lvl:2,ico:'🔔',t:'เตือนแก๊สและเปลวไฟ (เบื้องต้น)§Gas and flame early warning',
+ d:'อ่านค่าแก๊สแบบอนาล็อกและเปลวไฟแบบดิจิทัล เตือนด้วยเสียงและไฟ (ใช้เป็นอุปกรณ์เตือนเบื้องต้นเท่านั้น)§Read gas (analog) and flame (digital), then warn with a buzzer and a light. Use it as an early hint only.',
+ roles:{GAS:'ai',FLM:'di',BUZ:'pwm',LED:'do'},comps:[{c:'gas',pins:{ao:'GAS'}},{c:'flame',pins:{do:'FLM'}},{c:'buzzer',pin:'BUZ'},{c:'led',pin:'LED',col:'red'}],
+ code:'void setup() {\n  Serial.begin(115200);\n  pinMode(FLM, INPUT);\n  pinMode(LED, OUTPUT);\n  pinMode(BUZ, OUTPUT);\n}\n\nvoid loop() {\n  int gas = map(analogRead(GAS), 0, ADC_MAX, 0, 100);\n  int fire = (digitalRead(FLM) == LOW);      // module pulls LOW on flame\n\n  if (fire) {\n    tone(BUZ, 2500);                         // fast high alarm\n    digitalWrite(LED, HIGH);\n  } else if (gas > 60) {\n    tone(BUZ, 800);                          // gas warning\n    digitalWrite(LED, HIGH);\n  } else {\n    noTone(BUZ);\n    digitalWrite(LED, LOW);\n  }\n  Serial.print("gas="); Serial.print(gas);\n  Serial.print(" fire="); Serial.println(fire);\n  delay(200);\n}',
+ notes:['เซนเซอร์ MQ-2 ต้องอุ่นเครื่องและปรับเทียบ ค่าที่ได้เป็นแนวโน้มไม่ใช่ความเข้มข้นแม่นยำ§MQ-2 needs warm-up and calibration; it shows a trend, not an exact concentration','นี่ไม่ใช่อุปกรณ์ความปลอดภัยชีวิต งานจริงใช้เครื่องตรวจจับที่ได้มาตรฐาน§This is not a life-safety device; real protection needs certified detectors','ใช้ปรับเทียบด้วยตัวต้านทานปรับค่าบนโมดูล (เลื่อนแถบความไว)§Tune with the trimmer on the module (the sensitivity slider)'],
+ parts:[P_GAS,P_FLAME,P_BUZ,P_LED,P_BB],next:'ต่อยอด: ดูเครื่องตรวจจับแก๊สและควันที่ได้มาตรฐานใน Picks§Next: see certified gas and smoke detectors in Picks.'},
+{id:'npnfan',lvl:2,ico:'🌀',t:'ทรานซิสเตอร์ขับพัดลม (ปรับ Rb)§Transistor fan driver (tune Rb)',
+ d:'ขาบอร์ดจ่ายกระแสน้อย ต้องให้ทรานซิสเตอร์สวิตช์กระแสพัดลมแทน ลองเปลี่ยน Rb เป็น 47 kΩ แล้วดูว่าพัดลมอ่อนลงเพราะอะไร§A pin supplies little current, so a transistor switches the fan instead. Set Rb to 47 kΩ and see why the fan slows down.',
+ roles:{FAN:'pwm',POT:'ai'},comps:[{c:'motor',pin:'FAN'},{c:'pot',pin:'POT'}],
+ code:'void setup() {\n  Serial.begin(115200);\n  pinMode(FAN, OUTPUT);\n}\n\nvoid loop() {\n  int raw = analogRead(POT);\n  int duty = map(raw, 0, ADC_MAX, 0, 255);\n  analogWrite(FAN, duty);               // PWM to the transistor base\n  Serial.print("duty="); Serial.println(duty);\n  delay(100);\n}',
+ notes:['ทรานซิสเตอร์ขยายกระแส: Ib ≈ Ic ÷ hFE ต้องมี Ib พอ ไม่งั้นไม่อิ่มตัว§A transistor amplifies current: Ib ≈ Ic ÷ hFE. Without enough Ib it cannot saturate','ไดโอด 1N4007 คร่อมมอเตอร์ดูดแรงดันกระชากเมื่อปิด§The 1N4007 across the motor absorbs the voltage spike when it turns off','ไฟเลี้ยงมอเตอร์มาจากแบตภายนอก ต่อ GND ร่วมกับบอร์ด§The motor runs from the external battery, with a common GND to the board'],
+ parts:[P_NPN,P_FAN,P_POT,P_BB],next:'ต่อยอด: คุมพัดลมตู้ควบคุม หรือปั๊มเล็ก ๆ ด้วย MOSFET§Next: fan or small pump control with a MOSFET.'}
+];
+LABS2.forEach(function(l){LABS.push(l)});
+
+/* ===== 3D helpers + realistic boards (real header pinouts, USB, chips). Unit = 2.54 mm (one header pitch). ===== */
+var G3=(function(){
+var H={};
+H.M=function(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.12},o||{}))};
+H.box=function(w,h,d,c,x,y,z,o){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),H.M(c,o));m.position.set(x||0,y||0,z||0);return m};
+H.cyl=function(r,h,c,x,y,z,seg,o){var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg||20),H.M(c,o));m.position.set(x||0,y||0,z||0);return m};
+H.sph=function(r,c,x,y,z,o){var m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),H.M(c,o));m.position.set(x||0,y||0,z||0);return m};
+/* flat canvas-textured plane lying on a surface. draw(ctx,px) paints in pixel coords, px = pixels per unit */
+H.flat=function(w,d,px,draw,opt){
+  opt=opt||{};var cv=document.createElement('canvas');cv.width=Math.max(8,Math.round(w*px));cv.height=Math.max(8,Math.round(d*px));
+  var g=cv.getContext('2d');if(opt.bg){g.fillStyle=opt.bg;g.fillRect(0,0,cv.width,cv.height)}
+  draw(g,px,cv);var t=new THREE.CanvasTexture(cv);t.anisotropy=4;if(THREE.sRGBEncoding)t.encoding=THREE.sRGBEncoding;
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({map:t,transparent:!opt.bg,depthWrite:false}));
+  m.rotation.x=-Math.PI/2;m.userData.cv=cv;m.userData.tex=t;m.userData.g=g;m.userData.px=px;return m;
+};
+H.text=function(str,w,d,o){o=o||{};return H.flat(w,d,o.px||40,function(g,px,cv){
+  g.font=(o.bold===false?'':'bold ')+Math.round((o.size||0.7)*px)+'px "Noto Sans Thai",Tahoma,Arial,sans-serif';g.fillStyle=o.color||'#dfe9ff';g.textAlign=o.align||'center';g.textBaseline='middle';
+  g.fillText(str,(o.align==='left'?2:o.align==='right'?cv.width-2:cv.width/2),cv.height/2)})};
+H.tube=function(pts,col,r){var cu=new THREE.CatmullRomCurve3(pts.map(function(p){return new THREE.Vector3(p[0],p[1],p[2])}));
+  var m=new THREE.Mesh(new THREE.TubeGeometry(cu,Math.max(12,pts.length*8),r||0.13,6,false),H.M(col,{roughness:.5}));return m};
+/* ---------- resistor helpers ---------- */
+H.BANDC=[0x111111,0x7a3b10,0xd32020,0xff8c00,0xffe100,0x2fa52f,0x1f55d6,0x8a2be2,0x888888,0xf2f2f2];
+H.bands=function(v){
+  if(!(v>0))return [0];
+  var e=Math.floor(Math.log10(v)+1e-9),d,mul;
+  if(e<1){d=Math.round(v*10);mul=-1;if(v<1){d=Math.round(v*100);mul=-2}}else{d=Math.round(v/Math.pow(10,e-1));mul=e-1;if(d>=100){d=10;mul++}}
+  if(d<10){d=d*10;mul--}
+  var a=Math.floor(d/10),b=d%10;
+  return [a,b,mul,'tol'];
+};
+H.bandColor=function(b){if(b==='tol')return 0xd4af37;if(b===-1)return 0xd4af37;if(b===-2)return 0xc0c0c0;return H.BANDC[Math.max(0,Math.min(9,b))]};
+H.parseR=function(s){
+  s=String(s).trim().replace(/[Ωohm\s]/gi,'').replace(',','.');var m=/^([0-9]*\.?[0-9]+)([kKmMrR]?)$/.exec(s);if(!m)return NaN;
+  var v=parseFloat(m[1]);var u=m[2];if(u==='k'||u==='K')v*=1e3;else if(u==='M')v*=1e6;else if(u==='m')v*=1e-3;return v;
+};
+H.fmtR=function(v){if(v>=1e6)return +(v/1e6).toFixed(2)+' MΩ';if(v>=1e3)return +(v/1e3).toFixed(2)+' kΩ';return +v.toFixed(1)+' Ω'};
+/* build a resistor along x. returns group with legs ends at (-len/2-1,0) and (+len/2+1,0). setValue(v) recolours bands */
+H.resistor=function(v){
+  var g=new THREE.Group(),bd=H.cyl(0.42,2.6,0xd9c8a0,0,0,0,14);bd.rotation.z=Math.PI/2;g.add(bd);
+  [-1.3,1.3].forEach(function(x){var e=H.sph(0.44,0xd9c8a0,x,0,0);e.scale.set(.6,1,1);g.add(e)});
+  [-1,1].forEach(function(s){var h=H.cyl(0.07,1.2,0xbfbfbf,s*1.9,0,0,6);h.rotation.z=Math.PI/2;g.add(h);g.add(H.cyl(0.07,0.95,0xbfbfbf,s*2.5,-0.47,0,6))});
+  g.userData.bandMeshes=[];
+  g.userData.set=function(val){
+    g.userData.bandMeshes.forEach(function(b){g.remove(b)});g.userData.bandMeshes=[];
+    var bs=H.bands(val),xs=bs.length===1?[0]:[-0.95,-0.5,-0.05,0.85];
+    bs.forEach(function(b,i){var m=H.cyl(0.445,0.2,H.bandColor(b),xs[i],0,0,14);m.rotation.z=Math.PI/2;g.add(m);g.userData.bandMeshes.push(m)});
+  };
+  g.userData.set(v);return g;
+};
+/* ---------- boards ---------- */
+function seq(labels,x0,pitch){return labels.map(function(l,i){return {l:l,x:x0+i*(pitch||1)}})}
+var B={};
+B.uno={len:27,wid:21,col:0x1b6f9a,hdr:'f',
+ top:seq(['SCL','SDA','AREF','GND','D13','D12','D11','D10','D9','D8'],9.0).concat(seq(['D7','D6','D5','D4','D3','D2','D1','D0'],19.6)),
+ bot:seq(['NC','IOREF','RST','3V3','5V','GND','GND','VIN'],9.9).concat(seq(['A0','A1','A2','A3','A4','A5'],19.5)),
+ zt:-9.3,zb:9.3,name:'ARDUINO UNO R3',bled:{x:8.0,z:-6.6,c:0xffb000},
+ i2c:{sda:'A4',scl:'A5'},imax:20,
+ decor:function(g,L){
+  g.add(H.box(5.6,4.6,4.4,0xc9ccd1,-L/2+2.6,2.5,-0.2,{metalness:.7,roughness:.35}));        // USB-B
+  g.add(H.box(4.2,3.2,5.0,0x1a1a1a,-L/2+2.2,1.9,7.0));                                      // DC jack
+  g.add(H.box(7.2,1.2,1.8,0x161616,-L/2+21.0,1.2,-1.1));g.add(H.box(7.0,0.2,1.7,0x888888,-L/2+21.0,0.55,-1.1));  // ATmega DIP
+  g.add(H.box(1.1,0.7,1.6,0xbcbcbc,-L/2+12.4,1.0,2.3,{metalness:.8}));                       // crystal
+  g.add(H.box(2.2,0.35,2.2,0x222222,-L/2+10.2,0.8,-0.5));                                    // 16U2
+  g.add(H.cyl(0.55,0.5,0xd33,-L/2+9.3,0.85,-5.3));                                          // reset
+  return 'ATmega328P'}};
+B.esp8266={len:22.8,wid:12.2,col:0x1d2430,hdr:'m',
+ top:seq(['VIN','GND','RST','EN','3V3','GND','CLK','SD0','CMD','SD1','SD2','SD3','RSV','RSV','A0'],3.2),
+ bot:seq(['3V3','GND','TX','RX','D8','D7','D6','D5','GND','3V3','D4','D3','D2','D1','D0'],3.2),
+ zt:-4.5,zb:4.5,name:'NodeMCU ESP8266',bled:{x:19.6,z:3.2,c:0x3aa0ff,inv:1},
+ i2c:{sda:'D2',scl:'D1'},imax:12,
+ decor:function(g,L){
+  g.add(H.box(2.8,1.3,3.4,0xc9ccd1,-L/2+1.6,1.0,0,{metalness:.7}));                           // micro-USB
+  g.add(H.box(6.4,0.5,4.8,0x9aa0a8,L/2-3.6,0.9,0,{metalness:.8,roughness:.35}));            // ESP-12 shield
+  g.add(H.box(3.2,0.12,4.6,0xd8d8c8,L/2-0.6,0.62,0));                                       // antenna
+  g.add(H.box(1.6,0.3,1.6,0x151515,-L/2+5.6,0.8,0));                                        // CP2102
+  g.add(H.box(1.2,0.6,1.2,0x2a2a2a,-L/2+3.6,0.9,-3.4));g.add(H.box(1.2,0.6,1.2,0x2a2a2a,-L/2+3.6,0.9,3.4));
+  return 'ESP-12E'}};
+B.esp32c3={len:8.9,wid:7.1,col:0x2a2f39,hdr:'m',
+ top:seq(['IO5','IO6','IO7','IO8','IO9','IO10','IO20','IO21'],1.3),
+ bot:seq(['5V','GND','3V3','IO4','IO3','IO2','IO1','IO0'],1.3),
+ zt:-3.0,zb:3.0,name:'ESP32-C3 Super Mini',bled:{x:6.3,z:1.4,c:0x3aa0ff,inv:1},
+ i2c:{sda:'IO8',scl:'IO9'},imax:20,
+ decor:function(g,L){
+  g.add(H.box(1.5,0.8,2.2,0xc9ccd1,-L/2+0.6,0.8,0,{metalness:.7}));
+  g.add(H.box(3.0,0.5,3.0,0x9aa0a8,L/2-2.6,0.9,0,{metalness:.8}));
+  g.add(H.box(0.7,0.4,0.7,0x2a2a2a,-L/2+2.2,0.8,-1.4));g.add(H.box(0.7,0.4,0.7,0x2a2a2a,-L/2+2.2,0.8,1.4));
+  return 'ESP32-C3'}};
+B.pico={len:20,wid:8.3,col:0x1f7a42,hdr:'m',
+ top:seq(['VBUS','VSYS','GND','3V3E','3V3','VREF','GP28','AGND','GP27','GP26','RUN','GP22','GND','GP21','GP20','GP19','GP18','GND','GP17','GP16'],0.5),
+ bot:seq(['GP0','GP1','GND','GP2','GP3','GP4','GP5','GND','GP6','GP7','GP8','GP9','GND','GP10','GP11','GP12','GP13','GND','GP14','GP15'],0.5),
+ zt:-3.5,zb:3.5,name:'Raspberry Pi Pico',bled:{x:3.6,z:-2.2,c:0x33ff66},
+ i2c:{sda:'GP4',scl:'GP5'},imax:12,
+ decor:function(g,L){
+  g.add(H.box(2.4,1.3,3.4,0xc9ccd1,-L/2+1.0,1.0,0,{metalness:.7}));
+  g.add(H.box(2.5,0.35,2.5,0x141414,L/2-8.5,0.8,0.3));g.add(H.box(1.5,0.3,1.3,0x1a1a1a,L/2-11.4,0.8,-0.2));
+  g.add(H.box(1.4,0.55,1.6,0xf0f0f0,-L/2+5.2,0.9,-1.2));
+  return 'RP2040'}};
+B.bluepill={len:20.9,wid:9.0,col:0x1a3f99,hdr:'m',
+ top:seq(['PB12','PB13','PB14','PB15','PA8','PA9','PA10','PA11','PA12','PA15','PB3','PB4','PB5','PB6','PB7','PB8','PB9','5V','GND','3V3'],0.95),
+ bot:seq(['VB','PC13','PC14','PC15','PA0','PA1','PA2','PA3','PA4','PA5','PA6','PA7','PB0','PB1','PB10','PB11','RST','3V3','GND','GND'],0.95),
+ zt:-3.9,zb:3.9,name:'STM32 Blue Pill',bled:{x:14.2,z:2.0,c:0x33ff66,inv:1},
+ i2c:{sda:'PB7',scl:'PB6'},imax:8,
+ decor:function(g,L){
+  g.add(H.box(2.4,1.3,3.4,0xc9ccd1,-L/2+1.0,1.0,0,{metalness:.7}));
+  g.add(H.box(3.0,0.5,3.0,0x141414,L/2-8.0,0.85,0));g.add(H.box(1.5,0.6,0.6,0xbcbcbc,-L/2+11.6,0.9,1.4,{metalness:.8}));
+  g.add(H.box(1.2,0.5,1.2,0x2a2a2a,-L/2+3.4,0.85,-2.0));g.add(H.box(1.2,0.5,1.2,0xe6b800,-L/2+5.0,0.85,2.6));
+  return 'STM32F103'}};
+/* code pin id -> header label */
+H.labelOf=function(bid,id){
+  id=String(id);
+  if(bid==='uno')return /^A\d$/.test(id)?id:'D'+id;
+  if(bid==='esp8266'){var m={'16':'D0','5':'D1','4':'D2','0':'D3','2':'D4','14':'D5','12':'D6','13':'D7','15':'D8'};return id==='A0'?'A0':(m[id]||'D?')}
+  if(bid==='esp32c3')return 'IO'+id;
+  if(bid==='pico')return 'GP'+id;
+  return id==='PC13'?'PC13':id;
+};
+H.BOARD=B;
+/* Build the 3D board. Returns {g,pin:{label:[x,y,z]},halfD,len,bled:mesh,...} with board centred at origin, USB to the left (-x). */
+H.buildBoard=function(bid){
+  var d=B[bid],L=d.len,W=d.wid,g=new THREE.Group(),pin={},PX=64;
+  g.add(H.box(L,0.6,W,d.col,0,0.3,0,{roughness:.7}));
+  var chipName=d.decor(g,L);
+  // silkscreen + pin labels drawn into one transparent texture
+  var tex=H.flat(L,W,PX,function(c,px){
+    c.fillStyle='rgba(255,255,255,.9)';c.font='bold '+Math.round(0.85*px)+'px Arial,sans-serif';c.textAlign='left';c.textBaseline='middle';
+    c.fillText(d.name,L*px*0.30,W*px*0.5);
+    c.font='bold '+Math.round(0.62*px)+'px Arial,sans-serif';
+    function row(pins,z,up){pins.forEach(function(p){var x=(p.x)*px,y=(z+W/2)*px;
+      c.save();c.translate(x,y+(up?-0.55*px:0.55*px));c.rotate(-Math.PI/2);c.textAlign=up?'left':'right';
+      var col=/^(GND|AGND)$/.test(p.l)?'#ffd4d4':/^(5V|3V3|3V3E|VIN|VBUS|VSYS|VB|IOREF|VREF)$/.test(p.l)?'#ffe08a':'#ffffff';
+      c.fillStyle=col;c.fillText(p.l,0,0);c.restore()})}
+    row(d.top,d.zt,false);row(d.bot,d.zb,true);
+  });
+  tex.position.set(0,0.62,0);g.add(tex);
+  // register first occurrence under bare label and keep duplicates under @n
+  var seen={};
+  function reg(pins,z){pins.forEach(function(p){var x=p.x-L/2;seen[p.l]=(seen[p.l]||0)+1;var key=seen[p.l]===1?p.l:p.l+'#'+seen[p.l];
+    if(d.hdr==='f'){g.add(H.box(0.92,0.95,0.92,0x151515,x,1.07,z));g.add(H.box(0.42,0.05,0.42,0x030303,x,1.56,z));pin[key]=[x,1.7,z]}
+    else{g.add(H.box(0.95,0.3,0.95,0x151515,x,0.75,z));g.add(H.box(0.28,1.15,0.28,0xd4af37,x,1.1,z,{metalness:.8,roughness:.3}));pin[key]=[x,1.75,z]}})}
+  reg(d.top,d.zt);reg(d.bot,d.zb);
+  // built-in LED
+  var bl=H.box(0.7,0.3,0.7,d.bled.c,d.bled.x-L/2,0.78,d.bled.z,{emissive:d.bled.c,emissiveIntensity:0});g.add(bl);
+  // power LED
+  g.add(H.box(0.5,0.25,0.5,0xff3030,d.bled.x-L/2+(bid==='uno'?2:-1.6),0.76,d.bled.z+(bid==='uno'?1.4:0),{emissive:0xff2020,emissiveIntensity:.8}));
+  g.userData={d:d,pin:pin,bled:bl,chip:chipName};
+  return {g:g,pin:pin,halfD:W/2,len:L,wid:W,bled:bl,def:d};
+};
+/* nearest pin with the given label (GND/3V3/5V/VIN may repeat) to point (x,z) */
+H.nearestPin=function(bd,label,x,z){
+  var best=null,bd2=1e9;
+  Object.keys(bd.pin).forEach(function(k){if(k===label||k.indexOf(label+'#')===0){var p=bd.pin[k],dd=(p[0]-x)*(p[0]-x)+(p[2]-z)*(p[2]-z);if(dd<bd2){bd2=dd;best=p}}});
+  return best;
+};
+return H;
+})();
+
+/* ===== Part library: realistic 3D models + electrical behaviour + editable values ===== */
+var LEDV={red:{vf:1.9,c:0xff2a2a,n:'แดง§red'},orange:{vf:2.0,c:0xff8a00,n:'ส้ม§orange'},yellow:{vf:2.0,c:0xffd21a,n:'เหลือง§yellow'},green:{vf:2.1,c:0x2bd94a,n:'เขียว§green'},blue:{vf:3.0,c:0x2a6bff,n:'น้ำเงิน§blue'},white:{vf:3.0,c:0xf0f4ff,n:'ขาว§white'}};
+function ledName(c){
+  if(c&&LEDV[c])return c;
+  if(c&&/^#[0-9a-f]{6}$/i.test(c)){var r=parseInt(c.substr(1,2),16)/255,g=parseInt(c.substr(3,2),16)/255,b=parseInt(c.substr(5,2),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,h=0,s=mx===mn?0:(mx-mn)/(1-Math.abs(2*l-1));
+    if(mx!==mn){if(mx===r)h=((g-b)/(mx-mn)+6)%6;else if(mx===g)h=(b-r)/(mx-mn)+2;else h=(r-g)/(mx-mn)+4;h*=60}
+    if(s<.25&&l>.7)return 'white';if(h<18||h>=340)return 'red';if(h<42)return 'orange';if(h<68)return 'yellow';if(h<170)return 'green';return 'blue'}
+  return 'red';
+}
+var PT=(function(){
+var H=G3,box=H.box,cyl=H.cyl,sph=H.sph,P={};
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function tx(s){return SIM.T(s)}
+/* a generic small PCB module with a male header along the back edge. pins = names left->right */
+function mod(w,d,col,title,pins,o){
+  o=o||{};var g=new THREE.Group(),pin={},PX=48;
+  g.add(box(w,0.5,d,col,0,0.5,0,{roughness:.7}));
+  var lbl=H.flat(w,d,PX,function(c,px){c.font='bold '+Math.round(0.6*px)+'px Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='rgba(255,255,255,.95)';c.fillText(title,w*px/2,d*px*0.62);
+    c.font='bold '+Math.round(0.5*px)+'px Arial,sans-serif';
+    pins.forEach(function(n,i){var x=(w/2+(i-(pins.length-1)/2)*1.0)*px;c.save();c.translate(x,0.95*px+ (o.lblDown||0));c.fillStyle='#ffe08a';c.fillText(n.toUpperCase().slice(0,4),0,0);c.restore()})});
+  lbl.position.set(0,0.76,0);g.add(lbl);
+  pins.forEach(function(n,i){var x=(i-(pins.length-1)/2)*1.0,z=-d/2+0.6;g.add(box(0.95,0.3,0.95,0x151515,x,0.85,z));g.add(box(0.26,1.1,0.26,0xd4af37,x,1.2,z,{metalness:.8,roughness:.3}));pin[n]=[x,1.75,z]});
+  return {g:g,pin:pin};
+}
+function lead(g,x,z,h,c){g.add(cyl(0.07,h,c||0xbfbfbf,x,h/2,z,6))}
+function wireI(a,b,col){return [a,b,col||0xffcc55]}
+function ring(col){var m=new THREE.Mesh(new THREE.TorusGeometry(1,0.04,8,28),new THREE.MeshBasicMaterial({color:col||0xffcc33,transparent:true,opacity:0}));m.rotation.x=Math.PI/2;return m}
+function glowMat(c){return new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:0,transparent:true,opacity:.9,roughness:.3})}
+function resLbl(){return ''}
+function mkRes(v){var r=H.resistor(v);return r}
+function ledBody(col){
+  var g=new THREE.Group(),c=LEDV[col].c;
+  g.add(cyl(1.15,0.25,c,0,0.4,0,20,{roughness:.4}));
+  var body=cyl(1.0,1.5,c,0,1.3,0,20,{transparent:true,opacity:.78,emissive:c,emissiveIntensity:0,roughness:.25});g.add(body);
+  var dome=sph(1.0,c,0,2.05,0,{transparent:true,opacity:.78,emissive:c,emissiveIntensity:0,roughness:.25});dome.scale.y=1.0;g.add(dome);
+  var halo=new THREE.Mesh(new THREE.SphereGeometry(2.2,14,10),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0,depthWrite:false}));halo.position.y=1.6;g.add(halo);
+  g.add(cyl(0.06,1.1,0xbfbfbf,-0.5,0.0,0,6));g.add(cyl(0.06,0.9,0xbfbfbf,0.5,0.05,0,6));
+  return {g:g,body:body,dome:dome,halo:halo};
+}
+function setLed(l,br,burnt){
+  var c=burnt?0x2a1a10:null;
+  [l.body,l.dome].forEach(function(m){m.material.emissiveIntensity=burnt?0:br*1.7;m.material.opacity=burnt?.95:.78;if(burnt)m.material.color.setHex(0x3a2a20);});
+  l.halo.material.opacity=burnt?0:Math.min(.28,br*.24);
+}
+function info(a,b,c){return [a,b,c||'']}
+var THR=0.5;
+
+/* ---------- LED + series resistor ---------- */
+P.led={nm:'LED + ตัวต้านทาน§LED + series resistor',w:11,d:6,sig:['sig'],rail:{gnd:'gnd'},
+ init:function(s){return {R:s.R!==undefined?s.R:220,col:ledName(s.col)}},
+ ctl:[{k:'R',t:'res',l:'R ต่ออนุกรม§Series resistor',hint:'ลอง 0 Ω, 47 Ω, 220 Ω, 10 kΩ§Try 0, 47, 220, 10k'},{k:'col',t:'sel',l:'สี LED§LED colour',o:Object.keys(LEDV),ol:function(k){return tx(LEDV[k].n)}}],
+ build:function(p){
+  var g=new THREE.Group(),r=mkRes(p.v.R);r.position.set(-3,0.9,-0.8);g.add(r);p.m.res=r;
+  var l=ledBody(p.v.col);l.g.position.set(3.5,0.0,-0.8);g.add(l.g);p.m.led=l;
+  var pin={sig:[-5.5,0.9,-0.8],gnd:[4.0,0.5,-0.8]};
+  return {g:g,pin:pin,wires:[wireI([-0.5,0.9,-0.8],[3.0,0.5,-0.8],0xffcc55)],lbl:'R + LED'};
+ },
+ rebuild:['R','col'],
+ tick:function(p,X){
+  var ps=X.pin(p.pins.sig),V=X.bd.v,d=(ps.mode==='OUTPUT'||ps.pwm)?ps.duty/255:0,vf=LEDV[p.v.col].vf;
+  var Ion=Math.max(0,(V-vf)/Math.max(0.5,p.v.R+X.bd.rpin));p.st.Ion=Ion*1000;p.st.I=Ion*1000*d;p.st.vf=vf;
+  if(Ion*1000>40&&d>.5)p.st.burnt=1;
+  p.st.br=p.st.burnt?0:d*Math.min(1.5,Math.pow(Ion*1000/12,0.7));
+  p.st.warn=p.st.burnt?'burnt':(Ion*1000>X.bd.imax*1.05?'over':(V<=vf?'nolight':(Ion*1000<1&&d>0?'dim':'')));
+ },
+ vis:function(p){setLed(p.m.led,p.st.br||0,p.st.burnt)},
+ info:function(p){var s=p.st,o=[];
+  o.push(info(tx('กระแสผ่าน LED§Current'),(s.I||0).toFixed(1)+' mA'+((s.Ion||0)>0?(' ('+tx('ตอนติดเต็ม§when fully on')+' '+s.Ion.toFixed(1)+')'):'')));
+  o.push(info('Vf',s.vf+' V'));
+  if(s.burnt)o.push(info('',tx('LED ไหม้! กระแสเกิน 40 mA (กดรันใหม่เพื่อเปลี่ยนหลอด)§LED burnt out! current above 40 mA (press Run to replace it)'),'bad'));
+  else if(s.warn==='over')o.push(info('',tx('เกินกระแสที่ขาบอร์ดรับได้อย่างปลอดภัย ควรเพิ่ม R§Above the safe pin current; raise R'),'bad'));
+  else if(s.warn==='nolight')o.push(info('',tx('แรงดันบอร์ดต่ำกว่า Vf ของ LED สีนี้ จึงไม่ติด§Board voltage is below this LED’s Vf, so it cannot light'),'bad'));
+  else if(s.warn==='dim')o.push(info('',tx('R สูงไป กระแสน้อยมาก LED หรี่§R is too high; very little current, LED is dim'),'warn'));
+  return o}};
+
+/* ---------- RGB LED (common cathode) + 3 resistors ---------- */
+P.rgb={nm:'RGB LED (ขั้วลบร่วม) + R 3 ตัว§RGB LED (common cathode) + 3 resistors',w:12,d:9,sig:['r','g','b'],rail:{gnd:'gnd'},
+ init:function(s){return {R:s.R||220}},
+ ctl:[{k:'R',t:'res',l:'R ต่ออนุกรม (ทุกสี)§Series R (each colour)'}],rebuild:['R'],
+ build:function(p){
+  var g=new THREE.Group(),cols=[0xff2a2a,0x2bd94a,0x2a6bff],pin={},wires=[];p.m.res=[];
+  for(var i=0;i<3;i++){var r=mkRes(p.v.R);r.position.set(-3.5,0.9,-3+i*1.4);g.add(r);p.m.res.push(r)}
+  var c=0xf0f4ff,body=cyl(1.15,1.5,c,0,1.0,0,20,{transparent:true,opacity:.7,emissive:0xffffff,emissiveIntensity:0});var bx=new THREE.Group();bx.position.set(4.2,0,-1.3);bx.add(body);var dome=sph(1.15,c,0,1.75,0,{transparent:true,opacity:.7,emissive:0xffffff,emissiveIntensity:0});bx.add(dome);
+  var halo=new THREE.Mesh(new THREE.SphereGeometry(2.4,14,10),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}));halo.position.y=1.4;bx.add(halo);g.add(bx);p.m.rgb={body:body,dome:dome,halo:halo};
+  var lz=[-2.95,-1.65,-0.35,0.95],names=['r','gnd','g','b'];
+  // legs order on a real RGB LED: R, common(longest), G, B
+  [0,1,2,3].forEach(function(i){lead(bx,0,lz[i]+1.3,0.6);bx.children[bx.children.length-1].position.set(0,0.3,lz[i]+1.3-0)});
+  pin.r=[-6,0.9,-3];pin.g=[-6,0.9,-1.6];pin.b=[-6,0.9,-0.2];pin.gnd=[4.2,0.5,-1.3+lz[1]+1.3-1.3+0.0];
+  pin.gnd=[5.2,0.5,-1.3-1.3];
+  wires.push(wireI([-1,0.9,-3],[3.2,0.5,-1.3-2.95+1.3+0.0],0xff7777),wireI([-1,0.9,-1.6],[3.2,0.5,-1.3-0.35+1.3],0x77ff77),wireI([-1,0.9,-0.2],[3.2,0.5,-1.3+0.95+1.3],0x7799ff));
+  return {g:g,pin:pin,wires:wires,lbl:'RGB LED'};
+ },
+ tick:function(p,X){
+  var V=X.bd.v,vfs={r:1.9,g:2.2,b:3.0},s=p.st;s.ch={};var mx=0;
+  ['r','g','b'].forEach(function(k){var ps=X.pin(p.pins[k]),d=(ps.mode==='OUTPUT'||ps.pwm)?ps.duty/255:0,Ion=Math.max(0,(V-vfs[k])/Math.max(0.5,p.v.R+X.bd.rpin))*1000;
+    if(Ion>40&&d>.5)s['burn'+k]=1;s.ch[k]={d:d,I:Ion*d,br:s['burn'+k]?0:d*Math.min(1.5,Math.pow(Ion/10,0.7))*(Ion>0?1:0)}});
+ },
+ vis:function(p){var c=p.st.ch||{r:{br:0},g:{br:0},b:{br:0}};var r=clamp(c.r.br,0,1),g=clamp(c.g.br,0,1),b=clamp(c.b.br,0,1),m=p.m.rgb,col=new THREE.Color(r,g,b),mx=Math.max(r,g,b);
+  [m.body,m.dome].forEach(function(x){x.material.emissive.copy(col);x.material.emissiveIntensity=mx>0?1.6:0;x.material.color.setRGB(0.3+.7*r,0.3+.7*g,0.3+.7*b)});m.halo.material.color.copy(col);m.halo.material.opacity=mx*.26},
+ info:function(p,X_){var c=p.st.ch||{},o=[];['r','g','b'].forEach(function(k){if(c[k])o.push(info(k.toUpperCase(),(c[k].I||0).toFixed(1)+' mA'))});
+  if(p.st.burnb||p.st.burng||p.st.burnr)o.push(info('',tx('LED ไหม้ กระแสเกิน 40 mA§LED burnt: over 40 mA'),'bad'));
+  if(X_.bd.v<3.5)o.push(info('',tx('ที่ 3.3 V สีน้ำเงินของ RGB จะหรี่มาก (Vf ≈ 3 V)§At 3.3 V the blue die is very dim (Vf ≈ 3 V)'),'warn'));return o}};
+
+/* ---------- pushbutton ---------- */
+P.btn={nm:'ปุ่มกด (Tactile)§Push button',w:6,d:5,sig:['sig'],rail:{gnd:'gnd'},
+ init:function(s){return {ext:!!s.ext}},
+ ctl:[{k:'press',t:'hold',l:'กดค้าง§Hold to press'},{k:'ext',t:'check',l:'ใช้ R ดึงลงภายนอก 10 kΩ (แทน INPUT_PULLUP)§External 10 kΩ pull-down (instead of INPUT_PULLUP)',rebuild:1}],
+ build:function(p){
+  var g=new THREE.Group();g.add(box(2.4,0.9,2.4,0x2a2a2a,0,0.5,0));var cap=cyl(0.85,0.6,0xd13030,0,1.25,0,20);g.add(cap);p.m.cap=cap;
+  [[-1.5,-0.9],[1.5,-0.9],[-1.5,0.9],[1.5,0.9]].forEach(function(a){g.add(box(0.9,0.12,0.3,0xbfbfbf,a[0],0.15,a[1]))});
+  var pin={sig:[-1.5,0.4,-0.9],gnd:[1.5,0.4,-0.9]};var wires=[];
+  if(p.v.ext){var r=mkRes(10000);r.position.set(0,0.9,2.6);g.add(r);pin.vcc=[1.5,0.4,0.9];pin.sig=[-1.5,0.4,-0.9];pin.gnd=[2.5,0.9,2.6];wires.push(wireI([-1.5,0.4,0.9],[-2.5,0.9,2.6],0xffcc55));p.ext=1}
+  return {g:g,pin:pin,wires:wires,lbl:p.v.ext?'Button + 10k':'Button',extraRails:p.v.ext?{vcc:'vcc'}:null,railsOverride:p.v.ext?{gnd:'gnd',vcc:'vcc'}:null};
+ },
+ dread:function(p,role,mode,X){
+  var pr=!!p.in.press;
+  if(p.v.ext)return pr?1:0;
+  if(pr)return 0;
+  if(mode==='INPUT_PULLUP')return 1;
+  p.st.floating=1;return Math.random()<.5?1:0;
+ },
+ vis:function(p){p.m.cap.position.y=p.in.press?0.95:1.25},
+ info:function(p){var o=[info(tx('สถานะ§State'),p.in.press?tx('กดอยู่§pressed'):tx('ปล่อย§released'))];
+  if(p.st.floating&&!p.v.ext)o.push(info('',tx('ขาลอย (INPUT ไม่มี R) ค่าสุ่มเปลี่ยนไปมา ใช้ INPUT_PULLUP หรือเพิ่ม R 10 kΩ§Floating pin (INPUT, no resistor): random readings. Use INPUT_PULLUP or add 10 kΩ'),'bad'));
+  return o}};
+
+/* ---------- potentiometer ---------- */
+P.pot={nm:'โพเทนชิโอมิเตอร์§Potentiometer',w:6,d:6,sig:['sig'],rail:{vcc:'vcc',gnd:'gnd'},
+ init:function(s){return {R:s.R||10000}},
+ ctl:[{k:'R',t:'res',l:'ค่า R รวม§Total resistance'},{k:'pos',t:'range',min:0,max:100,step:1,l:'ตำแหน่งปุ่มหมุน§Knob position',lo:'0%',hi:'100%'}],
+ in0:{pos:50},
+ build:function(p){
+  var g=new THREE.Group();g.add(box(3.4,0.9,3.4,0x2a5aa8,0,0.5,0));var k=cyl(1.2,1.2,0xd8d8d8,0,1.5,0,24);var mk=box(0.2,1.22,1.1,0x222222,0,0,0.55);k.add(mk);g.add(k);p.m.knob=k;
+  [-1,0,1].forEach(function(x){lead(g,x,-1.3,0.6)});
+  return {g:g,pin:{vcc:[-1,0.6,-1.3],sig:[0,0.6,-1.3],gnd:[1,0.6,-1.3]},lbl:'POT'};
+ },
+ aread:function(p,role,X){return p.in.pos/100},
+ vis:function(p){p.m.knob.rotation.y=-(p.in.pos/100*1.5*Math.PI-0.75*Math.PI)},
+ info:function(p,X){var f=p.in.pos/100;return [info(tx('แรงดันที่ขากลาง§Wiper voltage'),(f*X.bd.v).toFixed(2)+' V'),info(tx('กระแสผ่านตัวต้านทาน§Current through track'),(X.bd.v/p.v.R*1000).toFixed(2)+' mA')]}};
+
+/* ---------- LDR in a divider ---------- */
+P.ldr={nm:'LDR + R แบ่งแรงดัน§LDR + divider resistor',w:10,d:6,sig:['sig'],rail:{vcc:'vcc',gnd:'gnd'},
+ init:function(s){return {Rf:s.Rf||10000}},
+ ctl:[{k:'Rf',t:'res',l:'R แบ่งแรงดัน (ลง GND)§Divider R (to GND)'},{k:'light',t:'range',min:0,max:100,step:1,l:'ความสว่าง§Light level',lo:'มืด§dark',hi:'สว่าง§bright'}],
+ in0:{light:70},rebuild:['Rf'],
+ build:function(p){
+  var g=new THREE.Group();g.add(cyl(1.25,0.25,0xd2a56a,-3.0,0.45,-0.6,24));var z=cyl(1.0,0.06,0x8c5a2b,-3.0,0.62,-0.6,24);g.add(z);
+  var zz=H.flat(2,2,40,function(c,px){c.strokeStyle='#ffdd88';c.lineWidth=5;c.beginPath();for(var i=0;i<5;i++){c.moveTo(0.3*px,(0.4+i*0.3)*px);c.lineTo(1.7*px,(0.4+i*0.3)*px);if(i<4)c.lineTo(1.7*px,(0.7+i*0.3)*px)}c.stroke()});zz.position.set(-3.0,0.66,-0.6);g.add(zz);
+  lead(g,-3.5,-0.6,0.6);lead(g,-2.5,-0.6,0.6);
+  var r=mkRes(p.v.Rf);r.position.set(3,0.9,-0.6);g.add(r);p.m.res=r;
+  return {g:g,pin:{vcc:[-3.5,0.6,-0.6],sig:[0.5,0.9,-0.6],gnd:[5.5,0.9,-0.6]},wires:[wireI([-2.5,0.6,-0.6],[0.5,0.9,-0.6],0xffcc55)],lbl:'LDR + R'};
+ },
+ aread:function(p){var L=p.in.light/100,Rl=500*Math.pow(10,3.3*(1-L));p.st.Rl=Rl;return p.v.Rf/(p.v.Rf+Rl)},
+ info:function(p,X){var f=P.ldr.aread(p);return [info('R LDR',H.fmtR(p.st.Rl)),info(tx('แรงดันที่ขา§Node voltage'),(f*X.bd.v).toFixed(2)+' V'),info(tx('สัดส่วนของช่วง ADC§ADC fraction'),Math.round(f*100)+'%')]}};
+
+/* ---------- NTC thermistor in a divider ---------- */
+P.ntc={nm:'เทอร์มิสเตอร์ NTC 10 kΩ + R§NTC thermistor 10 kΩ + resistor',w:10,d:6,sig:['sig'],rail:{vcc:'vcc',gnd:'gnd'},
+ init:function(s){return {Rf:s.Rf||10000}},
+ ctl:[{k:'Rf',t:'res',l:'R อนุกรม (จาก VCC)§Series R (from VCC)'},{k:'temp',t:'range',min:-10,max:100,step:0.5,l:'อุณหภูมิ§Temperature',lo:'°C',hi:''}],
+ in0:{temp:27},rebuild:['Rf'],
+ build:function(p){
+  var g=new THREE.Group();g.add(sph(0.85,0x1a56c8,-3,1.1,-0.6,{roughness:.3}));lead(g,-3.3,-0.6,0.9,0xd0d0d0);lead(g,-2.7,-0.6,0.9,0xd0d0d0);
+  var r=mkRes(p.v.Rf);r.position.set(3,0.9,-0.6);g.add(r);p.m.res=r;
+  return {g:g,pin:{gnd:[-3.3,0.7,-0.6],sig:[0.5,0.9,-0.6],vcc:[5.5,0.9,-0.6]},wires:[wireI([-2.7,0.7,-0.6],[0.5,0.9,-0.6],0xffcc55)],lbl:'NTC 10k + R'};
+ },
+ aread:function(p){var T=p.in.temp+273.15,Rn=10000*Math.exp(3950*(1/T-1/298.15));p.st.Rn=Rn;return Rn/(Rn+p.v.Rf)},
+ info:function(p,X){var f=P.ntc.aread(p);return [info('R NTC',H.fmtR(p.st.Rn)),info(tx('แรงดันที่ขา§Node voltage'),(f*X.bd.v).toFixed(2)+' V')]}};
+
+/* ---------- TMP36 ---------- */
+P.temp={nm:'เซนเซอร์อุณหภูมิ TMP36§TMP36 temperature sensor',w:5,d:5,sig:['sig'],rail:{vcc:'vcc',gnd:'gnd'},
+ init:function(){return {}},
+ ctl:[{k:'temp',t:'range',min:0,max:50,step:0.5,l:'อุณหภูมิ§Temperature',lo:'°C',hi:''}],in0:{temp:27},
+ build:function(p){
+  var g=new THREE.Group(),h=cyl(0.9,1.3,0x161616,0,1.1,0,20);g.add(h);var fl=box(1.8,1.3,0.02,0x161616,0,1.1,0.0);fl.visible=false;
+  var cut=box(1.8,1.35,0.9,0x161616,0,1.1,0.45);g.add(cut);[-1,0,1].forEach(function(x){lead(g,x,-0.3,0.6)});
+  var ind=sph(0.3,0x4aa8ff,0,2.3,0,{emissive:0x4aa8ff,emissiveIntensity:.7});g.add(ind);p.m.ind=ind;
+  return {g:g,pin:{vcc:[-1,0.6,-0.3],sig:[0,0.6,-0.3],gnd:[1,0.6,-0.3]},lbl:'TMP36'};
+ },
+ aread:function(p,role,X){return (0.5+0.01*p.in.temp)/X.bd.v},
+ vis:function(p){var t=clamp((p.in.temp-15)/30,0,1),c=new THREE.Color().setHSL(0.6-0.6*t,1,0.5);p.m.ind.material.color.copy(c);p.m.ind.material.emissive.copy(c)},
+ info:function(p){return [info('Vout',(0.5+0.01*p.in.temp).toFixed(2)+' V'),info(tx('อุณหภูมิ§Temperature'),p.in.temp.toFixed(1)+' °C')]}};
+
+/* ---------- buzzer ---------- */
+P.buzzer={nm:'บัซเซอร์§Buzzer',w:6,d:6,sig:['sig'],rail:{gnd:'gnd'},
+ init:function(s){return {type:s.type||'passive'}},
+ ctl:[{k:'type',t:'sel',l:'ชนิด§Type',o:['passive','active'],ol:function(k){return k==='passive'?tx('Passive (ต้องสร้างความถี่ด้วย tone())§Passive (tone() makes the pitch)'):tx('Active (ไฟ HIGH ดังเสียงเดียว)§Active (HIGH = fixed beep)')}}],
+ build:function(p){
+  var g=new THREE.Group();var bz=cyl(1.9,2.0,0x151515,0,1.2,0,28);g.add(bz);g.add(cyl(0.3,0.05,0x444444,0,2.25,0,12));
+  var plus=H.text('+',1.2,1.2,{size:1,color:'#ffffff'});plus.position.set(-1.1,2.22,-1.1);g.add(plus);
+  var rg=ring(0xffcc33);rg.position.y=2.4;rg.scale.setScalar(2.6);g.add(rg);p.m.ring=rg;
+  lead(g,-1.3,-1.6,0.6);lead(g,1.3,-1.6,0.6);
+  return {g:g,pin:{sig:[-1.3,0.6,-1.6],gnd:[1.3,0.6,-1.6]},lbl:'Buzzer'};
+ },
+ tick:function(p,X){var ps=X.pin(p.pins.sig),now=X.now();p.st.f=0;
+  if(p.v.type==='passive'){if(ps.tone&&(!ps.toneUntil||now<ps.toneUntil))p.st.f=ps.tone}
+  else{if(ps.tone&&(!ps.toneUntil||now<ps.toneUntil))p.st.f=2300;else if(ps.out&&!ps.pwm)p.st.f=2300}
+ },
+ vis:function(p){var on=p.st.f>0,now=performance.now();p.m.ring.material.opacity=on?(0.45+0.3*Math.sin(now/40)):0;p.m.ring.scale.setScalar(on?2.6*(1+0.08*Math.sin(now/30)):2.6)},
+ info:function(p){return [info(tx('เสียง§Sound'),p.st.f?p.st.f+' Hz':tx('เงียบ§quiet'))]}};
+
+/* ---------- relay module + pump ---------- */
+P.relay={nm:'รีเลย์โมดูล + โหลด (ปั๊ม)§Relay module + load (pump)',w:16,d:11,sig:['in'],rail:{vcc:'v5',gnd:'gnd',com:'ext',pmn:'gnd'},
+ init:function(s){return {low:!!s.low}},
+ ctl:[{k:'low',t:'check',l:'โมดูลแบบ Active-LOW (ขา LOW = ทำงาน)§Active-LOW module (LOW = on)'}],
+ build:function(p){
+  var m=mod(8,7,0x1d4fb5,'RELAY',['gnd','in','vcc']);var g=m.g;
+  g.add(box(3.6,2.6,3.2,0x0d2a66,-0.5,1.95,1.0));g.add(box(3.2,0.1,2.8,0x1b4fb0,-0.5,3.28,1.0));
+  var led=box(0.6,0.35,0.6,0x33ff66,2.6,0.85,1.2,{emissive:0x33ff66,emissiveIntensity:0});g.add(led);p.m.led=led;
+  [[-2.5,2.6],[0,2.6],[2.5,2.6]].forEach(function(a,i){g.add(box(1.9,1.8,1.6,0x2a7a3a,a[0],1.3,a[1]+0.3));});
+  var pump=new THREE.Group();pump.position.set(8.2,0,1.2);pump.add(cyl(1.7,2.6,0x303030,0,1.5,0,24));var imp=new THREE.Group();imp.position.y=2.9;for(var a=0;a<4;a++){var b=box(2.4,0.12,0.5,0x66ccff,0,0,0);b.rotation.y=a*Math.PI/4;imp.add(b)}pump.add(imp);pump.add(cyl(0.3,1.6,0x2b7fff,1.6,1.3,0,10));g.add(pump);p.m.imp=imp;
+  p.m.pumpG=pump;
+  var pin={gnd:m.pin.gnd,in:m.pin.in,vcc:m.pin.vcc,com:[-2.5,2.4,3.2],pmp:[7.2,2.4,3.2],pmn:[9.2,2.4,3.2]};
+  var wires=[wireI([2.5,2.4,3.4],[7.2,2.4,3.4],0xff9a3a)];
+  var ld=H.text(tx('ปั๊มน้ำ 5–12 V§Pump 5–12 V'),6,1.4,{size:.7});ld.position.set(8.2,0.95,-3.2);g.add(ld);
+  return {g:g,pin:pin,wires:wires,lbl:'Relay'};
+ },
+ tick:function(p,X){var ps=X.pin(p.pins.in);var hi=ps.mode==='OUTPUT'&&ps.out;p.st.on=p.v.low?!hi&&ps.mode==='OUTPUT':!!hi},
+ vis:function(p,dt){p.m.led.material.emissiveIntensity=p.st.on?1.6:0;if(p.st.on)p.m.imp.rotation.y+=dt*14},
+ info:function(p,X){var o=[info(tx('รีเลย์§Relay'),p.st.on?tx('ทำงาน (โหลดได้ไฟ)§ON (load powered)'):tx('ไม่ทำงาน§off'))];
+  if(X.bd.v<4)o.push(info('',tx('โมดูลรีเลย์ 5 V บางรุ่นไม่ขับด้วยสัญญาณ 3.3 V ดูสเปกก่อนซื้อ§Some 5 V relay modules are unreliable with 3.3 V signals; check the spec'),'warn'));return o}};
+
+/* ---------- DC motor / fan with transistor driver ---------- */
+P.motor={nm:'พัดลม DC + ทรานซิสเตอร์ขับ§DC fan + transistor driver',w:14,d:10,sig:['sig'],rail:{gnd:'gnd',vm:'ext'},
+ init:function(s){return {Rb:s.Rb||1000}},
+ ctl:[{k:'Rb',t:'res',l:'R ที่ขาเบส (Rb)§Base resistor (Rb)',hint:'ลอง 1 kΩ เทียบ 47 kΩ§Compare 1 kΩ with 47 kΩ'}],rebuild:['Rb'],
+ build:function(p){
+  var g=new THREE.Group();var r=mkRes(p.v.Rb);r.position.set(-4.5,0.9,-1.8);g.add(r);p.m.res=r;
+  var q=new THREE.Group();q.position.set(-0.2,0,-1.8);q.add(cyl(0.7,1.2,0x1a1a1a,0,1.2,0,16));q.add(box(1.4,1.2,0.7,0x1a1a1a,0,1.2,0.35));[-0.5,0,0.5].forEach(function(x){lead(q,x,-0.1,0.6)});g.add(q);
+  var dd=new THREE.Group();dd.position.set(-0.5,0.9,2.2);dd.add(cyl(0.38,2.2,0x1a1a1a,0,0,0,12));dd.children[0].rotation.z=Math.PI/2;var bd=cyl(0.4,0.3,0xd8d8d8,0.7,0,0,12);bd.rotation.z=Math.PI/2;dd.add(bd);g.add(dd);
+  var mt=new THREE.Group();mt.position.set(4.5,0,0);mt.add(cyl(2.3,2.3,0x2a2a2a,0,1.4,0,24));var rot=new THREE.Group();rot.position.set(0,2.8,0);rot.add(cyl(0.5,0.4,0xaaaaaa,0,0,0,12));for(var a=0;a<4;a++){var b=box(2.0,0.06,0.9,0x9fd3ff,0,0,0);b.position.set(Math.cos(a*Math.PI/2)*1.1,0,Math.sin(a*Math.PI/2)*1.1);b.rotation.y=-a*Math.PI/2;b.rotation.z=0.3;rot.add(b)}mt.add(rot);g.add(mt);p.m.rot=rot;
+  lead(g,3.1,-2.0,0.6);lead(g,6.0,-2.0,0.6);
+  var lb=H.text('2N2222 + 1N4007',8,1.2,{size:.6,color:'#9fb0cc'});lb.position.set(-1,0.62,3.8);g.add(lb);
+  return {g:g,pin:{sig:[-7,0.9,-1.8],gnd:[0.3,0.6,-1.9],vm:[6.0,0.6,-2.0]},wires:[wireI([-2,0.9,-1.8],[-0.7,0.6,-1.9],0xffcc55),wireI([0.3,0.6,-1.9],[3.1,0.6,-2.0],0x99ccff)],lbl:'Fan'};
+ },
+ tick:function(p,X){var ps=X.pin(p.pins.sig),V=X.bd.v,d=(ps.mode==='OUTPUT'||ps.pwm)?ps.duty/255:0,Ib=Math.max(0,(V-0.7)/(p.v.Rb+X.bd.rpin))*1000,need=250/100;
+  p.st.Ib=Ib;p.st.need=need;p.st.sat=clamp(Ib/need,0,1);p.st.spd=d*p.st.sat;p.st.duty=d},
+ vis:function(p,dt){p.m.rot.rotation.y+=dt*(p.st.spd||0)*26},
+ info:function(p){var s=p.st,o=[info(tx('กระแสเบส§Base current'),(s.Ib||0).toFixed(1)+' mA ('+tx('ต้อง ≥ §need ≥ ')+(s.need||2.5).toFixed(1)+' mA)'),info(tx('ความเร็ว§Speed'),Math.round((s.spd||0)*100)+'%')];
+  if((s.sat||0)<0.99&&s.duty>0)o.push(info('',tx('Rb สูงไป ทรานซิสเตอร์ไม่อิ่มตัว พัดลมหมุนไม่เต็มกำลัง§Rb is too high: the transistor does not saturate and the fan runs slow'),'warn'));return o}};
+
+/* ---------- servo ---------- */
+P.servo={nm:'เซอร์โว SG90§SG90 servo',w:10,d:8,sig:['sig'],rail:{vcc:'ext',gnd:'gnd'},
+ init:function(){return {}},ctl:[],
+ build:function(p){
+  var g=new THREE.Group();g.add(box(4.6,3.0,2.2,0x2a5aa8,0,1.6,0.6));g.add(box(0.9,0.2,2.2,0x2a5aa8,-2.6,2.0,0.6));g.add(box(0.9,0.2,2.2,0x2a5aa8,2.6,2.0,0.6));
+  var horn=new THREE.Group();horn.position.set(1.0,3.3,0.6);horn.add(cyl(0.55,0.4,0xffffff,0,0,0,16));var arm=box(3.6,0.18,0.7,0xffffff,1.4,0.1,0);horn.add(arm);g.add(horn);p.m.horn=horn;
+  var col=[0xe08a20,0xd42a2a,0x6b3b1a];var pin={};['sig','vcc','gnd'].forEach(function(n,i){var x=-1+i;pin[n]=[x,0.9,-2.2];g.add(cyl(0.18,1.5,col[i],x,0.8,-1.5,6));});
+  return {g:g,pin:pin,lbl:'Servo'};
+ },
+ vis:function(p,dt,X){var a=X.Sx.servos[p.pins.sig];if(a===undefined)a=90;p.m.horn.rotation.y=-a*Math.PI/180},
+ info:function(p,X){var a=X.Sx.servos[p.pins.sig];return [info(tx('มุม§Angle'),(a===undefined?'–':Math.round(a)+'°'))]}};
+
+/* ---------- ultrasonic HC-SR04 ---------- */
+P.us={nm:'อัลตราโซนิก HC-SR04§HC-SR04 ultrasonic',w:12,d:8,sig:['trig','echo'],rail:{vcc:'v5',gnd:'gnd'},
+ init:function(s){return {tank:!!s.tank}},
+ ctl:[{k:'dist',t:'range',min:2,max:200,step:1,l:'ระยะวัตถุ§Object distance',lo:'2 cm',hi:'200 cm'}],in0:{dist:80},
+ build:function(p,bd){
+  var m=mod(9,4.4,0x1d5fb5,'HC-SR04',['vcc','trig','echo','gnd']);var g=m.g;
+  [-2.5,2.5].forEach(function(x){var e=cyl(1.35,1.4,0xcfcfcf,x,1.6,0.6,24);e.rotation.x=Math.PI/2;g.add(e);g.add(cyl(1.1,0.1,0x222222,x,1.6,1.32,24)).rotation;});
+  var obs=box(0.3,2.6,6,0xe0a030,0,1.6,9);g.add(obs);p.m.obs=obs;
+  var pin=m.pin;
+  if(bd.v<4){var r1=mkRes(1000),r2=mkRes(2000);r1.rotation.y=Math.PI/2;r1.scale.setScalar(0.8);r1.position.set(-5.2,0.9,-0.4);r2.scale.setScalar(0.8);r2.rotation.y=Math.PI/2;r2.position.set(-5.2,0.9,1.6);g.add(r1);g.add(r2);var t=H.text(tx('ตัวแบ่งแรงดัน 1k/2k ที่ ECHO§1k/2k divider on ECHO'),8,1,{size:.55,color:'#ffe08a'});t.position.set(-4.5,0.65,3.4);g.add(t)}
+  return {g:g,pin:pin,lbl:'HC-SR04'};
+ },
+ pulse:function(p,role,X){return p.in.dist>400?0:Math.round(p.in.dist*58.2)},
+ vis:function(p){p.m.obs.position.z=2.8+p.in.dist/200*12},
+ info:function(p,X){var o=[info(tx('ระยะ§Distance'),Math.round(p.in.dist)+' cm'),info('ECHO',Math.round(p.in.dist*58.2)+' µs')];if(X.bd.v<4)o.push(info('',tx('ECHO ออก 5 V ต้องแบ่งแรงดันก่อนเข้าบอร์ด 3.3 V (มีตัวแบ่ง 1k/2k ในภาพ)§ECHO is 5 V; it must be divided before a 3.3 V board (1k/2k shown)'),'warn'));return o}};
+
+/* ---------- PIR ---------- */
+P.pir={nm:'PIR ตรวจการเคลื่อนไหว§PIR motion sensor',w:9,d:8,sig:['out'],rail:{vcc:'v5',gnd:'gnd'},
+ init:function(){return {}},
+ ctl:[{k:'motion',t:'hold',l:'มีคนเคลื่อนไหว (กดค้าง)§Motion (hold)'}],
+ build:function(p){
+  var m=mod(7,6,0x1b7a3a,'HC-SR501',['vcc','out','gnd']);var g=m.g;
+  var dm=new THREE.Mesh(new THREE.SphereGeometry(2.2,24,16,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0xf2f2f2,emissive:0xff5a33,emissiveIntensity:0,roughness:.35}));dm.position.set(0,0.8,0.6);g.add(dm);p.m.dm=dm;
+  g.add(box(1,0.6,1,0x2a2a2a,-2.4,0.95,1.7));g.add(box(1,0.6,1,0x2a2a2a,2.4,0.95,1.7));
+  return {g:g,pin:m.pin,lbl:'PIR'};
+ },
+ tick:function(p,X){if(p.in.motion)p.st.until=X.now()+2000;p.st.out=!!(p.in.motion||(p.st.until&&X.now()<p.st.until))},
+ dread:function(p){return p.st.out?1:0},
+ vis:function(p){p.m.dm.material.emissiveIntensity=p.st.out?1.2:0},
+ info:function(p){return [info('OUT',p.st.out?'HIGH':'LOW'),info('',tx('PIR จริงค้าง HIGH ต่ออีก ~2 วินาทีหลังการเคลื่อนไหวสุดท้าย§A real PIR stays HIGH ~2 s after the last movement'),'mut')]}};
+
+/* ---------- analog modules: soil / flame / gas / sound ---------- */
+function anaMod(o){
+  return {nm:o.nm,w:9,d:8,sig:o.sig||['ao'],rail:{vcc:'vcc',gnd:'gnd'},
+   init:function(){return {thr:50}},
+   ctl:o.ctl,in0:o.in0,
+   build:function(p){
+    var m=mod(o.w||7,o.dd||6,o.col,o.title,o.pinsL);var g=m.g;o.deco(g,p);
+    if(o.pinsL.indexOf('do')>-1){g.add(box(1.4,0.9,1.4,0x1d6bd0,-2.0,1.0,1.4));g.add(box(0.2,0.1,0.9,0xffffff,-2.0,1.5,1.4));var l1=box(0.5,0.3,0.5,0x33ff66,2.3,0.85,1.4,{emissive:0x33ff66,emissiveIntensity:0});g.add(l1);p.m.dled=l1}
+    return {g:g,pin:m.pin,lbl:o.title};
+   },
+   aread:o.aread,dread:o.dread,vis:function(p){if(p.m.dled)p.m.dled.material.emissiveIntensity=(o.dread&&o.dread(p)?1.4:0);if(o.vis)o.vis(p)},
+   info:o.info};
+}
+P.soil=anaMod({nm:'เซนเซอร์ความชื้นดิน§Soil moisture sensor',title:'SOIL',col:0x1f7a3a,pinsL:['vcc','ao','gnd'],w:7,dd:5,
+ ctl:[{k:'wet',t:'range',min:0,max:100,step:1,l:'ความชื้นดิน§Soil moisture',lo:'แห้ง§dry',hi:'เปียก§wet'}],in0:{wet:30},
+ deco:function(g,p){var pr=box(2.6,0.15,5.5,0x1f8a44,0,0.62,5.0);g.add(pr);var ex=box(2.6,0.15,5.5,0x1f8a44,0,0.62,-0);ex.visible=false;p.m.pr=pr;g.add(cyl(1.6,1.0,0x6b4a2b,0,0.6,9.0,20));p.m.soil=cyl(1.5,0.1,0x3b2a18,0,1.15,9.0,20);g.add(p.m.soil)},
+ aread:function(p){return 0.95-0.6*p.in.wet/100},vis:function(p){p.m.soil.material.color.setHSL(0.08,0.5,0.55-0.38*p.in.wet/100)},
+ info:function(p,X){var f=0.95-0.6*p.in.wet/100;return [info(tx('ความชื้น§Moisture'),Math.round(p.in.wet)+'%'),info('AO',(f*X.bd.v).toFixed(2)+' V')]}});
+P.soil.sig=['ao'];
+P.flame=anaMod({nm:'เซนเซอร์เปลวไฟ (IR)§Flame sensor (IR)',title:'FLAME',col:0x222a36,pinsL:['vcc','ao','do','gnd'],w:8,dd:6,
+ ctl:[{k:'lvl',t:'range',min:0,max:100,step:1,l:'ความแรงเปลวไฟ§Flame strength',lo:'ไม่มี§none',hi:'แรง§strong'},{k:'thr',t:'range',min:5,max:95,step:1,l:'ปรับความไว (ตัวต้านทานบนโมดูล)§Sensitivity (trimmer on the module)'}],in0:{lvl:0,thr:50},
+ deco:function(g,p){g.add(cyl(0.7,1.2,0x111111,0,1.3,2.0,16));g.add(sph(0.7,0x301010,0,1.9,2.0,{transparent:true,opacity:.7}));var fl=new THREE.Mesh(new THREE.ConeGeometry(0.9,2.2,12),new THREE.MeshBasicMaterial({color:0xff8a1a,transparent:true,opacity:0}));fl.position.set(0,3.6,7);p.m.fl=fl;g.add(fl)},
+ aread:function(p){return 0.95-0.85*p.in.lvl/100},dread:function(p){return p.in.lvl>=p.in.thr?0:1},
+ vis:function(p){p.m.fl.material.opacity=p.in.lvl>5?.9:0;p.m.fl.scale.setScalar(0.5+p.in.lvl/100)},
+ info:function(p,X){return [info('AO',((0.95-0.85*p.in.lvl/100)*X.bd.v).toFixed(2)+' V'),info('DO',(p.in.lvl>=p.in.thr?'LOW (พบไฟ§fire)':'HIGH')) ]}});
+P.flame.ctl[0].k='lvl';
+P.gas=anaMod({nm:'เซนเซอร์แก๊ส MQ-2§MQ-2 gas sensor',title:'MQ-2',col:0x1a3fa0,pinsL:['vcc','ao','do','gnd'],w:8,dd:7,
+ ctl:[{k:'ppm',t:'range',min:0,max:100,step:1,l:'ความเข้มข้นแก๊ส§Gas level',lo:'อากาศสะอาด§clean air',hi:'มาก§high'},{k:'thr',t:'range',min:5,max:95,step:1,l:'ปรับความไว§Sensitivity'}],in0:{ppm:5,thr:50},
+ deco:function(g,p){var c=cyl(1.6,1.6,0xc0c0c0,0,1.6,2.2,24,{metalness:.8});g.add(c);g.add(cyl(1.3,0.1,0x444444,0,2.45,2.2,24))},
+ aread:function(p){return 0.08+0.85*Math.pow(p.in.ppm/100,0.7)},dread:function(p){return p.in.ppm>=p.in.thr?0:1},
+ info:function(p,X){return [info('AO',((0.08+0.85*Math.pow(p.in.ppm/100,0.7))*X.bd.v).toFixed(2)+' V'),info('DO',p.in.ppm>=p.in.thr?'LOW (ตรวจพบ§detected)':'HIGH'),info('',tx('MQ-2 ต้องอุ่นเครื่องนานก่อนใช้งานจริง และใช้เตือนเบื้องต้นเท่านั้น§Real MQ-2 needs a long warm-up and is only an early hint, not a safety device'),'mut')]}});
+P.sound=anaMod({nm:'เซนเซอร์เสียง§Sound sensor',title:'SOUND',col:0x222a36,pinsL:['vcc','ao','do','gnd'],w:8,dd:6,
+ ctl:[{k:'lvl',t:'range',min:0,max:100,step:1,l:'ความดังเสียง§Loudness',lo:'เงียบ§quiet',hi:'ดัง§loud'},{k:'thr',t:'range',min:5,max:95,step:1,l:'ปรับความไว§Sensitivity'}],in0:{lvl:5,thr:60},
+ deco:function(g,p){g.add(cyl(1.0,1.2,0x9a9a9a,0,1.3,2.2,20,{metalness:.6}));g.add(cyl(0.5,0.1,0x222222,0,1.95,2.2,16))},
+ aread:function(p){return 0.3+0.6*p.in.lvl/100},dread:function(p){return p.in.lvl>=p.in.thr?1:0},
+ info:function(p,X){return [info('AO',((0.3+0.6*p.in.lvl/100)*X.bd.v).toFixed(2)+' V'),info('DO',p.in.lvl>=p.in.thr?'HIGH':'LOW')]}});
+P.flame.sig=['ao','do'];P.gas.sig=['ao','do'];P.sound.sig=['ao','do'];P.soil.sig=['ao'];
+
+/* ---------- IR obstacle ---------- */
+P.ir={nm:'เซนเซอร์กีดขวาง IR§IR obstacle sensor',w:8,d:6,sig:['out'],rail:{vcc:'vcc',gnd:'gnd'},
+ init:function(){return {}},ctl:[{k:'obst',t:'hold',l:'มีสิ่งกีดขวาง (กดค้าง)§Obstacle (hold)'}],
+ build:function(p){var m=mod(6,5,0x1a3fa0,'IR',['vcc','gnd','out']);var g=m.g;g.add(cyl(0.55,1.4,0xe8e8f0,-1.4,1.4,0.8,16,{transparent:true,opacity:.85}));g.add(cyl(0.55,1.4,0x151515,1.4,1.4,0.8,16));g.add(box(1.4,0.9,1.4,0x1d6bd0,0,1.0,1.9));
+  var l=box(0.5,0.3,0.5,0xff2a2a,0,0.85,-0.6,{emissive:0xff2a2a,emissiveIntensity:0});g.add(l);p.m.l=l;return {g:g,pin:m.pin,lbl:'IR'}},
+ dread:function(p){return p.in.obst?0:1},vis:function(p){p.m.l.material.emissiveIntensity=p.in.obst?1.6:0},
+ info:function(p){return [info('OUT',p.in.obst?'LOW ('+tx('พบวัตถุ§object')+')':'HIGH')]}};
+
+/* ---------- DHT11 ---------- */
+P.dht={nm:'DHT11 อุณหภูมิ+ความชื้น§DHT11 temperature + humidity',w:8,d:7,sig:['data'],rail:{vcc:'vcc',gnd:'gnd'},
+ init:function(){return {}},
+ ctl:[{k:'temp',t:'range',min:0,max:50,step:1,l:'อุณหภูมิ§Temperature',lo:'°C',hi:''},{k:'hum',t:'range',min:20,max:90,step:1,l:'ความชื้นสัมพัทธ์§Humidity',lo:'%',hi:''}],in0:{temp:28,hum:60},
+ build:function(p){var m=mod(5,6,0x2a6bd0,'DHT11',['vcc','data','gnd']);var g=m.g;var bx=box(3.4,1.5,3.0,0x2fb7e8,0,1.4,0.6);g.add(bx);for(var i=0;i<4;i++)for(var j=0;j<4;j++)g.add(box(0.5,0.05,0.5,0x1a8fb8,-1.05+i*0.7,2.18,-0.6+j*0.7));return {g:g,pin:m.pin,lbl:'DHT11'}},
+ info:function(p){return [info(tx('อุณหภูมิ§Temp'),Math.round(p.in.temp)+' °C'),info(tx('ความชื้น§Humidity'),Math.round(p.in.hum)+' %'),info('',tx('DHT11 จริงวัดช้า (อ่านได้ทุก ~1 วินาที) ค่าคลาดเคลื่อน ±2 °C§A real DHT11 is slow (read about once a second), ±2 °C error'),'mut')]}};
+
+/* ---------- I2C LCD 16x2 ---------- */
+P.lcd={nm:'จอ LCD 16x2 (I2C)§16x2 LCD (I2C)',w:32,d:14,sig:['sda','scl'],rail:{vcc:'v5',gnd:'gnd'},
+ init:function(){return {}},ctl:[],
+ build:function(p){
+  var m=mod(32,14,0x176a36,'',['gnd','vcc','sda','scl'],{lblDown:0});var g=m.g;
+  g.add(box(28,0.9,9,0x1a1a1a,0,1.2,0.4));
+  var cv=document.createElement('canvas');cv.width=512;cv.height=160;var scr=new THREE.Mesh(new THREE.PlaneGeometry(24,7.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));scr.rotation.x=-Math.PI/2;scr.position.set(0,1.7,0.4);g.add(scr);
+  p.m.cv=cv;p.m.tex=scr.material.map;p.m.scr=scr;p.drawLcd=function(){
+    var c=cv.getContext('2d');c.fillStyle=p.st.bl===0?'#1a2a18':'#3d86d8';c.fillRect(0,0,512,160);
+    c.fillStyle=p.st.bl===0?'#28391f':'#1c4f9a';for(var r=0;r<2;r++)for(var i=0;i<16;i++)c.fillRect(8+i*31,14+r*72,27,58);
+    c.fillStyle='#eaf3ff';c.font='bold 50px "Courier New",monospace';c.textBaseline='middle';
+    for(var r2=0;r2<2;r2++)for(var i2=0;i2<16;i2++){var ch=(p.st.buf&&p.st.buf[r2]&&p.st.buf[r2][i2])||' ';if(ch!==' ')c.fillText(ch,12+i2*31,44+r2*72)}
+    p.m.tex.needsUpdate=true};
+  p.st.buf=[' '.repeat(16).split(''),' '.repeat(16).split('')];p.st.bl=1;p.st.cx=0;p.st.cy=0;p.drawLcd();
+  var ttl=H.text('LCD 1602 I2C (PCF8574)',16,1.2,{size:.7});ttl.position.set(0,0.78,5.6);g.add(ttl);
+  return {g:g,pin:m.pin,lbl:'LCD'};
+ },
+ info:function(p){return [info(tx('บรรทัด 1§Line 1'),(p.st.buf?p.st.buf[0].join(''):'')||' '),info(tx('บรรทัด 2§Line 2'),(p.st.buf?p.st.buf[1].join(''):'')||' '),info('I2C',tx('ที่อยู่ 0x27 ต้องตรงกับในโค้ด§address 0x27 must match your code'),'mut')]}};
+
+/* ---------- NeoPixel stick (8) ---------- */
+P.neo={nm:'NeoPixel 8 ดวง (WS2812)§NeoPixel stick (8 × WS2812)',w:20,d:7,sig:['din'],rail:{vcc:'v5',gnd:'gnd'},
+ init:function(){return {}},ctl:[],
+ build:function(p){
+  var m=mod(19,5,0x151515,'WS2812',['gnd','din','vcc']);var g=m.g;p.m.px=[];
+  for(var i=0;i<8;i++){g.add(box(1.9,0.4,1.9,0xf2f2f2,-7+i*2.0,1.0,0.7));var d=cyl(0.55,0.15,0x888888,-7+i*2.0,1.3,0.7,14,{emissive:0x000000,emissiveIntensity:0});g.add(d);p.m.px.push(d)}
+  return {g:g,pin:m.pin,lbl:'NeoPixel'};
+ },
+ vis:function(p){var px=p.st.px||[];for(var i=0;i<8;i++){var c=px[i]||0,r=(c>>16)&255,g=(c>>8)&255,b=c&255,br=(p.st.bri===undefined?255:p.st.bri)/255;var col=new THREE.Color(r/255*br,g/255*br,b/255*br);p.m.px[i].material.color.copy(col.clone().multiplyScalar(.9).add(new THREE.Color(.1,.1,.1)));p.m.px[i].material.emissive.copy(col);p.m.px[i].material.emissiveIntensity=(r+g+b)>0?1.8:0}},
+ info:function(p,X){var o=[info(tx('ความสว่างรวม§Brightness'),Math.round((p.st.bri===undefined?255:p.st.bri)/2.55)+'%')];if(X.bd.v<4)o.push(info('',tx('WS2812 ใช้ไฟ 5 V และสัญญาณ 3.3 V มักใช้ได้แต่ควรมีตัวแปลงระดับ§WS2812 runs on 5 V; a 3.3 V data signal often works but a level shifter is safer'),'warn'));return o}};
+
+/* ---------- 7-segment (common cathode) ---------- */
+P.seg7={nm:'7-segment 1 หลัก + R 7 ตัว§1-digit 7-segment + 7 resistors',w:16,d:11,sig:['a','b','c','d','e','f','g'],rail:{gnd:'gnd'},
+ init:function(s){return {R:s.R||220}},ctl:[{k:'R',t:'res',l:'R ต่ออนุกรมทุกเซกเมนต์§Series R per segment'}],rebuild:['R'],
+ build:function(p){
+  var g=new THREE.Group(),pin={},wires=[];p.m.res=[];var names=['a','b','c','d','e','f','g'];
+  for(var i=0;i<7;i++){var r=mkRes(p.v.R);r.scale.set(0.72,0.72,0.72);r.position.set(-5.5,0.9,-4.2+i*1.25);g.add(r);p.m.res.push(r);pin[names[i]]=[-7.1,0.9,-4.2+i*1.25]}
+  g.add(box(6.2,1.6,8.6,0x1a1a1a,3.2,1.0,0.3));p.m.seg={};
+  var cv=document.createElement('canvas');cv.width=256;cv.height=320;p.m.cv=cv;var tex=new THREE.CanvasTexture(cv);var pl=new THREE.Mesh(new THREE.PlaneGeometry(5.6,7.6),new THREE.MeshBasicMaterial({map:tex}));pl.rotation.x=-Math.PI/2;pl.position.set(3.2,1.82,0.3);g.add(pl);p.m.tex=tex;
+  var h=box(0.9,0.05,0.05,0,0,0,0,0);var lz=[-3.4,-2.4,-1.4,-0.4,0.6,1.6,2.6];
+  // wire from each resistor right end to the display pins (short)
+  for(var j=0;j<7;j++)wires.push(wireI([-3.6,0.9,-4.2+j*1.25],[0.0,0.9,-4.2+j*1.25],0xffcc55));
+  pin.gnd=[6.6,0.9,5.0];
+  return {g:g,pin:pin,wires:wires,lbl:'7-seg'};
+ },
+ tick:function(p,X){var V=X.bd.v,s=p.st;s.seg={};var n=0,burn=0;['a','b','c','d','e','f','g'].forEach(function(k){var ps=X.pin(p.pins[k]),d=(ps.mode==='OUTPUT'||ps.pwm)?ps.duty/255:0,Ion=Math.max(0,(V-2.0)/Math.max(0.5,p.v.R+X.bd.rpin))*1000;if(Ion>40&&d>.5)s['b'+k]=1;s.seg[k]=s['b'+k]?0:d*Math.min(1.5,Math.pow(Ion/10,0.7))*(Ion>0?1:0);if(s.seg[k]>0)n++});s.n=n;s.Ion=Math.max(0,(V-2.0)/Math.max(0.5,p.v.R+X.bd.rpin))*1000},
+ vis:function(p){
+  var c=p.m.cv.getContext('2d'),s=p.st.seg||{};c.fillStyle='#120606';c.fillRect(0,0,256,320);
+  function seg(k,x,y,w,h){var b=clamp(s[k]||0,0,1);c.fillStyle=b>0.02?'rgb('+(60+195*b|0)+','+(20+40*b|0)+','+(20+30*b|0)+')':'#2a1212';c.beginPath();c.roundRect?c.roundRect(x,y,w,h,8):c.rect(x,y,w,h);c.fill()}
+  seg('a',60,30,136,22);seg('g',60,148,136,22);seg('d',60,266,136,22);seg('f',30,58,22,84);seg('b',204,58,22,84);seg('e',30,176,22,84);seg('c',204,176,22,84);
+  p.m.tex.needsUpdate=true},
+ info:function(p){return [info(tx('เซกเมนต์ที่ติด§Segments lit'),String(p.st.n||0)),info(tx('กระแสต่อเซกเมนต์§Current per segment'),(p.st.Ion||0).toFixed(1)+' mA')]}};
+
+/* ---------- joystick ---------- */
+P.joy={nm:'จอยสติ๊ก 2 แกน§2-axis joystick',w:9,d:8,sig:['vrx','vry','sw'],rail:{vcc:'vcc',gnd:'gnd'},
+ init:function(){return {}},
+ ctl:[{k:'x',t:'range',min:0,max:100,step:1,l:'แกน X§X axis',lo:'ซ้าย§left',hi:'ขวา§right'},{k:'y',t:'range',min:0,max:100,step:1,l:'แกน Y§Y axis',lo:'ล่าง§down',hi:'บน§up'},{k:'press',t:'hold',l:'กดปุ่มกลาง§Press the stick'}],in0:{x:50,y:50},
+ build:function(p){var m=mod(8,6,0x151515,'JOYSTICK',['gnd','vcc','vrx','vry','sw']);var g=m.g;g.add(box(3.4,1.3,3.4,0x2a2a2a,0,1.3,0.9));var st=cyl(0.35,2.0,0x888888,0,0,0,10);var ball=sph(1.0,0x111111,0,1.2,0);var gg=new THREE.Group();gg.position.set(0,2.2,0.9);gg.add(st);st.position.y=0.4;gg.add(ball);ball.position.y=1.3;g.add(gg);p.m.stick=gg;return {g:g,pin:m.pin,lbl:'Joystick'}},
+ aread:function(p,role){return (role==='vrx'?p.in.x:p.in.y)/100},dread:function(p,role){return p.in.press?0:1},
+ vis:function(p){p.m.stick.rotation.z=-(p.in.x-50)/50*0.5;p.m.stick.rotation.x=(p.in.y-50)/50*0.5;p.m.stick.position.y=p.in.press?1.9:2.2},
+ info:function(p){return [info('X / Y',Math.round(p.in.x)+' / '+Math.round(p.in.y)+' %'),info('SW',p.in.press?'LOW':'HIGH')]}};
+
+/* ---------- rotary encoder ---------- */
+function enc_ph(p,X){p.st.a=1;p.st.b=1;if(p.st.seq){var i=Math.floor((X.now()-p.st.t0)/40);if(i>=p.st.seq.length){p.st.seq=null}else{p.st.a=p.st.seq[i][0];p.st.b=p.st.seq[i][1]}}}
+P.enc={nm:'Rotary encoder (KY-040)§Rotary encoder (KY-040)',w:9,d:8,sig:['clk','dt','sw'],rail:{vcc:'vcc',gnd:'gnd'},
+ init:function(){return {}},
+ ctl:[{k:'cw',t:'pulse',l:'หมุนตามเข็ม 1 ช่อง§1 step clockwise'},{k:'ccw',t:'pulse',l:'หมุนทวนเข็ม 1 ช่อง§1 step counter-clockwise'},{k:'press',t:'hold',l:'กดปุ่ม§Press the knob'}],
+ build:function(p){var m=mod(8,7,0x1b6fa8,'KY-040',['gnd','vcc','sw','dt','clk']);var g=m.g;g.add(box(3.4,2.2,3.4,0xc0c0c0,0,1.5,1.0,{metalness:.7}));var kn=cyl(1.4,1.8,0x222222,0,3.4,1.0,24);var mk=box(0.2,1.82,0.9,0xffffff,0,0,0.55);kn.add(mk);g.add(kn);p.m.knob=kn;return {g:g,pin:m.pin,lbl:'Encoder'}},
+ tick:function(p,X){p.st.a=p.st.a==null?1:p.st.a;p.st.b=p.st.b==null?1:p.st.b;enc_ph(p,X)},
+ pulse:function(p,k,X){if(p.st.seq)return;p.st.t0=X.now();p.st.seq=k==='cw'?[[0,1],[0,0],[1,0],[1,1]]:[[1,0],[0,0],[0,1],[1,1]];p.st.cnt=(p.st.cnt||0)+(k==='cw'?1:-1);p.st.turn=(p.st.turn||0)+(k==='cw'?1:-1)*0.52},
+ dread:function(p,role,mode,X){if(role==='sw')return p.in.press?0:1;if(X&&X.now)enc_ph(p,X);return role==='clk'?p.st.a:p.st.b},
+ vis:function(p){var t=p.st.turn||0;p.m.knob.rotation.y=-t},
+ info:function(p){return [info(tx('หมุนสะสม§Steps so far'),String(p.st.cnt||0)),info('CLK / DT',(p.st.a)+' / '+(p.st.b))]}};
+
+/* ---------- battery pack for external loads (auto-added) ---------- */
+P.batt={nm:'แบตเตอรี่ภายนอก (แยกจากบอร์ด)§External battery pack (separate from the board)',w:12,d:7,sig:[],rail:{neg:'gnd',pos:'extsrc'},
+ init:function(){return {V:6}},ctl:[{k:'V',t:'sel',l:'แรงดัน§Voltage',o:['5','6','9','12'],ol:function(k){return k+' V'}}],
+ build:function(p){var g=new THREE.Group();g.add(box(9.6,1.6,6.2,0x222222,0,1.1,0));
+  for(var i=0;i<4;i++){var c=cyl(0.62,8.4,0xd9a520,0,2.0,-2.25+i*1.5,14);c.rotation.z=Math.PI/2;g.add(c);var cap=cyl(0.3,0.3,0xbbbbbb,4.4,2.0,-2.25+i*1.5,10);cap.rotation.z=Math.PI/2;g.add(cap)}
+  var rr=H.text('4 x AA',5,1.2,{size:.8,color:'#ffe08a'});rr.position.set(-1.0,0.03,3.9);g.add(rr);g.add(cyl(0.16,1.2,0xd32020,5.2,0.6,-2.4,6));g.add(cyl(0.16,1.2,0x111111,5.9,0.6,-2.4,6));
+  return {g:g,pin:{pos:[5.2,1.2,-2.4],neg:[5.9,1.2,-2.4]},lbl:'EXT'}},
+ info:function(p){return [info(tx('แรงดันภายนอก§External voltage'),p.v.V+' V'),info('',tx('ไฟเลี้ยงโหลดแยกจากบอร์ด และต้องต่อ GND ร่วมกัน§Loads use their own supply; grounds must be common'),'mut')]}};
+
+return P;
+})();
+
+/* ===== Circuit: turn a lab's component list into parts (electrical) and a laid-out 3D scene with real wires ===== */
+var CIRC=(function(){
+var H=G3;
+var ALIAS={led:'led',btn:'btn',pot:'pot',ldr:'ldr',temp:'temp',soil:'soil',us:'us',servo:'servo',relay:'relay',motor:'motor',buzzer:'buzzer',pir:'pir',rgb:'rgb',seg7:'seg7',ntc:'ntc',dht:'dht',lcd:'lcd',neo:'neo',joy:'joy',enc:'enc',ir:'ir',flame:'flame',gas:'gas',sound:'sound'};
+function copy(o){var r={};Object.keys(o||{}).forEach(function(k){r[k]=o[k]});return r}
+function resetState(p){p.st={};if(p.type==='lcd'&&p.drawLcd){p.st.buf=[' '.repeat(16).split(''),' '.repeat(16).split('')];p.st.bl=1;p.st.cx=0;p.st.cy=0;p.drawLcd()}}
+/* ---- parts (no 3D needed; used by the simulator) ---- */
+function makeParts(lab,bd,asg){
+  var parts=[],n=0;
+  lab.comps.forEach(function(spec,si){
+    if(spec.c==='bled')return;
+    var key=ALIAS[spec.c];if(!key||!PT[key])return;var def=PT[key];
+    var p={i:n++,si:si,type:key,def:def,spec:spec,v:def.init?def.init(spec):{},in:copy(def.in0),st:{},m:{},pins:{},roles:{}};
+    // which board pin does each signal terminal use
+    if(spec.pins){Object.keys(spec.pins).forEach(function(nm){p.pins[nm]=String(asg[spec.pins[nm]]);p.roles[nm]=spec.pins[nm]})}
+    if(spec.pin&&def.sig.length){p.pins[def.sig[0]]=String(asg[spec.pin]);p.roles[def.sig[0]]=spec.pin}
+    if(spec.trig){p.pins.trig=String(asg[spec.trig]);p.roles.trig=spec.trig}
+    if(spec.echo){p.pins.echo=String(asg[spec.echo]);p.roles.echo=spec.echo}
+    if(def.sig.indexOf('sda')>-1&&bd.i2c){p.pins.sda=bd.i2c.sda;p.pins.scl=bd.i2c.scl;p.roles.sda='I2C SDA';p.roles.scl='I2C SCL'}
+    if(spec.tank&&key==='us')p.in.dist=70;
+    if(spec.val!==undefined&&def.in0){/* optional starting value */Object.keys(spec.val).forEach(function(k){p.in[k]=spec.val[k]})}
+    if(spec.init){Object.keys(spec.init).forEach(function(k){if(def.in0&&k in def.in0)p.in[k]=spec.init[k];else p.v[k]=spec.init[k]})}
+    parts.push(p);
+  });
+  return parts;
+}
+function needsExt(parts){return parts.some(function(p){return p.def.rail&&Object.keys(p.def.rail).some(function(k){return p.def.rail[k]==='ext'})})}
+function railOf(p,pinName,bd){
+  var r=(p.def.rail||{})[pinName];
+  if(p.type==='btn'&&p.v.ext){r={gnd:'gnd',vcc:'vcc'}[pinName]}
+  if(r==='v5'&&bd.v>4)r='vcc';return r;
+}
+/* ---- 3D scene ---- */
+var RCOL={gnd:0x171717,vcc:0xd32a2a,v5:0xe8542a,ext:0xf0a020};
+var SCOL=[0x2ac8ff,0x6ee86e,0xffd84a,0xc58cff,0xff8ad0,0x62f0d0,0xffa15a,0x9fb8ff,0xd6ff6a,0xff6a6a,0x7ad0ff,0xe0c0ff];
+function build3D(S,bd,parts,group){
+  var info={wires:[],railsUsed:[],table:[],bounds:null,partG:[]};
+  var B=G3.buildBoard(bd.id);group.add(B.g);info.board=B;
+  // battery for external supply
+  var list=parts.slice();
+  var ext=needsExt(parts);
+  if(ext){var bp={i:-1,type:'batt',def:PT.batt,spec:{},v:PT.batt.init({}),in:{},st:{},m:{},pins:{},roles:{},auto:true};list.push(bp);info.batt=bp;S.batt=bp}else{S.batt=null}
+  // flow layout
+  var maxW=Math.max(44,B.len+10),rows=[],cur={w:0,d:0,items:[]};
+  list.forEach(function(p){var w=p.def.w+2;if(cur.w+w>maxW&&cur.items.length){rows.push(cur);cur={w:0,d:0,items:[]}}cur.items.push(p);cur.w+=w;cur.d=Math.max(cur.d,p.def.d)});
+  if(cur.items.length)rows.push(cur);
+  var plateW=Math.max(44,rows.reduce(function(m,r){return Math.max(m,r.w)},0)+4),railN=0,rails={};
+  ['gnd','vcc','v5','ext'].forEach(function(k){var used=list.some(function(p){return Object.keys(p.def.rail||{}).some(function(pn){var r=railOf(p,pn,bd);return r===k||(k==='ext'&&r==='extsrc')})});if(k==='gnd')used=used||list.length>0;if(used){rails[k]={idx:railN++}}});
+  var railBand=railN*1.3+2.2,plateD=railBand+rows.reduce(function(s,r){return s+r.d+2.2},0)+1.5;
+  var z0=B.halfD+10,plateCX=0,px0=-plateW/2;
+  // plate
+  var plate=H.box(plateW,1.0,plateD,0xe6e2d4,plateCX,0.5,z0+plateD/2,{roughness:.85});group.add(plate);
+  var ptex=H.flat(plateW,plateD,22,function(c,px){
+    c.fillStyle='rgba(0,0,0,.0)';
+    for(var x=1;x<plateW-0.5;x+=1){for(var z=railBand+0.5;z<plateD-0.5;z+=1){c.fillStyle='rgba(60,55,40,.28)';c.fillRect(x*px-1.5,z*px-1.5,3,3)}}
+    Object.keys(rails).forEach(function(k){var z=1.3+rails[k].idx*1.3;c.fillStyle=k==='gnd'?'rgba(30,30,30,.55)':'rgba(220,60,40,.55)';c.fillRect(1.2*px,(z-0.12)*px,(plateW-2.4)*px,0.24*px);
+      c.font='bold '+Math.round(0.78*px)+'px Arial,sans-serif';c.textAlign='left';c.textBaseline='middle';c.fillStyle='#333';var nm=k==='gnd'?'GND −':k==='vcc'?(bd.v>4?'5V +':'3V3 +'):k==='v5'?'5V +':SIM.T('ภายนอก§EXT')+' +';c.fillText(nm,2.0*px,(z-0.75)*px+0)});
+  });
+  ptex.position.set(plateCX,1.01,z0+plateD/2);group.add(ptex);
+  // part placement
+  var zc=z0+railBand;
+  rows.forEach(function(r){
+    var x=px0+(plateW-r.w)/2+1;
+    r.items.forEach(function(p){
+      var built=p.def.build(p,bd);var pg=new THREE.Group();pg.add(built.g);
+      var cx=x+p.def.w/2+1,cz=zc+r.d/2+1;pg.position.set(cx,1.0,cz);group.add(pg);p.g=pg;p.built=built;p.cx=cx;p.cz=cz;pg.userData.pi=p.i;
+      var lb=H.text(built.lbl||'',p.def.w,1.1,{size:.62,color:'#3a3a3a'});lb.position.set(0,0.03,r.d/2+0.4);pg.add(lb);
+      x+=p.def.w+2;info.partG.push(pg);
+    });
+    zc+=r.d+2.2;
+  });
+  // rail geometry
+  function railPoint(k,xx){var z=z0+1.3+rails[k].idx*1.3;return [clampX(xx),1.25,z]}
+  function clampX(xx){return Math.max(px0+2.5,Math.min(px0+plateW-2.5,xx))}
+  // rail source wires
+  var gx=px0+2.5;
+  function boardSrc(label,k,dx){var bp=G3.nearestPin(B,label,0,B.halfD);if(!bp)return;
+    var a=[bp[0],bp[1],bp[2]],b=railPoint(k,gx+dx);arcWire(a,b,RCOL[k],'rail');info.table.push({part:SIM.T('แหล่งจ่าย§Supply'),pin:k==='gnd'?'GND':k,board:label,note:''})}
+  function arcWire(a,b,col,kind){
+    var dist=Math.hypot(a[0]-b[0],a[2]-b[2]),hi=Math.max(a[1],b[1])+2.2+dist*0.07;
+    var pts;
+    if(kind==='sig'||kind==='rail'){var n=(info.lane=(info.lane||0)+1),zl=z0-1.0-((n*5)%9)*0.75,yy=1.5+(n%4)*0.35;
+      pts=[a,[a[0],yy,a[2]],[a[0],yy,zl],[b[0],yy,zl],[b[0],yy,b[2]],[b[0],b[1]+0.3,b[2]],b]}
+    else pts=kind==='flat'?[a,[ (a[0]+b[0])/2,Math.max(a[1],b[1])+0.35+dist*0.02,(a[2]+b[2])/2],b]:[a,[a[0],a[1]+1.3,a[2]],[(a[0]+b[0])/2,hi,(a[2]+b[2])/2],[b[0],b[1]+1.3,b[2]],b];
+    var m=H.tube(pts,col,kind==='int'?0.09:0.13);group.add(m);
+    [a,b].forEach(function(e){group.add(H.box(0.5,0.6,0.5,col,e[0],e[1]-0.15,e[2],{roughness:.4}))});
+    info.wires.push({a:a,b:b,col:col,kind:kind});
+  }
+  if(rails.gnd)boardSrc('GND','gnd',0);
+  if(rails.vcc)boardSrc(bd.v>4?'5V':'3V3','vcc',1.6);
+  if(rails.v5)boardSrc(({uno:'5V',esp8266:'VIN',esp32c3:'5V',pico:'VBUS',bluepill:'5V'})[bd.id],'v5',3.2);
+  // part wires
+  var si=0;
+  list.forEach(function(p){
+    var pos=function(n){var q=p.built.pin[n];return q?[p.cx+q[0],1.0+q[1],p.cz+q[2]]:null};
+    // internal wires
+    (p.built.wires||[]).forEach(function(w){arcWire([p.cx+w[0][0],1.0+w[0][1],p.cz+w[0][2]],[p.cx+w[1][0],1.0+w[1][1],p.cz+w[1][2]],w[2],'int')});
+    // signal wires to board
+    (p.def.sig||[]).forEach(function(nm){var id=p.pins[nm];if(id===undefined||id==='undefined')return;var lab=H.labelOf(bd.id,id),bp=B.pin[lab],pp=pos(nm);if(!bp||!pp){info.table.push({part:SIM.T(p.def.nm),pin:nm,board:lab+' ?',note:'missing'});return}
+      var col=SCOL[si++%SCOL.length];arcWire([bp[0],bp[1],bp[2]],pp,col,'sig');
+      var note=p.roles[nm]||'';info.table.push({part:SIM.T(p.def.nm),pin:nm.toUpperCase(),board:lab,code:(/^I2C/.test(note)?'':note),note:note,sig:1,pi:p.i})});
+    // rail wires
+    Object.keys(p.def.rail||{}).forEach(function(pn){var rk=railOf(p,pn,bd);if(!rk)return;if(rk==='extsrc'){return}
+      if(!rails[rk]&&rk!=='ext')return;var pp=pos(pn);if(!pp)return;var rp=railPoint(rk,pp[0]);arcWire(pp,rp,RCOL[rk],'flat');
+      if(pn==='gnd'||pn==='neg'||rk==='gnd'){}
+    });
+  });
+  // battery wires to rails
+  if(info.batt){var bp=info.batt;var pp=function(n){var q=bp.built.pin[n];return [bp.cx+q[0],1.0+q[1],bp.cz+q[2]]};arcWire(pp('pos'),railPoint('ext',pp('pos')[0]),RCOL.ext,'flat')}
+  // bounds
+  info.bounds={x0:Math.min(-B.len/2,px0),x1:Math.max(B.len/2,px0+plateW),z0:-B.halfD,z1:z0+plateD};info.rails=rails;info.z0=z0;
+  return info;
+}
+return {makeParts:makeParts,build3D:build3D,resetState:resetState,needsExt:needsExt};
+})();
+
+/* ===== Simulator: hardware model, electrical parts, runner ===== */
 var SIM=(function(){
-var Sx={lang:'th',board:BOARDS[0],lab:null,comps:[],pins:{},servos:{},vm:null,running:false,t0:0,speed:1,adcBits:10,soundOn:false,fb:true,err:'',assign:{},serialBuf:[],serialDirty:false,tones:{}};
+var Sx={lang:'th',board:BOARDS[0],lab:null,parts:[],pins:{},servos:{},vm:null,running:false,t0:0,speed:1,adcBits:10,soundOn:false,fb:true,err:'',assign:{},serialBuf:[],serialDirty:false,byPin:{},batt:null};
 function T(s){var a=String(s).split('§');return Sx.lang==='th'?a[0]:(a[1]||a[0])}
 function pin(id){id=String(id);return Sx.pins[id]||(Sx.pins[id]={mode:null,out:0,duty:0,tone:0,toneUntil:0,pwm:false})}
-function compOn(id){id=String(id);for(var i=0;i<Sx.comps.length;i++){var c=Sx.comps[i];if(c.pinId===id||c.echoId===id)return c}return null}
+function usesI2C(lab){return lab.comps.some(function(c){var d=PT[c.c];return d&&d.sig&&d.sig.indexOf('sda')>-1})}
 function assign(lab,board){
   var used={},out={};
+  if(usesI2C(lab)&&board.i2c){used[board.i2c.sda]=1;used[board.i2c.scl]=1}
   Object.keys(lab.roles).forEach(function(r){
-    var kind=lab.roles[r],pool=board.pools[kind]||[],pick=null;
-    for(var i=0;i<pool.length;i++){if(!used[pool[i]]){pick=pool[i];break}}
-    if(pick===null){var all=board.pools.do.concat(board.pools.pwm);for(var j=0;j<all.length;j++){if(!used[all[j]]){pick=all[j];break}}}
+    var kind=lab.roles[r],pool=board.pools[kind]||[],pick=null,i;
+    for(i=0;i<pool.length;i++){if(!used[pool[i]]){pick=pool[i];break}}
+    if(pick===null&&kind!=='ai'){var all=(kind==='pwm'?board.pools.pwm:board.gp).concat(board.gp||[]);for(i=0;i<all.length;i++){if(!used[all[i]]){pick=all[i];break}}}
+    if(pick===null)pick='?';
     used[pick]=1;out[r]=pick;
   });
   return out;
 }
 function aiNeeded(lab){var n=0;Object.keys(lab.roles).forEach(function(r){if(lab.roles[r]==='ai')n++});return n}
-function compatible(lab,board){return aiNeeded(lab)<=board.aiN}
+function compatible(lab,board){
+  if(aiNeeded(lab)>board.aiN)return false;
+  if(usesI2C(lab)&&!board.i2c)return false;
+  var gp=(board.gp||[]).length-(usesI2C(lab)?2:0);var non=Object.keys(lab.roles).filter(function(r){return lab.roles[r]!=='ai'}).length;
+  return non<=gp;
+}
 function preamble(lab,board,asg){
   var L=['// === CoreDash MCU Lab · board: '+board.n+' ===',
    'const int ADC_MAX = '+((1<<board.adc)-1)+';   // '+board.adc+'-bit ADC',
    'const float VREF = '+board.v.toFixed(1)+';   // ADC reference voltage (V)'];
-  Object.keys(asg).forEach(function(r){var p=asg[r];var isName=/^(A\d+|P[A-C]\d+)$/.test(p);L.push('const int '+r+' = '+p+';   // '+lab.roles[r]+' pin'+(board.id==='esp8266'&&SIM.d1[p]?' ('+SIM.d1[p]+')':''))});
+  Object.keys(asg).forEach(function(r){var p=asg[r];L.push('const int '+r+' = '+(/^(A\d+|P[A-C]\d+)$/.test(p)?p:p)+';   // '+lab.roles[r]+' pin → '+G3.labelOf(board.id,p))});
+  if(usesI2C(lab)&&board.i2c)L.push('// I2C: SDA = '+G3.labelOf(board.id,board.i2c.sda)+', SCL = '+G3.labelOf(board.id,board.i2c.scl)+' (fixed pins of this board)');
   return L.join('\n')+'\n\n';
 }
-var d1={'5':'D1','4':'D2','14':'D5','12':'D6','13':'D7','16':'D0','0':'D3','2':'D4','15':'D8'};
-function buildComps(lab,asg){
-  return lab.comps.map(function(c,i){
-    var o={c:c.c,idx:i,col:c.col,load:c.load,tank:c.tank,role:c.pin||c.trig,pinId:null,echoId:null,
-      val:c.c==='pot'?0.5:c.c==='ldr'?70:c.c==='temp'?27:c.c==='soil'?30:c.c==='us'?(c.tank?70:80):0,pressed:false,motion:false};
-    if(c.pin)o.pinId=String(asg[c.pin]);
-    if(c.trig){o.pinId=String(asg[c.trig]);o.echoId=String(asg[c.echo])}
-    if(c.c==='bled')o.pinId=String(Sx.board.bi);
-    return o;
-  });
+function setup(lab){
+  Sx.lab=lab;Sx.board.rpin=25;
+  Sx.assign=assign(lab,Sx.board);
+  Sx.parts=CIRC.makeParts(lab,Sx.board,Sx.assign);
+  indexParts();
 }
+function indexParts(){
+  Sx.byPin={};
+  Sx.parts.forEach(function(p){Object.keys(p.pins).forEach(function(nm){var id=String(p.pins[nm]);(Sx.byPin[id]=Sx.byPin[id]||[]).push({p:p,role:nm})})});
+}
+var X={bd:null,pin:pin,now:null,Sx:Sx};
+function onPin(id){return Sx.byPin[String(id)]||[]}
+function partOfType(t,pinId){for(var i=0;i<Sx.parts.length;i++){var p=Sx.parts[i];if(p.type===t&&(pinId===undefined||Object.keys(p.pins).some(function(k){return String(p.pins[k])===String(pinId)})))return p}
+  for(var j=0;j<Sx.parts.length;j++)if(Sx.parts[j].type===t)return Sx.parts[j];return null}
 var hw={
   builtin:null,
   now:function(){return (performance.now()-Sx.t0)*Sx.speed},
   pinMode:function(id,m){var p=pin(id);p.mode=m;if(m==='INPUT_PULLUP'||m==='INPUT'){p.out=0;p.duty=0;}},
   dWrite:function(id,v){var p=pin(id);p.out=v;p.duty=v?255:0;p.pwm=false},
   aWrite:function(id,v){var p=pin(id);v=Math.max(0,Math.min(255,Math.round(v)));p.duty=v;p.out=v>127?1:0;p.pwm=true},
-  dRead:function(id){var p=pin(id);if(p.mode==='OUTPUT')return p.out;var c=compOn(id),pu=p.mode==='INPUT_PULLUP';
-    if(c&&c.c==='btn')return c.pressed?(pu?0:1):(pu?1:0);
-    if(c&&c.c==='pir')return c.motion?1:0;
-    return pu?1:0},
-  aRead:function(id){var c=compOn(id),f=0.5;
-    if(c){if(c.c==='pot')f=c.val;else if(c.c==='ldr')f=0.08+0.85*c.val/100;else if(c.c==='temp')f=(0.5+c.val*0.01)/Sx.board.v;else if(c.c==='soil')f=0.95-0.6*c.val/100}
-    f=Math.max(0,Math.min(1,f));return Math.round(f*((1<<Sx.adcBits)-1))},
+  dRead:function(id){var p=pin(id);if(p.mode==='OUTPUT')return p.out;var l=onPin(id);
+    for(var i=0;i<l.length;i++){var d=l[i].p.def;if(d.dread){var r=d.dread(l[i].p,l[i].role,p.mode,X);if(r!==undefined)return r}}
+    return p.mode==='INPUT_PULLUP'?1:0},
+  aRead:function(id){var l=onPin(id),f=null;
+    for(var i=0;i<l.length;i++){var d=l[i].p.def;if(d.aread){f=d.aread(l[i].p,l[i].role,X);break}}
+    var mx=(1<<Sx.adcBits)-1;
+    if(f===null)return Math.round((0.3+0.4*Math.random())*mx);
+    var noise=(Math.random()-0.5)*2*Math.max(1,mx/1023*1.5);
+    return Math.max(0,Math.min(mx,Math.round(Math.max(0,Math.min(1,f))*mx+noise)))},
   tone:function(id,f,d){var p=pin(id);p.tone=f;p.toneUntil=d?hw.now()+d:0},
-  pulseIn:function(id,lvl){var c=compOn(id);if(c&&c.c==='us'&&c.echoId===String(id)){var cm=c.val;if(cm>400)return 0;return Math.round(cm*58.2)}return 0},
-  servoAttach:function(id){Sx.servos[id]=Sx.servos[id]||90},servoDetach:function(id){delete Sx.servos[id]},servoWrite:function(id,a){Sx.servos[id]=a}
+  pulseIn:function(id,lvl){var l=onPin(id);for(var i=0;i<l.length;i++){if(l[i].p.def.pulse&&l[i].role==='echo')return l[i].p.def.pulse(l[i].p,l[i].role,X)}return 0},
+  servoAttach:function(id){Sx.servos[id]=Sx.servos[id]||90},servoDetach:function(id){delete Sx.servos[id]},servoWrite:function(id,a){Sx.servos[id]=a},
+  objNew:function(o){
+    if(o.obj==='DHT')o.part=partOfType('dht',o.args[0]);
+    else if(o.obj==='LiquidCrystal_I2C')o.part=partOfType('lcd');
+    else if(o.obj==='Adafruit_NeoPixel'){o.part=partOfType('neo',o.args[1]);o.n=o.args[0]||8;o.buf=new Array(o.n).fill(0);o.bri=255}
+  },
+  objCall:function(o,m,a){
+    var p=o.part;
+    if(o.obj==='DHT'){
+      if(m==='readTemperature'||m==='readTemperatureC'){if(!p)return NaN;var t=Math.round(p.in.temp);return a[0]?t*1.8+32:t}
+      if(m==='readHumidity'){return p?Math.round(p.in.hum):NaN}
+      return 0}
+    if(o.obj==='LiquidCrystal_I2C'){
+      if(!p)return 0;var s=p.st;if(!s.buf)CIRC.resetState(p);
+      switch(m){case 'init':case 'begin':case 'backlight':s.bl=1;break;case 'noBacklight':s.bl=0;break;
+        case 'clear':s.buf=[' '.repeat(16).split(''),' '.repeat(16).split('')];s.cx=0;s.cy=0;break;case 'home':s.cx=0;s.cy=0;break;
+        case 'setCursor':s.cx=a[0]|0;s.cy=a[1]|0;break;
+        case 'print':case 'println':{var str=String(a[0]);for(var i=0;i<str.length;i++){if(s.cy>=0&&s.cy<2&&s.cx>=0&&s.cx<16)s.buf[s.cy][s.cx]=str[i];s.cx++}break}
+        case 'write':if(s.cy<2&&s.cx<16)s.buf[s.cy][s.cx]=String.fromCharCode(a[0]);s.cx++;break;}
+      s.dirty=1;return 0}
+    if(o.obj==='Adafruit_NeoPixel'){
+      switch(m){case 'Color':return ((a[0]&255)<<16)|((a[1]&255)<<8)|(a[2]&255);
+        case 'setPixelColor':{var c=a.length>=4?(((a[1]&255)<<16)|((a[2]&255)<<8)|(a[3]&255)):a[1];if(a[0]>=0&&a[0]<o.n)o.buf[a[0]]=c;return 0}
+        case 'fill':{var f=a[1]|0,cnt=a.length>2?a[2]:o.n;for(var k=f;k<f+cnt&&k<o.n;k++)o.buf[k]=a[0];return 0}
+        case 'clear':o.buf.fill(0);return 0;case 'setBrightness':o.bri=Math.max(0,Math.min(255,a[0]));return 0;
+        case 'show':if(p){p.st.px=o.buf.slice();p.st.bri=o.bri}return 0;case 'numPixels':return o.n;
+        case 'getPixelColor':return o.buf[a[0]]||0;case 'begin':return 0}}
+    return 0;
+  }
 };
 Object.defineProperty(hw,'adcBits',{get:function(){return Sx.adcBits},set:function(v){Sx.adcBits=v}});
+X.now=hw.now;
 function serialOut(s){Sx.serialBuf.push(s);Sx.serialDirty=true}
-function consts(){var c={};var b=Sx.board;Object.keys(b.consts).forEach(function(k){c[k]=b.consts[k]});Object.keys(d1).forEach(function(k){});return c}
 function compile(src){
   hw.builtin=String(Sx.board.bi);
   Sx.pins={};Sx.servos={};Sx.err='';Sx.adcBits=Sx.board.adc;
-  var vm=new ArduinoVM.VM(src,{hw:hw,serial:serialOut,consts:consts()});
+  Sx.parts.forEach(function(p){CIRC.resetState(p)});
+  var vm=new ArduinoVM.VM(src,{hw:hw,serial:serialOut,consts:Sx.board.consts});
   vm.start();return vm;
 }
+function ofType(t){return Sx.parts.filter(function(p){return p.type===t})}
 function physics(dt){
   if(!Sx.fb||!Sx.lab||!Sx.lab.fb)return;
   var fb=Sx.lab.fb;
-  Sx.comps.forEach(function(c){
-    if(fb.soil&&c.c==='soil'){var on=Sx.comps.some(function(x){return x.c==='relay'&&pin(x.pinId).out});c.val=Math.max(0,Math.min(100,c.val+(on?4:-0.25)*dt))}
-    if(fb.temp&&c.c==='temp'){var fan=Sx.comps.filter(function(x){return x.c==='motor'})[0];var d=fan?pin(fan.pinId).duty:0;c.val=Math.max(20,Math.min(42,c.val+(d>0?-(0.3+0.9*d/255):0.25)*dt))}
-    if(fb.tank&&c.c==='us'){var on2=Sx.comps.some(function(x){return x.c==='relay'&&pin(x.pinId).out});c.val=Math.max(8,Math.min(95,c.val+(on2?-6:0.7)*dt))}
-  });
+  var relayOn=ofType('relay').some(function(r){return r.st.on});
+  if(fb.soil)ofType('soil').forEach(function(c){c.in.wet=Math.max(0,Math.min(100,c.in.wet+(relayOn?4:-0.25)*dt))});
+  if(fb.temp){var fan=ofType('motor')[0],spd=fan?(fan.st.spd||0):0;['temp','ntc','dht'].forEach(function(t){ofType(t).forEach(function(c){c.in.temp=Math.max(20,Math.min(42,c.in.temp+(spd>0?-(0.3+0.9*spd):0.25)*dt))})})}
+  if(fb.tank)ofType('us').forEach(function(c){c.in.dist=Math.max(8,Math.min(95,c.in.dist+(relayOn?-6:0.7)*dt))});
 }
 var last=0,audio=null,osc=null,gain=null;
 function snd(){
@@ -687,12 +1540,13 @@ function snd(){
 }
 function audioTick(){
   if(!audio||!Sx.soundOn){if(gain)gain.gain.value=0;return}
-  var f=0,now=hw.now();
-  Sx.comps.forEach(function(c){if(c.c==='buzzer'){var p=pin(c.pinId);if(p.tone&&(!p.toneUntil||now<p.toneUntil))f=p.tone;else if(p.out&&!p.pwm)f=2000}});
+  var f=0;Sx.parts.forEach(function(c){if(c.type==='buzzer'&&c.st.f)f=c.st.f});
   if(f){osc.frequency.value=f;gain.gain.value=0.04}else gain.gain.value=0;
 }
+function tickParts(){X.bd=Sx.board;Sx.parts.forEach(function(p){if(p.def.tick)p.def.tick(p,X);if(p.type==='lcd'&&p.st.dirty&&p.drawLcd){p.drawLcd();p.st.dirty=0}})}
 function frame(){
-  var now=performance.now();var dt=Math.min(0.1,(now-last)/1000)*Sx.speed;last=now;
+  var now=performance.now();var dt=Math.min(0.1,(now-last)/1000)*Sx.speed;last=now;X.bd=Sx.board;
+  tickParts();
   if(Sx.running&&Sx.vm&&!Sx.vm.done){
     physics(dt);
     var t=performance.now();
@@ -710,8 +1564,8 @@ function start(src){
   if(SIM.onState)SIM.onState();
 }
 function stop(){Sx.running=false;Object.keys(Sx.pins).forEach(function(k){var p=Sx.pins[k];p.out=0;p.duty=0;p.tone=0});if(SIM.onState)SIM.onState()}
-requestAnimationFrame(frame);
-return {S:Sx,T:T,pin:pin,assign:assign,compatible:compatible,aiNeeded:aiNeeded,preamble:preamble,buildComps:buildComps,start:start,stop:stop,snd:snd,d1:d1,hw:hw,onFrame:null,onState:null};
+if(typeof requestAnimationFrame!=='undefined')requestAnimationFrame(frame);
+return {S:Sx,X:X,T:T,pin:pin,assign:assign,compatible:compatible,aiNeeded:aiNeeded,preamble:preamble,setup:setup,indexParts:indexParts,start:start,stop:stop,snd:snd,hw:hw,tickParts:tickParts,onFrame:null,onState:null};
 })();
 
 /* ===== UI + 3D scene ===== */
@@ -724,11 +1578,10 @@ var UI={
  th:{},
 };
 function L(th,en){return S.lang==='th'?th:en}
-var COMPN={bled:['ไฟบนบอร์ด§On-board LED'],led:['LED§LED'],btn:['ปุ่มกด§Button'],pot:['โพเทนชิโอมิเตอร์§Potentiometer'],ldr:['LDR วัดแสง§LDR light sensor'],temp:['TMP36 อุณหภูมิ§TMP36 temperature'],soil:['เซนเซอร์ความชื้นดิน§Soil moisture sensor'],us:['อัลตราโซนิก HC-SR04§HC-SR04 ultrasonic'],servo:['เซอร์โว§Servo'],relay:['รีเลย์โมดูล§Relay module'],motor:['พัดลม/มอเตอร์ DC§DC fan / motor'],buzzer:['บัซเซอร์§Buzzer'],pir:['PIR ตรวจการเคลื่อนไหว§PIR motion sensor']};
 /* ---------- page skeleton text ---------- */
 function renderStatic(){
   document.documentElement.lang=S.lang;
-  $$('[data-t]').forEach(function(e){e.innerHTML=T(e.getAttribute('data-t'))});
+  $$('[data-t]').forEach(function(e){e.innerHTML=T(e.getAttribute('data-t')).replace(/\{N\}/g,LABS.length)});
   $$('#lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===S.lang)});
   document.title=L('MCU Lab · Arduino, ESP, Pico, STM32 เรียนรู้และจำลองบนเว็บ | CoreDash','MCU Lab · Arduino, ESP, Pico, STM32 learn and simulate in the browser | CoreDash');
 }
@@ -765,37 +1618,41 @@ function renderLabs(){
 }
 /* ---------- workspace ---------- */
 var editor=$('#code');
+function selPart(i){return i==='b'?S.batt:S.parts[+i]}
 function loadLab(id,noScroll){
   var lab=LABS.filter(function(x){return x.id===id})[0];if(!lab)return;
   S.lab=lab;
   if(!SIM.compatible(lab,S.board)){
     var alt=BOARDS.filter(function(b){return SIM.compatible(lab,b)})[0];
     S.board=alt;renderBoards();
-    $('#ws-note').style.display='block';$('#ws-note').textContent=L('บอร์ดที่เลือกมีขาอนาล็อกไม่พอสำหรับแล็บนี้ จึงสลับเป็น '+alt.n,'The selected board does not have enough analog pins for this lab, so it switched to '+alt.n);
+    $('#ws-note').style.display='block';$('#ws-note').textContent=L('บอร์ดที่เลือกมีขาไม่พอสำหรับแล็บนี้ จึงสลับเป็น '+alt.n,'The selected board does not have enough pins for this lab, so it switched to '+alt.n);
   }else{$('#ws-note').textContent='';$('#ws-note').style.display='none'}
   SIM.stop();
-  var asg=SIM.assign(lab,S.board);S.assign=asg;S.comps=SIM.buildComps(lab,asg);
-  editor.value=SIM.preamble(lab,S.board,asg)+lab.code;
+  SIM.setup(lab);
+  editor.value=SIM.preamble(lab,S.board,S.assign)+lab.code;
   S.serialBuf=[];$('#ser').textContent='';
-  renderWorkspace();build3D();
+  build3D(false);renderWorkspace();
   SIM.start(editor.value);
   renderLabs();
   try{history.replaceState(null,'','#lab-'+id)}catch(e){location.hash='lab-'+id}
   if(!noScroll)$('#ws').scrollIntoView({behavior:'smooth',block:'start'});
 }
+function railOfP(p,pn){var r=(p.def.rail||{})[pn];if(p.type==='btn'&&p.v.ext)r={gnd:'gnd',vcc:'vcc'}[pn];if(r==='v5'&&S.board.v>4)r='vcc';return r}
 function wiring(){
-  var b=S.board,rows='';
-  Object.keys(S.assign).forEach(function(r){var p=S.assign[r];var lab=p;
-    if(b.id==='esp8266'&&SIM.d1[p])lab=p+' ('+SIM.d1[p]+')';
-    if(/^\d+$/.test(p)&&b.id==='pico')lab='GP'+p;
-    if(/^\d+$/.test(p)&&b.id==='esp32c3')lab='GPIO'+p;
-    if(/^\d+$/.test(p)&&b.id==='uno')lab='D'+p;
-    var what=S.lab.comps.filter(function(c){return c.pin===r||c.trig===r||c.echo===r}).map(function(c){var n=T(COMPN[c.c][0]);return n+(c.trig===r?' TRIG':c.echo===r?' ECHO':'')}).join(', ');
-    rows+='<tr><td><code>'+r+'</code></td><td><b>'+esc(lab)+'</b></td><td>'+esc(what)+'</td></tr>'});
+  var b=S.board,rows='',rails={};
+  S.parts.forEach(function(p){
+    (p.def.sig||[]).forEach(function(nm){var id=p.pins[nm];if(id===undefined)return;
+      var lab=G3.labelOf(b.id,id),code=p.roles[nm]||'';
+      rows+='<tr><td>'+esc(T(p.def.nm))+'</td><td><code>'+esc(nm.toUpperCase())+'</code></td><td><b>'+esc(lab)+'</b></td><td>'+(/^I2C/.test(code)?'<span class="mut">'+esc(code)+'</span>':'<code>'+esc(code)+'</code>')+'</td></tr>'});
+    Object.keys(p.def.rail||{}).forEach(function(pn){var r=railOfP(p,pn);if(r&&r!=='extsrc')rails[r]=1});
+  });
+  var src={gnd:'GND',vcc:b.v>4?'5V':'3V3',v5:({uno:'5V',esp8266:'VIN',esp32c3:'5V',pico:'VBUS',bluepill:'5V'})[b.id]};
+  var rr='';['gnd','vcc','v5'].forEach(function(k){if(rails[k])rr+='<tr><td>'+L('ไฟเลี้ยง§Supply').split('§')[0]+'</td><td><code>'+(k==='gnd'?'GND −':k==='vcc'?(b.v>4?'5V +':'3V3 +'):'5V +')+'</code></td><td><b>'+esc(src[k])+'</b></td><td><span class="mut">'+L('ผ่านรางบนแผ่นทดลอง','via the rail on the plate')+'</span></td></tr>'});
+  if(rails.ext)rr+='<tr><td>'+L('ไฟภายนอก','External supply')+'</td><td><code>EXT +</code></td><td><b>'+L('แบตเตอรี่แยก','separate battery')+'</b></td><td><span class="mut">'+L('− ของแบตต่อ GND ร่วมกับบอร์ด','battery − joins the board GND')+'</span></td></tr>';
   var power=[];
-  if(S.lab.comps.some(function(c){return c.c==='us'}))power.push(L('HC-SR04 ใช้ไฟ 5 V'+(b.v<4?' (สัญญาณ ECHO ต้องแบ่งแรงดันเหลือ ≤ 3.3 V)':''),'HC-SR04 runs at 5 V'+(b.v<4?' (divide ECHO down to ≤ 3.3 V)':'')));
-  if(S.lab.comps.some(function(c){return c.c==='relay'||c.c==='motor'||c.c==='servo'}))power.push(L('โหลด (ปั๊ม/พัดลม/เซอร์โว) ใช้ไฟเลี้ยงแยก และต่อ GND ร่วมกับบอร์ด','Loads (pump/fan/servo) use a separate supply with a common GND to the board'));
-  return '<table class="tb"><tr><th>'+L('ชื่อในโค้ด','Name in code')+'</th><th>'+L('ขาบอร์ด','Board pin')+'</th><th>'+L('ต่อกับ','Connected to')+'</th></tr>'+rows+'</table>'+(power.length?'<ul class="nt">'+power.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>':'')+'<p class="mut">'+L('เลขขาเป็นตัวอย่าง ตรวจผังขาของบอร์ดจริงก่อนต่อสายทุกครั้ง ไฟ + และ GND ต่อเข้าเซนเซอร์แต่ละตัวตามสเปกของมัน','Pin numbers are examples. Check your real board pinout before wiring. Power and GND go to each sensor as its datasheet says.')+'</p>';
+  if(rails.ext)power.push(L('โหลด (ปั๊ม/พัดลม/เซอร์โว) ใช้ไฟเลี้ยงแยกจากแบตเตอรี่ภายนอก และต่อ GND ร่วมกับบอร์ด ห้ามดึงไฟจากขา I/O§','Loads (pump/fan/servo) run from the external battery with a common GND; never power them from an I/O pin'));
+  if(S.parts.some(function(p){return p.type==='us'})&&b.v<4)power.push(L('HC-SR04 ใช้ไฟ 5 V สัญญาณ ECHO ต้องแบ่งแรงดัน (ในภาพมีตัวต้านทาน 1k/2k)','HC-SR04 runs at 5 V; ECHO must be divided down (1k/2k shown in the picture)'));
+  return '<table class="tb wtab"><tr><th>'+L('อุปกรณ์','Part')+'</th><th>'+L('ขาอุปกรณ์','Part pin')+'</th><th>'+L('ขาบอร์ดจริง','Real board pin')+'</th><th>'+L('ชื่อในโค้ด','Name in code')+'</th></tr>'+rows+rr+'</table>'+(power.length?'<ul class="nt">'+power.map(function(p){return '<li>'+esc(p.replace(/§.*$/,''))+'</li>'}).join('')+'</ul>':'')+'<p class="mut">'+L('ตำแหน่งและชื่อขาในภาพอิงผังขาแบบทั่วไปของบอร์ดรุ่นนี้ บอร์ดเลียนแบบหรือคนละรุ่นอาจต่างกัน ตรวจผังขาของบอร์ดที่ซื้อทุกครั้งก่อนต่อสาย','Pin positions and names follow the common pinout of this board. Clones and other versions may differ. Always check the pinout of the board you bought before wiring.')+'</p>';
 }
 function renderWorkspace(){
   var lab=S.lab;if(!lab)return;
@@ -808,7 +1665,7 @@ function renderWorkspace(){
   var bo=S.board;
   var extra=[];
   if(S.lab.id==='blink'&&bo.biInv)extra.push(L('บอร์ดนี้ไฟบนบอร์ดติดเมื่อขาเป็น LOW (กลับด้าน) ลองดูความต่างระหว่างไฟบนบอร์ดกับ LED ภายนอก','On this board the on-board LED lights when the pin is LOW (inverted). Compare it with the external LED.'));
-  if(bo.v<4&&S.lab.comps.some(function(c){return c.c==='us'}))extra.push(L('บอร์ดลอจิก 3.3 V: ต้องแบ่งแรงดันสัญญาณ ECHO','3.3 V logic board: divide the ECHO signal'));
+  if(bo.v<4)extra.push(L('บอร์ดลอจิก 3.3 V: LED สีน้ำเงิน/ขาวจะหรี่ เพราะ Vf ≈ 3 V และอุปกรณ์ 5 V บางตัวต้องแปลงระดับสัญญาณ','3.3 V logic board: blue/white LEDs dim out (Vf ≈ 3 V) and some 5 V parts need level shifting.'));
   if(bo.id==='esp8266'||bo.id==='esp32c3')extra.push(L('บอร์ดนี้มี Wi‑Fi: บทที่ 18 และ 20 ต่อยอดส่งข้อมูลขึ้นเน็ตได้จริง (ไม่จำลองในหน้านี้)','This board has Wi‑Fi: labs 18 and 20 can send data online for real (not simulated here).'));
   $('#ws-board-note').innerHTML=extra.map(function(x){return '<p class="warn">⚠ '+esc(x)+'</p>'}).join('');
   var items=[{t:T(bo.buy[0].t),q:bo.buy[0].q,e:bo.buy[0].e}].concat(lab.parts.map(function(p){var o={t:T(p.t),q:p.q,e:p.e};if(p.pick)o.pick=p.pick;return o}));
@@ -818,45 +1675,42 @@ function renderWorkspace(){
   renderPanel();
   syncBtns();
 }
-/* ---------- live control panel ---------- */
+/* ---------- circuit parts panel (editable values) ---------- */
+function ctlHtml(p,i,c){
+  var id=' data-i="'+i+'" data-k="'+c.k+'"',lab='<label>'+esc(T(c.l))+'</label>',hint=c.hint?'<span class="hint">'+esc(T(c.hint))+'</span>':'';
+  if(c.t==='res')return '<div class="ctl">'+lab+'<input class="rin" list="rvals"'+id+' value="'+esc(G3.fmtR(p.v[c.k]))+'" inputmode="decimal" aria-label="resistance">'+hint+'</div>';
+  if(c.t==='sel')return '<div class="ctl">'+lab+'<select'+id+'>'+c.o.map(function(k){return '<option value="'+esc(k)+'"'+(String(p.v[c.k])===String(k)?' selected':'')+'>'+esc(c.ol?c.ol(k):k)+'</option>'}).join('')+'</select></div>';
+  if(c.t==='range'){var lo=c.lo?T(c.lo):'',hi=c.hi?T(c.hi):'';return '<div class="ctl">'+lab+'<input type="range" data-in="1" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||1)+'" value="'+p.in[c.k]+'"'+id+'>'+((lo||hi)?'<span class="hint">'+esc(lo)+(lo&&hi?' ← → ':'')+esc(hi)+'</span>':'')+'</div>'}
+  if(c.t==='hold')return '<div class="ctl"><span></span><button class="hold" data-hold="1"'+id+'>'+esc(T(c.l))+'</button></div>';
+  if(c.t==='pulse')return '<div class="ctl"><span></span><button class="hold" data-pulse="1"'+id+'>'+esc(T(c.l))+'</button></div>';
+  if(c.t==='check')return '<div class="ctl"><span></span><label style="color:inherit"><input type="checkbox" data-chk="1"'+id+(p.v[c.k]?' checked':'')+'> '+esc(T(c.l))+'</label></div>';
+  return '';
+}
+function partCard(p,i){
+  var pins=[];(p.def.sig||[]).forEach(function(nm){if(p.pins[nm]!==undefined)pins.push(nm.toUpperCase()+' → '+G3.labelOf(S.board.id,p.pins[nm]))});
+  return '<div class="pcard" data-card="'+i+'"><div class="pch"><b>'+esc(T(p.def.nm))+'</b>'+(pins.length?' <code>'+esc(pins.join(' · '))+'</code>':'')+'</div>'+(p.def.ctl||[]).map(function(c){return ctlHtml(p,i,c)}).join('')+'<div class="pci" id="pi'+i+'"></div></div>';
+}
 function renderPanel(){
-  var h='';
-  S.comps.forEach(function(c,i){
-    var n=T(COMPN[c.c][0]),ctl='';
-    var pn=c.c==='us'?(S.assign[S.lab.comps[i].trig]+'/'+S.assign[S.lab.comps[i].echo]):(c.pinId||'');
-    if(c.c==='pot')ctl='<input type="range" min="0" max="100" value="'+Math.round(c.val*100)+'" data-i="'+i+'" data-k="pot">';
-    if(c.c==='ldr')ctl='<input type="range" min="0" max="100" value="'+c.val+'" data-i="'+i+'" data-k="val"><span class="hint">'+L('มืด ← → สว่าง','dark ← → bright')+'</span>';
-    if(c.c==='temp')ctl='<input type="range" min="0" max="50" step="0.5" value="'+c.val+'" data-i="'+i+'" data-k="val">';
-    if(c.c==='soil')ctl='<input type="range" min="0" max="100" value="'+c.val+'" data-i="'+i+'" data-k="val"><span class="hint">'+L('แห้ง ← → เปียก','dry ← → wet')+'</span>';
-    if(c.c==='us')ctl='<input type="range" min="2" max="200" value="'+c.val+'" data-i="'+i+'" data-k="val">';
-    if(c.c==='btn')ctl='<button class="hold" data-i="'+i+'">'+L('กดค้าง','Hold')+'</button>';
-    if(c.c==='pir')ctl='<button class="hold" data-i="'+i+'" data-m="1">'+L('มีคนเคลื่อนไหว (กดค้าง)','Motion (hold)')+'</button>';
-    h+='<div class="prow" data-i="'+i+'"><div class="pn"><b>'+esc(n)+'</b>'+(pn?' <code>'+esc(pn)+'</code>':'')+'</div><div class="pc">'+ctl+'</div><div class="ps" id="ps'+i+'"></div></div>';
-  });
+  var h='<datalist id="rvals">'+['0','10','47','100','220','330','470','1k','2.2k','4.7k','10k','47k','100k','1M'].map(function(v){return '<option value="'+v+'">'}).join('')+'</datalist>';
+  var bl=S.board.bi,hasB=S.lab.comps.some(function(c){return c.c==='bled'});
+  if(hasB)h+='<div class="pcard"><div class="pch"><b>'+L('ไฟบนบอร์ด (LED_BUILTIN)','On-board LED (LED_BUILTIN)')+'</b> <code>'+esc(bl)+'</code></div><div class="pci" id="pib"></div></div>';
+  S.parts.forEach(function(p,i){h+=partCard(p,i)});
+  if(S.batt)h+=partCard(S.batt,'b');
   h+='<label class="chk"><input type="checkbox" id="fbk" '+(S.fb?'checked':'')+'> '+L('ป้อนกลับในภาพจำลอง (ปั๊ม/พัดลมเปลี่ยนค่าเซนเซอร์เอง)','Feedback in the simulation (pump/fan change the sensor value)')+'</label>';
   $('#panel').innerHTML=h;
 }
+function infoHtml(p){
+  var lines=p.def.info?p.def.info(p,SIM.X):[];
+  return lines.map(function(l){var c=l[2];if(c==='bad')return '<div class="bad">⚠ '+esc(l[1])+'</div>';if(c==='warn')return '<div class="warn2">⚠ '+esc(l[1])+'</div>';if(c==='mut')return '<div class="mut">'+esc(l[1]||l[0])+'</div>';return '<div><span>'+esc(l[0])+'</span><span>'+esc(l[1])+'</span></div>'}).join('');
+}
 var lastPanel=0;
 function updatePanel(){
-  var now=performance.now();if(now-lastPanel<120)return;lastPanel=now;
-  S.comps.forEach(function(c,i){
-    var el=$('#ps'+i);if(!el)return;var t='';
-    var p=c.pinId?SIM.pin(c.pinId):null;
-    if(c.c==='led')t=p.duty>0?L('ติด ','ON ')+Math.round(p.duty/255*100)+'%':L('ดับ','off');
-    if(c.c==='bled'){var on=(p.out?1:0)^(S.board.biInv?1:0);t=on?L('ติด','ON'):L('ดับ','off')+(S.board.biInv?L(' (กลับด้าน)',' (inverted)'):'')}
-    if(c.c==='relay')t=p.out?L('ทำงาน (โหลดเปิด)','ON (load running)'):L('ไม่ทำงาน','off');
-    if(c.c==='motor')t=p.duty>0?Math.round(p.duty/255*100)+'%':L('หยุด','stopped');
-    if(c.c==='buzzer')t=(p.tone&&(!p.toneUntil||SIM.hw.now()<p.toneUntil))?p.tone+' Hz':(p.out&&!p.pwm?L('ดัง','ON'):L('เงียบ','quiet'));
-    if(c.c==='servo')t=Math.round(S.servos[c.pinId]===undefined?0:S.servos[c.pinId])+'°';
-    if(c.c==='temp')t=c.val.toFixed(1)+' °C';
-    if(c.c==='soil')t=Math.round(c.val)+'% '+L('ชื้น','wet');
-    if(c.c==='us')t=Math.round(c.val)+' cm';
-    if(c.c==='pot')t=Math.round(c.val*100)+'%';
-    if(c.c==='ldr')t=Math.round(c.val)+'%';
-    if(c.c==='btn')t=c.pressed?L('กดอยู่','pressed'):L('ปล่อย','released');
-    if(c.c==='pir')t=c.motion?L('พบการเคลื่อนไหว','motion'):L('ไม่พบ','none');
-    el.textContent=t;
-  });
+  var now=performance.now();if(now-lastPanel<150)return;lastPanel=now;
+  SIM.X.bd=S.board;
+  S.parts.forEach(function(p,i){var el=$('#pi'+i);if(el)el.innerHTML=infoHtml(p)});
+  if(S.batt){var eb=$('#pib'.replace('b','b'));}
+  var bt=$('#pi'+'b');if(bt&&S.batt&&bt.closest('[data-card="b"]'))bt.innerHTML=infoHtml(S.batt);
+  var ob=$('#pib');if(ob&&!(S.batt&&ob.closest('[data-card="b"]'))){var bp=SIM.pin(S.board.bi),on=(bp.out?1:0)^(S.board.biInv?1:0);ob.innerHTML='<div><span>'+L('สถานะ','State')+'</span><span>'+(on?L('ติด','ON'):L('ดับ','off'))+'</span></div>'+(S.board.biInv?'<div class="mut">'+L('บอร์ดนี้กลับด้าน: LOW = ติด','Inverted on this board: LOW = on')+'</div>':'')}
   if(S.serialDirty){
     S.serialDirty=false;var s=$('#ser');s.textContent+=S.serialBuf.join('');S.serialBuf=[];
     if(s.textContent.length>6000)s.textContent=s.textContent.slice(-4000);
@@ -873,96 +1727,57 @@ function syncBtns(){
 var R={ready:false};
 function init3D(){
   if(R.ready||typeof THREE==='undefined')return;
-  var cv=$('#cv'),w=cv.clientWidth||600,h=cv.clientHeight||360;
+  var cv=$('#cv'),w=cv.clientWidth||600,h=cv.clientHeight||520;
   R.ren=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.ren.setSize(w,h,false);
   R.scene=new THREE.Scene();R.scene.background=new THREE.Color(0x0e1626);
-  R.cam=new THREE.PerspectiveCamera(42,w/h,0.1,200);R.cam.position.set(5,9,15);
-  R.scene.add(new THREE.AmbientLight(0xffffff,0.75));var dl=new THREE.DirectionalLight(0xffffff,0.8);dl.position.set(6,12,8);R.scene.add(dl);
-  var grid=new THREE.GridHelper(40,40,0x2a3b5e,0x1c2946);grid.position.y=-0.01;R.scene.add(grid);
+  R.cam=new THREE.PerspectiveCamera(38,w/h,0.5,600);R.cam.position.set(0,60,75);
+  R.scene.add(new THREE.AmbientLight(0xffffff,0.8));var dl=new THREE.DirectionalLight(0xffffff,0.85);dl.position.set(20,60,30);R.scene.add(dl);var dl2=new THREE.DirectionalLight(0xbfd6ff,0.35);dl2.position.set(-30,30,-20);R.scene.add(dl2);
+  var floor=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0x172238,roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.02;R.scene.add(floor);
+  var grid=new THREE.GridHelper(200,80,0x2a3b5e,0x1c2946);grid.position.y=0;R.scene.add(grid);
   R.grp=new THREE.Group();R.scene.add(R.grp);
-  if(THREE.OrbitControls){R.ctl=new THREE.OrbitControls(R.cam,cv);R.ctl.target.set(3,0.5,0);R.ctl.enableDamping=true;R.ctl.maxPolarAngle=Math.PI*0.48;R.ctl.update()}
+  if(THREE.OrbitControls){R.ctl=new THREE.OrbitControls(R.cam,cv);R.ctl.enableDamping=true;R.ctl.maxPolarAngle=Math.PI*0.49;R.ctl.minDistance=8;R.ctl.maxDistance=220;R.ctl.update()}
+  R.ray=new THREE.Raycaster();
   R.ready=true;
   window.addEventListener('resize',function(){var w2=cv.clientWidth,h2=cv.clientHeight;if(!w2)return;R.ren.setSize(w2,h2,false);R.cam.aspect=w2/h2;R.cam.updateProjectionMatrix()});
+  var dn=null;cv.addEventListener('pointerdown',function(e){dn=[e.clientX,e.clientY]});
+  cv.addEventListener('pointerup',function(e){if(!dn)return;var mv=Math.abs(e.clientX-dn[0])+Math.abs(e.clientY-dn[1]);dn=null;if(mv<5)pick(e)});
 }
-function mat(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.1},o||{}))}
-function box(w,h,d,c,x,y,z){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x||0,y||0,z||0);return m}
-function cyl(r,h,c,x,y,z,seg){var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg||24),mat(c));m.position.set(x||0,y||0,z||0);return m}
-function label(text,sc){
-  var cv=document.createElement('canvas');cv.width=512;cv.height=96;var g=cv.getContext('2d');g.fillStyle='rgba(10,16,30,.0)';g.fillRect(0,0,512,96);
-  g.font='bold 40px sans-serif';g.textAlign='center';g.fillStyle='#e8f0ff';g.fillText(text,256,58);
-  var t=new THREE.CanvasTexture(cv);var s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false}));s.scale.set(sc||3,(sc||3)*96/512,1);return s;
+function pick(e){
+  var cv=$('#cv'),r=cv.getBoundingClientRect(),m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+  R.ray.setFromCamera(m,R.cam);var hits=R.ray.intersectObjects(R.grp.children,true);
+  for(var i=0;i<hits.length;i++){var o=hits[i].object;while(o){if(o.userData&&o.userData.pi!==undefined){selectCard(o.userData.pi);return}o=o.parent}}
 }
-var BCOL={uno:0x1b6f9a,esp8266:0x222831,esp32c3:0x2b2f3a,pico:0x2e8b57,bluepill:0x1a4fa0};
-function build3D(){
+function selectCard(pi){
+  $$('.pcard.sel').forEach(function(c){c.classList.remove('sel')});
+  var el=$('[data-card="'+(pi<0?'b':pi)+'"]');if(el){el.classList.add('sel');el.scrollIntoView({behavior:'smooth',block:'nearest'})}
+}
+function disposeGroup(g){
+  g.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.material){var ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(function(m){if(m.map)m.map.dispose();m.dispose()})}});
+}
+function build3D(keepCam){
   init3D();if(!R.ready)return;
-  while(R.grp.children.length){var ch=R.grp.children.pop();R.grp.remove(ch)}
-  R.anim=[];
-  var bw=2.6,bd=5.2;
-  var board=box(bw,0.3,bd,BCOL[S.board.id]||0x1b6f9a,-5,0.15,0);R.grp.add(board);
-  var chip=box(1.0,0.15,1.0,0x111111,-5,0.38,0.2);R.grp.add(chip);
-  var usb=box(1.1,0.5,0.9,0xbbbbbb,-5,0.4,-bd/2+0.3);R.grp.add(usb);
-  var bl=label(S.board.n,5.2);bl.position.set(-5,1.6,0);R.grp.add(bl);
-  var bp={};
-  var keys=Object.keys(S.assign);
-  keys.forEach(function(r,i){var z=-1.8+i*(3.6/Math.max(1,keys.length-1||1));if(keys.length===1)z=0;var pn=box(0.25,0.25,0.25,0xd4af37,-5+bw/2,0.4,z);R.grp.add(pn);bp[S.assign[r]]={x:-5+bw/2,z:z}});
-  var bpn=S.board.bi;bp[bpn]=bp[bpn]||{x:-5+bw/2,z:2.3};
-  var gnd=box(0.25,0.25,0.25,0x222222,-5+bw/2,0.4,2.4);R.grp.add(gnd);
-  var x=0,sp=3;
-  S.comps.forEach(function(c,i){
-    var cols=4,cx=(i%cols)*3,cz=Math.floor(i/cols)*4.2-(S.comps.length>cols?1.2:0);var g=new THREE.Group();g.position.set(cx,0,cz);R.grp.add(g);c.g=g;
-    var ref=S.lab.comps[i];
-    // base pad
-    g.add(box(2.2,0.12,2.2,0x1a2540,0,0.06,0));
-    var nm=label((ref.pin||ref.trig||'')+(c.c==='bled'?'LED_BUILTIN':''),2.4);nm.position.set(0,2.3,0);g.add(nm);
-    switch(c.c){
-      case 'led':case 'bled':{
-        var body=cyl(0.3,0.5,0x333333,0,0.4,0);g.add(body);
-        var bulb=new THREE.Mesh(new THREE.SphereGeometry(0.42,20,16),new THREE.MeshStandardMaterial({color:c.col||0x44ff66,emissive:c.col||0x44ff66,emissiveIntensity:0,transparent:true,opacity:.85}));bulb.position.set(0,0.95,0);g.add(bulb);
-        var halo=new THREE.Mesh(new THREE.SphereGeometry(0.95,16,12),new THREE.MeshBasicMaterial({color:c.col||0x44ff66,transparent:true,opacity:0}));halo.position.set(0,0.95,0);g.add(halo);
-        c.m={bulb:bulb,halo:halo};break}
-      case 'btn':{g.add(box(1.2,0.35,1.2,0x2d2d2d,0,0.3,0));var cap=cyl(0.4,0.3,0xcc3030,0,0.6,0);g.add(cap);c.m={cap:cap};break}
-      case 'pot':{g.add(box(1.4,0.4,1.4,0x2a5aa8,0,0.32,0));var k=cyl(0.45,0.4,0xd0d0d0,0,0.7,0);var mk=box(0.08,0.42,0.5,0x222222,0,0.72,0.2);k.add(mk);mk.position.set(0,0.05,0.25);g.add(k);c.m={knob:k};break}
-      case 'ldr':{g.add(cyl(0.6,0.15,0xb8860b,0,0.2,0));var ez=cyl(0.45,0.05,0x6b4423,0,0.3,0);g.add(ez);c.m={};break}
-      case 'temp':{var h=cyl(0.32,0.7,0x111111,0,0.5,0);g.add(h);var f=box(0.64,0.7,0.02,0x111111,0,0.5,0.0);g.add(f);g.add(box(0.1,0.5,0.1,0xcccccc,-0.2,0,0.0));g.add(box(0.1,0.5,0.1,0xcccccc,0,0,0));g.add(box(0.1,0.5,0.1,0xcccccc,0.2,0,0));var ind=new THREE.Mesh(new THREE.SphereGeometry(0.2,12,10),new THREE.MeshStandardMaterial({color:0x4aa8ff,emissive:0x4aa8ff,emissiveIntensity:.6}));ind.position.set(0,1.2,0);g.add(ind);c.m={ind:ind};break}
-      case 'soil':{var cup=cyl(0.8,0.7,0x6b4a2b,0,0.45,0,20);g.add(cup);var soil=cyl(0.74,0.08,0x3b2a18,0,0.8,0,20);g.add(soil);var pr=box(0.35,1.3,0.06,0x1f7a3a,0,1.05,0);g.add(pr);c.m={soil:soil};break}
-      case 'us':{g.add(box(1.9,0.9,0.4,0x1d5fb5,0,0.6,0));var e1=cyl(0.38,0.4,0xcfcfcf,-0.5,0.6,0.3);e1.rotation.x=Math.PI/2;var e2=cyl(0.38,0.4,0xcfcfcf,0.5,0.6,0.3);e2.rotation.x=Math.PI/2;g.add(e1);g.add(e2);
-        var obs=box(0.2,1.4,1.6,0xe0a030,0,0.8,0);obs.position.set(0,0.8,1.5);g.add(obs);c.m={obs:obs};break}
-      case 'servo':{g.add(box(1.6,0.9,0.8,0x2a5aa8,0,0.55,0));var horn=new THREE.Group();horn.position.set(0.3,1.05,0);horn.add(cyl(0.18,0.15,0xffffff,0,0,0));var arm=box(1.1,0.08,0.22,0xffffff,0.5,0.05,0);horn.add(arm);g.add(horn);c.m={horn:horn};break}
-      case 'relay':{g.add(box(1.6,0.7,1.2,0x1b4fb0,0,0.45,0));g.add(box(0.7,0.45,0.7,0x0d2a66,-0.3,0.95,0));var rl=new THREE.Mesh(new THREE.SphereGeometry(0.14,10,8),new THREE.MeshStandardMaterial({color:0x33ff66,emissive:0x33ff66,emissiveIntensity:0}));rl.position.set(0.5,0.85,0.3);g.add(rl);
-        var pump=new THREE.Group();pump.position.set(0,0.2,1.9);var pb=cyl(0.5,0.8,0x3a3a3a,0,0.4,0);pump.add(pb);var imp=new THREE.Group();imp.position.set(0,0.9,0);for(var a=0;a<4;a++){var bl2=box(0.7,0.05,0.16,0x66ccff,0,0,0);bl2.rotation.y=a*Math.PI/4;imp.add(bl2)}pump.add(imp);g.add(pump);var ld=label(T('โหลด 5–12 V§5–12 V load'),2.4);ld.position.set(0,2.2,1.9);g.add(ld);c.m={led:rl,imp:imp};break}
-      case 'motor':{g.add(box(1.8,0.15,1.8,0x2a2a2a,0,0.2,0));var rot=new THREE.Group();rot.position.set(0,0.9,0);rot.add(cyl(0.22,0.3,0x888888,0,0,0));for(var a2=0;a2<4;a2++){var bl3=box(0.9,0.04,0.32,0x9fd3ff,0,0,0);bl3.rotation.y=a2*Math.PI/2;bl3.position.set(Math.cos(a2*Math.PI/2)*0.5,0,Math.sin(a2*Math.PI/2)*0.5);bl3.rotation.y=a2*Math.PI/2;bl3.rotation.z=0.25;rot.add(bl3)}g.add(rot);c.m={rot:rot};break}
-      case 'buzzer':{var bz=cyl(0.6,0.7,0x151515,0,0.5,0);g.add(bz);g.add(cyl(0.12,0.05,0x444444,0,0.87,0));var rg=new THREE.Mesh(new THREE.TorusGeometry(0.9,0.04,8,28),new THREE.MeshBasicMaterial({color:0xffcc33,transparent:true,opacity:0}));rg.rotation.x=Math.PI/2;rg.position.set(0,0.9,0);g.add(rg);c.m={ring:rg,bz:bz};break}
-      case 'pir':{g.add(box(1.5,0.2,1.3,0x1b7a3a,0,0.2,0));var dm=new THREE.Mesh(new THREE.SphereGeometry(0.7,20,14,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0xf0f0f0,emissive:0xff5a33,emissiveIntensity:0,roughness:.4}));dm.position.set(0,0.3,0);g.add(dm);c.m={dm:dm};break}
-    }
-    // wire to board
-    var tgt=bp[c.pinId]||bp[c.echoId];
-    var col={led:0xff5555,bled:0x555555,btn:0xffd24a,pot:0x66d9ff,ldr:0xb38cff,temp:0xff9f43,soil:0x7be07b,us:0xffffff,servo:0xff8ad0,relay:0x6ee7b7,motor:0xffa07a,buzzer:0xf4d03f,pir:0x9fe870}[c.c]||0xffffff;
-    if(tgt&&c.c!=='bled'){
-      var p0=new THREE.Vector3(tgt.x,0.5,tgt.z),p1=new THREE.Vector3(cx-0.6,0.8,cz+0.2);
-      var mid=new THREE.Vector3((p0.x+p1.x)/2,1.6+i*0.15,(p0.z+p1.z)/2+(cz>0?0.3:1.2));
-      var tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([p0,mid,p1]),24,0.05,6,false),mat(col));R.grp.add(tube);
-    }
-  });
-  x=Math.min(S.comps.length,4)*3;var rows=Math.ceil(S.comps.length/4);R.span=x;
-  R.cam.position.set(Math.max(3,x*0.3),Math.max(8,x*0.55+rows*1.5),Math.max(12,x*0.6+rows*3));if(R.ctl){R.ctl.target.set(x*0.38-2.5,0.4,rows>1?1.2:0.5);R.ctl.update()}
+  while(R.grp.children.length){var ch=R.grp.children[0];R.grp.remove(ch);disposeGroup(ch)}
+  S.circ=CIRC.build3D(S,S.board,S.parts,R.grp);
+  var b=S.circ.bounds,cx=(b.x0+b.x1)/2,cz=(b.z0+b.z1)/2,w=b.x1-b.x0,d=b.z1-b.z0;
+  if(!keepCam||!R.framed){
+    R.framed=1;setView('top');
+  }
+  if(S.batt){var bi=S.batt.g;if(bi)bi.userData.pi=-1}
+}
+function setView(kind){
+  if(!R.ready||!S.circ)return;var b=S.circ.bounds,B=S.circ.board,cx=(b.x0+b.x1)/2,cz=(b.z0+b.z1)/2,t,pos;
+  if(kind==='board'){var d=Math.max(B.len*0.95,B.wid*2.2,22);t=[0,0,0];pos=[0,d*0.95,d*0.62]}
+  else if(kind==='plate'){var w=b.x1-b.x0,zz=S.circ.z0+(b.z1-S.circ.z0)/2,d2=Math.max(w*0.8,(b.z1-S.circ.z0)*1.5,30);t=[0,0,zz];pos=[0,d2*0.95,zz+d2*0.6]}
+  else if(kind==='top'){var w2=b.x1-b.x0,d3=Math.max(w2*0.95,(b.z1-b.z0)*1.6,40);t=[cx,0,cz];pos=[cx,d3*1.15,cz+0.1]}
+  else{var w3=b.x1-b.x0,d4=Math.max(w3*0.82,(b.z1-b.z0)*1.5,40);t=[cx,0,cz];pos=[cx,d4*0.95,cz+d4*0.58]}
+  R.cam.position.set(pos[0],pos[1],pos[2]);if(R.ctl){R.ctl.target.set(t[0],t[1],t[2]);R.ctl.update()}
 }
 function update3D(dt){
-  if(!R.ready)return;
-  var now=SIM.hw.now();
-  S.comps.forEach(function(c){
-    if(!c.m)return;var p=c.pinId?SIM.pin(c.pinId):null;
-    if(c.c==='led'||c.c==='bled'){var br=p.duty/255;if(c.c==='bled'){br=((p.out?1:0)^(S.board.biInv?1:0))?1:0}c.m.bulb.material.emissiveIntensity=br*1.6;c.m.halo.material.opacity=br*0.35}
-    if(c.c==='btn')c.m.cap.position.y=c.pressed?0.48:0.6;
-    if(c.c==='pot')c.m.knob.rotation.y=-(c.val*1.5*Math.PI-0.75*Math.PI);
-    if(c.c==='temp')c.m.ind.material.color.setHSL(0.6-0.6*Math.min(1,Math.max(0,(c.val-15)/30)),1,0.5),c.m.ind.material.emissive.copy(c.m.ind.material.color);
-    if(c.c==='soil')c.m.soil.material.color.setHSL(0.08,0.5,0.55-0.38*c.val/100);
-    if(c.c==='us')c.m.obs.position.z=0.6+c.val/200*5;
-    if(c.c==='servo'){var a=S.servos[c.pinId];c.m.horn.rotation.y=-((a===undefined?90:a)-0)*Math.PI/180}
-    if(c.c==='relay'){c.m.led.material.emissiveIntensity=p.out?1.5:0;if(p.out)c.m.imp.rotation.y+=dt*14}
-    if(c.c==='motor'){c.m.rot.rotation.y+=dt*(p.duty/255)*25}
-    if(c.c==='buzzer'){var on=(p.tone&&(!p.toneUntil||now<p.toneUntil))||(p.out&&!p.pwm);c.m.ring.material.opacity=on?(0.35+0.3*Math.sin(now/40)):0;c.m.ring.scale.setScalar(on?1+0.1*Math.sin(now/30):1)}
-    if(c.c==='pir')c.m.dm.material.emissiveIntensity=c.motion?1.2:0;
-  });
+  if(!R.ready||!S.circ)return;
+  var bp=SIM.pin(S.board.bi),bon=(bp.out?1:0)^(S.board.biInv?1:0);
+  S.circ.board.bled.material.emissiveIntensity=bon?2.0:0;
+  S.parts.forEach(function(p){if(p.def.vis&&p.g)p.def.vis(p,dt,SIM.X)});
+  if(S.batt&&S.batt.def.vis)S.batt.def.vis(S.batt,dt,SIM.X);
   if(R.ctl)R.ctl.update();
   R.ren.render(R.scene,R.cam);
 }
@@ -973,9 +1788,11 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-b]');if(b){S.board=BOARDS.filter(function(x){return x.id===b.dataset.b})[0];renderBoards();renderLabs();if(S.lab)loadLab(S.lab.id,true);try{var u=new URL(location);u.searchParams.set('board',S.board.id);history.replaceState(null,'',u)}catch(er){}return}
   var l=e.target.closest('[data-l]');if(l&&l.classList.contains('lcard')){loadLab(l.dataset.l);return}
   var f=e.target.closest('#flt button');if(f){filter=+f.dataset.f;renderLabs();return}
-  var lg=e.target.closest('#lang button');if(lg){S.lang=lg.dataset.l;try{localStorage.setItem('cdw.lang',S.lang)}catch(er){}renderStatic();renderBoards();renderLabs();if(S.lab){renderWorkspace();build3D()}return}
+  var lg=e.target.closest('#lang button');if(lg){S.lang=lg.dataset.l;try{localStorage.setItem('cdw.lang',S.lang)}catch(er){}renderStatic();renderBoards();renderLabs();if(S.lab){build3D(true);renderWorkspace()}return}
+  var vb=e.target.closest('.cvbar [data-v]');if(vb){setView(vb.dataset.v);return}
+  var pl=e.target.closest('[data-pulse]');if(pl){var pp=selPart(pl.dataset.i);if(pp&&pp.def.pulse)pp.def.pulse(pp,pl.dataset.k,SIM.X);return}
 });
-$('#bRun').onclick=function(){S.serialBuf=[];$('#ser').textContent='';SIM.stop();var asg=S.assign;S.comps.forEach(function(c){c.pressed=false});SIM.start(editor.value);syncBtns()};
+$('#bRun').onclick=function(){S.serialBuf=[];$('#ser').textContent='';SIM.stop();SIM.start(editor.value);syncBtns();build3D(true)};
 $('#bStop').onclick=function(){SIM.stop();syncBtns()};
 $('#bReset').onclick=function(){if(S.lab)loadLab(S.lab.id,true)};
 $('#bClr').onclick=function(){$('#ser').textContent=''};
@@ -987,12 +1804,19 @@ editor.addEventListener('keydown',function(e){
   if(e.key==='Tab'){e.preventDefault();var s=this.selectionStart;this.value=this.value.slice(0,s)+'  '+this.value.slice(this.selectionEnd);this.selectionStart=this.selectionEnd=s+2}
   if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();$('#bRun').click()}
 });
-$('#panel').addEventListener('input',function(e){var t=e.target;if(t.type==='range'){var c=S.comps[+t.dataset.i];var v=+t.value;if(t.dataset.k==='pot')c.val=v/100;else c.val=v}
-  if(t.id==='fbk')S.fb=t.checked});
-$('#panel').addEventListener('change',function(e){if(e.target.id==='fbk')S.fb=e.target.checked});
-function hold(e,on){var b=e.target.closest('.hold');if(!b)return;var c=S.comps[+b.dataset.i];if(b.dataset.m)c.motion=on;else c.pressed=on;e.preventDefault()}
-$('#panel').addEventListener('pointerdown',function(e){hold(e,true)});
-window.addEventListener('pointerup',function(){S.comps.forEach(function(c){if(c.c==='btn')c.pressed=false;if(c.c==='pir')c.motion=false})});
+function needsRebuild(p,k){var c=(p.def.ctl||[]).filter(function(x){return x.k===k})[0];return (p.def.rebuild&&p.def.rebuild.indexOf(k)>-1)||(c&&c.rebuild)}
+$('#panel').addEventListener('input',function(e){var t=e.target;
+  if(t.id==='fbk'){S.fb=t.checked;return}
+  if(t.type==='range'&&t.dataset.in){var p=selPart(t.dataset.i);if(p)p.in[t.dataset.k]=+t.value}});
+$('#panel').addEventListener('change',function(e){var t=e.target;
+  if(t.id==='fbk'){S.fb=t.checked;return}
+  var p=t.dataset&&t.dataset.i!==undefined?selPart(t.dataset.i):null;if(!p)return;var k=t.dataset.k;
+  if(t.classList.contains('rin')){var v=G3.parseR(t.value);if(isNaN(v)||v<0||v>1e8){t.value=G3.fmtR(p.v[k]);return}p.v[k]=v;t.value=G3.fmtR(v);if(needsRebuild(p,k))build3D(true);return}
+  if(t.tagName==='SELECT'){p.v[k]=(k==='V')?+t.value:t.value;if(needsRebuild(p,k))build3D(true);return}
+  if(t.dataset.chk){p.v[k]=t.checked;if(needsRebuild(p,k)){build3D(true);renderPanel()}return}
+});
+$('#panel').addEventListener('pointerdown',function(e){var b=e.target.closest('[data-hold]');if(!b)return;var p=selPart(b.dataset.i);if(p)p.in[b.dataset.k]=true;e.preventDefault()});
+window.addEventListener('pointerup',function(){S.parts.forEach(function(p){(p.def.ctl||[]).forEach(function(c){if(c.t==='hold')p.in[c.k]=false})})});
 /* ---------- init ---------- */
 function init(){
   var q=null;try{q=new URLSearchParams(location.search).get('board')}catch(e){}
@@ -1003,10 +1827,10 @@ function init(){
   var m=/^#lab-(\w+)/.exec(location.hash||'');
   var go=function(){if(m)loadLab(m[1],false)};
   if(typeof THREE==='undefined'){var t=setInterval(function(){if(typeof THREE!=='undefined'){clearInterval(t);go()}},200);setTimeout(function(){clearInterval(t);go()},4000)}else go();
-  // back links
   var home=$('#cd-home');if(home&&S.lang==='en'){home.setAttribute('href','/en.html');$('.cd-hl',home).textContent='Home'}
 }
-window.__mcu={S:S,loadLab:loadLab};
+window.addEventListener('hashchange',function(){var m2=/^#lab-(\w+)/.exec(location.hash||'');if(m2&&(!S.lab||S.lab.id!==m2[1]))loadLab(m2[1],false)});
+window.__mcu={S:S,loadLab:loadLab,R:R,view:setView};
 init();
 })();
 
