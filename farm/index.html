@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/rubber.css?v=13">
 <link rel="stylesheet" href="css/real.css?v=13">
 <link rel="stylesheet" href="css/carbon.css?v=16">
+<link rel="stylesheet" href="css/install.css?v=19">
 </head>
 <body id="top">
 
@@ -29,7 +30,7 @@
     </div>
   </div></div>
   <nav class="sec" aria-label="เมนูในหน้านี้"><div class="tw1">
-    <a href="#plot">แปลงจริง</a><a href="#steps">เริ่มยังไง</a><a href="#crops">ปลูกอะไรดี</a><a href="#water">ระบบน้ำ</a><a href="#sim">จำลอง 3D</a><a href="#real">ทำจริง/ตลาด</a><a href="#rubber">ยางพารา</a><a href="#carbon">คาร์บอนเครดิต</a><a href="#calc">คิดเลขเอง</a><a href="#cam">ดูแปลงทางไกล</a><a href="#why">ทำไมเกษตรกรไทยจน</a><a href="#care">ข้อควรระวัง</a>
+    <a href="#plot">แปลงจริง</a><a href="#steps">เริ่มยังไง</a><a href="#crops">ปลูกอะไรดี</a><a href="#water">ระบบน้ำ</a><a href="#install">ติดตั้งโซลาร์</a><a href="#sim">จำลอง 3D</a><a href="#real">ทำจริง/ตลาด</a><a href="#rubber">ยางพารา</a><a href="#carbon">คาร์บอนเครดิต</a><a href="#calc">คิดเลขเอง</a><a href="#cam">ดูแปลงทางไกล</a><a href="#why">ทำไมเกษตรกรไทยจน</a><a href="#care">ข้อควรระวัง</a>
   </div></nav>
 </header>
 
@@ -153,6 +154,189 @@
     <div class="card"><h3>ควรให้ช่างหรือคนมีประสบการณ์ตรวจ</h3><p>สายไฟหนาและฟิวส์ฝั่งแบตเตอรี่ (ลัดวงจรแล้วไหม้ได้) รีเลย์ปั๊มต้องเป็นแบบ 30 A ชนิดรถยนต์ บอร์ดรีเลย์ทั่วไป 10 A ไม่พอ และโครงยกถังที่ต้องรับน้ำหนักมาก ระบบนี้ใช้ไฟ 12 V ทั้งหมด ไม่มีไฟ 220 V ในกล่อง</p></div>
   </div>
   <div class="note">เราเขียนโปรแกรมควบคุมและทดสอบกับอุปกรณ์จำลองในคอมพิวเตอร์เท่านั้น ยังไม่ได้ทดสอบกับปั๊ม วาล์ว และเซนเซอร์จริง ต้องทดลองกับของจริงที่แปลงและเริ่มจากเปิดปิดด้วยมือก่อน</div>
+</div></section>
+
+<section id="install" class="alt"><div class="wrap">
+  <div class="kicker">ติดตั้งโซลาร์ปั๊ม · ภาพเสมือนจริง · สั่งงาน · คำนวณวัตต์และสายไฟ</div>
+  <h2>ดูดน้ำจากสระขึ้นมารดแปลง ติดตั้งยังไง ทำงานยังไง</h2>
+  <p class="lead">ส่วนนี้ให้เห็นภาพชัด ๆ ว่าอะไรอยู่ตรงไหน แผงกี่วัตต์ สายไฟเบอร์ไหน ปั๊มกี่แรงม้า และระบบตัดสินใจรดน้ำอย่างไร ลองเลื่อนปรับตัวเลขเองได้</p>
+  <div class="ins-alert"><b>อ่านก่อน:</b> ภาพประกอบเป็นภาพวาดอธิบายระบบ ไม่ใช่ภาพถ่ายของอุปกรณ์จริง และตำแหน่งบนรูปสระเป็นตัวอย่างที่ต้องไปสำรวจแดดและระดับน้ำที่หน้างานก่อนติดตั้ง ตัวเลขคำนวณเป็นค่าประมาณ ให้อ่านป้ายปั๊มและแผงของจริงเทียบอีกครั้ง</div>
+
+  <div class="rbtabs" role="tablist" aria-label="หัวข้อติดตั้งโซลาร์ปั๊ม">
+    <button role="tab" data-p="pic" class="on" aria-selected="true">🖼️ ภาพติดตั้ง</button>
+    <button role="tab" data-p="how" aria-selected="false">🎛️ สั่งงานยังไง</button>
+    <button role="tab" data-p="size" aria-selected="false">⚡ วัตต์ · แรงม้า · สายไฟ</button>
+    <button role="tab" data-p="do" aria-selected="false">🔧 ขั้นตอนและความปลอดภัย</button>
+  </div>
+
+  <!-- ภาพ -->
+  <div class="rbp" id="inp-pic">
+    <h3>1) ภาพตัดขวางทั้งระบบ (กดปุ่มดูน้ำไหล)</h3>
+    <div class="ins-svgbox">
+      <svg id="insSvg" viewBox="0 0 900 470" role="img" aria-label="ภาพตัดขวางระบบโซลาร์ปั๊ม ตั้งแต่สระ ปั๊ม แผงโซลาร์ กล่องควบคุม ถังน้ำบนฐานสูง ไปจนถึงท่อน้ำหยดในแปลง">
+        <defs>
+          <linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0ff"/><stop offset="1" stop-color="#e9f5ff"/></linearGradient>
+          <linearGradient id="iwat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa3d8"/><stop offset="1" stop-color="#1f6fa8"/></linearGradient>
+          <linearGradient id="ipan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c3a8a"/><stop offset="1" stop-color="#0e1f55"/></linearGradient>
+        </defs>
+        <rect width="900" height="470" fill="url(#isky)"/>
+        <circle cx="90" cy="60" r="30" fill="#ffd34d"/><g stroke="#ffd34d" stroke-width="4" stroke-linecap="round"><path d="M90 12v-8M90 108v8M42 60h-8M138 60h8M56 26l-6-6M124 94l6 6M124 26l6-6M56 94l-6 6"/></g>
+        <!-- ดิน -->
+        <rect x="0" y="300" width="900" height="170" fill="#8b6b43"/><rect x="0" y="300" width="900" height="10" fill="#6e8f3e"/>
+        <!-- สระ -->
+        <path d="M20 300 L20 400 Q20 440 70 440 L270 440 Q310 440 310 400 L310 300 Z" fill="url(#iwat)"/>
+        <path d="M30 316 q20 -7 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#bfe3f7" stroke-width="2.5" opacity=".9"/>
+        <text x="50" y="462" font-size="15" fill="#fff" font-weight="700">สระน้ำ</text>
+        <!-- ปั๊ม -->
+        <rect x="118" y="395" width="64" height="30" rx="8" fill="#e58a1f" stroke="#8a4d05" stroke-width="2"/>
+        <rect x="112" y="425" width="76" height="10" rx="3" fill="#555"/><path d="M118 435v6M132 435v6M146 435v6M160 435v6M174 435v6" stroke="#333" stroke-width="3"/>
+        <rect x="100" y="432" width="100" height="10" fill="#7a5a33" opacity=".8"/>
+        <!-- ท่อ (น้ำ) -->
+        <path id="pipeA" d="M150 395 L150 312 L640 312 L640 150" fill="none" stroke="#7b8ea8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="flowA" class="ins-flow" d="M150 395 L150 312 L640 312 L640 150" fill="none" stroke="#7fd0ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 16"/>
+        <!-- ถังบนหอ -->
+        <g stroke="#3b4a66" stroke-width="5" stroke-linecap="round"><path d="M600 150V300M720 150V300M600 220L720 290M720 220L600 290"/></g>
+        <rect x="590" y="70" width="64" height="82" rx="10" fill="#2d7fb8" stroke="#17527d" stroke-width="3"/>
+        <rect x="666" y="70" width="64" height="82" rx="10" fill="#2d7fb8" stroke="#17527d" stroke-width="3"/>
+        <rect id="insLvl" x="594" y="100" width="56" height="48" rx="6" fill="#8fd6ff" opacity=".85"/>
+        <rect id="insLvl2" x="670" y="100" width="56" height="48" rx="6" fill="#8fd6ff" opacity=".85"/>
+        <text x="660" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="#0A2463">ถัง 1,000 ลิตร ×2</text>
+        <!-- ออกจากถัง -> วาล์ว -> หยด -->
+        <path d="M730 140 L790 140 L790 312" fill="none" stroke="#7b8ea8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="ins-flow" d="M730 140 L790 140 L790 312" fill="none" stroke="#7fd0ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"/>
+        <rect x="775" y="270" width="30" height="24" rx="5" fill="#0E9F8E" stroke="#07665b" stroke-width="2"/>
+        <path d="M790 312 L880 312" stroke="#222" stroke-width="5"/><path class="ins-flow" d="M790 312 L880 312" stroke="#7fd0ff" stroke-width="3" stroke-dasharray="2 12"/>
+        <g fill="#3ea34a"><path d="M810 312q-10-34 2-50 6 22 6 50zM840 312q-10-34 2-50 6 22 6 50zM870 312q-10-34 2-50 6 22 6 50z"/></g>
+        <g fill="#7fd0ff" class="ins-drip"><circle cx="812" cy="326" r="3"/><circle cx="842" cy="326" r="3"/><circle cx="872" cy="326" r="3"/></g>
+        <!-- แผง -->
+        <g stroke="#3b4a66" stroke-width="6" stroke-linecap="round"><path d="M360 300V215M440 300V195"/></g>
+        <g transform="rotate(-16 400 200)"><rect x="330" y="176" width="150" height="50" rx="3" fill="url(#ipan)" stroke="#b9c7e6" stroke-width="3"/>
+          <path d="M355 176v50M380 176v50M405 176v50M430 176v50M455 176v50M330 201h150" stroke="#6f86c9" stroke-width="1.3"/></g>
+        <!-- กล่องควบคุม + แบต -->
+        <path d="M506 300V240" stroke="#3b4a66" stroke-width="6"/>
+        <rect x="480" y="218" width="52" height="42" rx="5" fill="#eceff6" stroke="#0A2463" stroke-width="3"/><circle cx="494" cy="232" r="4" fill="#1fd17a"/><circle cx="508" cy="232" r="4" fill="#ffb020"/><rect x="490" y="242" width="32" height="8" rx="2" fill="#0A2463"/>
+        <rect x="470" y="276" width="62" height="24" rx="4" fill="#223" stroke="#555" stroke-width="2"/><text x="501" y="293" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">แบต</text>
+        <!-- สายไฟ -->
+        <path d="M420 205 Q450 215 480 232" fill="none" stroke="#d9363e" stroke-width="3"/>
+        <path d="M426 210 Q452 224 480 238" fill="none" stroke="#111" stroke-width="3"/>
+        <path d="M506 276 V262" stroke="#d9363e" stroke-width="3"/>
+        <path d="M520 260 L520 326 L168 326 L168 400" fill="none" stroke="#d9363e" stroke-width="3" stroke-dasharray="1 0"/>
+        <path d="M526 260 L526 332 L160 332 L160 400" fill="none" stroke="#111" stroke-width="3"/>
+        <!-- เลขกำกับ -->
+        <g class="ins-n"><circle cx="150" cy="360" r="15"/><text x="150" y="366">1</text>
+          <circle cx="400" cy="150" r="15"/><text x="400" y="156">2</text>
+          <circle cx="506" cy="200" r="15"/><text x="506" y="206">3</text>
+          <circle cx="440" cy="270" r="15"/><text x="440" y="276">4</text>
+          <circle cx="340" cy="352" r="15"/><text x="340" y="358">5</text>
+          <circle cx="400" cy="290" r="15"/><text x="400" y="296">6</text>
+          <circle cx="660" cy="190" r="15"/><text x="660" y="196">7</text>
+          <circle cx="790" cy="250" r="15"/><text x="790" y="256">8</text>
+          <circle cx="850" cy="370" r="15"/><text x="850" y="376">9</text></g>
+      </svg>
+    </div>
+    <div class="ins-btns"><button id="insRun" class="ins-btn on">▶ เปิดปั๊ม (ดูน้ำไหล)</button></div>
+    <ol class="ins-leg">
+      <li><b>1 ปั๊ม DC จมในสระ</b> วางบนฐานสูงจากโคลน 20–30 ซม. มีตะแกรงกรอง ไม่ให้ดูดทราย</li>
+      <li><b>2 แผงโซลาร์</b> หันทิศใต้ เอียงประมาณ 15° (เท่าละติจูดประเทศไทย) ไม่ให้มีเงาบัง 9:00–15:00</li>
+      <li><b>3 กล่องควบคุม</b> ชาร์จคอนโทรลเลอร์ + บอร์ด ESP32 + รีเลย์ กันน้ำ อยู่ในที่ร่ม</li>
+      <li><b>4 แบตเตอรี่</b> เก็บไฟให้กล่องควบคุมและวาล์วทำงานตอนเย็นและกลางคืน</li>
+      <li><b>5 สายไฟปั๊ม</b> สายแดง/ดำคู่ ขนาดสายสำคัญมาก (คำนวณในแท็บ วัตต์ · สายไฟ)</li>
+      <li><b>6 ฟิวส์</b> ติดใกล้ขั้วแบตเตอรี่ และฟิวส์ฝั่งปั๊ม</li>
+      <li><b>7 ถังบนฐานสูง</b> ใช้แรงโน้มถ่วงดันน้ำไปตามท่อ ไม่ต้องใช้ปั๊มตอนรด</li>
+      <li><b>8 โซลินอยด์วาล์ว</b> เปิดปิดทีละโซนตามความชื้นดิน</li>
+      <li><b>9 ท่อน้ำหยด</b> วางใต้ฟางคลุมดิน น้ำไม่ระเหย</li>
+    </ol>
+
+    <h3 style="margin-top:22px">2) ตำแหน่งตัวอย่างบนรูปสระจริง</h3>
+    <div class="ins-two">
+      <figure class="ins-photo"><div class="ph"><img src="img/pond_path.jpg" alt="ริมสระน้ำมีต้นไม้ใหญ่ และทางดินโล่งด้านซ้าย" loading="lazy">
+        <span class="pin" style="left:80%;top:88%">1</span><span class="pin" style="left:13%;top:74%">2</span><span class="pin" style="left:36%;top:88%">3</span><span class="pin" style="left:10%;top:56%">7</span></div>
+        <figcaption>ตัวอย่างตำแหน่ง: 1 ปั๊มในน้ำ · 2 แผง (ต้องเช็คเงาต้นไม้) · 3 กล่องควบคุมและแบต · 7 ถังยกสูง ตำแหน่งเป็นข้อเสนอจากรูปเท่านั้น</figcaption></figure>
+      <div>
+        <div class="ins-card wn"><h4>ข้อควรระวังจากรูปนี้</h4><p>ต้นไม้ใหญ่ริมสระทำเงาลงพื้นที่ แผงโซลาร์ที่โดนเงาเพียงบางส่วนจะผลิตไฟลดลงมาก ให้ไปยืนดูตอน 9 โมง เที่ยง และบ่าย 3 ว่าจุดไหนโล่งทั้งวัน ถ้าไม่มีจุดโล่งใกล้สระ วางแผงในที่โล่งแล้วเดินสายยาว (ซึ่งต้องใช้สายใหญ่ขึ้น ดูแท็บวัตต์ · สายไฟ)</p></div>
+        <div class="ins-card ok"><h4>หลักวางตำแหน่ง</h4><ul class="rl-ul"><li>ปั๊มอยู่ลึกพอไม่โผล่พ้นน้ำตอนหน้าแล้ง</li><li>ถังอยู่สูงกว่าแปลงที่จะรด ยิ่งสูงแรงดันยิ่งดี 2.5 ม. ให้แรงดันประมาณ 0.25 บาร์ พอสำหรับน้ำหยดแบบไม่ต้องแรงดันสูง</li><li>กล่องไฟและแบตอยู่สูงพ้นระดับน้ำท่วมและไม่โดนฝนสาด</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- สั่งงาน -->
+  <div class="rbp" id="inp-how" hidden>
+    <div class="ins-big">สมองของระบบคือกล่อง ESP32 ทำงานเป็นลำดับเดียวกันทุกรอบ: <b>ดูเวลา → ดูระดับน้ำในสระ → ดูความชื้นดินแต่ละโซน → ตัดสินใจเปิดวาล์ว → ค่อยสั่งปั๊ม</b> ลองปรับตัวเลขด้านล่าง แล้วดูว่าระบบตัดสินใจอย่างไร</div>
+    <div class="ins-sim">
+      <div class="rb-ctl">
+        <h3>ปรับสถานการณ์</h3>
+        <label for="smT">เวลาตอนนี้: <b id="smTv">06:30</b> <span class="ins-sm">(รดได้ 05:30–08:30 และ 16:30–18:30)</span></label><input type="range" id="smT" min="0" max="23.5" step="0.5" value="6.5">
+        <label for="smP">ระดับน้ำเหนือปั๊ม: <b id="smPv">80</b> ซม. <span class="ins-sm">(ต่ำกว่า 30 ซม. หยุด)</span></label><input type="range" id="smP" min="0" max="150" value="80">
+        <label for="smZ1">ความชื้นดิน โซน 1: <b id="smZ1v">25</b>%</label><input type="range" id="smZ1" min="0" max="100" value="25">
+        <label for="smZ2">โซน 2: <b id="smZ2v">50</b>%</label><input type="range" id="smZ2" min="0" max="100" value="50">
+        <label for="smZ3">โซน 3: <b id="smZ3v">30</b>%</label><input type="range" id="smZ3" min="0" max="100" value="30">
+        <label for="smZ4">โซน 4: <b id="smZ4v">70</b>%</label><input type="range" id="smZ4" min="0" max="100" value="70">
+        <label class="ins-chk"><input type="checkbox" id="smC" checked> นาฬิกาในกล่อง (DS3231) ทำงานปกติ</label>
+        <p class="ins-sm">ดินแห้งกว่า 35% จะขอน้ำ ชื้นกว่า 60% จึงหยุด เพื่อไม่ให้วาล์วเปิด-ปิดถี่เกินไป</p>
+      </div>
+      <div>
+        <div class="ins-state" id="smPump"></div>
+        <div class="ins-zones" id="smZones"></div>
+        <ol class="ins-why" id="smWhy"></ol>
+      </div>
+    </div>
+    <div class="ins-two2">
+      <div class="ins-card"><h4>ใครสั่งอะไร</h4><ul class="rl-ul"><li><b>เซนเซอร์ความชื้น</b> บอกว่าโซนไหนแห้ง</li><li><b>ESP32</b> ตัดสินใจ</li><li><b>รีเลย์ 30 A</b> ตัดต่อไฟปั๊ม (ปั๊ม 180 W ที่ 12 V กินประมาณ 15 A)</li><li><b>โซลินอยด์วาล์ว</b> เลือกโซน</li><li><b>สวิตช์มือ</b> สั่งเปิดปิดเองได้ทุกเมื่อ</li></ul></div>
+      <div class="ins-card"><h4>ต่อกับ CoreDash ได้อย่างไร</h4><p>ค่าที่ควรส่งขึ้นแดชบอร์ดเพื่อดูจากมือถือ: ความชื้นดินแต่ละโซน ระดับน้ำสระ ระดับน้ำในถัง สถานะปั๊ม แรงดันแบต และกระแสปั๊ม แล้วตั้งแจ้งเตือนเมื่อน้ำสระต่ำ แบตต่ำ หรือปั๊มกินกระแสผิดปกติ</p><p class="ins-sm"><b>ที่ยังไม่ได้ยืนยัน:</b> รูปแบบการเชื่อมต่อจริงกับแพลตฟอร์ม CoreDash (โปรโตคอลและรุ่นอุปกรณ์) ต้องคุยกับทีม CoreDash ก่อน ผมยังไม่ได้ทดสอบกับของจริง</p></div>
+    </div>
+  </div>
+
+  <!-- คำนวณ -->
+  <div class="rbp" id="inp-size" hidden>
+    <div class="ins-two2">
+      <div class="rb-ctl">
+        <h3>ใส่ค่าจากป้ายปั๊มและหน้างาน</h3>
+        <label for="zW">กำลังปั๊ม (วัตต์) <span class="ins-sm">อ่านจากป้ายปั๊ม</span></label><input type="number" id="zW" value="180" min="10" max="3000">
+        <label for="zV">แรงดันระบบ</label><select id="zV"><option value="12" selected>12 V</option><option value="24">24 V</option><option value="48">48 V</option></select>
+        <label for="zH">เวลาปั๊มทำงานต่อวัน (ชั่วโมง)</label><input type="number" id="zH" value="3" min="0.5" max="12" step="0.5">
+        <label for="zS">ชั่วโมงแดดจัดต่อวัน <span class="ins-sm">ค่าสมมติ 4.5–5.5</span></label><input type="number" id="zS" value="5" min="3" max="7" step="0.5">
+        <label for="zL">ระยะสายไฟ แผง/กล่องควบคุม → ปั๊ม ทางเดียว (เมตร)</label><input type="number" id="zL" value="12" min="1" max="200">
+        <label for="zQ">อัตราไหลของปั๊ม (ลิตร/นาที) <span class="ins-sm">อ่านจากป้าย ที่ความสูงที่ใช้จริง</span></label><input type="number" id="zQ" value="20" min="1" max="500">
+        <label for="zN">น้ำที่ต้องการต่อวัน (ลิตร)</label><input type="number" id="zN" value="2000" min="50" max="100000" step="50">
+        <label for="zHd">ความสูงยกน้ำรวม ปั๊ม → ปากถัง (เมตร)</label><input type="number" id="zHd" value="5" min="1" max="60" step="0.5">
+      </div>
+      <div><div class="ins-out" id="zOut"></div></div>
+    </div>
+    <h3 style="margin-top:16px">กี่แรงม้า เทียบกับวัตต์</h3>
+    <table class="rb-tbl ins-tbl"><thead><tr><th>ปั๊ม (วัตต์)</th><th>แรงม้า (HP)</th><th>ใช้กับงานแบบไหน (โดยประมาณ)</th></tr></thead><tbody>
+      <tr><td>180 W</td><td>0.24</td><td>ปั๊ม DC ขนาดเล็ก ยกน้ำขึ้นถังไม่สูง สวนขนาดเล็ก</td></tr>
+      <tr><td>370 W</td><td>0.5</td><td>ปั๊ม 24 V/AC ขนาดกลาง ยกสูงขึ้นหรือรดหลายโซน</td></tr>
+      <tr><td>750 W</td><td>1.0</td><td>ปั๊ม AC ต้องมีอินเวอร์เตอร์หรือโซลาร์ปั๊ม AC โดยเฉพาะ แผงรวมมักหลายร้อยวัตต์ถึงกิโลวัตต์</td></tr>
+    </tbody></table>
+    <p class="ins-sm">1 HP ≈ 746 วัตต์ ขนาดที่เหมาะจริงขึ้นกับความสูงและอัตราไหลที่ป้ายปั๊มระบุ ไม่ควรเลือกจากแรงม้าอย่างเดียว</p>
+    <div class="ins-card wn" style="margin-top:12px"><h4>ทำไมต้องดูสายไฟ</h4><p>ที่ไฟ 12 V กระแสสูงกว่าไฟบ้านมาก ปั๊ม 180 W กินประมาณ 15 แอมป์ ถ้าสายเล็กเกินไป แรงดันตกที่ปลายสาย ปั๊มอ่อนแรงและสายร้อน ระยะยาวเกิน 10 เมตรควรพิจารณาระบบ 24 V ซึ่งกระแสลดครึ่งหนึ่ง ใช้สายเล็กลงมาก</p></div>
+    <p class="ins-sm">สูตรที่ใช้: แผง = (วัตต์ × ชม.) ÷ (ชม.แดดจัด × 0.7) · สาย = 2 × ระยะ × กระแส × 0.0175 ÷ (แรงดันตกที่ยอมรับ 3%) · ฟิวส์ = 1.25 × กระแส · พลังงานน้ำ = 9.81 × ลิตร/วินาที × ความสูง (ดูว่าปั๊มต้องใช้กี่วัตต์ขั้นต่ำ) ส่วนแรงเสียดทานท่อและประสิทธิภาพปั๊มจริงต่ำกว่าทฤษฎี จึงให้ยึดป้ายปั๊ม</p>
+  </div>
+
+  <!-- ขั้นตอน -->
+  <div class="rbp" id="inp-do" hidden>
+    <h3>ติดตั้ง 8 ขั้น เรียงตามลำดับ</h3>
+    <ol class="ins-steps">
+      <li><b>สำรวจแดดและตำแหน่ง</b><p>ยืนดูตอน 9:00 12:00 15:00 จุดวางแผงต้องไม่มีเงาเลย จดระยะจากแผงไปปั๊ม ไปถัง</p></li>
+      <li><b>ตั้งโครงและยึดแผง</b><p>เสาเหล็กฝังปูน เอียงประมาณ 15° หันทิศใต้ ยึดให้ทนลมแรงช่วงพายุฝน</p></li>
+      <li><b>วางกล่องควบคุมและแบตเตอรี่</b><p>ที่ร่ม แห้ง สูงพ้นน้ำท่วม กล่องกันน้ำ ระบายอากาศ แบตเตอรี่ไม่อยู่ในที่ปิดสนิท</p></li>
+      <li><b>เดินสายไฟ</b><p>ใช้สายทองแดงชนิดทนแดดสำหรับสายแผง สายปั๊มตามขนาดที่คำนวณ แดง = บวก ดำ = ลบ ร้อยท่อร้อยสายกันหนู</p></li>
+      <li><b>ต่อชาร์จคอนโทรลเลอร์</b><p>ต่อแบตเตอรี่ก่อน แล้วค่อยต่อแผง (ลำดับตามคู่มือคอนโทรลเลอร์ส่วนใหญ่ ให้เช็คคู่มือรุ่นที่ซื้อ) ตอนถอดให้ย้อนกลับ</p></li>
+      <li><b>ติดฟิวส์</b><p>ฟิวส์ใกล้ขั้วแบตเตอรี่ และฟิวส์สายปั๊ม ขนาด 1.25 เท่าของกระแสปั๊ม ดูในแท็บคำนวณ</p></li>
+      <li><b>วางปั๊มและท่อ</b><p>ปั๊มจมน้ำ ยกพ้นโคลน ใส่ตะแกรงกรอง ต่อเช็ควาล์วกันน้ำไหลย้อน ท่อขึ้นถัง ทดสอบรั่วก่อนกลบ</p></li>
+      <li><b>ทดสอบมือก่อนอัตโนมัติ</b><p>เปิดปั๊มด้วยสวิตช์มือ วัดกระแสจริง เทียบป้าย ดูปริมาณน้ำต่อนาทีด้วยถังตวง แล้วจึงให้ ESP32 คุมต่อ</p></li>
+    </ol>
+    <h3>ความปลอดภัย</h3>
+    <div class="ins-grid">
+      <div class="ins-card bd"><h4>ลัดวงจรแล้วไหม้ได้</h4><p>ไฟ 12 V ไม่ช็อตคนง่าย แต่แบตเตอรี่จ่ายกระแสสูงมาก สายลัดวงจรร้อนจนไฟไหม้ได้ จึงต้องมีฟิวส์ใกล้แบตเสมอ</p></div>
+      <div class="ins-card bd"><h4>แผงมีไฟตลอดเมื่อโดนแดด</h4><p>ต่อหรือถอดสายแผงตอนปิดแผงด้วยผ้าทึบหรือช่วงมืด และอย่าให้ปลายสายเปลือยแตะกัน</p></div>
+      <div class="ins-card wn"><h4>รีเลย์ต้องรับกระแสปั๊มได้</h4><p>ใช้รีเลย์ 30 A ชนิดรถยนต์ บอร์ดรีเลย์ทั่วไป 10 A ไม่พอสำหรับปั๊มประมาณ 15 A</p></div>
+      <div class="ins-card wn"><h4>ปั๊มห้ามเดินแห้ง</h4><p>ต้องมีการตัดเมื่อน้ำสระต่ำ (ลูกลอยหรือเซนเซอร์ระดับน้ำ) ปั๊มเดินแห้งพังเร็ว</p></div>
+      <div class="ins-card wn"><h4>ฟ้าผ่าและสายดิน</h4><p>ในที่โล่งควรถามช่างไฟเรื่องสายดินและอุปกรณ์กันไฟกระชาก</p></div>
+      <div class="ins-card ok"><h4>โครงถังน้ำ</h4><p>ถัง 2 ใบเต็มหนักราว 2 ตัน โครงต้องแข็งแรงและฐานต้องไม่ทรุด ให้ช่างหรือผู้มีประสบการณ์ตรวจ</p></div>
+    </div>
+    <div class="ins-note"><b>สถานะการทดสอบ:</b> โปรแกรมควบคุมเราทดสอบกับอุปกรณ์จำลองในคอมพิวเตอร์เท่านั้น ยังไม่ได้ทดสอบกับปั๊ม วาล์ว และเซนเซอร์จริง ให้เริ่มจากสั่งมือก่อนเสมอ ตัวเลขในหน้านี้ไม่ใช่คำรับรองผลจริง</div>
+  </div>
 </div></section>
 
 <section id="sim" class="simsec"><div class="wrap">
@@ -774,6 +958,6 @@
 </div></footer>
 
 <script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="js/sim.js?v=11"></script><script src="js/farm3d.js?v=11"></script><script src="js/simui.js?v=11"></script>
-<script src="js/photozoom.js?v=11"></script><script src="js/walkvid.js?v=11"></script><script src="js/calc.js?v=11"></script><script src="js/rubber.js?v=12"></script><script src="js/real.js?v=13"></script><script src="js/carbon.js?v=16"></script>
+<script src="js/photozoom.js?v=11"></script><script src="js/walkvid.js?v=11"></script><script src="js/calc.js?v=11"></script><script src="js/rubber.js?v=12"></script><script src="js/real.js?v=13"></script><script src="js/carbon.js?v=16"></script><script src="js/install.js?v=17"></script>
 </body>
 </html>
