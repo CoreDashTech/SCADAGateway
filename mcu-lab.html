@@ -13,7 +13,16 @@ html[data-theme=light] code{background:#e6edf7}html[data-theme=light] header{bac
 html[data-theme=light] .warn{color:#7a4a00;background:#fff3d6;border-color:#efc56d}
 html[data-theme=light] #cvbox{background:#e7edf6}html[data-theme=light] .cvbar button,html[data-theme=light] .manbtns button{background:rgba(255,255,255,.95);color:#1b2433}
 html[data-theme=light] .cvbar button:hover,html[data-theme=light] .manbtns button:hover{background:var(--am);color:#1a1200}
-html[data-theme=light] .pintip{position:absolute;z-index:6;max-width:240px;background:rgba(15,23,38,.96);color:#eaf2ff;border:1px solid #39506f;border-radius:8px;padding:.45rem .6rem;font-size:13px;line-height:1.45;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}.pintip span{color:#9fb3c8;font-size:12px}.pintip .tp-go{color:#7ee0a0}.pintip b{color:#fff}.modebtn{background:#0e9f8e!important;color:#fff!important}
+html[data-theme=light] .ttabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.ttabs .btn.on,.fsel .btn.on{background:var(--am);color:#1b1200;border-color:var(--am)}
+.tbody h5{margin:.8rem 0 .2rem}.tbody ul,.tbody ol{margin:.2rem 0 .4rem 1.1rem;padding:0}.tsteps li{margin:.25rem 0}
+.flwrap{overflow:auto;max-height:640px;border:1px solid var(--line);border-radius:12px;background:var(--pbg);padding:8px;margin-top:8px;text-align:center}.fsel{display:flex;gap:6px;flex-wrap:wrap}
+svg.fl{max-width:100%;height:auto}.fl-b{stroke:var(--line);stroke-width:1.3;fill:var(--soft)}.fl-in{fill:#1d4d7a22;stroke:#3b8fd6}.fl-out{fill:#f5a62322;stroke:#e8920b}.fl-wait{fill:#88888822;stroke:#888}.fl-calc{fill:#34c75922;stroke:#34a853}.fl-cfg{fill:#a06bd922;stroke:#9a63d6}.fl-st{fill:var(--card);stroke:var(--tx)}
+.fl-d{fill:#ffd27a33;stroke:var(--am);stroke-width:1.5}.fl-lp{fill:#5ac8fa22;stroke:var(--cy)}.fl-a,.fl-l{fill:none;stroke:var(--mut);stroke-width:1.4}.fl-back{stroke-dasharray:5 4}.fl-ah{fill:var(--mut)}
+.fl-t{fill:var(--tx);font:12.5px "Noto Sans Thai",system-ui,sans-serif}.fl-sm{font-size:11px}.fl-y{fill:var(--ok);font:bold 11px sans-serif}.fl-n{fill:var(--bad);font:bold 11px sans-serif}
+.fnc{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--soft)}.fnc code,.tbody code{background:var(--pbg);padding:1px 5px;border-radius:5px;font-size:.92em}.fnx{font-size:.9em;color:var(--mut)}.fnw{font-size:.9em;color:var(--bad)}
+.blk{border:1px solid var(--line);border-radius:10px;margin:6px 0;padding:4px 10px;background:var(--soft)}.blk summary{cursor:pointer;font-weight:600}.blk pre,.pseudo{white-space:pre-wrap;background:var(--pbg);padding:8px;border-radius:8px;overflow:auto;font-size:.88em}.blk .cm{color:var(--mut);list-style:square}
+.hint{display:inline-block;margin-left:8px}.hint summary{cursor:pointer;color:var(--cy)}.mut{color:var(--mut)}.sm{font-size:.85em}
+.pintip{position:absolute;z-index:6;max-width:240px;background:rgba(15,23,38,.96);color:#eaf2ff;border:1px solid #39506f;border-radius:8px;padding:.45rem .6rem;font-size:13px;line-height:1.45;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}.pintip span{color:#9fb3c8;font-size:12px}.pintip .tp-go{color:#7ee0a0}.pintip b{color:#fff}.modebtn{background:#0e9f8e!important;color:#fff!important}
 html[data-theme=light] .manbar{background:rgba(255,255,255,.97)}
 html[data-theme=light] .wtab .ok{color:#1a8f3a}html[data-theme=light] .wtab .no{color:#d43b2f}html[data-theme=light] .wtab .wt{color:#b36b00}
 html[data-theme=light] .hold,html[data-theme=light] .btn{background:#e4ebf6}html[data-theme=light] .btn.go{background:#1f9a48;color:#fff;border-color:#1f9a48}html[data-theme=light] .btn.stp{background:#d9463a;color:#fff;border-color:#d9463a}
@@ -141,6 +150,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 80px;color:var(--mut);fon
 <div class="edbar" style="margin-top:10px"><b data-t="Serial Monitor§Serial Monitor"></b><button class="btn" id="bClr" data-t="ล้าง§Clear"></button></div><pre id="ser"></pre><div class="sinbar"><input id="sIn" autocomplete="off" data-ph="พิมพ์ข้อความส่งเข้าบอร์ด แล้วกด Enter§Type text to send to the board, then Enter"><button class="btn" id="bSend" data-t="ส่ง§Send"></button></div>
 <div id="netbox" class="panel" hidden style="margin-top:10px"></div></div></div>
 <div class="cols"><div class="panel"><h4 data-t="ผังการต่อสาย (ขาจริงของบอร์ด)§Wiring (real board pins)"></h4><div id="ws-wire"></div><div id="ws-board-note"></div></div><div class="panel"><h4 data-t="อ่านโค้ดให้เข้าใจ§Understand the code"></h4><ul class="nt" id="ws-notes"></ul></div></div>
+<div class="panel" id="teach" hidden style="margin:12px 0"></div>
 <div class="cols"><div class="panel"><h4 data-t="อุปกรณ์ที่ต้องใช้§Parts you need"></h4><div id="ws-parts"></div></div><div class="panel"><h4 data-t="ต่อยอดสู่งานจริง§Taking it to real work"></h4><div id="ws-next"></div></div></div>
 </section>
 <section id="bridge"><h2 data-t="ต่อยอดที่ CoreDash§Keep going at CoreDash"></h2><p data-t="จบที่เดียว: เรียน เขียนโค้ด จำลอง เลือกอุปกรณ์ แล้วขยายไปงานอุตสาหกรรม§One place: learn, code, simulate, choose parts, then grow into industrial work."></p>
@@ -155,8 +165,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 80px;color:var(--mut);fon
 <script>
 /* ===== Mini Arduino-C interpreter (subset) — runs student code in the browser ===== */
 var ArduinoVM=(function(){
-var TYPES={int:1,long:1,short:1,byte:1,char:1,bool:1,boolean:1,float:1,double:1,void:1,unsigned:1,signed:1,const:1,volatile:1,static:1,uint8_t:1,uint16_t:1,uint32_t:1,int8_t:1,int16_t:1,int32_t:1,size_t:1,String:1,Servo:1,DHT:1,LiquidCrystal_I2C:1,Adafruit_NeoPixel:1,WiFiClient:1,WiFiClientSecure:1,PubSubClient:1,LedControl:1,MatrixPanel_I2S_DMA:1,MatrixPanel_I2S_DMA:1};
-var OBJT={DHT:1,LiquidCrystal_I2C:1,Adafruit_NeoPixel:1,WiFiClient:1,WiFiClientSecure:1,PubSubClient:1,LedControl:1,MatrixPanel_I2S_DMA:1};
+var TYPES={int:1,long:1,short:1,byte:1,char:1,bool:1,boolean:1,float:1,double:1,void:1,unsigned:1,signed:1,const:1,volatile:1,static:1,uint8_t:1,uint16_t:1,uint32_t:1,int8_t:1,int16_t:1,int32_t:1,size_t:1,String:1,Servo:1,DHT:1,LiquidCrystal_I2C:1,Adafruit_NeoPixel:1,WiFiClient:1,WiFiClientSecure:1,PubSubClient:1,LedControl:1,TM1637Display:1,MatrixPanel_I2S_DMA:1,MatrixPanel_I2S_DMA:1};
+var OBJT={DHT:1,LiquidCrystal_I2C:1,Adafruit_NeoPixel:1,WiFiClient:1,WiFiClientSecure:1,PubSubClient:1,LedControl:1,TM1637Display:1,MatrixPanel_I2S_DMA:1};
 var FLOATT={float:1,double:1};
 function tokenize(src){
   var t=[],i=0,n=src.length,line=1;
@@ -309,6 +319,7 @@ VM.prototype={
   builtinConst:function(n){
     if(n in this.consts)return this.consts[n];
     if(/^A\d+$/.test(n))return n;
+    if(this.hw.avr){if(/^(DDR|PORT|PIN)[BCD]$/.test(n))return this.hw.regR(n);if(/^P[BCD][0-7]$/.test(n))return +n[2]}
     switch(n){case 'HIGH':case 'true':return 1;case 'LOW':case 'false':return 0;case 'INPUT':return 'INPUT';case 'OUTPUT':return 'OUTPUT';case 'INPUT_PULLUP':return 'INPUT_PULLUP';case 'PI':return Math.PI;case 'DHT11':return 11;case 'DHT22':return 22;case 'NEO_GRB':return 1;case 'NEO_RGB':return 2;case 'NEO_KHZ800':return 4;case 'NEO_KHZ400':return 8;case 'LCD_BACKLIGHT':return 1;case 'WL_CONNECTED':return 3;case 'WL_IDLE_STATUS':return 0;case 'WL_NO_SSID_AVAIL':return 1;case 'WL_CONNECT_FAILED':return 4;case 'WL_CONNECTION_LOST':return 5;case 'WL_DISCONNECTED':return 6;case 'WIFI_STA':return 1;case 'WIFI_AP':return 2;case 'MSBFIRST':return 1;case 'LSBFIRST':return 0;
       case 'LED_BUILTIN':return this.hw.builtin;case 'NULL':return 0;case 'CHANGE':return 2}
     if(this.defs[n]!==undefined){var d=this.defs[n];var nv=Number(d);return isNaN(nv)?this.builtinConst(d)||d:nv}
@@ -377,6 +388,7 @@ VM.prototype={
     throw new Error('Unsupported statement');
   },
   store:function*(target,val,sc){
+    if(target.t==='id'&&this.hw.avr&&/^(DDR|PORT|PIN)[BCD]$/.test(target.n)&&!this.lookup(target.n,sc)){this.hw.regW(target.n,val&255);return val&255}
     if(target.t==='id'){var s=this.lookup(target.n,sc);if(!s)throw new Error('Line '+target.ln+': "'+target.n+'" is not declared');var isf=s.t[target.n];
       if(typeof s.v[target.n]==='string'&&s.v[target.n]!==undefined&&typeof val==='string'){s.v[target.n]=val}else s.v[target.n]=this.trunc(val,isf);return s.v[target.n]}
     if(target.t==='idx'){var arr=yield* this.ev(target.e,sc),ix=yield* this.ev(target.i,sc);if(ix<0||ix>=arr.length)throw new Error('Array index '+ix+' out of range');arr[ix]=this.isF(target.e,sc)?val:this.trunc(val,false);return arr[ix]}
@@ -442,8 +454,8 @@ VM.prototype={
   fmt:function(v,f,node,sc){
     if(typeof v==='string')return v;
     if(typeof v==='number'&&f===undefined&&this.isCh(node))return String.fromCharCode(v);
-    if(f==='HEX'||f===16)return Math.trunc(v).toString(16).toUpperCase();if(f==='BIN'||f===2)return Math.trunc(v).toString(2);
     var fl=this.isF(node,sc);
+    if(!fl&&(f==='HEX'||f===16))return Math.trunc(v).toString(16).toUpperCase();if(!fl&&(f==='BIN'||f===2))return Math.trunc(v).toString(2);
     if(fl||!Number.isInteger(v)){var d=(typeof f==='number'&&f<=8)?f:2;return Number(v).toFixed(d)}
     return String(v);
   },
@@ -472,7 +484,7 @@ VM.prototype={
       case 'radians':return a[0]*Math.PI/180;case 'degrees':return a[0]*180/Math.PI;
       case 'random':return a.length===1?Math.floor(Math.random()*a[0]):a[0]+Math.floor(Math.random()*(a[1]-a[0]));
       case 'randomSeed':return 0;
-      case 'bitRead':return (a[0]>>a[1])&1;case 'bitWrite':return 0;
+      case '_BV':return 1<<a[0];case 'bit':return 1<<a[0];case 'bitRead':return (a[0]>>a[1])&1;case 'bitWrite':return 0;
       case 'String':return (typeof a[0]==='number'&&a.length>1&&a[1]<=1000&&n.a[0]&&this.isF(n.a[0],sc))?a[0].toFixed(a[1]):String(a[0]);case 'char':return String.fromCharCode(a[0]);case 'strcmp':return String(a[0])===String(a[1])?0:(String(a[0])<String(a[1])?-1:1);case 'strlen':return String(a[0]).length;case 'isnan':return isNaN(a[0])?1:0;
       case 'isnan':return isNaN(a[0])?1:0;
       case 'color565':return ((a[0]&0xF8)<<8)|((a[1]&0xFC)<<3)|((a[2]&0xF8)>>3);
@@ -488,7 +500,7 @@ return {VM:VM,tokenize:tokenize};
 var BOARDS=[
 {id:'uno',n:'Arduino Uno / Nano',chip:'ATmega328P (AVR 8-bit)',clk:'16 MHz',v:5,logic:'5 V',adc:10,flash:'32 KB flash / 2 KB RAM',wifi:false,
  lang:'C/C++ (Arduino IDE)',bi:'13',biInv:false,
- pools:{do:['8','7','6','4'],di:['2','3','4','7'],pwm:['9','10','11','5'],ai:['A0','A1','A2']},aiN:3,consts:{},gp:['8','7','6','4','12','2','3','5','9','10','11'],i2c:{sda:'A4',scl:'A5'},imax:20,
+ pools:{do:['8','7','6','4'],di:['2','3','4','7'],pwm:['9','10','11','5'],ai:['A0','A1','A2']},aiN:3,consts:{},gp:['8','7','6','4','12','2','3','5','9','10','11','A3','A4','A5','A2','A1','A0'],i2c:{sda:'A4',scl:'A5'},imax:20,
  best:'เริ่มต้นง่ายที่สุด ตัวอย่างและหนังสือเยอะที่สุด ทนต่อการต่อผิด ๆ ถูก ๆ ได้ดี เหมาะกับพื้นฐานและงานสั่งงานง่าย ๆ§Easiest start, the most examples and books, forgiving of wiring mistakes. Good for basics and simple control jobs.',
  caut:'ไม่มี Wi‑Fi/Bluetooth ในตัว RAM น้อยมาก (2 KB) ส่งข้อมูลขึ้นเน็ตต้องเพิ่มโมดูล§No built-in Wi‑Fi/Bluetooth and very little RAM (2 KB). Going online needs an extra module.',
  buy:[{t:'Arduino Uno R3 (หรือบอร์ดเทียบเท่า) + สาย USB§Arduino Uno R3 (or compatible) + USB cable',q:'Arduino Uno R3',e:'Arduino Uno R3 board'},{t:'Arduino Nano (ตัวเล็ก เสียบเบรดบอร์ดได้)§Arduino Nano (small, fits a breadboard)',q:'Arduino Nano',e:'Arduino Nano board'}]},
@@ -506,13 +518,13 @@ var BOARDS=[
  buy:[{t:'ESP32-C3 DevKit (หรือ Super Mini)§ESP32-C3 DevKit (or Super Mini)',q:'ESP32-C3',e:'ESP32-C3 development board'}]},
 {id:'pico',ico:'🟩',n:'Raspberry Pi Pico (RP2040)',chip:'RP2040 (dual Cortex-M0+)',clk:'133 MHz',v:3.3,logic:'3.3 V',adc:10,flash:'2 MB flash / 264 KB RAM',wifi:false,
  lang:'C/C++ (Arduino‑Pico) · MicroPython',bi:'25',biInv:false,
- pools:{do:['15','14','13','12'],di:['16','17','18','19'],pwm:['15','14','13','12'],ai:['26','27','28']},aiN:3,consts:{A0:'26',A1:'27',A2:'28'},gp:['15','14','13','12','11','10','9','8','7','6','3','2'],i2c:{sda:'4',scl:'5'},imax:12,
+ pools:{do:['15','14','13','12'],di:['16','17','18','19'],pwm:['15','14','13','12'],ai:['26','27','28']},aiN:3,consts:{A0:'26',A1:'27',A2:'28'},gp:['15','14','13','12','11','10','9','8','7','6','3','2','16','17','18','19','20','21'],i2c:{sda:'4',scl:'5'},imax:12,
  best:'ราคาถูก แรง มี PIO ทำโปรโตคอลแปลก ๆ ได้ เรียน MicroPython ง่าย§Cheap and fast, with PIO for odd protocols and easy MicroPython learning.',
  caut:'ขา GPIO ทนได้ 3.3 V เท่านั้น ห้ามต่อสัญญาณ 5 V ตรง ๆ รุ่น Pico W มี Wi‑Fi§GPIO is 3.3 V only; never connect a 5 V signal directly. The Pico W adds Wi‑Fi.',
  buy:[{t:'Raspberry Pi Pico (หรือ Pico W ถ้าต้องการ Wi‑Fi)§Raspberry Pi Pico (or Pico W if you need Wi‑Fi)',q:'Raspberry Pi Pico',e:'Raspberry Pi Pico RP2040 board'}]},
 {id:'bluepill',ico:'🟦',n:'STM32 Blue Pill (F103)',chip:'STM32F103C8 (Cortex-M3 32-bit)',clk:'72 MHz',v:3.3,logic:'3.3 V (หลายขาทน 5 V§many pins 5 V tolerant)',adc:10,flash:'64 KB flash / 20 KB RAM',wifi:false,
  lang:'C/C++ (STM32duino) · STM32Cube',bi:'PC13',biInv:true,
- pools:{do:['PB12','PB13','PB14','PB15'],di:['PB8','PB9','PB5','PB4'],pwm:['PA8','PA9','PA10','PB6'],ai:['PA0','PA1','PA2']},aiN:3,gp:['PB12','PB13','PB14','PB15','PA8','PA9','PA10','PB8','PB9','PB5','PB4','PB3'],i2c:{sda:'PB7',scl:'PB6'},imax:8,consts:{PB12:'PB12',PB13:'PB13',PB14:'PB14',PB15:'PB15',PB8:'PB8',PB9:'PB9',PB5:'PB5',PB4:'PB4',PA8:'PA8',PA9:'PA9',PA10:'PA10',PB6:'PB6',PA0:'PA0',PA1:'PA1',PA2:'PA2',PC13:'PC13'},
+ pools:{do:['PB12','PB13','PB14','PB15'],di:['PB8','PB9','PB5','PB4'],pwm:['PA8','PA9','PA10','PB6'],ai:['PA0','PA1','PA2']},aiN:3,gp:['PB12','PB13','PB14','PB15','PA8','PA9','PA10','PB8','PB9','PB5','PB4','PB3'],i2c:{sda:'PB7',scl:'PB6'},imax:8,consts:{PB3:'PB3',PB12:'PB12',PB13:'PB13',PB14:'PB14',PB15:'PB15',PB8:'PB8',PB9:'PB9',PB5:'PB5',PB4:'PB4',PA8:'PA8',PA9:'PA9',PA10:'PA10',PB6:'PB6',PA0:'PA0',PA1:'PA1',PA2:'PA2',PC13:'PC13'},
  best:'ตัวควบคุมตระกูลอุตสาหกรรมราคาประหยัด มีไทเมอร์/ADC เยอะ เป็นก้าวแรกสู่ STM32 ขนาดใหญ่§A low-cost taste of the industrial STM32 family, with plenty of timers and ADC. A first step toward larger STM32 parts.',
  caut:'บอร์ดเลียนแบบบางรุ่นมีชิปไม่ตรงสเปกหรือบูตโหลดเดอร์ไม่มี แนะนำซื้อพร้อมตัวโปรแกรม ST‑Link§Some clone boards have off-spec chips or no bootloader. Buy it with an ST‑Link programmer.',
  buy:[{t:'บอร์ด STM32 Blue Pill (STM32F103C8T6)§STM32 Blue Pill board (STM32F103C8T6)',q:'STM32F103C8T6 Blue Pill',e:'STM32F103C8T6 Blue Pill'},{t:'ตัวโปรแกรม ST‑Link V2§ST‑Link V2 programmer',q:'ST-Link V2',e:'ST-Link V2 programmer'}]}
@@ -543,20 +555,20 @@ var BOARDS=[
  buy:[{t:'ST NUCLEO-U031R8 (พร้อม ST-LINK ในตัว)§ST NUCLEO-U031R8 (ST-LINK included)',q:'NUCLEO-U031R8',e:'NUCLEO-U031R8'}]}
 ,{id:'esp32',n:'ESP32 DevKit (ESP-WROOM-32)',chip:'ESP32 (Xtensa LX6 dual-core)',clk:'240 MHz',v:3.3,logic:'3.3 V',adc:12,flash:'4 MB flash / 520 KB RAM',wifi:true,
  lang:'C/C++ (Arduino core / ESP-IDF) · MicroPython',bi:'2',biInv:false,
- pools:{do:['13','14','16','17'],di:['25','26','27','33'],pwm:['13','14','16','17'],ai:['34','35','32','33']},aiN:4,consts:{},gp:['13','14','16','17','25','26','27','18','19','23','5','4'],i2c:{sda:'21',scl:'22'},imax:12,ids:['13','14','16','17','25','26','27','18','19','23','5','4','21','22','32','33','34','35','36','39'],
+ pools:{do:['13','14','16','17'],di:['25','26','27','33'],pwm:['13','14','16','17'],ai:['34','35','32','33']},aiN:4,consts:{},gp:['13','14','16','17','25','26','27','18','19','23','5','4','32','33','15','2'],i2c:{sda:'21',scl:'22'},imax:12,ids:['13','14','16','17','25','26','27','18','19','23','5','4','21','22','32','33','34','35','36','39'],
  best:'Wi‑Fi + Bluetooth แรงสองแกน ขาเยอะ เหมาะงาน IoT จริงจังและ MQTT§Dual-core with Wi‑Fi and Bluetooth and plenty of pins. Good for serious IoT and MQTT work.',
  caut:'ขา GPIO 0, 2, 12, 15 มีผลตอนบูต ขา 34–39 เป็นอินพุตอย่างเดียว ADC2 ใช้ไม่ได้ขณะเปิด Wi‑Fi ผังขาในภาพเป็นรุ่น 30 ขา (DevKit V1) รุ่นอื่นต่างได้§GPIO 0, 2, 12 and 15 affect boot, pins 34–39 are input only, and ADC2 cannot be used while Wi‑Fi is on. The drawn pinout is the 30-pin DevKit V1; other versions differ.',
  buy:[{t:'ESP32 DevKit V1 (30 ขา)§ESP32 DevKit V1 (30-pin)',q:'ESP32 DevKit V1',e:'ESP32 DevKit V1 30 pin'}]}
 
 ,{id:'nano',n:'Arduino Nano',chip:'ATmega328P (AVR 8-bit)',clk:'16 MHz',v:5,logic:'5 V',adc:10,flash:'32 KB flash / 2 KB RAM',wifi:false,
  lang:'C/C++ (Arduino IDE)',bi:'13',biInv:false,
- pools:{do:['8','7','6','4'],di:['2','3','4','7'],pwm:['9','10','11','5'],ai:['A0','A1','A2']},aiN:3,consts:{},gp:['8','7','6','4','12','2','3','5','9','10','11'],i2c:{sda:'A4',scl:'A5'},imax:20,ids:['0','1','2','3','4','5','6','7','8','9','10','11','12','13','A0','A1','A2','A3','A4','A5','A6','A7'],
+ pools:{do:['8','7','6','4'],di:['2','3','4','7'],pwm:['9','10','11','5'],ai:['A0','A1','A2']},aiN:3,consts:{},gp:['8','7','6','4','12','2','3','5','9','10','11','A3','A4','A5','A2','A1','A0'],i2c:{sda:'A4',scl:'A5'},imax:20,ids:['0','1','2','3','4','5','6','7','8','9','10','11','12','13','A0','A1','A2','A3','A4','A5','A6','A7'],
  best:'ขนาดเล็กเสียบเบรดบอร์ดได้เลย ใช้ชิปและโค้ดเดียวกับ Uno เหมาะกับงานที่ต้องประหยัดที่§Small enough to plug straight into a breadboard, with the same chip and code as the Uno. Good when space is tight.',
  caut:'A6 และ A7 อ่านอนาล็อกได้อย่างเดียว ใช้เป็นขาดิจิทัลไม่ได้ บอร์ดเทียบเท่าบางรุ่นใช้ชิป USB CH340 ต้องลงไดรเวอร์และใช้บูตโหลดเดอร์รุ่นเก่า§A6 and A7 are analog-input only. Clone boards often use a CH340 USB chip that needs a driver, and may need the old bootloader option.',
  buy:[{t:'Arduino Nano (หรือบอร์ดเทียบเท่า)§Arduino Nano (or compatible)',q:'Arduino Nano',e:'Arduino Nano board'}]}
 ,{id:'dip328',n:'ATmega328P เปล่า (DIP-28)',chip:'ATmega328P (AVR 8-bit)',clk:'16 MHz',v:5,logic:'5 V',adc:10,flash:'32 KB flash / 2 KB RAM',wifi:false,
  lang:'C/C++ (Arduino IDE / AVR-GCC)',bi:'13',biInv:false,
- pools:{do:['8','7','6','4'],di:['2','3','4','7'],pwm:['9','10','11','5'],ai:['A0','A1','A2']},aiN:3,consts:{},gp:['8','7','6','4','12','2','3','5','9','10','11'],i2c:{sda:'A4',scl:'A5'},imax:20,ids:['0','1','2','3','4','5','6','7','8','9','10','11','12','13','A0','A1','A2','A3','A4','A5'],
+ pools:{do:['8','7','6','4'],di:['2','3','4','7'],pwm:['9','10','11','5'],ai:['A0','A1','A2']},aiN:3,consts:{},gp:['8','7','6','4','12','2','3','5','9','10','11','A3','A4','A5','A2','A1','A0'],i2c:{sda:'A4',scl:'A5'},imax:20,ids:['0','1','2','3','4','5','6','7','8','9','10','11','12','13','A0','A1','A2','A3','A4','A5'],
  best:'ต่อชิปเปล่าบนเบรดบอร์ดเอง เรียนรู้ว่า Arduino จริง ๆ คือชิปกับคริสตัล และใช้ทำผลิตภัณฑ์ต้นทุนต่ำได้§Wire the bare chip on a breadboard yourself. Shows that an Arduino is really a chip and a crystal, and suits low-cost products.',
  caut:'ภาพนี้ต่อไฟ คริสตัล 16 MHz และรีเซ็ตให้แล้วเพื่อความง่าย แต่ของจริงต้องเพิ่มคริสตัล ตัวเก็บประจุ 22 pF สองตัว ตัวต้านทานดึงรีเซ็ต 10 kΩ และคาปาซิเตอร์ตัดสัญญาณรบกวนข้างขาไฟ ชิปใหม่ต้องเบิร์นบูตโหลดเดอร์ด้วยตัวโปรแกรม ISP ก่อน§This picture already supplies power, the 16 MHz crystal and reset to keep things simple. A real build needs the crystal, two 22 pF capacitors, a 10 kΩ reset pull-up and decoupling capacitors near the power pins. A new chip needs the bootloader burned with an ISP programmer first.',
  buy:[{t:'ATmega328P-PU (DIP-28) + คริสตัล 16 MHz + ตัวเก็บประจุ 22 pF§ATmega328P-PU (DIP-28) + 16 MHz crystal + 22 pF capacitors',q:'ATmega328P-PU',e:'ATmega328P-PU DIP-28'},{t:'ตัวโปรแกรม USBasp (ISP)§USBasp (ISP) programmer',q:'USBasp programmer',e:'USBasp programmer'}]}
@@ -861,6 +873,11 @@ var P_5V={t:"อะแดปเตอร์หรือโมดูลจ่า�
 var P_HMI={t:"จอทัชสกรีน HMI 7–10 นิ้ว ชนิดสื่อสารอนุกรม (เช่น Nextion Enhanced)§7–10 inch serial touchscreen HMI (e.g. Nextion Enhanced)",q:"Nextion HMI 7 inch touch",e:"Nextion Enhanced 7 inch HMI touch display"};
 var P_HUB={t:"แผงจอ LED HUB75 สีเต็ม P2.5–P5 ขนาด 64×32 หรือ 64×64 (ซื้อหลายแผงต่อกันได้)§Full-colour HUB75 LED panel P2.5–P5, 64x32 or 64x64 (tile several)",q:"HUB75 P2.5 64x64 LED matrix",e:"HUB75 P2.5 64x64 RGB LED matrix panel"};
 var P_5VL={t:"ไฟเลี้ยง 5 V กระแสสูง 10–40 A สำหรับแผง LED§5 V 10–40 A power supply for LED panels",q:"power supply 5V 40A LED",e:"5V 40A LED power supply"};
+var P_SEG4={t:"จอ 7-segment 4 หลัก 0.56 นิ้ว (Common Cathode)§4-digit 0.56 inch 7-segment display (common cathode)",q:"4 digit 7 segment display common cathode",e:"4 digit 7 segment LED display common cathode 0.56"};
+var P_SEG4C={t:"จอ 7-segment 4 หลักแบบนาฬิกา มีโคลอน (Common Cathode)§4-digit clock-type 7-segment display with colon (common cathode)",q:"4 digit 7 segment clock display colon",e:"4 digit clock 7 segment display with colon common cathode"};
+var P_NPN4={t:"ทรานซิสเตอร์ NPN (2N2222 หรือ BC547) 4 ตัว และ R 1 kΩ 4 ตัว§4 x NPN transistors (2N2222 or BC547) and 4 x 1 kΩ resistors",q:"transistor 2N2222 BC547 NPN",e:"2N2222 BC547 NPN transistor kit"};
+var P_R220={t:"ตัวต้านทาน 220 Ω 8 ตัว§8 x 220 Ω resistors",q:"resistor 220 ohm",e:"220 ohm resistor kit"};
+var P_TM={t:"โมดูลจอ 7-segment 4 หลัก TM1637 (แบบนาฬิกามีโคลอน)§TM1637 4-digit 7-segment module (clock type with colon)",q:"TM1637 4 digit display module",e:"TM1637 4 digit LED display module"};
 var LABS4=[{"id":"keypad4","lvl":2,"ico":"🔢","t":"คีย์แพด 4x4: สแกนแถวและคอลัมน์§4x4 keypad: scanning rows and columns","d":"ปุ่ม 16 ปุ่มใช้แค่ 8 ขา ด้วยการสแกนแถวทีละแถว กดแป้นในภาพสามมิติหรือในแผงด้านล่าง แล้วดู Serial Monitor§16 keys on only 8 pins by scanning one row at a time. Press keys in the 3D view or the panel below and watch the Serial Monitor.","roles":{"R1": "do", "R2": "do", "R3": "do", "R4": "do", "C1": "di", "C2": "di", "C3": "di", "C4": "di"},"comps":[{"c": "keypad4", "pins": {"r1": "R1", "r2": "R2", "r3": "R3", "r4": "R4", "c1": "C1", "c2": "C2", "c3": "C3", "c4": "C4"}}],"code":"const int R_PIN[4] = {R1, R2, R3, R4};    // row pins: driven LOW one at a time\nconst int C_PIN[4] = {C1, C2, C3, C4};    // column pins: read with INPUT_PULLUP\nconst char* KEYS = \"123A456B789C*0#D\";\n\nchar lastKey = 0;\n\nchar scanKeypad() {\n  for (int r = 0; r < 4; r++) {\n    digitalWrite(R_PIN[r], LOW);           // select this row\n    for (int c = 0; c < 4; c++) {\n      if (digitalRead(C_PIN[c]) == LOW) {  // a pressed key joins the row to the column\n        digitalWrite(R_PIN[r], HIGH);\n        return KEYS[r * 4 + c];\n      }\n    }\n    digitalWrite(R_PIN[r], HIGH);          // release the row\n  }\n  return 0;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 4; i++) {\n    pinMode(R_PIN[i], OUTPUT);\n    digitalWrite(R_PIN[i], HIGH);\n    pinMode(C_PIN[i], INPUT_PULLUP);\n  }\n  Serial.println(\"Press keys on the keypad...\");\n}\n\nvoid loop() {\n  char k = scanKeypad();\n  if (k != 0 && k != lastKey) {            // report each press once\n    Serial.print(\"key = \");\n    Serial.println(k);\n  }\n  lastKey = k;\n  delay(20);                               // also acts as a simple debounce\n}","notes":["แถวเป็นเอาต์พุต คอลัมน์เป็นอินพุตแบบ PULLUP กดแป้นแล้วคอลัมน์ต่อกับแถวที่เป็น LOW§Rows are outputs and columns are pulled-up inputs; a pressed key joins a column to the row that is LOW", "แถว + คอลัมน์ ใช้ 8 ขาแทน 16 ขา§Rows + columns: 8 pins instead of 16", "ของจริงควรเพิ่มการกันเด้ง และถ้ากดหลายปุ่มพร้อมกันอาจเกิดภาพหลอน (ghosting) ในคีย์แพดราคาถูก§Real code adds debouncing, and cheap keypads can show ghost keys when several are pressed together"],"next":"ต่อยอด: แป้นพิมพ์ใส่รหัสตู้ หรือเมนูตั้งค่าเครื่อง§Next: a code-entry pad or a machine settings menu.","parts":[P_KP4]},
 {"id":"keylock","lvl":2,"ico":"🔔","t":"ตู้ล็อกรหัส (คีย์แพด 3x4)§Code lock (3x4 keypad)","d":"พิมพ์ 1 2 3 4 แล้วกด # เพื่อปลดล็อก (ไฟเขียวติด 3 วินาที) พิมพ์ผิดจะมีเสียงเตือน กด * เพื่อล้างที่พิมพ์§Type 1 2 3 4 then # to unlock (the green LED stays on for 3 seconds). A wrong code beeps, and * clears what you typed.","roles":{"R1": "do", "R2": "do", "R3": "do", "R4": "do", "C1": "di", "C2": "di", "C3": "di", "LED": "do", "BUZ": "pwm"},"comps":[{"c": "keypad3", "pins": {"r1": "R1", "r2": "R2", "r3": "R3", "r4": "R4", "c1": "C1", "c2": "C2", "c3": "C3"}}, {"c": "led", "pin": "LED", "col": "#34c759"}, {"c": "buzzer", "pin": "BUZ"}],"code":"const String SECRET = \"1234#\";          // the code, # = enter\nconst char* KEYS = \"123456789*0#\";\nconst int R_PIN[4] = {R1, R2, R3, R4};\nconst int C_PIN[3] = {C1, C2, C3};\n\nString entered = \"\";\nchar lastKey = 0;\nunsigned long openUntil = 0;\n\nchar scanKeypad() {\n  for (int r = 0; r < 4; r++) {\n    digitalWrite(R_PIN[r], LOW);\n    for (int c = 0; c < 3; c++) {\n      if (digitalRead(C_PIN[c]) == LOW) {\n        digitalWrite(R_PIN[r], HIGH);\n        return KEYS[r * 3 + c];\n      }\n    }\n    digitalWrite(R_PIN[r], HIGH);\n  }\n  return 0;\n}\n\nvoid beep(int hz, int ms) {\n  tone(BUZ, hz, ms);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 4; i++) { pinMode(R_PIN[i], OUTPUT); digitalWrite(R_PIN[i], HIGH); }\n  for (int i = 0; i < 3; i++) pinMode(C_PIN[i], INPUT_PULLUP);\n  pinMode(LED, OUTPUT);\n  Serial.println(\"Enter code then #\");\n}\n\nvoid loop() {\n  char k = scanKeypad();\n  if (k != 0 && k != lastKey) {\n    beep(1500, 60);\n    if (k == '#') {\n      if (entered + \"#\" == SECRET) {\n        Serial.println(\"OPEN\");\n        digitalWrite(LED, HIGH);\n        openUntil = millis() + 3000;      // stay open 3 s\n        beep(2200, 300);\n      } else {\n        Serial.println(\"WRONG CODE\");\n        beep(300, 500);\n      }\n      entered = \"\";\n    } else if (k == '*') {\n      entered = \"\";                        // * clears what was typed\n      Serial.println(\"cleared\");\n    } else {\n      entered += k;\n      Serial.print(\"typed: \");\n      Serial.println(entered.length());\n    }\n  }\n  lastKey = k;\n  if (openUntil != 0 && millis() > openUntil) {\n    digitalWrite(LED, LOW);                // lock again\n    openUntil = 0;\n  }\n  delay(20);\n}","notes":["เก็บรหัสเป็นสตริง เทียบเมื่อกด # การสแกนเหมือนแล็บคีย์แพด 4x4§The code is kept as a string and compared at #. The scan is the same as the 4x4 lab", "ตู้จริงควรใช้รีเลย์หรือโซลินอยด์ล็อกผ่านทรานซิสเตอร์ และไม่ควรฝังรหัสไว้ในโค้ดที่ใครก็อ่านได้§A real lock uses a relay or solenoid through a transistor, and the code should not sit in code anyone can read", "ใช้ millis() จับเวลาเปิด 3 วินาทีโดยไม่บล็อกการสแกนแป้น§millis() times the 3 s open period without blocking the key scan"],"next":"ต่อยอด: ล็อกกล่องพัสดุหรือตู้เก็บเครื่องมือ พร้อมบันทึกความพยายามใส่รหัสผิด§Next: a parcel box or tool cabinet lock that logs wrong attempts.","parts":[P_KP3,P_LED,P_BUZ]},
 {"id":"dotmx","lvl":2,"ico":"🖥","t":"ดอตเมทริกซ์ 8x8 (MAX7219): วาดภาพและแอนิเมชัน§8x8 dot matrix (MAX7219): images and animation","d":"จอ 64 จุดคุมด้วยสายเพียง 3 เส้น (DIN, CS, CLK) วาดหน้ายิ้ม หัวใจเต้น และจุดวิ่ง ลองแก้ตัวเลขฐานสิบหกเพื่อวาดรูปของคุณเอง§64 dots driven by only 3 wires (DIN, CS, CLK). Draw a smiley, a beating heart and a moving dot, then edit the hex numbers to draw your own picture.","roles":{"DIN": "do", "CS": "do", "CLK": "do"},"comps":[{"c": "dmx", "pins": {"din": "DIN", "cs": "CS", "clk": "CLK"}}],"code":"LedControl lc = LedControl(DIN, CLK, CS, 1);   // one MAX7219 chip\n\nbyte smile[8]  = {0x3C, 0x42, 0xA5, 0x81, 0xA5, 0x99, 0x42, 0x3C};\nbyte heartA[8] = {0x00, 0x66, 0xFF, 0xFF, 0xFF, 0x7E, 0x3C, 0x18};\nbyte heartB[8] = {0x00, 0x00, 0x24, 0x7E, 0x7E, 0x3C, 0x18, 0x00};\n\nvoid show(byte img[]) {\n  for (int row = 0; row < 8; row++) {\n    lc.setRow(0, row, img[row]);           // one byte = one row of 8 dots\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  lc.shutdown(0, false);                   // wake the chip up\n  lc.setIntensity(0, 8);                   // 0..15\n  lc.clearDisplay(0);\n}\n\nvoid loop() {\n  show(smile);\n  delay(1500);\n  for (int i = 0; i < 4; i++) {            // beating heart\n    show(heartA); delay(300);\n    show(heartB); delay(300);\n  }\n  // draw a moving dot with setLed(addr, row, col, on)\n  lc.clearDisplay(0);\n  for (int c = 0; c < 8; c++) {\n    lc.setLed(0, 3, c, true);\n    delay(80);\n    lc.setLed(0, 3, c, false);\n  }\n}","notes":["หนึ่งไบต์คือหนึ่งแถว บิตที่เป็น 1 คือจุดที่ติด 0x3C = 00111100§One byte is one row and each 1 bit is a lit dot; 0x3C = 00111100", "MAX7219 เริ่มต้นอยู่ในโหมดปิด ต้องสั่ง shutdown(0, false) ก่อนจึงจะเห็นภาพ§The MAX7219 starts shut down, so call shutdown(0, false) before anything shows", "ต่อหลายโมดูลแบบอนุกรมกันได้ เปลี่ยนเลข 1 ในตัวสร้างเป็นจำนวนโมดูล (แล็บนี้จำลองโมดูลเดียว)§Modules chain together: change the 1 in the constructor to the module count (this lab simulates one module)"],"next":"ต่อยอด: ป้ายแสดงสถานะเครื่องจักรหรือคิวขนาดเล็ก§Next: a small status sign for machines or queues.","parts":[P_DMX,P_BB,P_MM]},
@@ -874,8 +891,225 @@ var LABS4=[{"id":"keypad4","lvl":2,"ico":"🔢","t":"คีย์แพด 4x4: 
 {"id":"hmitank","lvl":3,"ico":"🌡","t":"HMI ถังน้ำ + อุณหภูมิ + สัญญาณเตือน§HMI tank level, temperature and alarms","d":"แสดงระดับน้ำ อุณหภูมิ และสถานะปั๊มกับฮีตเตอร์บนจอ ปรับค่าเซ็ตพอยต์ด้วยปุ่ม − / + บนหน้าจอ และมีแถบเตือนสีแดงเมื่ออุณหภูมิสูงหรือน้ำต่ำ โพเทนชิโอมิเตอร์สองตัวแทนเซนเซอร์§Show tank level, temperature, pump and heater state on the screen, change the setpoint with the on-screen - / + buttons, and get a red alarm banner on high temperature or low level. Two pots stand in for the sensors.","roles":{"LEVEL": "ai", "TEMPC": "ai", "PUMP": "do", "HEAT": "do"},"comps":[{"c": "hmi"}, {"c": "pot", "pin": "LEVEL"}, {"c": "pot", "pin": "TEMPC"}, {"c": "relay", "pin": "PUMP", "load": "pump"}, {"c": "led", "pin": "HEAT", "col": "#ff9500"}],"code":"int setpoint = 60;                               // heater setpoint in degC, changed from the touchscreen\nbool heater = false;\nbool pump = false;\n\nvoid hmiTxt(const char* id, const char* t) {   // Nextion style: id.txt=\"text\"\n  Serial.print(id); Serial.print(\".txt=\\\"\"); Serial.print(t); Serial.println(\"\\\"\");\n}\nvoid hmiVal(const char* id, int v) {            // id.val=number\n  Serial.print(id); Serial.print(\".val=\"); Serial.println(v);\n}\nString touch() {                                 // returns e.g. \"b0\" when the screen was touched\n  if (Serial.available() == 0) return \"\";\n  String l = Serial.readStringUntil('\\n');\n  if (l.startsWith(\"TOUCH \")) return l.substring(6);\n  return \"\";\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(PUMP, OUTPUT);\n  pinMode(HEAT, OUTPUT);\n  hmiTxt(\"t0\", \"Tank 1 - level and temperature\");\n  hmiTxt(\"b0\", \"PUMP AUTO\");\n  hmiTxt(\"b1\", \"-\");\n  hmiTxt(\"b2\", \"ACK\");\n  hmiVal(\"n1\", setpoint);\n}\n\nvoid loop() {\n  int level = map(analogRead(LEVEL), 0, ADC_MAX, 0, 100);    // % from the level sensor (pot)\n  int temp  = map(analogRead(TEMPC), 0, ADC_MAX, 20, 120);   // degC from the temperature sensor (pot)\n\n  String t = touch();\n  if (t == \"b3\") setpoint = max(30, setpoint - 5);\n  if (t == \"b4\") setpoint = min(110, setpoint + 5);\n\n  if (level < 20) pump = true;                  // fill below 20 %, stop above 85 % (hysteresis)\n  if (level > 85) pump = false;\n  if (temp < setpoint - 3) heater = true;\n  if (temp >= setpoint) heater = false;\n\n  digitalWrite(PUMP, pump ? HIGH : LOW);\n  digitalWrite(HEAT, heater ? HIGH : LOW);\n\n  hmiVal(\"j0\", level);\n  hmiVal(\"n0\", temp);\n  hmiVal(\"n1\", setpoint);\n  hmiVal(\"g0\", pump ? 1 : 0);\n  hmiVal(\"g1\", heater ? 1 : 0);\n  bool alarm = (temp > setpoint + 15) || level < 8;\n  hmiVal(\"g2\", alarm ? 1 : 0);\n  hmiTxt(\"t2\", temp > setpoint + 15 ? \"HIGH TEMPERATURE\" : (level < 8 ? \"LOW LEVEL\" : \"\"));\n  hmiTxt(\"t1\", pump ? \"FILLING\" : \"IDLE\");\n  delay(300);\n}","notes":["ปั๊มใช้ฮิสเทอรีซิส เริ่มเติมเมื่อต่ำกว่า 20% และหยุดเมื่อเกิน 85% ไม่ให้รีเลย์ติดดับรัว§The pump uses hysteresis: it starts below 20% and stops above 85% so the relay does not chatter", "เขียนเฉพาะค่าที่เปลี่ยนจะลดข้อมูลบนสาย ลองแก้ให้ส่งเฉพาะเมื่อค่าเปลี่ยนเกิน 2%§Sending only changed values saves bandwidth: try sending only when a value changes by more than 2%", "รีเลย์ในแล็บนี้เป็นการสอน ของจริงที่ใช้กับไฟบ้านหรือโหลดกำลังสูงต้องให้ช่างไฟที่มีใบอนุญาตติดตั้ง§The relay here is for learning; real mains or high-power loads must be installed by a licensed electrician"],"next":"ต่อยอด: บันทึกค่าลง SD การ์ดหรือส่งขึ้นคลาวด์ด้วยแล็บ MQTT§Next: log to an SD card or send to the cloud with the MQTT lab.","parts":[P_HMI,P_POT,P_RLY,P_PUMP,P_LED,P_BB]},
 {"id":"hmiestop","lvl":3,"ico":"🔔","t":"HMI + ปุ่มฉุกเฉิน: สถานะเครื่อง READY / RUN / E-STOP§HMI with an emergency-stop button: READY / RUN / E-STOP states","d":"เครื่องมีสามสถานะ เริ่มจากหน้าจอ และปุ่มหยุดฉุกเฉินจริง (ปุ่มกด) จะล็อกเครื่องทันที มีไฟเตือนและเสียงเตือน ต้องปล่อยปุ่มก่อนแล้วกด RESET บนจอจึงจะกลับสู่ READY§A machine with three states, started from the touchscreen. A real emergency-stop button latches it at once with a lamp and a buzzer; you must release the button and then press RESET on the screen to return to READY.","roles":{"ESTOP": "di", "RUN": "do", "ALM": "do", "BUZ": "do"},"comps":[{"c": "hmi"}, {"c": "btn", "pin": "ESTOP"}, {"c": "led", "pin": "RUN", "col": "#34c759"}, {"c": "led", "pin": "ALM", "col": "#ff3b30"}, {"c": "buzzer", "pin": "BUZ"}],"code":"// states: 0 = idle, 1 = running, 2 = emergency stop latched\nint state = 0;\n\nvoid hmiTxt(const char* id, const char* t) {   // Nextion style: id.txt=\"text\"\n  Serial.print(id); Serial.print(\".txt=\\\"\"); Serial.print(t); Serial.println(\"\\\"\");\n}\nvoid hmiVal(const char* id, int v) {            // id.val=number\n  Serial.print(id); Serial.print(\".val=\"); Serial.println(v);\n}\nString touch() {                                 // returns e.g. \"b0\" when the screen was touched\n  if (Serial.available() == 0) return \"\";\n  String l = Serial.readStringUntil('\\n');\n  if (l.startsWith(\"TOUCH \")) return l.substring(6);\n  return \"\";\n}\n\nvoid show() {\n  hmiVal(\"g0\", state == 1 ? 1 : 0);\n  hmiVal(\"g2\", state == 2 ? 1 : 0);\n  hmiVal(\"j1\", state == 1 ? 70 : 0);\n  if (state == 0) hmiTxt(\"t1\", \"READY\");\n  if (state == 1) hmiTxt(\"t1\", \"RUNNING\");\n  if (state == 2) hmiTxt(\"t1\", \"E-STOP\");\n  hmiTxt(\"t2\", state == 2 ? \"EMERGENCY STOP - release button, then press RESET\" : \"\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(ESTOP, INPUT_PULLUP);                 // mushroom button, pressed = LOW\n  pinMode(RUN, OUTPUT);\n  pinMode(ALM, OUTPUT);\n  pinMode(BUZ, OUTPUT);\n  hmiTxt(\"t0\", \"Press line - safety demo\");\n  hmiTxt(\"b3\", \" \"); hmiTxt(\"b4\", \" \");\n  show();\n}\n\nvoid loop() {\n  bool estopPressed = (digitalRead(ESTOP) == LOW);\n  String t = touch();\n\n  if (estopPressed && state != 2) { state = 2; show(); }          // latch the stop\n  if (t == \"b0\" && state == 0) { state = 1; show(); }             // START only from READY\n  if (t == \"b1\" && state == 1) { state = 0; show(); }             // normal STOP\n  if (t == \"b2\" && state == 2 && !estopPressed) { state = 0; show(); }   // RESET needs the button released\n\n  digitalWrite(RUN, state == 1 ? HIGH : LOW);\n  digitalWrite(ALM, state == 2 ? HIGH : LOW);\n  digitalWrite(BUZ, (state == 2 && (millis() / 300) % 2 == 0) ? HIGH : LOW);\n  delay(10);\n}","notes":["คำเตือนด้านความปลอดภัย: ปุ่มฉุกเฉินของเครื่องจริงต้องตัดไฟจากมอเตอร์ด้วยวงจรฮาร์ดแวร์ (รีเลย์นิรภัยหรือ Safety PLC) ไม่ควรพึ่งซอฟต์แวร์อย่างเดียว แล็บนี้สอนแนวคิดเท่านั้น§Safety warning: on a real machine the emergency stop must cut power to the motor in hardware (safety relay or safety PLC), never in software alone. This lab teaches the idea only", "สถานะถูกล็อก (latch) คือแม้ปล่อยปุ่มแล้วเครื่องก็ไม่เริ่มเอง ต้องมีคนกด RESET ตั้งใจ§The state is latched: releasing the button does not restart the machine, someone has to press RESET on purpose", "ลองเพิ่มสถานะ FAULT หรือบันทึกเวลาที่เกิดการหยุดฉุกเฉินลงในข้อความบนจอ§Try adding a FAULT state, or show the time of the last stop on the screen"],"next":"ต่อยอด: ต่อเข้า PLC ด้วย Modbus§Next: connect to a PLC with Modbus.","parts":[P_HMI,P_BTN,P_LED,P_BUZ,P_BB]},
 {"id":"hubdraw","lvl":3,"ico":"🖥","only":["esp32", "pico"],"t":"จอ LED HUB75 สีเต็ม: วาดกราฟิก ข้อความ และแอนิเมชัน§Full-colour HUB75 LED panel: graphics, text and animation","d":"จอ LED สีเต็มแบบที่ใช้ทำป้ายโฆษณาและป้ายไลน์ผลิต ขับด้วย ESP32 เลือกขนาด 64×32 ถึง 128×128 จุด ที่การ์ดอุปกรณ์ วาดสี แถบรุ้ง ลูกบอลเด้ง และข้อความ กดปุ่มเพื่อเปลี่ยนหน้า§The full-colour LED panel used for signs and production-line boards, driven by an ESP32. Choose 64x32 up to 128x128 dots on the part card. Draw colours, rainbow bars, a bouncing ball and text; press the button to change page.","roles":{"BTN": "di"},"comps":[{"c": "hub"}, {"c": "btn", "pin": "BTN"}],"code":"MatrixPanel_I2S_DMA panel = MatrixPanel_I2S_DMA(64, 64);   // simulator shortcut: real code uses HUB75_I2S_CFG\n\nint page = 0;\nint lastBtn = HIGH;\nint t = 0;\nint bx = 10, by = 12, dx = 1, dy = 1;\n\nuint16_t rainbow(int h) {                        // h = 0..191 walks around the colour wheel\n  int r = 0, g = 0, b = 0;\n  int seg = h / 32;\n  int f = (h % 32) * 8;\n  if (seg == 0) { r = 255; g = f; }\n  if (seg == 1) { r = 255 - f; g = 255; }\n  if (seg == 2) { g = 255; b = f; }\n  if (seg == 3) { g = 255 - f; b = 255; }\n  if (seg == 4) { r = f; b = 255; }\n  if (seg == 5) { r = 255; b = 255 - f; }\n  return color565(r, g, b);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BTN, INPUT_PULLUP);\n  panel.begin();\n  panel.setBrightness8(160);                     // 0..255, keep it low to save current and your eyes\n  panel.clearScreen();\n}\n\nvoid loop() {\n  int b = digitalRead(BTN);\n  if (b == LOW && lastBtn == HIGH) {             // button = next page\n    page = (page + 1) % 3;\n    panel.clearScreen();\n  }\n  lastBtn = b;\n\n  int W = panel.width();\n  int H = panel.height();\n\n  if (page == 0) {                               // moving rainbow bars\n    for (int i = 0; i < W / 4; i++) {\n      panel.fillRect(i * 4, 0, 4, H, rainbow((i * 12 + t) % 192));\n    }\n    t = (t + 6) % 192;\n  }\n  if (page == 1) {                               // bouncing ball\n    panel.fillCircle(bx, by, 4, 0);              // erase\n    bx += dx; by += dy;\n    if (bx < 5 || bx > W - 6) dx = -dx;\n    if (by < 5 || by > H - 6) dy = -dy;\n    panel.fillCircle(bx, by, 4, color565(255, 80, 40));\n    panel.drawRect(0, 0, W, H, color565(0, 120, 255));\n  }\n  if (page == 2) {                               // text and shapes\n    panel.setTextSize(1);\n    panel.setTextColor(color565(255, 220, 0));\n    panel.setCursor(4, 4);\n    panel.print(\"CoreDash\");\n    panel.setTextColor(color565(0, 220, 255));\n    panel.setCursor(4, 16);\n    panel.print(\"LED 2027\");\n    panel.drawLine(2, 30, W - 3, 30, color565(255, 0, 120));\n    panel.fillCircle(W / 2, H - 12, 8, color565(0, 200, 80));\n  }\n  delay(40);\n}","notes":["สีหนึ่งจุดเก็บแบบ RGB565 (16 บิต) color565(r,g,b) ย่อสี 24 บิตให้เหลือ 16 บิต§A colour is stored as RGB565 (16 bits): color565(r,g,b) squeezes a 24-bit colour into 16 bits", "จอ HUB75 ไม่มีหน่วยความจำภาพในตัว ESP32 ต้องสแกนภาพส่งซ้ำตลอดเวลา (ไลบรารี ESP32-HUB75-MatrixPanel-I2S-DMA ใช้ DMA ทำให้) §A HUB75 panel has no frame memory: the ESP32 must keep re-sending the picture (the ESP32-HUB75-MatrixPanel-I2S-DMA library does this with DMA)", "ระยะดูและขนาดจริงของแต่ละ pitch ดูที่การ์ดอุปกรณ์ เช่น P2.5 ดูใกล้สุดราว 2.5 เมตร§See the part card for real size and viewing distance per pitch; for example P2.5 is best from about 2.5 m", "จอใหญ่กินกระแสมาก ต้องใช้ไฟ 5 V แรงพอและสายหนา เริ่มทดสอบที่ความสว่างต่ำ§Big panels draw a lot of current: use a strong 5 V supply with thick wires and start at low brightness", "โค้ดจำลองใช้ตัวสร้างแบบย่อ ของจริงต้องตั้งค่าขา HUB75 ตามไลบรารีและบอร์ดของคุณ§The simulator uses a short constructor; real code must configure the HUB75 pins as the library and your board require"],"next":"ต่อยอด: โหลดรูปและคลิปของคุณในบทถัดไป§Next: put your own picture and clip on it in the next lab.","parts":[P_HUB,P_ESP,P_BTN,P_5VL,P_BB]},
-{"id":"hubimg","lvl":3,"ico":"🖥","only":["esp32", "pico"],"hubimg":true,"t":"จอ LED HUB75: โหลดรูปและคลิปของคุณให้คมชัด§HUB75 LED panel: show your own picture and clip, sharp and clear","d":"เลือกรูปหรือคลิปจากเครื่อง ระบบย่อให้พอดีจอด้วยวิธีที่รักษารายละเอียด พร้อมปรับความคม สี และคอนทราสต์ให้เหมาะกับ LED แล้วดาวน์โหลด image.h ไปใช้กับของจริงได้ จอ 128×128 จุดขึ้นไปจึงจะเห็นรูปถ่ายและตัวหนังสือชัดเจน§Pick a picture or clip from your computer. It is shrunk to fit with a detail-preserving method, with sharpness, colour and contrast tuned for LEDs, and you can download image.h for real hardware. Use 128x128 dots or more to see photos and text clearly.","roles":{"BTN": "di"},"comps":[{"c": "hub", "size": "128x128"}, {"c": "btn", "pin": "BTN"}],"code":"MatrixPanel_I2S_DMA panel = MatrixPanel_I2S_DMA(64, 64);\n\n// On real hardware: put the image.h file made by the tool in the sketch folder and add\n//   #include \"image.h\"\n// IMG is then an array of RGB565 pixels. Here the simulator already knows your picture.\n\nint level = 3;\nint lastBtn = HIGH;\nconst int LEVELS[4] = {30, 90, 160, 255};\n\nvoid show() {\n  panel.setBrightness8(LEVELS[level]);\n  panel.drawRGBBitmap(0, 0, IMG, panel.width(), panel.height());\n  Serial.print(\"brightness \");\n  Serial.println(LEVELS[level]);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BTN, INPUT_PULLUP);\n  panel.begin();\n  panel.clearScreen();\n  show();\n}\n\nvoid loop() {\n  int b = digitalRead(BTN);\n  if (b == LOW && lastBtn == HIGH) {             // button = next brightness level\n    level = (level + 1) % 4;\n    show();\n  }\n  lastBtn = b;\n  delay(20);\n}","notes":["รูปถ่ายคนต้องใช้อย่างน้อย 128×128 จุด ข้อความภาษาไทยบรรทัดเล็กควรใช้ 192 จุดขึ้นไป หรือวาดตัวหนังสือเป็นข้อความจริงแทนการใส่ในรูป§A photo of a person needs at least 128x128 dots, and small Thai text wants 192 dots or more; better to draw text as real text than to bake it into the picture", "คลิปในหน้านี้เป็นการดูตัวอย่างในเบราว์เซอร์ ESP32 เล่นวิดีโอจอใหญ่ 24 เฟรมต่อวินาทีไม่ไหว ถ้าต้องการวิดีโอจริงให้ใช้จอ TFT หรือ HDMI กับ Raspberry Pi§The clip here is a browser preview. An ESP32 cannot play 24 fps video on a big panel; for real video use a TFT or HDMI screen with a Raspberry Pi", "ไฟล์ image.h ขนาด 128×128 มี 16,384 ค่า (ประมาณ 32 KB) ต้องเก็บใน flash§A 128x128 image.h holds 16,384 values (about 32 KB) and lives in flash", "ถ้าภาพดูจืดบนจอ LED ลองเพิ่มความสดของสีและคอนทราสต์เล็กน้อย§If the picture looks flat on LEDs, raise colour and contrast a little"],"next":"ต่อยอด: ป้ายประชาสัมพันธ์ที่สลับรูปตามเวลาหรือสั่งผ่าน MQTT§Next: a notice board that changes pictures on a timer or over MQTT.","parts":[P_HUB,P_ESP,P_BTN,P_5VL,P_BB]}];
+{"id":"hubimg","lvl":3,"ico":"🖥","only":["esp32", "pico"],"hubimg":true,"t":"จอ LED HUB75: โหลดรูปและคลิปของคุณให้คมชัด§HUB75 LED panel: show your own picture and clip, sharp and clear","d":"เลือกรูปหรือคลิปจากเครื่อง ระบบย่อให้พอดีจอด้วยวิธีที่รักษารายละเอียด พร้อมปรับความคม สี และคอนทราสต์ให้เหมาะกับ LED แล้วดาวน์โหลด image.h ไปใช้กับของจริงได้ จอ 128×128 จุดขึ้นไปจึงจะเห็นรูปถ่ายและตัวหนังสือชัดเจน§Pick a picture or clip from your computer. It is shrunk to fit with a detail-preserving method, with sharpness, colour and contrast tuned for LEDs, and you can download image.h for real hardware. Use 128x128 dots or more to see photos and text clearly.","roles":{"BTN": "di"},"comps":[{"c": "hub", "size": "128x128"}, {"c": "btn", "pin": "BTN"}],"code":"MatrixPanel_I2S_DMA panel = MatrixPanel_I2S_DMA(64, 64);\n\n// On real hardware: put the image.h file made by the tool in the sketch folder and add\n//   #include \"image.h\"\n// IMG is then an array of RGB565 pixels. Here the simulator already knows your picture.\n\nint level = 3;\nint lastBtn = HIGH;\nconst int LEVELS[4] = {30, 90, 160, 255};\n\nvoid show() {\n  panel.setBrightness8(LEVELS[level]);\n  panel.drawRGBBitmap(0, 0, IMG, panel.width(), panel.height());\n  Serial.print(\"brightness \");\n  Serial.println(LEVELS[level]);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BTN, INPUT_PULLUP);\n  panel.begin();\n  panel.clearScreen();\n  show();\n}\n\nvoid loop() {\n  int b = digitalRead(BTN);\n  if (b == LOW && lastBtn == HIGH) {             // button = next brightness level\n    level = (level + 1) % 4;\n    show();\n  }\n  lastBtn = b;\n  delay(20);\n}","notes":["รูปถ่ายคนต้องใช้อย่างน้อย 128×128 จุด ข้อความภาษาไทยบรรทัดเล็กควรใช้ 192 จุดขึ้นไป หรือวาดตัวหนังสือเป็นข้อความจริงแทนการใส่ในรูป§A photo of a person needs at least 128x128 dots, and small Thai text wants 192 dots or more; better to draw text as real text than to bake it into the picture", "คลิปในหน้านี้เป็นการดูตัวอย่างในเบราว์เซอร์ ESP32 เล่นวิดีโอจอใหญ่ 24 เฟรมต่อวินาทีไม่ไหว ถ้าต้องการวิดีโอจริงให้ใช้จอ TFT หรือ HDMI กับ Raspberry Pi§The clip here is a browser preview. An ESP32 cannot play 24 fps video on a big panel; for real video use a TFT or HDMI screen with a Raspberry Pi", "ไฟล์ image.h ขนาด 128×128 มี 16,384 ค่า (ประมาณ 32 KB) ต้องเก็บใน flash§A 128x128 image.h holds 16,384 values (about 32 KB) and lives in flash", "ถ้าภาพดูจืดบนจอ LED ลองเพิ่มความสดของสีและคอนทราสต์เล็กน้อย§If the picture looks flat on LEDs, raise colour and contrast a little"],"next":"ต่อยอด: ป้ายประชาสัมพันธ์ที่สลับรูปตามเวลาหรือสั่งผ่าน MQTT§Next: a notice board that changes pictures on a timer or over MQTT.","parts":[P_HUB,P_ESP,P_BTN,P_5VL,P_BB]},
+{"id":"seg4scan","lvl":2,"ico":"🔢","t":"7-segment 4 หลัก: หลักการสแกน (มัลติเพล็กซ์) และทรานซิสเตอร์§4-digit 7-segment: how multiplexing works, and why transistors","d":"จอ 4 หลักใช้ขาเซกเมนต์ร่วมกันทุกหลัก แล้วเปิดทีละหลักสลับเร็ว ๆ ตาเราเห็นเป็นติดพร้อมกัน กดปุ่มค้างเพื่อทำให้ช้าลงแล้วดูแต่ละหลักผลัดกันติด และลองเปลี่ยนวิธีขับเป็นต่อ MCU ตรง ๆ เพื่อดูว่าทำไมต้องมีทรานซิสเตอร์§A 4-digit display shares the segment lines between all digits and lights one digit at a time, so fast that the eye sees them all. Hold the button to slow it down and watch the digits take turns; switch the driver to straight-from-MCU to see why transistors are needed.","roles":{"SA": "do", "SB": "do", "SC": "do", "SD": "do", "SE": "do", "SF": "do", "SG": "do", "DP": "do", "D1": "do", "D2": "do", "D3": "do", "D4": "do", "BTN": "di"},"comps":[{"c": "seg4", "pins": {"a": "SA", "b": "SB", "c": "SC", "d": "SD", "e": "SE", "f": "SF", "g": "SG", "dp": "DP", "d1": "D1", "d2": "D2", "d3": "D3", "d4": "D4"}, "drv": "npn", "type": "cc"}, {"c": "btn", "pin": "BTN"}],"code":"const bool SEG_ON = HIGH;   // common cathode: a segment lights when its pin is HIGH (common anode: LOW)\nconst bool DIG_ON = HIGH;   // NPN transistor: a digit is selected when its pin is HIGH (straight from MCU on CC: LOW)\n\n// bit0 = segment a ... bit6 = segment g, bit7 = decimal point / colon\nconst byte FONT[10] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F};\nint segPin[8] = {SA, SB, SC, SD, SE, SF, SG, DP};\nint digPin[4] = {D1, D2, D3, D4};\nbyte buf[4] = {0, 0, 0, 0};           // what each digit shows\n\nvoid initDisplay() {\n  for (int s = 0; s < 8; s++) pinMode(segPin[s], OUTPUT);\n  for (int d = 0; d < 4; d++) {\n    pinMode(digPin[d], OUTPUT);\n    digitalWrite(digPin[d], !DIG_ON);   // all digits off\n  }\n}\n\n// multiplexing: light ONE digit at a time, fast enough that the eye sees all four\nvoid scanOnce(int ms) {\n  for (int d = 0; d < 4; d++) {\n    for (int s = 0; s < 8; s++) {\n      digitalWrite(segPin[s], bitRead(buf[d], s) ? SEG_ON : !SEG_ON);\n    }\n    digitalWrite(digPin[d], DIG_ON);\n    delay(ms);\n    digitalWrite(digPin[d], !DIG_ON);   // off before the next digit: no ghosting\n  }\n}\n\n// split a number into digits (leading zeros optional)\nvoid setNumber(int n, bool zeros) {\n  for (int d = 3; d >= 0; d--) {\n    buf[d] = (n > 0 || d == 3 || zeros) ? FONT[n % 10] : 0;\n    n = n / 10;\n  }\n}\n\nvoid setup() {\n  initDisplay();\n  pinMode(BTN, INPUT_PULLUP);\n  buf[0] = FONT[1];\n  buf[1] = FONT[2];\n  buf[2] = FONT[3];\n  buf[3] = FONT[4];\n}\n\nvoid loop() {\n  // hold the button to slow the scan down and watch the digits take turns\n  int ms = (digitalRead(BTN) == LOW) ? 250 : 2;\n  scanOnce(ms);\n}","notes":["ตาคนมองไม่ทันถ้าสลับเร็วกว่าประมาณ 50–100 ครั้งต่อวินาที ที่นี่สแกนทั้งจอประมาณ 125 ครั้งต่อวินาที (หลักละ 2 ms)§The eye cannot follow changes faster than about 50-100 per second; here the whole display is scanned about 125 times a second (2 ms per digit)", "ลองเปลี่ยน “ตัวเลือกหลักขับด้วย” ที่การ์ดอุปกรณ์เป็นต่อ MCU ตรง ๆ ถ้าจอมืดหรือขึ้นเตือนกระแสเกิน แสดงว่าขา MCU รับกระแสไม่ไหว ต้องใช้ทรานซิสเตอร์§Switch the part card setting “digit select driven by” to straight-from-MCU: if the display dims or the current warning appears, the MCU pin cannot take it and you need the transistors", "ถ้าเปลี่ยนชนิดจอเป็นคอมมอนแอโนด (CA) หรือเปลี่ยนวิธีขับ ต้องแก้ค่า SEG_ON และ DIG_ON บนหัวโค้ดให้ตรง (การ์ดอุปกรณ์บอกค่าที่ถูกให้)§If you change the display to common anode (CA) or change the driver, edit SEG_ON and DIG_ON at the top of the code (the part card tells you the right values)", "ถ้าหลักไหนจางกว่าเพื่อน ให้ดูว่าเวลาติดของทุกหลักเท่ากันไหม เพราะแต่ละหลักติดแค่ 1 ใน 4 ของเวลา จึงสว่างน้อยลงกว่าเปิดค้าง§Each digit is only on 1/4 of the time so it is dimmer than a constantly lit one; all digits must get equal time"],"next":"ต่อยอด: นับ 0000–9999 ในบทถัดไป§Next: a 0000-9999 counter.","parts":[P_SEG4,P_NPN4,P_R220,P_BTN,P_BB]},
+{"id":"seg4cnt","lvl":3,"ico":"🔢","t":"วงจรนับ 0000–9999 ด้วยปุ่มกด (กดค้างนับรัว)§0000-9999 counter with a push button (hold to auto-repeat)","d":"กดปุ่ม UP เพื่อนับเพิ่ม กดค้างเกินครึ่งวินาทีจะนับรัวเอง กด RESET เพื่อเคลียร์ เลขเกิน 9999 จะวนกลับเป็น 0 เหมาะเป็นพื้นฐานของตัวนับชิ้นงานในโรงงาน§Press UP to count up; hold it over half a second and it auto-repeats; RESET clears. After 9999 it wraps to 0. A good base for a piece counter on a production line.","roles":{"SA": "do", "SB": "do", "SC": "do", "SD": "do", "SE": "do", "SF": "do", "SG": "do", "DP": "do", "D1": "do", "D2": "do", "D3": "do", "D4": "do", "UP": "di", "RST": "di"},"comps":[{"c": "seg4", "pins": {"a": "SA", "b": "SB", "c": "SC", "d": "SD", "e": "SE", "f": "SF", "g": "SG", "dp": "DP", "d1": "D1", "d2": "D2", "d3": "D3", "d4": "D4"}, "drv": "npn", "type": "cc"}, {"c": "btn", "pin": "UP"}, {"c": "btn", "pin": "RST"}],"code":"const bool SEG_ON = HIGH;   // common cathode: a segment lights when its pin is HIGH (common anode: LOW)\nconst bool DIG_ON = HIGH;   // NPN transistor: a digit is selected when its pin is HIGH (straight from MCU on CC: LOW)\n\n// bit0 = segment a ... bit6 = segment g, bit7 = decimal point / colon\nconst byte FONT[10] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F};\nint segPin[8] = {SA, SB, SC, SD, SE, SF, SG, DP};\nint digPin[4] = {D1, D2, D3, D4};\nbyte buf[4] = {0, 0, 0, 0};           // what each digit shows\n\nvoid initDisplay() {\n  for (int s = 0; s < 8; s++) pinMode(segPin[s], OUTPUT);\n  for (int d = 0; d < 4; d++) {\n    pinMode(digPin[d], OUTPUT);\n    digitalWrite(digPin[d], !DIG_ON);   // all digits off\n  }\n}\n\n// multiplexing: light ONE digit at a time, fast enough that the eye sees all four\nvoid scanOnce(int ms) {\n  for (int d = 0; d < 4; d++) {\n    for (int s = 0; s < 8; s++) {\n      digitalWrite(segPin[s], bitRead(buf[d], s) ? SEG_ON : !SEG_ON);\n    }\n    digitalWrite(digPin[d], DIG_ON);\n    delay(ms);\n    digitalWrite(digPin[d], !DIG_ON);   // off before the next digit: no ghosting\n  }\n}\n\n// split a number into digits (leading zeros optional)\nvoid setNumber(int n, bool zeros) {\n  for (int d = 3; d >= 0; d--) {\n    buf[d] = (n > 0 || d == 3 || zeros) ? FONT[n % 10] : 0;\n    n = n / 10;\n  }\n}\n\nint count = 0;\nint lastUp = HIGH;\nunsigned long holdStart = 0;\nunsigned long lastRepeat = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  initDisplay();\n  pinMode(UP, INPUT_PULLUP);\n  pinMode(RST, INPUT_PULLUP);\n}\n\nvoid loop() {\n  int up = digitalRead(UP);\n  if (digitalRead(RST) == LOW) count = 0;\n\n  if (up == LOW && lastUp == HIGH) {             // a new press: count once\n    count++;\n    holdStart = millis();\n    lastRepeat = millis();\n    Serial.println(count);\n  }\n  if (up == LOW && millis() - holdStart > 500 && millis() - lastRepeat > 60) {\n    count++;                                     // held down: auto-repeat\n    lastRepeat = millis();\n  }\n  lastUp = up;\n  if (count > 9999) count = 0;                   // four digits: wrap after 9999\n\n  setNumber(count, false);\n  scanOnce(2);\n}","notes":["เลขศูนย์นำหน้าถูกปิดด้วยเงื่อนไขใน setNumber() ลองเปลี่ยนเป็นแสดง 0007 โดยส่งค่า true§Leading zeros are blanked in setNumber(); pass true to show 0007", "มัลติเพล็กซ์คือสลับเปิดทีละหลักเร็ว ๆ ใช้ขาน้อยลงมาก: 4 หลักใช้ 8+4 = 12 ขา แทนที่จะเป็น 32 ขา§Multiplexing lights one digit at a time, very fast, and saves pins: 4 digits need 8+4 = 12 pins instead of 32", "การ \"ดีบาวซ์\" ปุ่มสำคัญมาก: ที่นี่ตรวจขอบขาลง (HIGH→LOW) เพื่อนับครั้งเดียวต่อการกด§Button handling matters: here the falling edge (HIGH to LOW) counts once per press", "ลองต่อเซนเซอร์ตรวจชิ้นงานแทนปุ่ม UP เพื่อทำตัวนับสายพานจริง§Try a product sensor instead of the UP button to build a real conveyor counter"],"next":"ต่อยอด: นาฬิกา HH:MM§Next: a HH:MM clock.","parts":[P_SEG4,P_NPN4,P_R220,P_BTN,P_BB]},
+{"id":"seg4clk","lvl":3,"ico":"🕐","t":"นาฬิกาดิจิทัล HH:MM พร้อมโคลอนกะพริบ§Digital clock HH:MM with a blinking colon","d":"ใช้ millis() นับวินาที แสดงชั่วโมง:นาที มีปุ่มตั้งชั่วโมงและนาที โคลอนกะพริบทุกวินาที ลองเปลี่ยน TICK_MS เป็น 20 เพื่อดูนาฬิกาเดินเร็ว§Counts seconds with millis(), shows hours:minutes, with buttons to set hour and minute and a colon that blinks every second. Set TICK_MS to 20 to watch it run fast.","roles":{"SA": "do", "SB": "do", "SC": "do", "SD": "do", "SE": "do", "SF": "do", "SG": "do", "DP": "do", "D1": "do", "D2": "do", "D3": "do", "D4": "do", "BTN_H": "di", "BTN_M": "di"},"comps":[{"c": "seg4", "pins": {"a": "SA", "b": "SB", "c": "SC", "d": "SD", "e": "SE", "f": "SF", "g": "SG", "dp": "DP", "d1": "D1", "d2": "D2", "d3": "D3", "d4": "D4"}, "drv": "npn", "type": "cc", "colon": "colon"}, {"c": "btn", "pin": "BTN_H"}, {"c": "btn", "pin": "BTN_M"}],"code":"const bool SEG_ON = HIGH;   // common cathode: a segment lights when its pin is HIGH (common anode: LOW)\nconst bool DIG_ON = HIGH;   // NPN transistor: a digit is selected when its pin is HIGH (straight from MCU on CC: LOW)\n\n// bit0 = segment a ... bit6 = segment g, bit7 = decimal point / colon\nconst byte FONT[10] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F};\nint segPin[8] = {SA, SB, SC, SD, SE, SF, SG, DP};\nint digPin[4] = {D1, D2, D3, D4};\nbyte buf[4] = {0, 0, 0, 0};           // what each digit shows\n\nvoid initDisplay() {\n  for (int s = 0; s < 8; s++) pinMode(segPin[s], OUTPUT);\n  for (int d = 0; d < 4; d++) {\n    pinMode(digPin[d], OUTPUT);\n    digitalWrite(digPin[d], !DIG_ON);   // all digits off\n  }\n}\n\n// multiplexing: light ONE digit at a time, fast enough that the eye sees all four\nvoid scanOnce(int ms) {\n  for (int d = 0; d < 4; d++) {\n    for (int s = 0; s < 8; s++) {\n      digitalWrite(segPin[s], bitRead(buf[d], s) ? SEG_ON : !SEG_ON);\n    }\n    digitalWrite(digPin[d], DIG_ON);\n    delay(ms);\n    digitalWrite(digPin[d], !DIG_ON);   // off before the next digit: no ghosting\n  }\n}\n\n// split a number into digits (leading zeros optional)\nvoid setNumber(int n, bool zeros) {\n  for (int d = 3; d >= 0; d--) {\n    buf[d] = (n > 0 || d == 3 || zeros) ? FONT[n % 10] : 0;\n    n = n / 10;\n  }\n}\n\nconst long TICK_MS = 1000;      // 1000 = real time.  Try 20 to watch the clock run fast\nlong lastTick = 0;\nint hh = 12, mm = 0, ss = 0;\nint lastH = HIGH, lastM = HIGH;\n\nvoid setup() {\n  initDisplay();\n  pinMode(BTN_H, INPUT_PULLUP);\n  pinMode(BTN_M, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (millis() - lastTick >= TICK_MS) {          // one second passed\n    lastTick += TICK_MS;\n    ss++;\n    if (ss >= 60) { ss = 0; mm++; }\n    if (mm >= 60) { mm = 0; hh++; }\n    if (hh >= 24) hh = 0;\n  }\n\n  int bh = digitalRead(BTN_H);\n  int bm = digitalRead(BTN_M);\n  if (bh == LOW && lastH == HIGH) { hh = (hh + 1) % 24; ss = 0; }\n  if (bm == LOW && lastM == HIGH) { mm = (mm + 1) % 60; ss = 0; }\n  lastH = bh;\n  lastM = bm;\n\n  buf[0] = FONT[hh / 10];\n  buf[1] = FONT[hh % 10];\n  buf[2] = FONT[mm / 10];\n  buf[3] = FONT[mm % 10];\n  if (ss % 2 == 0) buf[1] = buf[1] | 0x80;       // blink the colon every second\n  scanOnce(2);\n}","notes":["millis() เป็นตัวจับเวลา เพี้ยนได้ราว 0.5–1% จากคริสตัลหรือออสซิลเลเตอร์ของบอร์ด นาฬิกาจริงต้องใช้ชิป RTC เช่น DS3231§millis() drifts by roughly 0.5-1% with the board clock; a real clock needs an RTC chip such as the DS3231", "lastTick += TICK_MS (ไม่ใช่ = millis()) ทำให้เวลาไม่สะสมความคลาดเคลื่อนจากการสแกนจอ§lastTick += TICK_MS (not = millis()) keeps scanning time from adding error", "ไฟดับแล้วเวลาหาย ลองเก็บลง EEPROM หรือใช้ RTC ที่มีแบตสำรอง§Time is lost at power-off; store it in EEPROM or use a battery-backed RTC", "ถ้าเปลี่ยนชนิดจอเป็นคอมมอนแอโนด (CA) หรือเปลี่ยนวิธีขับ ต้องแก้ค่า SEG_ON และ DIG_ON บนหัวโค้ดให้ตรง (การ์ดอุปกรณ์บอกค่าที่ถูกให้)§If you change the display to common anode (CA) or change the driver, edit SEG_ON and DIG_ON at the top of the code (the part card tells you the right values)"],"next":"ต่อยอด: นาฬิกาจับเวลา§Next: a stopwatch.","parts":[P_SEG4C,P_NPN4,P_R220,P_BTN,P_BB]},
+{"id":"seg4stop","lvl":3,"ico":"⏱","t":"นาฬิกาจับเวลา SS.cc (ทศนิยมสองตำแหน่ง)§Stopwatch SS.cc (two decimals)","d":"ปุ่ม GO เริ่ม/หยุด ปุ่ม CLR ล้างค่าเมื่อหยุดอยู่ แสดงวินาทีและเศษร้อยวินาที ใช้จุดทศนิยมของหลักที่สองเป็นตัวคั่น§GO starts/stops, CLR clears while stopped. Shows seconds and hundredths, using the decimal point of digit 2 as the separator.","roles":{"SA": "do", "SB": "do", "SC": "do", "SD": "do", "SE": "do", "SF": "do", "SG": "do", "DP": "do", "D1": "do", "D2": "do", "D3": "do", "D4": "do", "GO": "di", "CLR": "di"},"comps":[{"c": "seg4", "pins": {"a": "SA", "b": "SB", "c": "SC", "d": "SD", "e": "SE", "f": "SF", "g": "SG", "dp": "DP", "d1": "D1", "d2": "D2", "d3": "D3", "d4": "D4"}, "drv": "npn", "type": "cc"}, {"c": "btn", "pin": "GO"}, {"c": "btn", "pin": "CLR"}],"code":"const bool SEG_ON = HIGH;   // common cathode: a segment lights when its pin is HIGH (common anode: LOW)\nconst bool DIG_ON = HIGH;   // NPN transistor: a digit is selected when its pin is HIGH (straight from MCU on CC: LOW)\n\n// bit0 = segment a ... bit6 = segment g, bit7 = decimal point / colon\nconst byte FONT[10] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F};\nint segPin[8] = {SA, SB, SC, SD, SE, SF, SG, DP};\nint digPin[4] = {D1, D2, D3, D4};\nbyte buf[4] = {0, 0, 0, 0};           // what each digit shows\n\nvoid initDisplay() {\n  for (int s = 0; s < 8; s++) pinMode(segPin[s], OUTPUT);\n  for (int d = 0; d < 4; d++) {\n    pinMode(digPin[d], OUTPUT);\n    digitalWrite(digPin[d], !DIG_ON);   // all digits off\n  }\n}\n\n// multiplexing: light ONE digit at a time, fast enough that the eye sees all four\nvoid scanOnce(int ms) {\n  for (int d = 0; d < 4; d++) {\n    for (int s = 0; s < 8; s++) {\n      digitalWrite(segPin[s], bitRead(buf[d], s) ? SEG_ON : !SEG_ON);\n    }\n    digitalWrite(digPin[d], DIG_ON);\n    delay(ms);\n    digitalWrite(digPin[d], !DIG_ON);   // off before the next digit: no ghosting\n  }\n}\n\n// split a number into digits (leading zeros optional)\nvoid setNumber(int n, bool zeros) {\n  for (int d = 3; d >= 0; d--) {\n    buf[d] = (n > 0 || d == 3 || zeros) ? FONT[n % 10] : 0;\n    n = n / 10;\n  }\n}\n\nbool running = false;\nunsigned long startAt = 0;\nunsigned long elapsed = 0;          // milliseconds counted before the last stop\nint lastGo = HIGH;\n\nvoid setup() {\n  initDisplay();\n  pinMode(GO, INPUT_PULLUP);\n  pinMode(CLR, INPUT_PULLUP);\n}\n\nvoid loop() {\n  int go = digitalRead(GO);\n  if (go == LOW && lastGo == HIGH) {             // START / STOP\n    if (running) { elapsed += millis() - startAt; running = false; }\n    else { startAt = millis(); running = true; }\n  }\n  lastGo = go;\n  if (digitalRead(CLR) == LOW && !running) elapsed = 0;\n\n  unsigned long ms = elapsed;\n  if (running) ms += millis() - startAt;\n  int centi = (ms / 10) % 10000;                 // SS.cc  (00.00 ... 99.99 seconds)\n\n  setNumber(centi, true);\n  buf[1] = buf[1] | 0x80;                        // decimal point after the seconds\n  scanOnce(2);\n}","notes":["เก็บเวลาที่ผ่านมาเป็นมิลลิวินาทีแล้วค่อยแปลงตอนแสดง วิธีนี้ไม่เสียความละเอียดเวลาหยุดแล้วเริ่มใหม่§Keep elapsed time in milliseconds and convert only for display; stopping and restarting then loses nothing", "ช่วงเวลาสแกนจอ (8 ms ต่อรอบ) ไม่กระทบความแม่นยำเพราะอ่านเวลาจาก millis() ทุกรอบ§The 8 ms scan does not hurt accuracy because the time comes from millis() every pass", "ลองเพิ่มปุ่ม LAP ที่ค้างค่าเวลาไว้ดูขณะตัวจับเวลายังเดินอยู่§Try adding a LAP button that freezes the shown time while the timer keeps running"],"next":"ต่อยอด: โวลต์มิเตอร์§Next: a voltmeter.","parts":[P_SEG4,P_NPN4,P_R220,P_BTN,P_BB]},
+{"id":"seg4volt","lvl":3,"ico":"🎚","t":"โวลต์มิเตอร์ดิจิทัล 0–VREF บนจอ 7-segment§Digital voltmeter on the 7-segment display","d":"อ่านแรงดันจากโพเทนชิโอมิเตอร์ แปลงเป็นโวลต์ แสดงเป็น X.XX พร้อมตัวอักษรแทนหน่วยโวลต์ เปลี่ยนเป็นโมดูลวัดแบตเตอรี่หรือเทอร์โมมิเตอร์ได้§Reads a potentiometer, converts it to volts and shows X.XX with a volt symbol. The same idea makes a battery meter or thermometer.","roles":{"SA": "do", "SB": "do", "SC": "do", "SD": "do", "SE": "do", "SF": "do", "SG": "do", "DP": "do", "D1": "do", "D2": "do", "D3": "do", "D4": "do", "POT": "ai"},"comps":[{"c": "seg4", "pins": {"a": "SA", "b": "SB", "c": "SC", "d": "SD", "e": "SE", "f": "SF", "g": "SG", "dp": "DP", "d1": "D1", "d2": "D2", "d3": "D3", "d4": "D4"}, "drv": "npn", "type": "cc"}, {"c": "pot", "pin": "POT"}],"code":"const bool SEG_ON = HIGH;   // common cathode: a segment lights when its pin is HIGH (common anode: LOW)\nconst bool DIG_ON = HIGH;   // NPN transistor: a digit is selected when its pin is HIGH (straight from MCU on CC: LOW)\n\n// bit0 = segment a ... bit6 = segment g, bit7 = decimal point / colon\nconst byte FONT[10] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F};\nint segPin[8] = {SA, SB, SC, SD, SE, SF, SG, DP};\nint digPin[4] = {D1, D2, D3, D4};\nbyte buf[4] = {0, 0, 0, 0};           // what each digit shows\n\nvoid initDisplay() {\n  for (int s = 0; s < 8; s++) pinMode(segPin[s], OUTPUT);\n  for (int d = 0; d < 4; d++) {\n    pinMode(digPin[d], OUTPUT);\n    digitalWrite(digPin[d], !DIG_ON);   // all digits off\n  }\n}\n\n// multiplexing: light ONE digit at a time, fast enough that the eye sees all four\nvoid scanOnce(int ms) {\n  for (int d = 0; d < 4; d++) {\n    for (int s = 0; s < 8; s++) {\n      digitalWrite(segPin[s], bitRead(buf[d], s) ? SEG_ON : !SEG_ON);\n    }\n    digitalWrite(digPin[d], DIG_ON);\n    delay(ms);\n    digitalWrite(digPin[d], !DIG_ON);   // off before the next digit: no ghosting\n  }\n}\n\n// split a number into digits (leading zeros optional)\nvoid setNumber(int n, bool zeros) {\n  for (int d = 3; d >= 0; d--) {\n    buf[d] = (n > 0 || d == 3 || zeros) ? FONT[n % 10] : 0;\n    n = n / 10;\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  initDisplay();\n}\n\nvoid loop() {\n  int raw = analogRead(POT);\n  float volts = raw * VREF / ADC_MAX;            // 0 ... VREF\n  int hundredths = volts * 100;                  // 3.30 V -> 330\n\n  buf[0] = FONT[(hundredths / 100) % 10] | 0x80; // digit + decimal point\n  buf[1] = FONT[(hundredths / 10) % 10];\n  buf[2] = FONT[hundredths % 10];\n  buf[3] = 0x3E;                                 // \"U\" shape = Volt\n\n  scanOnce(2);\n}","notes":["ค่า VREF และ ADC_MAX มาจากบอร์ดที่เลือก (Uno 5 V/10 บิต ESP32 3.3 V/12 บิต) จึงแสดงช่วงไม่เท่ากัน§VREF and ADC_MAX come from the chosen board (Uno 5 V/10-bit, ESP32 3.3 V/12-bit) so the range differs", "ถ้าจะวัดแรงดันสูงกว่า VREF ต้องใช้ตัวต้านทานแบ่งแรงดันก่อนเข้า ADC เสมอ§To measure above VREF, always put a voltage divider before the ADC", "ค่าที่อ่านสั่นเล็กน้อยได้ ลองเฉลี่ยหลายครั้งก่อนแสดงให้ตัวเลขนิ่ง§The reading can jitter; average several samples to steady the digits"],"next":"ต่อยอด: โมดูล TM1637 ใช้แค่ 2 สาย§Next: the 2-wire TM1637 module.","parts":[P_SEG4,P_NPN4,P_R220,P_POT,P_BB]},
+{"id":"tm1637","lvl":2,"ico":"🕐","t":"TM1637: จอ 4 หลักสองสาย นาฬิกาและนับถอยหลัง§TM1637: a 2-wire 4-digit display, clock and countdown","d":"โมดูลสำเร็จรูปที่สแกนจอเองและรับคำสั่งทางสาย CLK/DIO แค่สองเส้น โค้ดสั้นกว่าสแกนเองมาก กดปุ่มสลับระหว่างนาฬิกากับนับถอยหลัง 20 วินาที§A ready-made module that scans the display itself and is driven over just two wires (CLK/DIO). The code is far shorter than scanning yourself. The button switches between a clock and a 20 s countdown.","roles":{"CLK": "do", "DIO": "do", "BTN": "di"},"comps":[{"c": "tm1637", "pins": {"clk": "CLK", "dio": "DIO"}}, {"c": "btn", "pin": "BTN"}],"code":"TM1637Display display(CLK, DIO);                // the module does the scanning itself\n\nconst uint8_t DONE[] = {0x5E, 0x5C, 0x54, 0x79};   // \"dOnE\" drawn by segments\nint mode = 0;                                    // 0 = clock, 1 = countdown\nint lastBtn = HIGH;\nlong lastTick = 0;\nint hh = 12, mm = 0, ss = 0;\nint countdown = 20;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BTN, INPUT_PULLUP);\n  display.setBrightness(5);                      // 0 (dim) ... 7 (bright)\n}\n\nvoid loop() {\n  if (millis() - lastTick >= 1000) {\n    lastTick += 1000;\n    ss++;\n    if (ss >= 60) { ss = 0; mm++; }\n    if (mm >= 60) { mm = 0; hh = (hh + 1) % 24; }\n    if (mode == 1 && countdown > 0) countdown--;\n  }\n\n  int b = digitalRead(BTN);\n  if (b == LOW && lastBtn == HIGH) {             // button: switch clock <-> countdown\n    mode = 1 - mode;\n    countdown = 20;\n  }\n  lastBtn = b;\n\n  if (mode == 0) {\n    bool colon = (ss % 2 == 0);\n    display.showNumberDecEx(hh * 100 + mm, colon ? 0x40 : 0, true);   // HH:MM\n  } else if (countdown > 0) {\n    display.showNumberDec(countdown, false);\n  } else {\n    display.setSegments(DONE);\n  }\n  delay(50);\n}","notes":["เปรียบเทียบกับบทสแกนเอง: TM1637 ใช้ 2 ขาแทน 12 ขา แต่ต้องใช้ไลบรารี TM1637Display (ติดตั้งใน Arduino IDE)§Compared with scanning yourself: 2 pins instead of 12, but you need the TM1637Display library (install it in the Arduino IDE)", "ในโปรแกรมจำลองอ่านคำสั่งแล้วแสดงผลทันที ไม่ได้จำลองจังหวะสัญญาณ CLK/DIO แบบบิตต่อบิต§The simulator applies the commands directly; it does not simulate the CLK/DIO bit timing", "setBrightness(0..7) ปรับความสว่าง และ setSegments() วาดตัวอักษรเองได้§setBrightness(0..7) sets brightness and setSegments() draws your own characters"],"next":"ต่อยอด: ต่อ RTC DS3231 ให้นาฬิกาเดินตรง§Next: add a DS3231 RTC for an accurate clock.","parts":[P_TM,P_BTN,P_BB]}];
 LABS4.forEach(function(l){LABS.push(l)});
+
+/* ===== Labs 58+: fundamentals (ADC, divider, I/O modes, debounce, AVR ports) + TEACH data ===== */
+var LABS5=[
+{id:'adcbasic',lvl:1,ico:'📏',
+ t:'ADC คืออะไร: แปลงแรงดันเป็นตัวเลข (raw → โวลต์ → เปอร์เซ็นต์)§What is an ADC: turning a voltage into a number (raw → volts → percent)',
+ d:'ไมโครคอนโทรลเลอร์อ่านได้แค่ตัวเลข ADC แบ่งช่วง 0–VREF เป็นขั้น ๆ แล้วบอกว่าแรงดันตกอยู่ขั้นที่เท่าไร หมุนปุ่มแล้วดูว่า raw, โวลต์ และ % เปลี่ยนอย่างไร§A microcontroller only understands numbers. The ADC splits 0..VREF into steps and tells you which step the voltage falls in. Turn the knob and watch raw, volts and percent.',
+ roles:{POT:'ai'},comps:[{c:'pot',pin:'POT'}],
+ code:`// ADC: Analog-to-Digital Converter
+// N bits  ->  2^N steps  ->  ADC_MAX = 2^N - 1
+// Uno: 10 bit = 0..1023   ESP32: 12 bit = 0..4095
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int raw = analogRead(POT);                 // 1) read the count (an integer)
+  float volts = raw * VREF / ADC_MAX;        // 2) count -> volts
+  float percent = raw * 100.0 / ADC_MAX;     // 3) count -> percent of full scale
+  float lsb = VREF / ADC_MAX;                // 4) one step = how many volts?
+
+  Serial.print("raw=");      Serial.print(raw);
+  Serial.print("  volts=");  Serial.print(volts, 3);
+  Serial.print("  percent=");Serial.print(percent, 1);
+  Serial.print("  1 LSB=");  Serial.print(lsb * 1000, 2);
+  Serial.println(" mV");
+  delay(300);
+}`,
+ notes:['1 LSB (ขั้นเล็กสุด) = VREF / ADC_MAX: Uno 5 V/1023 ≈ 4.9 mV, ESP32 3.3 V/4095 ≈ 0.8 mV จึงแยกความต่างที่เล็กกว่านี้ไม่ได้§1 LSB (the smallest step) = VREF / ADC_MAX: Uno 5 V/1023 ≈ 4.9 mV, ESP32 3.3 V/4095 ≈ 0.8 mV, so smaller differences cannot be resolved',
+  'ต้องคูณก่อนหาร หรือใช้ float เช่น raw * VREF / ADC_MAX ถ้าเขียน raw / ADC_MAX จะได้ 0 เพราะเป็นการหารจำนวนเต็ม§Multiply first or use float: raw / ADC_MAX alone gives 0 because it is an integer division',
+  'แรงดันอ้างอิง (VREF) คือ "ไม้บรรทัด" ของ ADC ถ้า VREF คลาดเคลื่อน ทุกค่าที่อ่านก็คลาดตาม§VREF is the ADC’s "ruler": if VREF is off, every reading is off by the same proportion'],
+ teach:{think:['ถ้าใช้ ADC 10 บิต VREF 5 V แรงดัน 2.5 V ควรอ่านได้ประมาณเท่าไร? (ลองคิดก่อนหมุนปุ่ม)§With a 10-bit ADC and 5 V VREF, what should 2.5 V read? (think before you turn the knob)','ทำไม ESP32 อ่านค่าได้ละเอียดกว่า Uno แต่ไม่ได้แปลว่าแม่นกว่า?§Why does ESP32 read finer than Uno without being more accurate?'],
+  challenge:[{q:'แสดงแรงดันเป็นมิลลิโวลต์ (mV) เป็นจำนวนเต็ม§Print the voltage as whole millivolts',h:'long mv = (long)raw * VREF * 1000 / ADC_MAX; ระวังล้น int§watch out for int overflow: use long'},{q:'ทำให้ LED ติดเมื่อแรงดันเกิน 2 V§Light an LED when the voltage exceeds 2 V',h:'เทียบ volts > 2.0 แล้ว digitalWrite§compare volts > 2.0 then digitalWrite'}],
+  real:'เซนเซอร์ 4–20 mA / 0–10 V ในโรงงาน ถูกแปลงเป็นแรงดันแล้วอ่านด้วย ADC ทุกตัว ตัวเลข raw ต้องแปลงเป็นหน่วยจริง (ความดัน, ระดับน้ำ, อุณหภูมิ) ด้วยสูตรเหมือนข้อ 2–3§Every 4–20 mA / 0–10 V industrial sensor ends up as a voltage read by an ADC. The raw count must be converted to real units (pressure, level, temperature) with the same formulas as steps 2–3.'},
+ parts:[P_POT,P_BB],next:'ต่อยอด: วัดแรงดันที่สูงกว่า VREF ด้วยตัวแบ่งแรงดัน§Next: measure voltages above VREF with a voltage divider.'},
+
+{id:'vdiv',lvl:2,ico:'🔋',
+ t:'วัดแรงดันสูง (แบตเตอรี่ 12 V) ด้วยตัวแบ่งแรงดัน R1/R2§Measuring a high voltage (12 V battery) with an R1/R2 divider',
+ d:'ขา ADC รับได้ไม่เกิน VREF (5 V หรือ 3.3 V) ถ้าจะวัด 12 V ต้องลดแรงดันลงก่อนด้วยตัวต้านทานสองตัว ปรับ Vin, R1, R2 แล้วดูว่าค่าที่คำนวณกลับตรงไหม และลองทำให้เกิน VREF ดูว่าเกิดอะไร§An ADC pin can’t take more than VREF. To read 12 V you must scale it down with two resistors. Change Vin, R1 and R2 and check the back-calculation, then push it above VREF to see what happens.',
+ roles:{VIN:'ai'},comps:[{c:'vsrc',pin:'VIN',R1:20000,R2:10000}],
+ code:`// Divider: Vout = Vin * R2 / (R1 + R2)     ->   Vin = Vout * (R1 + R2) / R2
+// IMPORTANT: R1 and R2 here must match the part you set in the simulator
+const float R1 = 20000.0;    // top resistor (to the source)
+const float R2 = 10000.0;    // bottom resistor (to GND)
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int raw = analogRead(VIN);
+  float vadc = raw * VREF / ADC_MAX;          // voltage at the pin
+  float vin  = vadc * (R1 + R2) / R2;         // undo the divider
+  float vmax = VREF * (R1 + R2) / R2;         // highest voltage this divider can measure
+
+  Serial.print("Vadc=");  Serial.print(vadc, 2);
+  Serial.print("  Vin="); Serial.print(vin, 2);
+  Serial.print(" V  (max measurable ");
+  Serial.print(vmax, 1);  Serial.println(" V)");
+
+  if (vadc > VREF * 0.95) {
+    Serial.println("WARNING: input too high, use a bigger R1!");
+  }
+  delay(400);
+}`,
+ notes:['อัตราส่วน 1:3 (R1 = 2R2) ทำให้วัดได้ถึง 3 × VREF = 15 V (Uno) หรือ ~9.9 V (ESP32) ถ้า Vin เกินจะทำลายขา ADC§A 1:3 ratio (R1 = 2·R2) measures up to 3 × VREF = 15 V (Uno) or ~9.9 V (ESP32); above that the ADC pin is damaged',
+  'ใช้ R รวมหลักหมื่น–แสนโอห์ม เพื่อให้กินกระแสน้อย แต่ถ้าสูงเกินจะอ่านเพี้ยนเพราะอิมพีแดนซ์ขาเข้าของ ADC§Use tens to hundreds of kΩ so it draws little current, but too high and the ADC input impedance distorts the reading',
+  'งานจริงควรต่อตัวเก็บประจุ 100 nF คร่อม R2 และซีเนอร์/ไดโอดป้องกันเกินแรงดัน§In real designs add a 100 nF capacitor across R2 and a zener/diode clamp for protection',
+  'ห้ามใช้วงจรนี้กับไฟบ้าน 220 VAC ให้ใช้โมดูลวัดแบบแยกขาด (isolated) ที่ออกแบบมาสำหรับงานนั้น§Never use this circuit on 220 VAC mains; use an isolated measurement module made for it'],
+ teach:{think:['ถ้าต้องวัดแบตเตอรี่ 24 V ด้วย Uno (5 V) ควรเลือกอัตราส่วนเท่าไร? เหลือ margin กี่เปอร์เซ็นต์?§To measure a 24 V battery with an Uno (5 V), which ratio would you choose and how much margin is left?','ถ้า R1, R2 ในโค้ดไม่ตรงกับของจริง ค่าที่ได้จะคลาดเท่าไร?§If R1/R2 in the code differ from the real ones, how big is the error?'],
+  challenge:[{q:'เปลี่ยน R1 เป็น 47 kΩ ให้วัดได้ถึง 24 V แล้วแก้โค้ดให้ตรง§Change R1 to 47 kΩ to reach 24 V and update the code to match',h:'Vmax = VREF × (R1+R2)/R2',},{q:'ให้เตือนแบตต่ำเมื่อต่ำกว่า 11.5 V§Warn about low battery below 11.5 V',h:'if (vin < 11.5) …'}],
+  real:'ระบบโซลาร์เซลล์/แบตเตอรี่ในฟาร์มและโรงงานใช้วงจรนี้ตรวจสถานะแบต ค่า 12 V ที่เหลือ 11.5 V ถือว่าควรระวังการเสื่อมของแบต§Solar/battery systems on farms and in plants use this to monitor the battery; a 12 V lead-acid battery at 11.5 V is a warning sign.'},
+ parts:[P_R220,P_BB],next:'ต่อยอด: โหมดขา I/O และปุ่มกดที่ถูกต้อง§Next: pin modes and the right way to wire a button.'},
+
+{id:'iomode',lvl:1,ico:'🔌',
+ t:'โหมดขา I/O: INPUT, INPUT_PULLUP และขาลอย (floating)§Pin modes: INPUT, INPUT_PULLUP and the floating pin',
+ d:'ปุ่มที่ต่อแค่ขาเดียวกับ GND ถ้าใช้ INPUT ธรรมดา ขาจะ "ลอย" อ่านได้มั่ว ๆ แก้ด้วย INPUT_PULLUP เปลี่ยน USE_PULLUP ในโค้ดแล้วเทียบกัน§A button wired only to GND with plain INPUT leaves the pin "floating" and reads random values. INPUT_PULLUP fixes it. Flip USE_PULLUP in the code and compare.',
+ roles:{BTN:'di',LED:'do'},comps:[{c:'btn',pin:'BTN'},{c:'led',pin:'LED',col:'#ff9500'}],
+ code:`// Try both: true = INPUT_PULLUP (correct)   false = INPUT (floating!)
+const bool USE_PULLUP = false;
+
+int lastValue = -1;
+int changes = 0;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED, OUTPUT);
+  if (USE_PULLUP) {
+    pinMode(BTN, INPUT_PULLUP);    // internal resistor pulls the pin to HIGH
+  } else {
+    pinMode(BTN, INPUT);           // nothing defines the level when released!
+  }
+}
+
+void loop() {
+  int v = digitalRead(BTN);
+  if (v != lastValue) {            // count how many times the reading changed
+    changes++;
+    lastValue = v;
+    Serial.print("changed to "); Serial.print(v);
+    Serial.print("   total changes = "); Serial.println(changes);
+  }
+  digitalWrite(LED, v == LOW);     // pressed = LOW when using pull-up
+  delay(20);
+}`,
+ notes:['ขาที่ไม่ได้ต่อกับอะไรเลยจะรับสัญญาณรบกวนจากอากาศ อ่านเป็น 0 หรือ 1 มั่ว ๆ เรียกว่า floating§A pin connected to nothing picks up noise and reads random 0/1: this is "floating"',
+  'INPUT_PULLUP ดึงขาขึ้น HIGH ผ่านตัวต้านทานในตัว (ราว 20–50 kΩ) กดปุ่ม = ต่อลง GND = อ่านได้ LOW จึงตรรกะกลับกัน§INPUT_PULLUP pulls the pin HIGH through an internal resistor (about 20–50 kΩ). Pressing connects it to GND, so it reads LOW: inverted logic',
+  'บางบอร์ด (เช่น ขา GPIO34–39 ของ ESP32) ไม่มี pull-up ในตัว ต้องต่อ R ภายนอก§Some pins (e.g. ESP32 GPIO34–39) have no internal pull-up and need an external resistor'],
+ teach:{think:['ตอนปล่อยปุ่ม ขาควรอยู่ระดับไหน ถ้าใช้ INPUT_PULLUP? แล้วตอนกด?§With INPUT_PULLUP, what level should the pin have when released? And when pressed?','ทำไมโค้ดจึงนับ "จำนวนครั้งที่ค่าเปลี่ยน" แทนที่จะดูค่าตรง ๆ?§Why does the code count changes instead of looking at the value directly?'],
+  challenge:[{q:'ต่อ R ดึงลง 10 kΩ ภายนอกแทน (ติ๊กตัวเลือกในชิ้นส่วนปุ่ม) แล้วแก้ตรรกะให้ถูก§Use an external 10 kΩ pull-down instead (tick the option on the button) and fix the logic',h:'กด = HIGH แล้ว ใช้ INPUT ได้§pressed = HIGH, so plain INPUT is fine'}],
+  real:'สวิตช์ลิมิต ปุ่ม E-stop และเซนเซอร์แบบ dry-contact ในเครื่องจักรล้วนเป็นหน้าสัมผัสเปล่า ต้องกำหนดระดับขาเสมอ และสายยาวมักใช้ R ดึงภายนอกที่เล็กกว่า 10 kΩ ลดสัญญาณรบกวน§Limit switches, e-stop buttons and dry-contact sensors in machines are bare contacts: the pin level must always be defined, and long cables often need a stronger external pull resistor.'},
+ parts:[P_BTN,P_LED,P_BB],next:'ต่อยอด: ปุ่มกดสั่น (bounce) และการ debounce§Next: contact bounce and debouncing.'},
+
+{id:'debounce',lvl:2,ico:'🖲',
+ t:'Debounce: ทำไมกดครั้งเดียวนับได้หลายครั้ง§Debounce: why one press counts several times',
+ d:'หน้าสัมผัสปุ่มจริงจะสั่นประมาณ 10 ms ตอนกดและปล่อย ทำให้ขาอ่านได้ 0/1 สลับไปมา ที่นี่เปิดโหมดสั่นไว้แล้ว เทียบตัวนับแบบดิบกับแบบ debounce§Real contacts chatter for ~10 ms on press and release, so the pin flips 0/1 several times. Bounce is switched on here: compare a naive counter against a debounced one.',
+ roles:{BTN:'di',LED:'do'},comps:[{c:'btn',pin:'BTN',bounce:true},{c:'led',pin:'LED',col:'#4caf50'}],
+ code:`const unsigned long DEBOUNCE_MS = 30;   // the reading must stay stable this long
+
+int naiveCount = 0;        // counts every falling edge (wrong)
+int goodCount = 0;         // counts only stable presses (right)
+
+int lastRaw = HIGH;
+int stable = HIGH;
+unsigned long lastChange = 0;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(BTN, INPUT_PULLUP);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  int raw = digitalRead(BTN);
+
+  if (raw == LOW && lastRaw == HIGH) {
+    naiveCount++;                         // noisy: counts the chatter too
+  }
+
+  if (raw != lastRaw) {
+    lastChange = millis();                // the reading moved: restart the timer
+    lastRaw = raw;
+  }
+
+  if (millis() - lastChange > DEBOUNCE_MS && raw != stable) {
+    stable = raw;                         // unchanged long enough: accept it
+    if (stable == LOW) {
+      goodCount++;
+      digitalWrite(LED, !digitalRead(LED));
+      Serial.print("naive=");  Serial.print(naiveCount);
+      Serial.print("   debounced="); Serial.println(goodCount);
+    }
+  }
+}`,
+ notes:['กดหนึ่งครั้ง naive จะได้มากกว่า 1 ส่วน debounced ได้ 1 พอดี ลองเปลี่ยน DEBOUNCE_MS เป็น 1 แล้วดูว่าเกิดอะไร§One press gives naive > 1 but debounced exactly 1. Try DEBOUNCE_MS = 1 and see what happens',
+  'อย่าใช้ delay() รอ debounce ในโปรแกรมที่ต้องทำหลายอย่าง ใช้ millis() แบบนี้จะไม่บล็อกงานอื่น§Don’t use delay() to debounce in multi-task programs; millis() like this never blocks',
+  'วิธีฮาร์ดแวร์: ตัวเก็บประจุ 100 nF คร่อมปุ่ม หรือวงจร Schmitt trigger§Hardware alternative: a 100 nF capacitor across the button, or a Schmitt trigger'],
+ teach:{think:['ถ้าผู้ใช้กดเร็วมาก (กดซ้ำทุก 20 ms) debounce 30 ms จะทำให้พลาดไหม? เลือกค่าอย่างไร?§If someone presses every 20 ms, would a 30 ms debounce miss presses? How do you choose the value?','ทำไมต้องรีสตาร์ตตัวจับเวลาทุกครั้งที่ค่าเปลี่ยน?§Why restart the timer each time the reading changes?'],
+  challenge:[{q:'เพิ่มการตรวจ "ปล่อยปุ่ม" และนับเวลาที่กดค้าง§Also detect release and measure how long the button was held',h:'บันทึก millis() ตอนกดและลบตอนปล่อย§store millis() on press and subtract on release'},{q:'ทำเป็นฟังก์ชัน bool pressed() ใช้ซ้ำได้§Wrap it into a reusable bool pressed() function',h:'ใช้ตัวแปร static ภายในฟังก์ชัน§use static variables inside'}],
+  real:'เครื่องนับชิ้นงานบนสายพานที่ใช้เซนเซอร์แบบหน้าสัมผัสหรือสวิตช์ลิมิต ถ้าไม่ debounce ยอดผลิตจะนับเกิน ทำให้ข้อมูลผิดทั้งวัน§A conveyor piece counter using contact sensors or limit switches will over-count without debouncing, corrupting the whole day’s production data.'},
+ parts:[P_BTN,P_LED,P_BB],next:'ต่อยอด: ควบคุมพอร์ตด้วยรีจิสเตอร์ AVR§Next: controlling ports with AVR registers.'},
+
+{id:'avrport',lvl:3,ico:'🧮',only:['uno','nano','dip328'],fixed:{L0:'8',L1:'9',L2:'10',L3:'11',SW:'2'},
+ t:'รีจิสเตอร์พอร์ต AVR: DDRx, PORTx, PINx (ใต้ฝาของ pinMode)§AVR port registers: DDRx, PORTx, PINx (what pinMode really does)',
+ d:'digitalWrite() ของ Arduino ที่จริงคือการตั้งบิตในรีจิสเตอร์ ขา D8–D11 คือ PB0–PB3 ขา D2 คือ PD2 ใช้บิตเดียวควบคุมหลายขาพร้อมกัน เร็วกว่ามาก เฉพาะ Uno / Nano / ATmega328§Arduino’s digitalWrite() really sets bits in registers. D8–D11 are PB0–PB3 and D2 is PD2. One write controls many pins at once, much faster. Uno / Nano / ATmega328 only.',
+ roles:{L0:'do',L1:'do',L2:'do',L3:'do',SW:'di'},comps:[{c:'led',pin:'L0',col:'#ff3030'},{c:'led',pin:'L1',col:'#ffb300'},{c:'led',pin:'L2',col:'#4caf50'},{c:'led',pin:'L3',col:'#2196f3'},{c:'btn',pin:'SW'}],
+ code:`// DDRx  : direction   (1 = output, 0 = input)
+// PORTx : output level (or pull-up when the pin is an input)
+// PINx  : read the pin level
+// D8..D11 = PB0..PB3     D2 = PD2
+
+int pos = 0;
+
+void setup() {
+  DDRB |= _BV(PB0) | _BV(PB1) | _BV(PB2) | _BV(PB3);   // PB0..PB3 as outputs
+  DDRD &= ~_BV(PD2);                                   // PD2 as input
+  PORTD |= _BV(PD2);                                   // enable the pull-up on PD2
+}
+
+void loop() {
+  PORTB = (PORTB & 0xF0) | (1 << pos);                 // light one LED, leave PB4..7 alone
+
+  bool pressed = !(PIND & _BV(PD2));                   // pull-up: pressed = 0
+  if (pressed) {
+    pos = (pos + 3) % 4;                               // go backwards
+  } else {
+    pos = (pos + 1) % 4;                               // go forwards
+  }
+  delay(200);
+}`,
+ notes:['|= _BV(n) ตั้งบิต n เป็น 1 โดยไม่แตะบิตอื่น &= ~_BV(n) ล้างบิตเป็น 0 ^= _BV(n) สลับค่า§|= _BV(n) sets bit n without touching others; &= ~_BV(n) clears it; ^= _BV(n) toggles it',
+  'การเขียน PORTB ครั้งเดียวเปลี่ยนหลายขาพร้อมกันภายในรอบนาฬิกาเดียว digitalWrite ทำทีละขาและช้ากว่าหลายสิบเท่า§One PORTB write changes several pins in a single clock cycle; digitalWrite does them one by one and is tens of times slower',
+  'บนบอร์ดอื่น (ESP32, STM32) ชื่อรีจิสเตอร์ต่างกันโดยสิ้นเชิง แลปนี้จึงจำกัดเฉพาะตระกูล AVR§Other chips (ESP32, STM32) have totally different register names, so this lab is AVR-only',
+  'ตัวจำลองนี้รองรับ DDRB/C/D, PORTB/C/D, PINB/C/D และ _BV() เท่านั้น ไม่ได้จำลองรีจิสเตอร์อื่นของชิป§This simulator only supports DDRB/C/D, PORTB/C/D, PINB/C/D and _BV(), not the chip’s other registers'],
+ teach:{think:['0xF0 ในบรรทัด PORTB = … ทำหน้าที่อะไร? ลองเขียนเป็นเลขฐานสอง§What does 0xF0 do in the PORTB line? Write it in binary','ทำไมอ่านปุ่มต้องใช้ ! นำหน้า?§Why is there a ! in front of the button read?'],
+  challenge:[{q:'ทำไฟวิ่งไป-กลับ (KITT) ด้วยการเลื่อนบิต §Make a back-and-forth (KITT) light by shifting bits',h:'ใช้ << และ >> กับตัวแปร 1 ไบต์§shift a one-byte variable with << and >>'},{q:'สลับ LED ทั้ง 4 ดวงด้วยคำสั่งเดียว§Toggle all 4 LEDs with a single statement',h:'PINB = 0x0F (บน AVR จริง การเขียน PINx สลับบิต)§on real AVR writing PINx toggles bits'}],
+  real:'งานที่ต้องเร็ว เช่น สร้างสัญญาณพัลส์ ขับสเต็ปมอเตอร์ หรืออ่านพอร์ตขนาน ใช้รีจิสเตอร์ตรง ๆ และอ่านโค้ดตัวอย่างในดาต้าชีตของ ATmega328P ได้ทันที§Time-critical jobs such as pulse generation, stepper driving or parallel port reads use registers directly, and it lets you read the ATmega328P datasheet examples straight away.'},
+ parts:[P_LED,P_BTN,P_R220,P_BB],next:''}
+];
+LABS5.forEach(function(l){LABS.push(l)});
+
+/* ---- teaching data for the older basic labs: keyed by lab id ---- */
+var TEACH={
+blink:{think:['ถ้าเปลี่ยน delay เป็น 100 ไฟจะกะพริบเร็วขึ้นกี่เท่า? เริ่มมองไม่ทันที่กี่ Hz?§If delay becomes 100, how many times faster does it blink? At what Hz does it look solid?'],challenge:[{q:'ทำให้ติด 200 ms ดับ 800 ms§On for 200 ms, off for 800 ms',h:'ใช้ delay สองค่าต่างกัน§use two different delay values'},{q:'กะพริบแบบ SOS (สั้น 3 ยาว 3 สั้น 3)§Blink SOS (3 short, 3 long, 3 short)',h:'ใช้ for loop และฟังก์ชัน blink(ms)§use a for loop and a blink(ms) function'}],real:'ไฟสถานะ (status lamp) ของเครื่องจักร: กะพริบช้า = ปกติ กะพริบเร็ว = เตือน ติดค้าง = หยุด§A machine status lamp: slow blink = normal, fast blink = warning, solid = stopped.'},
+button:{think:['เมื่อกดปุ่ม ขาอ่านได้ HIGH หรือ LOW? ขึ้นกับวิธีต่อ มองหาคำตอบในโค้ด§When pressed, does the pin read HIGH or LOW? It depends on the wiring: find the answer in the code.'],challenge:[{q:'ให้กดครั้งเดียวสลับไฟติด/ดับ (toggle)§One press toggles the light',h:'ต้องจำสถานะเดิมของปุ่มและของไฟ§remember the previous button state and the LED state'}],real:'ปุ่ม Start/Stop ของเครื่อง: กดครั้งเดียวต้องทำงานครั้งเดียวเท่านั้น§A machine Start/Stop button: one press must do exactly one thing.'},
+fade:{think:['analogWrite(pin,128) ให้แรงดันเฉลี่ยกี่โวลต์บนบอร์ด 5 V?§What average voltage does analogWrite(pin,128) give on a 5 V board?'],challenge:[{q:'หายใจเข้า-ออกให้ช้าลงครึ่งหนึ่ง§Make the breathing twice as slow',h:'เพิ่ม delay หรือลดขนาด step§increase delay or reduce the step size'}],real:'PWM ใช้ควบคุมความเร็วมอเตอร์ DC ความสว่างไฟ และฮีตเตอร์แบบ SSR§PWM controls DC motor speed, lamp brightness and heaters through an SSR.'},
+pot:{think:['map(raw,0,ADC_MAX,0,255) ถ้า raw เป็นครึ่งหนึ่งของ ADC_MAX ผลลัพธ์ควรเป็นเท่าไร?§In map(raw,0,ADC_MAX,0,255), if raw is half of ADC_MAX what comes out?'],challenge:[{q:'จำกัดความสว่างสูงสุดไว้ 60%§Limit the maximum brightness to 60%',h:'เปลี่ยนช่วงปลายทางของ map หรือใช้ constrain§change the map output range or use constrain'}],real:'ปุ่มปรับ setpoint ความร้อน ความเร็ว ความดัน บนหน้าตู้ควบคุม§A knob that adjusts a temperature, speed or pressure setpoint on a control panel.'},
+ldr:{think:['ค่าอ่านยิ่งต่ำยิ่งมืดในวงจรนี้ ถ้าสลับตำแหน่ง LDR กับ R จะกลับเป็นอย่างไร?§Lower reading = darker here. What if you swap the LDR and the resistor?'],challenge:[{q:'เพิ่ม hysteresis: เปิดที่ต่ำกว่า 30% ปิดที่สูงกว่า 40%§Add hysteresis: on below 30%, off above 40%',h:'ต้องจำสถานะไฟ ใช้ตัวแปร bool§remember the lamp state with a bool'}],real:'ไฟถนน/ไฟโรงเรือนอัตโนมัติ ถ้าไม่มี hysteresis ไฟจะกะพริบช่วงพลบค่ำ§Automatic street/greenhouse lights: without hysteresis the lamp flickers at dusk.'},
+traffic:{think:['เขียนเป็นผังสถานะ (state machine) ก่อน: มีกี่สถานะ เปลี่ยนเมื่อไร?§Draw a state machine first: how many states, and when does each change?'],challenge:[{q:'เพิ่มปุ่มคนข้ามถนน§Add a pedestrian button',h:'อ่านปุ่มตลอดเวลา ใช้ millis() ไม่ใช่ delay()§read the button continuously: millis(), not delay()'}],real:'ลำดับไฟสัญญาณในสายการผลิต (เขียว-เหลือง-แดง ของ Andon) เขียนเป็น state machine แบบเดียวกัน§Andon tower lights on a production line are written as the same kind of state machine.'},
+millis:{think:['delay(1000) กับ millis() ต่างกันอย่างไรเมื่อมีงานสองอย่างพร้อมกัน?§How do delay(1000) and millis() differ when two tasks must run together?'],challenge:[{q:'กะพริบสองไฟคนละจังหวะพร้อมกันโดยไม่ใช้ delay§Blink two LEDs at different rates at once with no delay()',h:'ตัวแปร previous แยกกันสองตัว§keep two separate previous-time variables'}],real:'PLC scan cycle ก็คือหลักการเดียวกัน: วนรอบเร็ว ๆ แล้วเช็กเวลา ไม่หยุดรอ§A PLC scan cycle is the same idea: loop fast and check the time, never stop and wait.'}
+};
 
 /* ===== 3D helpers + realistic boards (real header pinouts, USB, chips). Unit = 2.54 mm (one header pitch). ===== */
 var G3=(function(){
@@ -1234,8 +1468,8 @@ P.rgb={nm:'RGB LED (ขั้วลบร่วม) + R 3 ตัว§RGB LED (co
 
 /* ---------- pushbutton ---------- */
 P.btn={nm:'ปุ่มกด (Tactile)§Push button',w:6,d:5,sig:['sig'],rail:{gnd:'gnd'},
- init:function(s){return {ext:!!s.ext}},
- ctl:[{k:'press',t:'hold',l:'กดค้าง§Hold to press'},{k:'ext',t:'check',l:'ใช้ R ดึงลงภายนอก 10 kΩ (แทน INPUT_PULLUP)§External 10 kΩ pull-down (instead of INPUT_PULLUP)',rebuild:1}],
+ init:function(s){return {ext:!!s.ext,bounce:!!s.bounce}},
+ ctl:[{k:'press',t:'hold',l:'กดค้าง§Hold to press'},{k:'bounce',t:'check',l:'หน้าสัมผัสสั่น (bounce) ตอนกดและปล่อย ~10 ms§Contact bounce for ~10 ms on press and release'},{k:'ext',t:'check',l:'ใช้ R ดึงลงภายนอก 10 kΩ (แทน INPUT_PULLUP)§External 10 kΩ pull-down (instead of INPUT_PULLUP)',rebuild:1}],
  build:function(p){
   var g=new THREE.Group();g.add(box(2.4,0.9,2.4,0x2a2a2a,0,0.5,0));var cap=cyl(0.85,0.6,0xd13030,0,1.25,0,20);g.add(cap);p.m.cap=cap;
   [[-1.5,-0.9],[1.5,-0.9],[-1.5,0.9],[1.5,0.9]].forEach(function(a){g.add(box(0.9,0.12,0.3,0xbfbfbf,a[0],0.15,a[1]))});
@@ -1245,6 +1479,7 @@ P.btn={nm:'ปุ่มกด (Tactile)§Push button',w:6,d:5,sig:['sig'],rail:{
  },
  dread:function(p,role,mode,X){
   var pr=!!p.in.press;
+  if(p.v.bounce){var nw=X.now();if(pr!==p.st.lastPr){p.st.lastPr=pr;p.st.tCh=nw}if(nw-(p.st.tCh||-999)<10&&Math.random()<.5)pr=!pr}
   if(p.v.ext)return pr?1:0;
   if(pr)return 0;
   if(mode==='INPUT_PULLUP')return 1;
@@ -1725,13 +1960,118 @@ P.hub={last:true,dim:function(p){var d=hubDims(p);return [d[0]*0.5+4,d[1]*0.5+6]
    info('',tx('ขาสัญญาณ HUB75 (ประมาณ 13 เส้น) ไม่ได้วาดในโหมดจำลองนี้ ต้องต่อตามไลบรารีจริง§The ~13 HUB75 signal wires are not drawn in this simulation; wire them as the real library requires'),'mut')]}};
 function H3text(g,zz){var t=H.text('HUB75  5V GND',10,1.4,{size:.9,color:'#ffe08a'});t.position.set(-8,0.03,zz-1.2);g.add(t);return t}
 
+/* ---------- multi-digit 7-segment (multiplexed) + TM1637 ---------- */
+var SEGN=['a','b','c','d','e','f','g','dp'];
+function drawDigit(c,ox,br,dpMode){ // br(k) -> 0..1
+  function seg(k,x,y,w,h){var b=clamp(br(k)||0,0,1);c.fillStyle=b>0.03?'rgb('+(70+185*b|0)+','+(22+40*b|0)+','+(22+30*b|0)+')':'#2a1212';c.beginPath();if(c.roundRect)c.roundRect(ox+x,y,w,h,7);else c.rect(ox+x,y,w,h);c.fill()}
+  seg('a',40,20,120,20);seg('g',40,140,120,20);seg('d',40,260,120,20);seg('f',16,44,20,92);seg('b',164,44,20,92);seg('e',16,164,20,92);seg('c',164,164,20,92);
+  var b=clamp(br('dp')||0,0,1);c.fillStyle=b>0.03?'rgb('+(70+185*b|0)+',40,40)':'#2a1212';c.beginPath();
+  if(dpMode==='colon'){c.arc(ox+196,90,9,0,6.3);c.fill();c.beginPath();c.arc(ox+196,210,9,0,6.3)}else c.arc(ox+196,270,10,0,6.3);c.fill()}
+function lvlOf(X,id){if(id===undefined||id==='undefined')return null;var ps=X.pin(id);if(ps.mode!=='OUTPUT')return null;return ps.pwm?ps.duty/255:ps.out}
+var SEG4_DIG=['d1','d2','d3','d4'];
+P.seg4={pov:true,nm:'7-segment หลายหลัก (สแกน) + R + ทรานซิสเตอร์เลือกได้§Multi-digit 7-segment (multiplexed) with R and optional transistors',w:50,d:22,
+ dim:function(p){var n=p.v.digits||4;return [n*6.6+17,p.v.drv==='direct'?20:25]},
+ sig:['a','b','c','d','e','f','g','dp','d1','d2','d3','d4'],rail:{gnd:'gnd',vcc:'vcc'},
+ init:function(s){return {digits:s.digits||4,type:s.type||'cc',drv:s.drv||'npn',colon:s.colon||'dp',R:s.R||220}},
+ ctl:[{k:'digits',t:'sel',l:'จำนวนหลัก§Digits',o:[2,3,4],ol:function(k){return k+' '+tx('หลัก§digits')},rebuild:1},
+      {k:'type',t:'sel',l:'ชนิดจอ§Display type',o:['cc','ca'],ol:function(k){return k==='cc'?tx('คอมมอนแคโทด (ขั้วร่วม −)§Common cathode (shared −)'):tx('คอมมอนแอโนด (ขั้วร่วม +)§Common anode (shared +)')},rebuild:1},
+      {k:'drv',t:'sel',l:'ตัวเลือกหลักขับด้วย§Digit select driven by',o:['direct','npn'],ol:function(k){return k==='direct'?tx('ต่อขา MCU ตรง ๆ (ไม่มีทรานซิสเตอร์)§Straight from the MCU pin (no transistor)'):tx('ทรานซิสเตอร์ (NPN สำหรับ CC / PNP สำหรับ CA)§Transistor (NPN for CC / PNP for CA)')},rebuild:1},
+      {k:'colon',t:'sel',l:'จุด DP ของหลักที่ 2§DP of digit 2',o:['dp','colon'],ol:function(k){return k==='dp'?tx('จุดทศนิยมธรรมดา§Ordinary decimal point'):tx('เป็นโคลอน ":" (จอนาฬิกา)§A colon ":" (clock display)')}},
+      {k:'R',t:'res',l:'R ต่ออนุกรมแต่ละเซกเมนต์§Series R per segment'}],
+ rebuild:['R'],
+ build:function(p){
+  var n=p.v.digits||4,g=new THREE.Group(),pin={},wires=[],W=n*6.6+2,ox=W/2+3.5,tr=p.v.drv!=='direct',dW=n*6.6+17,dD=tr?25:20;p.m.res=[];
+  for(var i=0;i<8;i++){var r=mkRes(p.v.R);r.scale.set(0.66,0.66,0.66);r.position.set(-dW/2+3.2,0.9,-dD/2+3+i*1.55);g.add(r);p.m.res.push(r);pin[SEGN[i]]=[-dW/2+0.6,0.9,-dD/2+3+i*1.55];wires.push(wireI([-dW/2+5.3,0.9,-dD/2+3+i*1.55],[-dW/2+9.2,0.9,-dD/2+3+i*1.55],0xffcc55))}
+  var cx=dW/2-W/2-1.5;g.add(box(W,1.6,9.2,0x1a1a1a,cx,1.0,-dD/2+7.2));
+  var cv=document.createElement('canvas');cv.width=n*200;cv.height=300;p.m.cv=cv;p.m.tex=new THREE.CanvasTexture(cv);
+  var pl=new THREE.Mesh(new THREE.PlaneGeometry(W-1,(W-1)*300/(n*200)),new THREE.MeshBasicMaterial({map:p.m.tex}));pl.rotation.x=-Math.PI/2;pl.position.set(cx,1.82,-dD/2+7.2);g.add(pl);
+  var zb=dD/2-1.2;
+  for(var d=0;d<n;d++){var x=cx-W/2+2.2+d*6.6+1.6;
+    if(tr){ // transistor: body + 3 leads + base resistor
+      g.add(box(1.5,1.2,1.1,0x111111,x,0.9,zb-4.6));var rr=mkRes(1000);rr.scale.set(0.6,0.6,0.6);rr.rotation.y=Math.PI/2;rr.position.set(x-1.6,0.9,zb-1.5);g.add(rr);
+      var tl=H.text(p.v.type==='cc'?'NPN':'PNP',2.4,0.9,{size:.5,color:'#555'});tl.position.set(x,0.03,zb-6.4);g.add(tl);
+      wires.push(wireI([x,0.9,zb-3.8],[x,0.9,zb-0.5],0x888888));pin[SEG4_DIG[d]]=[x-2.6,0.9,zb]}
+    else{pin[SEG4_DIG[d]]=[x,0.9,zb-3.4];wires.push(wireI([x,0.9,zb-3.4],[x,0.9,-dD/2+11.8],0xffcc55))}}
+  pin.gnd=[dW/2-3,0.9,zb];pin.vcc=[dW/2-0.8,0.9,zb];
+  var t1=H.text('GND',2,0.9,{size:.5,color:'#333'});t1.position.set(dW/2-3,0.03,zb+1.2);g.add(t1);var t2=H.text('VCC',2,0.9,{size:.5,color:'#333'});t2.position.set(dW/2-0.8,0.03,zb+1.2);g.add(t2);
+  if(!p.st.acc){p.st.acc=[];for(var q=0;q<4;q++)p.st.acc.push(new Array(8).fill(0));p.st.lastT=0}
+  return {g:g,pin:pin,wires:wires,lbl:n+'-digit 7-seg '+(p.v.type==='cc'?'CC':'CA')+(tr?' + '+(p.v.type==='cc'?'NPN':'PNP'):'')}},
+ flush:function(p,X,now){var s=p.st;if(!s.acc){s.acc=[];for(var q=0;q<4;q++)s.acc.push(new Array(8).fill(0));s.lastT=now}
+  var dt=now-s.lastT;if(dt<=0){s.lastT=Math.max(s.lastT,now);return}s.lastT=now;
+  var n=p.v.digits||4,cc=p.v.type==='cc',tr=p.v.drv!=='direct',V=X.bd.v,R=p.v.R,Ion=Math.max(0,(V-2.0)/Math.max(0.5,R+X.bd.rpin))*1000,k=1-Math.exp(-dt/22),lit=[],imaxT=0,warn=0,cur=0;
+  var segOn=[],ns=0;for(var i=0;i<8;i++){var lv=lvlOf(X,p.pins[SEGN[i]]);var on=lv===null?0:(cc?lv>0.5:lv<0.5);segOn.push(on?1:0);if(on)ns++}
+  var ovl=1;
+  for(var d=0;d<n;d++){var dl=lvlOf(X,p.pins[SEG4_DIG[d]]),en=0;if(dl!==null){en=cc?(tr?dl>0.5:dl<0.5):(tr?dl<0.5:dl>0.5)}
+    if(en&&!tr){var I=ns*Ion;cur=Math.max(cur,I);var lim=X.bd.imax||20;if(I>lim){ovl=Math.min(ovl,lim/I);warn=1}}
+    if(en&&tr){cur=Math.max(cur,ns*Ion)}
+    for(var j=0;j<8;j++){var v=(en&&segOn[j])?ovl:0;s.acc[d][j]=s.acc[d][j]*(1-k)+v*k}}
+  s.cur=cur;s.warn=warn;s.dirty=1},
+ idle:function(p){var s=p.st;if(s.acc)s.acc.forEach(function(a){a.fill(0)});s.dirty=1},
+ tick:function(p,X){},
+ vis:function(p){var s=p.st;if(!s.acc||!p.m.cv)return;var n=p.v.digits||4,c=p.m.cv.getContext('2d');c.fillStyle='#120606';c.fillRect(0,0,n*200,300);
+  for(var d=0;d<n;d++)drawDigit(c,d*200,function(k){var b=s.acc[d][SEGN.indexOf(k)];return clamp(Math.pow(b,0.6)*1.7,0,1)},(d===1&&p.v.colon==='colon')?'colon':'dp');
+  p.m.tex.needsUpdate=true},
+ info:function(p){var s=p.st,cc=p.v.type==='cc',tr=p.v.drv!=='direct',out=[];
+  out.push(info(tx('โค้ดต้องตั้ง§Code must use'),'SEG_ON = '+(cc?'HIGH':'LOW')+' · DIG_ON = '+((cc?tr:!tr)?'HIGH':'LOW')));
+  out.push(info(tx('กระแสสูงสุดที่ไหลผ่านขาเลือกหลัก§Peak current through the digit pin'),'≈ '+Math.round(s.cur||0)+' mA'));
+  if(!tr)out.push(info(tx('คำเตือน§Warning'),s.warn?tx('เกินกระแสที่ขา MCU รับได้! จอมืดลง ใช้ทรานซิสเตอร์§Over the MCU pin limit! The display dims. Use a transistor'):tx('ขา MCU ต้องรับกระแสรวมทุกเซกเมนต์ของหลักนั้น§The MCU pin carries all segments of the lit digit'),s.warn?'err':'mut'));
+  else out.push(info('',tx('ทรานซิสเตอร์รับกระแสแทน ขา MCU ใช้แค่ไม่กี่ mA ที่ฐาน§The transistor carries the current; the MCU pin only supplies a few mA to the base'),'mut'));
+  out.push(info('',tx('ต้องต่อ '+(cc?'GND':'VCC')+' เข้าตัวทรานซิสเตอร์ (ถ้าใช้) ขา '+(cc?'VCC':'GND')+' ไม่ได้ใช้§Connect '+(cc?'GND':'VCC')+' to the transistors (if used); the other rail is unused'),'mut'));
+  return out}};
+
+/* TM1637 4-digit module (2-wire) */
+var TM_FONT=[0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F];
+P.tm1637={nm:'โมดูลจอ 7-segment 4 หลัก TM1637 (2 สาย CLK/DIO)§TM1637 4-digit 7-segment module (2 wires CLK/DIO)',w:26,d:13,sig:['clk','dio'],rail:{vcc:'vcc',gnd:'gnd'},
+ init:function(s){return {colon:s.colon||'colon'}},in0:{},
+ ctl:[{k:'colon',t:'sel',l:'ชนิดโมดูล§Module type',o:['colon','dp'],ol:function(k){return k==='colon'?tx('แบบนาฬิกา (มีโคลอน :)§Clock type (has colon)'):tx('แบบมีจุดทศนิยมทุกหลัก§Decimal-point type')}}],
+ build:function(p){var g=new THREE.Group(),pin={};g.add(box(24,1.0,10.5,0x1c3f8f,0,0.6,0));g.add(box(16.5,1.0,6.5,0x1a1a1a,1.8,1.5,-0.8));
+  var cv=document.createElement('canvas');cv.width=800;cv.height=300;p.m.cv=cv;p.m.tex=new THREE.CanvasTexture(cv);var pl=new THREE.Mesh(new THREE.PlaneGeometry(15.4,5.8),new THREE.MeshBasicMaterial({map:p.m.tex}));pl.rotation.x=-Math.PI/2;pl.position.set(1.8,2.05,-0.8);g.add(pl);
+  var nm=['gnd','vcc','dio','clk'];nm.forEach(function(k,i){pin[k]=[-11.2,1.3,-3.2+i*2.1];g.add(box(1.4,0.4,1.4,0xd8b34a,-11.2,1.15,-3.2+i*2.1));var t=H.text(k.toUpperCase(),2.2,0.8,{size:.5,color:'#fff'});t.position.set(-9.3,1.2,-3.2+i*2.1);g.add(t)});
+  if(!p.st.seg)p.st.seg=[0,0,0,0];p.st.bri=7;p.st.on=1;return {g:g,pin:pin,lbl:'TM1637'}},
+ vis:function(p){var s=p.st;if(!s.seg||!p.m.cv)return;var c=p.m.cv.getContext('2d');c.fillStyle='#120606';c.fillRect(0,0,800,300);var b=s.on?0.35+0.65*(s.bri/7):0;
+  for(var d=0;d<4;d++){var by=s.seg[d]||0;drawDigit(c,d*200,function(k){var i=SEGN.indexOf(k);return (by>>i)&1?b:0},(d===1&&p.v.colon==='colon')?'colon':'dp')}p.m.tex.needsUpdate=true},
+ hubCall:function(p,o,m,a){var s=p.st;if(!s.seg){s.seg=[0,0,0,0];s.bri=7;s.on=1}
+  function arr(x){if(Array.isArray(x))return x;if(x&&x.a)return x.a;if(x&&x.v)return x.v;return []}
+  switch(m){
+   case 'setBrightness':s.bri=clamp(a[0]|0,0,7);s.on=(a.length<2||a[1])?1:0;return 0;
+   case 'clear':s.seg=[0,0,0,0];return 0;
+   case 'encodeDigit':return TM_FONT[(a[0]|0)%10];
+   case 'setSegments':{var sg=arr(a[0]),len=a.length>1?a[1]|0:4,pos=a.length>2?a[2]|0:0;for(var i=0;i<len&&pos+i<4;i++)s.seg[pos+i]=(sg[i]||0)&255;return 0}
+   case 'showNumberDec':case 'showNumberDecEx':{var ex=m==='showNumberDecEx',num=a[0]|0,dots=ex?(a[1]|0):0,lz=ex?a[2]:a[1],len=ex?(a.length>3?a[3]|0:4):(a.length>2?a[2]|0:4),pos=ex?(a.length>4?a[4]|0:0):(a.length>3?a[3]|0:0);
+     var neg=num<0,v=Math.abs(num),txt=String(v);if(neg)txt='-'+txt;while(txt.length<len)txt=(lz?'0':' ')+txt;if(txt.length>len)txt=txt.slice(-len);
+     for(var q=0;q<len&&pos+q<4;q++){var ch=txt[q],b=ch==='-'?0x40:(ch===' '?0:TM_FONT[+ch]);if(dots&(0x80>>q))b|=0x80;s.seg[pos+q]=b}return 0}}
+  return 0}};
+
+/* ---------- voltage source + divider (for ADC lessons) ---------- */
+P.vsrc={nm:'แหล่งแรงดัน 0–30 V + ตัวแบ่งแรงดัน R1/R2§0-30 V source + voltage divider R1/R2',w:16,d:10,sig:['sig'],rail:{gnd:'gnd'},
+ init:function(s){return {R1:s.R1||20000,R2:s.R2||10000}},
+ ctl:[{k:'R1',t:'res',l:'R1 (ตัวบน ต่อกับแหล่งแรงดัน)§R1 (top, to the source)'},{k:'R2',t:'res',l:'R2 (ตัวล่าง ต่อ GND)§R2 (bottom, to GND)'},{k:'vin',t:'range',min:0,max:30,step:0.1,l:'แรงดันที่ต้องการวัด (V)§Voltage to measure (V)',lo:'0 V',hi:'30 V'}],
+ in0:{vin:12},
+ build:function(p){var g=new THREE.Group();g.add(box(7,1.4,6,0x2b3a55,-3.5,0.8,0));var t=H.text('IN',3,1.2,{size:.8,color:'#fff'});t.position.set(-5,1.55,-1.6);g.add(t);
+  var r1=mkRes(p.v.R1);r1.scale.set(.8,.8,.8);r1.rotation.y=Math.PI/2;r1.position.set(1.5,0.9,-2);g.add(r1);var r2=mkRes(p.v.R2);r2.scale.set(.8,.8,.8);r2.rotation.y=Math.PI/2;r2.position.set(1.5,0.9,1.8);g.add(r2);
+  var w=[wireI([-0.6,0.9,-3.6],[1.5,0.9,-3.2],0xff6a5a),wireI([1.5,0.9,-0.8],[1.5,0.9,0.4],0x6ad1ff),wireI([1.5,0.9,3.2],[5.5,0.9,3.2],0x222222)];
+  var lb=H.text('R1',1.6,.8,{size:.5,color:'#333'});lb.position.set(3.4,0.03,-2);g.add(lb);var lb2=H.text('R2',1.6,.8,{size:.5,color:'#333'});lb2.position.set(3.4,0.03,1.8);g.add(lb2);
+  return {g:g,pin:{sig:[5.5,0.9,0],gnd:[5.5,0.9,3.2]},wires:w,lbl:'Vin / R1 R2'}},
+ aread:function(p,role,X){var vo=p.in.vin*p.v.R2/(p.v.R1+p.v.R2),V=X.bd.v;p.st.vo=vo;if(p.st.dead)return 0;return clamp(vo/V,0,1)},
+ tick:function(p,X){var vo=p.in.vin*p.v.R2/(p.v.R1+p.v.R2),V=X.bd.v,now=X.now();p.st.vo=vo;
+  if(vo>V+0.6){if(!p.st.tOver)p.st.tOver=now;if(now-p.st.tOver>600)p.st.dead=1}else p.st.tOver=0},
+ info:function(p,X){var V=X.bd.v,vo=p.in.vin*p.v.R2/(p.v.R1+p.v.R2),cnt=Math.round(clamp(vo/V,0,1)*((1<<X.bd.adc)-1)),o=[];
+  o.push(info(tx('แรงดันเข้า ADC§Voltage at the ADC pin'),vo.toFixed(2)+' V  (= Vin × R2 / (R1+R2))'));
+  o.push(info(tx('ค่าที่ ADC ควรอ่านได้§Expected ADC reading'),cnt+' / '+((1<<X.bd.adc)-1)));
+  o.push(info(tx('อัตราส่วน§Ratio'),'1 : '+((p.v.R1+p.v.R2)/p.v.R2).toFixed(2)));
+  o.push(info(tx('กระแสผ่านตัวแบ่ง§Current through the divider'),(p.in.vin/(p.v.R1+p.v.R2)*1000).toFixed(2)+' mA'));
+  if(p.st.dead)o.push(info(tx('สถานะ§Status'),tx('ขา ADC เสียหายแล้ว! แรงดันเกิน VREF นานเกินไป (กด หยุด แล้ว รัน เพื่อเริ่มใหม่)§ADC pin damaged! The voltage stayed above VREF (press stop then run to restart)'),'err'));
+  else if(vo>V+0.6)o.push(info(tx('คำเตือน§Warning'),tx('แรงดันสูงกว่า VREF! ใช้ R1 ใหญ่ขึ้นหรือ R2 เล็กลง§Above VREF! Use a larger R1 or a smaller R2'),'err'));
+  else if(vo>V)o.push(info(tx('คำเตือน§Warning'),tx('เกิน VREF เล็กน้อย ค่าจะอิ่มตัวที่ค่าสูงสุด§A little above VREF: the reading saturates at the maximum'),'err'));
+  return o}};
+
 return P;
 })();
 
 /* ===== Circuit: turn a lab's component list into parts (electrical) and a laid-out 3D scene with real wires ===== */
 var CIRC=(function(){
 var H=G3;
-var ALIAS={led:'led',btn:'btn',pot:'pot',ldr:'ldr',temp:'temp',soil:'soil',us:'us',servo:'servo',relay:'relay',motor:'motor',buzzer:'buzzer',pir:'pir',rgb:'rgb',seg7:'seg7',ntc:'ntc',dht:'dht',lcd:'lcd',neo:'neo',joy:'joy',enc:'enc',ir:'ir',flame:'flame',gas:'gas',sound:'sound',keypad4:'keypad4',keypad3:'keypad3',dmx:'dmx',dmxl:'dmxl',hmi:'hmi',hub:'hub'};
+var ALIAS={led:'led',btn:'btn',pot:'pot',ldr:'ldr',temp:'temp',soil:'soil',us:'us',servo:'servo',relay:'relay',motor:'motor',buzzer:'buzzer',pir:'pir',rgb:'rgb',seg7:'seg7',ntc:'ntc',dht:'dht',lcd:'lcd',neo:'neo',joy:'joy',enc:'enc',ir:'ir',flame:'flame',gas:'gas',sound:'sound',keypad4:'keypad4',keypad3:'keypad3',dmx:'dmx',dmxl:'dmxl',hmi:'hmi',hub:'hub',seg4:'seg4',vsrc:'vsrc',tm1637:'tm1637'};
 function copy(o){var r={};Object.keys(o||{}).forEach(function(k){r[k]=o[k]});return r}
 function resetState(p){p.st={};if(p.type==='lcd'&&p.drawLcd){p.st.buf=[' '.repeat(16).split(''),' '.repeat(16).split('')];p.st.bl=1;p.st.cx=0;p.st.cy=0;p.drawLcd()}}
 /* ---- parts (no 3D needed; used by the simulator) ---- */
@@ -1884,6 +2224,7 @@ function assign(lab,board){
   if(usesI2C(lab)&&board.i2c){used[board.i2c.sda]=1;used[board.i2c.scl]=1}
   Object.keys(lab.roles).forEach(function(r){
     var kind=lab.roles[r],pool=board.pools[kind]||[],pick=null,i;
+    if(lab.fixed&&lab.fixed[r]){used[lab.fixed[r]]=1;out[r]=lab.fixed[r];return}
     for(i=0;i<pool.length;i++){if(!used[pool[i]]){pick=pool[i];break}}
     if(pick===null&&kind!=='ai'){var all=(kind==='pwm'?board.pools.pwm:board.gp).concat(board.gp||[]);for(i=0;i<all.length;i++){if(!used[all[i]]){pick=all[i];break}}}
     if(pick===null)pick='?';
@@ -1987,12 +2328,21 @@ function mqttConnect(o,a){
   var id=String(a[0]||''),user=a.length>1?String(a[1]):'',pw=a.length>2?String(a[2]):'';
   if(cfg.kind==='netpie'){var bad=function(x){return !x||/^(YOUR|xxx|<)/i.test(x)};if(bad(id)||bad(user)||bad(pw)){o.st=5;netLog('err','CONNECT','NETPIE ปฏิเสธ: ClientID / Token / Secret ไม่ถูกต้อง§NETPIE refused: bad ClientID / Token / Secret');return 0}}
   o.connected=1;o.st=0;netLog('sys','CONNECT','client='+id+(user?' user='+user.slice(0,4)+'…':''));return 1}
+function povFlush(){if(!Sx.pov)return;var t=Sx.vt;Sx.parts.forEach(function(p){if(p.def&&p.def.flush)p.def.flush(p,X,t)})}
+
+var AVRMAP={B:function(b){return String(8+b)},D:function(b){return String(b)},C:function(b){return 'A'+b}},AVRN={B:6,D:8,C:6};
+function regPin(port,b){return AVRMAP[port](b)}
+function regApply(port){for(var b=0;b<AVRN[port];b++){var id=regPin(port,b),dd=(Sx.regs['DDR'+port]>>b)&1,po=(Sx.regs['PORT'+port]>>b)&1;
+  if(dd){hw.pinMode(id,'OUTPUT');hw.dWrite(id,po)}else hw.pinMode(id,po?'INPUT_PULLUP':'INPUT')}}
 var hw={
   builtin:null,sIn:[],
-  now:function(){return (performance.now()-Sx.t0)*Sx.speed},
-  pinMode:function(id,m){var p=pin(id);p.mode=m;if(m==='INPUT_PULLUP'||m==='INPUT'){p.out=0;p.duty=0;}},
-  dWrite:function(id,v){var p=pin(id);p.out=v;p.duty=v?255:0;p.pwm=false},
-  aWrite:function(id,v){var p=pin(id);v=Math.max(0,Math.min(255,Math.round(v)));if(!isPwm(id)){v=v>127?255:0;p.duty=v;p.out=v?1:0;p.pwm=false;return}p.duty=v;p.out=v>127?1:0;p.pwm=true},
+  now:function(){return Sx.pov?Sx.vt:(performance.now()-Sx.t0)*Sx.speed},
+  avr:false,regs:null,
+  regR:function(n){var port=n[n.length-1];if(n.indexOf('PIN')===0){var v=0;for(var b=0;b<AVRN[port];b++)if(hw.dRead(regPin(port,b)))v|=1<<b;return v}return Sx.regs[n]||0},
+  regW:function(n,v){var port=n[n.length-1];if(n.indexOf('PIN')===0){Sx.regs['PORT'+port]=(Sx.regs['PORT'+port]^v)&255;regApply(port);return}Sx.regs[n]=v&255;regApply(port)},
+  pinMode:function(id,m){povFlush();var p=pin(id);p.mode=m;if(m==='INPUT_PULLUP'||m==='INPUT'){p.out=0;p.duty=0;}},
+  dWrite:function(id,v){povFlush();var p=pin(id);p.out=v;p.duty=v?255:0;p.pwm=false},
+  aWrite:function(id,v){povFlush();var p=pin(id);v=Math.max(0,Math.min(255,Math.round(v)));if(!isPwm(id)){v=v>127?255:0;p.duty=v;p.out=v?1:0;p.pwm=false;return}p.duty=v;p.out=v>127?1:0;p.pwm=true},
   dRead:function(id){var p=pin(id);if(p.mode==='OUTPUT')return p.out;var l=onPin(id);
     for(var i=0;i<l.length;i++){var d=l[i].p.def;if(d.dread){var r=d.dread(l[i].p,l[i].role,p.mode,X);if(r!==undefined)return r}}
     return p.mode==='INPUT_PULLUP'?1:0},
@@ -2017,6 +2367,7 @@ var hw={
   objNew:function(o){
     if(o.obj==='PubSubClient'){o.connected=0;o.st=-1;o.host='';o.port=1883;return}
     if(o.obj==='WiFiClientSecure'||o.obj==='WiFiClient'){o.ca=0;o.cert=0;o.key=0;return}
+    if(o.obj==='TM1637Display'){o.part=partOfType('tm1637',o.args[0]);return}
     if(o.obj==='MatrixPanel_I2S_DMA'){o.part=partOfType('hub');o.cx=0;o.cy=0;o.col=0xFFFF;o.ts=1;return}
     if(o.obj==='LedControl'){o.part=partOfType('dmx',o.args[0])||partOfType('dmxl',o.args[0]);return}
     if(o.obj==='DHT')o.part=partOfType('dht',o.args[0]);
@@ -2037,6 +2388,7 @@ var hw={
         case 'subscribe':if(!o.connected)return 0;if(NET.subs.indexOf(String(a[0]))<0)NET.subs.push(String(a[0]));netLog('sys','SUBSCRIBE',String(a[0]));return 1;
         case 'unsubscribe':return 1}
       return 0}
+    if(o.obj==='TM1637Display'){if(!p||!p.def.hubCall)return 0;return p.def.hubCall(p,o,m,a)}
     if(o.obj==='MatrixPanel_I2S_DMA'){
       if(!p||!p.def.hubCall)return 0;return p.def.hubCall(p,o,m,a)}
     if(o.obj==='LedControl'){
@@ -2104,16 +2456,24 @@ function audioTick(){
   var f=0;Sx.parts.forEach(function(c){if(c.type==='buzzer'&&c.st.f)f=c.st.f});
   if(f){osc.frequency.value=f;gain.gain.value=0.04}else gain.gain.value=0;
 }
-function tickParts(){X.bd=Sx.board;Sx.parts.forEach(function(p){if(p.def.tick)p.def.tick(p,X);if(p.type==='lcd'&&p.st.dirty&&p.drawLcd){p.drawLcd();p.st.dirty=0}})}
+function tickParts(){X.bd=Sx.board;Sx.parts.forEach(function(p){if(Sx.pov&&p.def.flush){if(Sx.running)p.def.flush(p,X,Sx.vt);else if(p.def.idle)p.def.idle(p)}if(p.def.tick)p.def.tick(p,X);if(p.type==='lcd'&&p.st.dirty&&p.drawLcd){p.drawLcd();p.st.dirty=0}})}
+function realNow(){return (performance.now()-Sx.t0)*Sx.speed}
+function runVm(){
+  if(!(Sx.running&&Sx.vm&&!Sx.vm.done))return;
+  if(!Sx.pov){var t=performance.now(),n=0;while(performance.now()-t<6&&n<3000){Sx.vm.run(hw.now());n++;if(Sx.vm.done)break;if(hw.now()<Sx.vm.waitUntil)break}return}
+  var real=realNow(),t2=performance.now(),k=0;
+  while(Sx.vt<real&&k<6000&&(performance.now()-t2<8||typeof window==='undefined')){
+    Sx.vm.run(Sx.vt);k++;if(Sx.vm.done)break;
+    if(Sx.vt<Sx.vm.waitUntil)Sx.vt=Math.min(real,Sx.vm.waitUntil);
+    else if(k>=5999)break}
+  if(!Sx.vm.done&&Sx.vt<real&&Sx.vt>=Sx.vm.waitUntil&&k>=6000)Sx.vt=real}
 function frame(){
   var now=performance.now();var dt=Math.min(0.1,(now-last)/1000)*Sx.speed;last=now;X.bd=Sx.board;
   tickParts();
   if(Sx.running&&Sx.vm&&!Sx.vm.done){
     physics(dt);
-    var t=performance.now();
     try{
-      var n=0;
-      while(performance.now()-t<6&&n<3000){Sx.vm.run(hw.now());n++;if(Sx.vm.done)break;if(hw.now()<Sx.vm.waitUntil)break}
+      runVm();
     }catch(e){Sx.err=String(e.message||e);Sx.running=false;if(SIM.onState)SIM.onState()}
   }
   audioTick();
@@ -2121,13 +2481,268 @@ function frame(){
   requestAnimationFrame(frame);
 }
 function start(src){
-  try{Sx.vm=compile(src);Sx.t0=performance.now();Sx.running=true;Sx.err='';}catch(e){Sx.err=String(e.message||e);Sx.running=false;Sx.vm=null}
+  try{Sx.regs={};hw.avr=(['uno','nano','dip328'].indexOf(Sx.board.id)>=0);Sx.vm=compile(src);Sx.t0=performance.now();Sx.vt=0;Sx.pov=Sx.parts.some(function(p){return p.def&&p.def.pov});Sx.running=true;Sx.err='';}catch(e){Sx.err=String(e.message||e);Sx.running=false;Sx.vm=null}
   if(SIM.onState)SIM.onState();
 }
 function stop(){Sx.running=false;Object.keys(Sx.pins).forEach(function(k){var p=Sx.pins[k];p.out=0;p.duty=0;p.tone=0});if(SIM.onState)SIM.onState()}
 if(typeof requestAnimationFrame!=='undefined')requestAnimationFrame(frame);
 function mqttSend(topic,payload){NET.inbox.push({topic:topic,payload:payload});netLog('down',topic,payload)}
-return {wifiStatus:wifiStatus,NET:NET,mqttSend:mqttSend,serialIn:serialIn,isPwm:isPwm,pinOptions:pinOptions,repin:repin,setManual:setManual,applyManual:applyManual,autoPower:autoPower,solve:solve,powerKind:powerKind,idOfLabel:idOfLabel,S:Sx,X:X,T:T,pin:pin,assign:assign,compatible:compatible,aiNeeded:aiNeeded,preamble:preamble,setup:setup,indexParts:indexParts,start:start,stop:stop,snd:snd,hw:hw,tickParts:tickParts,onFrame:null,onState:null};
+return {runVm:runVm,wifiStatus:wifiStatus,NET:NET,mqttSend:mqttSend,serialIn:serialIn,isPwm:isPwm,pinOptions:pinOptions,repin:repin,setManual:setManual,applyManual:applyManual,autoPower:autoPower,solve:solve,powerKind:powerKind,idOfLabel:idOfLabel,S:Sx,X:X,T:T,pin:pin,assign:assign,compatible:compatible,aiNeeded:aiNeeded,preamble:preamble,setup:setup,indexParts:indexParts,start:start,stop:stop,snd:snd,hw:hw,tickParts:tickParts,onFrame:null,onState:null};
+})();
+
+/* ===== Teaching layer: flowchart + pseudo-code + function glossary + block reading + think/challenge ===== */
+(function(){
+var S=SIM.S,T=SIM.T;
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function L(th,en){return S.lang==='th'?th:en}
+function clip(s,n){s=String(s).replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1)+'…':s}
+
+/* ---------- function dictionary ---------- */
+var FN={
+pinMode:{sig:'pinMode(pin, mode)',th:'ตั้งว่าขานี้เป็นเอาต์พุต (OUTPUT) หรืออินพุต (INPUT / INPUT_PULLUP)',en:'Sets a pin as output (OUTPUT) or input (INPUT / INPUT_PULLUP)',ex:'pinMode(LED, OUTPUT);',w:'ลืมตั้งโหมด = ไฟไม่ติด/อ่านค่ามั่ว§Forgetting it = LED stays dark / random reads'},
+digitalWrite:{sig:'digitalWrite(pin, HIGH|LOW)',th:'ส่งระดับสัญญาณ HIGH (แรงดัน VCC) หรือ LOW (0 V) ออกขาเอาต์พุต',en:'Drives an output pin HIGH (VCC) or LOW (0 V)',ex:'digitalWrite(LED, HIGH);',w:'ขานั้นต้องเป็น OUTPUT ก่อน§The pin must be OUTPUT first'},
+digitalRead:{sig:'int digitalRead(pin)',th:'อ่านระดับขา ได้ HIGH (1) หรือ LOW (0)',en:'Reads a pin: HIGH (1) or LOW (0)',ex:'int v = digitalRead(BTN);',w:'ขาลอยอ่านมั่ว ใช้ INPUT_PULLUP§A floating pin reads randomly: use INPUT_PULLUP'},
+analogRead:{sig:'int analogRead(pin)',th:'อ่านแรงดันที่ขา แปลงเป็นตัวเลข 0..ADC_MAX (ADC)',en:'Reads the voltage on a pin as a number 0..ADC_MAX (ADC)',ex:'int raw = analogRead(POT);',w:'แรงดันเกิน VREF ทำลายขา§A voltage above VREF damages the pin'},
+analogWrite:{sig:'analogWrite(pin, 0..255)',th:'ส่ง PWM: เปิด-ปิดเร็ว ๆ ให้แรงดันเฉลี่ยเป็นสัดส่วน 0–255',en:'Outputs PWM: fast on/off so the average voltage is proportional to 0-255',ex:'analogWrite(LED, 128);',w:'ใช้ได้เฉพาะขา PWM§Only on PWM-capable pins'},
+delay:{sig:'delay(ms)',th:'หยุดรอเป็นมิลลิวินาที (ระหว่างนั้นโปรแกรมทำอย่างอื่นไม่ได้)',en:'Pauses for ms milliseconds (nothing else can run meanwhile)',ex:'delay(500);',w:'อย่าใช้ในงานที่ต้องตอบสนองเร็ว ใช้ millis() แทน§Avoid in responsive programs; use millis()'},
+delayMicroseconds:{sig:'delayMicroseconds(us)',th:'หยุดรอเป็นไมโครวินาที',en:'Pauses for microseconds',ex:'delayMicroseconds(10);',w:''},
+millis:{sig:'unsigned long millis()',th:'เวลาที่ผ่านไปตั้งแต่เปิดเครื่อง (มิลลิวินาที) ใช้จับเวลาโดยไม่หยุดโปรแกรม',en:'Milliseconds since power-up; time things without blocking',ex:'if (millis() - last >= 1000) { … }',w:'ใช้ unsigned long และลบแบบ now - last§Use unsigned long and subtract as now - last'},
+micros:{sig:'unsigned long micros()',th:'เวลาตั้งแต่เปิดเครื่องเป็นไมโครวินาที',en:'Microseconds since power-up',ex:'unsigned long t = micros();',w:''},
+map:{sig:'long map(x, inLo, inHi, outLo, outHi)',th:'แปลงตัวเลขจากช่วงหนึ่งไปอีกช่วงหนึ่งแบบเส้นตรง',en:'Linearly rescales a number from one range to another',ex:'map(raw, 0, ADC_MAX, 0, 255)',w:'ใช้เลขจำนวนเต็ม ผลจะถูกตัดทศนิยม§Integer math: decimals are truncated'},
+constrain:{sig:'constrain(x, lo, hi)',th:'บังคับค่าให้อยู่ในช่วง lo..hi',en:'Clamps a value into lo..hi',ex:'duty = constrain(duty, 0, 255);',w:''},
+min:{sig:'min(a, b)',th:'ค่าที่น้อยกว่า',en:'The smaller value',ex:'min(a, b)',w:''},
+max:{sig:'max(a, b)',th:'ค่าที่มากกว่า',en:'The larger value',ex:'max(a, b)',w:''},
+abs:{sig:'abs(x)',th:'ค่าสัมบูรณ์ (ตัดเครื่องหมายลบ)',en:'Absolute value',ex:'abs(a - b)',w:''},
+sqrt:{sig:'sqrt(x)',th:'รากที่สอง',en:'Square root',ex:'sqrt(16)',w:''},
+pow:{sig:'pow(base, exp)',th:'ยกกำลัง',en:'Power',ex:'pow(2, 10)',w:''},
+random:{sig:'random(min, max)',th:'สุ่มจำนวนเต็ม (min ถึง max-1)',en:'Random integer (min to max-1)',ex:'random(1, 7)',w:''},
+tone:{sig:'tone(pin, freq[, ms])',th:'สร้างเสียงความถี่ freq Hz ออกลำโพง/บัซเซอร์',en:'Generates a freq Hz tone for a speaker/buzzer',ex:'tone(BUZ, 1000, 200);',w:'บัซเซอร์แบบมีวงจรในตัว (active) ไม่ต้องใช้ tone§An active buzzer needs no tone()'},
+noTone:{sig:'noTone(pin)',th:'หยุดเสียง',en:'Stops the tone',ex:'noTone(BUZ);',w:''},
+pulseIn:{sig:'pulseIn(pin, level)',th:'วัดความกว้างพัลส์ (µs) ใช้กับเซนเซอร์อัลตราโซนิก',en:'Measures a pulse width (µs); used with ultrasonic sensors',ex:'pulseIn(ECHO, HIGH)',w:''},
+shiftOut:{sig:'shiftOut(data, clk, order, val)',th:'ส่งข้อมูลทีละบิตออกไปยังชิปเลื่อนบิต เช่น 74HC595',en:'Shifts out a byte bit by bit, e.g. to a 74HC595',ex:'shiftOut(DATA, CLK, MSBFIRST, v);',w:''},
+bitRead:{sig:'bitRead(x, n)',th:'อ่านบิตที่ n ของตัวเลข',en:'Reads bit n of a number',ex:'bitRead(v, 3)',w:''},
+bitWrite:{sig:'bitWrite(x, n, b)',th:'เขียนบิตที่ n',en:'Writes bit n',ex:'bitWrite(v, 3, 1);',w:''},
+_BV:{sig:'_BV(n)',th:'สร้างเลขที่มีแค่บิต n เป็น 1 (= 1 << n) ใช้ตั้ง/ล้างบิตของรีจิสเตอร์',en:'A number with only bit n set (= 1 << n); used to set/clear register bits',ex:'PORTB |= _BV(PB0);',w:'|= ตั้งบิต, &= ~ ล้างบิต§|= sets a bit, &= ~ clears it'},
+'Serial.begin':{sig:'Serial.begin(baud)',th:'เปิดพอร์ตอนุกรมด้วยความเร็ว baud (ต้องตรงกับ Serial Monitor)',en:'Opens the serial port at the given baud rate (must match the Serial Monitor)',ex:'Serial.begin(115200);',w:'baud ไม่ตรง = ตัวอักษรเพี้ยน§Wrong baud = garbage characters'},
+'Serial.print':{sig:'Serial.print(value[, digits])',th:'ส่งข้อความ/ตัวเลขออก Serial Monitor (ไม่ขึ้นบรรทัดใหม่) ทศนิยมกำหนดจำนวนหลักได้',en:'Prints text/number to the Serial Monitor (no newline); for floats the 2nd argument sets decimals',ex:'Serial.print(volts, 2);',w:''},
+'Serial.println':{sig:'Serial.println(value)',th:'เหมือน print แต่ขึ้นบรรทัดใหม่ท้ายข้อความ',en:'Like print but adds a newline',ex:'Serial.println("hello");',w:''},
+'Serial.available':{sig:'int Serial.available()',th:'จำนวนไบต์ที่ส่งเข้ามาและยังไม่ได้อ่าน',en:'Number of received bytes waiting to be read',ex:'if (Serial.available()) { … }',w:''},
+'Serial.read':{sig:'int Serial.read()',th:'อ่านไบต์ที่ส่งเข้ามา 1 ตัว',en:'Reads one incoming byte',ex:'char c = Serial.read();',w:''},
+'Serial.parseInt':{sig:'long Serial.parseInt()',th:'อ่านเลขจำนวนเต็มจากข้อความที่ส่งเข้ามา',en:'Parses an integer from the incoming text',ex:'int n = Serial.parseInt();',w:''},
+'servo.attach':{sig:'servo.attach(pin)',th:'ผูกเซอร์โวกับขา',en:'Attaches a servo to a pin',ex:'servo.attach(SERVO);',w:''},
+'servo.write':{sig:'servo.write(angle)',th:'สั่งมุมเซอร์โวเป็นองศา 0–180',en:'Moves the servo to 0-180 degrees',ex:'servo.write(90);',w:'มุมสุดขอบอาจทำให้เซอร์โวกินกระแสสูงและสั่น§Extreme angles may draw high current and buzz'},
+'lcd.print':{sig:'lcd.print(text)',th:'เขียนข้อความลงจอ LCD ที่ตำแหน่งเคอร์เซอร์',en:'Writes text to the LCD at the cursor',ex:'lcd.print("Temp:");',w:''},
+'lcd.setCursor':{sig:'lcd.setCursor(col, row)',th:'ย้ายเคอร์เซอร์ไปคอลัมน์/แถวที่ต้องการ',en:'Moves the cursor to a column/row',ex:'lcd.setCursor(0, 1);',w:''},
+'lcd.clear':{sig:'lcd.clear()',th:'ล้างจอ',en:'Clears the display',ex:'lcd.clear();',w:'เรียกบ่อยทำให้จอกะพริบ§Calling it often makes the screen flicker'},
+attachInterrupt:{sig:'attachInterrupt(pin, isr, mode)',th:'ให้ฟังก์ชัน isr ทำงานทันทีเมื่อขาเปลี่ยนระดับ',en:'Runs isr immediately when the pin changes',ex:'attachInterrupt(digitalPinToInterrupt(2), onPulse, FALLING);',w:'ใน isr ห้าม delay/Serial§No delay/Serial inside an ISR'},
+strcmp:{sig:'strcmp(a, b)',th:'เปรียบเทียบสตริง ได้ 0 เมื่อเท่ากัน',en:'Compares strings; 0 means equal',ex:'if (strcmp(a, b) == 0)',w:''}
+};
+var KW={'if':1,'for':1,'while':1,'switch':1,'return':1,'sizeof':1,'else':1,'do':1};
+
+/* ---------- parsing the user's code into a tree ---------- */
+function stripBlock(src){return src.replace(/\/\*[\s\S]*?\*\//g,function(m){return m.replace(/[^\n]/g,' ')})}
+function findFuncs(src){
+  var out={},re=/(?:^|\n)\s*(?:void|int|bool|float|long|unsigned\s+long|char|byte|String|uint8_t|uint16_t|boolean)\s+(\w+)\s*\(([^)]*)\)\s*\{/g,m;
+  while((m=re.exec(src))){var st=m.index+m[0].length,d=1,i=st,q=null;
+    for(;i<src.length&&d>0;i++){var c=src[i];
+      if(q){if(c==='\\')i++;else if(c===q)q=null;continue}
+      if(c==='"'||c==="'"){q=c;continue}
+      if(c==='/'&&src[i+1]==='/'){while(i<src.length&&src[i]!=='\n')i++;continue}
+      if(c==='{')d++;else if(c==='}')d--}
+    if(d===0)out[m[1]]={name:m[1],args:m[2],body:src.slice(st,i-1),ln:src.slice(0,m.index).split('\n').length};
+  }
+  return out;
+}
+function P(text){this.s=text;this.i=0}
+P.prototype.ws=function(){var s=this.s;for(;;){while(this.i<s.length&&/\s/.test(s[this.i]))this.i++;if(s[this.i]==='/'&&s[this.i+1]==='/'){var e=s.indexOf('\n',this.i);this.i=e<0?s.length:e;continue}break}};
+P.prototype.trailing=function(){var s=this.s,j=this.i;while(j<s.length&&(s[j]===' '||s[j]==='\t'))j++;if(s[j]==='/'&&s[j+1]==='/'){var e=s.indexOf('\n',j);if(e<0)e=s.length;var t=s.slice(j+2,e).trim();this.i=e;return t}return ''};
+P.prototype.balanced=function(o,c){var s=this.s,d=0,st=this.i,q=null;for(;this.i<s.length;this.i++){var ch=s[this.i];if(q){if(ch==='\\')this.i++;else if(ch===q)q=null;continue}if(ch==='"'||ch==="'"){q=ch;continue}if(ch===o)d++;else if(ch===c){d--;if(d===0){this.i++;return s.slice(st+1,this.i-1)}}}return s.slice(st+1)};
+P.prototype.stmtText=function(){var s=this.s,st=this.i,d=0,q=null;for(;this.i<s.length;this.i++){var ch=s[this.i];if(q){if(ch==='\\')this.i++;else if(ch===q)q=null;continue}if(ch==='"'||ch==="'"){q=ch;continue}if(ch==='/'&&s[this.i+1]==='/'){break}if(ch==='('||ch==='[')d++;else if(ch===')'||ch===']')d--;else if(ch===';'&&d<=0){var t=s.slice(st,this.i).trim();this.i++;return t}else if(ch==='}'&&d<=0)break}return s.slice(st,this.i).trim()};
+P.prototype.block=function(){this.ws();if(this.s[this.i]==='{'){this.i++;var a=this.list('}');return a}var n=this.one();return n?[n]:[]};
+P.prototype.list=function(end){var a=[];for(;;){this.ws();if(this.i>=this.s.length)break;if(this.s[this.i]==='}'){this.i++;if(end==='}')break;continue}var n=this.one();if(!n)break;a.push(n)}return a};
+P.prototype.kw=function(w){this.ws();var re=new RegExp('^'+w+'\\b');if(re.test(this.s.slice(this.i,this.i+w.length+1))){return true}return false};
+P.prototype.one=function(){
+  this.ws();var s=this.s;if(this.i>=s.length)return null;
+  var rest=s.slice(this.i,this.i+12);
+  if(s[this.i]===';'){this.i++;return this.one()}
+  if(/^if\b/.test(rest)){this.i+=2;this.ws();var cond=this.balanced('(',')').trim();var cm=this.trailing();var th=this.block();this.ws();var el=null;if(/^else\b/.test(s.slice(this.i,this.i+5))){this.i+=4;el=this.block()}return {k:'if',c:clip(cond,80),cm:cm,t:th,e:el||[]}}
+  if(/^for\b/.test(rest)){this.i+=3;this.ws();var h=this.balanced('(',')');var cm2=this.trailing();var body=this.block();var parts=h.split(';');return {k:'loop',c:(parts.length>=3&&parts[1].trim()?parts[1].trim():'true'),pre:parts[0]?parts[0].trim():'',step:parts[2]?parts[2].trim():'',cm:cm2,body:body,f:1}}
+  if(/^while\b/.test(rest)){this.i+=5;this.ws();var c3=this.balanced('(',')').trim();var cm3=this.trailing();var b3=this.block();return {k:'loop',c:c3,cm:cm3,body:b3}}
+  if(/^do\b/.test(rest)){this.i+=2;var b4=this.block();this.ws();var c4='true';if(/^while\b/.test(s.slice(this.i,this.i+5))){this.i+=5;this.ws();c4=this.balanced('(',')').trim();this.ws();if(s[this.i]===';')this.i++}return {k:'loop',c:c4,body:b4,cm:''}}
+  if(/^switch\b/.test(rest)){this.i+=6;this.ws();var sw=this.balanced('(',')').trim();this.ws();if(s[this.i]==='{'){this.balanced('{','}')}return {k:'s',txt:'switch ('+sw+')',cm:''}}
+  if(s[this.i]==='{'){this.i++;var inner=this.list('}');return {k:'blk',body:inner}}
+  var t=this.stmtText(),cm5=this.trailing();if(!t&&!cm5){if(s[this.i]==='}')return null;this.i++;return this.one()}
+  return {k:'s',txt:t,cm:cm5};
+};
+function flat(a){var o=[];a.forEach(function(n){if(n.k==='blk')o=o.concat(flat(n.body));else o.push(n)});return o}
+function norm(a){return flat(a).map(function(n){if(n.k==='if'){n.t=norm(n.t);n.e=norm(n.e)}if(n.k==='loop')n.body=norm(n.body);return n})}
+function parseBody(body){var p=new P(stripBlock(body));return norm(p.list('EOF'))}
+
+/* ---------- human label for a statement ---------- */
+function stmtLabel(n){
+  var t=n.txt,m;
+  if(n.cm)return {l:clip(n.cm.replace(/^[-=>\s]+/,''),32),c:kindOf(t),full:n.cm+'   ['+t+']'};
+  if((m=t.match(/^delay\s*\((.*)\)$/)))return {l:L('รอ ','Wait ')+clip(m[1],14)+' ms',c:'wait',full:t};
+  if((m=t.match(/^digitalWrite\s*\(\s*([^,]+),\s*(.+)\)$/)))return {l:L('เขียนขา ','Write ')+clip(m[1],10)+' = '+clip(m[2],12),c:'out',full:t};
+  if((m=t.match(/^analogWrite\s*\(\s*([^,]+),\s*(.+)\)$/)))return {l:'PWM '+clip(m[1],8)+' = '+clip(m[2],14),c:'out',full:t};
+  if((m=t.match(/^pinMode\s*\(\s*([^,]+),\s*(.+)\)$/)))return {l:L('ตั้งขา ','Pin ')+clip(m[1],8)+' → '+clip(m[2],14),c:'cfg',full:t};
+  if((m=t.match(/^Serial\.begin/)))return {l:L('เปิด Serial','Start Serial'),c:'cfg',full:t};
+  if((m=t.match(/^Serial\.print(ln)?\s*\((.*)\)$/)))return {l:L('ส่ง Serial: ','Print: ')+clip(m[2],20),c:'out',full:t};
+  if((m=t.match(/^(?:[A-Za-z_][\w<>:\s\*]*\s)?(\w+)\s*=\s*(.*analogRead\s*\(\s*(\w+)\s*\).*)$/)))return {l:L('อ่าน ADC ','Read ADC ')+m[3]+' → '+m[1],c:'in',full:t};
+  if((m=t.match(/^(?:[A-Za-z_][\w<>:\s\*]*\s)?(\w+)\s*=\s*digitalRead\s*\(\s*(\w+)\s*\)/)))return {l:L('อ่านขา ','Read ')+m[2]+' → '+m[1],c:'in',full:t};
+  return {l:clip(t.replace(/\s*;$/,''),32),c:kindOf(t),full:t};
+}
+function kindOf(t){if(/analogRead|digitalRead|Serial\.read|pulseIn/.test(t))return 'in';if(/digitalWrite|analogWrite|Serial\.print|tone|servo\.write|lcd\./.test(t))return 'out';if(/delay/.test(t))return 'wait';if(/pinMode|\.begin|\.attach/.test(t))return 'cfg';return 'calc'}
+
+/* ---------- SVG flowchart layout ---------- */
+var BW=210,BH=32,DW=200,DH=50,GV=20,GH=26,LANE=34;
+function w(nodes){var m=BW;nodes.forEach(function(n){m=Math.max(m,wn(n))});return m}
+function wn(n){
+  if(n.k==='if'){var a=n.t.length?w(n.t):0,b=n.e.length?w(n.e):0;var tw=(a||BW*0.5)+(b||BW*0.5)+GH;return Math.max(DW,tw)}
+  if(n.k==='loop')return Math.max(w(n.body.length?n.body:[{k:'s'}]),DW)+2*LANE;
+  return BW}
+function arrow(o,x,y1,y2){o.push('<path class="fl-a" d="M'+x+' '+y1+' L'+x+' '+y2+'" marker-end="url(#fl-ar)"/>')}
+function txt(o,x,y,s,cls,full){o.push('<text x="'+x+'" y="'+y+'" class="'+(cls||'fl-t')+'" text-anchor="middle"><title>'+esc(full||s)+'</title>'+esc(s)+'</text>')}
+function seq(o,nodes,cx,y){
+  var first=true;
+  nodes.forEach(function(n){
+    if(!first){arrow(o,cx,y,y+GV);y+=GV}first=false;
+    y=one(o,n,cx,y)});
+  return y}
+function one(o,n,cx,y){
+  var i,lab;
+  if(n.k==='s'){lab=stmtLabel(n);o.push('<rect class="fl-b fl-'+lab.c+'" x="'+(cx-BW/2)+'" y="'+y+'" width="'+BW+'" height="'+BH+'" rx="7"/>');txt(o,cx,y+BH/2+4,lab.l,'fl-t',lab.full);return y+BH}
+  if(n.k==='if'){
+    o.push('<path class="fl-d" d="M'+cx+' '+y+' L'+(cx+DW/2)+' '+(y+DH/2)+' L'+cx+' '+(y+DH)+' L'+(cx-DW/2)+' '+(y+DH/2)+' Z"/>');
+    txt(o,cx,y+DH/2+4,clip(n.c,20),'fl-t fl-sm',(n.cm?n.cm+'   ':'')+'if ('+n.c+')');
+    var wt=n.t.length?w(n.t):BW*0.5,we=n.e.length?w(n.e):BW*0.5,tot=wt+we+GH,x0=cx-tot/2,cT=x0+wt/2,cE=x0+wt+GH+we/2;
+    var top=y+DH+GV;
+    o.push('<path class="fl-a" d="M'+(cx-DW/2)+' '+(y+DH/2)+' L'+cT+' '+(y+DH/2)+' L'+cT+' '+(n.t.length?top:top)+'" marker-end="url(#fl-ar)"/>');
+    o.push('<path class="fl-a" d="M'+(cx+DW/2)+' '+(y+DH/2)+' L'+cE+' '+(y+DH/2)+' L'+cE+' '+top+'" marker-end="url(#fl-ar)"/>');
+    txt(o,cx-DW/2-12,y+DH/2-6,L('ใช่','Yes'),'fl-y');txt(o,cx+DW/2+14,y+DH/2-6,L('ไม่','No'),'fl-n');
+    var bt=n.t.length?seq(o,n.t,cT,top):top,be=n.e.length?seq(o,n.e,cE,top):top;
+    var m=Math.max(bt,be)+GV;
+    o.push('<path class="fl-l" d="M'+cT+' '+bt+' L'+cT+' '+m+' L'+cx+' '+m+'"/>');
+    o.push('<path class="fl-l" d="M'+cE+' '+be+' L'+cE+' '+m+' L'+cx+' '+m+'"/>');
+    return m}
+  if(n.k==='loop'){
+    var isFor=!!n.f,bw=w(n.body.length?n.body:[{k:'s'}]);
+    var ytop=y;
+    if(isFor&&n.pre){o.push('<rect class="fl-b fl-cfg" x="'+(cx-BW/2)+'" y="'+y+'" width="'+BW+'" height="'+BH+'" rx="7"/>');txt(o,cx,y+BH/2+4,clip(n.pre,30),'fl-t',n.pre);arrow(o,cx,y+BH,y+BH+GV);y+=BH+GV}
+    var yd=y;
+    o.push('<path class="fl-d fl-lp" d="M'+cx+' '+yd+' L'+(cx+DW/2)+' '+(yd+DH/2)+' L'+cx+' '+(yd+DH)+' L'+(cx-DW/2)+' '+(yd+DH/2)+' Z"/>');
+    txt(o,cx,yd+DH/2+4,(isFor?'for: ':L('ทำซ้ำขณะ ','while '))+clip(n.c,14),'fl-t fl-sm',(n.cm?n.cm+'   ':'')+(isFor?'for':'while')+' ('+n.c+')');
+    var top2=yd+DH+GV;arrow(o,cx,yd+DH,top2);txt(o,cx+14,yd+DH+13,L('ใช่','Yes'),'fl-y');
+    var bb=n.body.length?seq(o,n.body,cx,top2):top2;
+    if(isFor&&n.step){arrow(o,cx,bb,bb+GV);bb+=GV;o.push('<rect class="fl-b fl-calc" x="'+(cx-BW/2)+'" y="'+bb+'" width="'+BW+'" height="'+BH+'" rx="7"/>');txt(o,cx,bb+BH/2+4,clip(n.step,30),'fl-t',n.step);bb+=BH}
+    var lx=cx-Math.max(bw,DW)/2-LANE/2,rx=cx+Math.max(bw,DW)/2+LANE/2,yb=bb+GV;
+    o.push('<path class="fl-l" d="M'+cx+' '+bb+' L'+cx+' '+yb+' L'+lx+' '+yb+' L'+lx+' '+(yd+DH/2)+' L'+(cx-DW/2-2)+' '+(yd+DH/2)+'" marker-end="url(#fl-ar)"/>');
+    var ex=yb+GV;
+    o.push('<path class="fl-l" d="M'+(cx+DW/2)+' '+(yd+DH/2)+' L'+rx+' '+(yd+DH/2)+' L'+rx+' '+ex+' L'+cx+' '+ex+'"/>');
+    txt(o,cx+DW/2+14,yd+DH/2-5,L('ไม่','No'),'fl-n');
+    return ex}
+  return y}
+function chartSvg(fn,nodes,isLoop){
+  var o=[],W=Math.max(w(nodes),BW)+40,cx=W/2,y=8;
+  o.push('<rect class="fl-b fl-st" x="'+(cx-70)+'" y="'+y+'" width="140" height="28" rx="14"/>');
+  txt(o,cx,y+18,isLoop?L('เริ่มรอบใหม่','Start of each loop'):L('เริ่ม ','Start ')+fn+'()','fl-t');
+  arrow(o,cx,y+28,y+28+GV);y+=28+GV;
+  y=seq(o,nodes.length?nodes:[{k:'s',txt:L('(ว่าง)','(empty)'),cm:''}],cx,y);
+  var H;
+  if(isLoop){var lx=cx-W/2+10;o.push('<path class="fl-l fl-back" d="M'+cx+' '+y+' L'+cx+' '+(y+GV)+' L'+lx+' '+(y+GV)+' L'+lx+' 22 L'+(cx-70)+' 22" marker-end="url(#fl-ar)"/>');txt(o,cx+30,y+GV+14,L('กลับไปเริ่มใหม่ (loop วนตลอด)','Back to the top (loop runs forever)'),'fl-t fl-sm');H=y+GV+24}
+  else{arrow(o,cx,y,y+GV);y+=GV;o.push('<rect class="fl-b fl-st" x="'+(cx-50)+'" y="'+y+'" width="100" height="26" rx="13"/>');txt(o,cx,y+17,L('จบ','End'),'fl-t');H=y+34}
+  return '<svg class="fl" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="fl-ah"/></marker></defs>'+o.join('')+'</svg>'}
+
+/* ---------- pseudo-code ---------- */
+function pseudo(nodes,ind){
+  var pad=new Array(ind+1).join('  '),o=[];
+  nodes.forEach(function(n){
+    if(n.k==='s'){var l=stmtLabel(n);o.push(pad+'• '+l.l)}
+    else if(n.k==='if'){o.push(pad+L('ถ้า ','IF ')+n.c+L(' แล้ว',' THEN')+(n.cm?'   // '+n.cm:''));o=o.concat(pseudo(n.t,ind+1));if(n.e.length){o.push(pad+L('มิฉะนั้น','ELSE'));o=o.concat(pseudo(n.e,ind+1))}o.push(pad+L('จบเงื่อนไข','END IF'))}
+    else if(n.k==='loop'){o.push(pad+(n.f?L('ทำซ้ำ (for) ','FOR '):L('ทำซ้ำขณะ ','WHILE '))+(n.f&&n.pre?n.pre+'; ':'')+n.c+(n.f&&n.step?'; '+n.step:'')+(n.cm?'   // '+n.cm:''));o=o.concat(pseudo(n.body,ind+1));o.push(pad+L('จบการทำซ้ำ','END LOOP'))}
+  });return o}
+
+/* ---------- glossary of functions used ---------- */
+function usedFuncs(code){
+  var src=stripBlock(code).replace(/\/\/[^\n]*/g,'').replace(/"(?:[^"\\]|\\.)*"/g,'""'),re=/([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)?)\s*\(/g,m,seen={},out=[];
+  var user=findFuncs(src);
+  while((m=re.exec(src))){var nm=m[1];if(KW[nm]||seen[nm])continue;
+    var key=nm;if(!FN[key]){var tail=nm.split('.');if(tail.length===2){var cand=[ 'servo.'+tail[1],'lcd.'+tail[1],tail[0]+'.'+tail[1] ];for(var i=0;i<cand.length;i++)if(FN[cand[i]]){key=cand[i];break}}}
+    if(FN[key]&&!seen[key]){seen[nm]=seen[key]=1;var ln=src.slice(0,m.index).split('\n').length;out.push({key:key,ln:ln})}}
+  return out}
+function glossary(code){
+  var u=usedFuncs(code);if(!u.length)return '<p class="mut">'+L('ยังไม่พบฟังก์ชันมาตรฐานในโค้ดนี้','No standard functions found in this code yet')+'</p>';
+  var lines=code.split('\n'),srcNoC=stripBlock(code).split('\n');
+  return u.map(function(x){var f=FN[x.key];
+    var ex=lines[x.ln-1]||'';
+    return '<div class="fnc"><div class="fnh"><code>'+esc(f.sig)+'</code></div><div>'+esc(L(f.th,f.en))+'</div>'+(ex.trim()?'<div class="fnx">'+L('ในโค้ดนี้ (บรรทัด ','In this code (line ')+x.ln+'): <code>'+esc(ex.trim().slice(0,90))+'</code></div>':'')+(f.w?'<div class="fnw">⚠ '+esc(T(f.w))+'</div>':'')+'</div>'}).join('')}
+
+/* ---------- block-by-block reading ---------- */
+function blocks(code){
+  var parts=code.split(/\n\s*\n/).map(function(s){return s.replace(/^\n+|\s+$/g,'')}).filter(function(s){return s.trim()});
+  var out=[];
+  parts.forEach(function(b){
+    if(/^\/\/ === CoreDash MCU Lab/.test(b)||/^const (int|float) (ADC_MAX|VREF)\b/.test(b))return;
+    var fl=usedFuncs(b),first=b.split('\n')[0].trim(),title;
+    if(/^(void|int|bool|float|long)\s+(\w+)\s*\(/.test(first)){var m=first.match(/^(?:void|int|bool|float|long)\s+(\w+)/);title=m[1]==='setup'?L('setup(): ทำครั้งเดียวตอนเปิดเครื่อง','setup(): runs once at power-up'):m[1]==='loop'?L('loop(): วนซ้ำตลอดเวลา','loop(): repeats forever'):L('ฟังก์ชัน ','Function ')+m[1]+'()'}
+    else if(/^\s*\/\//.test(first))title=first.replace(/^\s*\/\/\s*/,'');
+    else if(/^(const|int|float|long|bool|unsigned|char|byte)\b/.test(first))title=L('ตัวแปร/ค่าคงที่ระดับโปรแกรม','Global variables / constants');
+    else title=L('บล็อกโค้ด','Code block');
+    var why=[];
+    fl.forEach(function(x){var f=FN[x.key];why.push('<li><code>'+esc(x.key)+'</code> — '+esc(L(f.th,f.en))+'</li>')});
+    var cms=(b.match(/\/\/[^\n]*/g)||[]).slice(0,4).map(function(c){return '<li class="cm">'+esc(c.replace(/^\/\/\s*/,''))+'</li>'});
+    out.push('<details class="blk"><summary>'+esc(clip(title,70))+'</summary><pre>'+esc(b)+'</pre>'+(why.length||cms.length?'<ul>'+why.join('')+cms.join('')+'</ul>':'')+'</details>')});
+  return out.join('')||'<p class="mut">—</p>'}
+
+/* ---------- main render ---------- */
+var TS={tab:'flow',fn:'loop'};
+var code0='';
+function currentCode(){var c=$('#code');return c?c.value:''}
+function listIO(lab){
+  var i=[],o=[];Object.keys(lab.roles||{}).forEach(function(r){var k=lab.roles[r];(k==='di'||k==='ai'?i:o).push('<code>'+esc(r)+'</code> <span class="mut">('+({di:'digital in',ai:'analog in',do:'digital out',pwm:'PWM out'}[k]||k)+')</span>')});
+  return {i:i,o:o}}
+function steps(lab){
+  var io=listIO(lab);
+  return '<ol class="tsteps"><li><b>'+L('อินพุต/เอาต์พุต','Inputs / outputs')+'</b>: '+L('อินพุต ','inputs ')+(io.i.join(', ')||'—')+' → '+L('เอาต์พุต ','outputs ')+(io.o.join(', ')||'—')+'</li>'+
+  '<li><b>'+L('กฎการตัดสินใจ','Decision rules')+'</b>: '+L('เมื่อไรที่เอาต์พุตต้องเปลี่ยน? ค่าเกณฑ์คืออะไร?','When must an output change? What are the thresholds?')+'</li>'+
+  '<li><b>'+L('ลำดับและเวลา','Order and timing')+'</b>: '+L('ทำครั้งเดียว (setup) หรือวนซ้ำ (loop)? ต้องรอเวลาไหม?','Once (setup) or repeated (loop)? Any waiting?')+'</li>'+
+  '<li><b>'+L('วาดผังงาน','Draw the flowchart')+'</b>: '+L('ดูแท็บ “ผังงาน” ซึ่งสร้างจากโค้ดของคุณและอัปเดตเมื่อแก้โค้ด','see the “Flowchart” tab, generated from your code and updated as you edit')+'</li>'+
+  '<li><b>'+L('ทดสอบกรณีขอบ','Test the edge cases')+'</b>: '+L('ค่าต่ำสุด/สูงสุด กดค้าง กดรัว เซนเซอร์หลุด','minimum/maximum, held button, rapid presses, disconnected sensor')+'</li></ol>'}
+function thinkHtml(lab){
+  var t=lab.teach||TEACH_OF(lab.id),h='';
+  if(!t){return '<p class="mut">'+L('บทนี้ยังไม่มีโจทย์เฉพาะ ลองตอบคำถามทั่วไป: ถ้าเซนเซอร์ค้างที่ค่าสูงสุด ระบบควรทำอย่างไร? ถ้าไฟดับแล้วมาใหม่ ระบบเริ่มจากสถานะไหน?','No specific exercises yet. General questions: what should happen if the sensor sticks at its maximum? After a power cut, what state should it start in?')+'</p>'}
+  if(t.think&&t.think.length)h+='<h5>🤔 '+L('คิดก่อนลงมือ','Think first')+'</h5><ul>'+t.think.map(function(q){return '<li>'+esc(T(q))+'</li>'}).join('')+'</ul>';
+  if(t.challenge&&t.challenge.length)h+='<h5>🎯 '+L('โจทย์ท้าทาย (แก้โค้ดแล้วกดรัน)','Challenges (edit the code and run)')+'</h5><ul>'+t.challenge.map(function(c){return '<li>'+esc(T(c.q))+(c.h?'<details class="hint"><summary>'+L('คำใบ้','Hint')+'</summary>'+esc(T(c.h))+'</details>':'')+'</li>'}).join('')+'</ul>';
+  if(t.real)h+='<h5>🏭 '+L('เชื่อมกับงานจริง','Link to real work')+'</h5><p>'+esc(T(t.real))+'</p>';
+  return h}
+function TEACH_OF(id){return (typeof TEACH!=='undefined'&&TEACH[id])||null}
+
+function flowHtml(code){
+  var src=stripBlock(code),fs=findFuncs(src),names=Object.keys(fs);
+  if(!names.length)return '<p class="mut">'+L('ยังอ่านโครงสร้างโค้ดไม่ได้ (ตรวจวงเล็บปีกกา)','Cannot read the code structure yet (check your braces)')+'</p>';
+  names.sort(function(a,b){var o={setup:0,loop:1};return (o[a]!==undefined?o[a]:2+fs[a].ln/1e4)-(o[b]!==undefined?o[b]:2+fs[b].ln/1e4)});
+  if(!fs[TS.fn])TS.fn=fs.loop?'loop':names[0];
+  var sel='<div class="fsel">'+names.map(function(n){return '<button class="btn'+(n===TS.fn?' on':'')+'" data-tfn="'+esc(n)+'">'+esc(n)+'()</button>'}).join('')+'</div>';
+  var f=fs[TS.fn],nodes=parseBody(f.body);
+  return sel+'<div class="flwrap">'+chartSvg(TS.fn,nodes,TS.fn==='loop')+'</div><p class="mut sm">'+L('สีกล่อง: ฟ้า = อ่านค่า (input) · ส้ม = สั่งงาน (output) · เทา = รอเวลา · เขียว = คำนวณ · ม่วง = ตั้งค่า  |  เลื่อนเมาส์ชี้กล่องเพื่อดูโค้ดเต็ม','Box colours: blue = read (input), orange = act (output), grey = wait, green = compute, purple = configure. Hover a box to see the full code.')+'</p>'}
+function pseudoHtml(code){
+  var src=stripBlock(code),fs=findFuncs(src),o=[];
+  ['setup','loop'].concat(Object.keys(fs).filter(function(n){return n!=='setup'&&n!=='loop'})).forEach(function(n){if(!fs[n])return;o.push((n==='loop'?L('วนซ้ำตลอดไป: loop()','FOREVER: loop()'):n==='setup'?L('ครั้งเดียวตอนเริ่ม: setup()','ONCE at start: setup()'):L('ฟังก์ชัน ','FUNCTION ')+n+'()'));o=o.concat(pseudo(parseBody(fs[n].body),1));o.push('')});
+  return '<pre class="pseudo">'+esc(o.join('\n'))+'</pre><p class="mut sm">'+L('ซูโดโค้ด = เขียนขั้นตอนเป็นภาษาคน ฝึกเขียนแบบนี้ก่อนลงมือเขียนโค้ดจริง','Pseudo-code = the steps in plain language. Practise writing this before writing real code.')+'</p>'}
+
+function render(){
+  var host=$('#teach');if(!host)return;var lab=S.lab;if(!lab){host.hidden=true;return}
+  host.hidden=false;var code=currentCode();code0=code;
+  var tabs=[['flow','🧭',L('ผังงาน','Flowchart')],['pseudo','📝',L('ซูโดโค้ด','Pseudo-code')],['think','🧠',L('คิด · ท้าทาย · งานจริง','Think · Challenge · Real')],['fn','📖',L('ฟังก์ชันที่ใช้','Functions used')],['blk','🧩',L('อ่านทีละบล็อก','Block by block')]];
+  var body='';
+  if(TS.tab==='flow')body=flowHtml(code);else if(TS.tab==='pseudo')body=pseudoHtml(code);else if(TS.tab==='think')body=steps(lab)+thinkHtml(lab);else if(TS.tab==='fn')body=glossary(code);else body=blocks(code);
+  host.innerHTML='<h4>'+L('คิดก่อนเขียนโค้ด (Algorithm)','Think before you code (Algorithm)')+'</h4><div class="ttabs">'+tabs.map(function(t){return '<button class="btn'+(t[0]===TS.tab?' on':'')+'" data-ttab="'+t[0]+'">'+t[1]+' '+t[2]+'</button>'}).join('')+'</div><div class="tbody">'+body+'</div>';
+}
+var tm=0;function later(){clearTimeout(tm);tm=setTimeout(render,450)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ttab]');if(b){TS.tab=b.dataset.ttab;render();return}b=e.target.closest&&e.target.closest('[data-tfn]');if(b){TS.fn=b.dataset.tfn;render()}});
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='code')later()});
+window.TEACHUI={render:render,later:later,parse:function(c){var fs=findFuncs(stripBlock(c));return Object.keys(fs).map(function(n){return [n,parseBody(fs[n].body)]})},used:usedFuncs};
 })();
 
 /* ===== UI + 3D scene ===== */
@@ -2172,7 +2787,7 @@ function renderLabs(){
   LABS.forEach(function(l,i){
     if(filter&&l.lvl!==filter)return;
     var ok=SIM.compatible(l,S.board);
-    h+='<button class="lcard lv'+l.lvl+(S.lab&&S.lab.id===l.id?' on':'')+(ok?'':' off')+'" data-l="'+l.id+'"><span class="ln">'+(i+1)+'</span><span class="li">'+l.ico+'</span><b>'+esc(T(l.t))+'</b><small>'+esc(T(LEVELS[l.lvl]))+(ok?'':' · '+(l.only&&l.only.indexOf(S.board.id)<0?L('ต้องใช้บอร์ด '+l.only.map(function(x){return ({esp32:'ESP32',pico:'Raspberry Pi Pico'})[x]||x}).join(' หรือ '),'needs a '+l.only.join(' or ')+' board'):(l.net&&!S.board.wifi?L('ต้องใช้บอร์ดที่มี Wi‑Fi (เช่น ESP32)','needs a board with Wi‑Fi (e.g. ESP32)'):L('บอร์ดนี้ขาอนาล็อกไม่พอ','not enough analog pins on this board'))))+'</small></button>';
+    h+='<button class="lcard lv'+l.lvl+(S.lab&&S.lab.id===l.id?' on':'')+(ok?'':' off')+'" data-l="'+l.id+'"><span class="ln">'+(i+1)+'</span><span class="li">'+l.ico+'</span><b>'+esc(T(l.t))+'</b><small>'+esc(T(LEVELS[l.lvl]))+(ok?'':' · '+(l.only&&l.only.indexOf(S.board.id)<0?L('ต้องใช้บอร์ด '+l.only.map(function(x){return ({esp32:'ESP32',pico:'Raspberry Pi Pico'})[x]||x}).join(' หรือ '),'needs a '+l.only.join(' or ')+' board'):(l.net&&!S.board.wifi?L('ต้องใช้บอร์ดที่มี Wi‑Fi (เช่น ESP32)','needs a board with Wi‑Fi (e.g. ESP32)'):(SIM.aiNeeded&&SIM.aiNeeded(l)>S.board.aiN?L('บอร์ดนี้ขาอนาล็อกไม่พอ','not enough analog pins on this board'):L('บอร์ดนี้มีขาไม่พอ','not enough pins on this board')))))+'</small></button>';
   });
   $('#lgrid').innerHTML=h;
   $$('#flt button').forEach(function(b){b.classList.toggle('on',+b.dataset.f===filter)});
@@ -2253,7 +2868,7 @@ function imgApply(){var p=dmxPart();if(!p||!$('#imgThr'))return;var mods=p.v.mod
   var block='// IMG-BEGIN  (made by the picture tool above: one byte per column, bit 7 = top dot)\nconst int N = '+n+';\nconst byte COLS['+n+'] = {\n'+lines.join(',\n')+'\n};\n// IMG-END';
   var v=editor.value;if(v.indexOf('// IMG-BEGIN')<0)return;
   v=v.replace(/\/\/ IMG-BEGIN[\s\S]*?\/\/ IMG-END/,function(){return block}).replace(/const int MODS = \d+;/,'const int MODS = '+mods+';');
-  if(v===editor.value)return;editor.value=v;S.serialBuf=[];$('#ser').textContent='';SIM.stop();SIM.start(editor.value);syncBtns();build3D(true)}
+  if(v===editor.value)return;editor.value=v;S.serialBuf=[];$('#ser').textContent='';SIM.stop();SIM.start(editor.value);syncBtns();build3D(true);if(window.TEACHUI)TEACHUI.later()}
 var imgT=null;function imgLater(){clearTimeout(imgT);imgT=setTimeout(imgApply,180)}
 document.addEventListener('change',function(e){var t=e.target;if(t.id==='imgFile'&&t.files&&t.files[0]){var f=t.files[0];var url=URL.createObjectURL(f);var im=new Image();im.onload=function(){IMGS.el=im;IMGS.mode='img';$('#imgName').textContent=f.name;imgApply()};im.onerror=function(){$('#imgName').textContent=L('เปิดรูปนี้ไม่ได้','Cannot open this picture')};im.src=url;return}
   if(/^img(Thr|Dith|Inv|Str)$/.test(t.id))imgLater();
@@ -2361,6 +2976,7 @@ function renderWorkspace(){
   $('#ws-desc').textContent=T(lab.d);
   $('#ws-intro').innerHTML=introHtml(lab);netInit();imgInit(lab);hubInit(lab);
   $('#ws-wire').innerHTML=wiring();
+  var _tc=$('#code');if(_tc)window.__teachLater=1;
   $('#ws-notes').innerHTML=lab.notes.map(function(n){return '<li>'+esc(T(n))+'</li>'}).join('');
   var bo=S.board;
   var extra=[];
@@ -2371,6 +2987,7 @@ function renderWorkspace(){
   var items=[{t:T(bo.buy[0].t),q:bo.buy[0].q,e:bo.buy[0].e}].concat(lab.parts.map(function(p){var o={t:T(p.t),q:p.q,e:p.e};if(p.pick)o.pick=p.pick;return o}));
   CDParts.base='/';
   $('#ws-parts').innerHTML='<div class="kitbar"><button type="button" id="kitAll" class="kitbtn">🛒 '+L('ใส่อุปกรณ์ทั้งชุดของแล็บนี้ลงตะกร้า','Add this lab\'s whole kit to my list')+'</button><span class="mut">'+L('บอร์ด + อุปกรณ์ทุกชิ้นของบทนี้ แล้วเลือกร้านซื้อรวมในตะกร้า ปรับจำนวนได้','Board + every part of this lab; pick a shop and adjust quantities in the list')+'</span></div>'+CDParts.list(items,S.lang)+'<p class="cdp-d">'+L('ทดลองที่แรงดันต่ำ (5–12 V) เท่านั้น ห้ามต่อไฟบ้าน 220 V เข้ากับวงจรเหล่านี้ งานไฟบ้านให้ช่างไฟที่มีใบอนุญาตทำ','Experiment at low voltage (5–12 V) only. Never connect 220 V mains to these circuits; mains work is for a licensed electrician.')+'</p>';
+  if(window.TEACHUI)TEACHUI.render();
   $('#ws-next').innerHTML='<p>'+esc(T(lab.next))+'</p>'+(lab.link?'<p><a class="lk" href="/picks/?lang='+S.lang+'#p-'+lab.link+'">'+L('ดูโปรเจกต์และรายการอุปกรณ์ใน Picks →','See the project and parts list in Picks →')+'</a></p>':'');
   renderPanel();
   syncBtns();
