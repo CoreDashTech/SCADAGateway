@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Paddy Rover Lab — รถดำนาไฟฟ้า จำลอง 3D | CoreDash</title>
+<style>
+:root{--bg:#0d1a14;--pn:rgba(10,22,16,.86);--ln:rgba(255,255,255,.14);--tx:#eaf3ec;--mu:#9db5a4;--ac:#f5a623;--ok:#4cd964;--bd:#ff5a4f;--bl:#5ac8fa}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.pn{position:fixed;background:var(--pn);border:1px solid var(--ln);border-radius:14px;backdrop-filter:blur(8px);padding:10px 12px}
+#top{top:8px;left:8px;right:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 10px}
+#top b{font-size:15px}#top .sp{flex:1}
+button,select{font:inherit;color:var(--tx);background:rgba(255,255,255,.08);border:1px solid var(--ln);border-radius:9px;padding:6px 10px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.16)}button.on{background:var(--ac);color:#1a1200;border-color:var(--ac);font-weight:600}
+select{max-width:100%}option{color:#000}
+#tel{top:58px;left:8px;width:270px;max-height:calc(100% - 230px);overflow:auto}
+#ctl{top:58px;right:8px;width:270px;max-height:calc(100% - 230px);overflow:auto}
+.pn h4{margin:8px 0 4px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ac)}.pn h4:first-child{margin-top:0}
+.r{display:flex;justify-content:space-between;gap:8px;padding:1px 0}.r span:first-child{color:var(--mu)}.r b{font-variant-numeric:tabular-nums;text-align:right}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin:2px 0 5px}.bar i{display:block;height:100%;background:var(--ok);width:0}
+.row{display:flex;gap:6px;margin:4px 0;flex-wrap:wrap;align-items:center}.row label{color:var(--mu);width:100%;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--ac)}
+#pips{left:8px;bottom:8px;display:flex;gap:6px;padding:6px;background:transparent;border:0;backdrop-filter:none}
+.pip{position:relative;width:176px;height:110px;border-radius:8px;border:2px solid rgba(255,255,255,.55);background:transparent}
+.pip span{position:absolute;left:5px;top:3px;font-size:10px;background:rgba(0,0,0,.55);padding:0 5px;border-radius:5px}
+#mm{right:8px;bottom:8px;padding:6px}#mmc{width:172px;height:172px;display:block;border-radius:8px}
+#gr{right:190px;bottom:8px;padding:6px}#grc{width:260px;height:120px;display:block}
+#warn{top:58px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:var(--bd);font-weight:700;display:none;z-index:5}
+#joy{left:18px;bottom:140px;width:130px;height:130px;border-radius:50%;border:2px solid var(--ln);background:rgba(255,255,255,.05);display:none;touch-action:none}
+#joy i{position:absolute;left:45px;top:45px;width:40px;height:40px;border-radius:50%;background:var(--ac);opacity:.85}
+#info{position:fixed;inset:0;background:rgba(0,0,0,.66);display:none;z-index:9;align-items:center;justify-content:center;padding:14px}
+#info .box{max-width:720px;max-height:92%;overflow:auto;background:#0f221a;border:1px solid var(--ln);border-radius:16px;padding:18px}
+#info h3{margin:0 0 6px}#info table{width:100%;border-collapse:collapse;margin:6px 0}#info td,#info th{border-bottom:1px solid var(--ln);padding:4px 6px;text-align:left;vertical-align:top}
+#info a{color:var(--bl)}
+.mu{color:var(--mu)}.sm{font-size:11.5px}
+@media (max-width:900px){#tel,#ctl{width:min(270px,46vw);font-size:12px}.pip{width:96px;height:62px}#gr{display:none}#joy{display:block}#mmc{width:120px;height:120px}}
+@media (max-width:640px){#tel{display:none}body.showtel #tel{display:block;z-index:4}#ctl{display:none}body.showctl #ctl{display:block;z-index:4}#tel,#ctl{width:calc(100% - 16px);max-height:55%}.pip{width:74px;height:48px}#pips{flex-wrap:wrap;width:170px;bottom:150px}#mm{bottom:8px}#joy{bottom:8px;left:8px}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="top" class="pn">
+  <b>Paddy Rover Lab</b><span class="mu sm" data-k="sub"></span><span class="sp"></span>
+  <button id="bMan" data-k="manual"></button><button id="bAuto" data-k="auto"></button><button id="bPlant" data-k="planter"></button>
+  <select id="sTs"><option value="1">×1</option><option value="3">×3</option><option value="10">×10</option></select>
+  <select id="sCam"><option value="chase" data-k="vChase"></option><option value="top" data-k="vTop"></option><option value="orbit" data-k="vOrbit"></option><option value="cockpit" data-k="vCock"></option></select>
+  <button id="bTel" data-k="tel"></button><button id="bCtl" data-k="ctl"></button>
+  <button id="bInfo">ⓘ</button><button id="bLang">EN</button>
+</div>
+
+<div id="warn"></div>
+
+<div id="tel" class="pn"></div>
+
+<div id="ctl" class="pn">
+  <h4 data-k="hWheel"></h4>
+  <div class="row"><label><span data-k="wType"></span></label><select id="sWheel" style="width:100%"></select></div>
+  <div class="row"><label><span data-k="wRad"></span><b id="vRad"></b></label><input id="iRad" type="range" min="26" max="46" value="34"></div>
+  <div class="row"><label><span data-k="wWid"></span><b id="vWid"></b></label><input id="iWid" type="range" min="10" max="46" value="16"></div>
+  <h4 data-k="hField"></h4>
+  <div class="row"><label><span data-k="soil"></span></label><select id="sSoil" style="width:100%"></select></div>
+  <div class="row"><label><span data-k="load"></span><b id="vLoad"></b></label><input id="iLoad" type="range" min="0" max="80" value="30"></div>
+  <h4 data-k="hPower"></h4>
+  <div class="row"><label><span data-k="batt"></span></label><select id="sBatt" style="width:100%"></select></div>
+  <div class="row"><label><span data-k="motor"></span><b id="vMot"></b></label><input id="iMot" type="range" min="300" max="1500" step="50" value="1000"></div>
+  <div class="row"><label><span data-k="vlim"></span><b id="vLim"></b></label><input id="iLim" type="range" min="30" max="100" value="70"></div>
+  <h4 data-k="hSense"></h4>
+  <div class="row"><label><span data-k="gnss"></span></label><select id="sGnss" style="width:100%"></select></div>
+  <div class="row"><button id="bReset" data-k="reset"></button><button id="bRep" data-k="report"></button></div>
+  <p class="mu sm" data-k="keys"></p>
+</div>
+
+<div id="pips" class="pn"></div>
+<div id="gr" class="pn"><canvas id="grc" width="520" height="240"></canvas></div>
+<div id="mm" class="pn"><canvas id="mmc" width="344" height="344"></canvas></div>
+<div id="joy"><i></i></div>
+
+<div id="info"><div class="box" id="infoBox"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+'use strict';
+/* ================= text ================= */
+var LANG=(new URLSearchParams(location.search).get('lang')==='en')?'en':'th';
+var TX={
+ sub:['รถดำนาไฟฟ้า จำลอง 3D · แบบจำลองอย่างง่ายเพื่อการเรียนรู้','Electric rice-transplanter robot · simplified 3D model for learning'],
+ manual:['ขับเอง','Manual'],auto:['อัตโนมัติ','Auto rows'],planter:['หัวดำนา','Planter'],tel:['ข้อมูล','Data'],ctl:['ตั้งค่า','Setup'],
+ vChase:['มุมตามรถ','Chase'],vTop:['มุมสูง','Top'],vOrbit:['หมุนดูเอง','Orbit'],vCock:['มุมคนขับ','Cockpit'],
+ hWheel:['ล้อ','Wheels'],wType:['ชนิดล้อ','Wheel type'],wRad:['รัศมีล้อ','Wheel radius'],wWid:['หน้ากว้างล้อ','Wheel width'],
+ hField:['แปลงนาและน้ำหนัก','Field and weight'],soil:['สภาพโคลน','Mud condition'],load:['ถาดกล้า/น้ำหนักบรรทุก','Seedling trays / payload'],
+ hPower:['พลังงาน','Power'],batt:['แบตเตอรี่ 48 V LiFePO4','48 V LiFePO4 battery'],motor:['มอเตอร์ต่อล้อ (สูงสุด)','Motor per wheel (peak)'],vlim:['จำกัดความเร็ว','Speed limit'],
+ hSense:['เซนเซอร์','Sensors'],gnss:['โหมด GNSS','GNSS mode'],reset:['เริ่มใหม่','Restart'],report:['สรุปผล','Summary'],
+ keys:['คีย์บอร์ด: W/S เดินหน้า-ถอย · A/D เลี้ยว · T หัวดำนา · Space หยุด · M สลับอัตโนมัติ · จอสัมผัสใช้จอยสติ๊กซ้ายล่าง','Keys: W/S drive · A/D steer · T planter · Space stop · M toggle auto · on touch use the joystick'],
+ hMove:['การเคลื่อนที่','Motion'],speed:['ความเร็ว','Speed'],head:['ทิศหัวรถ','Heading'],posE:['ตำแหน่ง E (RTK)','Position E (RTK)'],posN:['ตำแหน่ง N (RTK)','Position N (RTK)'],rtk:['ความแม่นยำ GNSS','GNSS accuracy'],
+ hImu:['IMU','IMU'],acc:['ความเร่ง x / y / z','Accel x / y / z'],rp:['เอียง ข้าง / หน้า-หลัง','Roll / pitch'],
+ hWh:['ล้อและโคลน','Wheels and mud'],slip:['สลิปล้อ FL FR RL RR','Slip FL FR RL RR'],sink:['จมโคลน (เฉลี่ย)','Sinkage (mean)'],mud:['ความลึกโคลนใต้รถ','Mud depth here'],trac:['แรงฉุดรวม','Total thrust'],rr:['แรงต้านการกลิ้ง','Rolling resistance'],
+ hPw:['พลังงานและแรงม้า','Power and horsepower'],pe:['กำลังไฟฟ้า','Electric power'],ph:['กำลังกล (แรงม้า)','Mechanical (hp)'],phm:['แรงม้าสูงสุดที่ใช้','Peak hp used'],rated:['มอเตอร์รวม (สูงสุด)','Motors total (peak)'],
+ hBat:['แบตเตอรี่','Battery'],soc:['ความจุคงเหลือ','State of charge'],volt:['แรงดัน / กระแส','Voltage / current'],tmp:['อุณหภูมิแบต','Battery temp'],left:['ใช้งานได้อีก','Time left'],
+ hWork:['งานดำนา','Transplanting'],area:['พื้นที่ปักดำ','Area planted'],plants:['จำนวนกอ','Hills planted'],qual:['ปักสำเร็จ','Planting success'],en:['พลังงานที่ใช้','Energy used'],kpr:['พลังงานต่อไร่','Energy per rai'],rate:['ความเร็วงาน','Work rate'],time:['เวลา','Time'],
+ cf:['หน้า','Front'],cr:['หลัง','Rear'],cl:['ซ้าย','Left'],cR:['ขวา','Right'],cb:['มุมสูงสังเคราะห์','Synthetic bird-eye'],
+ stuck:['ติดหล่ม! ล้อฟรี ลองถอยหลังช้า ๆ หรือเปลี่ยนล้อ/ลดน้ำหนัก','STUCK! wheels spinning. Reverse gently, or change wheels / reduce load'],
+ lowb:['แบตเหลือน้อย — ระบบกำลังลดกำลัง','Battery low: power is being limited'],done:['ดำนาครบแปลงแล้ว','Field finished'],
+ hot:['อุณหภูมิแบตสูง','Battery is hot'],
+ sfix:['RTK Fixed (±2 ซม.)','RTK fixed (±2 cm)'],sflt:['RTK Float (±30 ซม.)','RTK float (±30 cm)'],ssa:['GNSS ปกติ (±1.5 ม.)','Standalone (±1.5 m)'],
+ wCage:['ล้อเหล็กหนามแคบ (cage)','Narrow steel cage wheel'],wWide:['ล้อเหล็กหนามกว้าง','Wide steel cage wheel'],wPad:['ล้อพายใบใหญ่','Paddle wheel'],wRub:['ล้อยางการเกษตร','Rubber ag tyre'],wFlt:['ล้อลอย (ทุ่นใหญ่)','Floating drum wheel'],
+ kSoft:['โคลนเหลวลึก','Soft deep mud'],kNorm:['โคลนปกติ','Normal paddy mud'],kFirm:['ดินแห้งหมาด','Drained, firm soil'],
+ m:['เมตร','m'],rai:['ไร่','rai']
+};
+function t(k){var v=TX[k];return v?v[LANG==='th'?0:1]:k}
+/* ================= config ================= */
+var WHEELS={
+ cage:{name:'wCage',b:.16,r:.34,lug:1.6,mass:8,kind:'cage'},
+ wide:{name:'wWide',b:.26,r:.34,lug:1.5,mass:11,kind:'cage'},
+ paddle:{name:'wPad',b:.30,r:.36,lug:1.8,mass:12,kind:'paddle'},
+ rubber:{name:'wRub',b:.22,r:.32,lug:1.1,mass:10,kind:'tyre'},
+ float:{name:'wFlt',b:.42,r:.30,lug:1.25,mass:14,kind:'drum'}
+};
+var SOILS={soft:{name:'kSoft',kz:55,c:2.5,phi:.20,depth:1.3},norm:{name:'kNorm',kz:90,c:4,phi:.28,depth:1.0},firm:{name:'kFirm',kz:220,c:8,phi:.45,depth:.6}};
+var BATTS=[2.4,4.8,7.2,9.6];
+var CFG={wheel:'cage',r:.34,b:.16,soil:'norm',load:30,batt:4.8,pmot:1000,vlim:.7,gnss:'fix',planter:false,mode:'manual',ts:1,cam:'chase'};
+var G=9.81,FIELD=40,HALF=20,ROWS=6,ROWSP=.30,HILLSP=.16,TRACK=1.5,WBASE=1.2,LANEW=ROWS*ROWSP;
+/* ================= noise / terrain ================= */
+function hash(i,j){var n=Math.sin(i*127.1+j*311.7)*43758.5453;return n-Math.floor(n)}
+function vn(x,z){var i=Math.floor(x),j=Math.floor(z),fx=x-i,fz=z-j,u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz);
+ var a=hash(i,j),b=hash(i+1,j),c=hash(i,j+1),d=hash(i+1,j+1);return (a+(b-a)*u)+((c+(d-c)*u)-(a+(b-a)*u))*v}
+function fbm(x,z){return (vn(x,z)-.5)*1.0+(vn(x*2.1+7,z*2.1+3)-.5)*.5+(vn(x*4.3+1,z*4.3+9)-.5)*.25}
+function bundH(x,z){var d=Math.max(Math.abs(x),Math.abs(z))-(HALF-.5);if(d<=0)return 0;
+ var w=1-Math.abs(d-.9)/1.0;return w>0?(.34*Math.min(1,w*1.6)+.05*fbm(x*2.6,z*2.6)*Math.min(1,w*2)):(d>2.2?-.02:0)}
+function groundH(x,z){return .05*fbm(x*.33,z*.33)+bundH(x,z)}
+function mudDepth(x,z,s){var d=.17+.14*fbm(x*.09+5,z*.09-2);d*=(s||SOILS[CFG.soil]).depth;return Math.max(.05,Math.min(.42,d))}
+/* ================= three.js setup ================= */
+var cv=document.getElementById('cv');
+var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+var scene=new THREE.Scene();scene.fog=new THREE.Fog(0xcfe3ef,70,300);
+var camMain=new THREE.PerspectiveCamera(50,1,.1,700);camMain.position.set(-6,4,-8);
+var orbit=new THREE.OrbitControls(camMain,cv);orbit.enableDamping=true;orbit.maxPolarAngle=Math.PI*.495;orbit.enabled=false;
+(function sky(){var c=document.createElement('canvas');c.width=4;c.height=256;var g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);
+ gr.addColorStop(0,'#4f9be6');gr.addColorStop(.55,'#a9d4f2');gr.addColorStop(.8,'#e6f0f2');gr.addColorStop(1,'#f6efe0');g.fillStyle=gr;g.fillRect(0,0,4,256);
+ var tx=new THREE.CanvasTexture(c);var m=new THREE.Mesh(new THREE.SphereGeometry(450,24,16),new THREE.MeshBasicMaterial({map:tx,side:THREE.BackSide,fog:false}));scene.add(m);})();
+scene.add(new THREE.HemisphereLight(0xcfe6ff,0x6a5a3c,.75));
+var sun=new THREE.DirectionalLight(0xfff1d6,1.0);sun.position.set(30,50,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+(function(){var s=sun.shadow.camera;s.left=-9;s.right=9;s.top=9;s.bottom=-9;s.near=5;s.far=120;sun.shadow.bias=-.0006})();
+scene.add(sun);scene.add(sun.target);
+/* inner field mesh (fine, for ruts) */
+var FSEG=400,FSIZE=48,FRES=FSIZE/FSEG;
+var fGeo=new THREE.PlaneGeometry(FSIZE,FSIZE,FSEG,FSEG);fGeo.rotateX(-Math.PI/2);
+var fPos=fGeo.attributes.position,fCol=new Float32Array(fPos.count*3),fBase=new Float32Array(fPos.count*3);
+(function(){for(var i=0;i<fPos.count;i++){var x=fPos.getX(i),z=fPos.getZ(i),y=groundH(x,z);fPos.setY(i,y);
+  var d=Math.max(Math.abs(x),Math.abs(z))-(HALF-.5),n=fbm(x*.7,z*.7),r,g,b;
+  if(d>0&&d<2.2){var n2=fbm(x*3.1+4,z*3.1),st=(hash(Math.floor(x*9),Math.floor(z*9))>.82)?.16:0;r=.56+.10*n2+st;g=.51+.09*n2+st*.9;b=.41+.07*n2+st*.5}else if(d>=2.2){r=.30+.06*n;g=.27+.05*n;b=.16}else{var k=mudDepth(x,z,SOILS.norm);r=.36-.3*(k-.17)+.03*n;g=.31-.25*(k-.17)+.03*n;b=.22-.15*(k-.17)}
+  fCol[i*3]=fBase[i*3]=r;fCol[i*3+1]=fBase[i*3+1]=g;fCol[i*3+2]=fBase[i*3+2]=b}})();
+fGeo.setAttribute('color',new THREE.BufferAttribute(fCol,3));fGeo.computeVertexNormals();
+var fYbase=new Float32Array(fPos.count);for(var q=0;q<fPos.count;q++)fYbase[q]=fPos.getY(q);
+var field=new THREE.Mesh(fGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92,metalness:0}));field.receiveShadow=true;scene.add(field);
+var outer=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({color:0x6d7a3a,roughness:1}));outer.rotation.x=-Math.PI/2;outer.position.y=-.06;scene.add(outer);
+var water=new THREE.Mesh(new THREE.PlaneGeometry(FSIZE,FSIZE),new THREE.MeshStandardMaterial({color:0x6d6a52,roughness:.12,metalness:.1,transparent:true,opacity:.55}));
+water.rotation.x=-Math.PI/2;water.position.y=.008;scene.add(water);
+/* far trees + hills */
+(function(){var tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.25,.4,6,6),new THREE.MeshStandardMaterial({color:0x5b4630}),70),
+ cr=new THREE.InstancedMesh(new THREE.SphereGeometry(3.2,8,6),new THREE.MeshStandardMaterial({color:0x2f6b2e,roughness:1}),70),m=new THREE.Matrix4();
+ for(var i=0;i<70;i++){var a=i/70*Math.PI*2+hash(i,1)*.08,rad=48+hash(i,2)*30,x=Math.cos(a)*rad,z=Math.sin(a)*rad,s=.8+hash(i,3)*.8;
+  m.makeScale(s,s,s);m.setPosition(x,3*s,z);tr.setMatrixAt(i,m);m.makeScale(s*(1+hash(i,4)*.4),s,s);m.setPosition(x,6.6*s,z);cr.setMatrixAt(i,m)}
+ scene.add(tr);scene.add(cr);
+ for(var h=0;h<6;h++){var hm=new THREE.Mesh(new THREE.SphereGeometry(60+hash(h,9)*40,16,8,0,Math.PI*2,0,Math.PI/2),new THREE.MeshBasicMaterial({color:0x7da08d,fog:true}));
+  var a2=h/6*Math.PI*2;hm.position.set(Math.cos(a2)*330,-6,Math.sin(a2)*330);hm.scale.y=.45;scene.add(hm)}})();
+
+/* Dipterocarpus alatus (ยางนา) young trees on the bunds */
+(function(){var pos=[],sp=3.9,c=HALF-.5+.9;
+ for(var a=-HALF+2;a<=HALF-2;a+=sp){pos.push([a+hash(a,1)*.5,c],[a+hash(a,2)*.5,-c],[c,a+hash(a,3)*.5],[-c,a+hash(a,4)*.5])}
+ var N=pos.length,NB=7,trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.07,.11,1,7),new THREE.MeshStandardMaterial({color:0xb9a78c,roughness:.9}),N),
+ leaf=new THREE.InstancedMesh(new THREE.SphereGeometry(.42,7,5),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.85}),N*NB),m=new THREE.Object3D(),col=new THREE.Color(),k=0;
+ pos.forEach(function(p,i){var H=3.2+hash(i,7)*1.8,gy=groundH(p[0],p[1]);
+  m.position.set(p[0],gy+H/2,p[1]);m.rotation.set(0,0,0);m.scale.set(1,H,1);m.updateMatrix();trunk.setMatrixAt(i,m.matrix);
+  for(var j=0;j<NB;j++){var y=H*(.55+.5*hash(i,10+j)),ang=hash(i,20+j)*6.28,rad=.35+.7*hash(i,30+j)*(y/H);
+   m.position.set(p[0]+Math.cos(ang)*rad,gy+y,p[1]+Math.sin(ang)*rad);m.rotation.set(0,ang,0);var sc=.75+.6*hash(i,40+j);m.scale.set(sc*1.2,sc*.55,sc);m.updateMatrix();leaf.setMatrixAt(k,m.matrix);
+   var yel=hash(i,50+j)>.72;col.setRGB(yel?.62:.2+.08*hash(i,60+j),yel?.52:.4+.1*hash(i,61+j),yel?.14:.15);leaf.setColorAt(k,col);k++}});
+ trunk.castShadow=leaf.castShadow=true;scene.add(trunk);scene.add(leaf)})();
+/* seedlings */
+var MAXP=40000,seedMesh=new THREE.InstancedMesh(new THREE.ConeGeometry(.03,.26,4),new THREE.MeshBasicMaterial({color:0x5cc23f}),MAXP);
+seedMesh.count=0;seedMesh.castShadow=false;seedMesh.frustumCulled=false;scene.add(seedMesh);
+var seedTmp=new THREE.Object3D(),seedCol=new THREE.Color();
+
+/* splashes */
+var NSP=160,spPos=new Float32Array(NSP*3),spVel=new Float32Array(NSP*3),spLife=new Float32Array(NSP),spI=0;
+var spGeo=new THREE.BufferGeometry();spGeo.setAttribute('position',new THREE.BufferAttribute(spPos,3));
+var spts=new THREE.Points(spGeo,new THREE.PointsMaterial({color:0x6a5236,size:.07,sizeAttenuation:true}));spts.frustumCulled=false;scene.add(spts);
+for(var i=0;i<NSP;i++)spPos[i*3+1]=-50;
+/* ================= rover model ================= */
+var rover=new THREE.Group(),body=new THREE.Group();rover.add(body);scene.add(rover);
+var MAT={
+ body:new THREE.MeshStandardMaterial({color:0xf0a31a,roughness:.5,metalness:.15}),
+ frame:new THREE.MeshStandardMaterial({color:0x3b4650,roughness:.6,metalness:.5}),
+ steel:new THREE.MeshStandardMaterial({color:0x9aa4ad,roughness:.4,metalness:.75}),
+ dark:new THREE.MeshStandardMaterial({color:0x15191d,roughness:.7}),
+ batt:new THREE.MeshStandardMaterial({color:0x1d4fa3,roughness:.45,metalness:.2}),
+ pcb:new THREE.MeshStandardMaterial({color:0x0a7d3c,roughness:.5}),
+ glass:new THREE.MeshStandardMaterial({color:0x9fd2ff,roughness:.1,transparent:true,opacity:.28}),
+ seed:new THREE.MeshStandardMaterial({color:0x6cc04a,roughness:.9}),
+ rubber:new THREE.MeshStandardMaterial({color:0x1b1b1b,roughness:.95}),
+ led:function(c){return new THREE.MeshBasicMaterial({color:c})}
+};
+function box(w,h,d,m,x,y,z,p){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x||0,y||0,z||0);o.castShadow=true;o.receiveShadow=true;(p||body).add(o);return o}
+function cyl(r1,r2,h,m,x,y,z,p,seg){var o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg||16),m);o.position.set(x||0,y||0,z||0);o.castShadow=true;(p||body).add(o);return o}
+var parts={};
+(function buildBody(){
+ /* frame */
+ [-.52,.52].forEach(function(x){box(.07,.08,1.9,MAT.frame,x,.52,0)});
+ [-.75,-.2,.35,.8].forEach(function(z){box(1.16,.06,.07,MAT.frame,0,.52,z)});
+ box(1.3,.03,1.5,MAT.steel,0,.57,.1);
+ /* axles / motor housings at wheels */
+ [[.75,.6],[-.75,.6],[.75,-.6],[-.75,-.6]].forEach(function(p){cyl(.09,.09,.22,MAT.frame,p[0]*.82,.52,p[1],null).rotation.z=Math.PI/2;box(.5,.07,.07,MAT.frame,p[0]*.62,.52,p[1])});
+ /* battery box */
+ var bb=box(.7,.26,.55,MAT.batt,0,.74,.05);parts.batt=bb;
+ parts.soc=[];for(var i=0;i<10;i++){var l=new THREE.Mesh(new THREE.BoxGeometry(.05,.03,.02),MAT.led(0x33ff66));l.position.set(-.3+i*.066,.8,.34);body.add(l);parts.soc.push(l)}
+ box(.66,.03,.5,MAT.dark,0,.885,.05);
+ /* electronics bay with PCB */
+ box(.5,.02,.36,MAT.dark,0,.9,-.5);
+ var gl=box(.5,.22,.36,MAT.glass,0,1.0,-.5);gl.castShadow=false;
+ box(.42,.012,.28,MAT.pcb,0,.92,-.5);
+ var chips=[[.07,.1,.04],[-.08,-.04,.05],[.0,.02,-.02],[.13,-.06,.03]];chips.forEach(function(c){box(.07,.02,.07,MAT.dark,c[0]*1.2,.935,-.5+c[1]*.8)});
+ parts.leds=[];[[-.18,-.1],[-.18,-.05],[-.18,0],[-.18,.05]].forEach(function(p,i){var l=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),MAT.led([0xff3030,0x30ff50,0xffc030,0x30a0ff][i]));l.position.set(p[0]+.02,.94,-.5+p[1]);body.add(l);parts.leds.push(l)});
+ /* cover / hood */
+ var hood=box(.8,.1,.55,MAT.body,0,.93,.68);hood.scale.set(1,1,1);box(.8,.16,.04,MAT.body,0,.86,.95);
+ box(.04,.3,.5,MAT.body,.38,.72,.68);box(.04,.3,.5,MAT.body,-.38,.72,.68);
+ /* GNSS mast + antenna + beacon */
+ cyl(.015,.015,.75,MAT.steel,0,1.3,.1);cyl(.075,.075,.035,MAT.dark,0,1.69,.1);var ant=cyl(.06,.06,.02,MAT.steel,0,1.715,.1);
+ var bc=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),MAT.led(0xff8800));bc.position.set(.3,1.0,-.5);body.add(bc);parts.beacon=bc;
+ /* IMU */
+ box(.06,.03,.06,MAT.dark,0,.95,-.15);
+ /* cameras x4 */
+ parts.camMounts={};
+ function cam(name,x,y,z,ry){var g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;body.add(g);cyl(.03,.03,.05,MAT.dark,0,0,0,g).rotation.x=Math.PI/2;
+  var lens=new THREE.Mesh(new THREE.SphereGeometry(.025,8,6),MAT.led(0x3ac0ff));lens.position.z=.03;g.add(lens);
+  var cm=new THREE.PerspectiveCamera(100,1.6,.05,80);cm.rotation.y=Math.PI;g.add(cm);parts.camMounts[name]=cm}
+ cam('f',0,1.02,1.0,0);cam('r',0,1.02,-1.0,Math.PI);cam('l',.55,.95,0,Math.PI/2);cam('R',-.55,.95,0,-Math.PI/2);
+ /* roof solar panel (visual) */
+ var sp=box(1.0,.02,.6,new THREE.MeshStandardMaterial({color:0x10204a,roughness:.25,metalness:.4}),0,1.42,.05);
+ [[.45,.25],[-.45,.25],[.45,-.15],[-.45,-.15]].forEach(function(p){cyl(.012,.012,.38,MAT.steel,p[0],1.23,p[1]+.0)});
+ /* transplanter at rear */
+ var pl=new THREE.Group();pl.position.set(0,0,-1.0);body.add(pl);parts.planter=pl;
+ box(1.7,.05,.06,MAT.frame,0,.52,-.05,pl);box(1.7,.05,.06,MAT.frame,0,.95,-.3,pl);
+ [-.85,.85].forEach(function(x){box(.05,.5,.05,MAT.frame,x,.73,-.15,pl).rotation.x=.5});
+ var tray=box(1.75,.03,.42,MAT.steel,0,.96,-.45,pl);tray.rotation.x=.48;
+ var mat=box(1.7,.025,.38,MAT.seed,0,.985,-.45,pl);mat.rotation.x=.48;
+ var float=box(1.75,.05,.9,MAT.frame,0,.16,-.35,pl);float.rotation.x=-.06;parts.float=float;
+ parts.arms=[];for(var j=0;j<ROWS;j++){var a=new THREE.Group();a.position.set((j-(ROWS-1)/2)*ROWSP,.62,-.62);pl.add(a);
+  cyl(.04,.04,.08,MAT.dark,0,0,0,a).rotation.z=Math.PI/2;var rod=box(.02,.3,.02,MAT.steel,0,-.15,0,a);var tip=box(.03,.05,.03,MAT.body,0,-.32,0,a);a.userData.rod=rod;parts.arms.push(a)}
+})();
+/* wheels */
+var wheelGroups=[],wheelCfgKey='';
+var WPOS=[{n:'FL',x:TRACK/2,z:WBASE/2},{n:'FR',x:-TRACK/2,z:WBASE/2},{n:'RL',x:TRACK/2,z:-WBASE/2},{n:'RR',x:-TRACK/2,z:-WBASE/2}];
+function buildWheel(){
+ wheelGroups.forEach(function(w){rover.remove(w.root)});wheelGroups=[];
+ var W=WHEELS[CFG.wheel],r=CFG.r,b=CFG.b;
+ WPOS.forEach(function(p,idx){
+  var root=new THREE.Group(),spin=new THREE.Group();root.add(spin);rover.add(root);
+  var side=p.x>0?1:-1;
+  var hub=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,b+.02,14),MAT.frame);hub.rotation.z=Math.PI/2;spin.add(hub);
+  function ring(x,rr){var m=new THREE.Mesh(new THREE.TorusGeometry(rr,.012,6,28),MAT.steel);m.rotation.y=Math.PI/2;m.position.x=x;m.castShadow=true;spin.add(m)}
+  if(W.kind==='cage'||W.kind==='paddle'){
+   ring(-b/2,r);ring(b/2,r);if(W.kind==='cage'){ring(0,r*.9)}
+   for(var s=0;s<8;s++){var a=s/8*Math.PI*2,sp=new THREE.Mesh(new THREE.BoxGeometry(b,.018,r*.92),MAT.steel);sp.position.set(0,Math.sin(a)*r*.46,Math.cos(a)*r*.46);sp.rotation.x=-a+Math.PI/2;spin.add(sp)}
+   var nl=W.kind==='paddle'?10:14;for(var l=0;l<nl;l++){var a2=l/nl*Math.PI*2,lg=new THREE.Mesh(new THREE.BoxGeometry(b+.02,W.kind==='paddle'?.11:.07,.022),MAT.steel);
+    lg.position.set(0,Math.sin(a2)*(r+.01),Math.cos(a2)*(r+.01));lg.rotation.x=-a2+Math.PI/2+(l%2?.0:0);lg.castShadow=true;spin.add(lg)}
+  }else if(W.kind==='tyre'){
+   var tc=new THREE.Mesh(new THREE.CylinderGeometry(r,r,b,28),MAT.rubber);tc.rotation.z=Math.PI/2;tc.castShadow=true;spin.add(tc);
+   for(var l2=0;l2<24;l2++){var a3=l2/24*Math.PI*2,lg2=new THREE.Mesh(new THREE.BoxGeometry(b+.01,.035,.04),MAT.rubber);lg2.position.set(0,Math.sin(a3)*(r+.012),Math.cos(a3)*(r+.012));lg2.rotation.x=-a3+Math.PI/2;spin.add(lg2)}
+   var rim=new THREE.Mesh(new THREE.CylinderGeometry(r*.5,r*.5,b+.01,16),MAT.steel);rim.rotation.z=Math.PI/2;spin.add(rim);
+  }else{
+   var dr=new THREE.Mesh(new THREE.CylinderGeometry(r,r,b,30),new THREE.MeshStandardMaterial({color:0xd9dde0,roughness:.5,metalness:.3}));dr.rotation.z=Math.PI/2;dr.castShadow=true;spin.add(dr);
+   for(var l3=0;l3<12;l3++){var a4=l3/12*Math.PI*2,fn=new THREE.Mesh(new THREE.BoxGeometry(b+.02,.05,.02),MAT.frame);fn.position.set(0,Math.sin(a4)*(r+.02),Math.cos(a4)*(r+.02));fn.rotation.x=-a4+Math.PI/2;spin.add(fn)}
+  }
+  wheelGroups.push({root:root,spin:spin,ang:0,sink:0,y:0,slip:0,w:0,W:0,thrust:0,Rr:0,Tm:0,tau:0,x:0,z:0,side:side,front:p.z>0?1:-1,idx:idx});
+ });
+ wheelCfgKey=CFG.wheel+CFG.r+CFG.b;
+}
+/* ================= physics state ================= */
+var S;
+function massTotal(){var W=WHEELS[CFG.wheel],wm=W.mass*(CFG.r/W.r)*(CFG.b/W.b)*.5+W.mass*.5;return 150+4*wm+CFG.batt*8.5+(CFG.planter?35:22)+CFG.load}
+function resetSim(){
+ var x0=-LANEW*9.5+.0;
+ S={x:-17.1,z:-18.4,th:0,v:0,yr:0,rootY:0,pitch:0,roll:0,ax:0,ay:0,az:G,vzY:0,lastRootY:0,
+  t:0,E:0,Ebat:0,soc:1,Vb:51.2,Ib:0,Tb:33,peakHp:0,Pe:0,Pm:0,thrust:0,rr:0,
+  plants:0,missed:0,placed:0,odo:0,plantD:0,armPh:0,mode:CFG.mode,wp:0,path:[],trail:[],
+  uT:0,uS:0,stuck:0,done:false,
+  gnss:{e:0,n:0,h:0,nx:0,nz:0,t:0,ex:0,ez:0},
+  kbd:{f:0,b:0,l:0,r:0},joy:{x:0,y:0},hist:[],histT:0,mudHere:.17,sinkM:0,avgSlip:0,quality:100};
+ plantGrid=new Uint8Array(Math.ceil(FIELD/HILLSP/1)*Math.ceil(FIELD/ROWSP));
+ plantCv.clear&&plantCv.clear();pctx.fillStyle='#2a3a1e';pctx.fillRect(0,0,400,400);
+ seedMesh.count=0;
+ buildPath();wheelGroups.forEach(function(w){w.ang=0;w.w=0});
+}
+var plantGrid,plantCv={},pcv=document.createElement('canvas');pcv.width=pcv.height=400;var pctx=pcv.getContext('2d');
+/* path for auto mode: lanes along z, alternating */
+var PATH=[];
+function buildPath(){PATH=[];var n=Math.floor((HALF*2-3)/LANEW);for(var i=0;i<n;i++){var x=-17.1+i*LANEW,up=(i%2===0),za=-17.4,zb=17.4;
+  var a=up?za:zb,b=up?zb:za;if(i===0)PATH.push({x:x,z:a,plant:false,lane:false});PATH.push({x:x,z:b,plant:true,lane:true,ax:x,az:a});
+  if(i<n-1)PATH.push({x:x+LANEW,z:b,plant:false,lane:false})}
+ S.wp=0}
+/* ================= physics step ================= */
+function wrapA(a){while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a}
+function wheelWorld(w){var c=Math.cos(S.th),s=Math.sin(S.th);var lat=w.side*TRACK/2,lon=w.front*WBASE/2;return {x:S.x+lat*c+lon*s,z:S.z-lat*s+lon*c}}
+var M=300,Iz=150;
+function stepPhysics(dt){
+ var W=WHEELS[CFG.wheel],soil=SOILS[CFG.soil],r=CFG.r,b=CFG.b;
+ M=massTotal();Iz=M*(1.9*1.9+1.6*1.6)/12;
+ /* commands */
+ var uL=0,uR=0,vlim=CFG.vlim;
+ if(S.mode==='manual'){var thr=(S.kbd.f-S.kbd.b)+(-S.joy.y),st=(S.kbd.l-S.kbd.r)+(-S.joy.x);thr=Math.max(-1,Math.min(1,thr));st=Math.max(-1,Math.min(1,st));
+  S.uT+=(thr-S.uT)*Math.min(1,dt*4);S.uS+=(st-S.uS)*Math.min(1,dt*6);uL=S.uT-S.uS*.7;uR=S.uT+S.uS*.7}
+ else if(S.mode==='auto'){var c=autoCmd();uL=c[0];uR=c[1]}
+ var cl=Math.max(Math.abs(uL),Math.abs(uR),1);uL/=cl;uR/=cl;
+ var socLim=S.soc<.08?.35:1;
+ var vmaxCmd=1.6*vlim*socLim;
+ /* loads: static + longitudinal transfer */
+ var ftot=M*G,hcg=.55,ax=S.ax;
+ var Wf=ftot*.46/2-(M*ax*hcg/WBASE)/2,Wr=ftot*.54/2+(M*ax*hcg/WBASE)/2;
+ var ps=Math.sin(S.th),pc=Math.cos(S.th);
+ var netSide={1:0,'-1':0},thrustSum=0,rrSum=0,mechP=0,elecP=0,slipSum=0,sinkSum=0;
+ var Pm=CFG.pmot;
+ for(var i=0;i<4;i++){var w=wheelGroups[i],wp=wheelWorld(w);w.x=wp.x;w.z=wp.z;
+  var Wi=Math.max(60,w.front>0?Wf:Wr);w.W=Wi;
+  var H=mudDepth(wp.x,wp.z)*1,D=2*r,z=.05;
+  for(var it=0;it<4;it++){var Lc=2*Math.sqrt(Math.max(1e-4,D*z-z*z));var p=Wi/(b*Lc)/1000;z=Math.min(.9*r,p/soil.kz)}
+  var bite=z>H?1:Math.max(0,(z/H-.6)/.4);var zeff=Math.min(z,H);
+  Lc=2*Math.sqrt(Math.max(1e-4,D*zeff-zeff*zeff));
+  var Tmax=W.lug*(soil.c*1000*b*Lc+Wi*soil.phi)+bite*.38*Wi;
+  var Rr=Wi*(.05+1.15*zeff)*(1+.0);
+  w.sink=zeff;w.Tm=Tmax;w.bite=bite;
+  var lat=w.side*TRACK/2,vi=S.v-S.yr*(w.side*TRACK/2)*(-1);
+  /* yr>0 = turn left; left wheels (side=+1) move slower -> vi = v - yr*lat */
+  vi=S.v-S.yr*lat;
+  var wr=w.w*r,den=Math.max(Math.abs(wr),Math.abs(vi),.4);var sl=(wr-vi)/den;w.slip=sl;
+  var thrust=Tmax*(1-Math.exp(-Math.abs(sl)/.25))*Math.sign(sl);
+  /* motor torque */
+  var wcmd=(w.side>0?uL:uR)*vmaxCmd/r;
+  var tauPk=220*(r/.34),tauLim=Math.min(tauPk,Pm/Math.max(Math.abs(w.w),.3));
+  var tau=Math.max(-tauLim,Math.min(tauLim,60*(wcmd-w.w)));
+  if(S.soc<=0.001)tau=0;
+  w.tau=tau;
+  var Jw=3.0;w.w+=dt*(tau-thrust*r-1.5*w.w)/Jw;
+  var rrSigned=Rr*Math.tanh(vi/.05);
+  netSide[w.side]+=thrust-rrSigned;thrustSum+=thrust;rrSum+=Rr;slipSum+=Math.abs(sl);sinkSum+=zeff;
+  var pm=tau*w.w;mechP+=Math.max(pm,0);elecP+=pm>0?pm/.82:pm*.55;
+  w.Pm=Math.max(pm,0);w.Rr=Rr;w.thrust=thrust;
+ }
+ /* grade from terrain pitch */
+ var drag=.5*1.2*.8*S.v*Math.abs(S.v);
+ var grade=-M*G*Math.sin(S.pitch);
+ var Fl=netSide[1]+netSide[-1]-drag+grade;
+ var scrub=.5*M*G*(WBASE/4)*Math.tanh(S.yr/.12);
+ var Mz=(netSide[-1]-netSide[1])*TRACK/2-scrub;
+ var vold=S.v;
+ S.v+=dt*Fl/M;S.yr+=dt*Mz/Iz;
+ S.ax=S.ax+(((S.v-vold)/dt)-S.ax)*Math.min(1,dt*8);
+ S.th+=S.yr*dt;S.x+=S.v*Math.sin(S.th)*dt;S.z+=S.v*Math.cos(S.th)*dt;
+ /* bund collision */
+ var lim=HALF-.85;if(Math.abs(S.x)>lim){S.x=Math.sign(S.x)*lim;S.v*=-.2}if(Math.abs(S.z)>lim){S.z=Math.sign(S.z)*lim;S.v*=-.2}
+ /* aux loads */
+ var aux=60+(CFG.planter&&Math.abs(S.v)>.1?120:0);
+ var Pe=elecP/.96+aux;
+ /* battery */
+ var Eb=CFG.batt*1000*3600,cells=16;
+ var soc=S.soc,cv_=soc>.9?3.33+(soc-.9)*1.2:(soc>.2?3.22+(soc-.2)*.157:(soc>.1?3.15+(soc-.1)*.7:2.9+soc*2.5));
+ var Rint=.012*(4.8/CFG.batt),Vb=cells*cv_-S.Ib*Rint;
+ S.Ib=Pe/Math.max(Vb,30);
+ S.soc=Math.max(0,S.soc-Pe*dt/Eb);
+ S.E+=Math.max(Pe,0)*dt;S.Pe=Pe;S.Pm=mechP;S.Vb=Vb;
+ S.Tb+=((S.Ib*S.Ib*Rint*6-(S.Tb-33)*2.2)/(CFG.batt*900))*dt;
+ S.thrust=thrustSum;S.rr=rrSum;S.avgSlip=slipSum/4;S.sinkM=sinkSum/4;
+ var hp=mechP/745.7;if(hp>S.peakHp)S.peakHp=hp;
+ S.t+=dt;S.mudHere=mudDepth(S.x,S.z);
+ /* wheel spin angle */
+ for(var k=0;k<4;k++){wheelGroups[k].ang+=wheelGroups[k].w*dt}
+ /* stuck detection */
+ if(S.avgSlip>.8&&Math.abs(S.v)<.06&&(Math.abs(uL)+Math.abs(uR))>.1)S.stuck+=dt;else S.stuck=Math.max(0,S.stuck-dt*2);
+ /* planting */
+ if(CFG.planter&&S.v>.12&&!S.done)plantStep(dt);
+}
+/* planting mechanism */
+function plantStep(dt){
+ S.plantD+=S.v*dt;S.armPh+=S.v*dt/HILLSP*Math.PI*2;
+ while(S.plantD>=HILLSP){S.plantD-=HILLSP;
+  var c=Math.cos(S.th),s=Math.sin(S.th);
+  var tilt=Math.abs(S.roll)>.14,fast=S.v>1.35,cant=(S.avgSlip>.5);
+  for(var j=0;j<ROWS;j++){var off=(j-(ROWS-1)/2)*ROWSP,px=S.x-1.62*s+off*c,pz=S.z-1.62*c-off*s;
+   if(Math.abs(px)>HALF-1||Math.abs(pz)>HALF-1)continue;
+   var gi=Math.floor((px+HALF)/ROWSP),gj=Math.floor((pz+HALF)/HILLSP),gk=gi*Math.ceil(FIELD/HILLSP)+gj;
+   if(gk<0||gk>=plantGrid.length||plantGrid[gk])continue;
+   var miss=(tilt&&Math.random()<.5)||(fast&&Math.random()<Math.min(.6,(S.v-1.35)*1.5))||(cant&&Math.random()<.3);
+   S.placed++;if(miss){S.missed++;continue}
+   plantGrid[gk]=1;
+   if(seedMesh.count<MAXP){var y=groundH(px,pz)+.04;seedTmp.position.set(px,y+.12,pz);seedTmp.rotation.set((Math.random()-.5)*.25,Math.random()*6,(Math.random()-.5)*.25);seedTmp.updateMatrix();
+    seedMesh.setMatrixAt(seedMesh.count,seedTmp.matrix);seedCol.setRGB(.25+Math.random()*.1,.62+Math.random()*.15,.22);seedMesh.count++;seedMesh.instanceMatrix.needsUpdate=true;}
+   S.plants++;
+   var mx=(px+HALF)/FIELD*400,my=(pz+HALF)/FIELD*400;pctx.fillStyle='#8ee36b';pctx.fillRect(mx-1,400-my-1,2.2,2.2)}
+ }
+}
+/* auto drive */
+function autoCmd(){
+ if(S.wp>=PATH.length){S.done=true;return [0,0]}
+ var g=S.gnss,px=g.e,pz=g.n,tg=PATH[S.wp],th=g.h;
+ var dx=tg.x-px,dz=tg.z-pz,dist=Math.sqrt(dx*dx+dz*dz);
+ if(dist<.45){S.wp++;CFG.planter=CFG.planter;return [0,0]}
+ var tx=tg.x,tz=tg.z;
+ if(tg.lane){ /* lane: pure-pursuit along the lane line */
+  var ax=tg.ax,az=tg.az,ux=tg.x-ax,uz=tg.z-az,ul=Math.sqrt(ux*ux+uz*uz);ux/=ul;uz/=ul;
+  var proj=(px-ax)*ux+(pz-az)*uz;var look=Math.min(ul,proj+1.6);tx=ax+ux*look;tz=az+uz*look;}
+ var des=Math.atan2(tx-px,tz-pz),err=wrapA(des-th);
+ var plantOn=tg.plant&&tg.lane;
+ if(plantOn!==CFG.planter&&!window.__lockPlanter){CFG.planter=plantOn;syncButtons()}
+ var base=.62,big=Math.abs(err)>.7;
+ if(big){var sg=Math.sign(err)*.35;return [-sg,sg]}
+ var sp=base*(dist<1.2?Math.max(.35,dist/1.2):1)*Math.max(.35,1-Math.abs(err)*1.2);
+ var st=Math.max(-.5,Math.min(.5,1.6*err));return [sp-st,sp+st]}
+/* ================= sensors ================= */
+var gRand=function(){var u=0;for(var i=0;i<6;i++)u+=Math.random();return (u-3)/Math.sqrt(.5)*.5*Math.sqrt(2)};
+function gnssUpdate(dt){var g=S.gnss;g.t+=dt;if(g.t<.1)return;g.t=0;
+ var sig=CFG.gnss==='fix'?.02:(CFG.gnss==='flt'?.3:1.5),k=CFG.gnss==='sa'?.03:1;
+ if(CFG.gnss==='sa'){g.ex+=(gRand()*sig*.2-g.ex*.02);g.ez+=(gRand()*sig*.2-g.ez*.02)}else{g.ex=gRand()*sig*.6;g.ez=gRand()*sig*.6}
+ g.e=S.x+g.ex;g.n=S.z+g.ez;g.h=S.th+gRand()*.008}
+function rtkAcc(){return CFG.gnss==='fix'?'±2 cm':(CFG.gnss==='flt'?'±30 cm':'±1.5 m')}
+/* ================= body pose from terrain ================= */
+function updatePose(dt){
+ var hs=[];
+ for(var i=0;i<4;i++){var w=wheelGroups[i];var hg=groundH(w.x,w.z);var cy=hg-w.sink+CFG.r;w.y+=(cy-w.y)*Math.min(1,dt*20);hs.push(w.y)}
+ /* FL FR RL RR */
+ var front=(hs[0]+hs[1])/2,rear=(hs[2]+hs[3])/2,left=(hs[0]+hs[2])/2,right=(hs[1]+hs[3])/2;
+ var tp=Math.atan2(front-rear,WBASE),tr=Math.atan2(left-right,TRACK);
+ S.pitch+=(tp-S.pitch)*Math.min(1,dt*10);S.roll+=(tr-S.roll)*Math.min(1,dt*10);
+ var ry=(front+rear)/2;var prev=S.rootY;S.rootY=ry;S.vzY+=((ry-prev)/dt-S.vzY)*Math.min(1,dt*10);
+ S.az=G+(S.vzY-(S.lastVz||0))/dt;S.lastVz=S.vzY;S.az=Math.max(5,Math.min(15,S.az));
+}
+/* ================= visuals ================= */
+var ruts=[];
+function rutAt(x,z,b,depth,dark){var ix=Math.round((x+FSIZE/2)/FRES),iz=Math.round((z+FSIZE/2)/FRES),rad=Math.ceil((b/2+.04)/FRES),n=FSEG+1;
+ for(var dz=-rad;dz<=rad;dz++)for(var dx=-rad;dx<=rad;dx++){var jx=ix+dx,jz=iz+dz;if(jx<0||jz<0||jx>FSEG||jz>FSEG)continue;
+  var d2=(dx*dx+dz*dz)*FRES*FRES;if(d2>(b/2+.05)*(b/2+.05))continue;var idx=jz*n+jx;
+  var y=fPos.getY(idx),yb=fYbase[idx];if(yb-y<.06)fPos.setY(idx,Math.max(yb-.07,y-depth));
+  fCol[idx*3]*=.985;fCol[idx*3+1]*=.985;fCol[idx*3+2]*=.985}}
+var rutTimer=0;
+function updateVisuals(dt){
+ rover.position.set(S.x,0,S.z);rover.rotation.y=S.th;
+ body.position.y=S.rootY+.0;body.rotation.order='YXZ';body.rotation.x=-S.pitch;body.rotation.z=S.roll;
+ wheelGroups.forEach(function(w,i){
+  var lat=w.side*TRACK/2,lon=w.front*WBASE/2;w.root.position.set(lat,w.y,lon);w.spin.rotation.x=w.ang;w.root.rotation.z=0});
+ /* planter arms */
+ parts.arms.forEach(function(a,i){var ph=S.armPh+i*.5;a.rotation.x=Math.sin(ph)*.7;a.userData.rod.scale.y=CFG.planter?1:.6});
+ /* soc LEDs */
+ var n=Math.round(S.soc*10);parts.soc.forEach(function(l,i){l.material.color.set(i<n?(S.soc>.3?0x33ff66:(S.soc>.15?0xffc030:0xff3030)):0x223322)});
+ var tt=performance.now()/1000;parts.leds.forEach(function(l,i){l.material.color.set((Math.sin(tt*(3+i*2.3))>0)?[0xff3030,0x30ff50,0xffc030,0x30a0ff][i]:0x101010)});
+ parts.beacon.material.color.set(S.mode==='auto'?((Math.floor(tt*3)%2)?0xff8800:0x331100):0x331100);
+ /* ruts + splashes */
+ rutTimer+=dt;
+ for(var i=0;i<4;i++){var w=wheelGroups[i];if(Math.abs(S.v)>.05||Math.abs(w.w)>.3){rutAt(w.x,w.z,CFG.b,.012+.02*w.sink/.2,true);
+   var sp=Math.abs(w.slip)*Math.abs(w.w*CFG.r);if(sp>.25&&Math.random()<Math.min(1,sp*1.2)*dt*60*.5){
+    var k=spI++%NSP;spPos[k*3]=w.x+(Math.random()-.5)*.2;spPos[k*3+1]=groundH(w.x,w.z)+.1;spPos[k*3+2]=w.z+(Math.random()-.5)*.2;
+    var a=Math.random()*6.28,sv=1.2+Math.random()*1.5;spVel[k*3]=Math.cos(a)*.5;spVel[k*3+1]=sv;spVel[k*3+2]=Math.sin(a)*.5;spLife[k]=.8}}}
+ for(var k=0;k<NSP;k++){if(spLife[k]>0){spLife[k]-=dt;spVel[k*3+1]-=9.8*dt;spPos[k*3]+=spVel[k*3]*dt;spPos[k*3+1]+=spVel[k*3+1]*dt;spPos[k*3+2]+=spVel[k*3+2]*dt;if(spLife[k]<=0)spPos[k*3+1]=-50}}
+ spGeo.attributes.position.needsUpdate=true;
+ if(rutTimer>.15){rutTimer=0;fPos.needsUpdate=true;fGeo.attributes.color.needsUpdate=true;}
+ sun.position.set(S.x+30,50,S.z+20);sun.target.position.set(S.x,0,S.z);
+}
+/* fix: keep color array reference consistent */
+fGeo.attributes.color.array=fCol;
+/* ================= cameras ================= */
+var viewVec=new THREE.Vector3();
+function updateCamera(dt){
+ var mode=CFG.cam;orbit.enabled=(mode==='orbit');
+ if(mode==='orbit'){orbit.target.lerp(new THREE.Vector3(S.x,.5,S.z),.1);orbit.update();return}
+ var fx=Math.sin(S.th),fz=Math.cos(S.th);
+ if(mode==='chase'){var tx=S.x-fx*6.5,tz=S.z-fz*6.5,ty=3.2;camMain.position.x+=(tx-camMain.position.x)*Math.min(1,dt*3);camMain.position.y+=(ty-camMain.position.y)*Math.min(1,dt*3);camMain.position.z+=(tz-camMain.position.z)*Math.min(1,dt*3);camMain.lookAt(S.x+fx*1.5,.6,S.z+fz*1.5);camMain.fov=50}
+ else if(mode==='top'){camMain.position.set(S.x,30,S.z+.01);camMain.lookAt(S.x,0,S.z);camMain.fov=50}
+ else{camMain.position.set(S.x+fx*.1,S.rootY+1.35,S.z+fz*.1);camMain.lookAt(S.x+fx*8,S.rootY+.9,S.z+fz*8);camMain.fov=75}
+ camMain.updateProjectionMatrix()}
+var birdCam=new THREE.OrthographicCamera(-4,4,2.5,-2.5,.1,60);
+var PIPS=[['f','cf'],['r','cr'],['l','cl'],['R','cR'],['b','cb']];
+var pipEls=[];
+function buildPips(){var c=document.getElementById('pips');c.innerHTML='';pipEls=[];PIPS.forEach(function(p){var d=document.createElement('div');d.className='pip';d.innerHTML='<span data-k="'+p[1]+'">'+t(p[1])+'</span>';c.appendChild(d);pipEls.push(d)})}
+function renderAll(){
+ var w=window.innerWidth,h=window.innerHeight,dpr=renderer.getPixelRatio();
+ renderer.setViewport(0,0,w,h);renderer.setScissorTest(false);renderer.shadowMap.autoUpdate=true;
+ if(CFG.cam==='cockpit')body.visible=true;
+ renderer.render(scene,camMain);
+ renderer.shadowMap.autoUpdate=false;renderer.setScissorTest(true);
+ if(window.innerWidth>640){
+  pipEls.forEach(function(el,i){var r=el.getBoundingClientRect();if(r.width<2)return;var x=r.left,y=h-r.bottom,cw=r.width,ch=r.height;
+   var cam;if(i<4){cam=parts.camMounts[PIPS[i][0]];cam.aspect=cw/ch;cam.updateProjectionMatrix()}
+   else{birdCam.position.set(S.x,14,S.z+.001);birdCam.rotation.set(-Math.PI/2,0,-S.th);birdCam.left=-4*cw/ch/1.6;birdCam.right=4*cw/ch/1.6;birdCam.top=4/1.6*1.0*2.2;birdCam.bottom=-birdCam.top;birdCam.updateProjectionMatrix();birdCam.updateMatrixWorld();cam=birdCam}
+   renderer.setViewport(x,y,cw,ch);renderer.setScissor(x,y,cw,ch);renderer.render(scene,cam)});}
+ renderer.setScissorTest(false);renderer.setViewport(0,0,w,h)}
+function resize(){var w=window.innerWidth,h=window.innerHeight;renderer.setSize(w,h,false);camMain.aspect=w/h;camMain.updateProjectionMatrix()}
+window.addEventListener('resize',resize);
+/* ================= UI ================= */
+var TELROWS=[
+ ['hMove'],['speed','sp'],['head','hd'],['posE','pe_'],['posN','pn_'],['rtk','ra'],
+ ['hImu'],['acc','ac'],['rp','rp'],
+ ['hWh'],['slip','sl'],['sink','sk'],['mud','md'],['trac','tr'],['rr','rr_'],
+ ['hPw'],['pe','pw'],['ph','hp'],['phm','hpk'],['rated','rt'],
+ ['hBat'],['soc','so',1],['volt','vo'],['tmp','tp'],['left','lf'],
+ ['hWork'],['area','ar'],['plants','pl'],['qual','ql'],['en','en_'],['kpr','kr'],['rate','rw'],['time','ti']
+];
+function buildTel(){var h='';TELROWS.forEach(function(r){if(r.length===1){h+='<h4>'+t(r[0])+'</h4>'}else{h+='<div class="r"><span>'+t(r[0])+'</span><b id="t_'+r[1]+'">—</b></div>';if(r[2])h+='<div class="bar"><i id="b_'+r[1]+'"></i></div>'}});
+ h+='<div class="bar"><i id="b_sl" style="background:#5ac8fa"></i></div>';document.getElementById('tel').innerHTML=h}
+function set(id,v){var e=document.getElementById('t_'+id);if(e)e.textContent=v}
+function fmt(x,d){return (x>=0?'':'')+x.toFixed(d)}
+function updateTel(){
+ var kmh=S.v*3.6,hd=((S.th*180/Math.PI)%360+360)%360;
+ set('sp',S.v.toFixed(2)+' m/s  ('+kmh.toFixed(1)+' km/h)');set('hd',hd.toFixed(0)+'°');
+ set('pe_',S.gnss.e.toFixed(2)+' m');set('pn_',S.gnss.n.toFixed(2)+' m');set('ra',rtkAcc());
+ set('ac',S.ax.toFixed(2)+' / '+(S.ay||0).toFixed(2)+' / '+S.az.toFixed(1)+' m/s²');
+ set('rp',(S.roll*57.3).toFixed(1)+'° / '+(S.pitch*57.3).toFixed(1)+'°');
+ set('sl',wheelGroups.map(function(w){return (w.slip*100).toFixed(0)+'%'}).join(' '));
+ var bar=document.getElementById('b_sl');if(bar)bar.style.width=Math.min(100,S.avgSlip*100)+'%';
+ set('sk',(S.sinkM*100).toFixed(1)+' cm');set('md',(S.mudHere*100).toFixed(0)+' cm');set('tr',S.thrust.toFixed(0)+' N');set('rr_',S.rr.toFixed(0)+' N');
+ set('pw',(S.Pe/1000).toFixed(2)+' kW');set('hp',(S.Pm/745.7).toFixed(2)+' hp ('+(S.Pm/1000).toFixed(2)+' kW)');set('hpk',S.peakHp.toFixed(2)+' hp');
+ set('rt',(4*CFG.pmot/1000).toFixed(1)+' kW = '+(4*CFG.pmot/745.7).toFixed(1)+' hp');
+ set('so',(S.soc*100).toFixed(1)+' %');var sb=document.getElementById('b_so');if(sb){sb.style.width=S.soc*100+'%';sb.style.background=S.soc>.3?'#4cd964':(S.soc>.15?'#ffc030':'#ff5a4f')}
+ set('vo',S.Vb.toFixed(1)+' V / '+S.Ib.toFixed(1)+' A');set('tp',S.Tb.toFixed(1)+' °C');
+ var Pavg=S.E/Math.max(S.t,1),left=S.soc*CFG.batt*1000/Math.max(Pavg,50);
+ set('lf',S.t<20?'—':(left>=1?left.toFixed(1)+' h':(left*60).toFixed(0)+' min'));
+ var area=S.plants*ROWSP*HILLSP,rai=area/1600;
+ set('ar',area.toFixed(0)+' m² = '+rai.toFixed(3)+' '+t('rai'));set('pl',S.plants);
+ set('ql',S.placed?((1-S.missed/S.placed)*100).toFixed(1)+' %':'—');
+ set('en_',(S.E/3.6e6).toFixed(3)+' kWh');set('kr',rai>.01?((S.E/3.6e6)/rai).toFixed(2)+' kWh/'+t('rai'):'—');
+ set('rw',S.t>30&&rai>0?(rai/(S.t/3600)).toFixed(2)+' '+t('rai')+'/h':'—');
+ var m=Math.floor(S.t/60),s=Math.floor(S.t%60);set('ti',m+':'+(s<10?'0':'')+s);
+ var wn=document.getElementById('warn'),msg='';
+ if(S.stuck>2.5)msg=t('stuck');else if(S.done&&S.wp>=PATH.length&&PATH.length)msg=t('done');else if(S.soc<.1)msg=t('lowb');else if(S.Tb>50)msg=t('hot');
+ wn.style.display=msg?'block':'none';wn.textContent=msg;wn.style.background=(msg===t('done'))?'#2e9e4f':'';
+}
+/* graph */
+var grc=document.getElementById('grc'),gctx=grc.getContext('2d');
+function drawGraph(){var w=grc.width,h=grc.height,c=gctx;c.clearRect(0,0,w,h);c.fillStyle='rgba(255,255,255,.06)';c.fillRect(0,0,w,h);
+ c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1;for(var i=1;i<4;i++){c.beginPath();c.moveTo(0,h*i/4);c.lineTo(w,h*i/4);c.stroke()}
+ var H=S.hist,n=H.length;if(n<2)return;function line(key,mx,col){c.strokeStyle=col;c.lineWidth=2;c.beginPath();for(var i=0;i<n;i++){var x=i/(120-1)*w+(w-(n-1)/(120-1)*w),y=h-Math.min(1,H[i][key]/mx)*(h-8)-4;i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+ line('p',4,'#f5a623');line('v',1.6,'#5ac8fa');line('s',1,'#ff5a4f');
+ c.font='20px system-ui';c.fillStyle='#f5a623';c.fillText('kW (0–4)',8,22);c.fillStyle='#5ac8fa';c.fillText('m/s (0–1.6)',110,22);c.fillStyle='#ff5a4f';c.fillText(LANG==='th'?'สลิป':'slip',250,22)}
+/* minimap */
+var mmc=document.getElementById('mmc'),mctx=mmc.getContext('2d');
+function drawMap(){var w=mmc.width,c=mctx;c.fillStyle='#1c2a16';c.fillRect(0,0,w,w);c.drawImage(pcv,0,0,w,w);
+ c.strokeStyle='rgba(255,255,255,.25)';c.lineWidth=1;c.strokeRect(1,1,w-2,w-2);
+ function P(x,z){return [(x+HALF)/FIELD*w,w-(z+HALF)/FIELD*w]}
+ c.strokeStyle='rgba(245,166,35,.45)';c.beginPath();PATH.forEach(function(p,i){var q=P(p.x,p.z);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke();
+ c.strokeStyle='#5ac8fa';c.lineWidth=2;c.beginPath();S.trail.forEach(function(p,i){var q=P(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke();
+ var q=P(S.x,S.z);c.save();c.translate(q[0],q[1]);c.rotate(S.th);c.fillStyle='#fff';c.beginPath();c.moveTo(0,-13);c.lineTo(8,9);c.lineTo(-8,9);c.closePath();c.fill();c.restore();
+ c.fillStyle='#fff';c.font='16px system-ui';c.fillText('N↑  40 m',8,w-8)}
+/* controls */
+function fillSelects(){
+ var sw=document.getElementById('sWheel');sw.innerHTML=Object.keys(WHEELS).map(function(k){return '<option value="'+k+'">'+t(WHEELS[k].name)+'</option>'}).join('');sw.value=CFG.wheel;
+ var ss=document.getElementById('sSoil');ss.innerHTML=Object.keys(SOILS).map(function(k){return '<option value="'+k+'">'+t(SOILS[k].name)+'</option>'}).join('');ss.value=CFG.soil;
+ var sb=document.getElementById('sBatt');sb.innerHTML=BATTS.map(function(k){return '<option value="'+k+'">'+k+' kWh ('+Math.round(k*1000/51.2)+' Ah)</option>'}).join('');sb.value=CFG.batt;
+ var sg=document.getElementById('sGnss');sg.innerHTML='<option value="fix">'+t('sfix')+'</option><option value="flt">'+t('sflt')+'</option><option value="sa">'+t('ssa')+'</option>';sg.value=CFG.gnss}
+function applyLang(){document.documentElement.lang=LANG;document.querySelectorAll('[data-k]').forEach(function(e){e.textContent=t(e.getAttribute('data-k'))});document.getElementById('bLang').textContent=LANG==='th'?'EN':'ไทย';fillSelects();buildTel();buildPips();syncLabels()}
+function syncLabels(){document.getElementById('vRad').textContent=(CFG.r*100).toFixed(0)+' cm';document.getElementById('vWid').textContent=(CFG.b*100).toFixed(0)+' cm';document.getElementById('vLoad').textContent=CFG.load+' kg';
+ document.getElementById('vMot').textContent=CFG.pmot+' W ('+(CFG.pmot/745.7).toFixed(2)+' hp)';document.getElementById('vLim').textContent=(1.6*CFG.vlim).toFixed(2)+' m/s'}
+function syncButtons(){document.getElementById('bMan').classList.toggle('on',S.mode==='manual');document.getElementById('bAuto').classList.toggle('on',S.mode==='auto');document.getElementById('bPlant').classList.toggle('on',CFG.planter)}
+function setMode(m){S.mode=m;CFG.mode=m;if(m==='manual'){S.uT=0;S.uS=0}syncButtons()}
+function bind(){
+ var $=function(i){return document.getElementById(i)};
+ $('bMan').onclick=function(){setMode('manual')};$('bAuto').onclick=function(){if(S.wp>=PATH.length)buildPath(),S.done=false;setMode('auto')};
+ $('bPlant').onclick=function(){CFG.planter=!CFG.planter;window.__lockPlanter=(S.mode==='auto');syncButtons()};
+ $('sTs').onchange=function(e){CFG.ts=+e.target.value};$('sCam').onchange=function(e){CFG.cam=e.target.value};
+ $('bTel').onclick=function(){document.body.classList.toggle('showtel');document.body.classList.remove('showctl');if(window.innerWidth>640){var e=$('tel');e.style.display=e.style.display==='none'?'block':'none'}};
+ $('bCtl').onclick=function(){document.body.classList.toggle('showctl');document.body.classList.remove('showtel');if(window.innerWidth>640){var e=$('ctl');e.style.display=e.style.display==='none'?'block':'none'}};
+ $('bLang').onclick=function(){LANG=LANG==='th'?'en':'th';applyLang()};
+ $('sWheel').onchange=function(e){CFG.wheel=e.target.value;var W=WHEELS[CFG.wheel];CFG.r=W.r;CFG.b=W.b;$('iRad').value=Math.round(W.r*100);$('iWid').value=Math.round(W.b*100);buildWheel();syncLabels()};
+ $('iRad').oninput=function(e){CFG.r=e.target.value/100;buildWheel();syncLabels()};$('iWid').oninput=function(e){CFG.b=e.target.value/100;buildWheel();syncLabels()};
+ $('sSoil').onchange=function(e){CFG.soil=e.target.value};$('iLoad').oninput=function(e){CFG.load=+e.target.value;syncLabels()};
+ $('sBatt').onchange=function(e){var old=CFG.batt;CFG.batt=+e.target.value;S.soc=Math.min(1,S.soc*old/CFG.batt)};
+ $('iMot').oninput=function(e){CFG.pmot=+e.target.value;syncLabels()};$('iLim').oninput=function(e){CFG.vlim=e.target.value/100;syncLabels()};
+ $('sGnss').onchange=function(e){CFG.gnss=e.target.value};
+ $('bReset').onclick=function(){resetSim();S.mode='manual';CFG.mode='manual';CFG.planter=false;syncButtons()};
+ $('bRep').onclick=showReport;$('bInfo').onclick=showInfo;$('info').onclick=function(e){if(e.target.id==='info')$('info').style.display='none'};
+ window.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(e.target.tagName==='SELECT')return;
+  if(k==='w'||k==='arrowup'){S.kbd.f=1;if(S.mode!=='manual')setMode('manual')}if(k==='s'||k==='arrowdown'){S.kbd.b=1;if(S.mode!=='manual')setMode('manual')}
+  if(k==='a'||k==='arrowleft')S.kbd.l=1;if(k==='d'||k==='arrowright')S.kbd.r=1;
+  if(k===' '){e.preventDefault();S.kbd.f=S.kbd.b=0;S.uT=0;setMode('manual')}if(k==='t'){CFG.planter=!CFG.planter;window.__lockPlanter=(S.mode==='auto');syncButtons()}
+  if(k==='m'){setMode(S.mode==='auto'?'manual':'auto')}});
+ window.addEventListener('keyup',function(e){var k=e.key.toLowerCase();if(k==='w'||k==='arrowup')S.kbd.f=0;if(k==='s'||k==='arrowdown')S.kbd.b=0;if(k==='a'||k==='arrowleft')S.kbd.l=0;if(k==='d'||k==='arrowright')S.kbd.r=0});
+ var joy=$('joy'),knob=joy.querySelector('i'),jd=false;
+ function jm(e){var r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=(e.clientX-cx)/(r.width/2),dy=(e.clientY-cy)/(r.height/2),l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l}
+  S.joy.x=dx;S.joy.y=dy;knob.style.left=(45+dx*45)+'px';knob.style.top=(45+dy*45)+'px';if(S.mode!=='manual')setMode('manual')}
+ joy.addEventListener('pointerdown',function(e){jd=true;joy.setPointerCapture(e.pointerId);jm(e)});joy.addEventListener('pointermove',function(e){if(jd)jm(e)});
+ joy.addEventListener('pointerup',function(){jd=false;S.joy.x=S.joy.y=0;knob.style.left='45px';knob.style.top='45px'});
+}
+function showInfo(){
+ var links=[['ind_pid / rb_speedpi','rb_speedpi','ควบคุมความเร็วล้อ (PI + encoder)','wheel speed PI control with an encoder'],['rb_odom','rb_odom','คำนวณตำแหน่งจากล้อ (odometry)','odometry from wheel speeds'],['ev_bms','ev_bms','อ่านแบตเตอรี่ผ่าน CAN/BMS','battery data over CAN/BMS'],['ag_irrig','ag_irrig','ดินชื้น/รดน้ำอัตโนมัติ','soil moisture irrigation'],['rb_safe','rb_safe','Deadman / Watchdog / กันชน','deadman, watchdog, bumper'],['car_bus','car_bus','ตรวจสุขภาพบัส CAN','CAN bus health'],['pw_solar','pw_solar','พลังงานแสงอาทิตย์','solar power'],['zb_sensor','zb_sensor','เซนเซอร์ไร้สายในนา','wireless field sensors']];
+ var h='<h3>'+(LANG==='th'?'เกี่ยวกับแบบจำลองนี้':'About this model')+'</h3>';
+ h+='<p>'+(LANG==='th'?'รถดำนาไฟฟ้า 4 ล้ออิสระ มอเตอร์ต่อล้อ 6 แถวปักดำ (ระยะแถว 30 ซม. ระยะกอ 16 ซม.) ในนา 1 ไร่ (40×40 ม.) เป็นแบบจำลองฟิสิกส์อย่างง่ายเพื่อ<b>เรียนรู้และออกแบบขั้นต้น</b> ไม่ใช่เครื่องมือคำนวณออกแบบจริง ค่าจริงต้องทดสอบในแปลงของคุณ':'A 4-wheel independent-drive electric transplanter with six planting rows (30 cm row spacing, 16 cm hill spacing) in a 1 rai (40×40 m) paddy. A simplified physics model for <b>learning and first-pass design</b>, not a design calculator; real values must be measured in your own field.')+'</p>';
+ h+='<table><tr><th>'+(LANG==='th'?'สิ่งที่จำลอง':'Modelled')+'</th><th>'+(LANG==='th'?'วิธีคิด (ย่อ)':'How (short)')+'</th></tr>'+
+ '<tr><td>'+(LANG==='th'?'ล้อจมโคลน':'Wheel sinkage')+'</td><td>'+(LANG==='th'?'แรงดันสัมผัส = น้ำหนักต่อล้อ ÷ (กว้างล้อ × ความยาวสัมผัส) ยิ่งล้อแคบหรือรถหนักยิ่งจม จนถึงชั้นดินดาน (ความลึกโคลนแต่ละจุดต่างกัน)':'Contact pressure = wheel load / (width × contact length). Narrow wheels and heavy loads sink more, down to the hardpan (mud depth varies across the field).')+'</td></tr>'+
+ '<tr><td>'+(LANG==='th'?'แรงฉุด':'Traction')+'</td><td>'+(LANG==='th'?'แรงเฉือนสูงสุด = แรงยึดเกาะของโคลน × พื้นที่ + น้ำหนัก × แรงเสียดทาน คูณตัวคูณหนามล้อ แล้วขึ้นกับสลิปแบบเอกซ์โปเนนเชียล':'Max shear = cohesion × area + load × friction, times a lug factor, rising with slip exponentially.')+'</td></tr>'+
+ '<tr><td>'+(LANG==='th'?'แรงม้า':'Horsepower')+'</td><td>'+(LANG==='th'?'กำลังกล = แรงบิดล้อ × ความเร็วเชิงมุม รวมทุกล้อ (1 แรงม้า = 745.7 วัตต์) กำลังไฟฟ้ารวมความสูญเสียมอเตอร์/คอนโทรลเลอร์ กลไกดำนา และโหลดคอมพิวเตอร์':'Mechanical power = wheel torque × angular speed, summed (1 hp = 745.7 W). Electric power adds motor/controller losses, the planter and computer loads.')+'</td></tr>'+
+ '<tr><td>'+(LANG==='th'?'แบตเตอรี่':'Battery')+'</td><td>'+(LANG==='th'?'LiFePO4 16 เซลล์ (48 V) กราฟแรงดันแบบง่าย ความร้อนจาก I²R ตัดกำลังเมื่อเหลือต่ำกว่า 8%':'16-cell LiFePO4 (48 V), simple voltage curve, I²R heating, power limited under 8%.')+'</td></tr>'+
+ '<tr><td>GNSS / IMU</td><td>'+(LANG==='th'?'ตำแหน่งในหน่วยเมตรจากมุมแปลง (ไม่ใช้พิกัดจริงของสถานที่ใด) พร้อมสัญญาณรบกวนตามโหมด RTK/Float/ปกติ':'Local metres from a field corner (no real-world coordinates), with noise for RTK / float / standalone.')+'</td></tr>'+
+ '<tr><td>'+(LANG==='th'?'กล้องรอบคัน':'Surround cameras')+'</td><td>'+(LANG==='th'?'กล้องเสมือน 4 ทิศ + มุมสูงสังเคราะห์ ไม่มีการประมวลผลภาพ':'Four virtual cameras plus a synthetic bird-eye view; no image processing.')+'</td></tr></table>';
+ h+='<p><b>'+(LANG==='th'?'ความปลอดภัย':'Safety')+':</b> '+(LANG==='th'?'รถที่วิ่งเองในนาต้องมีปุ่มหยุดฉุกเฉินแบบฮาร์ดแวร์ ฟิวส์/คอนแทคเตอร์แบตเตอรี่ และระบบตรวจคน/สัตว์ ห้ามปล่อยให้ทำงานโดยไม่มีคนดู ตัวจำลองนี้ไม่ได้รับรองความปลอดภัยใด ๆ':'A self-driving field vehicle needs a hardware emergency stop, battery fuse/contactor and person/animal detection; never run it unattended. This simulator certifies nothing.')+'</p>';
+ h+='<p><b>'+(LANG==='th'?'บอร์ดและเซนเซอร์บนรถ เรียนได้ใน MCU Lab':'Onboard boards and sensors: learn them in MCU Lab')+'</b></p><ul>'+links.map(function(l){return '<li><a href="mcu-lab.html#lab-'+l[1]+'" target="_blank">'+(LANG==='th'?l[2]:l[3])+'</a></li>'}).join('')+'</ul>';
+ h+='<p><button onclick="document.getElementById(\'info\').style.display=\'none\'">'+(LANG==='th'?'ปิด':'Close')+'</button></p>';
+ document.getElementById('infoBox').innerHTML=h;document.getElementById('info').style.display='flex'}
+function showReport(){
+ var area=S.plants*ROWSP*HILLSP,rai=area/1600,kwh=S.E/3.6e6;
+ var h='<h3>'+(LANG==='th'?'สรุปผลการดำนา':'Transplanting summary')+'</h3><table>'+
+ '<tr><td>'+t('time')+'</td><td>'+Math.floor(S.t/60)+' min '+Math.floor(S.t%60)+' s</td></tr>'+
+ '<tr><td>'+t('area')+'</td><td>'+area.toFixed(0)+' m² ('+rai.toFixed(3)+' '+t('rai')+')</td></tr>'+
+ '<tr><td>'+t('plants')+'</td><td>'+S.plants+'</td></tr>'+
+ '<tr><td>'+t('qual')+'</td><td>'+(S.placed?((1-S.missed/S.placed)*100).toFixed(1)+' %':'—')+'</td></tr>'+
+ '<tr><td>'+t('en')+'</td><td>'+kwh.toFixed(3)+' kWh</td></tr>'+
+ '<tr><td>'+t('kpr')+'</td><td>'+(rai>.01?(kwh/rai).toFixed(2)+' kWh/'+t('rai'):'—')+'</td></tr>'+
+ '<tr><td>'+t('phm')+'</td><td>'+S.peakHp.toFixed(2)+' hp</td></tr>'+
+ '<tr><td>'+(LANG==='th'?'ล้อ / โคลน / แบต':'Wheel / mud / battery')+'</td><td>'+t(WHEELS[CFG.wheel].name)+' · '+t(SOILS[CFG.soil].name)+' · '+CFG.batt+' kWh</td></tr></table>'+
+ '<p class="mu sm">'+(LANG==='th'?'ตัวเลขจากแบบจำลองอย่างง่าย ใช้เปรียบเทียบล้อ/แบต/น้ำหนักเท่านั้น ไม่ใช่ค่าที่รับประกัน':'Numbers come from a simplified model: use them to compare wheels, battery and weight only, not as guarantees.')+'</p><p><button onclick="document.getElementById(\'info\').style.display=\'none\'">'+(LANG==='th'?'ปิด':'Close')+'</button></p>';
+ document.getElementById('infoBox').innerHTML=h;document.getElementById('info').style.display='flex'}
+/* ================= main loop ================= */
+var last=performance.now(),acc=0,gT=0,mT=0,trT=0,DT=1/240;
+function frame(now){
+ var dtr=Math.min(.05,(now-last)/1000);last=now;
+ var sim=dtr*CFG.ts,steps=0;acc+=sim;
+ while(acc>=DT&&steps<4000){stepPhysics(DT);gnssUpdate(DT);acc-=DT;steps++;if(steps%4===0)updatePose(DT*4)}
+ updatePose(dtr);updateVisuals(dtr);updateCamera(dtr);
+ gT+=dtr;if(gT>.25){gT=0;updateTel();S.hist.push({p:S.Pe/1000,v:Math.abs(S.v),s:S.avgSlip});if(S.hist.length>120)S.hist.shift();drawGraph()}
+ mT+=dtr;if(mT>.2){mT=0;drawMap()}
+ trT+=dtr;if(trT>.5){trT=0;S.trail.push([S.x,S.z]);if(S.trail.length>900)S.trail.shift()}
+ renderAll();requestAnimationFrame(frame)}
+/* init */
+resize();buildWheel();resetSim();bind();applyLang();syncButtons();
+wheelGroups.forEach(function(w){var wp=wheelWorld(w);w.x=wp.x;w.z=wp.z;w.y=groundH(w.x,w.z)+CFG.r});
+window.ROVER={S:function(){return S},CFG:CFG,setMode:setMode,step:stepPhysics,reset:resetSim,buildWheel:buildWheel,PATH:function(){return PATH},WHEELS:WHEELS};
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
