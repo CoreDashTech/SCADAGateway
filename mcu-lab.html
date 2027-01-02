@@ -57,7 +57,7 @@ section{padding:22px 0}h2{margin:0 0 .3rem;font-size:1.5rem}h2+p{color:var(--mut
 .path{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .path div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.path b{display:block;margin-bottom:.2rem}
 .path .p1{border-top:4px solid #34c759}.path .p2{border-top:4px solid var(--cy)}.path .p3{border-top:4px solid var(--am)}.path .p4{border-top:4px solid #c58cff}
-#bgrid{margin-bottom:8px}.bsel{display:grid;gap:4px;max-width:520px}.bsel span{color:var(--mut);font-size:13px}.bsel select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:15px}.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.intro h4{margin:.7rem 0 .25rem;font-size:14px}.intro h4:first-child{margin-top:0}.intro p{margin:.1rem 0;line-height:1.6}.skl{display:flex;flex-wrap:wrap;gap:6px}.skl span{background:rgba(52,199,89,.14);border:1px solid rgba(52,199,89,.4);border-radius:99px;padding:2px 10px;font-size:12.5px}.stp{margin:.4rem 0 0;padding-left:1.2rem;line-height:1.7;font-size:13.5px}.sch{width:100%;height:auto;max-height:420px}.schb{fill:rgba(120,150,200,.10);stroke:rgba(120,150,200,.55)}.scht{fill:currentColor;font:600 11px sans-serif}.schp{fill:currentColor;font:11px sans-serif}.old{}#bgrid.x{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+#bgrid{margin-bottom:8px}.bsel{min-width:0}.bsel select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}.bsel{display:grid;gap:4px;max-width:520px}.bsel span{color:var(--mut);font-size:13px}.bsel select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:15px}.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.intro h4{margin:.7rem 0 .25rem;font-size:14px}.intro h4:first-child{margin-top:0}.intro p{margin:.1rem 0;line-height:1.6}.skl{display:flex;flex-wrap:wrap;gap:6px}.skl span{background:rgba(52,199,89,.14);border:1px solid rgba(52,199,89,.4);border-radius:99px;padding:2px 10px;font-size:12.5px}.stp{margin:.4rem 0 0;padding-left:1.2rem;line-height:1.7;font-size:13.5px}.sch{width:100%;height:auto;max-height:420px}.schb{fill:rgba(120,150,200,.10);stroke:rgba(120,150,200,.55)}.scht{fill:currentColor;font:600 11px sans-serif}.schp{fill:currentColor;font:11px sans-serif}.old{}#bgrid.x{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .bcard{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--tx);cursor:pointer;font:inherit;display:grid;gap:.15rem}
 .bcard small{color:var(--mut)}.bcard.on{border-color:var(--am);box-shadow:0 0 0 2px rgba(245,166,35,.35)}
 .dot{display:inline-block;width:16px;height:16px;border-radius:5px;margin-bottom:.2rem}
@@ -4593,6 +4593,241 @@ void loop() {
  teach:{think:['ถ้าคนเดินไปข้างทาง อัลตราโซนิกจะเห็นอะไร หุ่นยนต์จะเป็นอย่างไร?§If the person steps sideways what does the ultrasonic see and what does the robot do?'],challenge:[{q:'ทำให้เลี้ยวตามด้วยเซอร์โวสแกน§Steer toward the object using a scanning servo'},{q:'จำกัดความเร่งเพื่อให้ไม่กระชาก§Limit acceleration so it never jerks'}],real:'รถเข็นกอล์ฟ รถเข็นสัมภาระ และรถขนของในโรงงานที่ตามคนใช้หลักการนี้§Golf caddies, luggage carts and factory follow-me carts use this principle.'},
  parts:[P_US,P_LED,P_R220,P_BB,{t:'มอเตอร์เกียร์ DC 2 ตัว + ไดรเวอร์มอเตอร์§2 DC gear motors + motor driver',q:'มอเตอร์เกียร์ DC ไดรเวอร์ L298N',e:'DC gear motor L298N driver'}],next:'จบหมวดประยุกต์§End of the application labs.'});
 
+/* ===== RS-485 (wired) and Zigbee (mesh) labs ===== */
+var P_ZB={t:"โมดูล Zigbee (เช่น XBee S2C หรือบอร์ด ESP32-C6/H2 ที่มี IEEE 802.15.4) ใช้กับสแตกที่ผู้ผลิตให้§Zigbee module (e.g. XBee S2C, or an ESP32-C6/H2 board with IEEE 802.15.4) used with the vendor stack",q:"XBee S2C Zigbee module",e:"XBee Zigbee module"};
+var RS_CRC=`int crc16(int *buf, int len) {
+  int crc = 0xFFFF;
+  for (int i = 0; i < len; i++) {
+    crc = crc ^ buf[i];
+    for (int b = 0; b < 8; b++) {
+      if (crc & 1) { crc = (crc >> 1) ^ 0xA001; }
+      else         { crc = crc >> 1; }
+    }
+  }
+  return crc & 0xFFFF;
+}
+`;
+var RS_TX=`// Send a Modbus "read holding registers" request to a slave. The bus is half-duplex:
+// only one device may drive it at a time, so the driver (DE pin) is enabled just for the transmission.
+void sendRequest(int addr, int reg, int count) {
+  int f[8] = {addr, 3, reg >> 8, reg & 255, count >> 8, count & 255, 0, 0};
+  int c = crc16(f, 6);
+  f[6] = c & 255;
+  f[7] = c >> 8;
+  RS485.beginTransmission();                 // driver on
+  for (int i = 0; i < 8; i++) { RS485.write(f[i]); }
+  RS485.endTransmission();                   // driver off: now we listen
+}
+
+// Wait up to timeoutMs for a full reply to a 1-register read (7 bytes). Returns true if a valid frame arrived.
+int rsp[7];
+bool waitReply(int addr, unsigned long timeoutMs) {
+  unsigned long t0 = millis();
+  int n = 0;
+  while (millis() - t0 < timeoutMs && n < 7) {
+    if (RS485.available()) { rsp[n] = RS485.read(); n++; }
+  }
+  if (n < 7) { return false; }                                    // timeout: no device, or frame damaged
+  if (rsp[0] != addr || rsp[1] != 3) { return false; }
+  int c = crc16(rsp, 5);
+  return (rsp[5] | (rsp[6] << 8)) == c;                            // reject corrupted frames
+}
+`;
+var RS_NOTES_SAFE='ตัวอย่างนี้ใช้บัสจำลอง สายจริงต้องใช้ MAX485 หรือ SP3485 คู่บิดเกลียว ต่อกราวด์อ้างอิงร่วม และมีตัวป้องกันไฟกระชากในโรงงาน§This uses a simulated bus. Real wiring needs a MAX485/SP3485, twisted pair, a common reference ground and surge protection in plants';
+
+W7({id:'rs485_read',lvl:3,ico:'🔗',
+ t:'RS-485 จริง: เป็นมาสเตอร์ Modbus อ่านอุณหภูมิจากสเลฟ ควบคุมขา DE ตรวจ CRC และ Timeout§Real RS-485: be a Modbus master, drive DE, check CRC and timeouts',
+ d:'มาสเตอร์ส่งคำขอไปยังสเลฟที่อยู่ 1 แล้วอ่านคำตอบ 7 ไบต์ ถ้าไม่ตอบภายใน 200 ms ให้ลองใหม่ไม่เกิน 3 ครั้ง ปรับความยาวสายและตัวต้านทานปลายสายในแผงด้านล่างเพื่อดูว่าการสื่อสารเริ่มพังเมื่อไร§The master sends a request to slave address 1 and reads a 7-byte reply. If nothing arrives in 200 ms it retries up to 3 times. Change the cable length and termination in the panel to see when it starts failing.',
+ roles:{LED:'do'},comps:[{c:'led',pin:'LED',col:'#34c759'}],rad:{kind:'rs485',dist:200,needDE:true,slave:{addr:1,regs:[0,0],live:function(){return 250+Math.round(20*Math.sin(Date.now()/3000))}}},pw:{},
+ code:RS_CRC+RS_TX+`void setup() {
+  Serial.begin(115200);
+  RS485.begin(9600);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  bool ok = false;
+  int tries = 0;
+  while (!ok && tries < 3) {
+    sendRequest(1, 0, 1);
+    ok = waitReply(1, 200);
+    tries++;
+  }
+  digitalWrite(LED, ok);
+  if (ok) {
+    int raw = (rsp[3] << 8) | rsp[4];
+    Serial.print("T = "); Serial.print(raw / 10.0, 1); Serial.print(" C   (tries: "); Serial.print(tries); Serial.println(")");
+  } else {
+    Serial.println("slave 1 not answering after 3 tries: check wiring/termination/baud");
+  }
+  delay(1000);
+}`,
+ notes:['RS-485 เป็นสัญญาณต่างศักย์ (A/B) ทนสัญญาณรบกวนและยาวถึง 1,200 ม. ที่ความเร็วต่ำ ยิ่งเร็วยิ่งสั้น ค่าในตัวจำลองเป็นกฎโดยประมาณ§RS-485 is differential (A/B), noise-tolerant and reaches 1,200 m at low speed; faster means shorter. The simulator uses a rule of thumb','ตัวต้านทาน 120 Ω ที่ปลายทั้งสองข้างลดการสะท้อนของสัญญาณในสายยาว ลองเลือก "ไม่ต่อ" แล้วเพิ่มระยะ§120 ohm terminators at both ends stop reflections on long cables: choose "Not fitted" and increase the distance','ทุกอุปกรณ์ต้องตั้งค่า baud และ parity ตรงกัน และที่อยู่ห้ามซ้ำ§Every device must share baud and parity, and addresses must be unique',RS_NOTES_SAFE],
+ teach:{think:['ทำไมต้องปิดไดรเวอร์ (DE) หลังส่งเสร็จ ถ้าลืมจะเกิดอะไรกับสเลฟ?§Why disable the driver (DE) after sending, and what happens to the slave if you forget?'],challenge:[{q:'เพิ่ม baud เป็น 115200 แล้วหาสายยาวสูงสุดที่ยังทำงานได้§Raise baud to 115200 and find the longest working cable'},{q:'อ่านรีจิสเตอร์ 2 ตัวแล้วแสดงทั้งอุณหภูมิและค่าที่สอง§Read 2 registers and print both'}],real:'โรงงาน อาคาร และฟาร์มเชื่อมมิเตอร์ไฟ เซนเซอร์ และอินเวอร์เตอร์เป็นโหลดบัส RS-485 เดียวกัน§Plants, buildings and farms chain energy meters, sensors and drives on one RS-485 bus.'},
+ parts:[P_RS485,P_LED,P_R220,P_BB,{t:'ตัวต้านทานปลายสาย 120 Ω 2 ตัว§Two 120 ohm terminator resistors',q:'ตัวต้านทาน 120 โอห์ม',e:'120 ohm resistor'}],next:'ต่อ: สแกนหาอุปกรณ์บนบัส§Next: scan the bus.'});
+
+W7({id:'rs485_scan',lvl:3,ico:'🔎',
+ t:'สแกนบัส RS-485: หาว่าอุปกรณ์ตัวไหนมีอยู่ที่ที่อยู่ 1–8§Scan an RS-485 bus: find which addresses answer, 1-8',
+ d:'ส่งคำขอไปทีละที่อยู่ รอ 100 ms ถ้าตอบ CRC ถูกต้องถือว่ามีอุปกรณ์ ตัวจำลองมีสเลฟอยู่ที่ที่อยู่ 5 ลองดูว่าสแกนเจอหรือไม่ และใช้เวลานานเท่าไรเมื่อไม่มีใครตอบ§Send a request to each address and wait 100 ms. A reply with valid CRC means a device is present. The simulator has a slave at address 5: see whether the scan finds it and how long it takes when nobody answers.',
+ roles:{},comps:[],rad:{kind:'rs485',dist:150,needDE:true,slave:{addr:5,regs:[0,0],live:function(){return 1234}}},pw:{},
+ code:RS_CRC+RS_TX+`void setup() {
+  Serial.begin(115200);
+  RS485.begin(9600);
+}
+
+void loop() {
+  Serial.println("scanning 1..8");
+  int found = 0;
+  unsigned long t0 = millis();
+  for (int a = 1; a <= 8; a++) {
+    while (RS485.available()) { RS485.read(); }            // flush stale bytes before each probe
+    sendRequest(a, 0, 1);
+    if (waitReply(a, 100)) {
+      Serial.print("  address "); Serial.print(a); Serial.println(" answers");
+      found++;
+    }
+  }
+  Serial.print("done: "); Serial.print(found); Serial.print(" device(s) in ");
+  Serial.print(millis() - t0); Serial.println(" ms");
+  delay(3000);
+}`,
+ notes:['ต้องล้างไบต์ค้างก่อนถามที่อยู่ถัดไป ไม่งั้นคำตอบของอุปกรณ์ก่อนหน้าอาจถูกอ่านผิดเป็นของอุปกรณ์ใหม่§Flush leftover bytes before each probe, or a late reply from one address may be mistaken for the next','การสแกนช้าเพราะต้องรอ timeout ของทุกที่อยู่ที่ว่าง ตั้ง timeout ให้เหมาะกับ baud§Scanning is slow because every empty address costs a timeout; size it to the baud rate',RS_NOTES_SAFE],
+ teach:{think:['ถ้ามีอุปกรณ์สองตัวที่อยู่เดียวกัน คำตอบบนบัสจะเป็นอย่างไร?§With two devices on the same address, what happens on the bus?'],challenge:[{q:'เก็บผลสแกนเป็นตารางและพิมพ์รายการสรุป§Keep results in a table and print a summary'},{q:'ลดเวลา timeout ลงแล้วดูว่าที่ระยะสายยาวเริ่มพลาดหรือไม่§Reduce the timeout and see if a long cable starts missing'}],real:'ช่างใช้เครื่องสแกน Modbus หาอุปกรณ์และตรวจที่อยู่ซ้ำก่อนเดินระบบ§Technicians scan Modbus buses to find devices and duplicate addresses during commissioning.'},
+ parts:[P_RS485,P_BB],next:'ต่อ: วัดคุณภาพสาย§Next: cable quality statistics.'});
+
+W7({id:'rs485_cable',lvl:3,ico:'📏',
+ t:'วัดคุณภาพสาย RS-485: ส่ง 50 ครั้ง นับสำเร็จ ลองเปลี่ยนสาย ความเร็ว และตัวต้านทานปลายสาย§RS-485 cable quality: 50 polls, success rate with different cable, baud and termination',
+ d:'โปรแกรมถามอุปกรณ์ 50 ครั้งแล้วรายงานอัตราสำเร็จและจำนวนครั้งที่ต้องลองใหม่ ใช้เป็นเครื่องมือทดสอบสายก่อนส่งมอบงาน เปลี่ยนความยาวสายและตัวต้านทานปลายสายในแผงด้านล่าง แล้วลองเปลี่ยน BAUD ในโค้ดเป็น 115200§The program polls 50 times and reports the success rate and retries. Use it as a cable test before handover. Change the length and termination in the panel below, then change BAUD in the code to 115200.',
+ roles:{LED:'do'},comps:[{c:'led',pin:'LED',col:'#34c759'}],rad:{kind:'rs485',dist:600,needDE:true,slave:{addr:1,regs:[0,0],live:function(){return 500}}},pw:{},
+ code:RS_CRC+RS_TX+`const long BAUD = 9600;
+
+void setup() {
+  Serial.begin(115200);
+  RS485.begin(BAUD);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  int good = 0;
+  for (int i = 0; i < 50; i++) {
+    while (RS485.available()) { RS485.read(); }
+    sendRequest(1, 0, 1);
+    if (waitReply(1, 100)) { good++; }
+  }
+  digitalWrite(LED, good >= 49);
+  Serial.print("BAUD "); Serial.print(BAUD);
+  Serial.print(": "); Serial.print(good); Serial.print("/50 ok = ");
+  Serial.print(good * 2); Serial.println(" %");
+  if (good >= 49) { Serial.println("PASS"); } else { Serial.println("FAIL: shorten the cable, lower the baud, or fit the terminators"); }
+  delay(2000);
+}`,
+ notes:['ผลที่ได้เป็นแบบจำลองจากกฎโดยประมาณ ไม่ได้แทนการวัดด้วยออสซิลโลสโคปหรือเครื่องทดสอบบัส§The result comes from a rule-of-thumb model, not a substitute for an oscilloscope or bus tester','สายคู่บิดเกลียวมีความต้านทานลักษณะเฉพาะประมาณ 120 Ω ตัวต้านทานปลายสายจึงต้องเท่านี้§Twisted pair has a characteristic impedance near 120 ohm, so terminators match it','ต้องมีตัวต้านทาน bias (pull-up/pull-down) ที่มาสเตอร์ เพื่อให้สายว่างอยู่ในสถานะที่แน่นอน§Add bias resistors at the master so an idle line sits at a defined state',RS_NOTES_SAFE],
+ teach:{think:['ทำไมที่ความเร็วสูง สายสั้น ๆ ก็ยังต้องมีตัวต้านทานปลายสาย?§Why do terminators still matter at high speed even on short cables?'],challenge:[{q:'พิมพ์จำนวนครั้งที่ต้องลองใหม่และเวลาเฉลี่ยต่อคำขอ§Print retries and the mean time per request'},{q:'เขียนตารางเปรียบเทียบอัตราสำเร็จที่ 9600, 19200, 115200§Tabulate success at 9600, 19200 and 115200'}],real:'การทดสอบอัตราแพ็กเก็ตหายของบัสก่อนส่งมอบเป็นขั้นตอนมาตรฐานในงานติดตั้งอุตสาหกรรม§Measuring packet loss before handover is standard in industrial installs.'},
+ parts:[P_RS485,P_LED,P_R220,P_BB,{t:'ตัวต้านทานปลายสาย 120 Ω 2 ตัว§Two 120 ohm terminator resistors',q:'ตัวต้านทาน 120 โอห์ม',e:'120 ohm resistor'}],next:'ต่อ: Zigbee§Next: Zigbee.'});
+
+/* ---------- Zigbee (simplified application API; the real network stack is not simulated) ---------- */
+var ZB_NOTE='ตัวจำลองเลียนเฉพาะลิงก์วิทยุ 2.4 GHz และการส่งข้อความง่าย ๆ ไม่ได้จำลองสแตก Zigbee จริง (การ join, PAN ID, ZCL) ซึ่งต้องใช้ SDK ของชิปจริง§The simulator models the 2.4 GHz radio link and simple messages only, not the real Zigbee stack (joining, PAN ID, ZCL), which needs the chip vendor SDK';
+
+W7({id:'zb_sensor',lvl:2,ico:'🐝',only:['esp32','esp32c3'],
+ t:'Zigbee End Device: โหนดเซนเซอร์อุณหภูมิที่หลับเกือบตลอดเวลา§Zigbee end device: a temperature node that sleeps almost always',
+ d:'ตื่นทุก 10 วินาทีในเดโม (ในงานจริงอาจ 5 นาที) อ่านอุณหภูมิ ส่งให้โคออร์ดิเนเตอร์ที่อยู่ 0 แล้วหลับ ดูแผงพลังงานว่าอายุแบตต่างจากการเปิดวิทยุค้างไว้อย่างไร§Wake every 10 s in the demo (5 min in real life), read temperature, send it to the coordinator at address 0, and sleep. Watch the power panel to see how battery life differs from leaving the radio on.',
+ roles:{TMP:'ai'},comps:[{c:'temp',pin:'TMP'}],rad:{kind:'zigbee',dist:25,env:2,hops:0},pw:{cap:2500,hw:'dev'},
+ code:`void setup() {
+  Serial.begin(115200);
+  Zigbee.begin();
+}
+
+void loop() {
+  float t = (analogRead(TMP) * VREF / ADC_MAX - 0.5) * 100.0;
+  Zigbee.wake();
+  Zigbee.print("N7,");                    // node id
+  Zigbee.print(t, 1);
+  Zigbee.println();
+  Serial.print("sent "); Serial.println(t, 1);
+  Zigbee.sleep();                          // the radio is off between reports
+  lightSleep(10000);                       // the MCU sleeps too
+}`,
+ notes:['อุปกรณ์ปลายทาง (end device) ของ Zigbee หลับได้เพราะมีเราเตอร์แม่ข่ายเก็บข้อความไว้ให้ ต่างจากเราเตอร์ที่ต้องตื่นตลอด§Zigbee end devices can sleep because a parent router buffers messages for them, unlike routers that must stay awake','ความยาวคลื่น 2.4 GHz เดินทางทะลุผนังได้ไม่ดี ลองเปลี่ยนสภาพแวดล้อมเป็นอาคารและเพิ่มระยะ§2.4 GHz passes walls poorly: set the environment to buildings and increase distance',ZB_NOTE],
+ teach:{think:['ทำไมเราเตอร์ Zigbee ที่เสียบไฟบ้านจึงใช้ไฟได้ แต่เซนเซอร์แบตเตอรี่ต้องเป็น end device?§Why can mains-powered Zigbee routers stay awake while battery sensors must be end devices?'],challenge:[{q:'ส่งเฉพาะเมื่ออุณหภูมิเปลี่ยนเกิน 0.5 °C หรือครบ 5 รอบ§Send only on a 0.5 C change or every 5 wakeups'},{q:'ลองเลือกชิปเปล่าและแบต CR2032 ดูว่าอายุกี่ปี§Try a bare chip and a CR2032 and see the lifetime'}],real:'เซนเซอร์อุณหภูมิ ประตู และการเคลื่อนไหวในบ้านอัจฉริยะส่วนใหญ่เป็น end device ของ Zigbee§Most smart-home temperature, door and motion sensors are Zigbee end devices.'},
+ parts:[P_ZB,P_TMP,P_BB],next:'ต่อ: เครือข่ายเมช§Next: mesh networks.'});
+
+W7({id:'zb_mesh',lvl:3,ico:'🕸',only:['esp32','esp32c3'],
+ t:'เมช Zigbee: เพิ่มเราเตอร์ตัวกลางให้สัญญาณไปไกลขึ้น และเห็นความหน่วงที่เพิ่มขึ้น§Zigbee mesh: add routers to reach farther, and see the added latency',
+ d:'โหนดอยู่ไกล 120 เมตรจากโคออร์ดิเนเตอร์ ในโค้ดตั้งจำนวนเราเตอร์ตัวกลาง (HOPS) แล้วส่งข้อความ ค่ายิ่งมาก ช่วงแต่ละก้าวยิ่งสั้นและเชื่อมต่อได้ แต่ข้อความใช้เวลานานขึ้น (ค่าคงที่ 10 ms ต่อก้าว ในตัวอย่างนี้)§The node is 120 m from the coordinator. Set the number of relay routers (HOPS) in the code, then send. More hops mean shorter legs that connect, but the message takes longer (10 ms per hop in this example).',
+ roles:{},comps:[],rad:{kind:'zigbee',dist:120,env:1,hops:0},pw:{},
+ code:`const int HOPS = 0;                        // try 0, 1, 2, 3
+int seq = 0;
+
+void setup() {
+  Serial.begin(115200);
+  Zigbee.begin(HOPS);                       // tell the simulator how many relay routers are on the path
+  Serial.print("relay routers on the path: "); Serial.println(HOPS);
+}
+
+void loop() {
+  unsigned long t0 = millis();
+  Zigbee.print("M,"); Zigbee.print(seq); Zigbee.print(",");
+  Zigbee.print(millis() / 1000);
+  int ok = Zigbee.println();
+  seq++;
+  Serial.print("packet "); Serial.print(seq);
+  Serial.print(ok ? " delivered" : " LOST");
+  Serial.print("  rssi "); Serial.print(Zigbee.rssi()); Serial.print(" dBm  latency ~");
+  Serial.print(millis() - t0 + HOPS * 10); Serial.println(" ms");
+  delay(1000);
+}`,
+ notes:['หลักการเมช: ข้อความถูกส่งต่อทีละก้าว ไปไกลได้โดยไม่ต้องเพิ่มกำลังส่ง และมีเส้นทางสำรองถ้าโหนดหนึ่งเสีย§Mesh principle: messages hop one leg at a time, reaching far without more transmit power, with alternate routes if a node fails','ตัวจำลองหารระยะทางด้วย (1 + จำนวนเราเตอร์) เป็นการประมาณง่าย ๆ เครือข่ายจริงขึ้นกับตำแหน่งและเส้นทาง§The simulator divides the distance by (1 + relays), a simple approximation; a real network depends on placement and routing',ZB_NOTE],
+ teach:{think:['ถ้าเราเตอร์ตัวกลางตัวหนึ่งถูกถอดปลั๊ก ข่ายเมชควรทำอย่างไร?§If one relay router is unplugged, what should the mesh do?'],challenge:[{q:'ตั้ง HOPS ให้น้อยที่สุดที่ทำให้ส่งถึงที่ระยะ 120 ม. §Find the smallest HOPS that delivers at 120 m'},{q:'เพิ่มการนับแพ็กเก็ตหายต่อ 20 แพ็กเก็ต§Count lost packets per 20'}],real:'ไฟอัจฉริยะและเซนเซอร์ในอาคารใช้ Zigbee แบบเมชเพื่อให้ครอบคลุมทุกห้องโดยไม่ต้องเดินสาย§Smart lights and sensors use Zigbee mesh to cover every room without wiring.'},
+ parts:[P_ZB,P_BB],next:'ต่อ: โคออร์ดิเนเตอร์§Next: the coordinator.'});
+
+W7({id:'zb_coord',lvl:3,ico:'🧭',only:['esp32','esp32c3'],
+ t:'Zigbee Coordinator: รับข้อความจากหลายโหนด จดตารางโหนด และเตือนเมื่อโหนดเงียบ§Zigbee coordinator: receive from nodes, keep a node table, flag silent nodes',
+ d:'ใช้กล่อง "ส่งเข้าบอร์ด" ในแผงด้านล่างพิมพ์ เช่น N1,23.5 หรือ N2,27.1 แล้วกดส่ง โปรแกรมเก็บค่าล่าสุดและเวลาที่เห็นล่าสุดของแต่ละโหนด ถ้าโหนดใดเงียบเกิน 30 วินาทีให้เตือน§Use the "Send to board" box below to type e.g. N1,23.5 or N2,27.1 and press send. The program stores each node\'s last value and last-seen time, and warns if a node is silent for over 30 s.',
+ roles:{LED:'do'},comps:[{c:'led',pin:'LED',col:'#ff3b30'}],rad:{kind:'zigbee',dist:15,env:1,hops:0,presets:[{l:'N1,23.5',payload:'N1,23.5'},{l:'N2,27.1',payload:'N2,27.1'},{l:'N3,30.2',payload:'N3,30.2'}]},pw:{},
+ code:`const int MAX_NODES = 4;
+int ids[MAX_NODES];
+float val[MAX_NODES];
+unsigned long seen[MAX_NODES];
+int count = 0;
+
+int slotFor(int id) {
+  for (int i = 0; i < count; i++) { if (ids[i] == id) { return i; } }
+  if (count < MAX_NODES) { ids[count] = id; count++; return count - 1; }
+  return -1;                                    // table full
+}
+
+void setup() {
+  Serial.begin(115200);
+  Zigbee.begin();
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  if (Zigbee.available()) {
+    String m = Zigbee.readString();             // e.g. "N1,23.5"
+    int comma = m.indexOf(",");
+    if (m.startsWith("N") && comma > 1) {
+      int id = m.substring(1, comma).toInt();
+      float v = m.substring(comma + 1).toFloat();
+      int s = slotFor(id);
+      if (s >= 0) { val[s] = v; seen[s] = millis(); }
+      Serial.print("node "); Serial.print(id); Serial.print(" = "); Serial.println(v, 1);
+    }
+  }
+  bool late = false;
+  for (int i = 0; i < count; i++) {
+    if (millis() - seen[i] > 30000) {
+      late = true;
+      Serial.print("node "); Serial.print(ids[i]); Serial.println(" silent > 30 s");
+    }
+  }
+  digitalWrite(LED, late);
+  delay(1000);
+}`,
+ notes:['การเตือนโหนดเงียบ (heartbeat) ช่วยรู้ว่าแบตหมดหรือสัญญาณขาดก่อนที่ใครจะสังเกตว่าข้อมูลหาย§Silent-node alerts (heartbeat) reveal dead batteries or lost links before anyone notices missing data','โคออร์ดิเนเตอร์จริงสร้างเครือข่ายและจัดการรหัสความปลอดภัย (network key) ซึ่งเป็นความลับ ห้ามเผยแพร่§A real coordinator forms the network and manages the secret network key; never publish it',ZB_NOTE],
+ teach:{think:['ถ้าโหนดส่งทุก 5 นาที เกณฑ์เงียบ 30 วินาทีจะเป็นอย่างไร ควรตั้งเท่าไร?§If nodes report every 5 minutes, what goes wrong with a 30 s silence limit and what should it be?'],challenge:[{q:'ตั้งเกณฑ์เงียบเป็น 3 เท่าของคาบรายงานของแต่ละโหนด§Set the silence limit to 3x each node\'s reporting period'},{q:'ส่งสรุปตารางโหนดขึ้นแล็บ MQTT/LoRa§Publish the node table over MQTT or LoRa'}],real:'เกตเวย์บ้านอัจฉริยะ (hub) ทำหน้าที่แบบนี้ เก็บสถานะอุปกรณ์ทุกตัวและแจ้งเมื่อตัวใดขาดการติดต่อ§Smart-home hubs do this: keep every device state and flag the ones that drop off.'},
+ parts:[P_ZB,P_LED,P_R220,P_BB],next:'จบหมวดสื่อสารเพิ่มเติม§End of the extra connectivity labs.'});
+
 /* ===== 3D helpers + realistic boards (real header pinouts, USB, chips). Unit = 2.54 mm (one header pitch). ===== */
 var G3=(function(){
 var H={};
@@ -5916,7 +6151,7 @@ var ENVL=[0,12,25,40];
 var BPW={uno:{a:12,s:6,od:20,os:14},nano:{a:12,s:6,od:18,os:8},dip328:{a:5,s:5,od:0,os:0},mega2560:{a:25,s:10,od:30,os:25},atmega128:{a:12,s:10,od:10,os:8},esp32:{a:45,s:10,od:25,os:3.5},esp32c3:{a:25,s:5,od:15,os:1.5},esp8266:{a:70,s:20,od:15,os:10},pico:{a:25,s:200,od:5,os:1.5},bluepill:{a:30,s:4,od:10,os:5},stm32f4:{a:60,s:10,od:20,os:10},stm32u0:{a:8,s:1.5,od:10,os:3},msp430:{a:1,s:1,od:5,os:0.5}};
 function radReset(){RAD.rx=[];RAD.log=[];RAD.buf='';RAD.cur=null;RAD.rs='off';RAD.up=0;RAD.att=0;RAD.stat={tx:0,rx:0,lost:0,air:0};RAD.cid=0;RAD.cdata=[];RAD.cbuf=[];RAD.canT={};RAD.dirty=true;
   PW.t=0;PW.mAms=0;PW.e={act:0,slp:0,tx:0,rx:0};PW.m={act:0,slp:0,tx:0,rx:0};PW.wifi=0;PW.wifiT=0;PW.lastRT=performance.now();Sx.skip=0}
-function radSetup(lab){RAD.cfg=lab&&lab.rad||null;PW.on=!!(lab&&(lab.pw||lab.rad));
+function radSetup(lab){RAD.cfg=lab&&lab.rad||null;RAD.term=1;RAD.baud=9600;RAD.de=0;RAD.txb='';RAD.hops=null;PW.on=!!(lab&&(lab.pw||lab.rad));
   if(RAD.cfg){RAD.kind=RAD.cfg.kind;RAD.dist=RAD.cfg.dist||RAD.dist;RAD.env=RAD.cfg.env||0;RAD.ecuV={};var e=RAD.cfg.ecu&&ECUS[RAD.cfg.ecu];if(e)e.sig.forEach(function(s){RAD.ecuV[s.k]=s.def})}else RAD.kind=null;
   PW.hw=(lab&&lab.pw&&lab.pw.hw)||'dev';if(lab&&lab.pw&&lab.pw.cap)PW.cap=lab.pw.cap;radReset()}
 var LSNR={7:-7.5,8:-10,9:-12.5,10:-15,11:-17.5,12:-20};
@@ -5926,6 +6161,9 @@ function link(){var k=RAD.kind,f,txp,sens,n,ant=0,d=Math.max(RAD.dist,1),env=ENV
   else if(k==='ble'){f=2440;txp=Sx.board.id==='esp32'?3:0;n=3;sens=-90}
   else if(k==='rf433'){f=433;txp=10;n=2.7;sens=-105;ant=15}
   else if(k==='espnow'){f=2440;txp=20;n=3;sens=-90}
+  else if(k==='zigbee'){f=2440;txp=RAD.cfg&&RAD.cfg.pa?20:8;n=3.2;sens=-97;d=Math.max(1,d/(1+((RAD.hops!=null?RAD.hops:(RAD.cfg&&RAD.cfg.hops))||0)))}
+  else if(k==='rs485'){var bd=RAD.baud||9600,mx=Math.min(1200,1.2e8/bd)*(RAD.term===0?0.3:1),r=mx/d;
+    var pr=r<1?1:(r<1.5?0.3:(r<2.5?0.04:0.002));return {rssi:0,snr:0,ok:r>=1,per:pr,sens:0,margin:Math.round(20*Math.log10(r)*10)/10,pl:0,txp:0,maxLen:Math.round(mx)}}
   else if(k==='nb'){f=800;txp=23;n=3.2;sens=RAD.mode==='4g'?-110:(RAD.mode==='ltem'?-124:-129)}
   else return {rssi:0,snr:0,ok:1,per:0,sens:0,margin:99,pl:0};
   var pl=32.44+20*Math.log10(f)-60+10*n*Math.log10(d)+env+ant,rssi=txp-pl,margin=rssi-sens;
@@ -5937,12 +6175,14 @@ function airtime(len){var k=RAD.kind;
   if(k==='ble')return (len+14)*8/1000*1.2;
   if(k==='rf433')return len*8*0.5*4;
   if(k==='espnow')return 1.5+len*8/6000;
+  if(k==='zigbee')return 4+(len+11)*8/250;
+  if(k==='rs485')return len*10/(RAD.baud||9600)*1000;
   if(k==='can')return (len*8+47)/500;
   if(k==='nb'){var rep=[1,4,16][ceLevel(link())];return (RAD.mode==='4g'?150:(RAD.mode==='ltem'?200:250))*rep+len*2}
   return 1}
 function radCur(kind){var b=Sx.board.id==='esp32';
-  if(kind==='tx'){if(RAD.kind==='lora'){var p=RAD.txp;return p>=17?120:(p>=14?44:(p>=10?28:20))}if(RAD.kind==='ble')return b?130:12;if(RAD.kind==='rf433')return 12;if(RAD.kind==='espnow')return 240;if(RAD.kind==='nb')return RAD.mode==='4g'?250:(RAD.mode==='ltem'?160:180);if(RAD.kind==='can')return 18;return 0}
-  var T={lora:{sleep:0.0002,idle:1.6,rx:11.5},ble:{sleep:0.1,idle:b?20:3,rx:b?95:10},rf433:{sleep:0,idle:0,rx:4.5},espnow:{sleep:0.01,idle:20,rx:95},nb:{sleep:RAD.mode==='4g'?1.2:0.003,idle:RAD.mode==='4g'?25:(RAD.att?2:0.1),rx:RAD.mode==='4g'?60:45},can:{sleep:0.5,idle:10,rx:10}}[RAD.kind];
+  if(kind==='tx'){if(RAD.kind==='lora'){var p=RAD.txp;return p>=17?120:(p>=14?44:(p>=10?28:20))}if(RAD.kind==='ble')return b?130:12;if(RAD.kind==='rf433')return 12;if(RAD.kind==='espnow')return 240;if(RAD.kind==='zigbee')return 35;if(RAD.kind==='rs485')return 12;if(RAD.kind==='nb')return RAD.mode==='4g'?250:(RAD.mode==='ltem'?160:180);if(RAD.kind==='can')return 18;return 0}
+  var T={lora:{sleep:0.0002,idle:1.6,rx:11.5},ble:{sleep:0.1,idle:b?20:3,rx:b?95:10},rf433:{sleep:0,idle:0,rx:4.5},espnow:{sleep:0.01,idle:20,rx:95},zigbee:{sleep:0.001,idle:9,rx:24},rs485:{sleep:0.002,idle:1,rx:1.5},nb:{sleep:RAD.mode==='4g'?1.2:0.003,idle:RAD.mode==='4g'?25:(RAD.att?2:0.1),rx:RAD.mode==='4g'?60:45},can:{sleep:0.5,idle:10,rx:10}}[RAD.kind];
   if(!T)return 0;if(RAD.rs==='off')return 0;return T[RAD.rs]||0}
 function cpuCur(mode){var B=BPW[Sx.board.id]||BPW.uno,dev=PW.hw==='dev';
   if(mode==='deep')return (B.s/1000)+(dev?B.os:0);
@@ -5957,12 +6197,20 @@ function pwStep(){var rt=performance.now(),dt=(rt-PW.lastRT)*Sx.speed;PW.lastRT=
   canTick()}
 function hwSleep(ms,mode){ms=Math.max(0,+ms||0);if(ms<=0)return 0;pwAdd(1,cpuCur('act'),'act');var wi=PW.wifi?(mode==='light'?15:0):0;
   pwBurst(ms,cpuCur(mode==='light'?'light':'deep')+radCur(RAD.rs==='rx'||RAD.rs==='idle'||RAD.rs==='sleep'?RAD.rs:'sleep')*(RAD.rs==='off'?0:1)+wi+(mode==='light'?loadCur():0),'slp');return 0}
-function radLog(dir,text,m){RAD.log.push({t:hw.now(),dir:dir,s:String(text),m:m||{}});if(RAD.log.length>40)RAD.log.shift();RAD.dirty=true}
-function radTx(text,extra){var L=link(),len=String(text).length,air=airtime(len),ok=RAD.up&&L.ok&&Math.random()>=L.per&&(RAD.kind!=='nb'||RAD.att);
+function radLog(dir,text,m){if(RAD.kind==='rs485'&&dir!=='sys'&&dir!=='err'){var hx=[];String(text).split('').forEach(function(ch){var v=ch.charCodeAt(0)&255;hx.push((v<16?'0':'')+v.toString(16))});text=hx.join(' ').toUpperCase()}RAD.log.push({t:hw.now(),dir:dir,s:String(text),m:m||{}});if(RAD.log.length>40)RAD.log.shift();RAD.dirty=true}
+function crc16m(b){var c=0xFFFF;for(var i=0;i<b.length;i++){c^=b[i]&255;for(var k=0;k<8;k++)c=(c&1)?((c>>1)^0xA001):(c>>1)}return c&0xFFFF}
+function rs485Slave(text){var sl=RAD.cfg&&RAD.cfg.slave;if(!sl)return;var b=[];for(var i=0;i<text.length;i++)b.push(text.charCodeAt(i)&255);
+  if(b.length<8)return;var fr=b.slice(b.length-8),c=crc16m(fr.slice(0,6));if((fr[6]|(fr[7]<<8))!==c){radLog('sys','slave: CRC error, ignored',{});return}
+  if(fr[0]!==sl.addr){radLog('sys','slave: not my address ('+fr[0]+')',{});return}
+  if(fr[1]!==3){var ex=[sl.addr,0x83,1];var ce=crc16m(ex);ex.push(ce&255,ce>>8);radInject(String.fromCharCode.apply(null,ex));return}
+  var n=(fr[4]<<8)|fr[5],st=(fr[2]<<8)|fr[3],r=[sl.addr,3,n*2];for(var j=0;j<n;j++){var v=sl.regs[st+j]||0;if(j===0&&sl.live)v=Math.round(sl.live());r.push((v>>8)&255,v&255)}
+  var c2=crc16m(r);r.push(c2&255,c2>>8);radInject(String.fromCharCode.apply(null,r))}
+function radTx(text,extra){if(RAD.kind==='rs485'&&!RAD.de&&RAD.cfg&&RAD.cfg.needDE){RAD.stat.tx++;RAD.stat.lost++;radLog('err','DE/RE low: driver disabled, nothing on the bus',{drop:1});return 0}
+  var L=link(),len=String(text).length,air=airtime(len),ok=RAD.up&&L.ok&&Math.random()>=L.per&&(RAD.kind!=='nb'||RAD.att);
   RAD.stat.tx++;RAD.stat.air+=air;if(!ok)RAD.stat.lost++;
   pwBurst(air,radCur('tx'),'tx');
   if(RAD.kind==='nb'&&ok){var tail=RAD.mode==='4g'?10000:3000;pwBurst(tail,RAD.mode==='4g'?60:25,'rx')}
-  radLog('up',text,{rssi:L.rssi,air:air,ok:ok,extra:extra});return ok?1:0}
+  radLog('up',text,{rssi:L.rssi,air:air,ok:ok,extra:extra});if(ok&&RAD.kind==='rs485')rs485Slave(String(text));return ok?1:0}
 function radInject(text){var L=link();if(!RAD.kind)return;if(RAD.kind==='ble')text=String(text)+'\n';
   if(!L.ok||Math.random()<L.per){RAD.stat.lost++;radLog('err',text,{rssi:L.rssi,drop:1});return}
   RAD.last={rssi:L.rssi,snr:L.snr,ok:1};RAD.rx.push(String(text));RAD.stat.rx++;radLog('down',text,{rssi:L.rssi})}
@@ -5976,7 +6224,7 @@ var ECUS={
 function canTick(){if(RAD.kind!=='can'||!RAD.cfg||!RAD.up)return;var e=ECUS[RAD.cfg.ecu];if(!e)return;var now=hw.now();
   e.frames.forEach(function(f){var last=RAD.canT[f.id]||0;if(now-last>=f.every){RAD.canT[f.id]=now;if(RAD.rx.length<64)RAD.rx.push({id:f.id,d:f.pk(RAD.ecuV)})}})}
 function strRx(){return RAD.rx.length}
-function radioObj(n){return n==='LoRa'||n==='SerialBT'||n==='RF433'||n==='Modem'||n==='ESPNOW'||n==='CAN'||n==='LowPower'}
+function radioObj(n){return n==='Zigbee'||n==='RS485'||n==='LoRa'||n==='SerialBT'||n==='RF433'||n==='Modem'||n==='ESPNOW'||n==='CAN'||n==='LowPower'}
 function curLeft(){var c=RAD.cur;return c?Math.max(0,c.s.length-c.i):0}
 function radio(o,m,a){
   if(o==='LowPower'){if(m==='powerDown')return hwSleep(a[0],'deep');if(m==='idle')return hwSleep(a[0],'light');return 0}
@@ -5996,7 +6244,10 @@ function radio(o,m,a){
       case 'parsePacket':if(RAD.rs==='idle')RAD.rs='rx';if(RAD.rs!=='rx')return 0;if(!RAD.rx.length)return 0;RAD.cur={s:RAD.rx.shift(),i:0};return RAD.cur.s.length;
       case 'available':return curLeft();case 'read':return RAD.cur&&RAD.cur.i<RAD.cur.s.length?RAD.cur.s.charCodeAt(RAD.cur.i++):-1;case 'readString':{var r=RAD.cur?RAD.cur.s.slice(RAD.cur.i):'';if(RAD.cur)RAD.cur.i=RAD.cur.s.length;return r}
       case 'packetRssi':return Math.round(RAD.last.rssi);case 'packetSnr':return RAD.last.snr}return 0}
-  if(o==='SerialBT'||o==='ESPNOW'){var isB=o==='SerialBT';RAD.kind=isB?'ble':'espnow';
+  if(o==='SerialBT'||o==='ESPNOW'||o==='Zigbee'||o==='RS485'){var isB=o==='SerialBT';RAD.kind=isB?'ble':(o==='Zigbee'?'zigbee':(o==='RS485'?'rs485':'espnow'));if(o==='Zigbee'&&m==='begin'&&a.length)RAD.hops=+a[0]||0;if(o==='RS485'){if(m==='begin'){RAD.baud=+a[0]||9600}if(m==='beginTransmission'){RAD.de=1;RAD.txb='';return 1}
+    if(m==='endTransmission'){var tb=RAD.txb||'';RAD.txb='';var rr=tb?radTx(tb):0;RAD.de=0;return rr}
+    if(m==='flush')return 0;
+    if(m==='write'||m==='print'||m==='println'){if(RAD.cfg&&RAD.cfg.needDE&&!RAD.de)return radTx(String(a[0]));if(RAD.de){RAD.txb=(RAD.txb||'')+(m==='write'&&typeof a[0]==='number'?String.fromCharCode(a[0]&255):String(a[0])+(m==='println'?'\n':''));return 1}}}
     switch(m){case 'begin':case 'init':RAD.up=1;RAD.rs=isB?'idle':'rx';if(isB)PW.bt=1;return 1;
       case 'print':case 'println':case 'send':{var s=String(a[0])+(m==='println'?'\n':'');return radTx(s)}case 'write':return radTx(typeof a[0]==='number'?String.fromCharCode(a[0]):String(a[0]));
       case 'hasClient':{var L=link();return RAD.up&&L.ok?1:0}
@@ -6351,8 +6602,8 @@ function $(s){return document.querySelector(s)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function L(th,en){return S.lang==='th'?th:en}
 var BAT=[['cr2032','CR2032 (220 mAh)',220,0.01],['aa2','AA x2 alkaline (2500 mAh)',2500,0.03],['li18650','Li-ion 18650 (3000 mAh)',3000,0.25],['lisocl2','Li-SOCl2 AA (2600 mAh)',2600,0.01],['lead','12 V 7 Ah',7000,0.15]];
-var KT={lora:['LoRa (ISM 868/915 MHz)','LoRa (ISM 868/915 MHz)'],ble:['Bluetooth (BLE / Classic)','Bluetooth (BLE / Classic)'],rf433:['RF 433 MHz (ASK/OOK)','RF 433 MHz (ASK/OOK)'],espnow:['ESP-NOW (2.4 GHz)','ESP-NOW (2.4 GHz)'],nb:['เซลลูลาร์ NB-IoT / LTE-M / 4G','Cellular NB-IoT / LTE-M / 4G'],can:['CAN bus (ECU จำลอง)','CAN bus (simulated ECUs)']};
-var UNIT={lora:[10,15000],ble:[1,100],rf433:[1,600],espnow:[1,500],nb:[100,20000]};
+var KT={lora:['LoRa (ISM 868/915 MHz)','LoRa (ISM 868/915 MHz)'],ble:['Bluetooth (BLE / Classic)','Bluetooth (BLE / Classic)'],rf433:['RF 433 MHz (ASK/OOK)','RF 433 MHz (ASK/OOK)'],espnow:['ESP-NOW (2.4 GHz)','ESP-NOW (2.4 GHz)'],zigbee:['Zigbee / IEEE 802.15.4 (2.4 GHz)','Zigbee / IEEE 802.15.4 (2.4 GHz)'],rs485:['RS-485 (สายคู่บิดเกลียว)','RS-485 (twisted pair)'],nb:['เซลลูลาร์ NB-IoT / LTE-M / 4G','Cellular NB-IoT / LTE-M / 4G'],can:['CAN bus (ECU จำลอง)','CAN bus (simulated ECUs)']};
+var UNIT={lora:[10,15000],ble:[1,100],rf433:[1,600],espnow:[1,500],zigbee:[1,300],rs485:[1,1500],nb:[100,20000]};
 function d2v(d,k){var u=UNIT[k];return Math.round(1000*Math.log(d/u[0])/Math.log(u[1]/u[0]))}
 function v2d(v,k){var u=UNIT[k];return Math.round(u[0]*Math.pow(u[1]/u[0],v/1000))}
 function fmtD(d){return d>=1000?(d/1000).toFixed(d>=10000?0:1)+' km':d+' m'}
@@ -6365,7 +6616,7 @@ function init(){var box=$('#xbox'),lab=S.lab;if(!box)return;
   var R=SIM.RAD,c=lab.rad,h='';box.hidden=false;
   if(c){var k=c.kind;h+='<h4>'+esc(KT[k]?L(KT[k][0],KT[k][1]):k)+' · '+L('ตัวจำลอง','simulator')+'</h4>';
     if(k!=='can'){h+='<div class="xr"><label>'+(k==='nb'?L('ระยะถึงเสาสัญญาณ','Distance to the cell tower'):L('ระยะห่างระหว่างสองฝั่ง','Distance between the two ends'))+' <b id="xDv"></b><input type="range" id="xDist" min="0" max="1000" value="'+d2v(R.dist,k)+'"></label>'+
-      '<label>'+L('สภาพแวดล้อม','Environment')+' <select id="xEnv">'+[['โล่ง§Open'],['ชานเมือง / มีต้นไม้§Suburb / trees'],['อาคาร / โรงงาน§Buildings / factory'],['ในอาคาร ใต้ดิน§Indoor, basement']].map(function(o,i){return '<option value="'+i+'"'+(R.env===i?' selected':'')+'>'+esc(T(o[0]))+'</option>'}).join('')+'</select></label></div><div id="xLink" class="xl"></div>'}
+      (k==='rs485'?'<label>'+L('ตัวต้านทานปลายสาย 120 Ω','120 ohm termination')+' <select id="xTerm"><option value="1">'+L('ต่อทั้งสองปลาย','Both ends fitted')+'</option><option value="0">'+L('ไม่ต่อ','Not fitted')+'</option></select></label>':'<label>'+L('สภาพแวดล้อม','Environment')+' <select id="xEnv">'+[['โล่ง§Open'],['ชานเมือง / มีต้นไม้§Suburb / trees'],['อาคาร / โรงงาน§Buildings / factory'],['ในอาคาร ใต้ดิน§Indoor, basement']].map(function(o,i){return '<option value="'+i+'"'+(R.env===i?' selected':'')+'>'+esc(T(o[0]))+'</option>'}).join('')+'</select></label>')+'</div><div id="xLink" class="xl"></div>'}
     else{var e=SIM.ECUS[c.ecu];h+='<div class="xr xe">'+(e?e.sig.map(function(s){return '<label>'+esc(T(s.l))+' <b id="xe_'+s.k+'">'+R.ecuV[s.k]+'</b><input type="range" data-ecu="'+s.k+'" min="'+s.min+'" max="'+s.max+'" step="'+s.step+'" value="'+R.ecuV[s.k]+'"></label>'}).join(''):'')+'</div>'}
     h+='<div class="xr"><input id="xTx" placeholder="'+esc(L(k==='can'?'(ECU ส่งเฟรมเองอัตโนมัติ)':'ข้อความที่ส่งเข้าบอร์ด','Message sent to the board'))+'"'+(k==='can'?' disabled':'')+'><button class="btn" id="xSend"'+(k==='can'?' disabled':'')+'>'+L('ส่งเข้าบอร์ด','Send to board')+'</button>'+(c.presets||[]).map(function(p,i){return '<button class="btn xp" data-xp="'+i+'">'+esc(T(p.l))+'</button>'}).join('')+'</div>'+
       '<div id="xCnt" class="xl"></div><div id="xLog" class="xlog"></div>'}
@@ -6374,7 +6625,7 @@ function init(){var box=$('#xbox'),lab=S.lab;if(!box)return;
   box.innerHTML=h;built=lab.id;
   var hw=$('#xHw');if(hw)hw.value=SIM.PW.hw;var bt=$('#xBat');if(bt){var cur=BAT.filter(function(b){return b[2]===SIM.PW.cap})[0];bt.value=cur?cur[0]:'aa2'}
   tick(true)}
-function linkTxt(){var R=SIM.RAD,l=SIM.link(),k=R.kind,st=l.margin>=6?L('เชื่อมต่อดี','Solid link'):(l.margin>=3?L('ใกล้ขอบ เสี่ยงแพ็กเก็ตหาย','Marginal, packets may drop'):(l.margin>=0?L('ขอบมาก','At the very edge'):L('ขาด ไม่ถึงกัน','Out of range')));
+function linkTxt(){var R=SIM.RAD,l=SIM.link(),k=R.kind;if(k==='rs485'){var okc=l.margin>=3.5?'var(--ok)':(l.margin>=0?'var(--am)':'var(--bad)');return '<b style="color:'+okc+'">'+(l.margin>=3.5?L('บัสปกติ','Bus OK'):(l.margin>=0?L('ใกล้ขีดจำกัด','Near the limit'):L('สายยาวเกินสำหรับความเร็วนี้','Cable too long for this baud')))+'</b> · '+L('ความเร็ว','baud')+' '+(R.baud||9600)+' · '+L('สายยาวสูงสุดโดยประมาณ','rule-of-thumb max length')+' '+l.maxLen+' m · '+L('ส่วนเผื่อ','margin')+' '+l.margin+' dB · '+L('อัตราแพ็กเก็ตหาย','loss')+' '+(l.per*100).toFixed(1)+' %'}var st=l.margin>=6?L('เชื่อมต่อดี','Solid link'):(l.margin>=3?L('ใกล้ขอบ เสี่ยงแพ็กเก็ตหาย','Marginal, packets may drop'):(l.margin>=0?L('ขอบมาก','At the very edge'):L('ขาด ไม่ถึงกัน','Out of range')));
   var col=l.margin>=6?'var(--ok)':(l.margin>=0?'var(--am)':'var(--bad)');
   var extra='';if(k==='nb'&&l.ok){var ce=SIM.ceLevel(l);extra=' · CE '+ce+(ce?' ('+L('ส่งซ้ำ '+(ce===1?4:16)+' เท่า กินไฟมากขึ้น','repeats x'+(ce===1?4:16)+', costs more energy')+')':'')}
   if(k==='lora')extra=' · SF'+R.sf+' · BW '+R.bw+' kHz · TX '+R.txp+' dBm';
@@ -6393,7 +6644,7 @@ function tick(force){var box=$('#xbox');if(!box||box.hidden)return;var R=SIM.RAD
 document.addEventListener('input',function(e){var t=e.target,R=SIM.RAD;if(!t)return;
   if(t.id==='xDist'){R.dist=v2d(+t.value,S.lab.rad.kind);tick()}
   else if(t.dataset&&t.dataset.ecu){R.ecuV[t.dataset.ecu]=+t.value;var b=$('#xe_'+t.dataset.ecu);if(b)b.textContent=t.value}});
-document.addEventListener('change',function(e){var t=e.target,R=SIM.RAD;if(t.id==='xEnv'){R.env=+t.value;tick()}else if(t.id==='xHw')SIM.PW.hw=t.value;else if(t.id==='xBat')tick()});
+document.addEventListener('change',function(e){var t=e.target,R=SIM.RAD;if(t.id==='xEnv'){R.env=+t.value;tick()}else if(t.id==='xTerm'){R.term=+t.value;tick()}else if(t.id==='xHw')SIM.PW.hw=t.value;else if(t.id==='xBat')tick()});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#xSend,.xp,#xRst');if(!b)return;
   if(b.id==='xSend'){var v=$('#xTx').value;if(v)SIM.radInject(v)}
   else if(b.id==='xRst'){SIM.radReset()}
@@ -6711,8 +6962,13 @@ function init3D(){
   R.ren=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.ren.setSize(w,h,false);
   R.scene=new THREE.Scene();R.scene.background=new THREE.Color(0x0e1626);R.thm=function(){var lt=document.documentElement.getAttribute('data-theme')!=='dark';R.scene.background.setHex(lt?0xe7edf6:0x0e1626);if(R.floor)R.floor.material.color.setHex(lt?0xdde5f0:0x172238);if(R.grid){R.scene.remove(R.grid);R.grid=new THREE.GridHelper(200,80,lt?0xb9c6da:0x2a3b5e,lt?0xcdd8e8:0x1c2946);R.scene.add(R.grid)}};
   R.cam=new THREE.PerspectiveCamera(38,w/h,0.5,600);R.cam.position.set(0,60,75);
-  R.scene.add(new THREE.AmbientLight(0xffffff,0.8));var dl=new THREE.DirectionalLight(0xffffff,0.85);dl.position.set(20,60,30);R.scene.add(dl);var dl2=new THREE.DirectionalLight(0xbfd6ff,0.35);dl2.position.set(-30,30,-20);R.scene.add(dl2);
-  var floor=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0x172238,roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.02;R.scene.add(floor);R.floor=floor;
+  try{R.ren.shadowMap.enabled=true;R.ren.shadowMap.type=THREE.PCFSoftShadowMap}catch(e){}
+  R.scene.add(new THREE.AmbientLight(0xffffff,0.42));R.scene.add(new THREE.HemisphereLight(0xffffff,0x9aa8c0,0.35));
+  var dl=new THREE.DirectionalLight(0xffffff,0.8);dl.position.set(25,70,35);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);var sc=dl.shadow.camera;sc.left=-90;sc.right=90;sc.top=90;sc.bottom=-90;sc.near=10;sc.far=220;dl.shadow.bias=-0.0004;dl.shadow.radius=3;R.scene.add(dl);
+  try{var es=new THREE.Scene(),em=new THREE.Mesh(new THREE.BoxGeometry(60,30,60),new THREE.MeshBasicMaterial({color:0x8d99ad,side:THREE.BackSide}));es.add(em);
+    [[0,14,0,30,30,0xffffff],[-26,8,0,14,20,0xdfe9ff],[26,8,0,14,20,0xfff1de]].forEach(function(q,i){var pl=new THREE.Mesh(new THREE.PlaneGeometry(q[3],q[4]),new THREE.MeshBasicMaterial({color:q[5],side:THREE.DoubleSide}));pl.position.set(q[0],q[1],q[2]);if(i===0)pl.rotation.x=Math.PI/2;else pl.rotation.y=Math.PI/2;es.add(pl)});
+    var pm=new THREE.PMREMGenerator(R.ren);R.scene.environment=pm.fromScene(es,0.03).texture;pm.dispose()}catch(e){}var dl2=new THREE.DirectionalLight(0xbfd6ff,0.35);dl2.position.set(-30,30,-20);R.scene.add(dl2);
+  var floor=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0x172238,roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.02;floor.receiveShadow=true;R.scene.add(floor);R.floor=floor;
   var grid=new THREE.GridHelper(200,80,0x2a3b5e,0x1c2946);grid.position.y=0;R.scene.add(grid);R.grid=grid;R.thm();
   R.grp=new THREE.Group();R.scene.add(R.grp);
   if(THREE.OrbitControls){R.ctl=new THREE.OrbitControls(R.cam,cv);R.ctl.enableDamping=true;R.ctl.maxPolarAngle=Math.PI*0.49;R.ctl.minDistance=8;R.ctl.maxDistance=220;R.ctl.update()}
@@ -6772,6 +7028,7 @@ function build3D(keepCam){
   init3D();if(!R.ready)return;
   while(R.grp.children.length){var ch=R.grp.children[0];R.grp.remove(ch);disposeGroup(ch)}
   S.circ=CIRC.build3D(S,S.board,S.parts,R.grp,{manual:S.manual,wires:S.wires});hiPick();
+  try{R.grp.traverse(function(o){if(o.isMesh&&!(o.userData&&o.userData.hot)&&!(o.material&&o.material.transparent)){o.castShadow=true;o.receiveShadow=true;var ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(function(m){if(m&&m.isMeshStandardMaterial)m.envMapIntensity=0.3})}})}catch(e){}
   var b=S.circ.bounds,cx=(b.x0+b.x1)/2,cz=(b.z0+b.z1)/2,w=b.x1-b.x0,d=b.z1-b.z0;
   if(!keepCam||!R.framed){
     R.framed=1;setView('top');
@@ -6782,7 +7039,7 @@ function setView(kind){
   if(!R.ready||!S.circ)return;var b=S.circ.bounds,B=S.circ.board,cx=(b.x0+b.x1)/2,cz=(b.z0+b.z1)/2,t,pos;
   if(kind==='board'){var d=Math.max(B.len*0.78,B.wid*1.9,22);t=[0,0,0];pos=[0,d*1.0,d*0.08]}
   else if(kind==='plate'){var w=b.x1-b.x0,zz=S.circ.z0+(b.z1-S.circ.z0)/2,d2=Math.max(w*0.8,(b.z1-S.circ.z0)*1.5,30);t=[0,0,zz];pos=[0,d2*0.95,zz+d2*0.6]}
-  else if(kind==='top'){var w2=b.x1-b.x0,d3=Math.max(w2*0.95,(b.z1-b.z0)*1.6,40);t=[cx,0,cz];pos=[cx,d3*1.15,cz+0.1]}
+  else if(kind==='top'){var w2=b.x1-b.x0,d3=Math.max(w2*0.95,(b.z1-b.z0)*1.6,40);t=[cx,0,cz];pos=[cx,d3*1.08,cz+d3*0.38]}
   else{var w3=b.x1-b.x0,d4=Math.max(w3*0.82,(b.z1-b.z0)*1.5,40);t=[cx,0,cz];pos=[cx,d4*0.95,cz+d4*0.58]}
   R.cam.position.set(pos[0],pos[1],pos[2]);if(R.ctl){R.ctl.target.set(t[0],t[1],t[2]);R.ctl.update()}
 }
