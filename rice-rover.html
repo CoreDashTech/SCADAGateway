@@ -9,13 +9,14 @@
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .pn{position:fixed;background:var(--pn);border:1px solid var(--ln);border-radius:14px;backdrop-filter:blur(8px);padding:10px 12px}
-#top{top:8px;left:8px;right:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 10px}
+#top{top:8px;left:8px;right:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:5px 8px}#top a.bk{color:var(--tx);text-decoration:none;background:rgba(255,255,255,.08);border:1px solid var(--ln);border-radius:9px;padding:6px 10px;white-space:nowrap}#top a.bk:hover{background:rgba(255,255,255,.16)}#top .sub{display:none}@media(min-width:1500px){#top .sub{display:inline}}
 #top b{font-size:15px}#top .sp{flex:1}
 button,select{font:inherit;color:var(--tx);background:rgba(255,255,255,.08);border:1px solid var(--ln);border-radius:9px;padding:6px 10px;cursor:pointer}
+#top button,#top select,#top a.bk{padding:5px 7px;font-size:12px}
 button:hover{background:rgba(255,255,255,.16)}button.on{background:var(--ac);color:#1a1200;border-color:var(--ac);font-weight:600}
 select{max-width:100%}option{color:#000}
-#tel{top:58px;left:8px;width:270px;max-height:calc(100% - 230px);overflow:auto}
-#ctl{top:58px;right:8px;width:270px;max-height:calc(100% - 230px);overflow:auto}
+#tel{top:var(--th,58px);left:8px;width:270px;max-height:calc(100% - 230px);overflow:auto}
+#ctl{top:var(--th,58px);right:8px;width:270px;max-height:calc(100% - 230px);overflow:auto}
 .pn h4{margin:8px 0 4px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ac)}.pn h4:first-child{margin-top:0}
 .r{display:flex;justify-content:space-between;gap:8px;padding:1px 0}.r span:first-child{color:var(--mu)}.r b{font-variant-numeric:tabular-nums;text-align:right}
 .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin:2px 0 5px}.bar i{display:block;height:100%;background:var(--ok);width:0}
@@ -26,13 +27,14 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 .pip span{position:absolute;left:5px;top:3px;font-size:10px;background:rgba(0,0,0,.55);padding:0 5px;border-radius:5px}
 #mm{right:8px;bottom:8px;padding:6px}#mmc{width:172px;height:172px;display:block;border-radius:8px}
 #gr{right:190px;bottom:8px;padding:6px}#grc{width:260px;height:120px;display:block}
-#warn{top:58px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:var(--bd);font-weight:700;display:none;z-index:5}
+#warn{top:var(--th,58px);left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:var(--bd);font-weight:700;display:none;z-index:5}
 #joy{left:18px;bottom:140px;width:130px;height:130px;border-radius:50%;border:2px solid var(--ln);background:rgba(255,255,255,.05);display:none;touch-action:none}
 #joy i{position:absolute;left:45px;top:45px;width:40px;height:40px;border-radius:50%;background:var(--ac);opacity:.85}
 #info{position:fixed;inset:0;background:rgba(0,0,0,.66);display:none;z-index:9;align-items:center;justify-content:center;padding:14px}
 #info .box{max-width:720px;max-height:92%;overflow:auto;background:#0f221a;border:1px solid var(--ln);border-radius:16px;padding:18px}
 #info h3{margin:0 0 6px}#info table{width:100%;border-collapse:collapse;margin:6px 0}#info td,#info th{border-bottom:1px solid var(--ln);padding:4px 6px;text-align:left;vertical-align:top}
 #info a{color:var(--bl)}
+.lbl{position:fixed;transform:translate(-50%,-130%);background:rgba(10,22,16,.92);border:1px solid var(--ac);color:var(--tx);padding:2px 8px;border-radius:8px;font-size:11px;white-space:nowrap;pointer-events:none;z-index:3;display:none}
 #big{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;z-index:10;padding:10px}
 #big .box{height:100%;max-width:1100px;margin:0 auto;background:#0f221a;border:1px solid var(--ln);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
 #big .hd{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln)}#big .hd b{font-size:15px;flex:1}
@@ -57,12 +59,12 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 <canvas id="cv"></canvas>
 
 <div id="top" class="pn">
-  <b>Paddy Rover Lab</b><span class="mu sm" data-k="sub"></span><span class="sp"></span>
+  <a class="bk" id="bHome" href="index.html" data-k="home"></a><b>Paddy Rover Lab</b><span class="mu sm sub" data-k="sub"></span><span class="sp"></span>
   <button id="bMan" data-k="manual"></button><button id="bAuto" data-k="auto"></button><button id="bPlant" data-k="planter"></button>
-  <select id="sTs"><option value="1">×1</option><option value="3">×3</option><option value="10">×10</option></select>
-  <select id="sCam"><option value="chase" data-k="vChase"></option><option value="top" data-k="vTop"></option><option value="orbit" data-k="vOrbit"></option><option value="cockpit" data-k="vCock"></option></select>
+  <select id="sTs"><option value="0.1">×0.1</option><option value="0.25">×0.25</option><option value="1" selected>×1</option><option value="3">×3</option><option value="10">×10</option></select>
+  <select id="sCam"><option value="chase" data-k="vChase"></option><option value="top" data-k="vTop"></option><option value="plant" data-k="vPlant"></option><option value="orbit" data-k="vOrbit"></option><option value="cockpit" data-k="vCock"></option></select>
   <button id="bTel" data-k="tel"></button><button id="bCtl" data-k="ctl"></button>
-  <button id="bBom" data-k="bomBtn"></button><button id="bFw" data-k="fwBtn"></button><button id="bInfo">ⓘ</button><button id="bLang">EN</button>
+  <button id="bExp" data-k="expBtn"></button><button id="bDraw" data-k="drawBtn"></button><button id="bPl" data-k="plBtn"></button><button id="bBom" data-k="bomBtn"></button><button id="bFw" data-k="fwBtn"></button><button id="bInfo">ⓘ</button><button id="bLang">EN</button>
 </div>
 
 <div id="warn"></div>
@@ -77,6 +79,9 @@ input[type=range]{width:100%;accent-color:var(--ac)}
   <h4 data-k="hField"></h4>
   <div class="row"><label><span data-k="soil"></span></label><select id="sSoil" style="width:100%"></select></div>
   <div class="row"><label><span data-k="load"></span><b id="vLoad"></b></label><input id="iLoad" type="range" min="0" max="80" value="30"></div>
+  <h4 data-k="hPlant"></h4>
+  <div class="row"><label><span data-k="hill"></span><b id="vHill"></b></label><input id="iHill" type="range" min="120" max="200" step="20" value="160"></div>
+  <div class="row"><button id="bRefill" data-k="refill"></button></div>
   <h4 data-k="hPower"></h4>
   <div class="row"><label><span data-k="batt"></span></label><select id="sBatt" style="width:100%"></select></div>
   <div class="row"><label><span data-k="motor"></span><b id="vMot"></b></label><input id="iMot" type="range" min="300" max="1500" step="50" value="1000"></div>
@@ -92,6 +97,7 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 <div id="mm" class="pn"><canvas id="mmc" width="344" height="344"></canvas></div>
 <div id="joy"><i></i></div>
 
+<div id="lbls"></div>
 <div id="big"><div class="box"><div class="hd"><b id="bigT"></b><span id="bigA"></span><button id="bigX">✕</button></div><div class="bd" id="bigB"></div></div></div>
 <div id="info"><div class="box" id="infoBox"></div></div>
 
@@ -101,6 +107,7 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 'use strict';
 /* ================= text ================= */
 var LANG=(new URLSearchParams(location.search).get('lang')==='en')?'en':'th';
+try{document.getElementById('bHome').href=(LANG==='en'?'en.html':'index.html')}catch(e){}
 var TX={
  sub:['รถดำนาไฟฟ้า จำลอง 3D · แบบจำลองอย่างง่ายเพื่อการเรียนรู้','Electric rice-transplanter robot · simplified 3D model for learning'],
  manual:['ขับเอง','Manual'],auto:['อัตโนมัติ','Auto rows'],planter:['หัวดำนา','Planter'],tel:['ข้อมูล','Data'],ctl:['ตั้งค่า','Setup'],
@@ -124,7 +131,10 @@ var TX={
  wCage:['ล้อเหล็กหนามแคบ (cage)','Narrow steel cage wheel'],wWide:['ล้อเหล็กหนามกว้าง','Wide steel cage wheel'],wPad:['ล้อพายใบใหญ่','Paddle wheel'],wRub:['ล้อยางการเกษตร','Rubber ag tyre'],wFlt:['ล้อลอย (ทุ่นใหญ่)','Floating drum wheel'],
  kSoft:['โคลนเหลวลึก','Soft deep mud'],kNorm:['โคลนปกติ','Normal paddy mud'],kFirm:['ดินแห้งหมาด','Drained, firm soil'],
  m:['เมตร','m'],rai:['ไร่','rai'],
- bomBtn:['ราคา','Cost'],fwBtn:['เฟิร์มแวร์','Firmware']
+ bomBtn:['ราคา','Cost'],fwBtn:['เฟิร์มแวร์','Firmware'],
+ home:['← หน้าหลัก','← Home'],vPlant:['ซูมหัวดำนา','Planter zoom'],expBtn:['แยกชิ้นส่วน','Explode'],drawBtn:['เขียนแบบ','Drawings'],plBtn:['หลักการดำนา','How it plants'],
+ mat:['แผ่นกล้าคงเหลือ','Seedling mat left'],outmat:['แผ่นกล้าหมด! กดเติมแผ่นกล้า','Out of seedlings! Press refill'],
+ hill:['ระยะกอ (ปักใหม่ทั้งแปลง)','Hill spacing (restarts field)'],refill:['เติมแผ่นกล้า','Refill seedling mat'],hPlant:['หัวดำนา','Planter head']
 };
 function t(k){var v=TX[k];return v?v[LANG==='th'?0:1]:k}
 /* ================= config ================= */
@@ -138,6 +148,7 @@ var WHEELS={
 var SOILS={soft:{name:'kSoft',kz:55,c:2.5,phi:.20,depth:1.3},norm:{name:'kNorm',kz:90,c:4,phi:.28,depth:1.0},firm:{name:'kFirm',kz:220,c:8,phi:.45,depth:.6}};
 var BATTS=[2.4,4.8,7.2,9.6];
 var CFG={wheel:'cage',r:.34,b:.16,soil:'norm',load:30,batt:4.8,pmot:1000,vlim:.7,gnss:'fix',planter:false,mode:'manual',ts:1,cam:'chase'};
+var HPM=1080;/* hills per seedling mat strip (approx.) */
 var G=9.81,FIELD=40,HALF=20,ROWS=6,ROWSP=.30,HILLSP=.16,TRACK=1.5,WBASE=1.2,LANEW=ROWS*ROWSP;
 /* ================= noise / terrain ================= */
 function hash(i,j){var n=Math.sin(i*127.1+j*311.7)*43758.5453;return n-Math.floor(n)}
@@ -177,7 +188,7 @@ var TEX={"soil": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwg
 var texLoader=new THREE.TextureLoader();
 function ltex(k,rx,ry){var t=texLoader.load(TEX[k]);t.wrapS=t.wrapT=THREE.MirroredRepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t}
 var field=new THREE.Mesh(fGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92,metalness:0,map:ltex('soil',16,16)}));field.receiveShadow=true;scene.add(field);
-var outer=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({color:0xd8e6b0,roughness:1,map:ltex('grass',150,150)}));outer.rotation.x=-Math.PI/2;outer.position.y=-.06;scene.add(outer);
+var outer=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({color:0x9fae7c,roughness:1,map:ltex('grass',150,150)}));outer.rotation.x=-Math.PI/2;outer.position.y=-.06;scene.add(outer);
 var water=new THREE.Mesh(new THREE.PlaneGeometry(FSIZE,FSIZE),new THREE.MeshStandardMaterial({color:0x6d6a52,roughness:.12,metalness:.1,transparent:true,opacity:.55}));
 water.rotation.x=-Math.PI/2;water.position.y=.008;scene.add(water);
 /* far trees + hills */
@@ -189,19 +200,72 @@ water.rotation.x=-Math.PI/2;water.position.y=.008;scene.add(water);
  for(var h=0;h<6;h++){var hm=new THREE.Mesh(new THREE.SphereGeometry(60+hash(h,9)*40,16,8,0,Math.PI*2,0,Math.PI/2),new THREE.MeshBasicMaterial({color:0x7da08d,fog:true}));
   var a2=h/6*Math.PI*2;hm.position.set(Math.cos(a2)*330,-6,Math.sin(a2)*330);hm.scale.y=.45;scene.add(hm)}})();
 
-/* Dipterocarpus alatus (ยางนา) young trees on the bunds */
+/* ===== vegetation: young ยางนา (Dipterocarpus) on the bunds, palms, banana, solar pump ===== */
+var leafTex=(function(){var c=document.createElement('canvas');c.width=64;c.height=128;var g=c.getContext('2d');
+ var gr=g.createLinearGradient(0,128,0,0);gr.addColorStop(0,'#3b6b1f');gr.addColorStop(1,'#6a9a2c');g.fillStyle=gr;g.fillRect(0,0,64,128);
+ g.strokeStyle='rgba(235,245,170,.75)';g.lineWidth=3;g.beginPath();g.moveTo(32,0);g.lineTo(32,128);g.stroke();g.lineWidth=1.3;
+ for(var i=0;i<14;i++){var y=8+i*8.4;g.beginPath();g.moveTo(32,y);g.lineTo(4,y+10);g.moveTo(32,y);g.lineTo(60,y+10);g.stroke()}
+ var t=new THREE.CanvasTexture(c);return t})();
+function leafGeom(){var n=8,pos=[],uv=[],idx=[];
+ for(var i=0;i<=n;i++){var t=i/n,w=.5*Math.pow(Math.sin(Math.PI*Math.pow(t,.75)),.9)*(1-.18*t),y=t,z=-.18*t*t;
+  for(var k=-1;k<=1;k+=2){pos.push(k*w*.42,y,z+Math.abs(k)*w*.08);uv.push(.5+k*w,t)}}
+ for(var j=0;j<n;j++){var a=j*2,b=a+1,c=a+2,d=a+3;idx.push(a,b,c,b,d,c)}
+ var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g}
+var LEAFG=leafGeom();
+var leafMat=new THREE.MeshStandardMaterial({color:0xffffff,map:leafTex,roughness:.7,side:THREE.DoubleSide});
 (function(){var pos=[],sp=3.9,c=HALF-.5+.9;
- for(var a=-HALF+2;a<=HALF-2;a+=sp){pos.push([a+hash(a,1)*.5,c],[a+hash(a,2)*.5,-c],[c,a+hash(a,3)*.5],[-c,a+hash(a,4)*.5])}
- var N=pos.length,NB=7,trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.07,.11,1,7),new THREE.MeshStandardMaterial({color:0xb9a78c,roughness:.9}),N),
- leaf=new THREE.InstancedMesh(new THREE.SphereGeometry(.42,7,5),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.85,map:ltex('leaf',1.5,1.5)}),N*NB),m=new THREE.Object3D(),col=new THREE.Color(),k=0;
- pos.forEach(function(p,i){var H=3.2+hash(i,7)*1.8,gy=groundH(p[0],p[1]);
-  m.position.set(p[0],gy+H/2,p[1]);m.rotation.set(0,0,0);m.scale.set(1,H,1);m.updateMatrix();trunk.setMatrixAt(i,m.matrix);
-  for(var j=0;j<NB;j++){var y=H*(.55+.5*hash(i,10+j)),ang=hash(i,20+j)*6.28,rad=.35+.7*hash(i,30+j)*(y/H);
-   m.position.set(p[0]+Math.cos(ang)*rad,gy+y,p[1]+Math.sin(ang)*rad);m.rotation.set(0,ang,0);var sc=.75+.6*hash(i,40+j);m.scale.set(sc*1.2,sc*.55,sc);m.updateMatrix();leaf.setMatrixAt(k,m.matrix);
-   var yel=hash(i,50+j)>.72;col.setRGB(yel?1:.75+.15*hash(i,60+j),yel?.82:.95,yel?.5:.7);leaf.setColorAt(k,col);k++}});
- trunk.castShadow=leaf.castShadow=true;scene.add(trunk);scene.add(leaf)})();
-/* seedlings */
-var MAXP=40000,seedMesh=new THREE.InstancedMesh(new THREE.ConeGeometry(.03,.26,4),new THREE.MeshBasicMaterial({color:0x5cc23f}),MAXP);
+ for(var a=-HALF+2;a<=HALF-2;a+=sp){pos.push([a+hash(a,1)*.6,c],[a+hash(a,2)*.6,-c],[c,a+hash(a,3)*.6],[-c,a+hash(a,4)*.6])}
+ var N=pos.length,NBR=9,NLF=12,
+ trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.04,.075,1,7),new THREE.MeshStandardMaterial({color:0xa99883,roughness:.95}),N),
+ br=new THREE.InstancedMesh(new THREE.CylinderGeometry(.008,.02,1,5),new THREE.MeshStandardMaterial({color:0x8d7b63,roughness:.95}),N*(NBR+1)),
+ leaf=new THREE.InstancedMesh(LEAFG,leafMat,N*(NBR*NLF+14)),o=new THREE.Object3D(),col=new THREE.Color(),up=new THREE.Vector3(0,1,0),
+ bi=0,li=0;
+ function addLeaf(x,y,z,sc,yaw,tilt,tone){o.position.set(x,y,z);o.rotation.set(-Math.PI/2+tilt,yaw,0,'YXZ');o.scale.set(sc*.9,sc,sc);o.updateMatrix();leaf.setMatrixAt(li,o.matrix);
+  var yel=tone>.80,mid=tone>.6;col.setRGB(yel?1.05:(mid?.95:.78+.2*tone),yel?.8:(mid?.95:.92),yel?.42:(mid?.6:.7));leaf.setColorAt(li,col);li++}
+ function addBranch(x0,y0,z0,x1,y1,z1){var d=new THREE.Vector3(x1-x0,y1-y0,z1-z0),L=d.length();o.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);
+  o.quaternion.setFromUnitVectors(up,d.normalize());o.scale.set(1,L,1);o.updateMatrix();br.setMatrixAt(bi++,o.matrix);o.quaternion.identity()}
+ pos.forEach(function(p,i){var H=3.4+hash(i,7)*1.6,gy=groundH(p[0],p[1]),lx=(hash(i,8)-.5)*.16,lz=(hash(i,9)-.5)*.16;
+  o.position.set(p[0]+lx*H*.25,gy+H/2,p[1]+lz*H*.25);o.rotation.set(lz*.6,0,-lx*.6);o.scale.set(1,H,1);o.updateMatrix();trunk.setMatrixAt(i,o.matrix);o.rotation.set(0,0,0);
+  for(var j=0;j<NBR;j++){var f=(j+.5)/NBR,y=H*(.34+.62*f),ang=j*2.4+hash(i,20+j)*.7,elev=.35+.55*f*hash(i,30+j)+.15,len=(.55+.6*hash(i,40+j))*(1.15-.6*f),
+    bx=p[0]+lx*y*.25,bz=p[1]+lz*y*.25,dx=Math.cos(ang)*Math.cos(elev),dz=Math.sin(ang)*Math.cos(elev),dy=Math.sin(elev)+.25,
+    ex=bx+dx*len,ey=gy+y+dy*len*.8,ez=bz+dz*len;
+   addBranch(bx,gy+y,bz,ex,ey,ez);
+   for(var k=0;k<NLF;k++){var t=.35+.65*(k/(NLF-1)),yaw=ang+(hash(i*13+j,k)-.5)*3.2;
+    addLeaf(bx+(ex-bx)*t+(hash(j,k+i)-.5)*.1,gy+y+(ey-gy-y)*t+(hash(k,j+i)-.5)*.1,bz+(ez-bz)*t+(hash(i+k,j)-.5)*.1,.22+.2*hash(i+k,j*3),yaw,(hash(k+j,i)-.5)*.9-.15,hash(i*7+j,k*3))}}
+  for(var q=0;q<14;q++){var a2=q*2.3,r=.1+.32*hash(i,60+q),yy=H*(.92+.12*hash(i,80+q));addLeaf(p[0]+Math.cos(a2)*r,gy+yy,p[1]+Math.sin(a2)*r,.26+.16*hash(i,90+q),a2,(hash(i,100+q)-.5)*.8,hash(i,110+q))}
+  });
+ trunk.count=N;br.count=bi;leaf.count=li;trunk.castShadow=true;leaf.castShadow=true;br.castShadow=true;
+ if(leaf.instanceColor)leaf.instanceColor.needsUpdate=true;scene.add(trunk);scene.add(br);scene.add(leaf);
+ /* palms (far) + bananas (near the outer bund) + solar pump */
+ var PN=14,palmT=new THREE.InstancedMesh(new THREE.CylinderGeometry(.22,.34,1,7),new THREE.MeshStandardMaterial({color:0x8b7a64,roughness:1}),PN),
+  palmL=new THREE.InstancedMesh(LEAFG,new THREE.MeshStandardMaterial({color:0x5f9a36,roughness:.8,side:THREE.DoubleSide}),PN*16),pli=0;
+ for(var i2=0;i2<PN;i2++){var a3=hash(i2,5)*6.28,r=32+hash(i2,6)*40,px=Math.cos(a3)*r,pz=Math.sin(a3)*r,h=7+hash(i2,7)*5;
+  o.position.set(px,h/2,pz);o.rotation.set(0,0,(hash(i2,8)-.5)*.08);o.scale.set(1,h,1);o.updateMatrix();palmT.setMatrixAt(i2,o.matrix);o.rotation.set(0,0,0);
+  for(var k2=0;k2<16;k2++){var y2=k2/16*6.283;o.position.set(px,h,pz);o.rotation.set(-Math.PI/2+.5+.35*hash(i2,k2),y2,0,'YXZ');o.scale.set(1.6,3.2,1.6);o.updateMatrix();palmL.setMatrixAt(pli++,o.matrix)}}
+ o.rotation.set(0,0,0);scene.add(palmT);scene.add(palmL);
+ var BN=7,banL=new THREE.InstancedMesh(LEAFG,new THREE.MeshStandardMaterial({color:0x7fb044,roughness:.7,side:THREE.DoubleSide}),BN*9),bli=0,banT=new THREE.InstancedMesh(new THREE.CylinderGeometry(.08,.12,1,6),new THREE.MeshStandardMaterial({color:0x9bb063}),BN);
+ for(var i3=0;i3<BN;i3++){var bx2=-HALF-3.2-hash(i3,1)*1.8,bz2=-8+i3*2.6+hash(i3,2),hh=1.8+hash(i3,3)*.8;o.position.set(bx2,hh/2,bz2);o.rotation.set(0,0,0);o.scale.set(1,hh,1);o.updateMatrix();banT.setMatrixAt(i3,o.matrix);
+  for(var k3=0;k3<9;k3++){o.position.set(bx2,hh,bz2);o.rotation.set(-Math.PI/2+.7+.4*hash(i3,k3),k3*.7+hash(i3,k3+5),0,'YXZ');o.scale.set(.5,1.5,.5);o.updateMatrix();banL.setMatrixAt(bli++,o.matrix)}}
+ o.rotation.set(0,0,0);scene.add(banT);scene.add(banL);
+ /* solar pump post */
+ var sx=HALF+3.5,sz=HALF-4;var post=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,2.2,8),new THREE.MeshStandardMaterial({color:0x9aa4ad,metalness:.6,roughness:.4}));post.position.set(sx,1.1,sz);scene.add(post);
+ var pan=new THREE.Mesh(new THREE.BoxGeometry(1.5,.04,1.0),new THREE.MeshStandardMaterial({color:0x13265a,roughness:.25,metalness:.4}));pan.position.set(sx,2.3,sz);pan.rotation.x=-.5;pan.castShadow=true;scene.add(pan);
+ var pmp=new THREE.Mesh(new THREE.BoxGeometry(.5,.3,.3),new THREE.MeshStandardMaterial({color:0x0e7c86,roughness:.5}));pmp.position.set(sx,.15,sz+1.4);scene.add(pmp);
+})();
+/* rice seedling clump geometry (blades are thin leaning triangles) */
+function clumpGeom(len,nb,detail){var pos=[],col=[];
+ function V(x,y,z,c){pos.push(x,y,z);col.push(c[0],c[1],c[2])}
+ var dk=[.20,.42,.10],lt=[.55,.82,.27];
+ for(var i=0;i<nb;i++){var a=i/nb*6.283+hash(i,3)*.7,lean=.10+.2*hash(i,5),h=len*(.82+.3*hash(i,7)),w=.0065+.003*hash(i,9),
+  bx=Math.cos(a)*.007,bz=Math.sin(a)*.007,px=-Math.sin(a)*w,pz=Math.cos(a)*w,
+  mx=bx+Math.cos(a)*lean*h*.55,mz=bz+Math.sin(a)*lean*h*.55,tx=bx+Math.cos(a)*lean*h*1.5,tz=bz+Math.sin(a)*lean*h*1.5;
+  if(detail<2){V(bx-px,0,bz-pz,dk);V(bx+px,0,bz+pz,dk);V(tx,h,tz,lt)}
+  else{var m=.55*h,w2=w*.75;V(bx-px,0,bz-pz,dk);V(bx+px,0,bz+pz,dk);V(mx+px*.75,m,mz+pz*.75,dk);V(bx-px,0,bz-pz,dk);V(mx+px*.75,m,mz+pz*.75,dk);V(mx-px*.75,m,mz-pz*.75,dk);
+   V(mx-px*.75,m,mz-pz*.75,dk);V(mx+px*.75,m,mz+pz*.75,dk);V(tx,h,tz,lt)}}
+ var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();return g}
+var clumpMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8,side:THREE.DoubleSide});
+/* planted rice clumps */
+var MAXP=36000,seedMesh=new THREE.InstancedMesh(clumpGeom(.17,5,1),clumpMat,MAXP);
 seedMesh.count=0;seedMesh.castShadow=false;seedMesh.frustumCulled=false;scene.add(seedMesh);
 var seedTmp=new THREE.Object3D(),seedCol=new THREE.Color();
 
@@ -224,52 +288,84 @@ var MAT={
  rubber:new THREE.MeshStandardMaterial({color:0x1b1b1b,roughness:.95}),
  led:function(c){return new THREE.MeshBasicMaterial({color:c})}
 };
-function box(w,h,d,m,x,y,z,p){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x||0,y||0,z||0);o.castShadow=true;o.receiveShadow=true;(p||body).add(o);return o}
-function cyl(r1,r2,h,m,x,y,z,p,seg){var o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg||16),m);o.position.set(x||0,y||0,z||0);o.castShadow=true;(p||body).add(o);return o}
-var parts={};
+function box(w,h,d,m,x,y,z,p){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x||0,y||0,z||0);o.castShadow=true;o.receiveShadow=true;(p||CUR).add(o);return o}
+function cyl(r1,r2,h,m,x,y,z,p,seg){var o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg||16),m);o.position.set(x||0,y||0,z||0);o.castShadow=true;(p||CUR).add(o);return o}
+var CUR=body;var parts={};
+var EXG=[];function grp(name,off){var g=new THREE.Group();body.add(g);EXG.push({g:g,name:name,off:off,base:new THREE.Vector3()});CUR=g;return g}
 (function buildBody(){
  /* frame */
+ grp(['โครงเหล็ก','Steel frame'],[0,0,0]);
  [-.52,.52].forEach(function(x){box(.07,.08,1.9,MAT.frame,x,.52,0)});
  [-.75,-.2,.35,.8].forEach(function(z){box(1.16,.06,.07,MAT.frame,0,.52,z)});
  box(1.3,.03,1.5,MAT.steel,0,.57,.1);
  /* axles / motor housings at wheels */
  [[.75,.6],[-.75,.6],[.75,-.6],[-.75,-.6]].forEach(function(p){cyl(.09,.09,.22,MAT.frame,p[0]*.82,.52,p[1],null).rotation.z=Math.PI/2;box(.5,.07,.07,MAT.frame,p[0]*.62,.52,p[1])});
  /* battery box */
+ grp(['แบตเตอรี่ 48 V','48 V battery'],[0,.55,.25]);
  var bb=box(.7,.26,.55,MAT.batt,0,.74,.05);parts.batt=bb;
- parts.soc=[];for(var i=0;i<10;i++){var l=new THREE.Mesh(new THREE.BoxGeometry(.05,.03,.02),MAT.led(0x33ff66));l.position.set(-.3+i*.066,.8,.34);body.add(l);parts.soc.push(l)}
+ parts.soc=[];for(var i=0;i<10;i++){var l=new THREE.Mesh(new THREE.BoxGeometry(.05,.03,.02),MAT.led(0x33ff66));l.position.set(-.3+i*.066,.8,.34);EXG[1].g.add(l);parts.soc.push(l)}
  box(.66,.03,.5,MAT.dark,0,.885,.05);
  /* electronics bay with PCB */
+ grp(['บอร์ดควบคุม + IMU','Controller + IMU'],[0,1.0,-.55]);
  box(.5,.02,.36,MAT.dark,0,.9,-.5);
  var gl=box(.5,.22,.36,MAT.glass,0,1.0,-.5);gl.castShadow=false;
  box(.42,.012,.28,MAT.pcb,0,.92,-.5);
  var chips=[[.07,.1,.04],[-.08,-.04,.05],[.0,.02,-.02],[.13,-.06,.03]];chips.forEach(function(c){box(.07,.02,.07,MAT.dark,c[0]*1.2,.935,-.5+c[1]*.8)});
- parts.leds=[];[[-.18,-.1],[-.18,-.05],[-.18,0],[-.18,.05]].forEach(function(p,i){var l=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),MAT.led([0xff3030,0x30ff50,0xffc030,0x30a0ff][i]));l.position.set(p[0]+.02,.94,-.5+p[1]);body.add(l);parts.leds.push(l)});
+ parts.leds=[];[[-.18,-.1],[-.18,-.05],[-.18,0],[-.18,.05]].forEach(function(p,i){var l=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),MAT.led([0xff3030,0x30ff50,0xffc030,0x30a0ff][i]));l.position.set(p[0]+.02,.94,-.5+p[1]);EXG[2].g.add(l);parts.leds.push(l)});
  /* cover / hood */
+ grp(['ฝาครอบ','Cover'],[0,.6,1.0]);
  var hood=box(.8,.1,.55,MAT.body,0,.93,.68);hood.scale.set(1,1,1);box(.8,.16,.04,MAT.body,0,.86,.95);
  box(.04,.3,.5,MAT.body,.38,.72,.68);box(.04,.3,.5,MAT.body,-.38,.72,.68);
  /* GNSS mast + antenna + beacon */
+ grp(['เสา GNSS RTK','GNSS RTK mast'],[.9,.9,.5]);
  cyl(.015,.015,.75,MAT.steel,0,1.3,.1);cyl(.075,.075,.035,MAT.dark,0,1.69,.1);var ant=cyl(.06,.06,.02,MAT.steel,0,1.715,.1);
- var bc=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),MAT.led(0xff8800));bc.position.set(.3,1.0,-.5);body.add(bc);parts.beacon=bc;
+ var bc=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),MAT.led(0xff8800));bc.position.set(.3,1.0,-.5);EXG[2].g.add(bc);parts.beacon=bc;
  /* IMU */
+ CUR=EXG[2].g;
  box(.06,.03,.06,MAT.dark,0,.95,-.15);
  /* cameras x4 */
  parts.camMounts={};
- function cam(name,x,y,z,ry){var g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;body.add(g);cyl(.03,.03,.05,MAT.dark,0,0,0,g).rotation.x=Math.PI/2;
+ function cam(name,x,y,z,ry){var g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;body.add(g);EXG.push({g:g,name:[{f:'กล้องหน้า',r:'กล้องหลัง',l:'กล้องซ้าย',R:'กล้องขวา'}[name],{f:'Front camera',r:'Rear camera',l:'Left camera',R:'Right camera'}[name]],off:[Math.sin(ry)*.5,.5,Math.cos(ry)*.7],base:g.position.clone()});cyl(.03,.03,.05,MAT.dark,0,0,0,g).rotation.x=Math.PI/2;
   var lens=new THREE.Mesh(new THREE.SphereGeometry(.025,8,6),MAT.led(0x3ac0ff));lens.position.z=.03;g.add(lens);
-  var cm=new THREE.PerspectiveCamera(100,1.6,.05,80);cm.rotation.y=Math.PI;g.add(cm);parts.camMounts[name]=cm}
- cam('f',0,1.02,1.0,0);cam('r',0,1.02,-1.0,Math.PI);cam('l',.55,.95,0,Math.PI/2);cam('R',-.55,.95,0,-Math.PI/2);
+  var cm=new THREE.PerspectiveCamera(100,1.6,.05,80);cm.rotation.order='YXZ';cm.rotation.y=Math.PI;if(name==='r')cm.rotation.x=-.55;g.add(cm);parts.camMounts[name]=cm}
+ cam('f',0,1.02,1.0,0);cam('r',0,1.75,-.9,Math.PI);cam('l',.55,.95,0,Math.PI/2);cam('R',-.55,.95,0,-Math.PI/2);
  /* roof solar panel (visual) */
+ grp(['แผงโซลาร์หลังคา','Roof solar panel'],[0,1.3,0]);
  var sp=box(1.0,.02,.6,new THREE.MeshStandardMaterial({color:0x10204a,roughness:.25,metalness:.4}),0,1.42,.05);
  [[.45,.25],[-.45,.25],[.45,-.15],[-.45,-.15]].forEach(function(p){cyl(.012,.012,.38,MAT.steel,p[0],1.23,p[1]+.0)});
- /* transplanter at rear */
- var pl=new THREE.Group();pl.position.set(0,0,-1.0);body.add(pl);parts.planter=pl;
- box(1.7,.05,.06,MAT.frame,0,.52,-.05,pl);box(1.7,.05,.06,MAT.frame,0,.95,-.3,pl);
- [-.85,.85].forEach(function(x){box(.05,.5,.05,MAT.frame,x,.73,-.15,pl).rotation.x=.5});
- var tray=box(1.75,.03,.42,MAT.steel,0,.96,-.45,pl);tray.rotation.x=.48;
- var mat=box(1.7,.025,.38,MAT.seed,0,.985,-.45,pl);mat.rotation.x=.48;
- var float=box(1.75,.05,.9,MAT.frame,0,.16,-.35,pl);float.rotation.x=-.06;parts.float=float;
- parts.arms=[];for(var j=0;j<ROWS;j++){var a=new THREE.Group();a.position.set((j-(ROWS-1)/2)*ROWSP,.62,-.62);pl.add(a);
-  cyl(.04,.04,.08,MAT.dark,0,0,0,a).rotation.z=Math.PI/2;var rod=box(.02,.3,.02,MAT.steel,0,-.15,0,a);var tip=box(.03,.05,.03,MAT.body,0,-.32,0,a);a.userData.rod=rod;parts.arms.push(a)}
+
+ /* ===== transplanter head (หัวดำนา) ===== */
+ var pl=new THREE.Group();pl.position.set(0,0,-1.0);body.add(pl);parts.planter=pl;EXG.push({g:pl,name:['หัวดำนา + ถาดกล้า','Planter + seedling tray'],off:[0,.2,-1.0],base:pl.position.clone()});CUR=pl;
+ box(2.0,.05,.06,MAT.frame,0,.52,-.05,pl);box(2.0,.05,.05,MAT.frame,0,.66,-.55,pl);
+ [-.95,-.32,.32,.95].forEach(function(x){box(.05,.05,.52,MAT.frame,x,.52,-.3,pl)});
+ [-.98,.98].forEach(function(x){var r=box(.04,.05,.85,MAT.frame,x,.7,-.45,pl);r.rotation.x=-.42;box(.04,.55,.04,MAT.frame,x,.3,-.55,pl)});
+ var fl=box(2.0,.035,.78,MAT.steel,0,-.2,-.24,pl);parts.float=fl;
+ box(2.0,.05,.05,MAT.frame,0,-.17,.15,pl);
+ /* seedling tray: local x across, y along the slope (0 = lower edge), -z = out of the tray */
+ var tray=new THREE.Group();tray.position.set(0,.82,-.60);tray.rotation.x=.75;pl.add(tray);parts.tray=tray;
+ var TL=.55,LANES=ROWS,LW=.26;
+ var bp=new THREE.Mesh(new THREE.BoxGeometry(2.15,TL+.04,.01),MAT.steel);bp.position.set(0,TL/2,.01);bp.castShadow=true;tray.add(bp);
+ [-1.08,1.08].forEach(function(x){var r=new THREE.Mesh(new THREE.BoxGeometry(.02,TL+.04,.05),MAT.frame);r.position.set(x,TL/2,-.02);tray.add(r)});
+ var lip=new THREE.Mesh(new THREE.BoxGeometry(2.15,.025,.05),MAT.frame);lip.position.set(0,0,-.02);tray.add(lip);
+ var feed=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,2.1,10),MAT.dark);feed.rotation.z=Math.PI/2;feed.position.set(0,-.03,.0);tray.add(feed);parts.feedRoll=feed;
+ var shut=new THREE.Group();tray.add(shut);parts.shut=shut;
+ parts.slabs=[];var slabM=new THREE.MeshStandardMaterial({color:0x6e5234,roughness:1});
+ for(var j=0;j<LANES;j++){var sl=new THREE.Mesh(new THREE.BoxGeometry(LW,1,.02),slabM);sl.position.set((j-(LANES-1)/2)*ROWSP,TL/2,-.015);sl.scale.y=TL;shut.add(sl);parts.slabs.push(sl)}
+ var NX=13,NY=28,blades=new THREE.InstancedMesh(clumpGeom(.17,5,2),clumpMat,LANES*NX*NY),bo=new THREE.Object3D(),bk=0;
+ for(var iy=0;iy<NY;iy++)for(var ln=0;ln<LANES;ln++)for(var ix=0;ix<NX;ix++){
+  bo.position.set((ln-(LANES-1)/2)*ROWSP+(ix-(NX-1)/2)*.02,.01+iy*(TL/NY),-.025);bo.rotation.set(-Math.PI/2+(hash(ix,iy+ln)-.5)*.3,hash(ix+ln,iy)*6.28,(hash(iy,ix+ln)-.5)*.3);bo.scale.setScalar(.85+.3*hash(ix*3+ln,iy));bo.updateMatrix();blades.setMatrixAt(bk++,bo.matrix)}
+ blades.castShadow=true;shut.add(blades);parts.blades=blades;parts.bladeLayer=LANES*NX;parts.bladeLayers=NY;
+ /* six planting units: telescopic arm + 2-prong fork (x2 per unit) */
+ parts.units=[];var PIV=[.60,-.55];
+ for(var j2=0;j2<ROWS;j2++){var ug=new THREE.Group();ug.position.set((j2-(ROWS-1)/2)*ROWSP,PIV[0],PIV[1]);pl.add(ug);
+  cyl(.045,.045,.07,MAT.dark,0,0,0,ug).rotation.z=Math.PI/2;cyl(.02,.02,.1,MAT.steel,0,0,0,ug).rotation.z=Math.PI/2;
+  var forks=[];for(var f=0;f<2;f++){
+   var arm=cyl(.011,.011,1,MAT.steel,0,0,0,ug);var tip=new THREE.Group();ug.add(tip);
+   [-.012,.012].forEach(function(px){var pr=new THREE.Mesh(new THREE.BoxGeometry(.009,.13,.009),MAT.body);pr.position.set(px,-.065,0);pr.castShadow=true;tip.add(pr)});
+   var cl=new THREE.Mesh(clumpGeom(.15,5,2),clumpMat);cl.rotation.x=Math.PI;cl.position.set(0,-.03,0);tip.add(cl);
+   forks.push({arm:arm,tip:tip,clump:cl})}
+  parts.units.push({g:ug,forks:forks})}
+ CUR=body;
 })();
 /* wheels */
 var wheelGroups=[],wheelCfgKey='';
@@ -306,7 +402,7 @@ function resetSim(){
  var x0=-LANEW*9.5+.0;
  S={x:-17.1,z:-18.4,th:0,v:0,yr:0,rootY:0,pitch:0,roll:0,ax:0,ay:0,az:G,vzY:0,lastRootY:0,
   t:0,E:0,Ebat:0,soc:1,Vb:51.2,Ib:0,Tb:33,peakHp:0,Pe:0,Pm:0,thrust:0,rr:0,
-  plants:0,missed:0,placed:0,odo:0,plantD:0,armPh:0,mode:CFG.mode,wp:0,path:[],trail:[],
+  plants:0,missed:0,placed:0,odo:0,plantD:0,armPh:0,plantH:0,used:0,forkAct:0,noMat:false,mode:CFG.mode,wp:0,path:[],trail:[],
   uT:0,uS:0,stuck:0,done:false,
   gnss:{e:0,n:0,h:0,nx:0,nz:0,t:0,ex:0,ez:0},
   kbd:{f:0,b:0,l:0,r:0},joy:{x:0,y:0},hist:[],histT:0,mudHere:.17,sinkM:0,avgSlip:0,quality:100};
@@ -404,10 +500,11 @@ function stepPhysics(dt){
 }
 /* planting mechanism */
 function plantStep(dt){
- S.plantD+=S.v*dt;S.armPh+=S.v*dt/HILLSP*Math.PI*2;
+ S.plantD+=S.v*dt;S.plantH+=S.v*dt/HILLSP;
  while(S.plantD>=HILLSP){S.plantD-=HILLSP;
   var c=Math.cos(S.th),s=Math.sin(S.th);
   var tilt=Math.abs(S.roll)>.14,fast=S.v>1.35,cant=(S.avgSlip>.5);
+  S.noMat=(S.used>=HPM);if(S.noMat)continue;S.used++;
   for(var j=0;j<ROWS;j++){var off=(j-(ROWS-1)/2)*ROWSP,px=S.x-1.62*s+off*c,pz=S.z-1.62*c-off*s;
    if(Math.abs(px)>HALF-1||Math.abs(pz)>HALF-1)continue;
    var gi=Math.floor((px+HALF)/ROWSP),gj=Math.floor((pz+HALF)/HILLSP),gk=gi*Math.ceil(FIELD/HILLSP)+gj;
@@ -415,7 +512,7 @@ function plantStep(dt){
    var miss=(tilt&&Math.random()<.5)||(fast&&Math.random()<Math.min(.6,(S.v-1.35)*1.5))||(cant&&Math.random()<.3);
    S.placed++;if(miss){S.missed++;continue}
    plantGrid[gk]=1;
-   if(seedMesh.count<MAXP){var y=groundH(px,pz)+.04;seedTmp.position.set(px,y+.12,pz);seedTmp.rotation.set((Math.random()-.5)*.25,Math.random()*6,(Math.random()-.5)*.25);seedTmp.updateMatrix();
+   if(seedMesh.count<MAXP){var y=groundH(px,pz)-.04;seedTmp.position.set(px,y,pz);seedTmp.rotation.set((Math.random()-.5)*.2,Math.random()*6.28,(Math.random()-.5)*.2);seedTmp.scale.setScalar(.85+.3*Math.random());seedTmp.updateMatrix();
     seedMesh.setMatrixAt(seedMesh.count,seedTmp.matrix);seedCol.setRGB(.25+Math.random()*.1,.62+Math.random()*.15,.22);seedMesh.count++;seedMesh.instanceMatrix.needsUpdate=true;}
    S.plants++;
    var mx=(px+HALF)/FIELD*400,my=(pz+HALF)/FIELD*400;pctx.fillStyle='#8ee36b';pctx.fillRect(mx-1,400-my-1,2.2,2.2)}
@@ -463,14 +560,49 @@ function rutAt(x,z,b,depth,dark){var ix=Math.round((x+FSIZE/2)/FRES),iz=Math.rou
   var d2=(dx*dx+dz*dz)*FRES*FRES;if(d2>(b/2+.05)*(b/2+.05))continue;var idx=jz*n+jx;
   var y=fPos.getY(idx),yb=fYbase[idx];if(yb-y<.06)fPos.setY(idx,Math.max(yb-.07,y-depth));
   fCol[idx*3]*=.985;fCol[idx*3+1]*=.985;fCol[idx*3+2]*=.985}}
+
+/* ===== planter animation + exploded view ===== */
+var KF=[[0,-.22,-.80],[.10,-.05,-.76],[.30,.45,-.68],[.55,.80,-.58],[.72,.55,-.64],[.90,.10,-.76],[1,-.22,-.80]],PARK=[.50,-.66],EXP=0,EXPT=0;
+function tipPath(u){for(var i=0;i<KF.length-1;i++){if(u>=KF[i][0]&&u<=KF[i+1][0]){var f=(u-KF[i][0])/(KF[i+1][0]-KF[i][0]);f=f*f*(3-2*f);return [KF[i][1]+(KF[i+1][1]-KF[i][1])*f,KF[i][2]+(KF[i+1][2]-KF[i][2])*f]}}return [KF[0][1],KF[0][2]]}
+function tri(x){var m=((x%2)+2)%2;return Math.abs(m-1)*2-1}
+function animPlanter(dt){
+ var tgt=(CFG.planter&&S.v>.12)?1:0;S.forkAct+=(tgt-S.forkAct)*Math.min(1,dt*3);
+ var h=S.plantH,ml=Math.max(0,1-S.used/HPM);
+ parts.units.forEach(function(un){un.forks.forEach(function(fk,fi){
+  var u=(((h/2+fi*.5)%1)+1)%1,p=tipPath(u),y=PARK[0]+(p[0]-PARK[0])*S.forkAct,z=PARK[1]+(p[1]-PARK[1])*S.forkAct;
+  var dy=y-PIV0[0],dz=z-PIV0[1],L=Math.sqrt(dy*dy+dz*dz),th=Math.atan2(dz,dy);
+  fk.arm.position.set(0,dy/2,dz/2);fk.arm.rotation.set(th,0,0);fk.arm.scale.set(1,L,1);
+  fk.tip.position.set(0,dy,dz);fk.tip.rotation.set(th,0,0);
+  fk.clump.visible=(u>=.55&&S.forkAct>.4&&ml>0&&!S.noMat)})});
+ /* tray: shuttles sideways (+-13 cm), mat shrinks from the top as clumps are cut */
+ parts.shut.position.x=.13*tri(h/19);
+ var layers=Math.round(parts.bladeLayers*ml);parts.blades.count=layers*parts.bladeLayer;
+ parts.slabs.forEach(function(sl){sl.scale.y=Math.max(.001,.55*ml);sl.position.y=.55*ml/2});
+ parts.feedRoll.rotation.x=(S.used/19)*.5;
+}
+var PIV0=[.60,-.55];
+function applyExplode(dt){EXP+=(EXPT-EXP)*Math.min(1,dt*3);
+ EXG.forEach(function(e){e.g.position.set(e.base.x+e.off[0]*EXP,e.base.y+e.off[1]*EXP,e.base.z+e.off[2]*EXP)});
+ parts.tray.position.y=.82+.35*EXP;
+}
+var lblEls=[];
+function buildLabels(){var c=document.getElementById('lbls');if(!c)return;c.innerHTML='';lblEls=[];
+ function add(getP,name){var d=document.createElement('div');d.className='lbl';c.appendChild(d);lblEls.push({d:d,get:getP,name:name})}
+ EXG.forEach(function(e){add(function(v){return e.g.getWorldPosition(v)},e.name)});
+ add(function(v){return wheelGroups[0].root.getWorldPosition(v)},['ล้อ + มอเตอร์ ×4','Wheel + motor ×4']);
+ add(function(v){return parts.tray.getWorldPosition(v)},['ถาดกล้า','Seedling tray']);
+ parts.units[3].g.getWorldPosition&&add(function(v){return parts.units[3].g.getWorldPosition(v)},['ง่ามปักกล้า ×12','Planting forks ×12'])}
+var lv=new THREE.Vector3();
+function updateLabels(){var on=EXP>.3;lblEls.forEach(function(l){if(!on){l.d.style.display='none';return}
+ l.get(lv);lv.project(camMain);if(lv.z>1||lv.z<-1){l.d.style.display='none';return}
+ l.d.style.display='block';l.d.style.left=((lv.x+1)/2*window.innerWidth)+'px';l.d.style.top=((1-lv.y)/2*window.innerHeight)+'px';l.d.textContent=l.name[LANG==='th'?0:1]})}
 var rutTimer=0;
 function updateVisuals(dt){
  rover.position.set(S.x,0,S.z);rover.rotation.y=S.th;
  body.position.y=S.rootY+.0;body.rotation.order='YXZ';body.rotation.x=-S.pitch;body.rotation.z=S.roll;
  wheelGroups.forEach(function(w,i){
-  var lat=w.side*TRACK/2,lon=w.front*WBASE/2;w.root.position.set(lat,w.y,lon);w.spin.rotation.x=w.ang;w.root.rotation.z=0});
- /* planter arms */
- parts.arms.forEach(function(a,i){var ph=S.armPh+i*.5;a.rotation.x=Math.sin(ph)*.7;a.userData.rod.scale.y=CFG.planter?1:.6});
+  var lat=w.side*TRACK/2,lon=w.front*WBASE/2;w.root.position.set(lat+w.side*.9*EXP,w.y+.45*EXP,lon);w.spin.rotation.x=w.ang;w.root.rotation.z=0});
+ animPlanter(dt);applyExplode(dt);
  /* soc LEDs */
  var n=Math.round(S.soc*10);parts.soc.forEach(function(l,i){l.material.color.set(i<n?(S.soc>.3?0x33ff66:(S.soc>.15?0xffc030:0xff3030)):0x223322)});
  var tt=performance.now()/1000;parts.leds.forEach(function(l,i){l.material.color.set((Math.sin(tt*(3+i*2.3))>0)?[0xff3030,0x30ff50,0xffc030,0x30a0ff][i]:0x101010)});
@@ -490,9 +622,13 @@ function updateVisuals(dt){
 fGeo.attributes.color.array=fCol;
 /* ================= cameras ================= */
 var viewVec=new THREE.Vector3();
+function plantWorld(){rover.updateMatrixWorld(true);return parts.planter.localToWorld(new THREE.Vector3(0,.35,-.45))}
+function setCamMode(m){CFG.cam=m;document.getElementById('sCam').value=m;
+ if(m==='plant'||m==='orbit'){rover.updateMatrixWorld(true);var tp=m==='plant'?plantWorld():new THREE.Vector3(S.x,.5,S.z),c=Math.cos(S.th),sn=Math.sin(S.th),off=m==='plant'?[-1.3,1.0,-2.0]:[3.5,2.6,-4.5];
+  camMain.position.set(tp.x+off[0]*c+off[2]*sn,tp.y+off[1],tp.z-off[0]*sn+off[2]*c);orbit.target.copy(tp);camMain.fov=m==='plant'?45:50;camMain.updateProjectionMatrix();orbit.update()}}
 function updateCamera(dt){
- var mode=CFG.cam;orbit.enabled=(mode==='orbit');
- if(mode==='orbit'){orbit.target.lerp(new THREE.Vector3(S.x,.5,S.z),.1);orbit.update();return}
+ var mode=CFG.cam;orbit.enabled=(mode==='orbit'||mode==='plant');
+ if(mode==='orbit'||mode==='plant'){var tp=mode==='plant'?plantWorld():new THREE.Vector3(S.x,.5,S.z),dl=tp.clone().sub(orbit.target);orbit.target.copy(tp);camMain.position.add(dl);orbit.minDistance=.25;orbit.maxDistance=40;orbit.update();return}
  var fx=Math.sin(S.th),fz=Math.cos(S.th);
  if(mode==='chase'){var tx=S.x-fx*6.5,tz=S.z-fz*6.5,ty=3.2;camMain.position.x+=(tx-camMain.position.x)*Math.min(1,dt*3);camMain.position.y+=(ty-camMain.position.y)*Math.min(1,dt*3);camMain.position.z+=(tz-camMain.position.z)*Math.min(1,dt*3);camMain.lookAt(S.x+fx*1.5,.6,S.z+fz*1.5);camMain.fov=50}
  else if(mode==='top'){camMain.position.set(S.x,30,S.z+.01);camMain.lookAt(S.x,0,S.z);camMain.fov=50}
@@ -523,7 +659,7 @@ var TELROWS=[
  ['hWh'],['slip','sl'],['sink','sk'],['mud','md'],['trac','tr'],['rr','rr_'],
  ['hPw'],['pe','pw'],['ph','hp'],['phm','hpk'],['rated','rt'],
  ['hBat'],['soc','so',1],['volt','vo'],['tmp','tp'],['left','lf'],
- ['hWork'],['area','ar'],['plants','pl'],['qual','ql'],['en','en_'],['kpr','kr'],['rate','rw'],['time','ti']
+ ['hWork'],['mat','mt'],['area','ar'],['plants','pl'],['qual','ql'],['en','en_'],['kpr','kr'],['rate','rw'],['time','ti']
 ];
 function buildTel(){var h='';TELROWS.forEach(function(r){if(r.length===1){h+='<h4>'+t(r[0])+'</h4>'}else{h+='<div class="r"><span>'+t(r[0])+'</span><b id="t_'+r[1]+'">—</b></div>';if(r[2])h+='<div class="bar"><i id="b_'+r[1]+'"></i></div>'}});
  h+='<div class="bar"><i id="b_sl" style="background:#5ac8fa"></i></div>';document.getElementById('tel').innerHTML=h}
@@ -545,13 +681,14 @@ function updateTel(){
  var Pavg=S.E/Math.max(S.t,1),left=S.soc*CFG.batt*1000/Math.max(Pavg,50);
  set('lf',S.t<20?'—':(left>=1?left.toFixed(1)+' h':(left*60).toFixed(0)+' min'));
  var area=S.plants*ROWSP*HILLSP,rai=area/1600;
+ set('mt',Math.max(0,100-S.used/HPM*100).toFixed(0)+' %  ('+Math.max(0,HPM-S.used)+' '+(LANG==='th'?'กอ':'hills')+')');
  set('ar',area.toFixed(0)+' m² = '+rai.toFixed(3)+' '+t('rai'));set('pl',S.plants);
  set('ql',S.placed?((1-S.missed/S.placed)*100).toFixed(1)+' %':'—');
  set('en_',(S.E/3.6e6).toFixed(3)+' kWh');set('kr',rai>.01?((S.E/3.6e6)/rai).toFixed(2)+' kWh/'+t('rai'):'—');
  set('rw',S.t>30&&rai>0?(rai/(S.t/3600)).toFixed(2)+' '+t('rai')+'/h':'—');
  var m=Math.floor(S.t/60),s=Math.floor(S.t%60);set('ti',m+':'+(s<10?'0':'')+s);
  var wn=document.getElementById('warn'),msg='';
- if(S.stuck>2.5)msg=t('stuck');else if(S.done&&S.wp>=PATH.length&&PATH.length)msg=t('done');else if(S.soc<.1)msg=t('lowb');else if(S.Tb>50)msg=t('hot');
+ if(S.stuck>2.5)msg=t('stuck');else if(S.noMat&&CFG.planter)msg=t('outmat');else if(S.done&&S.wp>=PATH.length&&PATH.length)msg=t('done');else if(S.soc<.1)msg=t('lowb');else if(S.Tb>50)msg=t('hot');
  wn.style.display=msg?'block':'none';wn.textContent=msg;wn.style.background=(msg===t('done'))?'#2e9e4f':'';
 }
 /* graph */
@@ -577,7 +714,7 @@ function fillSelects(){
  var sb=document.getElementById('sBatt');sb.innerHTML=BATTS.map(function(k){return '<option value="'+k+'">'+k+' kWh ('+Math.round(k*1000/51.2)+' Ah)</option>'}).join('');sb.value=CFG.batt;
  var sg=document.getElementById('sGnss');sg.innerHTML='<option value="fix">'+t('sfix')+'</option><option value="flt">'+t('sflt')+'</option><option value="sa">'+t('ssa')+'</option>';sg.value=CFG.gnss}
 function applyLang(){document.documentElement.lang=LANG;document.querySelectorAll('[data-k]').forEach(function(e){e.textContent=t(e.getAttribute('data-k'))});document.getElementById('bLang').textContent=LANG==='th'?'EN':'ไทย';fillSelects();buildTel();buildPips();syncLabels()}
-function syncLabels(){document.getElementById('vRad').textContent=(CFG.r*100).toFixed(0)+' cm';document.getElementById('vWid').textContent=(CFG.b*100).toFixed(0)+' cm';document.getElementById('vLoad').textContent=CFG.load+' kg';
+function syncLabels(){document.getElementById('vHill').textContent=(HILLSP*100).toFixed(0)+' cm';document.getElementById('vRad').textContent=(CFG.r*100).toFixed(0)+' cm';document.getElementById('vWid').textContent=(CFG.b*100).toFixed(0)+' cm';document.getElementById('vLoad').textContent=CFG.load+' kg';
  document.getElementById('vMot').textContent=CFG.pmot+' W ('+(CFG.pmot/745.7).toFixed(2)+' hp)';document.getElementById('vLim').textContent=(1.6*CFG.vlim).toFixed(2)+' m/s'}
 function syncButtons(){document.getElementById('bMan').classList.toggle('on',S.mode==='manual');document.getElementById('bAuto').classList.toggle('on',S.mode==='auto');document.getElementById('bPlant').classList.toggle('on',CFG.planter)}
 function setMode(m){S.mode=m;CFG.mode=m;if(m==='manual'){S.uT=0;S.uS=0}syncButtons()}
@@ -585,7 +722,7 @@ function bind(){
  var $=function(i){return document.getElementById(i)};
  $('bMan').onclick=function(){setMode('manual')};$('bAuto').onclick=function(){if(S.wp>=PATH.length)buildPath(),S.done=false;setMode('auto')};
  $('bPlant').onclick=function(){CFG.planter=!CFG.planter;window.__lockPlanter=(S.mode==='auto');syncButtons()};
- $('sTs').onchange=function(e){CFG.ts=+e.target.value};$('sCam').onchange=function(e){CFG.cam=e.target.value};
+ $('sTs').onchange=function(e){CFG.ts=+e.target.value};$('sCam').onchange=function(e){setCamMode(e.target.value)};
  $('bTel').onclick=function(){document.body.classList.toggle('showtel');document.body.classList.remove('showctl');if(window.innerWidth>640){var e=$('tel');e.style.display=e.style.display==='none'?'block':'none'}};
  $('bCtl').onclick=function(){document.body.classList.toggle('showctl');document.body.classList.remove('showtel');if(window.innerWidth>640){var e=$('ctl');e.style.display=e.style.display==='none'?'block':'none'}};
  $('bLang').onclick=function(){LANG=LANG==='th'?'en':'th';applyLang()};
@@ -595,6 +732,8 @@ function bind(){
  $('sBatt').onchange=function(e){var old=CFG.batt;CFG.batt=+e.target.value;S.soc=Math.min(1,S.soc*old/CFG.batt)};
  $('iMot').oninput=function(e){CFG.pmot=+e.target.value;syncLabels()};$('iLim').oninput=function(e){CFG.vlim=e.target.value/100;syncLabels()};
  $('sGnss').onchange=function(e){CFG.gnss=e.target.value};
+ $('iHill').oninput=function(e){HILLSP=e.target.value/1000;resetSim();syncButtons();syncLabels()};$('bRefill').onclick=function(){S.used=0;S.noMat=false};
+ $('bExp').onclick=function(){EXPT=EXPT?0:1;$('bExp').classList.toggle('on',!!EXPT);if(EXPT)setCamMode('orbit')};$('bDraw').onclick=showDraw;$('bPl').onclick=showPlanter;
  $('bReset').onclick=function(){resetSim();S.mode='manual';CFG.mode='manual';CFG.planter=false;syncButtons()};
  $('bRep').onclick=showReport;$('bInfo').onclick=showInfo;$('info').onclick=function(e){if(e.target.id==='info')$('info').style.display='none'};
  window.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(e.target.tagName==='SELECT')return;
@@ -643,52 +782,140 @@ function frame(now){
  var dtr=Math.min(.05,(now-last)/1000);last=now;
  var sim=dtr*CFG.ts,steps=0;acc+=sim;
  while(acc>=DT&&steps<4000){stepPhysics(DT);gnssUpdate(DT);acc-=DT;steps++;if(steps%4===0)updatePose(DT*4)}
- updatePose(dtr);updateVisuals(dtr);updateCamera(dtr);
+ updatePose(dtr);updateVisuals(dtr);updateCamera(dtr);updateLabels();
  gT+=dtr;if(gT>.25){gT=0;updateTel();S.hist.push({p:S.Pe/1000,v:Math.abs(S.v),s:S.avgSlip});if(S.hist.length>120)S.hist.shift();drawGraph()}
  mT+=dtr;if(mT>.2){mT=0;drawMap()}
  trT+=dtr;if(trT>.5){trT=0;S.trail.push([S.x,S.z]);if(S.trail.length>900)S.trail.shift()}
  renderAll();requestAnimationFrame(frame)}
 
+
+/* ===== drawings (เขียนแบบ) ===== */
+function svgDrawing(){
+ var k=118,o=[],ay=CFG.r-.1,r=CFG.r,b=CFG.b,TH=LANG==='th',col='#1b2a22';
+ function f1(v){return v.toFixed(1)}
+ function ln(x1,y1,x2,y2,c,w,d){o.push('<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" stroke="'+(c||col)+'" stroke-width="'+(w||1.3)+'"'+(d?' stroke-dasharray="'+d+'"':'')+'/>')}
+ function rc(x,y,w,h,d,fill){o.push('<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(w)+'" height="'+f1(h)+'" fill="'+(fill||'none')+'" stroke="'+col+'" stroke-width="1.3"'+(d?' stroke-dasharray="5 3"':'')+'/>')}
+ function ci(x,y,rr,fill){o.push('<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(rr)+'" fill="'+(fill||'none')+'" stroke="'+col+'" stroke-width="1.3"/>')}
+ function tx(x,y,t,sz,anc,c,b){o.push('<text x="'+f1(x)+'" y="'+f1(y)+'" font-size="'+(sz||11)+'" text-anchor="'+(anc||'start')+'" fill="'+(c||col)+'"'+(b?' font-weight="700"':'')+'>'+t+'</text>')}
+ function dimH(x1,x2,y,t){ln(x1,y,x2,y,'#b3261e',1);ln(x1,y-6,x1,y+6,'#b3261e',1);ln(x2,y-6,x2,y+6,'#b3261e',1);tx((x1+x2)/2,y-4,t,10.5,'middle','#b3261e')}
+ function dimV(x,y1,y2,t){ln(x,y1,x,y2,'#b3261e',1);ln(x-6,y1,x+6,y1,'#b3261e',1);ln(x-6,y2,x+6,y2,'#b3261e',1);o.push('<text transform="translate('+f1(x-4)+','+f1((y1+y2)/2)+') rotate(-90)" font-size="10.5" text-anchor="middle" fill="#b3261e">'+t+'</text>')}
+ function bl(x,y,n){ci(x,y,9,'#fff');tx(x,y+4,n,11,'middle',col,1)}
+ function mm(v){return Math.round(v*1000/10)*10}
+ var SX0=40,SY0=300;function X(z){return SX0+(z+1.9)*k}function Y(yy){return SY0-yy*k}
+ /* side view */
+ tx(40,24,TH?'ด้านข้าง (หน้ารถชี้ไปทางขวา)':'Side view (front points right)',12,'start',col,1);
+ ln(20,SY0,440,SY0,'#555',1.6);for(var hx=24;hx<440;hx+=12)ln(hx,SY0,hx-6,SY0+8,'#888',.8);
+ [.6,-.6].forEach(function(z){ci(X(z),Y(ay),r*k);ci(X(z),Y(ay),.07*k)});
+ rc(X(-.95),Y(ay+.56),1.9*k,.08*k,0,'#dfe6ea');rc(X(-.3),Y(ay+.87),.7*k,.26*k,0,'#cfe0ff');rc(X(-.75),Y(ay+1.11),.5*k,.22*k,0,'#d4f1dc');rc(X(.405),Y(ay+1.0),.55*k,.14*k,0,'#ffe2a6');
+ ln(X(.1),Y(ay+.93),X(.1),Y(ay+1.73));rc(X(.1)-.075*k,Y(ay+1.755),.15*k,.025*k,0,'#999');rc(X(-.25),Y(ay+1.44),.6*k,.03*k,0,'#244');ln(X(.3),Y(ay+1.05),X(.3),Y(ay+1.41));ln(X(-.1),Y(ay+1.05),X(-.1),Y(ay+1.41));
+ rc(X(-1.63),Y(ay-.165),.78*k,.035*k,0,'#ccd');ln(X(-1.6),Y(ay+.82),X(-1.15),Y(ay+1.30),'#444',4);ln(X(-1.6)-.022*k,Y(ay+.82)+.02*k,X(-1.15)-.022*k,Y(ay+1.30)+.02*k,'#3a8a2a',3);
+ for(var i=0;i<10;i++){var q9=i/9,zz=-1.6+.45*q9,yy=ay+.82+.48*q9;ln(X(zz)-.02*k,Y(yy)+.02*k,X(zz)-.02*k-.11*k,Y(yy)+.02*k+.12*k,'#3a8a2a',1.2)}
+ ln(X(-.95),Y(ay+.52),X(-1.6),Y(ay+.62),col,3);ln(X(-1.45),Y(ay+.58),X(-1.45),Y(ay-.17),col,1.6);ln(X(-1.15),Y(ay+1.3),X(-.95),Y(ay+.56),col,1.6);ln(X(-1.6),Y(ay+.82),X(-1.55),Y(ay+.62),col,1.6);
+ ci(X(-1.55),Y(ay+.60),4,'#444');var pp=KF.map(function(q,i){return f1(X(-1+q[2]))+','+f1(Y(ay+q[1]))}).join(' ');o.push('<polyline points="'+pp+'" fill="none" stroke="#b3261e" stroke-width="1.2" stroke-dasharray="4 3"/>');
+ ln(X(-1.55),Y(ay+.60),X(-1.8),Y(ay-.22),'#444',2.4);
+ ln(X(-1.8),Y(ay-.05),X(-1.83),Y(ay-.05+.15),'#3a8a2a',2);
+ var zmin=-1.85,zmax=.97;
+ dimH(X(-.6),X(.6),SY0+26,TH?'ฐานล้อ '+mm(1.2):'Wheelbase '+mm(1.2));dimH(X(zmin),X(zmax),SY0+52,TH?'ยาวรวมประมาณ '+mm(zmax-zmin):'Overall length ≈ '+mm(zmax-zmin));
+ dimV(X(-.6)-r*k-16,Y(0),Y(ay+.48),TH?'ใต้โครง '+mm(ay+.48):'Under frame '+mm(ay+.48));dimV(X(.1)+34,Y(0),Y(ay+1.735),TH?'สูงประมาณ '+mm(ay+1.735):'Height ≈ '+mm(ay+1.735));
+ dimV(X(.6)+r*k+18,Y(ay-r),Y(ay+r),'Ø'+mm(2*r));
+ bl(X(-.2),Y(ay+.56)-16,1);bl(X(.05),Y(ay+.87)-16,2);bl(X(-.5),Y(ay+1.11)-16,3);bl(X(.68),Y(ay+1.0)-16,4);bl(X(.1)+16,Y(ay+1.5),5);bl(X(-.6),Y(ay+1.44)-8,6);bl(X(.6),Y(ay-r)+16,7);bl(X(-1.4),Y(ay+1.05),8);bl(X(-1.88),Y(ay+.35),9);bl(X(-1.25),Y(ay-.17)+18,10);
+ /* front view */
+ var FX=615;function XF(x){return FX+x*k}
+ tx(470,24,TH?'ด้านหน้า':'Front view',12,'start',col,1);ln(455,SY0,790,SY0,'#555',1.6);
+ rc(XF(-1.075),Y(ay+1.3),2.15*k,(1.5)*k,1);
+ [.75,-.75].forEach(function(x){rc(XF(x)-b*k/2,Y(ay+r),b*k,2*r*k,0,'#e6e6e6')});
+ rc(XF(-.58),Y(ay+.56),1.16*k,.08*k,0,'#dfe6ea');rc(XF(-.35),Y(ay+.87),.7*k,.26*k,0,'#cfe0ff');rc(XF(-.4),Y(ay+1.0),.8*k,.14*k,0,'#ffe2a6');ln(XF(0),Y(ay+.93),XF(0),Y(ay+1.73));rc(XF(-.075),Y(ay+1.755),.15*k,.025*k,0,'#999');rc(XF(-.5),Y(ay+1.44),1.0*k,.03*k,0,'#244');
+ dimH(XF(-.75-b/2),XF(.75+b/2),SY0+26,TH?'กว้างเหนือล้อ '+mm(1.5+b):'Width over wheels '+mm(1.5+b));dimH(XF(-1.075),XF(1.075),Y(ay+1.3)-10,TH?'หัวดำนากว้าง '+mm(2.15):'Planter width '+mm(2.15));
+ dimV(XF(.75+b/2)+30,Y(ay-r),Y(ay+r),'Ø'+mm(2*r)+' × '+mm(b));
+ /* top view */
+ var TX=250,TY0=740;function XT(x){return TX+x*k}function Z(z){return TY0-(z+1.9)*k}
+ tx(40,372,TH?'ด้านบน (หน้ารถชี้ขึ้น)':'Top view (front points up)',12,'start',col,1);
+ [.75,-.75].forEach(function(x){[.6,-.6].forEach(function(z){rc(XT(x)-b*k/2,Z(z+r),b*k,2*r*k,0,'#e6e6e6')})});
+ [-.52,.52].forEach(function(x){rc(XT(x)-.035*k,Z(.95),.07*k,1.9*k,0,'#dfe6ea')});
+ rc(XT(-.35),Z(.325),.7*k,.55*k,0,'#cfe0ff');rc(XT(-.25),Z(-.32),.5*k,.36*k,0,'#d4f1dc');rc(XT(-.4),Z(.955),.8*k,.55*k,0,'#ffe2a6');rc(XT(-.5),Z(.35),1.0*k,.6*k,1);ci(XT(0),Z(.1),4,'#444');
+ rc(XT(-1),Z(-.85),2.0*k,.78*k,1);rc(XT(-1.075),Z(-1.15),2.15*k,.45*k,0,'#dff2d4');
+ for(var j=0;j<ROWS;j++){var xx=(j-(ROWS-1)/2)*ROWSP;ci(XT(xx),Z(-1.55),4,'#444');ln(XT(xx),Z(-1.62),XT(xx),Z(-1.92),'#3a8a2a',1.2,'3 3')}
+ dimH(XT(-.75),XT(.75),Z(1.05)-14,TH?'ระยะล้อซ้าย-ขวา '+mm(1.5):'Track '+mm(1.5));dimH(XT(-1.075),XT(1.075),Z(-1.92)+24,TH?'ถาดกล้ากว้าง '+mm(2.15):'Tray width '+mm(2.15));
+ dimH(XT(-.75*.0-.15),XT(.15),Z(-1.92)+2,TH?'ระยะแถว '+mm(ROWSP):'Row '+mm(ROWSP));
+ /* legend */
+ var LX=800,names=TH?['โครงเหล็ก','แบตเตอรี่ 48 V','บอร์ดควบคุม + IMU','ฝาครอบ','เสา GNSS RTK','แผงโซลาร์','ล้อ + มอเตอร์ ×4','ถาดกล้า (เอียง)','ง่ามปักกล้า ×12','ทุ่น/แผ่นรองหัวดำนา']:['Steel frame','48 V battery','Controller + IMU','Cover','GNSS RTK mast','Solar panel','Wheel + motor ×4','Seedling tray (inclined)','Planting forks ×12','Planter float'];
+ tx(LX,24,TH?'รายการชิ้นส่วน':'Parts list',12,'start',col,1);names.forEach(function(n,i){bl(LX+10,44+i*24,i+1);tx(LX+26,48+i*24,n,11.5)});
+ tx(LX,320,TH?'ล้อ: '+t(WHEELS[CFG.wheel].name):'Wheel: '+t(WHEELS[CFG.wheel].name),11);tx(LX,338,TH?'ระยะกอ '+mm(HILLSP)+' มม. · ระยะแถว '+mm(ROWSP)+' มม.':'Hill '+mm(HILLSP)+' mm · Row '+mm(ROWSP)+' mm',11);
+ tx(LX,356,TH?'เส้นประแดง = วิถีปลายง่าม':'Red dashes = fork tip path',11,'start','#b3261e');
+ var note=TH?['ร่างเบื้องต้นจากแบบจำลอง ตัวเลขเป็นค่าประมาณ','ไม่ใช่แบบผลิตจริง ต้องให้วิศวกรตรวจความแข็งแรง','และความปลอดภัยก่อนสร้าง']:['Concept sketch from the simulator; dimensions approximate.','Not a production drawing: have an engineer check strength','and safety before building.'];
+ note.forEach(function(n,i){tx(LX,700+i*16,n,10.5,'start','#666')});
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760" font-family="system-ui,Noto Sans Thai,sans-serif"><rect width="1100" height="760" fill="#fff"/><rect x="6" y="6" width="1088" height="748" fill="none" stroke="#1b2a22" stroke-width="2"/>'+o.join('')+'</svg>'}
+function showDraw(){var svg=svgDrawing();
+ openBig(LANG==='th'?'เขียนแบบ (ร่างเบื้องต้นตามค่าที่เลือกในหน้า)':'Drawings (concept sketch for the current setup)','<div style="background:#fff;border-radius:10px;overflow:auto;max-width:100%">'+svg.replace('width="1100" height="760"','width="100%" style="display:block;height:auto"')+'</div><p class="sm mu">'+(LANG==='th'?'เปลี่ยนล้อ/รัศมี/ระยะกอในแผงตั้งค่า แล้วเปิดแบบใหม่ ขนาดจะเปลี่ยนตาม':'Change wheel/radius/hill spacing in Setup, then reopen to update the sizes.')+'</p>','<button id="dlSvg">'+(LANG==='th'?'ดาวน์โหลดแบบ (.svg)':'Download (.svg)')+'</button>');
+ document.getElementById('dlSvg').onclick=function(){var b=new Blob([svg],{type:'image/svg+xml'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='paddy_rover_drawing.svg';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}}
+/* ===== how the planter works ===== */
+function showPlanter(){var TH=LANG==='th',k=330,o=[];
+ function X(z){return 40+(z+.95)*k}function Y(y){return 585-(y+.3)*k}
+ function ln(a,b,c,d,col,w,dash){o.push('<line x1="'+a.toFixed(1)+'" y1="'+b.toFixed(1)+'" x2="'+c.toFixed(1)+'" y2="'+d.toFixed(1)+'" stroke="'+col+'" stroke-width="'+(w||1.5)+'"'+(dash?' stroke-dasharray="4 3"':'')+'/>')}
+ function bl(z,y,n){var x=X(z),yy=Y(y);o.push('<circle cx="'+x+'" cy="'+yy+'" r="11" fill="#f5a623"/><text x="'+x+'" y="'+(yy+4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1200">'+n+'</text>')}
+ o.push('<rect x="0" y="'+Y(-.25)+'" width="460" height="60" fill="#5a4630"/><rect x="0" y="'+Y(-.25)+'" width="460" height="5" fill="#4d6b78" opacity=".7"/>');
+ o.push('<rect x="'+X(-.63)+'" y="'+Y(-.165)+'" width="'+.78*k+'" height="9" fill="#9aa4ad"/>');
+ ln(X(-.6),Y(.82),X(-.15),Y(1.30),'#9aa4ad',8);ln(X(-.622),Y(.84),X(-.172),Y(1.32),'#6e5234',6);
+ for(var i=0;i<9;i++){var tt=i/8,zz=-.622+.45*tt,yy=.84+.48*tt;ln(X(zz),Y(yy),X(zz-.17*.73),Y(yy+.17*.68),'#4fae3f',2.4)}
+ o.push('<circle cx="'+X(-.6)+'" cy="'+Y(.8)+'" r="8" fill="#333" stroke="#ccc"/>');
+ o.push('<polyline fill="none" stroke="#ff5a4f" stroke-width="1.6" stroke-dasharray="5 3" points="'+KF.map(function(q){return X(q[2])+','+Y(q[1])}).join(' ')+'"/>');
+ o.push('<circle cx="'+X(-.55)+'" cy="'+Y(.60)+'" r="8" fill="#666"/>');
+ ln(X(-.55),Y(.60),X(-.80),Y(-.22),'#eee',3.5);ln(X(-.80),Y(-.22),X(-.80),Y(-.22)+16,'#f5a623',3.5);
+ o.push('<g stroke="#4fae3f" stroke-width="2.6"><line x1="'+X(-.84)+'" y1="'+Y(-.2)+'" x2="'+(X(-.84)-5)+'" y2="'+(Y(.06))+'"/><line x1="'+X(-.83)+'" y1="'+Y(-.2)+'" x2="'+(X(-.83)+2)+'" y2="'+(Y(.10))+'"/><line x1="'+X(-.82)+'" y1="'+Y(-.2)+'" x2="'+(X(-.82)+8)+'" y2="'+(Y(.05))+'"/></g>');
+ bl(-.86,1.02,1);bl(-.2,1.4,2);bl(-.72,.66,3);bl(-.42,.68,4);bl(-.93,-.12,5);bl(.08,-.05,6);
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 620" width="100%" style="max-width:460px;background:#0b1712;border-radius:10px"><text x="12" y="22" font-size="13" fill="#eaf3ec" font-weight="700">'+(TH?'ด้านข้างหัวดำนา (หน้ารถอยู่ทางขวา)':'Planter side view (front at right)')+'</text>'+o.join('')+'</svg>';
+ var st=TH?[['ถาดกล้า','วางแผ่นกล้า (ประมาณ 28×58 ซม. ต่อแถว) เอียงลงไปทางด้านหลัง ต้นกล้าหันออก ในหน้านี้ 1 แผ่นปักได้ประมาณ '+HPM+' กอ (ประมาณ)'],['ถาดเลื่อนซ้าย-ขวา','ทุกครั้งที่ปัก ถาดเลื่อนข้างประมาณ 1.4 ซม. วิ่งไปกลับ ±13 ซม. เพื่อให้ง่ามตัดกอจากทั้งหน้าแผ่น (ในโมเดล ถาดเลื่อนเท่ากับ ~19 กอต่อรอบ)'],['ลูกกลิ้งป้อน','เมื่อถาดถึงสุดข้าง ลูกกลิ้งดันแผ่นกล้าลงประมาณ 1 ซม. แผ่นจึงค่อยๆ สั้นลง (ดูแผ่นหดจากด้านบน) หมดแล้วต้องกด "เติมแผ่นกล้า"'],['ง่ามหยิบ','ง่ามสองซี่ที่ปลายแขนตัดกอกล้า ประมาณ 3–5 ต้น จากขอบล่างของแผ่น'],['ปักลงโคลน','แขนยื่นลง กดกอลงในโคลน แล้วถอนขึ้นทันที ขณะที่รถเคลื่อนที่ไปข้างหน้า แต่ละแถวมีง่าม 2 ซี่ผลัดกัน ชุดละ 1 แถว (รวม 12 ง่าม)'],['ระยะปัก','ระหว่างแถว 30 ซม. ระหว่างกอตั้งค่าได้ ตอนนี้ '+(HILLSP*100).toFixed(0)+' ซม. ยิ่งวิ่งเร็วเกินไป (>1.35 ม./วิ) หรือรถเอียง/ล้อลื่น ยิ่งพลาดกอมากขึ้น']]:[['Seedling tray','Mat strips (about 28×58 cm per row) sit slanted, seedlings facing out. Here one strip plants about '+HPM+' hills (approx.).'],['Sideways shuttle','The tray shifts sideways about 1.4 cm per stroke, ±13 cm back and forth, so forks cut across the whole mat (about 19 hills per sweep).'],['Feed roller','At the end of each sweep a roller pushes the mat down about 1 cm, so the mat gets shorter from the top. When empty press "Refill".'],['Pick','Two-prong forks at the arm tip cut a clump of about 3–5 seedlings from the lower edge.'],['Plant in mud','The arm plunges, pushes the clump into the mud and withdraws while the vehicle moves on. Each row has two forks taking turns (12 forks total).'],['Spacing','Rows 30 cm apart; hill spacing is adjustable, now '+(HILLSP*100).toFixed(0)+' cm. Too fast (>1.35 m/s), tilted or slipping means more missed hills.']];
+ var h='<div style="display:flex;gap:14px;flex-wrap:wrap"><div style="flex:1;min-width:280px">'+svg+'</div><div style="flex:1;min-width:280px">'+st.map(function(x,i){return '<div class="ex"><b>'+(i+1)+'. '+x[0]+'</b><div class="sm">'+x[1]+'</div></div>'}).join('')+'</div></div>'+
+ '<p><button id="plGo">'+(TH?'ดูหัวดำนาทำงานช้าๆ (ซูมเข้าไปเลย)':'Watch it plant in slow motion (zoom in)')+'</button></p><p class="sm mu">'+(TH?'ตัวเลขเป็นค่าประมาณเพื่อการเรียนรู้ ตรวจสอบกับเครื่องจริงก่อนออกแบบ เมาส์/นิ้วหมุนและซูมได้ในมุม "ซูมหัวดำนา"':'Numbers are approximate, for learning; verify against a real machine. Rotate and zoom with mouse/fingers in the "Planter zoom" view.')+'</p>';
+ openBig(TH?'หลักการทำงานของหัวดำนาและถาดกล้า':'How the planter head and seedling tray work',h,'');
+ document.getElementById('plGo').onclick=function(){document.getElementById('big').style.display='none';CFG.planter=true;window.__lockPlanter=true;document.getElementById('sTs').value='0.25';CFG.ts=.25;setMode('auto');setCamMode('plant');syncButtons()}}
+
 /* ================= BOM / cost + firmware viewer ================= */
 var FW_FILES={"README.md": "# Paddy Rover Controller (ชุดเริ่มต้นเฟิร์มแวร์รถดำนาไฟฟ้า)\n\nชุดนี้คือ **จุดเริ่มต้นให้คุณแก้ต่อเอง** ไม่ใช่เฟิร์มแวร์พร้อมใช้งาน\n- ลอจิกหลัก (PI ความเร็วล้อ, pure pursuit, อ่าน NMEA, safety, CRC) เขียนเป็นไฟล์ `.h` ไม่แตะฮาร์ดแวร์ และ **ทดสอบบนคอมแล้ว** (`test/test_main.cpp`)\n- ส่วนที่แตะฮาร์ดแวร์ (`main.cpp`, `ota.cpp`, ตัวขับมอเตอร์, IMU, BMS) **ยังไม่เคยรันบนบอร์ดจริง** และมี `TODO` ให้เติม\n- ตัวอย่างบูตโหลดเดอร์ STM32 และฮุกบูตโหลดเดอร์ ESP32 อยู่ใน `bootloader/`  **อ่าน docs/BOOTLOADER.md ก่อนแตะ**\n\n## ลำดับแนะนำ (ปลอดภัยไว้ก่อน)\n1. ทดสอบลอจิกบนคอม: `g++ -std=c++17 -I src test/test_main.cpp -o t && ./t`\n2. อัปโหลดลง ESP32 โดย **ยกล้อรถพ้นพื้น / ไม่ต่อไฟมอเตอร์** ใช้ `BenchMotor` ดูค่าใน Serial\n3. ต่อตัวขับมอเตอร์จริง ทีละล้อ ที่ความเร็วต่ำ มีคนอยู่ข้างรถและมือถือ e-stop ฮาร์ดแวร์\n4. ค่อยเปิดโหมดอัตโนมัติ ในที่โล่ง\n\n## ความปลอดภัย\n- **ปุ่มหยุดฉุกเฉินต้องเป็นฮาร์ดแวร์** ตัดไฟมอเตอร์ได้โดยไม่พึ่งโค้ด `safety.h` เป็นเพียงชั้นซอฟต์แวร์เสริม\n- **ห้ามอัปโหลด `src/secrets.h`** (รหัส Wi-Fi / NTRIP) ขึ้น GitHub หรือส่งในแชต — มี `.gitignore` กันไว้แล้ว\n- ตั้งพิกัดมุมแปลงใน `config.h` ในเครื่องคุณเองเท่านั้น อย่าเผยแพร่พิกัดจริง\n", "platformio.ini": "; Paddy Rover controller (ESP32). Build: pio run  |  Flash: pio run -t upload\n; NOTE: written as a starting point. Not tested on real hardware.\n[env:esp32dev]\nplatform = espressif32\nboard = esp32dev\nframework = arduino\nmonitor_speed = 115200\nboard_build.partitions = partitions_ota.csv   ; two app slots for safe OTA + rollback\nbuild_flags = -std=gnu++17 -Wall\nlib_deps =\n", "partitions_ota.csv": "# Name,   Type, SubType, Offset,  Size\nnvs,      data, nvs,     0x9000,  0x5000\notadata,  data, ota,     0xe000,  0x2000\napp0,     app,  ota_0,   0x10000, 0x1E0000\napp1,     app,  ota_1,   0x1F0000,0x1E0000\nspiffs,   data, spiffs,  0x3D0000,0x30000\n", ".gitignore": "src/secrets.h\n.pio/\n", "src/config.h": "#pragma once\n// ============================================================\n// config.h  -  ค่าที่ต้องปรับให้ตรงกับรถของคุณ (ไม่มีรหัสผ่านในไฟล์นี้)\n// All tunable numbers live here. Passwords/keys go in secrets.h (NEVER commit it).\n// ============================================================\n#include <stdint.h>\nnamespace cfg {\n// ---- Mechanical / กลไก ----\nconstexpr float WHEEL_RADIUS_M = 0.34f;   // รัศมีล้อ (วัดจริงตอนจมโคลนแล้ว)\nconstexpr float TRACK_M        = 1.50f;   // ระยะห่างล้อซ้าย-ขวา\nconstexpr float WHEELBASE_M    = 1.20f;\nconstexpr float GEAR_RATIO     = 30.0f;   // มอเตอร์ : ล้อ\n// ---- Limits / ขีดจำกัด ----\nconstexpr float V_MAX_MS       = 1.12f;   // ความเร็วสูงสุด (ลดตามหน้างาน)\nconstexpr float TILT_LIMIT_RAD = 0.26f;   // เอียงเกิน ~15 องศา -> หยุด\nconstexpr float SOC_LOW        = 0.15f;   // แบตต่ำ -> ลดกำลัง\nconstexpr float SOC_CUTOFF     = 0.05f;   // แบตเกือบหมด -> หยุด\nconstexpr uint32_t CMD_TIMEOUT_MS = 500;  // ไม่มีคำสั่ง/deadman เกินนี้ -> หยุด\n// ---- Control / การควบคุม ----\nconstexpr float WHEEL_KP = 2.0f;          // PI ความเร็วล้อ\nconstexpr float WHEEL_KI = 6.0f;\nconstexpr float PP_LOOKAHEAD_M = 1.6f;    // pure pursuit: มองไปข้างหน้ากี่เมตร\nconstexpr float PP_K_HEADING   = 1.6f;    // ยิ่งสูง ยิ่งเลี้ยวแรง\n// ---- Field / แปลง (ใส่ค่าของคุณเอง อย่าเผยแพร่พิกัดจริง) ----\nconstexpr double FIELD_ORIGIN_LAT = 0.0;  // มุมแปลง (ตั้งเองในเครื่อง)\nconstexpr double FIELD_ORIGIN_LON = 0.0;\nconstexpr float  FIELD_SIZE_M     = 40.0f;// รั้วเสมือน (geofence) ขนาดแปลง\nconstexpr float  GEOFENCE_MARGIN_M= 1.0f;\n// ---- Pins (ตัวอย่าง ESP32 DevKit - แก้ตามบอร์ดของคุณ) ----\nconstexpr int PIN_ESTOP_SENSE = 34;  // อ่านสถานะปุ่มฉุกเฉิน (ฮาร์ดแวร์ตัดไฟอยู่แล้ว ขานี้แค่รายงาน)\nconstexpr int PIN_DEADMAN     = 35;\nconstexpr int PIN_GNSS_RX     = 16;\nconstexpr int PIN_GNSS_TX     = 17;\n}  // namespace cfg\n", "src/secrets.example.h": "#pragma once\n// คัดลอกเป็น secrets.h แล้วใส่ค่าจริง  |  copy to secrets.h and fill in.\n// *** ห้ามอัปโหลด secrets.h ขึ้น GitHub / never commit secrets.h ***\n#define WIFI_SSID     \"your-ssid\"\n#define WIFI_PASS     \"your-password\"\n#define NTRIP_HOST    \"ntrip.example.com\"\n#define NTRIP_PORT    2101\n#define NTRIP_MOUNT   \"MOUNTPOINT\"\n#define NTRIP_USER    \"user\"\n#define NTRIP_PASS    \"pass\"\n#define OTA_URL       \"https://your-server.example/paddy_rover.bin\"\n", "src/pid.h": "#pragma once\n// ============================================================\n// pid.h  -  ตัวควบคุม PI ความเร็วล้อ (มี anti-windup)\n// ทำไมต้องมี: สั่ง \"ความเร็วล้อที่ต้องการ\" แล้วมอเตอร์จะจ่ายแรงบิดเองให้ถึง\n// แม้โคลนหนัก/เบา  ค่า ki ช่วยลดความคลาดเคลื่อนสะสม\n// ============================================================\nnamespace pr {\nstruct PI {\n  float kp, ki, lo, hi, integ = 0.f;\n  PI(float kp_, float ki_, float lo_, float hi_) : kp(kp_), ki(ki_), lo(lo_), hi(hi_) {}\n  void reset() { integ = 0.f; }\n  // err = ค่าที่ต้องการ - ค่าที่วัดได้,  dt = วินาที\n  float step(float err, float dt) {\n    float u = kp * err + integ;\n    // anti-windup: สะสม integral เฉพาะเมื่อ output ยังไม่ชนขอบ หรือ error ช่วยดึงกลับ\n    bool sat_hi = u >= hi && err > 0, sat_lo = u <= lo && err < 0;\n    if (!sat_hi && !sat_lo) integ += ki * err * dt;\n    u = kp * err + integ;\n    return u > hi ? hi : (u < lo ? lo : u);\n  }\n};\n}  // namespace pr\n", "src/kinematics.h": "#pragma once\n// ============================================================\n// kinematics.h - แปลงคำสั่ง (v, w) เป็นความเร็วล้อซ้าย/ขวา และประมาณตำแหน่ง (odometry)\n// v = ความเร็วไปข้างหน้า m/s,  w = อัตราเลี้ยว rad/s (บวก = เลี้ยวไปทาง +x)\n// รถนี้ขับแบบ \"ล้อซ้าย-ขวาคนละความเร็ว\" (skid / differential)\n// ============================================================\n#include <math.h>\nnamespace pr {\nstruct WheelCmd { float left, right; };  // m/s ที่ผิวล้อ\ninline WheelCmd toWheels(float v, float w, float track) {\n  return { v + w * track * 0.5f, v - w * track * 0.5f };\n}\ninline float rpmFromMs(float ms, float radius, float gear) {  // m/s ที่ล้อ -> rpm ที่มอเตอร์\n  return ms / radius * 60.0f / (2.0f * (float)M_PI) * gear;\n}\ninline float msFromRpm(float rpm, float radius, float gear) {\n  return rpm / gear * 2.0f * (float)M_PI / 60.0f * radius;\n}\nstruct Odom {\n  float x = 0, z = 0, th = 0;  // th: 0 = ทิศ +z (เหนือ), เพิ่มไปทาง +x\n  void step(float vl, float vr, float track, float dt) {\n    float v = (vl + vr) * 0.5f, w = (vl - vr) / track;\n    th += w * dt;\n    x += v * sinf(th) * dt;\n    z += v * cosf(th) * dt;\n  }\n};\n}  // namespace pr\n", "src/pure_pursuit.h": "#pragma once\n// ============================================================\n// pure_pursuit.h - ตามเส้นทางตรงแบบ \"มองไปข้างหน้า\" (ตัวเดียวกับโหมดอัตโนมัติในหน้าจำลอง)\n// วิธีคิด: เลือกจุดบนเส้นที่อยู่ข้างหน้ารถ lookahead เมตร แล้วเลี้ยวเข้าหาจุดนั้น\n// ค่า lookahead ยาว = นุ่ม/ช้า,  สั้น = แม่นแต่แกว่ง\n// ============================================================\n#include <math.h>\nnamespace pr {\ninline float wrapPi(float a) {\n  while (a > (float)M_PI) a -= 2.f * (float)M_PI;\n  while (a < -(float)M_PI) a += 2.f * (float)M_PI;\n  return a;\n}\nstruct Segment { float ax, az, bx, bz; };  // เส้นเริ่ม A -> จบ B (เมตร ในพิกัดแปลง)\nstruct Cmd { float v, w; bool arrived; };\n// px,pz = ตำแหน่ง (GNSS), heading = ทิศหัวรถ (rad), vcruise = ความเร็วเดินทาง m/s\ninline Cmd followSegment(float px, float pz, float heading, const Segment& s,\n                         float lookahead, float kHead, float vcruise) {\n  float ux = s.bx - s.ax, uz = s.bz - s.az, len = sqrtf(ux * ux + uz * uz);\n  if (len < 1e-3f) return {0, 0, true};\n  ux /= len; uz /= len;\n  float dxe = s.bx - px, dze = s.bz - pz;\n  if (sqrtf(dxe * dxe + dze * dze) < 0.45f) return {0, 0, true};\n  float proj = (px - s.ax) * ux + (pz - s.az) * uz;        // ไปถึงไหนของเส้นแล้ว\n  float look = fminf(len, proj + lookahead);\n  float tx = s.ax + ux * look, tz = s.az + uz * look;      // จุดเป้าหมายบนเส้น\n  float err = wrapPi(atan2f(tx - px, tz - pz) - heading);  // หัวรถเบี่ยงจากเป้ากี่ rad\n  if (fabsf(err) > 0.7f) return {0.f, (err > 0 ? 0.35f : -0.35f) * 2.f, false};  // หมุนอยู่กับที่ก่อน\n  float v = vcruise * fmaxf(0.35f, 1.f - fabsf(err) * 1.2f);   // เลี้ยวมากก็ช้าลง\n  float w = fmaxf(-1.f, fminf(1.f, kHead * err));\n  return {v, w, false};\n}\n}  // namespace pr\n", "src/nmea.h": "#pragma once\n// ============================================================\n// nmea.h - อ่านประโยค GNSS แบบ NMEA (GGA) และแปลงเป็นเมตรในแปลง\n// fix quality: 4 = RTK Fixed (±2 ซม.), 5 = RTK Float, 1 = GNSS ปกติ (±1.5 ม.)\n// ทำไมต้องตรวจ checksum: สายสัญญาณในนามีสัญญาณรบกวน ประโยคเพี้ยนจะทำให้รถเลี้ยวผิด\n// ============================================================\n#include <math.h>\n#include <stdlib.h>\n#include <string.h>\nnamespace pr {\nenum Fix : int { FIX_NONE = 0, FIX_GPS = 1, FIX_DGPS = 2, FIX_RTK_FIXED = 4, FIX_RTK_FLOAT = 5 };\nstruct Gga { bool ok = false; double lat = 0, lon = 0; int fix = 0, sats = 0; float hdop = 99; };\n\ninline bool nmeaChecksumOk(const char* s) {  // \"$....*HH\"\n  if (*s != '$') return false;\n  unsigned char c = 0; const char* p = s + 1;\n  while (*p && *p != '*') c ^= (unsigned char)*p++;\n  if (*p != '*') return false;\n  return (unsigned)strtoul(p + 1, nullptr, 16) == c;\n}\ninline double dm2deg(const char* f, char hemi) {  // ddmm.mmmm -> องศา\n  double v = atof(f); int d = (int)(v / 100); double deg = d + (v - d * 100) / 60.0;\n  return (hemi == 'S' || hemi == 'W') ? -deg : deg;\n}\ninline Gga parseGga(const char* line) {\n  Gga g;\n  if (!nmeaChecksumOk(line)) return g;\n  if (strncmp(line + 3, \"GGA\", 3) != 0) return g;\n  char buf[120]; strncpy(buf, line, sizeof(buf) - 1); buf[sizeof(buf) - 1] = 0;\n  char* f[15]; int n = 0; char* p = buf;\n  while (n < 15) { f[n++] = p; char* c = strchr(p, ','); if (!c) break; *c = 0; p = c + 1; }\n  if (n < 10 || !f[2][0]) return g;\n  g.lat = dm2deg(f[2], f[3][0]); g.lon = dm2deg(f[4], f[5][0]);\n  g.fix = atoi(f[6]); g.sats = atoi(f[7]); g.hdop = (float)atof(f[8]);\n  g.ok = g.fix > 0; return g;\n}\n// แปลง lat/lon -> เมตร E,N จากมุมแปลง (ใช้ได้ดีในระยะไม่กี่ร้อยเมตร)\ninline void toLocal(double lat, double lon, double lat0, double lon0, float& e, float& n) {\n  const double R = 6378137.0, d2r = M_PI / 180.0;\n  n = (float)((lat - lat0) * d2r * R);\n  e = (float)((lon - lon0) * d2r * R * cos(lat0 * d2r));\n}\n}  // namespace pr\n", "src/safety.h": "#pragma once\n// ============================================================\n// safety.h - ตัดสินใจว่า \"อนุญาตให้รถเคลื่อนที่ไหม\" จากเงื่อนไขความปลอดภัย\n// *** นี่คือชั้นซอฟต์แวร์เท่านั้น ***\n// ปุ่มหยุดฉุกเฉินจริงต้องเป็นฮาร์ดแวร์ที่ตัดไฟมอเตอร์ได้โดยไม่พึ่งโค้ดนี้\n// ลำดับความสำคัญ: ฟอลต์ที่ \"ล็อก\" ต้องรีเซ็ตด้วยมือ (ปล่อย deadman + กดรีเซ็ต)\n// ============================================================\n#include \"config.h\"\n#include \"nmea.h\"\n#include <math.h>\nnamespace pr {\nenum Fault : uint8_t { F_NONE = 0, F_ESTOP, F_CMD_TIMEOUT, F_TILT, F_BATT, F_MOTOR, F_GEOFENCE, F_GNSS };\nstruct SafetyIn {\n  bool estopOk;        // true = ปุ่มฉุกเฉินไม่ได้กด\n  bool deadman;        // true = คนถือปุ่ม deadman อยู่ (โหมดขับเอง)\n  bool autoMode;\n  uint32_t cmdAgeMs;   // อายุคำสั่งล่าสุด\n  float tiltRad;       // max(|roll|,|pitch|)\n  float soc;           // 0..1\n  int gnssFix;         // Fix enum\n  float e, n;          // ตำแหน่งในแปลง (เมตร)\n  bool motorFault;\n};\nstruct SafetyOut { bool allow; float speedScale; Fault fault; };\n\nclass Safety {\n public:\n  Fault latched = F_NONE;\n  void clearLatched(const SafetyIn& in) { if (in.estopOk && !in.deadman) latched = F_NONE; }  // รีเซ็ตด้วยมือ\n  SafetyOut evaluate(const SafetyIn& in) {\n    Fault f = F_NONE;\n    if (!in.estopOk) f = F_ESTOP;\n    else if (in.motorFault) f = F_MOTOR;\n    else if (in.tiltRad > cfg::TILT_LIMIT_RAD) f = F_TILT;\n    else if (in.soc < cfg::SOC_CUTOFF) f = F_BATT;\n    else if (in.cmdAgeMs > cfg::CMD_TIMEOUT_MS || (!in.autoMode && !in.deadman)) f = F_CMD_TIMEOUT;\n    else if (in.autoMode && in.gnssFix < FIX_RTK_FLOAT) f = F_GNSS;   // อัตโนมัติต้องมี RTK\n    else if (in.autoMode && outside(in.e, in.n)) f = F_GEOFENCE;\n    if (f != F_NONE && latchable(f)) latched = f;\n    Fault use = latched != F_NONE ? latched : f;\n    if (use != F_NONE) return {false, 0.f, use};\n    float s = 1.f;\n    if (in.soc < cfg::SOC_LOW) s = 0.35f;                      // แบตต่ำ -> ลดกำลัง\n    if (in.autoMode && in.gnssFix == FIX_RTK_FLOAT) s *= 0.5f; // Float แม่นน้อยกว่า -> ช้าลง\n    return {true, s, F_NONE};\n  }\n private:\n  static bool latchable(Fault f) { return f == F_ESTOP || f == F_TILT || f == F_MOTOR || f == F_BATT; }\n  static bool outside(float e, float n) {\n    float h = cfg::FIELD_SIZE_M * 0.5f + cfg::GEOFENCE_MARGIN_M;\n    return fabsf(e) > h || fabsf(n) > h;   // NOTE: ตั้ง origin ให้กลางแปลง หรือแก้ฟังก์ชันนี้ตามรูปแปลงจริง\n  }\n};\n}  // namespace pr\n", "src/crc32.h": "#pragma once\n// crc32.h - CRC-32 (เหมือน zlib) ใช้ตรวจไฟล์เฟิร์มแวร์ทั้งฝั่ง OTA และบูตโหลดเดอร์\n#include <stdint.h>\n#include <stddef.h>\nnamespace pr {\ninline uint32_t crc32(const uint8_t* d, size_t n, uint32_t crc = 0) {\n  crc = ~crc;\n  while (n--) { crc ^= *d++; for (int k = 0; k < 8; k++) crc = (crc >> 1) ^ (0xEDB88320u & (0u - (crc & 1u))); }\n  return ~crc;\n}\n}  // namespace pr\n", "src/motor_driver.h": "#pragma once\n// ============================================================\n// motor_driver.h - ช่องต่อกับตัวขับมอเตอร์ของคุณ (ต้องเขียนส่วนนี้เองให้ตรงกับฮาร์ดแวร์)\n// ตัวอย่างที่ใส่ไว้: BenchMotor = มอเตอร์จำลอง ไว้ทดสอบลอจิกบนโต๊ะโดยไม่ต่อมอเตอร์จริง\n// ถ้าใช้ตัวขับ BLDC ผ่าน CAN/UART/PWM ให้ทำคลาสใหม่ที่สืบทอด MotorDriver\n// ============================================================\n#include <math.h>\nnamespace pr {\nstruct MotorDriver {\n  virtual void setRpm(int wheel, float rpm) = 0;  // wheel 0..3 = FL FR RL RR\n  virtual float rpm(int wheel) = 0;               // รอบจริงจาก encoder/hall\n  virtual bool fault() = 0;\n  virtual void disable() = 0;                     // ตัดแรงบิดทันที (เรียกเมื่อ safety ไม่ allow)\n  virtual ~MotorDriver() {}\n};\nstruct BenchMotor : MotorDriver {\n  float cmd[4] = {0, 0, 0, 0}, act[4] = {0, 0, 0, 0};\n  void setRpm(int w, float r) override { cmd[w] = r; }\n  void tick(float dt) { for (int i = 0; i < 4; i++) act[i] += (cmd[i] - act[i]) * fminf(1.f, dt * 5.f); }\n  float rpm(int w) override { return act[w]; }\n  bool fault() override { return false; }\n  void disable() override { for (int i = 0; i < 4; i++) cmd[i] = 0; }\n};\n}  // namespace pr\n", "src/drive.h": "#pragma once\n// ============================================================\n// drive.h - รวมทุกอย่าง: คำสั่ง (v,w) -> ความเร็วล้อ -> PI -> สั่งมอเตอร์\n// เรียก update() ทุก 10 ms  (ลอจิกล้วน ไม่แตะฮาร์ดแวร์ ทดสอบบนคอมได้)\n// ============================================================\n#include <math.h>\n#include \"config.h\"\n#include \"kinematics.h\"\n#include \"pid.h\"\n#include \"motor_driver.h\"\nnamespace pr {\nclass Drive {\n public:\n  explicit Drive(MotorDriver& m) : m_(m), pi_{ PI(cfg::WHEEL_KP, cfg::WHEEL_KI, -1.f, 1.f), PI(cfg::WHEEL_KP, cfg::WHEEL_KI, -1.f, 1.f),\n                                              PI(cfg::WHEEL_KP, cfg::WHEEL_KI, -1.f, 1.f), PI(cfg::WHEEL_KP, cfg::WHEEL_KI, -1.f, 1.f) } {}\n  float cmdRpm[4] = {0}, measMs[4] = {0};\n  // allow/scale มาจาก Safety::evaluate\n  void update(float v, float w, bool allow, float scale, float dt) {\n    if (!allow) { m_.disable(); for (auto& p : pi_) p.reset(); return; }\n    v = fmaxf(-cfg::V_MAX_MS, fminf(cfg::V_MAX_MS, v)) * scale;\n    WheelCmd c = toWheels(v, w * scale, cfg::TRACK_M);\n    for (int i = 0; i < 4; i++) {\n      float target = (i % 2 == 0) ? c.left : c.right;       // FL,RL = ซ้าย ; FR,RR = ขวา\n      measMs[i] = msFromRpm(m_.rpm(i), cfg::WHEEL_RADIUS_M, cfg::GEAR_RATIO);\n      float err = target - measMs[i];\n      float u = pi_[i].step(err / cfg::V_MAX_MS, dt);        // -1..1\n      cmdRpm[i] = rpmFromMs(target, cfg::WHEEL_RADIUS_M, cfg::GEAR_RATIO) + u * 0.0f;  // feed-forward (ปรับ gain ที่ตัวขับ)\n      m_.setRpm(i, rpmFromMs(target + u * cfg::V_MAX_MS * 0.25f, cfg::WHEEL_RADIUS_M, cfg::GEAR_RATIO));\n    }\n  }\n private:\n  MotorDriver& m_;\n  PI pi_[4];\n};\n}  // namespace pr\n", "src/main.cpp": "// ============================================================\n// main.cpp - ตัวประสานงาน (Arduino-ESP32)  ** ยังไม่เคยทดสอบบนบอร์ดจริง **\n// โครงสร้าง: loop() เรียกงานตามคาบ  100 Hz = ควบคุมล้อ+ความปลอดภัย, 10 Hz = GNSS/เส้นทาง, 1 Hz = รายงาน\n// ลอจิกทั้งหมดอยู่ในไฟล์ .h (ทดสอบบนคอมได้)  ที่นี่มีแต่ส่วนที่แตะฮาร์ดแวร์\n// ============================================================\n#include <Arduino.h>\n#include \"config.h\"\n#include \"nmea.h\"\n#include \"safety.h\"\n#include \"drive.h\"\n#include \"pure_pursuit.h\"\n#include \"ota.h\"\n\nstatic pr::BenchMotor motor;          // TODO: เปลี่ยนเป็นไดรเวอร์มอเตอร์จริงของคุณ\nstatic pr::Drive drive(motor);\nstatic pr::Safety safety;\nstatic pr::Odom odom;\nstatic pr::Segment seg = {0, -17.4f, 0, 17.4f};  // ตัวอย่างเส้น 1 แถว ให้ใส่เส้นจริงจากแผนงาน\nstatic pr::Gga gnss;\nstatic float posE = 0, posN = 0, heading = 0, tilt = 0, soc = 1.0f;\nstatic uint32_t lastCmdMs = 0;\nstatic float cmdV = 0, cmdW = 0;\nstatic bool autoMode = false;\nstatic char nmeaLine[128]; static int nmeaLen = 0;\n\nstatic void readGnss() {               // อ่าน NMEA จาก Serial2 ทีละตัวอักษร\n  while (Serial2.available()) {\n    char c = Serial2.read();\n    if (c == '$') nmeaLen = 0;\n    if (nmeaLen < (int)sizeof(nmeaLine) - 1) nmeaLine[nmeaLen++] = c;\n    if (c == '\\n') {\n      nmeaLine[nmeaLen] = 0; nmeaLen = 0;\n      pr::Gga g = pr::parseGga(nmeaLine);\n      if (g.ok) { gnss = g; pr::toLocal(g.lat, g.lon, cfg::FIELD_ORIGIN_LAT, cfg::FIELD_ORIGIN_LON, posE, posN); }\n    }\n  }\n}\nstatic float readTilt() { return 0.0f; }   // TODO: อ่าน IMU (roll/pitch) แล้วคืน max(|roll|,|pitch|)\nstatic float readHeading() { return odom.th; }  // TODO: ใช้ heading จาก IMU/GNSS dual-antenna แทน odometry\nstatic float readSoc() { return soc; }      // TODO: อ่านจาก BMS (CAN/UART)\n\nvoid setup() {\n  Serial.begin(115200);\n  Serial2.begin(115200, SERIAL_8N1, cfg::PIN_GNSS_RX, cfg::PIN_GNSS_TX);\n  pinMode(cfg::PIN_ESTOP_SENSE, INPUT_PULLUP);\n  pinMode(cfg::PIN_DEADMAN, INPUT_PULLUP);\n  ota_begin();                          // ยืนยัน/ย้อนกลับเฟิร์มแวร์ (ดู ota.cpp)\n  lastCmdMs = millis();\n}\n\nvoid loop() {\n  static uint32_t t10 = 0, t100 = 0, t1000 = 0;\n  uint32_t now = millis();\n  readGnss();\n  if (now - t10 >= 10) {                // ---- 100 Hz: ความปลอดภัย + ควบคุมล้อ ----\n    float dt = (now - t10) * 0.001f; t10 = now;\n    pr::SafetyIn in{};\n    in.estopOk = digitalRead(cfg::PIN_ESTOP_SENSE) == HIGH;   // ปรับขั้วให้ตรงวงจรจริง\n    in.deadman = digitalRead(cfg::PIN_DEADMAN) == LOW;\n    in.autoMode = autoMode; in.cmdAgeMs = now - lastCmdMs; in.tiltRad = readTilt(); in.soc = readSoc();\n    in.gnssFix = gnss.fix; in.e = posE; in.n = posN; in.motorFault = motor.fault();\n    pr::SafetyOut so = safety.evaluate(in);\n    drive.update(cmdV, cmdW, so.allow, so.speedScale, dt);\n    motor.tick(dt);                     // เฉพาะ BenchMotor\n    ota_health(so.allow || so.fault == pr::F_NONE);\n  }\n  if (now - t100 >= 100) {              // ---- 10 Hz: เส้นทาง ----\n    t100 = now; heading = readHeading();\n    if (autoMode) {\n      pr::Cmd c = pr::followSegment(posE, posN, heading, seg, cfg::PP_LOOKAHEAD_M, cfg::PP_K_HEADING, 0.6f);\n      cmdV = c.v; cmdW = c.w; lastCmdMs = now;\n    }\n  }\n  if (now - t1000 >= 1000) {            // ---- 1 Hz: รายงานทาง Serial ----\n    t1000 = now;\n    Serial.printf(\"fix=%d sats=%d E=%.2f N=%.2f fault=%d\\n\", gnss.fix, gnss.sats, posE, posN, (int)safety.latched);\n  }\n}\n", "src/ota.h": "#pragma once\nvoid ota_begin();              // เรียกตอน setup(): ตรวจว่ารอบนี้เป็นเฟิร์มแวร์ใหม่ที่ยังไม่ยืนยันหรือไม่\nvoid ota_health(bool healthy); // เรียกเป็นระยะ: ถ้าทำงานปกติพอ -> ยืนยันเฟิร์มแวร์ใหม่\nbool ota_check_and_update(const char* url, const char* expectedVersion);  // ดึงไฟล์ใหม่ (ต้องจอดอยู่กับที่เท่านั้น)\n", "src/ota.cpp": "// ============================================================\n// ota.cpp - อัปเดตเฟิร์มแวร์ทาง Wi-Fi แบบกันพัง (2 ช่อง app + rollback)\n// หลักการ: เขียนเฟิร์มแวร์ใหม่ลงช่องที่ \"ไม่ได้ใช้\" -> บูตช่องใหม่แบบ \"รอยืนยัน\"\n//          ถ้าทำงานปกติ N วินาที -> ยืนยัน  ถ้ารีเซ็ตก่อนยืนยัน -> บูตโหลดเดอร์ย้อนกลับช่องเก่าเอง\n// ** OTA ไม่สามารถแก้ตัวบูตโหลดเดอร์ได้ (ต้องเสียบสาย USB/โปรแกรมเมอร์) **\n// ต้องเปิด rollback ในบูตโหลดเดอร์: CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE (ESP-IDF / sdkconfig)\n// ใน Arduino-ESP32 แบบสำเร็จรูปตัวเลือกนี้อาจปิดอยู่ -> ถ้าปิดจะไม่ย้อนกลับ ตรวจสอบก่อนใช้งานจริง\n// ============================================================\n#include <Arduino.h>\n#include <esp_ota_ops.h>\n#include <esp_https_ota.h>\n#include <esp_http_client.h>\n#include \"ota.h\"\n\nstatic bool pendingVerify = false;\nstatic uint32_t healthySince = 0;\n\nvoid ota_begin() {\n  const esp_partition_t* run = esp_ota_get_running_partition();\n  esp_ota_img_states_t st;\n  if (esp_ota_get_state_partition(run, &st) == ESP_OK && st == ESP_OTA_IMG_PENDING_VERIFY) {\n    pendingVerify = true; healthySince = 0;\n    Serial.println(\"OTA: new firmware pending verify\");\n  }\n}\nvoid ota_health(bool healthy) {\n  if (!pendingVerify) return;\n  uint32_t now = millis();\n  if (!healthy) { healthySince = 0; return; }\n  if (!healthySince) healthySince = now;\n  if (now - healthySince > 30000) {     // ทำงานปกติต่อเนื่อง 30 วินาที -> ถือว่าดี\n    esp_ota_mark_app_valid_cancel_rollback();\n    pendingVerify = false; Serial.println(\"OTA: firmware confirmed\");\n  }\n}\nbool ota_check_and_update(const char* url, const char* /*expectedVersion*/) {\n  // เรียกเมื่อรถจอดนิ่ง ปลอดภัย และแบตพอ เท่านั้น  (ตรวจในตัวเรียก)\n  esp_http_client_config_t http = {};\n  http.url = url;\n  // TODO: ใส่ cert ของเซิร์ฟเวอร์ (http.cert_pem) เพื่อไม่ให้ดาวน์โหลดจากปลายทางปลอม\n  esp_https_ota_config_t ota = {}; ota.http_config = &http;\n  return esp_https_ota(&ota) == ESP_OK;   // สำเร็จแล้ว ต้อง esp_restart() เอง\n}\n", "test/test_main.cpp": "// ทดสอบลอจิกบนคอม: g++ -std=c++17 -I src -I bootloader/stm32_boot test/test_main.cpp -o t && ./t\n#include <cstdio>\n#include <cmath>\n#include <vector>\n#include \"pid.h\"\n#include \"kinematics.h\"\n#include \"pure_pursuit.h\"\n#include \"nmea.h\"\n#include \"safety.h\"\n#include \"drive.h\"\n#include \"crc32.h\"\n#include \"../bootloader/stm32_boot/boot_core.h\"\nstatic int fails = 0;\n#define CHECK(c, msg) do { if (!(c)) { printf(\"FAIL: %s\\n\", msg); fails++; } else printf(\"ok:   %s\\n\", msg); } while (0)\nint main() {\n  using namespace pr;\n  // crc32 == zlib\n  const char* s = \"123456789\"; CHECK(crc32((const uint8_t*)s, 9) == 0xCBF43926u, \"crc32 check value\");\n  // PI converges on first-order plant\n  { PI pi(2.f, 6.f, -1.f, 1.f); float y = 0; for (int i = 0; i < 2000; i++) { float u = pi.step(0.5f - y, 0.01f); y += (u * 1.0f - y * 0.5f) * 0.01f * 3; }\n    CHECK(fabsf(y - 0.5f) < 0.02f, \"PI reaches setpoint\"); }\n  // kinematics round trip\n  { WheelCmd c = toWheels(0.8f, 0.2f, 1.5f); CHECK(fabsf((c.left + c.right) / 2 - 0.8f) < 1e-5f && fabsf((c.left - c.right) / 1.5f - 0.2f) < 1e-5f, \"diff-drive wheel speeds\");\n    float rpm = rpmFromMs(0.8f, 0.34f, 30.f); CHECK(fabsf(msFromRpm(rpm, 0.34f, 30.f) - 0.8f) < 1e-4f, \"rpm <-> m/s\"); }\n  // NMEA\n  { const char* ok = \"$GPGGA,123519,1345.0000,N,10030.0000,E,4,12,0.8,10.0,M,0.0,M,,*\";\n    char line[128]; unsigned char cs = 0; for (const char* p = ok + 1; *p && *p != '*'; p++) cs ^= (unsigned char)*p;\n    snprintf(line, sizeof line, \"%s%02X\", ok, cs);\n    Gga g = parseGga(line); CHECK(g.ok && g.fix == FIX_RTK_FIXED && fabs(g.lat - 13.75) < 1e-6 && fabs(g.lon - 100.5) < 1e-6, \"parse GGA rtk fixed\");\n    line[10] = '9'; CHECK(!parseGga(line).ok, \"bad checksum rejected\");\n    float e, n; toLocal(13.75 + 10.0 / 6378137.0 * 180 / M_PI, 100.5, 13.75, 100.5, e, n); CHECK(fabsf(n - 10.f) < 0.01f && fabsf(e) < 0.01f, \"toLocal 10 m north\"); }\n  // pure pursuit drives a kinematic robot onto the line\n  { Segment sg = {0, 0, 0, 30}; Odom o; o.x = 1.2f; o.z = 0; o.th = 0.3f; bool arrived = false;\n    for (int i = 0; i < 6000 && !arrived; i++) { Cmd c = followSegment(o.x, o.z, o.th, sg, 1.6f, 1.6f, 0.6f); arrived = c.arrived;\n      WheelCmd w = toWheels(c.v, c.w, 1.5f); o.step(w.left, w.right, 1.5f, 0.01f); }\n    CHECK(arrived && fabsf(o.x) < 0.15f, \"pure pursuit converges to lane\"); }\n  // safety\n  { Safety sf; SafetyIn in{}; in.estopOk = true; in.deadman = true; in.soc = 0.8f; in.gnssFix = FIX_RTK_FIXED; in.cmdAgeMs = 10;\n    CHECK(sf.evaluate(in).allow, \"safe: allow when healthy\");\n    in.tiltRad = 0.4f; CHECK(!sf.evaluate(in).allow, \"tilt stops\"); in.tiltRad = 0;\n    CHECK(!sf.evaluate(in).allow, \"tilt fault latched\");\n    in.deadman = false; sf.clearLatched(in); CHECK(!sf.evaluate(in).allow, \"no deadman -> no motion\"); in.deadman = true; sf.clearLatched(in);\n    CHECK(sf.evaluate(in).allow, \"manual reset after release works\"); \n    in.cmdAgeMs = 900; CHECK(!sf.evaluate(in).allow, \"command timeout stops\"); in.cmdAgeMs = 10;\n    in.autoMode = true; in.gnssFix = FIX_GPS; CHECK(!sf.evaluate(in).allow, \"auto needs RTK\");\n    in.gnssFix = FIX_RTK_FLOAT; SafetyOut o = sf.evaluate(in); CHECK(o.allow && o.speedScale < 0.6f, \"float = slower\");\n    in.gnssFix = FIX_RTK_FIXED; in.e = 30; CHECK(!sf.evaluate(in).allow, \"geofence stops\"); in.e = 0; in.soc = 0.1f; CHECK(sf.evaluate(in).speedScale < 0.4f, \"low battery derates\"); \n    in.estopOk = false; CHECK(!sf.evaluate(in).allow, \"e-stop sensed\"); }\n  // drive: bench motor reaches wheel speed, disables when not allowed\n  { BenchMotor m; Drive d(m); for (int i = 0; i < 1000; i++) { d.update(0.6f, 0.f, true, 1.f, 0.01f); m.tick(0.01f); }\n    float ms = msFromRpm(m.rpm(0), cfg::WHEEL_RADIUS_M, cfg::GEAR_RATIO); CHECK(fabsf(ms - 0.6f) < 0.08f, \"drive reaches 0.6 m/s\");\n    d.update(0.6f, 0.f, false, 1.f, 0.01f); CHECK(m.cmd[0] == 0.f, \"disable zeroes command\"); }\n  // bootloader core\n  { std::vector<uint8_t> body(1000); for (size_t i = 0; i < body.size(); i++) body[i] = (uint8_t)(i * 7);\n    ImageHeader h{IMG_MAGIC, 0x10000, (uint32_t)body.size(), crc32(body.data(), body.size())};\n    CHECK(bl::imageValid(&h, body.data(), 4096), \"image valid\"); body[500] ^= 1; CHECK(!bl::imageValid(&h, body.data(), 4096), \"corrupt image rejected\"); body[500] ^= 1;\n    h.length = 9999999; CHECK(!bl::imageValid(&h, body.data(), 4096), \"oversize rejected\"); h.length = 1000;\n    bl::Receiver<256> rx; std::vector<uint8_t> pk = {0xA5, 5, 0, 1, 2, 3, 4, 5}; uint32_t c = crc32(pk.data() + 3, 5); for (int k = 0; k < 4; k++) pk.push_back((c >> (8 * k)) & 255);\n    bl::Result r = bl::R_NEED_MORE; for (uint8_t b : pk) r = rx.feed(b); CHECK(r == bl::R_PACKET_OK && rx.len == 5, \"packet received\");\n    pk.back() ^= 1; r = bl::R_NEED_MORE; for (uint8_t b : pk) r = rx.feed(b); CHECK(r == bl::R_BAD_CRC, \"bad packet crc detected\"); }\n  printf(fails ? \"\\n%d FAILED\\n\" : \"\\nALL PASSED\\n\", fails); return fails;\n}\n", "docs/BOOTLOADER.md": "# คู่มือบูตโหลดเดอร์ (อ่านก่อนแก้)\n\n## บูตโหลดเดอร์คืออะไร\nโปรแกรมเล็ก ๆ ที่ทำงานก่อนแอปของคุณ หน้าที่: เลือกว่าจะบูตแอปไหน ตรวจว่าแอปสมบูรณ์ไหม และ (ถ้าออกแบบไว้) รับเฟิร์มแวร์ใหม่\n\n## ถ้าพังจะเป็นยังไง\nแอปพัง = อัปโหลดใหม่ได้ง่าย   **บูตโหลดเดอร์พัง = บอร์ดไม่บูต** ต้องกู้ด้วยสาย/โปรแกรมเมอร์\nดังนั้น: (1) เก็บ ST-Link / สาย USB-UART ไว้เสมอ (2) ทดสอบบนบอร์ดสำรองก่อน (3) ห้ามเปิดตัวเลือกที่ย้อนกลับไม่ได้ จนกว่าทุกอย่างนิ่ง\n\n## ESP32\n- บูตโหลดเดอร์ขั้นที่สองอยู่ที่ flash 0x1000 อ่านตารางพาร์ทิชันที่ 0x8000 แล้วเลือกช่องแอป (`partitions_ota.csv` มี app0/app1 + otadata)\n- **OTA อัปเดตได้เฉพาะแอป ไม่ใช่ตัวบูตโหลดเดอร์** ต้องเสียบสายเท่านั้น\n- ปรับพฤติกรรมบูตโหลดเดอร์: ใช้ ESP-IDF (ไม่ใช่ Arduino สำเร็จรูป) แล้วทำ \"hooks\" หรือ \"override\" ตามตัวอย่าง `custom_bootloader` ใน ESP-IDF  (ไฟล์ตัวอย่าง: `bootloader/esp32_hooks/bootloader_hooks.c`  ตรวจชื่อฟังก์ชันกับเอกสารรุ่นที่ใช้)\n- ย้อนกลับเฟิร์มแวร์อัตโนมัติ: เปิด `CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE` ใน menuconfig แล้วใช้ `ota.cpp` (ตรวจชื่อ option กับเอกสารรุ่นที่ใช้)\n- **Secure Boot / Flash Encryption: เผา eFuse ย้อนกลับไม่ได้** ถ้าตั้งผิดบอร์ดอาจใช้ไม่ได้ถาวร อย่าเปิดจนกว่าจะเข้าใจและทดสอบบนบอร์ดสำรอง\n\n## STM32\nแผนที่ flash ตัวอย่าง (`bootloader/stm32_boot/boot_main.c`):\n| ที่อยู่ | เนื้อหา |\n|---|---|\n| 0x08000000 | บูตโหลดเดอร์ 32 KB |\n| 0x08008000 | ImageHeader 16 ไบต์ + แอป |\nตอนสร้างแอป: ตั้ง linker ให้ FLASH เริ่มที่ 0x08008000+16 และตั้ง `SCB->VTOR` (บูตโหลดเดอร์ตั้งให้แล้วตอนกระโดด) แล้วใช้สคริปต์เติม `ImageHeader` (magic, version, length, crc32) ก่อนอัปโหลด\n- แอปขออัปเดต: เขียน `0xB007B007` ลง backup register แล้วรีเซ็ต\n- อย่าเปิด RDP ระดับ 2 ระหว่างพัฒนา (ย้อนกลับไม่ได้)\n- ลอจิกตรวจไฟล์ / ตัวรับแพ็กเกต (`boot_core.h`) ทดสอบบนคอมแล้ว ส่วน `boot_main.c` **ยังไม่เคยรันบนชิป** และต้องเติม `TODO`\n\n## ลำดับแนะนำเมื่อแก้บูตโหลดเดอร์\n1. แก้บนบอร์ดสำรอง 2. ยืนยันว่ากู้ได้ด้วยโปรแกรมเมอร์ก่อน 3. ทดสอบกรณีไฟดับกลางอัปเดต 4. ค่อยใส่รถจริง\n", "bootloader/stm32_boot/image_header.h": "#pragma once\n// ============================================================\n// image_header.h - หัวไฟล์เฟิร์มแวร์ที่บูตโหลดเดอร์ใช้ตรวจ \"ก่อนกระโดดเข้าแอป\"\n// วางไว้ต้นพื้นที่แอป (APP_ADDR) ตามด้วยโค้ดแอป\n// ============================================================\n#include <stdint.h>\n#define IMG_MAGIC 0x50524F56u      /* 'PROV' */\ntypedef struct {\n  uint32_t magic;     // ต้องเท่ากับ IMG_MAGIC\n  uint32_t version;   // เลขรุ่น (เช่น 0x00010203 = 1.2.3)\n  uint32_t length;    // ความยาวโค้ดแอป (ไม่รวมหัว) ไบต์\n  uint32_t crc32;     // CRC-32 ของโค้ดแอป\n} ImageHeader;\n", "bootloader/stm32_boot/boot_core.h": "#pragma once\n// ============================================================\n// boot_core.h - ลอจิกบูตโหลดเดอร์ STM32 (ไม่แตะฮาร์ดแวร์) ทดสอบบนคอมได้\n//  1) imageValid()   ตรวจหัว + CRC ของแอป\n//  2) Receiver       ตัวรับไฟล์ผ่าน UART เป็นแพ็กเกต  [0xA5][len:2][data..][crc32:4]\n//  3) ฮาร์ดแวร์จริง (flash_write / jump) ไปอยู่ใน boot_main.c\n// ============================================================\n#include <stdint.h>\n#include <stddef.h>\n#include \"image_header.h\"\n#include \"../../src/crc32.h\"\nnamespace bl {\ninline bool imageValid(const ImageHeader* h, const uint8_t* body, uint32_t maxLen) {\n  if (h->magic != IMG_MAGIC) return false;\n  if (h->length == 0 || h->length > maxLen) return false;\n  return pr::crc32(body, h->length) == h->crc32;\n}\nenum Result { R_NEED_MORE = 0, R_PACKET_OK, R_BAD_CRC, R_TOO_LONG };\n// ตัวรับแพ็กเกต: ป้อนทีละไบต์ ได้ผลลัพธ์เมื่อแพ็กเกตครบ\ntemplate <size_t MAXLEN>\nstruct Receiver {\n  uint8_t buf[MAXLEN]; size_t len = 0, need = 0; int state = 0; uint32_t crcRx = 0;\n  Result feed(uint8_t b) {\n    switch (state) {\n      case 0: if (b == 0xA5) state = 1; return R_NEED_MORE;\n      case 1: need = b; state = 2; return R_NEED_MORE;\n      case 2: need |= (size_t)b << 8; len = 0; crcRx = 0;\n              if (need > MAXLEN) { state = 0; return R_TOO_LONG; }\n              state = need ? 3 : 4; cnt = 0; return R_NEED_MORE;\n      case 3: buf[len++] = b; if (len == need) { state = 4; cnt = 0; } return R_NEED_MORE;\n      case 4: crcRx |= (uint32_t)b << (8 * cnt); if (++cnt == 4) { state = 0;\n                return pr::crc32(buf, len) == crcRx ? R_PACKET_OK : R_BAD_CRC; } return R_NEED_MORE;\n    }\n    return R_NEED_MORE;\n  }\n  int cnt = 0;\n};\n}  // namespace bl\n", "bootloader/stm32_boot/boot_main.c": "/* ============================================================\n * boot_main.c - โครงบูตโหลดเดอร์ STM32 (ตัวอย่างเริ่มต้น  ** ยังไม่เคยรันบนชิปจริง **)\n *\n * แผนที่ Flash (ตัวอย่าง STM32F4 ขนาด 512 KB - ปรับตาม datasheet ของชิปคุณ):\n *   0x08000000  บูตโหลดเดอร์ (ตัวนี้)  32 KB\n *   0x08008000  ImageHeader (16 ไบต์) + แอป\n * ลำดับ: รีเซ็ต -> ถ้ามีคำขออัปเดต หรือแอปไม่ผ่าน CRC -> อยู่ในบูตโหลดเดอร์รอรับไฟล์\n *        ไม่งั้น -> กระโดดเข้าแอป\n * ข้อควรระวัง (อ่านก่อนแก้):\n *  - เขียนทับบูตโหลดเดอร์ผิด = ต้องใช้ ST-Link ช่วยกู้  เก็บ ST-Link ไว้เสมอ\n *  - อย่าเปิด Read-out protection (RDP) ระดับ 2 ขณะยังพัฒนา  ย้อนกลับไม่ได้\n *  - ฟังก์ชันที่ขึ้น TODO ต้องเติมให้ตรงกับ HAL/LL ของชิปคุณ\n * ============================================================ */\n#include <stdint.h>\n#include \"image_header.h\"\n\n#define APP_ADDR      0x08008000u\n#define APP_MAX_LEN   (480u * 1024u)\n#define BOOT_REQUEST  0xB007B007u   /* ค่าฝากใน backup register จากแอปเมื่อสั่ง \"ขออัปเดต\" */\n\n/* ---- TODO: ต่อกับ HAL ของคุณ ---- */\nextern uint32_t backup_reg_read(void);              /* อ่านรีจิสเตอร์ที่แอปฝากไว้ */\nextern void     backup_reg_write(uint32_t v);\nextern int      uart_read_byte_timeout(uint32_t ms);/* คืน -1 ถ้าหมดเวลา */\nextern void     uart_write_byte(uint8_t b);\nextern int      flash_erase_app(void);               /* ลบเฉพาะพื้นที่แอป (ห้ามลบบูตโหลดเดอร์) */\nextern int      flash_write(uint32_t addr, const uint8_t* d, uint32_t n);\nextern void     watchdog_feed(void);\nextern void     disable_irq_and_deinit(void);        /* ปิดอินเทอร์รัปต์/เพอริเฟอรัลที่ตั้งไว้ */\nextern void     set_vector_table(uint32_t addr);     /* SCB->VTOR = addr */\nextern void     set_msp(uint32_t sp);\n\nextern uint32_t crc32_sw(const uint8_t* d, uint32_t n);\n\nstatic int app_valid(void) {\n  const ImageHeader* h = (const ImageHeader*)APP_ADDR;\n  if (h->magic != IMG_MAGIC || h->length == 0 || h->length > APP_MAX_LEN) return 0;\n  return crc32_sw((const uint8_t*)(APP_ADDR + sizeof(ImageHeader)), h->length) == h->crc32;\n}\n\nstatic void jump_to_app(void) {\n  uint32_t vt = APP_ADDR + sizeof(ImageHeader);\n  uint32_t sp = *(volatile uint32_t*)vt, rst = *(volatile uint32_t*)(vt + 4);\n  if ((sp & 0x2FFE0000u) != 0x20000000u) return;      /* stack ต้องชี้ใน RAM ไม่งั้นไม่กระโดด */\n  disable_irq_and_deinit();\n  set_vector_table(vt);\n  set_msp(sp);\n  ((void (*)(void))rst)();\n}\n\n/* รับไฟล์: ดูรูปแบบแพ็กเกตใน boot_core.h  ตอบ 'K' = รับแล้ว, 'E' = ผิดพลาด */\nstatic void receive_and_flash(void) {\n  /* TODO: ต่อ Receiver (boot_core.h ทำเป็น C++ สำหรับทดสอบ - ถ้าเขียนบูตโหลดเดอร์เป็น C ให้ทำเวอร์ชัน C ตามลอจิกเดียวกัน) */\n  flash_erase_app();\n  /* วนรับแพ็กเกต -> flash_write(addr,data,len) -> addr += len  แล้วตรวจ app_valid() */\n}\n\nint main(void) {\n  /* TODO: init clock + UART + watchdog */\n  if (backup_reg_read() == BOOT_REQUEST) {\n    backup_reg_write(0);\n    receive_and_flash();\n  }\n  if (app_valid()) jump_to_app();\n  for (;;) { watchdog_feed(); receive_and_flash(); if (app_valid()) jump_to_app(); }\n}\n", "bootloader/esp32_hooks/bootloader_hooks.c": "/* ============================================================\n * ตัวอย่างฮุกบูตโหลดเดอร์ ESP32 (ต้องใช้ ESP-IDF ไม่ใช่ Arduino สำเร็จรูป)\n * วางเป็นคอมโพเนนต์ชื่อ bootloader_components/my_hooks/ ในโปรเจกต์ ESP-IDF\n * ชื่อฟังก์ชันและวิธีวางให้ตรวจกับเอกสาร/ตัวอย่าง \"custom_bootloader/bootloader_hooks\"\n * ของ ESP-IDF รุ่นที่คุณใช้ เพราะอาจเปลี่ยนตามเวอร์ชัน\n * บูตโหลดเดอร์ไม่มี Serial/Arduino  ใช้ได้แค่ ESP_LOGx และฟังก์ชันระดับล่างมาก ๆ\n * ============================================================ */\n#include \"esp_log.h\"\n#include \"bootloader_common.h\"\n\nvoid bootloader_before_init(void) {\n  /* ทำก่อน init ฮาร์ดแวร์: เช่น ตั้งขา GPIO ควบคุมรีเลย์มอเตอร์ให้ \"ปิด\" ตั้งแต่เริ่ม */\n}\nvoid bootloader_after_init(void) {\n  ESP_LOGI(\"PRV_BOOT\", \"paddy rover bootloader hook running\");\n  /* เช็คปุ่มค้างเพื่อเข้าโหมดกู้เครื่อง ฯลฯ (ดู CONFIG_BOOTLOADER_NUM_PIN_FACTORY_RESET ใน menuconfig ก่อน) */\n}\n"};
 function nf(n){return Math.round(n/50)*50}
-function bomItems(){
- var W=WHEELS[CFG.wheel],P=CFG.pmot,B=CFG.batt,sc=(CFG.r/W.r)*Math.sqrt(CFG.b/W.b);
+function bomItems(eco){
+ var W=WHEELS[CFG.wheel],P=eco?500:CFG.pmot,B=eco?2.4:CFG.batt,sc=(CFG.r/W.r)*Math.sqrt(CFG.b/W.b)*(eco?.7:1);
  var wr={cage:[2500,4500],wide:[3200,5500],paddle:[3500,6000],rubber:[1800,4000],float:[3500,7000]}[CFG.wheel];
  var rtk=CFG.gnss!=='sa';
- return [
-  {n:['โครงเหล็ก (ท่อ/เหล็กกล่อง ~60 กก.)','Steel frame (tube, ~60 kg)'],q:1,lo:2100,hi:3300,note:['คิดราคาเหล็กต่อกก. โดยประมาณ','priced per kg, rough']},
-  {n:['ค่าตัด เชื่อม พ่นสี โครง','Cutting, welding, painting'],q:1,lo:4000,hi:9000,note:['ค่าช่าง แตกต่างตามพื้นที่','labour varies']},
-  {n:['ล้อ: '+t(W.name),'Wheel: '+t(W.name)],q:4,lo:wr[0]*sc,hi:wr[1]*sc,note:['สั่งทำ/ดัดแปลง ปรับตามรัศมีและความกว้างที่เลือก','custom made; scales with size chosen']},
-  {n:['มอเตอร์ BLDC '+P+' W ต่อล้อ','BLDC motor '+P+' W per wheel'],q:4,lo:P*3.5,hi:P*7,q2:'BLDC motor 48V '+P+'W',note:['รวมในราคาช่วงกว้าง','wide range']},
-  {n:['เกียร์ทดรอบ (ประมาณ 1:30)','Gear reduction (~1:30)'],q:4,lo:2000,hi:4500,q2:'planetary gearbox 1:30 NEMA'},
-  {n:['ตัวขับมอเตอร์ BLDC','BLDC motor driver'],q:4,lo:P<=1000?2000:3500,hi:P<=1000?4500:7000,q2:'BLDC motor controller 48V '+P+'W'},
-  {n:['แบตเตอรี่ LiFePO4 48 V '+B+' kWh (พร้อม BMS)','LiFePO4 48 V '+B+' kWh with BMS'],q:1,lo:B*5000,hi:B*9000,noshop:['เลือกแบตที่มี BMS และเอกสารมาตรฐาน จากผู้ขายที่เชื่อถือได้ พลังงานสูง เสี่ยงไฟไหม้ถ้าต่อผิด','choose a pack with BMS and documentation from a reliable seller; high energy, fire risk if wired wrong']},
-  {n:['เครื่องชาร์จแบต 48 V','48 V battery charger'],q:1,lo:3500,hi:8000,noshop:['ต่อไฟบ้าน ให้ช่างไฟที่มีใบอนุญาตตรวจ','mains powered; have a licensed electrician check']},
-  {n:[rtk?'ชุด GNSS RTK (โมดูล + เสาอากาศ)':'โมดูล GNSS ปกติ','GNSS '+(rtk?'RTK module + antenna':'standard module')],q:1,lo:rtk?9000:600,hi:rtk?20000:1500,q2:rtk?'ZED-F9P RTK GNSS module':'GNSS module NEO-M8N',note:rtk?['ค่าบริการสัญญาณแก้ RTK (NTRIP) แยกต่างหาก ตรวจกับผู้ให้บริการ','RTK correction service (NTRIP) is separate; check providers']:null},
-  {n:['IMU (เอียง/ความเร่ง/ทิศ)','IMU module'],q:1,lo:700,hi:3000,q2:'BNO085 IMU module'},
-  {n:['บอร์ดควบคุม ESP32/STM32 (2 ชุด)','Controller boards ESP32/STM32 (x2)'],q:2,lo:300,hi:1250,q2:'ESP32 DevKit'},
-  {n:['กล้องรอบคัน','Surround cameras'],q:4,lo:400,hi:1800,q2:'wide angle USB camera module'},
-  {n:['คอมพิวเตอร์เสริมสำหรับภาพ (ไม่บังคับ)','Vision computer (optional)'],q:1,lo:3500,hi:8500,q2:'Raspberry Pi 5 kit'},
-  {n:['ปุ่มหยุดฉุกเฉิน + คอนแทคเตอร์/ฟิวส์ DC','E-stop + DC contactor/fuse'],q:1,lo:2500,hi:6000,noshop:['อุปกรณ์ความปลอดภัย ต้องเป็นฮาร์ดแวร์ ให้ช่างไฟ/ช่างควบคุมที่มีคุณสมบัติเลือกและติดตั้ง','life-safety hardware: have a qualified electrician/controls technician specify and install']},
-  {n:['สายไฟ ขั้วต่อ กล่องกันน้ำ','Wiring, connectors, IP65 enclosure'],q:1,lo:2000,hi:5500,q2:'IP65 waterproof enclosure'},
-  {n:['หัวดำนา 6 แถว (ชุดกลไก)','6-row planter mechanism'],q:1,lo:8000,hi:30000,note:['ต่างกันมากระหว่างทำเอง/ดัดแปลงจากเครื่องมือสอง','varies a lot: DIY vs modified used unit']},
-  {n:['แผงโซลาร์เสริม ~150 W (ไม่บังคับ)','Solar panel ~150 W (optional)'],q:1,lo:1500,hi:3500,q2:'solar panel 150W'}
- ]}
+ var L=[
+  {k:'frame',n:['โครงเหล็ก (ท่อ/เหล็กกล่อง ~60 กก.)','Steel frame (tube, ~60 kg)'],q:1,lo:eco?1500:2100,hi:eco?2600:3300,note:['คิดราคาเหล็กต่อกก. โดยประมาณ'+(eco?' (ประหยัด: ใช้เหล็กฉาก/ท่อหาง่ายในท้องถิ่น)':''),'priced per kg, rough'+(eco?' (eco: local angle/tube stock)':'')]},
+  {k:'fab',n:['ค่าตัด เชื่อม พ่นสี โครง','Cutting, welding, painting'],q:1,lo:eco?2500:4000,hi:eco?6000:9000,note:['ค่าช่าง แตกต่างตามพื้นที่','labour varies']},
+  {k:'wheel',n:['ล้อ: '+t(W.name),'Wheel: '+t(W.name)],q:4,lo:wr[0]*sc,hi:wr[1]*sc,note:['สั่งทำ/ดัดแปลง ปรับตามรัศมีและความกว้างที่เลือก'+(eco?' (ประหยัด: ถังเหล็ก/วงล้อเก่า ดัดแปลง)':''),'custom made; scales with size chosen'+(eco?' (eco: reused drums/rims)':'')]},
+  {k:'motor',n:[eco?'มอเตอร์ฮับแบบจักรยานไฟฟ้า 500 W (เกียร์ในตัว) ต่อล้อ':'มอเตอร์ BLDC '+P+' W ต่อล้อ',eco?'E-bike style hub/geared motor 500 W per wheel':'BLDC motor '+P+' W per wheel'],q:4,lo:eco?1800:P*3.5,hi:eco?4200:P*7,q2:eco?'hub motor 48V 500W ebike':'BLDC motor 48V '+P+'W',note:eco?['ใช้ชิ้นส่วนที่หาซื้อง่ายและซ่อมง่าย แต่แรงบิดต่ำกว่า','easy to source and repair, but lower torque']:null},
+  {k:'gear',n:['เกียร์ทดรอบ (ประมาณ 1:30)','Gear reduction (~1:30)'],q:eco?0:4,lo:2000,hi:4500,q2:'planetary gearbox 1:30 NEMA'},
+  {k:'drv',n:['ตัวขับมอเตอร์ BLDC','BLDC motor driver'],q:4,lo:eco?1200:(P<=1000?2000:3500),hi:eco?3000:(P<=1000?4500:7000),q2:'BLDC motor controller 48V '+P+'W'},
+  {k:'batt',n:['แบตเตอรี่ LiFePO4 48 V '+B+' kWh (พร้อม BMS)','LiFePO4 48 V '+B+' kWh with BMS'],q:1,lo:B*5000,hi:B*9000,noshop:['เลือกแบตที่มี BMS และเอกสารมาตรฐาน จากผู้ขายที่เชื่อถือได้ พลังงานสูง เสี่ยงไฟไหม้ถ้าต่อผิด','choose a pack with BMS and documentation from a reliable seller; high energy, fire risk if wired wrong']},
+  {k:'chg',n:['เครื่องชาร์จแบต 48 V','48 V battery charger'],q:1,lo:3500,hi:8000,noshop:['ต่อไฟบ้าน ให้ช่างไฟที่มีใบอนุญาตตรวจ','mains powered; have a licensed electrician check']},
+  {k:'gnss',n:[eco?'โมดูล RTK ราคาประหยัด + เสาอากาศ':(rtk?'ชุด GNSS RTK (โมดูล + เสาอากาศ)':'โมดูล GNSS ปกติ'),eco?'Budget RTK module + antenna':'GNSS '+(rtk?'RTK module + antenna':'standard module')],q:1,lo:eco?3500:(rtk?9000:600),hi:eco?9000:(rtk?20000:1500),q2:eco||rtk?'RTK GNSS module':'GNSS module NEO-M8N',note:(eco||rtk)?['ค่าบริการสัญญาณแก้ RTK (NTRIP) แยกต่างหาก ตรวจกับผู้ให้บริการ'+(eco?' และตรวจสเปคโมดูลประหยัดกับผู้ขาย':''),'RTK correction service (NTRIP) is separate; check providers'+(eco?' and verify the budget module\'s specs':'')]:null},
+  {k:'imu',n:['IMU (เอียง/ความเร่ง/ทิศ)','IMU module'],q:1,lo:eco?400:700,hi:eco?1500:3000,q2:'BNO085 IMU module'},
+  {k:'mcu',n:['บอร์ดควบคุม ESP32/STM32 '+(eco?'(1 ชุด)':'(2 ชุด)'),'Controller boards ESP32/STM32 '+(eco?'(x1)':'(x2)')],q:eco?1:2,lo:300,hi:1250,q2:'ESP32 DevKit'},
+  {k:'cam',n:['กล้องรอบคัน '+(eco?'(หน้า/หลัง 2 ตัว)':'(4 ทิศ)'),'Cameras '+(eco?'(front/rear x2)':'(x4)')],q:eco?2:4,lo:400,hi:eco?1200:1800,q2:'wide angle USB camera module'},
+  {k:'pc',n:['คอมพิวเตอร์เสริมสำหรับภาพ (ไม่บังคับ)','Vision computer (optional)'],q:eco?0:1,lo:3500,hi:8500,q2:'Raspberry Pi 5 kit'},
+  {k:'estop',n:['ปุ่มหยุดฉุกเฉิน + คอนแทคเตอร์/ฟิวส์ DC','E-stop + DC contactor/fuse'],q:1,lo:2500,hi:6000,noshop:['อุปกรณ์ความปลอดภัย ต้องเป็นฮาร์ดแวร์ ให้ช่างไฟ/ช่างควบคุมที่มีคุณสมบัติเลือกและติดตั้ง (ไม่ลดในโหมดประหยัด)','life-safety hardware: have a qualified electrician/controls technician specify and install (not reduced in the economy build)']},
+  {k:'wire',n:['สายไฟ ขั้วต่อ กล่องกันน้ำ','Wiring, connectors, IP65 enclosure'],q:1,lo:eco?1200:2000,hi:eco?3000:5500,q2:'IP65 waterproof enclosure'},
+  {k:'head',n:['หัวดำนา 6 แถว (ชุดกลไก)','6-row planter mechanism'],q:1,lo:eco?6000:8000,hi:eco?15000:30000,note:['ต่างกันมากระหว่างทำเอง/ดัดแปลงจากเครื่องมือสอง'+(eco?' (ประหยัด: ดัดแปลงหัวดำนามือสอง)':''),'varies a lot: DIY vs modified used unit'+(eco?' (eco: modified used head)':'')]},
+  {k:'sol',n:['แผงโซลาร์เสริม ~150 W (ไม่บังคับ)','Solar panel ~150 W (optional)'],q:eco?0:1,lo:1500,hi:3500,q2:'solar panel 150W'}
+ ];return L}
 function shopLinks(q){var e=encodeURIComponent(q);return '<a target="_blank" rel="noopener" href="https://shopee.co.th/search?keyword='+e+'">Shopee</a><a target="_blank" rel="noopener" href="https://www.lazada.co.th/catalog/?q='+e+'">Lazada</a>'}
 function fmtB(n){return Math.round(n).toLocaleString('en-US')}
 function openBig(title,body,actions){document.getElementById('bigT').textContent=title;document.getElementById('bigB').innerHTML=body;document.getElementById('bigA').innerHTML=actions||'';document.getElementById('big').style.display='block'}
 function showBom(){
- var items=bomItems(),tl=0,th=0,h='<table><tr><th>'+(LANG==='th'?'รายการ':'Item')+'</th><th>'+(LANG==='th'?'จำนวน':'Qty')+'</th><th class="n">'+(LANG==='th'?'รวม (ต่ำ–สูง) บาท':'Total THB (low–high)')+'</th></tr>';
- items.forEach(function(it){var lo=nf(it.lo*it.q),hi=nf(it.hi*it.q);tl+=lo;th+=hi;var L=LANG==='th'?0:1,extra='';
-  if(it.noshop)extra='<div class="mu sm">⚠ '+it.noshop[L]+'</div>';else if(it.q2)extra='<div class="shop">'+shopLinks(it.q2)+'</div>';
-  if(it.note&&it.note[L])extra+='<div class="mu sm">'+it.note[L]+'</div>';
-  h+='<tr><td>'+it.n[L]+extra+'</td><td>×'+it.q+'</td><td class="n">'+fmtB(lo)+' – '+fmtB(hi)+'</td></tr>'});
- h+='<tr class="tot"><td>'+(LANG==='th'?'รวมโดยประมาณ':'Estimated total')+'</td><td></td><td class="n">'+fmtB(tl)+' – '+fmtB(th)+'</td></tr></table>';
- var kg=massTotal();
- h+='<p class="sm">'+(LANG==='th'?'มวลรถตามที่เลือก (รวมบรรทุก): ':'Vehicle mass as configured (incl. payload): ')+'<b>'+kg.toFixed(0)+' kg</b></p>';
- h+='<div class="warn sm">'+(LANG==='th'?'<b>อ่านก่อน:</b> เป็นช่วงราคาประมาณเพื่อวางงบเบื้องต้นเท่านั้น ไม่ใช่ใบเสนอราคาและไม่ใช่ราคาปัจจุบันของร้านใด ราคาจริงเปลี่ยนตามร้าน เวลา และคุณภาพ ยังไม่รวมภาษี ค่าขนส่ง ค่าแรงประกอบไฟฟ้า ค่าทดสอบ ค่าสำรองอะไหล่ ปุ่มร้านค้าเป็นลิงก์ค้นหาทั่วไป (ไม่ใช่ลิงก์พันธมิตร) รายการที่เกี่ยวกับไฟบ้าน ไฟแรงสูงพลังงานมาก หรือความปลอดภัยชีวิต ไม่มีปุ่มซื้อ ให้ผู้เชี่ยวชาญเลือกและติดตั้ง':'<b>Read first:</b> rough ranges for early budgeting only. Not a quotation and not any shop\'s current price; real prices vary by shop, time and quality. Excludes tax, shipping, electrical assembly labour, testing and spares. Shop buttons are plain search links (not partner links). Mains, high-energy and life-safety items have no buy button: have a qualified person select and install them.')+'</div>';
- openBig(LANG==='th'?'ประมาณราคารถดำนา (ตามที่เลือกในหน้า)':'Rough cost of this rover (as configured)',h,'')}
+ var std=bomItems(false),eco=bomItems(true),L=LANG==='th'?0:1,ts=[0,0],te=[0,0];
+ var h='<table><tr><th>'+(LANG==='th'?'รายการ':'Item')+'</th><th class="n">'+(LANG==='th'?'มาตรฐาน (บาท)':'Standard (THB)')+'</th><th class="n">'+(LANG==='th'?'ประหยัด (บาท)':'Economy (THB)')+'</th></tr>';
+ std.forEach(function(it,i){var e=eco[i],a=[nf(it.lo*it.q),nf(it.hi*it.q)],b=[nf(e.lo*e.q),nf(e.hi*e.q)];ts[0]+=a[0];ts[1]+=a[1];te[0]+=b[0];te[1]+=b[1];
+  var x='';if(it.noshop)x='<div class="mu sm">⚠ '+it.noshop[L]+'</div>';else if(it.q2)x='<div class="shop">'+shopLinks(it.q2)+'</div>';
+  if(it.note&&it.note[L])x+='<div class="mu sm">'+it.note[L]+'</div>';if(e.note&&e.note[L]&&e.note[L]!==(it.note&&it.note[L])){var ex=e.note[L].replace((it.note&&it.note[L])||'','').replace(/^[\s(]+|[\s)]+$/g,'').replace(/^(ประหยัด|eco):?\s*/,'');if(ex)x+='<div class="mu sm">'+(LANG==='th'?'ประหยัด: ':'Economy: ')+ex+'</div>'}
+  h+='<tr><td>'+it.n[L]+' <span class="mu">×'+it.q+'</span>'+(e.n[L]!==it.n[L]?'<div class="mu sm">→ '+e.n[L]+' ×'+e.q+'</div>':'')+x+'</td><td class="n">'+(it.q?fmtB(a[0])+' – '+fmtB(a[1]):'—')+'</td><td class="n">'+(e.q?fmtB(b[0])+' – '+fmtB(b[1]):'—')+'</td></tr>'});
+ h+='<tr class="tot"><td>'+(LANG==='th'?'รวมโดยประมาณ':'Estimated total')+'</td><td class="n">'+fmtB(ts[0])+' – '+fmtB(ts[1])+'</td><td class="n">'+fmtB(te[0])+' – '+fmtB(te[1])+'</td></tr>'+
+ '<tr class="tot"><td>'+(LANG==='th'?'ประหยัดได้ประมาณ':'Approx. saving')+'</td><td></td><td class="n">'+fmtB(ts[0]-te[0])+' – '+fmtB(ts[1]-te[1])+'</td></tr></table>';
+ h+='<p class="sm">'+(LANG==='th'?'<b>ข้อแลกเปลี่ยนของแบบประหยัด:</b> มอเตอร์ 500 W และแบต 2.4 kWh ทำให้แรงฉุดน้อยลง ลุยโคลนลึก/น้ำหนักมากได้ยากขึ้น ทำงานได้นานน้อยลงต่อการชาร์จ และใช้กล้อง/โซลาร์น้อยลง ลองดูผลในตัวจำลองได้ด้วยปุ่มด้านล่าง ปุ่มหยุดฉุกเฉินและอุปกรณ์ความปลอดภัยไม่ถูกลดราคา':'<b>Economy trade-offs:</b> 500 W motors and a 2.4 kWh battery give less traction, struggle in deep mud or heavy loads, run shorter per charge, and use fewer cameras/no solar. Try it in the simulator with the buttons below. Safety hardware is not reduced.')+'</p>'+
+ '<p><button id="ecoOn">'+(LANG==='th'?'ลองค่าประหยัดในตัวจำลอง (มอเตอร์ 500 W, แบต 2.4 kWh)':'Try economy settings in the simulator (500 W, 2.4 kWh)')+'</button> <button id="ecoOff">'+(LANG==='th'?'กลับค่ามาตรฐาน':'Back to standard')+'</button></p>';
+ h+='<p class="sm">'+(LANG==='th'?'มวลรถตามที่เลือก (รวมบรรทุก): ':'Vehicle mass as configured (incl. payload): ')+'<b>'+massTotal().toFixed(0)+' kg</b></p>';
+ h+='<div class="warn sm">'+(LANG==='th'?'<b>อ่านก่อน:</b> เป็นช่วงราคาประมาณเพื่อวางงบเบื้องต้นเท่านั้น ไม่ใช่ใบเสนอราคาและไม่ใช่ราคาปัจจุบันของร้านใด ราคาจริงเปลี่ยนตามร้าน เวลา และคุณภาพ ยังไม่รวมภาษี ค่าขนส่ง ค่าแรงประกอบไฟฟ้า ค่าทดสอบ ค่าสำรองอะไหล่ ปุ่มร้านค้าเป็นลิงก์ค้นหาทั่วไป (ไม่ใช่ลิงก์พันธมิตร) รายการที่เกี่ยวกับไฟบ้าน พลังงานสูง หรือความปลอดภัยชีวิต ไม่มีปุ่มซื้อ ให้ผู้เชี่ยวชาญเลือกและติดตั้ง':'<b>Read first:</b> rough ranges for early budgeting only. Not a quotation and not any shop\'s current price; real prices vary by shop, time and quality. Excludes tax, shipping, electrical assembly labour, testing and spares. Shop buttons are plain search links (not partner links). Mains, high-energy and life-safety items have no buy button: have a qualified person select and install them.')+'</div>';
+ openBig(LANG==='th'?'ประมาณราคารถดำนา: มาตรฐาน เทียบ ประหยัด':'Rough cost: standard vs economy',h,'');
+ document.getElementById('ecoOn').onclick=function(){CFG.batt=2.4;CFG.pmot=500;refreshCtl();document.getElementById('big').style.display='none'};
+ document.getElementById('ecoOff').onclick=function(){CFG.batt=4.8;CFG.pmot=1000;refreshCtl();document.getElementById('big').style.display='none'}}
+function refreshCtl(){document.getElementById('sBatt').value=CFG.batt;document.getElementById('iMot').value=CFG.pmot;syncLabels();S.soc=Math.min(S.soc,1)}
 var FWDOC={
  'src/config.h':{th:'ค่าทั้งหมดที่ต้องปรับให้ตรงกับรถคุณ: ขนาดล้อ ระยะล้อ อัตราทด ขีดจำกัดความเร็ว/เอียง/แบต ค่า PI ขา GPIO และมุมแปลง (ใส่ในเครื่องคุณเอง)',en:'All numbers to tune for your vehicle: wheel size, track, gear ratio, speed/tilt/battery limits, PI gains, pins and field origin (keep it local).',fns:[['WHEEL_RADIUS_M / TRACK_M','ใช้คำนวณความเร็วล้อและการเลี้ยว ถ้าตั้งผิด รถจะเลี้ยวมากหรือน้อยกว่าสั่ง วัดรัศมีตอนล้อจมโคลนจริง','Used for wheel speed and turning; wrong values make turns too big or small. Measure radius when sunk in mud.'],['TILT_LIMIT_RAD','เอียงเกินค่านี้แล้วหยุด (กันพลิก)','Stop when tilt exceeds this (anti-rollover).'],['CMD_TIMEOUT_MS','ไม่มีคำสั่งหรือ deadman เกินเวลานี้ ให้หยุด','Stop if no command/deadman for this long.'],['WHEEL_KP / WHEEL_KI','ความไวของตัวควบคุมความเร็วล้อ เพิ่ม KP ตอบไว แต่เกินแล้วสั่น','Wheel speed loop gains: higher KP is faster but can oscillate.'],['PP_LOOKAHEAD_M','มองไปข้างหน้ากี่เมตรตอนตามแถว ค่านี้เท่ากับที่ใช้ในโหมดอัตโนมัติของหน้าจำลอง','Look-ahead distance when following a row; same value as the auto mode in this simulator.']]},
  'src/pid.h':{th:'ตัวควบคุม PI พร้อม anti-windup ใช้รักษาความเร็วล้อให้ตรงคำสั่งแม้โคลนหนักเบาไม่เท่ากัน',en:'PI controller with anti-windup to hold wheel speed despite changing mud load.',fns:[['PI::step(err, dt)','รับค่าคลาดเคลื่อน คืนคำสั่งที่ถูกจำกัดช่วง ถ้า output ชนขอบแล้วจะไม่สะสม integral ต่อ (กันค่าพอง)','Takes error, returns clamped output; stops integrating while saturated (anti-windup).'],['PI::reset()','ล้างค่าสะสม เรียกตอนหยุดหรือเกิดฟอลต์','Clears the integrator on stop/fault.']]},
@@ -738,9 +965,10 @@ document.getElementById('bBom').onclick=showBom;document.getElementById('bFw').o
 window.ROVER_FW=FW_FILES;
 
 /* init */
-resize();buildWheel();resetSim();bind();applyLang();syncButtons();
+resize();buildWheel();resetSim();bind();applyLang();syncButtons();buildLabels();
+function setTH(){var e=document.getElementById('top');document.documentElement.style.setProperty('--th',(e.getBoundingClientRect().bottom+8)+'px')}setTH();window.addEventListener('resize',setTH);
 wheelGroups.forEach(function(w){var wp=wheelWorld(w);w.x=wp.x;w.z=wp.z;w.y=groundH(w.x,w.z)+CFG.r});
-window.ROVER={S:function(){return S},CFG:CFG,setMode:setMode,step:stepPhysics,reset:resetSim,buildWheel:buildWheel,PATH:function(){return PATH},WHEELS:WHEELS};
+window.ROVER={buildLabels:buildLabels,setCamMode:setCamMode,svg:svgDrawing,setExp:function(v){EXPT=v},S:function(){return S},CFG:CFG,setMode:setMode,step:stepPhysics,reset:resetSim,buildWheel:buildWheel,PATH:function(){return PATH},WHEELS:WHEELS};
 requestAnimationFrame(frame);
 </script>
 </body>
