@@ -169,8 +169,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 80px;color:var(--mut);fon
 <script>
 /* ===== Mini Arduino-C interpreter (subset) — runs student code in the browser ===== */
 var ArduinoVM=(function(){
-var TYPES={int:1,long:1,short:1,byte:1,char:1,bool:1,boolean:1,float:1,double:1,void:1,unsigned:1,signed:1,const:1,volatile:1,static:1,uint8_t:1,uint16_t:1,uint32_t:1,int8_t:1,int16_t:1,int32_t:1,size_t:1,String:1,Servo:1,DHT:1,QuadEnc:1,SegLCD:1,LiquidCrystal_I2C:1,Adafruit_NeoPixel:1,WiFiClient:1,WiFiClientSecure:1,PubSubClient:1,LedControl:1,TM1637Display:1,MatrixPanel_I2S_DMA:1,MatrixPanel_I2S_DMA:1};
-var OBJT={DHT:1,LiquidCrystal_I2C:1,Adafruit_NeoPixel:1,WiFiClient:1,WiFiClientSecure:1,PubSubClient:1,LedControl:1,TM1637Display:1,MatrixPanel_I2S_DMA:1,QuadEnc:1,SegLCD:1};
+var TYPES={int:1,long:1,short:1,byte:1,char:1,bool:1,boolean:1,float:1,double:1,void:1,unsigned:1,signed:1,const:1,volatile:1,static:1,uint8_t:1,uint16_t:1,uint32_t:1,int8_t:1,int16_t:1,int32_t:1,size_t:1,String:1,Servo:1,DHT:1,QuadEnc:1,SegLCD:1,Robot:1,LiquidCrystal_I2C:1,Adafruit_NeoPixel:1,WiFiClient:1,WiFiClientSecure:1,PubSubClient:1,LedControl:1,TM1637Display:1,MatrixPanel_I2S_DMA:1,MatrixPanel_I2S_DMA:1};
+var OBJT={DHT:1,LiquidCrystal_I2C:1,Adafruit_NeoPixel:1,WiFiClient:1,WiFiClientSecure:1,PubSubClient:1,LedControl:1,TM1637Display:1,MatrixPanel_I2S_DMA:1,QuadEnc:1,SegLCD:1,Robot:1};
 var FLOATT={float:1,double:1};
 function tokenize(src){
   var t=[],i=0,n=src.length,line=1;
@@ -4856,9 +4856,14 @@ var QCODE='// STM32U083MCT6: count a quadrature encoder while the CPU sleeps, sh
 'QuadEnc enc(CHA, CHB);\n'+
 'SegLCD lcd(5);\n'+
 'long total = 0;                 // signed counts since start (for the REV page)\n'+
-'int page = 0;\n\n'+
+'int page = 0;                   // 0 = RPM, 1 = Hz, 2 = revolutions. The button changes it.\n'+
+'int btnPrev = HIGH;\n'+
+'long lastShown = -99999;        // what the LCD holds now: write only when it changes -> no flicker\n'+
+'int lastPage = -1;\n'+
+'int lastDir = 9;\nunsigned long lastT = 0;\n\n'+
 'void setup() {\n'+
 '  Serial.begin(115200);\n'+
+'  pinMode(BTN, INPUT_PULLUP);\n'+
 '  enc.begin(32768);             // LPTIM1 encoder mode, LSE clock: max input = 32768 / 4 = 8192 Hz per channel\n'+
 '  lcd.begin();\n'+
 '}\n\n'+
@@ -4866,16 +4871,30 @@ var QCODE='// STM32U083MCT6: count a quadrature encoder while the CPU sleeps, sh
 '  LowPower.stop2(WAKE_MS);      // CPU in Stop 2; LPTIM1 and the LCD keep running\n\n'+
 '  int d = enc.delta();          // signed counts since last wake; + means A leads B\n'+
 '  total += d;\n'+
-'  float cps = d * 1000.0 / WAKE_MS;        // counts per second (x4 decoding: 4 counts per pulse)\n'+
+'  unsigned long t = millis();              // measure the real gate time, the wake-up is never exactly 1000 ms\n'+
+'  float gate = t - lastT;\n'+
+'  lastT = t;\n'+
+'  float cps = d * 1000.0 / gate;           // counts per second (x4 decoding: 4 counts per pulse)\n'+
 '  float hz  = abs(cps) / 4.0;              // frequency of one channel\n'+
 '  float rpm = abs(cps) * 60.0 / (PPR * 4.0);\n\n'+
-'  if (d > 0) { lcd.setDir(1); }\n'+
-'  else if (d < 0) { lcd.setDir(-1); }\n'+
-'  else { lcd.setDir(0); }\n\n'+
-'  if (page == 0) { lcd.setUnit(0); lcd.showNumber(rpm, 0); }\n'+
-'  if (page == 1) { lcd.setUnit(1); lcd.showNumber(hz, 1); }\n'+
-'  if (page == 2) { lcd.setUnit(2); lcd.showNumber(abs(total) / (PPR * 4.0), 1); }\n'+
-'  page = (page + 1) % 3;\n\n'+
+'  int b = digitalRead(BTN);                // button: next page (on the press edge only)\n'+
+'  if (b == LOW && btnPrev == HIGH) { page = (page + 1) % 3; }\n'+
+'  btnPrev = b;\n\n'+
+'  // choose what to show, as an integer so that tiny jitter does not change the picture\n'+
+'  long shown = round(rpm);\n'+
+'  int dec = 0;\n'+
+'  if (page == 1) { shown = round(hz * 10); dec = 1; }\n'+
+'  if (page == 2) { shown = round(abs(total) / (PPR * 4.0) * 10); dec = 1; }\n\n'+
+'  int dir = 0;\n'+
+'  if (d > 0) { dir = 1; }\n'+
+'  if (d < 0) { dir = -1; }\n'+
+'  if (dir != lastDir) { lcd.setDir(dir); lastDir = dir; }\n\n'+
+'  if (abs(shown - lastShown) > 1 || page != lastPage) {   // hysteresis of 1 count; the LCD keeps its own memory\n'+
+'    lcd.setUnit(page);\n'+
+'    lcd.showNumber(shown / pow(10, dec), dec);\n'+
+'    lastShown = shown;\n'+
+'    lastPage = page;\n'+
+'  }\n\n'+
 '  Serial.print("RPM="); Serial.print(rpm, 1);\n'+
 '  Serial.print("  f="); Serial.print(hz, 1); Serial.print(" Hz");\n'+
 '  Serial.print("  counts="); Serial.println(d);\n'+
@@ -4884,10 +4903,12 @@ var QCODE='// STM32U083MCT6: count a quadrature encoder while the CPU sleeps, sh
 W7({id:'u083_rpm',lvl:3,ico:'⚙️',only:['stm32u083'],
  t:'นับพัลส์เอนโค้ดเดอร์ A/B แม้ในโหมด Stop → วัดความถี่และ RPM แสดงบน LCD กินไฟต่ำ (แบต 3 V 3000 mAh)§Count A/B encoder pulses even in Stop mode → measure frequency and RPM on a low-power LCD (3 V 3000 mAh battery)',
  d:'ป้อนสัญญาณสี่เหลี่ยม A และ B ที่เหลื่อมกัน 90° เข้าขารับสัญญาณของ LPTIM1 โหมดเอนโค้ดเดอร์ ตัวนับเพิ่มหรือลดตามว่าใครนำ (ได้ทิศทาง) และนับต่อได้ตอนซีพียูหลับใน Stop 2 ทุก 1 วินาทีซีพียูตื่นมาอ่านจำนวนที่นับได้ แปลงเป็นความถี่ รอบต่อนาที และจำนวนรอบ แล้วแสดงบนจอ LCD แบบเซกเมนต์ ลากสไลเดอร์ความเร็ว สลับทิศทาง และเปลี่ยน PPR ในแผงชิ้นส่วน แล้วดูอายุแบตในแผงพลังงานด้านล่าง§Feed 90°-shifted square waves A and B into LPTIM1 in encoder mode. The counter goes up or down depending on who leads (direction!) and keeps counting while the CPU sleeps in Stop 2. Once per second the CPU wakes, reads the counts, converts them to frequency, RPM and revolutions, and shows them on the segment LCD. Use the speed slider, direction and PPR controls in the part panel and watch the battery estimate in the power panel below.',
- roles:{CHA:'di',CHB:'di'},comps:[{c:'qgen',pins:{a:'CHA',b:'CHB'}},{c:'slcd'}],pw:{cap:3000,hw:'bare',bat:'li3v'},
+ roles:{CHA:'di',CHB:'di',BTN:'di'},comps:[{c:'qgen',pins:{a:'CHA',b:'CHB'}},{c:'slcd'},{c:'btn',pin:'BTN'}],pw:{cap:3000,hw:'bare',bat:'li3v'},
  code:QCODE,
  notes:['ลำดับการอ่านสัญญาณ: ถ้า A ขึ้นก่อน B ครึ่งหนึ่งของครึ่งคาบ (เหลื่อม 90°) แปลว่าหมุนทางหนึ่ง ถ้า B ขึ้นก่อนแปลว่าหมุนกลับทาง ตัวนับฮาร์ดแวร์ดูทั้ง 4 ขอบของ A/B (x4) จึงได้ความละเอียด 4 เท่าของ PPR§If A rises a quarter-cycle before B (90° shift) it turns one way; if B leads it turns the other way. The hardware counter looks at all 4 edges of A/B (x4), so resolution is 4 × PPR.',
   'การต่อวงจรทั้งหมดด้วยแบต 3 V: (1) แบต + → VDD (และ VDDA) ผ่านตัวเก็บประจุ 100 nF ทุกคู่ขาไฟ + 4.7 µF รวมหนึ่งตัว (2) แบต − → GND ร่วมกับเอนโค้ดเดอร์ (3) เอนโค้ดเดอร์ A → LPTIM1_IN1, B → LPTIM1_IN2 และดึงขึ้นเป็น 3 V ถ้าเป็น open-collector (4) จอ LCD เซกเมนต์ต่อกับขา COM/SEG ของชิปตรง ๆ และมีตัวเก็บประจุที่ขา VLCD ตามดาต้าชีต (5) คริสตัล 32.768 kHz ต่อขา OSC32 เพื่อให้ LSE เดิน (6) ขา BOOT0 ดึงลงผ่านตัวต้านทาน และเผื่อหัว SWD§Whole circuit on a 3 V battery: (1) battery + → VDD (and VDDA) with a 100 nF capacitor per supply pin pair and one 4.7 µF bulk capacitor; (2) battery − → GND, shared with the encoder; (3) encoder A → LPTIM1_IN1, B → LPTIM1_IN2, with pull-ups to 3 V if open-collector; (4) the segment LCD goes straight to the chip COM/SEG pins, with the capacitor on VLCD that the datasheet asks for; (5) a 32.768 kHz crystal on the OSC32 pins so the LSE runs; (6) BOOT0 pulled low through a resistor, plus an SWD header.',
+  'ใช้ millis() วัดเวลาช่วงนับจริง ไม่ใช้ค่า 1000 ms ตายตัว เพราะการตื่นไม่เคยตรงเป๊ะ มิฉะนั้น RPM จะแกว่งตามความคลาดของเวลา (ของจริงใช้ RTC หรือ LPTIM อีกตัวเป็นฐานเวลา)§Measure the real gate time with millis() instead of assuming 1000 ms; a wake-up is never exact, and otherwise RPM wobbles with the timing error (real designs use the RTC or a second LPTIM as the time base).',
+  'ทำไมจอไม่กระพริบ: จอ LCD แบบเซกเมนต์มีหน่วยความจำของตัวเอง เขียนค่าลงไปครั้งเดียวมันแสดงค้างไว้ให้เอง ซีพียูไม่ต้องตื่นมาวาดซ้ำ จึงเขียนเฉพาะเมื่อค่าเปลี่ยน ใช้จำนวนเต็ม (ปัดเศษ) เพื่อไม่ให้ตัวเลขสั่น และเปลี่ยนหน้า RPM / Hz / จำนวนรอบด้วยปุ่ม ไม่สลับเองตลอดเวลา§Why the display does not flicker: a segment LCD controller has its own memory. Write a value once and it keeps showing it while the CPU sleeps. So write only when the value changes, use rounded integers so the digits do not jitter, and change pages with a button instead of cycling all the time.',
   'ทำไมนับตอนหลับได้: LPTIM ใช้สัญญาณนาฬิกา 32.768 kHz (LSE) ที่เปิดค้างใน Stop ส่วนนาฬิกาหลักของซีพียูดับ ถ้าเลือก PCLK หรือนาฬิกาความเร็วสูงเป็นแหล่งนับ ตัวนับจะหยุดตอนหลับ ลองเปลี่ยน enc.begin(32768) เป็น enc.begin(16000000) แล้วดูว่าค่าหาย§Why it counts while asleep: LPTIM runs from the 32.768 kHz LSE, which stays on in Stop while the CPU clock is off. Choose PCLK or a fast clock as the source and the counter stops when the chip sleeps. Change enc.begin(32768) to enc.begin(16000000) and watch the counts vanish.',
   'ขีดจำกัด: สัญญาณ A/B ต้องไม่เกิน (ความถี่นาฬิกา LPTIM) ÷ 4 = 8,192 Hz ต่อช่องเมื่อใช้ LSE ดังนั้น PPR 100 วัดได้ถึงประมาณ 4,900 RPM ถ้าเกินต้องใช้ PPR น้อยลง หรือใช้ตัวจับเวลาอื่นในโหมด Run§Limit: each of A and B must stay below (LPTIM clock) ÷ 4 = 8,192 Hz with the LSE, so 100 PPR reads up to about 4,900 RPM. Above that use a lower PPR or another timer in Run mode.',
   'ตัวนับเป็น 16 บิต (0–65535) ถ้าหลับนานจนนับเกิน 32768 ระหว่างการอ่านสองครั้ง ผลต่างจะกำกวม ลองตั้ง 6000 RPM แล้วลดเวลาหลับ WAKE_MS ลงครึ่งหนึ่ง หรือใช้ขัดจังหวะตอนตัวนับล้น§The counter is 16-bit (0–65535). If it counts more than 32768 between two reads the difference becomes ambiguous: set 6000 RPM and halve WAKE_MS, or use the overflow interrupt.',
@@ -4897,7 +4918,7 @@ W7({id:'u083_rpm',lvl:3,ico:'⚙️',only:['stm32u083'],
  teach:{think:['ถ้าตัวนับเป็น 16 บิตและตั้ง 6000 RPM ที่ PPR 100 ใน 1 วินาทีนับได้กี่ครั้ง และอ่านค่าผลต่างถูกต้องไหม?§At 6000 RPM and 100 PPR, how many counts arrive in one second, and is the difference read correctly?','ทำไมเลือกอ่านทุก 1 วินาทีแทนอ่านทุก 10 มิลลิวินาที ในแง่ของแบตเตอรี่และความละเอียด?§Why read once per second instead of every 10 ms, in terms of battery and resolution?'],
   challenge:[{q:'ทำให้จอโชว์ "STOP" (แสดง 0) เมื่อ RPM เป็น 0 นานเกิน 5 วินาที แล้วใช้ LowPower.stop2 นานขึ้นเพื่อประหยัดไฟ§Show 0 and sleep longer when RPM has been 0 for more than 5 s'},{q:'เปลี่ยนเป็นวัด RPM เฉลี่ย 4 ครั้งล่าสุดเพื่อให้ตัวเลขนิ่งขึ้น§Average the last 4 RPM readings for a steadier number'},{q:'ตั้ง PPR 600 ที่ 2000 RPM แล้วแก้ให้ใช้งานได้ภายในขีดจำกัด 8,192 Hz§Set 600 PPR at 2000 RPM and fix it to stay inside the 8,192 Hz limit'}],
   real:'เครื่องวัดรอบมอเตอร์และมิเตอร์น้ำ/ไฟที่ใช้แบตเตอรี่นานหลายปี ซีพียูหลับเกือบตลอดเวลา ฮาร์ดแวร์นับแทน§Battery meters and motor speed gauges that last for years: the CPU sleeps almost all the time and hardware does the counting.'},
- parts:[P_U083,P_ENC,P_LIB,P_CAP,P_BB],next:'ต่อ: เปรียบเทียบโหมดประหยัดพลังงาน§Next: compare the low-power modes.'});
+ parts:[P_U083,P_ENC,P_LIB,P_CAP,P_BTN,P_BB],next:'ต่อ: เปรียบเทียบโหมดประหยัดพลังงาน§Next: compare the low-power modes.'});
 
 W7({id:'u083_lp',lvl:2,ico:'🔋',only:['stm32u083'],
  t:'โหมดประหยัดพลังงาน: Run / Sleep / Stop 2 / Standby / Shutdown เทียบอายุแบต 3 V 3000 mAh§Low-power modes: Run / Sleep / Stop 2 / Standby / Shutdown vs a 3 V 3000 mAh battery',
@@ -4920,6 +4941,54 @@ W7({id:'u083_boot',lvl:2,ico:'🧰',only:['stm32u083'],
  notes:['สามทางเข้าบูตโหลดเดอร์: แฟลชว่าง, ขา BOOT0 = 1 (เมื่อ nBOOT_SEL = 0), หรือสั่งกระโดดจากโปรแกรม§Three ways in: empty flash, BOOT0 = 1 (when nBOOT_SEL = 0), or a jump from your own program.','ค่าจากโรงงาน nBOOT_SEL = 1 ทำให้ขา BOOT0 ไม่มีผล ต้องแก้ option byte ด้วย ST-LINK / CubeProgrammer ก่อน เรื่องนี้ทำให้หลายคนสงสัยว่าทำไมกด BOOT0 แล้วไม่เข้าโหมดโหลด§The factory value nBOOT_SEL = 1 makes BOOT0 do nothing. Clear it first with an ST-LINK / CubeProgrammer. This catches many people out.','ใน PCB ของเราควรมี: ปุ่มหรือจัมเปอร์ BOOT0 (ดึงลงด้วยตัวต้านทานเป็นปกติ), ขั้ว USB D+/D− และ/หรือ USART TX/RX, และขา SWD เผื่อไว้§On your own PCB provide a BOOT0 button or jumper (pulled low by default), the USB D+/D− and/or USART TX/RX, and an SWD header.','ตั้งรหัสป้องกันการอ่าน (RDP) ก่อนส่งสินค้า ระดับ 2 ล็อกถาวร ห้ามตั้งโดยไม่ได้ตั้งใจ§Set read-out protection (RDP) before shipping; level 2 is permanent, never set it by accident.'],
  teach:{think:['ทำไมผู้ผลิตตั้งค่าโรงงานให้ไม่สนขา BOOT0 (nBOOT_SEL = 1)?§Why would the factory default ignore the BOOT0 pin (nBOOT_SEL = 1)?'],challenge:[{q:'ตั้ง FLASH_EMPTY = 1 แล้วดูผล§Set FLASH_EMPTY = 1 and read the result'},{q:'ตั้ง nBOOT_SEL = 1 แล้วกดปุ่มค้าง จะเกิดอะไรขึ้น§Set nBOOT_SEL = 1, hold the button, and explain what happens'}],real:'อัปเดตเฟิร์มแวร์ภาคสนามผ่าน USB โดยไม่ต้องใช้ ST-LINK§Field firmware updates over USB without an ST-LINK.'},
  parts:[P_U083,P_BTN,P_LED,P_BB],next:'ต่อ: นับสัญญาณในโหมดหลับ§Next: counting in sleep.'});
+})();
+
+/* ===== Wheeled rover learning labs (flat floor): drive, avoid, line, camera ===== */
+(function(){
+var RP_CH={t:'ชุดตัวถังรถ 2 ล้อขับเคลื่อน + มอเตอร์เกียร์ + ล้อหน้าตาย (2WD chassis kit)§2WD robot chassis kit with gear motors and a caster',q:'2WD robot car chassis kit encoder',e:'2WD robot chassis kit with encoders'};
+var RP_DR={t:'ไดรเวอร์มอเตอร์ TB6612FNG§TB6612FNG motor driver',q:'TB6612FNG motor driver',e:'TB6612FNG motor driver module'};
+var RP_US={t:'อัลตราโซนิก HC-SR04§HC-SR04 ultrasonic sensor',q:'HC-SR04 ultrasonic',e:'HC-SR04 ultrasonic sensor'};
+var RP_IR={t:'เซนเซอร์เส้น IR 3 ตัว (TCRT5000 / KY-033)§3 × IR line sensors (TCRT5000 / KY-033)',q:'TCRT5000 line tracking sensor module',e:'TCRT5000 line sensor'};
+var RP_CAM={t:'กล้องเรียนรู้ เช่น ESP32-CAM หรือ OpenMV / Pixy2 (ตรวจจับสี)§A camera for learning such as ESP32-CAM, OpenMV or Pixy2 (colour tracking)',q:'ESP32-CAM',e:'ESP32-CAM module'};
+var RP_IMU={t:'โมดูลไจโร MPU6050 (บอกทิศหัวรถ)§MPU6050 gyro module (heading)',q:'MPU6050',e:'MPU6050 module'};
+var NOTE_HW='ของจริงต้องมีแหล่งจ่ายไฟมอเตอร์แยกจากไฟของไมโครคอนโทรลเลอร์ (ต่อ GND ร่วม) และตัวเก็บประจุกรองไฟ มอเตอร์ทำให้แรงดันตกและเกิดสัญญาณรบกวนจนชิปรีเซ็ตได้ แบตเตอรี่เลือกตามคำแนะนำผู้ผลิตโครงรถ ตัวจำลองนี้เป็นแบบจำลองฟิสิกส์ง่าย ๆ (ไม่มีการลื่นไถลของล้อ) §A real rover needs a motor supply separate from the MCU supply (common GND) and decoupling capacitors; motors sag the voltage and add noise that can reset the chip. Pick the battery as the chassis maker recommends. This simulator is a simple physics model (no wheel slip).';
+
+W7({id:'rv_drive',lvl:2,ico:'🚗',
+ t:'หุ่นยนต์ล้อ: ขับบนพื้นเรียบ วัดระยะด้วยเอนโค้ดเดอร์ เลี้ยวด้วยไจโร วิ่งเป็นสี่เหลี่ยม§Wheeled rover: drive on a flat floor, measure distance with encoders, turn with a gyro, drive a square',
+ d:'รถขับเคลื่อนสองล้อ (differential drive) ควบคุมด้วย rb.drive(ซ้าย, ขวา) ค่า −255..255 ถ้าสองล้อเท่ากันรถวิ่งตรง ถ้าต่างกันรถเลี้ยว โค้ดนี้ให้รถวิ่งเป็นสี่เหลี่ยมด้าน 60 ซม. โดยวัดระยะจากเอนโค้ดเดอร์และเลี้ยวตามมุมไจโร ดูเส้นสีเขียวที่รถวาดบนพื้น แล้วลองเปลี่ยน SPEED ดูว่ารูปเพี้ยนไหม§A two-wheel differential-drive car is steered with rb.drive(left, right), −255..255. Equal values go straight, different values turn. This code drives a 60 cm square: distance from the encoders, turns from the gyro angle. Watch the green path on the floor and change SPEED to see how the shape drifts.',
+ roles:{},comps:[{c:'rv_open'}],
+ code:'// 2WD rover on a flat floor. 40 encoder ticks per wheel turn, wheel circumference 20.4 cm\nconst int SPEED = 140;\nconst float CM_PER_TICK = 0.51;\nRobot rb(1);\nint side = 0;\n\nvoid goForward(float cm) {\n  rb.resetTicks();\n  rb.drive(SPEED, SPEED);                       // both wheels the same = straight line\n  while (rb.ticksL() * CM_PER_TICK < cm) { delay(5); }\n  rb.stop();\n  delay(300);\n}\n\nvoid turnLeft(int angle) {\n  int start = rb.heading();                    // degrees 0..359, counter-clockwise\n  rb.drive(-100, 100);                         // wheels opposite = spin on the spot\n  while (((rb.heading() - start + 360) % 360) < angle - 17) { delay(5); }   // stop early: the car coasts about 17 degrees\n  rb.stop();\n  delay(300);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  if (side < 4) {\n    goForward(60);\n    turnLeft(90);\n    side++;\n    Serial.print("side "); Serial.print(side);\n    Serial.print("  heading "); Serial.println(rb.heading());\n  } else {\n    rb.stop();\n  }\n}',
+ notes:['หลักการ differential drive: ความเร็วตรงกลางตัวรถ = (ซ้าย + ขวา) ÷ 2 และอัตราเลี้ยว = (ขวา − ซ้าย) ÷ ระยะห่างล้อ ถ้าซ้ายช้ากว่าขวารถเลี้ยวซ้าย§Differential drive: body speed = (left + right) ÷ 2 and turn rate = (right − left) ÷ wheel spacing. Slower left wheel = the car turns left.','เอนโค้ดเดอร์: จานมีช่อง 20 ช่อง นับได้ 40 ครั้งต่อรอบล้อ ระยะ = จำนวนนับ × เส้นรอบวง ÷ 40 ความละเอียด ~0.5 ซม. ต่อ 1 นับ§Encoders: a slotted disc gives 40 ticks per wheel turn. Distance = ticks × circumference ÷ 40, about 0.5 cm per tick.','ทำไมรูปสี่เหลี่ยมไม่เป๊ะ: รถมีความเฉื่อย (หยุดไม่ทันที) และเลี้ยวเกินเล็กน้อย ของจริงยังมีล้อลื่นและมอเตอร์สองข้างแรงไม่เท่ากัน ใช้ไจโรช่วยแก้ทิศ§Why the square is not perfect: the car has inertia and overshoots a little; a real one also has wheel slip and unequal motors. A gyro helps keep the heading.','ลองทำ: ใช้ไจโรประคองให้ตรงระหว่างวิ่ง (ถ้าหัวรถเบี่ยง ให้ปรับความเร็วล้อทีละน้อย) แล้วเทียบกับแบบไม่ใช้§Try this: use the gyro to hold the heading while driving (nudge the wheel speeds when the heading drifts) and compare.',NOTE_HW],
+ teach:{think:['ถ้าสั่ง drive(140, 120) รถจะวิ่งเป็นวงกลมหรือเส้นตรง? รัศมีขึ้นกับอะไร?§With drive(140, 120), does the car move in a circle or a line? What sets the radius?','ทำไมต้องหยุดเลี้ยวก่อนถึงมุมเป้าหมายประมาณ 17 องศา?§Why stop the turn about 17 degrees before the target angle?'],challenge:[{q:'ให้รถวิ่งเป็นสามเหลี่ยมด้านเท่า ด้านละ 80 ซม.§Drive an equilateral triangle, 80 cm per side'},{q:'ให้รถวิ่งเป็นเลข 8 โดยใช้การเลี้ยวแบบวงกลม drive(ซ้าย, ขวา) ต่างกัน§Drive a figure 8 using arcs with different wheel speeds'},{q:'ให้วิ่งเป็นสี่เหลี่ยมแล้วกลับมาจุดเริ่ม และวัดว่าคลาดเท่าไร§Return to the start after the square and measure the error'}],real:'หุ่นยนต์ส่งของในโกดัง รถดูดฝุ่น AGV ใช้หลักการเดียวกัน§Warehouse robots, robot vacuums and AGVs use the same principle.'},
+ parts:[RP_CH,RP_DR,RP_IMU,P_BB],next:'ต่อ: หลบสิ่งกีดขวางด้วยอัลตราโซนิก§Next: avoid obstacles with ultrasonic.'});
+
+W7({id:'rv_avoid',lvl:2,ico:'🧱',
+ t:'หุ่นยนต์ล้อ: หลบสิ่งกีดขวางด้วยอัลตราโซนิก§Wheeled rover: avoid obstacles with ultrasonic',
+ d:'รถวัดระยะข้างหน้าด้วย HC-SR04 (ลำสีส้มในภาพ 3 มิติ) ถ้าใกล้กว่า 30 ซม. ให้ถอยแล้วเลี้ยวสลับซ้ายขวา ดูเส้นทางสีเขียวว่ารถเดินทั่วลานไหม เปลี่ยนแผนที่ A/B ในแผงชิ้นส่วนเพื่อทดสอบ§The car measures the distance ahead with an HC-SR04 (the orange beam in 3D). Closer than 30 cm, it reverses and turns, alternating left and right. Watch the green path to see whether it covers the arena, and switch layout A/B in the part panel.',
+ roles:{},comps:[{c:'rv_free'}],
+ code:'const int STOP_CM = 30;\nRobot rb(1);\nint dirToggle = 1;          // +1 = turn left next, -1 = turn right\n\nvoid setup() {\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  int d = rb.distance();        // cm, 2..250\n  if (d > STOP_CM && rb.bumped() == 0) {      // bumped(): a bumper switch, because a narrow beam misses corners\n    rb.drive(150, 150);         // clear ahead: go\n  } else {\n    rb.stop();\n    Serial.print("obstacle at "); Serial.print(d); Serial.println(" cm");\n    rb.drive(-120, -120);       // back off a little\n    delay(350);\n    rb.drive(-130 * dirToggle, 130 * dirToggle);   // spin away\n    delay(450);\n    dirToggle = -dirToggle;\n  }\n  delay(20);\n}',
+ notes:['HC-SR04 ส่งเสียงความถี่สูงแล้วจับเวลาสะท้อน ระยะ = เวลา × 0.0343 ÷ 2 ซม. ขอบเขตราว 2–400 ซม. มุมกว้างประมาณ 15° ผิวเอียงหรือนุ่มจะสะท้อนไม่ดี§The HC-SR04 sends a high-frequency ping and times the echo: distance = time × 0.0343 ÷ 2 cm, about 2–400 cm, roughly a 15° cone. Slanted or soft surfaces reflect poorly.','ตัวจำลองใช้ลำเดียวตรงหน้าและไม่มีสัญญาณรบกวน ของจริงค่าแกว่ง ควรอ่านหลายครั้งแล้วเอาค่ากลาง (median)§The simulator uses one clean ray straight ahead; real readings jitter, so take several and use the median.','ลำเสียงแคบอาจมองไม่เห็นมุมของสิ่งกีดขวาง จึงมีสวิตช์กันชน (rb.bumped()) เป็นตัวสำรอง§A narrow beam can miss an obstacle corner, so a bumper switch (rb.bumped()) is the backup.',
+  'รถอาจชนขอบเมื่อเลี้ยวตอนอยู่ใกล้กำแพงด้านข้าง เพราะมองไม่เห็นด้านข้าง ลองเพิ่มเซนเซอร์ที่สองหรือหมุนหัวเซนเซอร์ด้วยเซอร์โว§The car can clip a wall while turning because it cannot see sideways; add a second sensor or sweep it on a servo.',NOTE_HW],
+ teach:{think:['ทำไมรถถอยก่อนเลี้ยว?§Why back off before turning?','ถ้าสิ่งกีดขวางเป็นผ้านุ่มหรือเอียง 45° เซนเซอร์จะอ่านอย่างไร?§What would the sensor read for a soft cloth or a surface tilted 45°?'],challenge:[{q:'ให้รถเลือกเลี้ยวข้างที่ว่างกว่า โดยหมุนดูทั้งสองด้านแล้วเปรียบเทียบระยะ§Turn toward the freer side by looking both ways and comparing distances'},{q:'ให้รถชะลอความเร็วเมื่อใกล้สิ่งกีดขวางแทนหยุดกะทันหัน§Slow down smoothly as it approaches instead of stopping abruptly'}],real:'หุ่นยนต์ดูดฝุ่นและรถเข็นอัตโนมัติใช้เซนเซอร์ระยะหลายตัวรอบตัว§Robot vacuums and autonomous carts use several range sensors around the body.'},
+ parts:[RP_CH,RP_DR,RP_US,P_BB],next:'ต่อ: ตามเส้นด้วยเซนเซอร์ IR§Next: follow a line with IR sensors.'});
+
+W7({id:'rv_line',lvl:3,ico:'➰',
+ t:'หุ่นยนต์ล้อ: วิ่งตามเส้นดำด้วยเซนเซอร์ IR 3 ตัว§Wheeled rover: follow a black line with 3 IR sensors',
+ d:'เซนเซอร์ IR ใต้หัวรถ 3 ตัว (ซ้าย กลาง ขวา) ตัวที่เจอสีดำจะเรืองแดงในภาพ 3 มิติ ถ้ากลางเจอเส้นให้ตรง ถ้าซ้ายเจอให้เลี้ยวซ้าย ถ้าขวาเจอให้เลี้ยวขวา ถ้าหลุดเส้นให้หมุนหาทางที่เห็นครั้งล่าสุด เส้นสีเขียวคือทางที่รถวิ่งจริง ลองเพิ่ม SPEED ดูว่าหลุดเส้นที่ความเร็วเท่าไร§Three IR sensors under the nose (left, centre, right); the one over black glows red in 3D. Centre on the line: go straight. Left sees it: turn left. Right sees it: turn right. Lost: spin toward the side where it last saw the line. The green trace is the real path; raise SPEED to find where it loses the line.',
+ roles:{},comps:[{c:'rv_line'}],
+ code:'const int SPEED = 120;\nconst int SLOW = 30;\nRobot rb(1);\nint last = 0;                 // -1 = line was on the left, +1 = on the right\n\nvoid setup() {\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  int l = rb.line(0);          // 1 = sensor is over black\n  int c = rb.line(1);\n  int r = rb.line(2);\n\n  if (c == 1 && l == 0 && r == 0) {\n    rb.drive(SPEED, SPEED);                 // centred: straight\n  } else if (l == 1) {\n    rb.drive(SLOW, SPEED);                  // line drifting left: steer left\n    last = -1;\n  } else if (r == 1) {\n    rb.drive(SPEED, SLOW);                  // line drifting right: steer right\n    last = 1;\n  } else if (c == 1) {\n    rb.drive(SPEED, SPEED);\n  } else {\n    // lost the line: spin toward where we last saw it\n    rb.drive(-70 * -last, -70 * last);\n  }\n  delay(10);\n}',
+ notes:['เซนเซอร์ IR ปล่อยแสงอินฟราเรดและวัดแสงสะท้อน พื้นสว่างสะท้อนมาก พื้นดำสะท้อนน้อย โมดูลส่วนใหญ่มีตัวต้านทานปรับแล้วส่งออกเป็น 0/1 หรือค่าอนาล็อก§An IR sensor emits infrared and measures the reflection: a light floor reflects a lot, black little. Most modules have a trimmer and output 0/1 or an analog level.','กลยุทธ์นี้เป็น "ไปไม่ไป" ซึ่งสั่นซ้ายขวา วิธีที่นุ่มกว่าคือ P-control: ใช้ค่า error จากเซนเซอร์หลายตัว แล้วปรับความเร็วล้อตามสัดส่วน§This strategy is on/off and wobbles; a smoother way is P-control: compute an error from several sensors and steer in proportion.','ความเร็วจำกัดด้วยระยะห่างเซนเซอร์ ความโค้งของเส้น และการตอบสนองของมอเตอร์ เซนเซอร์ไกลจากล้อมากยิ่งเลี้ยวทัน§Speed is limited by sensor spacing, the curvature and motor response; sensors far ahead of the axle see bends earlier.','แสงแดดมีอินฟราเรด ทำให้อ่านผิด ของจริงควรครอบเซนเซอร์และปรับเทียบบนพื้นจริง§Sunlight contains infrared and fools the sensors; shield them and calibrate on the real floor.',NOTE_HW],
+ teach:{think:['ถ้าเส้นกว้างกว่าระยะห่างเซนเซอร์ จะเกิดอะไรขึ้น?§What happens if the line is wider than the sensor spacing?','ทำไมต้องจำว่าเส้นหายไปทางไหนล่าสุด?§Why remember where the line was last seen?'],challenge:[{q:'เขียนให้เป็น P-control: error = ขวา − ซ้าย แล้วใช้ Kp ปรับความเร็ว§Write a P-control: error = right − left, steer with a gain Kp'},{q:'หาความเร็วสูงสุดที่รถยังไม่หลุดเส้นตลอดหนึ่งรอบ§Find the highest speed that still completes a lap without losing the line'},{q:'นับรอบโดยดูว่ากลับมาที่จุดเริ่มกี่ครั้ง (ใช้เอนโค้ดเดอร์)§Count laps using the encoders'}],real:'รถ AGV ในโรงงานวิ่งตามเทปแม่เหล็กหรือเส้นสี§Factory AGVs follow magnetic tape or painted lines.'},
+ parts:[RP_CH,RP_DR,RP_IR,P_BB],next:'ต่อ: ตามลูกบอลด้วยกล้อง§Next: chase a ball with a camera.'});
+
+W7({id:'rv_cam',lvl:3,ico:'🎥',
+ t:'หุ่นยนต์ล้อ: กล้องหาลูกบอลสีแดง หันเข้าหาแล้วขับไปหยุดใกล้ ๆ§Wheeled rover: a camera finds the red ball, turns to it and drives up to it',
+ d:'กล้องบนเสาให้ค่า 3 อย่าง: เห็นบอลไหม (camSee) ตำแหน่งซ้ายขวาในภาพ −100..+100 (camX บวกคือบอลอยู่ทางขวา) และขนาดในภาพ (camSize ยิ่งใกล้ยิ่งใหญ่) รถหมุนหาบอล หันให้บอลอยู่กลางภาพ แล้วขับเข้าไปหยุดเมื่อขนาดถึงเกณฑ์ จอเล็กด้านหลังสนามคือภาพที่กล้องเห็น ลากสไลเดอร์ย้ายบอลในแผงชิ้นส่วนเพื่อทดสอบ§The mast camera reports three values: is the ball visible (camSee), its left-right position in the image −100..+100 (camX; positive means the ball is on the right) and its size in the image (camSize; bigger when closer). The car spins to search, turns until the ball is centred, then drives up and stops at a size threshold. The small screen behind the arena is the camera image. Drag the ball sliders in the part panel to test.',
+ roles:{},comps:[{c:'rv_ball'}],
+ code:'const int STOP_SIZE = 55;     // stop when the ball fills this much of the view\nconst float KP = 1.1;         // steering gain\nRobot rb(1);\n\nvoid setup() {\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  if (rb.camSee() == 0) {\n    rb.drive(-70, 70);                      // ball not visible: spin to search\n  } else {\n    int x = rb.camX();                      // -100 left ... +100 right\n    int size = rb.camSize();                // 0..100\n    if (size >= STOP_SIZE) {\n      rb.stop();                            // close enough\n      Serial.println("arrived");\n    } else {\n      int turn = x * KP;\n      rb.drive(120 + turn, 120 - turn);     // ball on the right -> left wheel faster -> turn right\n    }\n  }\n  delay(20);\n}',
+ notes:['หลักการ: กล้องจริงส่งภาพให้โปรเซสเซอร์ตรวจสีหรือรูปร่าง (ESP32-CAM, OpenMV, Pixy2 ทำให้ในตัว) แล้วส่งเฉพาะ "ตำแหน่งและขนาดของวัตถุ" ให้ไมโครคอนโทรลเลอร์ ซึ่งเป็นสิ่งที่ตัวจำลองนี้ให้ค่า§How it works: a real camera hands the image to a processor that finds a colour or shape (ESP32-CAM, OpenMV and Pixy2 do it on board) and sends the MCU only the object position and size, which is what this simulator gives.','การเลี้ยวตามสัดส่วนกับ error (P-control) ถ้า KP สูงเกินรถจะส่ายไปมา ถ้าต่ำเกินรถเลี้ยวช้าและเสียบอล ลองปรับ§Steering in proportion to the error is P-control: too high a gain makes the car weave, too low and it turns slowly and loses the ball. Tune it.','ขนาดในภาพใช้ประมาณระยะได้ เพราะวัตถุจริงขนาดคงที่ (ลูกบอลกว้าง 8 ซม.) ถ้าขนาดไม่ตรงกับแสงและเงา ของจริงต้องปรับเทียบ§Image size estimates distance because the real object has a fixed size (an 8 cm ball). Lighting and shadows disturb it, so calibrate on the real setup.','ตัวจำลองไม่มีแสง เงา หรือภาพซ้อน จึงง่ายกว่าของจริงมาก และลูกบอลไม่ถูกบัง§The simulator has no lighting, shadows or occlusion, so it is much easier than the real thing, and nothing blocks the ball.',NOTE_HW],
+ teach:{think:['ถ้าบอลอยู่นอกมุมมอง 62° รถจะทำอย่างไร โค้ดนี้จัดการอย่างไร?§If the ball leaves the 62° field of view, what does the car do, and how does this code handle it?','ทำไมต้องหยุดที่ขนาด 55 ไม่ใช่รอให้ชน?§Why stop at size 55 instead of waiting for a bump?'],challenge:[{q:'ให้รถจำว่าบอลหายไปทางซ้ายหรือขวา แล้วหมุนกลับไปทางนั้น§Remember which side the ball vanished on and spin that way'},{q:'ให้รถเข้าไปหยุดห่างจากบอลประมาณ 20 ซม. โดยหาค่า STOP_SIZE ที่เหมาะ§Stop about 20 cm from the ball by finding the right STOP_SIZE'},{q:'เพิ่มการหลบสิ่งกีดขวางด้วยอัลตราโซนิกระหว่างไปหาบอล§Add ultrasonic obstacle avoidance on the way to the ball'}],real:'หุ่นยนต์เก็บผลไม้ เกษตรแม่นยำ และโดรนติดตามวัตถุใช้หลักการเดียวกัน§Fruit-picking robots, precision farming and object-following drones use the same idea.'},
+ parts:[RP_CH,RP_DR,RP_CAM,P_BB],next:'ต่อ: รวมทุกเซนเซอร์เป็นภารกิจเดียว§Next: combine every sensor into one mission.'});
 })();
 
 /* ===== 3D helpers + realistic boards (real header pinouts, USB, chips). Unit = 2.54 mm (one header pitch). ===== */
@@ -6004,10 +6073,152 @@ PT.slcd={nm:'จอ LCD แบบเซกเมนต์ กินไฟต่�
  info:function(p){var s=p.st;return [info(tx('ข้อความบนจอ§Shown on glass'),String(s.txt||'').trim()||'—'),info(tx('หน่วย§Unit'),['RPM','Hz','REV'][s.unit||0]),info('',tx('LCD แบบเซกเมนต์กินไฟระดับไม่กี่ไมโครแอมป์ และยังแสดงค่าได้ขณะชิปหลับ§A segment LCD draws only microamps and keeps showing while the chip sleeps'),'mut')]}};
 })();
 
+/* ===== Wheeled learning rover on a flat floor: differential drive, encoders, ultrasonic, line sensors, camera ===== */
+(function(){
+var H=G3,box=H.box,cyl=H.cyl;
+function tx(s){return SIM.T(s)}
+function info(a,b,c){return [a,b,c||'']}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+var W=200,HH=140,K=0.4,R_BOT=10.5,WB=16,VMAX=35,TPR=40,WR=3.25,CMT=2*Math.PI*WR/TPR;   // cm
+var RECTS={free_a:[[90,45,110,85],[140,85,165,115],[55,95,72,130]],free_b:[[60,40,80,100],[120,20,140,70],[150,90,185,112]]};
+var TRACK=[];for(var i=0;i<72;i++){var a=i/72*Math.PI*2;TRACK.push([100-70*Math.cos(a),70+40*Math.sin(a)])}
+function segDist(px,py,ax,ay,bx,by){var dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,t=l?clamp(((px-ax)*dx+(py-ay)*dy)/l,0,1):0,qx=ax+t*dx-px,qy=ay+t*dy-py;return Math.sqrt(qx*qx+qy*qy)}
+function onLine(x,y){for(var i=0;i<TRACK.length;i++){var a=TRACK[i],b=TRACK[(i+1)%TRACK.length];if(segDist(x,y,a[0],a[1],b[0],b[1])<1.75)return 1}return 0}
+function rects(p){return p.v.scene==='free'?RECTS['free_'+(p.v.lay||'a')]:[]}
+function ball(p){return p.v.scene==='ball'?{x:p.in.bx,y:p.in.by,r:4}:null}
+function hit(p,x,y){if(x<R_BOT||x>W-R_BOT||y<R_BOT||y>HH-R_BOT)return true;
+  var rs=rects(p);for(var i=0;i<rs.length;i++){var r=rs[i],cx=clamp(x,r[0],r[2]),cy=clamp(y,r[1],r[3]);if((cx-x)*(cx-x)+(cy-y)*(cy-y)<R_BOT*R_BOT)return true}
+  var b=ball(p);if(b&&Math.pow(b.x-x,2)+Math.pow(b.y-y,2)<Math.pow(R_BOT+b.r-2,2))return true;return false}
+function reset(p){var s=p.st;s.x=25;s.y=p.v.scene==='open'?35:70;s.th=p.v.scene==='line'?Math.PI/2:0;s.x=p.v.scene==='line'?30:25;s.vl=0;s.vr=0;s.cl=0;s.cr=0;s.tl=0;s.tr=0;s.t=null;s.trail=[[s.x,s.y]];s.bump=0;s.al=0;s.ar=0;s.gyro=0;s.dirty=1}
+function ray(p,ox,oy,dx,dy){var best=250;
+  function tw(v,o,d,lo,hi,perp,po,pd,plo,phi){if(Math.abs(d)<1e-9)return;var t=((d>0?hi:lo)-o)/d;if(t>0){var q=po+pd*t;if(q>=plo&&q<=phi&&t<best)best=t}}
+  tw(0,ox,dx,0,W,0,oy,dy,0,HH);tw(0,oy,dy,0,HH,0,ox,dx,0,W);
+  rects(p).forEach(function(r){var t0=0,t1=1e9,ok=true;[[ox,dx,r[0],r[2]],[oy,dy,r[1],r[3]]].forEach(function(a){if(Math.abs(a[1])<1e-9){if(a[0]<a[2]||a[0]>a[3])ok=false}else{var u=(a[2]-a[0])/a[1],v=(a[3]-a[0])/a[1];if(u>v){var z=u;u=v;v=z}t0=Math.max(t0,u);t1=Math.min(t1,v)}});if(ok&&t0<=t1&&t0>0&&t0<best)best=t0});
+  var b=ball(p);if(b){var fx=ox-b.x,fy=oy-b.y,B=fx*dx+fy*dy,C=fx*fx+fy*fy-b.r*b.r,D=B*B-C;if(D>=0){var t=-B-Math.sqrt(D);if(t>0&&t<best)best=t}}
+  return best}
+function sensors(p){var s=p.st,c=Math.cos(s.th),n=Math.sin(s.th),o={};
+  var d=ray(p,s.x+10*c,s.y+10*n,c,n);o.dist=d>=250?250:Math.max(2,Math.round(d));o.rawd=Math.min(d,250);
+  o.ir=[4.5,0,-4.5].map(function(l){return onLine(s.x+9*c-l*n,s.y+9*n+l*c)});
+  var b=ball(p);o.see=0;o.cx=0;o.size=0;
+  if(b){var cx=s.x+8*c,cy=s.y+8*n,dx=b.x-cx,dy=b.y-cy,f=dx*c+dy*n,sd=-dx*n+dy*c,ang=Math.atan2(sd,f);
+    if(f>3&&Math.abs(ang)<31*Math.PI/180){o.see=1;o.cx=Math.round(clamp(-ang/(31*Math.PI/180)*100,-100,100));o.size=Math.round(clamp(2*Math.atan(b.r/Math.max(f,b.r))/(62*Math.PI/180)*100,0,100))}}
+  return o}
+function adv(p,now){var s=p.st;if(s.x==null)reset(p);if(s.t==null){s.t=now;return}
+  var dt=(now-s.t)/1000;s.t=now;if(!(dt>0))return;dt=Math.min(dt,6);
+  while(dt>0){var h=Math.min(dt,0.02);dt-=h;
+    var k=1-Math.exp(-h/0.12),tl=clamp(s.cl,-255,255)/255*VMAX,tr=clamp(s.cr,-255,255)/255*VMAX;
+    s.vl+=(tl-s.vl)*k;s.vr+=(tr-s.vr)*k;
+    var v=(s.vl+s.vr)/2,w=(s.vr-s.vl)/WB,th2=s.th+w*h,nx=s.x+v*Math.cos(s.th+w*h/2)*h,ny=s.y+v*Math.sin(s.th+w*h/2)*h;
+    s.bump=0;
+    if(hit(p,nx,ny)){s.bump=1;if(!hit(p,s.x,s.y)){nx=s.x;ny=s.y}}
+    if(hit(p,nx,ny)&&hit(p,s.x,s.y)){/* stuck inside: allow rotation only */}else{s.x=nx;s.y=ny}
+    if(!hit(p,s.x,s.y)||true){s.th=th2}
+    s.tl+=s.vl*h/CMT;s.tr+=s.vr*h/CMT;s.al+=s.vl*h/WR;s.ar+=s.vr*h/WR;
+    var L=s.trail[s.trail.length-1];if(Math.pow(s.x-L[0],2)+Math.pow(s.y-L[1],2)>4){s.trail.push([s.x,s.y]);if(s.trail.length>1500)s.trail.shift();s.dirty=1}}
+  s.sn=sensors(p)}
+function deg(th){var d=th*180/Math.PI;return ((d%360)+360)%360}
+function mk(scene,nm){
+ var ctl=[];
+ if(scene==='free')ctl.push({k:'lay',t:'sel',l:'แผนที่สิ่งกีดขวาง§Obstacle layout',o:['a','b'],ol:function(k){return k==='a'?tx('แบบ A§Layout A'):tx('แบบ B§Layout B')},rebuild:true});
+ if(scene==='ball'){ctl.push({k:'bx',t:'range',min:20,max:185,step:1,l:'ตำแหน่งลูกบอล แกน X (ซม.)§Ball position X (cm)',lo:'20',hi:'185'});ctl.push({k:'by',t:'range',min:15,max:125,step:1,l:'ตำแหน่งลูกบอล แกน Y (ซม.)§Ball position Y (cm)',lo:'15',hi:'125'})}
+ ctl.push({k:'reset',t:'pulse',l:'วางรถกลับจุดเริ่ม§Put the rover back at the start'});ctl.push({k:'clr',t:'pulse',l:'ล้างเส้นทางที่รถวิ่ง§Clear the driven path'});
+ return {nm:nm,w:80,d:70,sig:[],rail:{},init:function(sp){return {scene:scene,lay:'a'}},in0:{bx:150,by:70},ctl:ctl,
+ pulse:function(p,k,X){if(k==='reset')reset(p);else if(k==='clr'){p.st.trail=[[p.st.x,p.st.y]];p.st.dirty=1}},
+ build:function(p){var g=new THREE.Group(),FW=W*K,FD=HH*K;p.m.k=K;
+  var arena=new THREE.Group();arena.position.set(0,0,6);g.add(arena);p.m.arena=arena;
+  g.add(box(FW+4,0.8,FD+28,0x242b36,0,0.2,-6+7));
+  var fc=document.createElement('canvas');fc.width=800;fc.height=560;p.m.fc=fc;p.m.ftex=new THREE.CanvasTexture(fc);
+  var fl=new THREE.Mesh(new THREE.PlaneGeometry(FW,FD),new THREE.MeshBasicMaterial({map:p.m.ftex}));fl.rotation.x=-Math.PI/2;fl.position.y=0.62;arena.add(fl);
+  [[0,-FD/2-0.6,FW+2.4,1.2],[0,FD/2+0.6,FW+2.4,1.2]].forEach(function(w){arena.add(box(w[2],2.2,w[3],0x39424f,w[0],1.5,w[1]))});
+  [[-FW/2-0.6],[FW/2+0.6]].forEach(function(w){arena.add(box(1.2,2.2,FD,0x39424f,w[0],1.5,0))});
+  rects(p).forEach(function(r){var cx=(r[0]+r[2])/2*K-FW/2,cz=-((r[1]+r[3])/2*K-FD/2);arena.add(box((r[2]-r[0])*K,3.2,(r[3]-r[1])*K,0x8a6a44,cx,2.2,cz))});
+  if(scene==='ball'){p.m.ball=H.sph?H.sph(1.6,0xe02020,0,2.3,0):null;if(!p.m.ball){p.m.ball=new THREE.Mesh(new THREE.SphereGeometry(1.6,24,16),new THREE.MeshStandardMaterial({color:0xe02020,roughness:.5}))}arena.add(p.m.ball)}
+  // rover (local +X is forward, local -Z is left)
+  var rv=new THREE.Group();arena.add(rv);p.m.rv=rv;
+  rv.add(box(8.8,0.5,7.0,0x2d4a7a,0,1.95,0));                                    // chassis plate
+  rv.add(box(3.4,1.0,2.6,0x3a3a3a,-1.6,2.7,0));                                   // battery holder (no buy button: ask a licensed electrician/tech)
+  rv.add(box(3.0,0.25,2.0,0x1a8a4a,0.9,2.3,0));rv.add(box(1.0,0.3,1.0,0x151515,0.9,2.55,0)); // MCU board + chip
+  rv.add(box(2.2,0.25,1.6,0xc23030,-1.4,3.4,1.5));                                 // motor driver
+  [[-1,-1],[1,1]].forEach(function(o){rv.add(box(2.4,1.3,1.5,0x777f8a,-0.3,1.5,o[0]*2.9))});  // gear motors
+  p.m.wh=[];[-1,1].forEach(function(sd){var w=new THREE.Group();w.position.set(-0.3,1.3,sd*3.9);
+    var tyre=cyl(1.3,1.0,0x1b1b1b,0,0,0,28);tyre.rotation.x=Math.PI/2;w.add(tyre);var hub=cyl(0.7,1.05,0xd0d4da,0,0,0,16);hub.rotation.x=Math.PI/2;w.add(hub);
+    for(var i=0;i<4;i++){var sp=box(0.18,2.3,0.2,0x10141c,0,0,sd*0.55);sp.rotation.z=i*Math.PI/4;w.add(sp)}
+    rv.add(w);p.m.wh.push(w)});
+  rv.add(H.sph?H.sph(0.55,0xbfc4cc,-3.6,0.95,0):box(1,1,1,0xbfc4cc,-3.6,0.95,0));                    // caster ball
+  // ultrasonic (front)
+  rv.add(box(0.5,1.5,3.6,0x1a5fb0,4.4,2.9,0));[-1,1].forEach(function(sd){var e=cyl(0.62,0.6,0xc9cdd3,4.85,2.9,sd*1.0,20);e.rotation.z=Math.PI/2;rv.add(e)});
+  // IR line sensors
+  p.m.ir=[];[1.8,0,-1.8].forEach(function(z){var b=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.4,0.7),new THREE.MeshStandardMaterial({color:0x552222,emissive:0x000000}));b.position.set(3.6,1.4,z);rv.add(b);p.m.ir.push(b)});
+  rv.add(box(1.0,0.2,6.0,0x1a5fb0,3.6,1.75,0));
+  // camera on a mast
+  rv.add(cyl(0.16,2.8,0x9aa0aa,2.6,4.2,0,8));var cam=box(1.6,1.2,1.8,0x202830,2.9,5.7,0);rv.add(cam);var lens=cyl(0.45,0.5,0x0a0a0a,3.8,5.7,0,20);lens.rotation.z=Math.PI/2;rv.add(lens);
+  // beams
+  var bm=new THREE.Mesh(new THREE.BoxGeometry(1,0.12,0.3),new THREE.MeshBasicMaterial({color:0xffa024,transparent:true,opacity:.55}));bm.position.set(5.2,2.9,0);rv.add(bm);p.m.beam=bm;
+  if(scene==='ball'){var gm=new THREE.BufferGeometry(),L=60*K,a2=31*Math.PI/180,pts=[0,0,0,L*Math.cos(a2),0,-L*Math.sin(a2),L*Math.cos(a2),0,L*Math.sin(a2)];
+    gm.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));var fov=new THREE.Mesh(gm,new THREE.MeshBasicMaterial({color:0xffe14a,transparent:true,opacity:.16,side:THREE.DoubleSide}));fov.position.set(3.2,0.75,0);rv.add(fov)}
+  // camera monitor at the back
+  var cv=document.createElement('canvas');cv.width=320;cv.height=200;p.m.cv=cv;p.m.tex=new THREE.CanvasTexture(cv);
+  var mon=new THREE.Group();mon.position.set(0,0,-FD/2-1.5+6);mon.add(box(21,12.5,1,0x111418,0,7.6,-12.5+7));var sc=new THREE.Mesh(new THREE.PlaneGeometry(19.6,12.2/1.0*0.98),new THREE.MeshBasicMaterial({map:p.m.tex}));sc.position.set(0,7.6,-11.95+7);mon.add(sc);g.add(mon);
+  var lg=H.text((scene==='line'?'ดำ = เส้นที่ให้รถตาม · ':'')+'ส้ม = ลำคลื่นอัลตราโซนิก'+(scene==='ball'?' · เหลือง = มุมมองกล้อง':'')+' · เขียว = เส้นทางที่รถวิ่งจริง',34,1.6,{size:.9,color:'#cfd8e4'});lg.position.set(0,0.95,FD/2+5.5+6-6);g.add(lg);
+  reset(p);p.st.dirty=1;p.m.fr=0;
+  return {g:g,pin:{},lbl:'ROVER'}},
+ tick:function(p,X){if(X&&X.now)adv(p,X.now())},
+ rcall:function(p,o,m,a,now){var s=p.st;adv(p,now);if(!s.sn)s.sn=sensors(p);
+  switch(m){
+   case 'drive':s.cl=+a[0]||0;s.cr=+a[1]||0;return 0;
+   case 'stop':s.cl=0;s.cr=0;return 0;
+   case 'distance':return s.sn.dist;
+   case 'line':return s.sn.ir[clamp(a[0]|0,0,2)];
+   case 'camSee':return s.sn.see;case 'camX':return s.sn.cx;case 'camSize':return s.sn.size;
+   case 'ticksL':return Math.floor(s.tl);case 'ticksR':return Math.floor(s.tr);
+   case 'resetTicks':s.tl=0;s.tr=0;return 0;
+   case 'heading':return Math.round(deg(s.th));
+   case 'bumped':return s.bump?1:0}
+  return 0},
+ vis:function(p){var s=p.st,m=p.m;if(!m.rv||s.x==null)return;var FW=W*K,FD=HH*K;
+  m.rv.position.set(s.x*K-FW/2,0.62,-(s.y*K-FD/2));m.rv.rotation.y=s.th;
+  m.wh[0].rotation.z=-(s.al||0);m.wh[1].rotation.z=-(s.ar||0);
+  var sn=s.sn||sensors(p);m.beam.scale.x=sn.rawd*K;m.beam.position.x=5.2+sn.rawd*K/2;m.beam.material.opacity=sn.rawd>=250?0.15:0.6;
+  m.ir.forEach(function(b,i){b.material.emissive.setHex(sn.ir[i]?0xff2020:0x000000);b.material.color.setHex(sn.ir[i]?0xff5555:0x552222)});
+  var bl=ball(p);if(bl&&m.ball)m.ball.position.set(bl.x*K-FW/2,2.3,-(bl.y*K-FD/2));
+  m.fr=(m.fr||0)+1;if(m.fr%3)return;
+  var c=m.fc.getContext('2d');
+  if(!m.stat||m.statKey!==(p.v.lay||'')){var st=document.createElement('canvas');st.width=800;st.height=560;var q=st.getContext('2d');
+    q.fillStyle='#d8dce1';q.fillRect(0,0,800,560);q.strokeStyle='rgba(0,0,0,.10)';q.lineWidth=1;for(var x=0;x<=W;x+=20){q.beginPath();q.moveTo(x*4,0);q.lineTo(x*4,560);q.stroke()}for(var y=0;y<=HH;y+=20){q.beginPath();q.moveTo(0,y*4);q.lineTo(800,y*4);q.stroke()}
+    if(p.v.scene==='line'){q.strokeStyle='#111';q.lineWidth=14;q.lineJoin='round';q.beginPath();TRACK.forEach(function(t,i){var X=t[0]*4,Y=(HH-t[1])*4;if(i)q.lineTo(X,Y);else q.moveTo(X,Y)});q.closePath();q.stroke()}
+    rects(p).forEach(function(r){q.fillStyle='#8a6a44';q.fillRect(r[0]*4,(HH-r[3])*4,(r[2]-r[0])*4,(r[3]-r[1])*4)});
+    var sy=p.v.scene==='open'?35:70;q.fillStyle='rgba(30,120,60,.25)';q.beginPath();q.arc(25*4,(HH-sy)*4,30,0,7);q.fill();q.fillStyle='#1d6b3a';q.font='bold 22px Arial';q.fillText('START',(p.v.scene==='line'?30:25)*4-28,(HH-sy)*4+8);
+    m.stat=st;m.statKey=p.v.lay||''}
+  if(s.dirty||bl||!m.lastDraw){c.drawImage(m.stat,0,0);
+    if(bl){c.fillStyle='#e02020';c.beginPath();c.arc(bl.x*4,(HH-bl.y)*4,16,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke()}
+    c.strokeStyle='#1fae5a';c.lineWidth=5;c.lineJoin='round';c.beginPath();s.trail.forEach(function(t,i){var X=t[0]*4,Y=(HH-t[1])*4;if(i)c.lineTo(X,Y);else c.moveTo(X,Y)});c.stroke();
+    m.ftex.needsUpdate=true;s.dirty=0;m.lastDraw=1}
+  // camera view
+  var v=m.cv.getContext('2d'),Wv=320,Hv=200;var gr=v.createLinearGradient(0,0,0,Hv);gr.addColorStop(0,'#8fb4d6');gr.addColorStop(0.42,'#cfd8e2');gr.addColorStop(0.43,'#aab0b8');gr.addColorStop(1,'#d8dce1');v.fillStyle=gr;v.fillRect(0,0,Wv,Hv);
+  if(p.v.scene==='ball'){if(sn.see){var rr=Math.max(5,sn.size/100*Wv*0.5),cx=Wv/2-sn.cx/100*Wv/2,cy=Hv*0.43+rr*0.9;v.fillStyle='#e02020';v.beginPath();v.arc(cx,cy,rr,0,7);v.fill();v.strokeStyle='#39ff7a';v.lineWidth=3;v.strokeRect(cx-rr-4,cy-rr-4,rr*2+8,rr*2+8);v.fillStyle='#39ff7a';v.font='bold 16px Arial';v.fillText('x='+sn.cx+'  size='+sn.size,8,Hv-10)}else{v.fillStyle='#ffef8a';v.font='bold 20px Arial';v.fillText('ไม่เห็นลูกบอล',90,Hv-12)}}
+  else{v.fillStyle='rgba(0,0,0,.45)';v.font='bold 16px Arial';v.fillText('กล้อง (ใช้ในแลปกล้อง)',8,Hv-10)}
+  v.strokeStyle='rgba(0,0,0,.35)';v.lineWidth=1;v.beginPath();v.moveTo(Wv/2,0);v.lineTo(Wv/2,Hv);v.moveTo(0,Hv*.43);v.lineTo(Wv,Hv*.43);v.stroke();
+  m.tex.needsUpdate=true},
+ info:function(p){var s=p.st,sn=s.sn||{dist:0,ir:[0,0,0],see:0,cx:0,size:0},o=[];
+  o.push(info(tx('ระยะอัลตราโซนิก§Ultrasonic distance'),sn.dist>=250?tx('ไกลเกิน§out of range'):sn.dist+' cm'));
+  if(p.v.scene==='line')o.push(info(tx('เซนเซอร์เส้น ซ้าย·กลาง·ขวา§Line sensors L·C·R'),sn.ir.join(' · ')+'  (1 = เจอสีดำ§on black)'));
+  if(p.v.scene==='ball')o.push(info(tx('กล้อง§Camera'),sn.see?('x='+sn.cx+'  size='+sn.size):tx('ไม่เห็น§not visible')));
+  o.push(info(tx('เอนโค้ดเดอร์ ซ้าย / ขวา§Encoders L / R'),Math.floor(s.tl||0)+' / '+Math.floor(s.tr||0)+' ticks'));
+  o.push(info(tx('ทิศหัวรถ (ไจโร)§Heading (gyro)'),Math.round(deg(s.th||0))+'°'));
+  o.push(info(tx('ตำแหน่งจริง (ผู้สอนเห็นเท่านั้น)§True position (teacher view only)'),Math.round(s.x||0)+', '+Math.round(s.y||0)+' cm'));
+  if(s.bump)o.push(info(tx('สถานะ§Status'),tx('ชน! ล้อหมุนแต่รถไม่ขยับ§Bump! Wheels spin but the rover cannot move'),'err'));
+  return o}};
+}
+PT.rv_open=mk('open','หุ่นยนต์ล้อบนพื้นเรียบ (ลานเปล่า)§Wheeled rover on a flat floor (open arena)');
+PT.rv_free=mk('free','หุ่นยนต์ล้อ + ลานสิ่งกีดขวาง§Wheeled rover + obstacle arena');
+PT.rv_line=mk('line','หุ่นยนต์ล้อ + สนามเส้นดำ§Wheeled rover + black line track');
+PT.rv_ball=mk('ball','หุ่นยนต์ล้อ + กล้อง + ลูกบอลแดง§Wheeled rover + camera + red ball');
+})();
+
 /* ===== Circuit: turn a lab's component list into parts (electrical) and a laid-out 3D scene with real wires ===== */
 var CIRC=(function(){
 var H=G3;
-var ALIAS={qgen:'qgen',slcd:'slcd',led:'led',btn:'btn',pot:'pot',ldr:'ldr',temp:'temp',soil:'soil',us:'us',servo:'servo',relay:'relay',motor:'motor',buzzer:'buzzer',pir:'pir',rgb:'rgb',seg7:'seg7',ntc:'ntc',dht:'dht',lcd:'lcd',neo:'neo',joy:'joy',enc:'enc',ir:'ir',flame:'flame',gas:'gas',sound:'sound',keypad4:'keypad4',keypad3:'keypad3',dmx:'dmx',dmxl:'dmxl',hmi:'hmi',hub:'hub',seg4:'seg4',vsrc:'vsrc',tm1637:'tm1637'};
+var ALIAS={rv_open:'rv_open',rv_free:'rv_free',rv_line:'rv_line',rv_ball:'rv_ball',qgen:'qgen',slcd:'slcd',led:'led',btn:'btn',pot:'pot',ldr:'ldr',temp:'temp',soil:'soil',us:'us',servo:'servo',relay:'relay',motor:'motor',buzzer:'buzzer',pir:'pir',rgb:'rgb',seg7:'seg7',ntc:'ntc',dht:'dht',lcd:'lcd',neo:'neo',joy:'joy',enc:'enc',ir:'ir',flame:'flame',gas:'gas',sound:'sound',keypad4:'keypad4',keypad3:'keypad3',dmx:'dmx',dmxl:'dmxl',hmi:'hmi',hub:'hub',seg4:'seg4',vsrc:'vsrc',tm1637:'tm1637'};
 function copy(o){var r={};Object.keys(o||{}).forEach(function(k){r[k]=o[k]});return r}
 function resetState(p){p.st={};if(p.type==='lcd'&&p.drawLcd){p.st.buf=[' '.repeat(16).split(''),' '.repeat(16).split('')];p.st.bl=1;p.st.cx=0;p.st.cy=0;p.drawLcd()}}
 /* ---- parts (no 3D needed; used by the simulator) ---- */
@@ -6304,6 +6515,7 @@ var hw={
   objNew:function(o){
     if(o.obj==='PubSubClient'){o.connected=0;o.st=-1;o.host='';o.port=1883;return}
     if(o.obj==='WiFiClientSecure'||o.obj==='WiFiClient'){o.ca=0;o.cert=0;o.key=0;return}
+    if(o.obj==='Robot'){o.part=Sx.parts.filter(function(p){return /^rv_/.test(p.type)&&!p.dead})[0]||null;return}
     if(o.obj==='QuadEnc'){o.part=partOfType('qgen');o.on=0;o.last=0;Sx.qenc=o;return}
     if(o.obj==='SegLCD'){o.part=partOfType('slcd');Sx.slcd=o;return}
     if(o.obj==='TM1637Display'){o.part=partOfType('tm1637',o.args[0]);return}
@@ -6327,6 +6539,7 @@ var hw={
         case 'subscribe':if(!o.connected)return 0;if(NET.subs.indexOf(String(a[0]))<0)NET.subs.push(String(a[0]));netLog('sys','SUBSCRIBE',String(a[0]));return 1;
         case 'unsubscribe':return 1}
       return 0}
+    if(o.obj==='Robot'){if(!p||!p.def.rcall)return 0;return p.def.rcall(p,o,m,a,hw.now())}
     if(o.obj==='QuadEnc'){if(!p||!p.def.qcall)return 0;return p.def.qcall(p,o,m,a,hw.now())}
     if(o.obj==='SegLCD'){if(!p||!p.def.hubCall)return 0;return p.def.hubCall(p,o,m,a)}
     if(o.obj==='TM1637Display'){if(!p||!p.def.hubCall)return 0;return p.def.hubCall(p,o,m,a)}
