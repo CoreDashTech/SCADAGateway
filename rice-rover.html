@@ -49,6 +49,15 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 #big .tree button{display:block;width:100%;text-align:left;margin:2px 0;font-size:12px;padding:4px 8px}
 #big .tree h5{margin:8px 0 2px;color:var(--ac);font-size:11px}
 #big .ex{border-left:3px solid var(--ac);padding:2px 10px;margin:6px 0}#big .ex code{color:#ffd28a}
+#asm{top:var(--th,58px);right:8px;width:300px;max-height:calc(100% - var(--th,58px) - 16px);overflow:auto;display:none}
+body.asm #asm{display:block}body.asm #ctl,body.asm #pips,body.asm #gr,body.asm #mm{display:none!important}
+#asm .ar{border-top:1px solid var(--ln);padding:5px 0}#asm .ar.sel{background:rgba(255,210,74,.08)}#asm .an{display:flex;justify-content:space-between;gap:6px;font-size:12.5px}
+#asm .st{font-size:11px;color:var(--mu)}#asm .st.ok{color:var(--ok)}#asm .st.out{color:#ffb347}
+#asm .al{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}#asm .al button{font-size:11px;padding:2px 8px}#asm .al button.off{border-color:#ffb347;color:#ffb347}
+#aDet{background:rgba(255,210,74,.07);border:1px solid rgba(255,210,74,.35);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:12px;line-height:1.45}#aDet h5{margin:0 0 4px;font-size:13px;color:#ffd24a}#aDet b{color:#ffd28a}#aDet .w{color:#ff9f8f}
+#aMsg{min-height:16px;color:#ffb347;font-size:12px;margin:4px 0}#aProg{font-size:12px;margin:4px 0}
+#hov{position:fixed;display:none;pointer-events:none;z-index:4;background:rgba(10,22,16,.92);border:1px solid #ffd24a;color:var(--tx);padding:2px 8px;border-radius:8px;font-size:11px}
+@media(max-width:640px){#asm{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46%}}
 @media(max-width:700px){#big .fl{flex-direction:column}#big .tree{width:auto;max-height:28%;border-right:0;border-bottom:1px solid var(--ln)}}
 .mu{color:var(--mu)}.sm{font-size:11.5px}
 @media (max-width:900px){#tel,#ctl{width:min(270px,46vw);font-size:12px}.pip{width:96px;height:62px}#gr{display:none}#joy{display:block}#mmc{width:120px;height:120px}}
@@ -64,7 +73,7 @@ input[type=range]{width:100%;accent-color:var(--ac)}
   <select id="sTs"><option value="0.1">×0.1</option><option value="0.25">×0.25</option><option value="1" selected>×1</option><option value="3">×3</option><option value="10">×10</option></select>
   <select id="sCam"><option value="chase" data-k="vChase"></option><option value="top" data-k="vTop"></option><option value="plant" data-k="vPlant"></option><option value="orbit" data-k="vOrbit"></option><option value="cockpit" data-k="vCock"></option></select>
   <button id="bTel" data-k="tel"></button><button id="bCtl" data-k="ctl"></button>
-  <button id="bExp" data-k="expBtn"></button><button id="bDraw" data-k="drawBtn"></button><button id="bPl" data-k="plBtn"></button><button id="bBom" data-k="bomBtn"></button><button id="bFw" data-k="fwBtn"></button><button id="bInfo">ⓘ</button><button id="bLang">EN</button>
+  <button id="bExp" data-k="expBtn"></button><button id="bDraw" data-k="drawBtn"></button><button id="bPl" data-k="plBtn"></button><button id="bBom" data-k="bomBtn"></button><button id="bFw" data-k="fwBtn"></button><button id="bEl" data-k="elBtn"></button><button id="bInfo">ⓘ</button><button id="bLang">EN</button>
 </div>
 
 <div id="warn"></div>
@@ -97,6 +106,12 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 <div id="mm" class="pn"><canvas id="mmc" width="344" height="344"></canvas></div>
 <div id="joy"><i></i></div>
 
+<div id="asm" class="pn">
+  <h4 id="aT"></h4>
+  <div class="row"><button id="aOut"></button><button id="aIn"></button><button id="aStop"></button></div>
+  <div id="aProg"></div><div id="aMsg"></div><div id="aDet"></div><div id="aList"></div><p class="mu sm" id="aHelp"></p>
+</div>
+<div id="hov"></div>
 <div id="lbls"></div>
 <div id="big"><div class="box"><div class="hd"><b id="bigT"></b><span id="bigA"></span><button id="bigX">✕</button></div><div class="bd" id="bigB"></div></div></div>
 <div id="info"><div class="box" id="infoBox"></div></div>
@@ -122,7 +137,7 @@ var TX={
  hWh:['ล้อและโคลน','Wheels and mud'],slip:['สลิปล้อ FL FR RL RR','Slip FL FR RL RR'],sink:['จมโคลน (เฉลี่ย)','Sinkage (mean)'],mud:['ความลึกโคลนใต้รถ','Mud depth here'],trac:['แรงฉุดรวม','Total thrust'],rr:['แรงต้านการกลิ้ง','Rolling resistance'],
  hPw:['พลังงานและแรงม้า','Power and horsepower'],pe:['กำลังไฟฟ้า','Electric power'],ph:['กำลังกล (แรงม้า)','Mechanical (hp)'],phm:['แรงม้าสูงสุดที่ใช้','Peak hp used'],rated:['มอเตอร์รวม (สูงสุด)','Motors total (peak)'],
  hBat:['แบตเตอรี่','Battery'],soc:['ความจุคงเหลือ','State of charge'],volt:['แรงดัน / กระแส','Voltage / current'],tmp:['อุณหภูมิแบต','Battery temp'],left:['ใช้งานได้อีก','Time left'],
- hWork:['งานดำนา','Transplanting'],area:['พื้นที่ปักดำ','Area planted'],plants:['จำนวนกอ','Hills planted'],qual:['ปักสำเร็จ','Planting success'],en:['พลังงานที่ใช้','Energy used'],kpr:['พลังงานต่อไร่','Energy per rai'],rate:['ความเร็วงาน','Work rate'],time:['เวลา','Time'],
+ hWork:['งานดำนา','Transplanting'],area:['พื้นที่ปักดำ','Area planted'],plants:['จำนวนกอ','Hills planted'],cov:['ครอบคลุมพื้นที่ปลูก','Planted coverage'],qual:['ปักสำเร็จ','Planting success'],en:['พลังงานที่ใช้','Energy used'],kpr:['พลังงานต่อไร่','Energy per rai'],rate:['ความเร็วงาน','Work rate'],time:['เวลา','Time'],
  cf:['หน้า','Front'],cr:['หลัง','Rear'],cl:['ซ้าย','Left'],cR:['ขวา','Right'],cb:['มุมสูงสังเคราะห์','Synthetic bird-eye'],
  stuck:['ติดหล่ม! ล้อฟรี ลองถอยหลังช้า ๆ หรือเปลี่ยนล้อ/ลดน้ำหนัก','STUCK! wheels spinning. Reverse gently, or change wheels / reduce load'],
  lowb:['แบตเหลือน้อย — ระบบกำลังลดกำลัง','Battery low: power is being limited'],done:['ดำนาครบแปลงแล้ว','Field finished'],
@@ -131,8 +146,8 @@ var TX={
  wCage:['ล้อเหล็กหนามแคบ (cage)','Narrow steel cage wheel'],wWide:['ล้อเหล็กหนามกว้าง','Wide steel cage wheel'],wPad:['ล้อพายใบใหญ่','Paddle wheel'],wRub:['ล้อยางการเกษตร','Rubber ag tyre'],wFlt:['ล้อลอย (ทุ่นใหญ่)','Floating drum wheel'],
  kSoft:['โคลนเหลวลึก','Soft deep mud'],kNorm:['โคลนปกติ','Normal paddy mud'],kFirm:['ดินแห้งหมาด','Drained, firm soil'],
  m:['เมตร','m'],rai:['ไร่','rai'],
- bomBtn:['ราคา','Cost'],fwBtn:['เฟิร์มแวร์','Firmware'],
- home:['← หน้าหลัก','← Home'],vPlant:['ซูมหัวดำนา','Planter zoom'],expBtn:['แยกชิ้นส่วน','Explode'],drawBtn:['เขียนแบบ','Drawings'],plBtn:['หลักการดำนา','How it plants'],
+ bomBtn:['ราคา','Cost'],elBtn:['วงจร/โค้ด STM32 (ล็อก)','STM32 circuit/code (locked)'],fwBtn:['เฟิร์มแวร์','Firmware'],
+ home:['← หน้าหลัก','← Home'],vPlant:['ซูมหัวดำนา','Planter zoom'],expBtn:['ถอด/ประกอบ','Disassemble'],drawBtn:['เขียนแบบ','Drawings'],plBtn:['หลักการดำนา','How it plants'],
  mat:['แผ่นกล้าคงเหลือ','Seedling mat left'],outmat:['แผ่นกล้าหมด! กดเติมแผ่นกล้า','Out of seedlings! Press refill'],
  hill:['ระยะกอ (ปักใหม่ทั้งแปลง)','Hill spacing (restarts field)'],refill:['เติมแผ่นกล้า','Refill seedling mat'],hPlant:['หัวดำนา','Planter head']
 };
@@ -149,7 +164,7 @@ var SOILS={soft:{name:'kSoft',kz:55,c:2.5,phi:.20,depth:1.3},norm:{name:'kNorm',
 var BATTS=[2.4,4.8,7.2,9.6];
 var CFG={wheel:'cage',r:.34,b:.16,soil:'norm',load:30,batt:4.8,pmot:1000,vlim:.7,gnss:'fix',planter:false,mode:'manual',ts:1,cam:'chase'};
 var HPM=1080;/* hills per seedling mat strip (approx.) */
-var G=9.81,FIELD=40,HALF=20,ROWS=6,ROWSP=.30,HILLSP=.16,TRACK=1.5,WBASE=1.2,LANEW=ROWS*ROWSP;
+var G=9.81,FIELD=40,HALF=20,ROWS=6,ROWSP=.30,HILLSP=.16,TRACK=1.5,WBASE=1.2,LANEW=ROWS*ROWSP,GC=.12,EDGE=HALF-.3,PDX=1.62;
 /* ================= noise / terrain ================= */
 function hash(i,j){var n=Math.sin(i*127.1+j*311.7)*43758.5453;return n-Math.floor(n)}
 function vn(x,z){var i=Math.floor(x),j=Math.floor(z),fx=x-i,fz=z-j,u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz);
@@ -265,7 +280,7 @@ function clumpGeom(len,nb,detail){var pos=[],col=[];
  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();return g}
 var clumpMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8,side:THREE.DoubleSide});
 /* planted rice clumps */
-var MAXP=36000,seedMesh=new THREE.InstancedMesh(clumpGeom(.17,5,1),clumpMat,MAXP);
+var MAXP=50000,seedMesh=new THREE.InstancedMesh(clumpGeom(.17,5,1),clumpMat,MAXP);
 seedMesh.count=0;seedMesh.castShadow=false;seedMesh.frustumCulled=false;scene.add(seedMesh);
 var seedTmp=new THREE.Object3D(),seedCol=new THREE.Color();
 
@@ -300,6 +315,7 @@ var EXG=[];function grp(name,off){var g=new THREE.Group();body.add(g);EXG.push({
  box(1.3,.03,1.5,MAT.steel,0,.57,.1);
  /* axles / motor housings at wheels */
  [[.75,.6],[-.75,.6],[.75,-.6],[-.75,-.6]].forEach(function(p){cyl(.09,.09,.22,MAT.frame,p[0]*.82,.52,p[1],null).rotation.z=Math.PI/2;box(.5,.07,.07,MAT.frame,p[0]*.62,.52,p[1])});
+ cyl(.026,.026,.34,MAT.steel,0,.96,.1,null);
  /* battery box */
  grp(['แบตเตอรี่ 48 V','48 V battery'],[0,.55,.25]);
  var bb=box(.7,.26,.55,MAT.batt,0,.74,.05);parts.batt=bb;
@@ -317,8 +333,8 @@ var EXG=[];function grp(name,off){var g=new THREE.Group();body.add(g);EXG.push({
  var hood=box(.8,.1,.55,MAT.body,0,.93,.68);hood.scale.set(1,1,1);box(.8,.16,.04,MAT.body,0,.86,.95);
  box(.04,.3,.5,MAT.body,.38,.72,.68);box(.04,.3,.5,MAT.body,-.38,.72,.68);
  /* GNSS mast + antenna + beacon */
- grp(['เสา GNSS RTK','GNSS RTK mast'],[.9,.9,.5]);
- cyl(.015,.015,.75,MAT.steel,0,1.3,.1);cyl(.075,.075,.035,MAT.dark,0,1.69,.1);var ant=cyl(.06,.06,.02,MAT.steel,0,1.715,.1);
+ grp(['เสา GNSS RTK','GNSS RTK mast'],[0,.55,0]);
+ cyl(.018,.018,.75,MAT.steel,0,1.3,.1);cyl(.075,.075,.035,MAT.dark,0,1.69,.1);var ant=cyl(.06,.06,.02,MAT.steel,0,1.715,.1);
  var bc=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),MAT.led(0xff8800));bc.position.set(.3,1.0,-.5);EXG[2].g.add(bc);parts.beacon=bc;
  /* IMU */
  CUR=EXG[2].g;
@@ -391,6 +407,9 @@ function buildWheel(){
    var dr=new THREE.Mesh(new THREE.CylinderGeometry(r,r,b,30),new THREE.MeshStandardMaterial({color:0xd9dde0,roughness:.5,metalness:.3}));dr.rotation.z=Math.PI/2;dr.castShadow=true;spin.add(dr);
    for(var l3=0;l3<12;l3++){var a4=l3/12*Math.PI*2,fn=new THREE.Mesh(new THREE.BoxGeometry(b+.02,.05,.02),MAT.frame);fn.position.set(0,Math.sin(a4)*(r+.02),Math.cos(a4)*(r+.02));fn.rotation.x=-a4+Math.PI/2;spin.add(fn)}
   }
+  var fl=new THREE.Mesh(new THREE.CylinderGeometry(.10,.10,.025,20),MAT.frame);fl.rotation.z=Math.PI/2;fl.position.x=-side*(b/2+.03);spin.add(fl);
+  for(var bi=0;bi<6;bi++){var ba=bi/6*Math.PI*2,bh=new THREE.Mesh(new THREE.CylinderGeometry(.011,.011,.02,6),MAT.steel);bh.rotation.z=Math.PI/2;bh.position.set(-side*(b/2+.05),Math.sin(ba)*.07,Math.cos(ba)*.07);spin.add(bh)}
+  var nut=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.03,6),MAT.steel);nut.rotation.z=Math.PI/2;nut.position.x=side*(b/2+.04);spin.add(nut);
   wheelGroups.push({root:root,spin:spin,ang:0,sink:0,y:0,slip:0,w:0,W:0,thrust:0,Rr:0,Tm:0,tau:0,x:0,z:0,side:side,front:p.z>0?1:-1,idx:idx});
  });
  wheelCfgKey=CFG.wheel+CFG.r+CFG.b;
@@ -400,13 +419,13 @@ var S;
 function massTotal(){var W=WHEELS[CFG.wheel],wm=W.mass*(CFG.r/W.r)*(CFG.b/W.b)*.5+W.mass*.5;return 150+4*wm+CFG.batt*8.5+(CFG.planter?35:22)+CFG.load}
 function resetSim(){
  var x0=-LANEW*9.5+.0;
- S={x:-17.1,z:-18.4,th:0,v:0,yr:0,rootY:0,pitch:0,roll:0,ax:0,ay:0,az:G,vzY:0,lastRootY:0,
+ S={x:-15.35,z:-17.86,th:0,v:0,yr:0,rootY:0,pitch:0,roll:0,ax:0,ay:0,az:G,vzY:0,lastRootY:0,
   t:0,E:0,Ebat:0,soc:1,Vb:51.2,Ib:0,Tb:33,peakHp:0,Pe:0,Pm:0,thrust:0,rr:0,
   plants:0,missed:0,placed:0,odo:0,plantD:0,armPh:0,plantH:0,used:0,forkAct:0,noMat:false,mode:CFG.mode,wp:0,path:[],trail:[],
   uT:0,uS:0,stuck:0,done:false,
   gnss:{e:0,n:0,h:0,nx:0,nz:0,t:0,ex:0,ez:0},
   kbd:{f:0,b:0,l:0,r:0},joy:{x:0,y:0},hist:[],histT:0,mudHere:.17,sinkM:0,avgSlip:0,quality:100};
- plantGrid=new Uint8Array(Math.ceil(FIELD/HILLSP/1)*Math.ceil(FIELD/ROWSP));
+ plantGrid=new Uint8Array(Math.ceil(FIELD/GC)*Math.ceil(FIELD/GC));S.refills=0;S.plim=0;
  plantCv.clear&&plantCv.clear();pctx.fillStyle='#2a3a1e';pctx.fillRect(0,0,400,400);
  seedMesh.count=0;
  buildPath();wheelGroups.forEach(function(w){w.ang=0;w.w=0});
@@ -414,9 +433,17 @@ function resetSim(){
 var plantGrid,plantCv={},pcv=document.createElement('canvas');pcv.width=pcv.height=400;var pctx=pcv.getContext('2d');
 /* path for auto mode: lanes along z, alternating */
 var PATH=[];
-function buildPath(){PATH=[];var n=Math.floor((HALF*2-3)/LANEW);for(var i=0;i<n;i++){var x=-17.1+i*LANEW,up=(i%2===0),za=-17.4,zb=17.4;
-  var a=up?za:zb,b=up?zb:za;if(i===0)PATH.push({x:x,z:a,plant:false,lane:false});PATH.push({x:x,z:b,plant:true,lane:true,ax:x,az:a});
-  if(i<n-1)PATH.push({x:x+LANEW,z:b,plant:false,lane:false})}
+function buildPath(){PATH=[];var E=EDGE,H=3.6,Zi=E-H,n=18,LAN=2*(Zi-.75)/(n-1),zt=17.86;
+ /* 1) interior lanes (planter stops at the headland boundary) */
+ for(var i=0;i<n;i++){var x=-(Zi-.75)+i*LAN,up=(i%2===0),a=up?-zt:zt,b=up?zt:-zt;
+  if(i===0)PATH.push({x:x,z:a,plant:false,lane:false});
+  PATH.push({x:x,z:b,plant:true,lane:true,ax:x,az:a,lim:Zi+.2});
+  if(i<n-1)PATH.push({x:x+LAN,z:b,plant:false,lane:false})}
+ /* 2) headland: two laps (inner, outer). Each leg starts so the planter (1.62 m behind) already sits on the field edge */
+ var m=E-PDX-.12,e=zt+.1;
+ [Zi+.75+.3+.0,E-.75].forEach(function(r){
+  var legs=[[-m,-r,e,-r],[r,-m,r,e],[m,r,-e,r],[-r,m,-r,-e]];
+  legs.forEach(function(L){PATH.push({x:L[0],z:L[1],plant:false,lane:false});PATH.push({x:L[2],z:L[3],plant:true,lane:true,ax:L[0],az:L[1],lim:E})})});
  S.wp=0}
 /* ================= physics step ================= */
 function wrapA(a){while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a}
@@ -496,40 +523,52 @@ function stepPhysics(dt){
  /* stuck detection */
  if(S.avgSlip>.8&&Math.abs(S.v)<.06&&(Math.abs(uL)+Math.abs(uR))>.1)S.stuck+=dt;else S.stuck=Math.max(0,S.stuck-dt*2);
  /* planting */
- if(CFG.planter&&S.v>.12&&!S.done)plantStep(dt);
+ if(CFG.planter&&S.v>.02&&!S.done)plantStep(dt);
 }
 /* planting mechanism */
 function plantStep(dt){
  S.plantD+=S.v*dt;S.plantH+=S.v*dt/HILLSP;
+ var LIM=(S.mode==='auto'&&S.plim)?S.plim:EDGE,NG=Math.ceil(FIELD/GC);
  while(S.plantD>=HILLSP){S.plantD-=HILLSP;
   var c=Math.cos(S.th),s=Math.sin(S.th);
   var tilt=Math.abs(S.roll)>.14,fast=S.v>1.35,cant=(S.avgSlip>.5);
+  var pts=[],any=false;
+  for(var j=0;j<ROWS;j++){var off=(j-(ROWS-1)/2)*ROWSP,px=S.x-PDX*s+off*c,pz=S.z-PDX*c-off*s;
+   var ok=Math.abs(px)<=LIM&&Math.abs(pz)<=LIM;pts.push([px,pz,ok]);if(ok)any=true}
+  if(!any)continue;
   S.noMat=(S.used>=HPM);if(S.noMat)continue;S.used++;
-  for(var j=0;j<ROWS;j++){var off=(j-(ROWS-1)/2)*ROWSP,px=S.x-1.62*s+off*c,pz=S.z-1.62*c-off*s;
-   if(Math.abs(px)>HALF-1||Math.abs(pz)>HALF-1)continue;
-   var gi=Math.floor((px+HALF)/ROWSP),gj=Math.floor((pz+HALF)/HILLSP),gk=gi*Math.ceil(FIELD/HILLSP)+gj;
-   if(gk<0||gk>=plantGrid.length||plantGrid[gk])continue;
+  for(var j2=0;j2<ROWS;j2++){var P=pts[j2];if(!P[2])continue;var px2=P[0],pz2=P[1];
+   var gi=Math.floor((px2+HALF)/GC),gj=Math.floor((pz2+HALF)/GC),gk=gi*NG+gj;
+   if(gi<0||gj<0||gi>=NG||gj>=NG||plantGrid[gk])continue;
    var miss=(tilt&&Math.random()<.5)||(fast&&Math.random()<Math.min(.6,(S.v-1.35)*1.5))||(cant&&Math.random()<.3);
    S.placed++;if(miss){S.missed++;continue}
    plantGrid[gk]=1;
-   if(seedMesh.count<MAXP){var y=groundH(px,pz)-.04;seedTmp.position.set(px,y,pz);seedTmp.rotation.set((Math.random()-.5)*.2,Math.random()*6.28,(Math.random()-.5)*.2);seedTmp.scale.setScalar(.85+.3*Math.random());seedTmp.updateMatrix();
+   if(seedMesh.count<MAXP){var y=groundH(px2,pz2)-.04;seedTmp.position.set(px2,y,pz2);seedTmp.rotation.set((Math.random()-.5)*.2,Math.random()*6.28,(Math.random()-.5)*.2);seedTmp.scale.setScalar(.85+.3*Math.random());seedTmp.updateMatrix();
     seedMesh.setMatrixAt(seedMesh.count,seedTmp.matrix);seedCol.setRGB(.25+Math.random()*.1,.62+Math.random()*.15,.22);seedMesh.count++;seedMesh.instanceMatrix.needsUpdate=true;}
    S.plants++;
-   var mx=(px+HALF)/FIELD*400,my=(pz+HALF)/FIELD*400;pctx.fillStyle='#8ee36b';pctx.fillRect(mx-1,400-my-1,2.2,2.2)}
+   var mx=(px2+HALF)/FIELD*400,my=(pz2+HALF)/FIELD*400;pctx.fillStyle='#8ee36b';pctx.fillRect(mx-1,400-my-1,2.2,2.2)}
  }
 }
+/* coverage of the plantable area (|x|,|z| <= EDGE), counted on the 12 cm grid */
+function coverage(){var NG=Math.ceil(FIELD/GC),n=0,t=0,lo=Math.floor((HALF-EDGE)/GC),hi=Math.floor((HALF+EDGE)/GC);
+ return Math.min(1,S.plants/((2*EDGE)*(2*EDGE)/(ROWSP*HILLSP)))}
 /* auto drive */
 function autoCmd(){
  if(S.wp>=PATH.length){S.done=true;return [0,0]}
  var g=S.gnss,px=g.e,pz=g.n,tg=PATH[S.wp],th=g.h;
  var dx=tg.x-px,dz=tg.z-pz,dist=Math.sqrt(dx*dx+dz*dz);
- if(dist<.45){S.wp++;CFG.planter=CFG.planter;return [0,0]}
+ var nxt=PATH[S.wp+1];
+ if(dist<(tg.lane?.12:(nxt&&nxt.lane?.08:.2))){
+  if(!tg.lane&&nxt&&nxt.lane){var hd=Math.atan2(nxt.x-nxt.ax,nxt.z-nxt.az),he=wrapA(hd-th);
+   if(Math.abs(he)>.05){var sg0=Math.sign(he)*(Math.abs(he)>.25?.8:.35);return [-sg0,sg0]}}
+  S.wp++;return [0,0]}
  var tx=tg.x,tz=tg.z;
  if(tg.lane){ /* lane: pure-pursuit along the lane line */
   var ax=tg.ax,az=tg.az,ux=tg.x-ax,uz=tg.z-az,ul=Math.sqrt(ux*ux+uz*uz);ux/=ul;uz/=ul;
   var proj=(px-ax)*ux+(pz-az)*uz;var look=Math.min(ul,proj+1.6);tx=ax+ux*look;tz=az+uz*look;}
  var des=Math.atan2(tx-px,tz-pz),err=wrapA(des-th);
- var plantOn=tg.plant&&tg.lane;
+ var plantOn=tg.plant&&tg.lane;S.plim=plantOn?(tg.lim||EDGE):0;
+ if(!plantOn&&S.used>HPM*.55){S.used=0;S.refills=(S.refills||0)+1;S.noMat=false}
  if(plantOn!==CFG.planter&&!window.__lockPlanter){CFG.planter=plantOn;syncButtons()}
  var base=.62,big=Math.abs(err)>.7;
  if(big){var sg=Math.sign(err)*.35;return [-sg,sg]}
@@ -581,27 +620,181 @@ function animPlanter(dt){
  parts.feedRoll.rotation.x=(S.used/19)*.5;
 }
 var PIV0=[.60,-.55];
-function applyExplode(dt){EXP+=(EXPT-EXP)*Math.min(1,dt*3);
- EXG.forEach(function(e){e.g.position.set(e.base.x+e.off[0]*EXP,e.base.y+e.off[1]*EXP,e.base.z+e.off[2]*EXP)});
- parts.tray.position.y=.82+.35*EXP;
+
+/* ================= assembly system (ถอด-ประกอบ) ================= */
+var ASM=[],ASMBY={},ASMON=false,ASMHOV=null,ASMSEL=null,ASMSEQ=null,ASMMSGT=0,ASMCABLE=[];
+function L2(){return LANG==='th'?0:1}
+function asmMsg(x){var e=document.getElementById('aMsg');if(e){e.textContent=x;ASMMSGT=3.2}}
+function asmAdd(o){o.x=0;o.t=0;o.locks=o.locks||[];o.locks.forEach(function(l){l.on=true});o.deps=o.deps||[];ASM.push(o);ASMBY[o.id]=o;return o}
+function ex(i){return EXG[i]}
+function fromEx(id,i,name,axis,dist,port,locks,deps){var e=ex(i);var o=asmAdd({id:id,name:name,g:e.g,base:e.base.clone(),axis:V3n(axis),dist:dist,port:port,locks:locks,deps:deps});return o}
+function V3n(a){return new THREE.Vector3(a[0],a[1],a[2]).normalize()}
+var V3=function(x,y,z){return new THREE.Vector3(x,y,z)};
+function plug(th,en){return {k:'plug',name:[th,en]}}function pin(th,en){return {k:'pin',name:[th,en]}}
+(function buildAsm(){
+ var cm=EXG.slice(5,9);
+ fromEx('battery',1,['แบตเตอรี่ 48 V','48 V battery'],[0,1,0],.7,V3(0,.74,.3),[plug('สายแบตเตอรี่ (ขั้ว Anderson)','Battery lead (Anderson)'),pin('สลักล็อกกล่อง ×2','Box lock pins ×2')],['solar']);
+ fromEx('ctrl',2,['บอร์ดควบคุม STM32 + IMU','STM32 controller + IMU'],[0,1,0],.8,V3(0,.92,-.34),[plug('ขั้วต่อ 12 พิน','12-pin connector')]);
+ fromEx('cover',3,['ฝาครอบ','Cover'],[0,.6,1.0],1.17,V3(0,.9,.8),[pin('น็อตปีกผีเสื้อ ×2','Wing nuts ×2')]);
+ fromEx('mast',4,['เสา GNSS RTK (ยืดเข้า-ออกได้)','GNSS RTK mast (telescopic)'],[0,1,0],.55,V3(0,1.0,.1),[plug('สายอากาศ SMA','SMA antenna lead'),pin('สกรูล็อกท่อ','Tube clamp screw')]);
+ ['f','r','l','R'].forEach(function(k,j){var e=cm[j];var nm={f:['กล้องหน้า','Front camera'],r:['กล้องหลัง','Rear camera'],l:['กล้องซ้าย','Left camera'],R:['กล้องขวา','Right camera']}[k];
+  var d=e.off;var len=Math.sqrt(d[0]*d[0]+d[1]*d[1]+d[2]*d[2]);asmAdd({id:'cam'+k,name:nm,g:e.g,base:e.base.clone(),axis:V3n(d),dist:len,port:V3(0,0,-.03),locks:[plug('สายกล้อง USB','Camera USB lead')]})});
+ fromEx('solar',9,['แผงโซลาร์หลังคา','Roof solar panel'],[0,1,0],.9,V3(.45,1.23,.25),[plug('ขั้ว MC4','MC4 connector'),pin('สลักเสา ×4','Post pins ×4')]);
+ var tr=parts.tray;asmAdd({id:'tray',name:['ถาดกล้า','Seedling tray'],g:tr,base:tr.position.clone(),axis:V3(0,1,0),dist:.6,port:V3(0,0,0),tray:true,locks:[pin('สลักถาด ×2','Tray pins ×2')]});
+ fromEx('planter',10,['หัวดำนา (ชุดง่าม 12 อัน)','Planter head (12 forks)'],[0,.2,-1.0],1.02,V3(0,.55,-.05),[plug('ปลั๊กมอเตอร์ดำนา 8 พิน','Planter motor plug (8-pin)'),pin('สลักหัวดำนา ×2','Head pins ×2')],['tray']);
+ asmAdd({id:'frame',name:['โครงเหล็กหลัก (ชิ้นยึดทุกอย่าง)','Main steel frame (carries everything)'],g:EXG[0].g,base:EXG[0].base.clone(),axis:V3(0,1,0),dist:0,port:V3(0,.55,0),fixed:true});
+ var orM=new THREE.MeshStandardMaterial({color:0xd9822b,roughness:.5,metalness:.3});
+ [['FL',1,1],['FR',-1,1],['RL',1,-1],['RR',-1,-1]].forEach(function(w,i){var side=w[1],z=(i<2?1:-1)*WBASE/2;
+  asmAdd({id:'w'+i,name:['ล้อเหล็ก '+w[0],'Wheel '+w[0]],wheel:i,side:side,axis:V3n([side*.9,.45,0]),dist:1.006,locks:[pin('น็อตปลายเพลา M20 + R-pin','Axle nut M20 + R-pin')]});
+  var g=new THREE.Group();body.add(g);var o=function(m,x,y,zz,rz){m.position.set(x,y,zz);if(rz)m.rotation.z=Math.PI/2;m.castShadow=true;g.add(m);return m};
+  o(new THREE.Mesh(new THREE.BoxGeometry(.02,.24,.28),MAT.frame),side*.545,.52,z);
+  [[-.08,-.1],[.08,-.1],[-.08,.1],[.08,.1]].forEach(function(q){o(new THREE.Mesh(new THREE.CylinderGeometry(.013,.013,.025,6),MAT.steel),side*.565,.52+q[0]*1.1,z+q[1]*1.2,1)});
+  o(new THREE.Mesh(new THREE.BoxGeometry(.17,.2,.2),MAT.steel),side*.64,.52,z);
+  o(new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.2,18),orM),side*.44,.52,z,1);
+  o(new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.42,14),MAT.steel),side*.83,.52,z,1);
+  asmAdd({id:'du'+i,name:['ชุดมอเตอร์+เกียร์+เพลา '+w[0],'Motor+gearbox+shaft '+w[0]],g:g,base:V3(0,0,0),axis:V3(side,0,0),dist:.75,port:V3(side*.64,.6,z+.1),locks:[plug('ขั้วมอเตอร์ 3 เฟส + ฮอลล์','Motor 3-phase + Hall plug'),pin('สลักเกลียว M12 ×4','M12 bolts ×4')],deps:['w'+i]})});
+ ASM.forEach(function(p){ // lock visuals
+  p.locks.forEach(function(l){
+   var m=new THREE.Mesh(l.k==='plug'?new THREE.BoxGeometry(.07,.05,.05):new THREE.CylinderGeometry(.013,.013,.12,8),new THREE.MeshBasicMaterial({color:0x2ecc71}));m.visible=false;scene.add(m);l.mesh=m;
+   if(l.k==='plug'){var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(15*3),3));var ln=new THREE.Line(g,new THREE.LineBasicMaterial({color:0x111111}));ln.frustumCulled=false;ln.visible=false;scene.add(ln);l.line=ln}});
+ });
+})();
+var ASMORDER=['tray','solar','cover','mast','camf','camr','caml','camR','battery','ctrl','planter','w0','w1','w2','w3','du0','du1','du2','du3'];
+var _tmp=new THREE.Vector3();
+function asmPartG(p){return p.wheel!==undefined?(wheelGroups[p.wheel]?wheelGroups[p.wheel].root:null):p.g}
+/* limits for target x */
+function asmLimits(p){var lo=0,hi=1,why='';
+ var lk=p.locks.filter(function(l){return l.on});
+ if(lk.length){hi=.10;why=(L2()?'Release ':'ปลด ')+lk.map(function(l){return l.name[L2()]}).join(' / ')+(L2()?' first':' ก่อน')}
+ else{var d=p.deps.filter(function(id){return ASMBY[id].x<.6});if(d.length){hi=.12;why=(L2()?'Remove first: ':'ต้องถอดออกก่อน: ')+d.map(function(id){return ASMBY[id].name[L2()]}).join(', ')}}
+ var bl=ASM.filter(function(q){return q.deps.indexOf(p.id)>=0&&q.x>.05});
+ if(bl.length){lo=.6;if(!why)why=(L2()?'Put back first: ':'ต้องเก็บกลับก่อน: ')+bl.map(function(q){return q.name[L2()]}).join(', ')}
+ return {lo:lo,hi:hi,why:why}}
+function asmSetT(p,v,quiet){var lim=asmLimits(p);var n=Math.max(lim.lo,Math.min(lim.hi,v));if(n!==v&&!quiet&&lim.why)asmMsg(lim.why);p.t=n;return n}
+function asmSetLock(p,l,on){if(on){if(l.k==='pin'&&p.x>.04){asmMsg(L2()?'Seat the part fully before locking the pin':'วางชิ้นส่วนเข้าที่ให้สุดก่อนใส่สลัก');return}
+  if(l.k==='plug'&&p.x>.25){asmMsg(L2()?'Move the part closer before plugging in':'เลื่อนชิ้นส่วนเข้าใกล้ก่อนจึงเสียบปลั๊กได้');return}}
+ l.on=on;asmPanel(true)}
+function asmSeated(p){return !!p.fixed||p.x<.03&&p.locks.every(function(l){return l.on})}
+function asmSockW(p,v){ // where the fixed socket is, in world
+ if(p.wheel!==undefined){var side=p.side,lon=(p.wheel<2?1:-1)*WBASE/2;return body.localToWorld(v.set(side*.62,.52,lon))}
+ var q=p.port.clone().applyQuaternion(p.g.quaternion);var pp=p.base.clone().add(q);
+ return p.g.parent.localToWorld(v.copy(pp))}
+function asmPortW(p,v){var g=asmPartG(p);if(!g)return v.set(0,0,0);var pl=p.wheel!==undefined?V3(-p.side*.09,0,0):p.port;return g.localToWorld(v.copy(pl))}
+function applyExplode(dt){
+ body.updateMatrixWorld(true);
+ ASM.forEach(function(p){if(p.fixed)return;var lim=asmLimits(p);p.t=Math.max(lim.lo,Math.min(lim.hi,p.t));p.x+=(p.t-p.x)*Math.min(1,dt*6);
+  if(p.wheel!==undefined)return;
+  var off=p.axis.clone().multiplyScalar(p.dist*p.x);
+  if(p.tray){var pp=ASMBY.planter;var pd=pp.axis.clone().multiplyScalar(pp.dist*pp.x);p.g.position.set(p.base.x+off.x-pd.x*p.x,p.base.y+off.y-pd.y*p.x,p.base.z+off.z-pd.z*p.x)}
+  else p.g.position.set(p.base.x+off.x,p.base.y+off.y,p.base.z+off.z)});
+ /* keep legacy "explode all" state in sync */
+ EXP=0;
+ /* sequence */
+ if(ASMSEQ)asmSeqStep(dt);
+ /* lock visuals + cables */
+ scene.updateMatrixWorld(true);
+ ASM.forEach(function(p){var sk=asmSockW(p,new THREE.Vector3()),pt=asmPortW(p,new THREE.Vector3());
+  p.locks.forEach(function(l,i){var m=l.mesh;if(!m)return;m.visible=ASMON;
+   var up=l.on?0:(.16+.07*i);var hp=sk.clone();hp.y+=up+(l.k==='pin'?.02*i:0)+(l.k==='plug'?0:0);hp.x+=(i?.05:-.05)*(p.wheel!==undefined?0:1);
+   m.position.copy(hp);m.material.color.set(l.on?0x2ecc71:0xff9f1c);
+   if(l.line){l.line.visible=ASMON;var ar=l.line.geometry.attributes.position.array;var A=hp,B=pt;var sag=.06+.14*A.distanceTo(B);
+    for(var k=0;k<15;k++){var u=k/14,w=1-u;var mx=(A.x+B.x)/2,my=(A.y+B.y)/2-sag,mz=(A.z+B.z)/2;
+     ar[k*3]=w*w*A.x+2*w*u*mx+u*u*B.x;ar[k*3+1]=w*w*A.y+2*w*u*my+u*u*B.y;ar[k*3+2]=w*w*A.z+2*w*u*mz+u*u*B.z}
+    l.line.geometry.attributes.position.needsUpdate=true}});
+ });
+ if(ASMMSGT>0){ASMMSGT-=dt;if(ASMMSGT<=0){var e=document.getElementById('aMsg');if(e)e.textContent=''}}
+ if(ASMHOV&&ASMON){if(!ASMHOV.bh){ASMHOV.bh=new THREE.BoxHelper(asmPartG(ASMHOV)||body,0xffd24a);scene.add(ASMHOV.bh)}ASMHOV.bh.setFromObject(asmPartG(ASMHOV));ASMHOV.bh.visible=true}
+ ASM.forEach(function(p){if(p.bh&&p!==ASMHOV)p.bh.visible=false});
+ if(ASMON)asmPanel(false);
 }
-var lblEls=[];
+/* auto sequence */
+function asmSeqStart(dir){ASMSEQ={dir:dir,i:0,ph:0,tm:0,list:dir==='out'?ASMORDER.slice():ASMORDER.slice().reverse()};asmSeqBegin()}
+function asmSeqBegin(){var q=ASMSEQ;if(!q)return;var p=ASMBY[q.list[q.i]];q.ph=0;q.tm=0;
+ if(q.dir==='out'){p.locks.forEach(function(l){l.on=false});p.t=1}else{p.t=0}}
+function asmSeqStep(dt){var q=ASMSEQ;var p=ASMBY[q.list[q.i]];q.tm+=dt;var done=false;
+ if(q.dir==='out'){asmSetT(p,1,true);if(q.tm>.35&&p.x>.96||q.tm>2.2)done=true}
+ else{p.t=0;asmSetT(p,0,true);if(p.x<.03||q.tm>2.2){p.locks.forEach(function(l){l.on=true});done=true}}
+ if(done){q.i++;if(q.i>=q.list.length){ASMSEQ=null;asmMsg(q.dir==='out'?(L2()?'All parts removed':'ถอดครบทุกชิ้นแล้ว'):(L2()?'Reassembled':'ประกอบกลับครบแล้ว'));asmPanel(true)}else asmSeqBegin()}}
+
+var ASMINFO={
+frame:{th:{what:'โครงหลักเหล็กกล่อง 50×50×3 มม. ราง 2 เส้นตามยาว (ยาวประมาณ 1.9 ม.) + คานขวาง 4 เส้น เชื่อม MIG ทุกรอยต่อ มีแผ่นเสริมมุมหนา 6 มม. ที่ตำแหน่งยึดล้อ 4 จุด และแผ่นพื้น 3 มม. รองอุปกรณ์ ทาสีกันสนิมรองพื้น 2 ชั้น + สีทับ (ใช้งานในโคลนน้ำ)',fast:'ชิ้นส่วนทุกชิ้นถอดได้ยึดด้วยสลักเกลียวเกรด 8.8 + แหวนสปริง + น็อตล็อก ชิ้นที่ต้องถอดบ่อย (แบต ฝา ถาดกล้า) ใช้น็อตปีกผีเสื้อหรือสลักด่วนแทน',tools:'เครื่องเชื่อม MIG, เครื่องตัดไฟเบอร์, ฉาก/ระดับน้ำ, สว่านแท่น',warn:'ตัวเลขเหล็กเป็นค่าเริ่มต้นเพื่อเรียนรู้ ต้องให้วิศวกรเครื่องกลตรวจภาระก่อนตัดและเชื่อมจริง'},
+ en:{what:'Main frame of 50×50×3 mm steel tube: 2 long rails + 4 cross members, MIG welded, 6 mm gussets at the four wheel stations, 3 mm floor plate, primer + paint for mud/water.',fast:'All removable parts use grade 8.8 bolts + spring washers + nyloc nuts; parts removed often use wing nuts or quick pins.',tools:'MIG welder, angle grinder, square/level, drill press',warn:'Sizes are starting values for learning; have a mechanical engineer check loads before cutting and welding.'}},
+w0:{th:{what:'ล้อเหล็ก (กรง/ใบพาย) ยึดกับหน้าแปลนฮับ 6 จุด หน้าแปลนสวมเพลาเอาต์พุตและล็อกด้วยลิ่ม',fast:'สลักเกลียว M8×30 เกรด 8.8 ×6 + แหวนสปริง ขัน ≈ 25 N·m (ประมาณ) · ลิ่ม (key) 8×7 ·น็อตปลายเพลา M20 + R-pin กันคลาย',tools:'ประแจบล็อก 13 มม., ประแจ 30 มม., คีมถอด R-pin, แม่แรง/ขาตั้ง',steps:'1 ยกตัวรถขึ้นขาตั้ง 2 ถอด R-pin + น็อตปลายเพลา 3 ดึงล้อออกตามแนวเพลา (ล้อหนักประมาณ 12–18 กก. ใช้ 2 คน) ประกอบกลับย้อนลำดับ ทาจาระบีที่เพลา',warn:'ล้อหนักและคม ใส่ถุงมือ อย่าให้รถอยู่บนแม่แรงอย่างเดียว ต้องมีขาตั้งรองเสมอ'},
+ en:{what:'Steel wheel bolted to a 6-hole hub flange; the flange slides on the output shaft and is locked by a key.',fast:'M8×30 grade 8.8 ×6 + spring washers ≈25 N·m (estimate) · key 8×7 · M20 end nut + R-pin',tools:'13 mm socket, 30 mm spanner, R-pin pliers, jack + stands',steps:'1 Lift the vehicle onto stands 2 Remove R-pin + end nut 3 Slide the wheel off along the shaft (12–18 kg, two people). Refit in reverse; grease the shaft.',warn:'Heavy and sharp: wear gloves; never rely on a jack alone, always use stands.'}},
+du0:{th:{what:'ชุดขับล้อ: มอเตอร์ BLDC 1 kW + เกียร์ทดประมาณ 1:30 + เพลาเอาต์พุต Ø25 มม. (เหล็ก S45C มีร่องลิ่ม) ยึดกับเฟรมผ่านแผ่นฐานเหล็ก 10 มม. ที่เชื่อมติดราง',fast:'สลักเกลียว M12×40 เกรด 8.8 ×4 + แหวนพื้น + น็อตล็อก ขัน ≈ 70 N·m (ประมาณ) · ขั้วมอเตอร์ 3 เฟส (XT90/บุลเล็ต) + ฮอลล์ 5 พิน',tools:'ประแจบล็อก 19 มม., ประแจทอร์ก, มัลติมิเตอร์',steps:'1 ปลดแบตและคอนแทคเตอร์ก่อนเสมอ 2 ถอดล้อ 3 ถ่ายรูป/ทำสีกำกับสาย แล้วถอดปลั๊กมอเตอร์ 4 คลายสลักเกลียว 4 ตัว ดึงชุดออกด้านข้าง (หนักประมาณ 10–15 กก.)',warn:'ห้ามถอดปลั๊กมอเตอร์ขณะมีไฟ ตัวขับมอเตอร์ 48 V มีพลังงานสูง งานไฟให้ช่างไฟที่มีใบอนุญาต'},
+ en:{what:'Drive unit: 1 kW BLDC motor + ~1:30 gearbox + Ø25 mm S45C output shaft with keyway, bolted to a 10 mm base plate welded to the rail.',fast:'M12×40 grade 8.8 ×4 + washers + nyloc ≈70 N·m (estimate) · 3-phase motor plug + 5-pin Hall plug',tools:'19 mm socket, torque wrench, multimeter',steps:'1 Always disconnect battery + contactor 2 Remove the wheel 3 Photo/colour-mark the leads, unplug motor 4 Undo the 4 bolts, slide the unit out sideways (10–15 kg).',warn:'Never unplug the motor while live. 48 V drive energy is high: electrical work by a licensed electrician.'}},
+battery:{th:{what:'แบตเตอรี่ LiFePO4 48 V (16 เซลล์) พร้อม BMS วางในถาดเหล็กพับ 3 มม. รัดด้วยสายสแตนเลสและสลักด่วน 2 จุด',fast:'สลักล็อกกล่อง ×2 · ขั้ว Anderson ขนาดตามกระแส · ฟิวส์หลักใกล้ขั้วแบต',tools:'ประแจ 10 มม., ถุงมือกันไฟฟ้า, ที่ยกแบต',steps:'1 เปิดสวิตช์หลัก/ปลดคอนแทคเตอร์ 2 ถอดขั้ว Anderson 3 ปลดสลัก 2 จุด 4 ยก 2 คน (ประมาณ 40 กก. สำหรับ 4.8 kWh) ต้องถอดแผงโซลาร์หลังคาก่อน',warn:'แบตรถเป็นพลังงานสูง ห้ามลัดวงจร ห้ามต่อชาร์จเอง ให้ช่างไฟที่มีใบอนุญาตตรวจ'},
+ en:{what:'48 V LiFePO4 pack (16S) with BMS in a 3 mm folded-steel tray, held by a stainless strap and 2 quick pins.',fast:'2 box lock pins · Anderson connector sized to current · main fuse close to the pack',tools:'10 mm spanner, insulated gloves, battery lifter',steps:'1 Main switch off / contactor open 2 Unplug Anderson 3 Release the 2 pins 4 Lift with 2 people (~40 kg for 4.8 kWh); remove the roof solar panel first.',warn:'High-energy pack: never short it, never wire the charger yourself; have a licensed electrician check.'}},
+ctrl:{th:{what:'กล่องควบคุม: บอร์ด STM32 + IMU + วงจรไดรฟ์ ยึดบนเสา 4 ต้น (standoff M4) ในกล่องกันน้ำ IP65',fast:'สกรู M4 ×4 · ขั้วต่อ 12 พิน (กันน้ำ) · ซิลิโคนกันชื้นที่ฝากล่อง',tools:'ไขควง, ปากกาเคมีทำเครื่องหมายสาย',steps:'1 ปลดแบต 2 ถอดขั้วต่อ 12 พิน 3 คลายสกรู 4 ตัว ยกกล่องขึ้น',warn:'กันไฟฟ้าสถิต จับที่ขอบบอร์ด'},en:{what:'Controller box: STM32 board + IMU + drive circuits on four M4 standoffs inside an IP65 enclosure.',fast:'M4 screws ×4 · waterproof 12-pin connector',tools:'screwdriver, marker',steps:'1 Disconnect battery 2 Unplug 12-pin 3 Remove 4 screws 4 Lift the box.',warn:'ESD care: hold the board by its edge.'}},
+cover:{th:{what:'ฝาครอบหน้า (เหล็กแผ่น 1.5 มม. พับ) กันโคลนกระเด็นใส่อุปกรณ์',fast:'น็อตปีกผีเสื้อ M8 ×2 ถอดด้วยมือ',tools:'ไม่ต้องใช้เครื่องมือ',steps:'คลายน็อตปีกผีเสื้อ 2 ตัว ยกฝาขึ้น',warn:'ขอบคม'},en:{what:'Front cover: 1.5 mm folded steel sheet keeps mud off the equipment.',fast:'M8 wing nuts ×2, hand tight',tools:'none',steps:'Loosen 2 wing nuts, lift.',warn:'Sharp edges.'}},
+mast:{th:{what:'เสาเสาอากาศ GNSS RTK แบบสวมยืดได้ (ท่อ Ø36 ซ้อนท่อ Ø32) เพื่อลดความสูงตอนขนส่ง',fast:'สกรูล็อกท่อ M6 · สาย SMA ยาวพอสำหรับยืดสุด',tools:'ประแจหกเหลี่ยม 5 มม.',steps:'คลายสกรูล็อก ดึงท่อในขึ้น/กดลง ขันล็อกที่ความสูงที่ต้องการ (สูงขึ้น = สัญญาณดีขึ้น)',warn:'อย่าให้ใกล้สายไฟแรงสูง'},en:{what:'Telescopic GNSS RTK mast (Ø36 tube sleeving a Ø32 tube) to cut transport height.',fast:'M6 clamp screw · SMA lead long enough for full extension',tools:'5 mm hex key',steps:'Loosen the clamp, pull the inner tube up or push down, retighten.',warn:'Keep away from overhead power lines.'}},
+solar:{th:{what:'แผงโซลาร์หลังคา ชาร์จแบตช่วยและให้ร่ม ยึดบนเสา 4 ต้น',fast:'สลักเสา ×4 · ขั้ว MC4',tools:'ประแจ 13 มม., คีมถอด MC4',steps:'ถอดขั้ว MC4 ปลดสลักเสา ยก 2 คน',warn:'แผงมีไฟแรงดันสูงเมื่อโดนแสง ถอด MC4 ด้วยเครื่องมือ'},en:{what:'Roof solar panel for trickle charging and shade, on four posts.',fast:'4 post pins · MC4 connectors',tools:'13 mm spanner, MC4 tool',steps:'Unplug MC4, release pins, lift with 2 people.',warn:'Panel is live in light: unplug MC4 with the tool.'}},
+tray:{th:{what:'ถาดวางแผ่นกล้า ขนาด 6 ช่อง เอียง 45° พร้อมตัวเลื่อนซ้าย-ขวาและลูกกลิ้งป้อน',fast:'สลักถาด ×2',tools:'ไม่ต้องใช้เครื่องมือ',steps:'ปลดสลัก 2 ตัว ยกถาดขึ้นตรง ๆ ต้องถอดก่อนสไลด์หัวดำนา',warn:'ถาดเปียกและลื่น'},en:{what:'6-lane seedling tray, tilted 45°, with shuttle and feed roller.',fast:'2 tray pins',tools:'none',steps:'Release the 2 pins, lift straight up. Remove before sliding the planter.',warn:'Wet and slippery.'}},
+planter:{th:{what:'หัวดำนา: ชุดง่าม 6 ชุด ×2 ง่าม, ข้อเหวี่ยง, สเต็ปเปอร์ถาดเลื่อน ยึดกับเฟรมด้านท้ายด้วยสลักชุดหัว',fast:'สลักหัวดำนา ×2 · ปลั๊กมอเตอร์ 8 พิน',tools:'ประแจ 17 มม.',steps:'ถอดถาดก่อน ถอดปลั๊ก ปลดสลัก 2 ตัว สไลด์หัวดำนาถอยหลังออก',warn:'ง่ามแหลม ล็อกข้อเหวี่ยงก่อนถอด'},en:{what:'Planter head: 6 units × 2 forks, crank, shuttle stepper, pinned to the frame rear.',fast:'2 head pins · 8-pin motor plug',tools:'17 mm spanner',steps:'Remove the tray, unplug, release 2 pins, slide the head back.',warn:'Sharp forks: lock the crank before removal.'}},
+cam:{th:{what:'กล้อง 4 ทิศ ยึดบนขายึดด้วยสกรู M4 สาย USB กันน้ำ',fast:'สกรู M4 ×2 ต่อกล้อง',tools:'ไขควง',steps:'ถอดสาย USB คลายสกรู ดึงออก',warn:'อย่าจับเลนส์'},en:{what:'Four cameras on brackets with M4 screws and a waterproof USB lead.',fast:'2× M4 screws per camera',tools:'screwdriver',steps:'Unplug USB, undo screws, pull out.',warn:'Do not touch the lens.'}}
+};
+function asmInfoFor(p){if(!p)return null;var id=p.id;if(id.indexOf('w')===0&&p.wheel!==undefined)id='w0';else if(id.indexOf('du')===0)id='du0';else if(id.indexOf('cam')===0)id='cam';return ASMINFO[id]}
+function asmDetail(p){var e=document.getElementById('aDet');if(!e)return;var inf=asmInfoFor(p);if(!inf){e.style.display='none';return}e.style.display='block';var d=inf[L2()?'en':'th'];var h='<h5>'+p.name[L2()]+'</h5><div>'+d.what+'</div>';
+ h+='<div><b>'+(L2()?'Fastening: ':'การยึด: ')+'</b>'+d.fast+'</div>';if(d.steps)h+='<div><b>'+(L2()?'Steps: ':'ขั้นตอน: ')+'</b>'+d.steps+'</div>';h+='<div><b>'+(L2()?'Tools: ':'เครื่องมือ: ')+'</b>'+d.tools+'</div><div class="w">'+d.warn+'</div><div class="mu sm">'+(L2()?'Sizes/torques are estimates for a starting design, to be checked by an engineer.':'ขนาดและแรงขันเป็นค่าประมาณเพื่อเริ่มออกแบบ ให้วิศวกรตรวจก่อนสร้างจริง')+'</div>';e.innerHTML=h}
+/* panel */
+var asmBuilt=false,asmLastSel=null;
+function asmPanel(force){var host=document.getElementById('aList');if(!host)return;
+ if(ASMSEL!==asmLastSel||force===true){asmLastSel=ASMSEL;asmDetail(ASMSEL)}
+ if(!asmBuilt||force===true&&host.dataset.lang!==LANG+'|'+ASM.length){
+  host.innerHTML='';host.dataset.lang=LANG+'|'+ASM.length;
+  ASM.forEach(function(p,i){var d=document.createElement('div');d.className='ar';d.id='ar'+i;
+   d.innerHTML='<div class="an"><b>'+p.name[L2()]+'</b><span class="st" id="st'+i+'"></span></div>'+(p.fixed?'<div id="sl'+i+'" style="display:none"></div>':'<input type="range" min="0" max="100" value="0" id="sl'+i+'">')+'<div class="al" id="lk'+i+'"></div>';
+   host.appendChild(d);
+   var inp=d.querySelector('input');if(inp)inp.oninput=function(e){ASMSEQ=null;ASMSEL=p;var v=asmSetT(p,e.target.value/100);e.target.value=Math.round(v*100)};
+   d.onclick=function(){ASMSEL=p};
+  });asmBuilt=true}
+ ASM.forEach(function(p,i){var st=document.getElementById('st'+i);if(!st)return;
+  var seated=asmSeated(p);if(p.fixed){st.textContent=L2()?'fixed':'ยึดถาวร';st.className='st ok';return}st.textContent=seated?(L2()?'seated ✓':'เข้าที่ ✓'):(p.x>.6?(L2()?'removed':'ถอดออก'):(L2()?'loose':'หลวม/ไม่ล็อก'));st.className='st '+(seated?'ok':'out');
+  var sl=document.getElementById('sl'+i);if(sl&&document.activeElement!==sl)sl.value=Math.round(p.x*100);
+  var lk=document.getElementById('lk'+i);var key=p.locks.map(function(l){return l.on?1:0}).join('');
+  if(lk.dataset.k!==key+LANG||force===true){lk.dataset.k=key+LANG;lk.innerHTML='';
+   p.locks.forEach(function(l){var b=document.createElement('button');b.className=l.on?'':'off';b.textContent=(l.on?(L2()?'Release ':'ปลด '):(L2()?'Lock ':'ใส่ '))+l.name[L2()];b.onclick=function(ev){ev.stopPropagation();ASMSEQ=null;asmSetLock(p,l,!l.on)};lk.appendChild(b)})}
+  document.getElementById('ar'+i).className='ar'+(ASMSEL===p?' sel':'')});
+ var mv=ASM.filter(function(p){return !p.fixed}),n=mv.filter(asmSeated).length;var pr=document.getElementById('aProg');if(pr)pr.textContent=(L2()?'Seated: ':'เข้าที่และล็อกแล้ว: ')+n+'/'+mv.length+(n===mv.length?(L2()?'  — fully assembled ✓':'  — ประกอบครบ ✓'):'')}
+function asmToggle(on){ASMON=on;document.body.classList.toggle('asm',on);document.getElementById('bExp').classList.toggle('on',on);
+ if(on){if(S.mode!=='manual')setMode('manual');S.kbd.f=0;S.kbd.b=0;setCamMode('orbit')}else{ASMSEQ=null;ASM.forEach(function(p){if(p.bh)p.bh.visible=false});ASMHOV=null;document.getElementById('hov').style.display='none'}
+ asmTexts();asmPanel(true)}
+function asmTexts(){var g=function(i,a,b){var e=document.getElementById(i);if(e)e.textContent=L2()?b:a};
+ g('aT','ถอด / ประกอบ ชิ้นส่วน','Disassemble / assemble');g('aOut','ถอดทั้งหมด ▶','Remove all ▶');g('aIn','◀ ประกอบกลับ','◀ Reassemble');g('aStop','หยุด','Stop');
+ g('aHelp','ลากชิ้นส่วนในฉากเพื่อดึงออกตามแกน (เมาส์/นิ้ว) หรือใช้แถบเลื่อน ต้องปลดสลัก/ถอดปลั๊กก่อน และบางชิ้นต้องถอดชิ้นอื่นก่อน (เช่น ถอดแผงโซลาร์ก่อนยกแบต, ถอดถาดกล้าก่อนสไลด์หัวดำนา) เส้นดำ = สายไฟ หัวเขียว = ล็อก หัวส้ม = ปลด','Drag a part in the scene to pull it out along its axis (mouse/finger) or use the sliders. Release pins / unplug first; some parts block others (remove the solar panel before lifting the battery, the tray before sliding the planter). Black line = cable, green = locked, orange = released.')}
+/* picking + dragging */
+var asmRay=new THREE.Raycaster(),asmMouse=new THREE.Vector2(),asmDrag=null;
+function asmPick(ev){var r=cv.getBoundingClientRect();asmMouse.set((ev.clientX-r.left)/r.width*2-1,-((ev.clientY-r.top)/r.height*2-1));asmRay.setFromCamera(asmMouse,camMain);
+ var best=null,bd=1e9;ASM.forEach(function(p){var g=asmPartG(p);if(!g)return;var h=asmRay.intersectObject(g,true);if(h.length&&h[0].distance<bd){bd=h[0].distance;best=p}});return best}
+function asmScreenAxis(p){var g=asmPartG(p);var P0=g.getWorldPosition(new THREE.Vector3());var par=p.wheel!==undefined?rover:g.parent;
+ var A=par.localToWorld(par.worldToLocal(P0.clone()).add(p.axis.clone().multiplyScalar(p.dist)));
+ var a=P0.clone().project(camMain),b=A.project(camMain);var r=cv.getBoundingClientRect();return {x:(b.x-a.x)*r.width/2,y:-(b.y-a.y)*r.height/2}}
+function bindAsm(){
+ document.getElementById('aOut').onclick=function(){asmSeqStart('out')};document.getElementById('aIn').onclick=function(){asmSeqStart('in')};document.getElementById('aStop').onclick=function(){ASMSEQ=null};
+ cv.addEventListener('pointerdown',function(ev){if(!ASMON)return;var p=asmPick(ev);if(!p)return;ASMSEQ=null;ASMSEL=p;if(p.fixed)return;
+  var sv=asmScreenAxis(p);var len2=sv.x*sv.x+sv.y*sv.y;
+  asmDrag={p:p,x0:ev.clientX,y0:ev.clientY,t0:p.t,sv:sv,len2:len2,id:ev.pointerId,keep:orbit.enabled};orbit.enabled=false;ev.stopPropagation();ev.preventDefault();try{cv.setPointerCapture(ev.pointerId)}catch(e){}},true);
+ cv.addEventListener('pointermove',function(ev){if(!ASMON)return;
+  if(asmDrag){var d=asmDrag,dx=ev.clientX-d.x0,dy=ev.clientY-d.y0;var dt=d.len2>900?(dx*d.sv.x+dy*d.sv.y)/d.len2:-dy/220;asmSetT(d.p,d.t0+dt);return}
+  var p=asmPick(ev);ASMHOV=p;var h=document.getElementById('hov');cv.style.cursor=p?'grab':'';
+  if(p){h.style.display='block';h.style.left=(ev.clientX+14)+'px';h.style.top=(ev.clientY+10)+'px';h.textContent=p.name[L2()]}else h.style.display='none'});
+ function up(ev){if(asmDrag){orbit.enabled=asmDrag.keep;try{cv.releasePointerCapture(asmDrag.id)}catch(e){}
+   var p=asmDrag.p;var lim=asmLimits(p);if(p.t<.10&&p.locks.some(function(l){return l.on}))p.t=0;asmDrag=null}}
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+}
 function buildLabels(){var c=document.getElementById('lbls');if(!c)return;c.innerHTML='';lblEls=[];
- function add(getP,name){var d=document.createElement('div');d.className='lbl';c.appendChild(d);lblEls.push({d:d,get:getP,name:name})}
- EXG.forEach(function(e){add(function(v){return e.g.getWorldPosition(v)},e.name)});
- add(function(v){return wheelGroups[0].root.getWorldPosition(v)},['ล้อ + มอเตอร์ ×4','Wheel + motor ×4']);
- add(function(v){return parts.tray.getWorldPosition(v)},['ถาดกล้า','Seedling tray']);
- parts.units[3].g.getWorldPosition&&add(function(v){return parts.units[3].g.getWorldPosition(v)},['ง่ามปักกล้า ×12','Planting forks ×12'])}
+ ASM.forEach(function(p){var d=document.createElement('div');d.className='lbl';c.appendChild(d);lblEls.push({d:d,p:p})})}
+var lblEls=[];
 var lv=new THREE.Vector3();
-function updateLabels(){var on=EXP>.3;lblEls.forEach(function(l){if(!on){l.d.style.display='none';return}
- l.get(lv);lv.project(camMain);if(lv.z>1||lv.z<-1){l.d.style.display='none';return}
- l.d.style.display='block';l.d.style.left=((lv.x+1)/2*window.innerWidth)+'px';l.d.style.top=((1-lv.y)/2*window.innerHeight)+'px';l.d.textContent=l.name[LANG==='th'?0:1]})}
+function updateLabels(){lblEls.forEach(function(l){var p=l.p,g=asmPartG(p);if(!ASMON||!g||(p.x<.25&&ASMSEL!==p)){l.d.style.display='none';return}
+ g.getWorldPosition(lv);lv.project(camMain);if(lv.z>1||lv.z<-1){l.d.style.display='none';return}
+ l.d.style.display='block';l.d.style.left=((lv.x+1)/2*window.innerWidth)+'px';l.d.style.top=((1-lv.y)/2*window.innerHeight)+'px';l.d.textContent=p.name[L2()]})}
 var rutTimer=0;
 function updateVisuals(dt){
  rover.position.set(S.x,0,S.z);rover.rotation.y=S.th;
  body.position.y=S.rootY+.0;body.rotation.order='YXZ';body.rotation.x=-S.pitch;body.rotation.z=S.roll;
  wheelGroups.forEach(function(w,i){
-  var lat=w.side*TRACK/2,lon=w.front*WBASE/2;w.root.position.set(lat+w.side*.9*EXP,w.y+.45*EXP,lon);w.spin.rotation.x=w.ang;w.root.rotation.z=0});
+  var lat=w.side*TRACK/2,lon=w.front*WBASE/2;var wx=(ASMBY['w'+i]?ASMBY['w'+i].x:0);w.root.position.set(lat+w.side*.9*wx,w.y+.45*wx,lon);w.spin.rotation.x=w.ang;w.root.rotation.z=0});
  animPlanter(dt);applyExplode(dt);
  /* soc LEDs */
  var n=Math.round(S.soc*10);parts.soc.forEach(function(l,i){l.material.color.set(i<n?(S.soc>.3?0x33ff66:(S.soc>.15?0xffc030:0xff3030)):0x223322)});
@@ -659,7 +852,7 @@ var TELROWS=[
  ['hWh'],['slip','sl'],['sink','sk'],['mud','md'],['trac','tr'],['rr','rr_'],
  ['hPw'],['pe','pw'],['ph','hp'],['phm','hpk'],['rated','rt'],
  ['hBat'],['soc','so',1],['volt','vo'],['tmp','tp'],['left','lf'],
- ['hWork'],['mat','mt'],['area','ar'],['plants','pl'],['qual','ql'],['en','en_'],['kpr','kr'],['rate','rw'],['time','ti']
+ ['hWork'],['mat','mt'],['area','ar'],['plants','pl'],['cov','cv_'],['qual','ql'],['en','en_'],['kpr','kr'],['rate','rw'],['time','ti']
 ];
 function buildTel(){var h='';TELROWS.forEach(function(r){if(r.length===1){h+='<h4>'+t(r[0])+'</h4>'}else{h+='<div class="r"><span>'+t(r[0])+'</span><b id="t_'+r[1]+'">—</b></div>';if(r[2])h+='<div class="bar"><i id="b_'+r[1]+'"></i></div>'}});
  h+='<div class="bar"><i id="b_sl" style="background:#5ac8fa"></i></div>';document.getElementById('tel').innerHTML=h}
@@ -682,7 +875,7 @@ function updateTel(){
  set('lf',S.t<20?'—':(left>=1?left.toFixed(1)+' h':(left*60).toFixed(0)+' min'));
  var area=S.plants*ROWSP*HILLSP,rai=area/1600;
  set('mt',Math.max(0,100-S.used/HPM*100).toFixed(0)+' %  ('+Math.max(0,HPM-S.used)+' '+(LANG==='th'?'กอ':'hills')+')');
- set('ar',area.toFixed(0)+' m² = '+rai.toFixed(3)+' '+t('rai'));set('pl',S.plants);
+ set('ar',area.toFixed(0)+' m² = '+rai.toFixed(3)+' '+t('rai'));set('pl',S.plants);set('cv_',(coverage()*100).toFixed(1)+' %');
  set('ql',S.placed?((1-S.missed/S.placed)*100).toFixed(1)+' %':'—');
  set('en_',(S.E/3.6e6).toFixed(3)+' kWh');set('kr',rai>.01?((S.E/3.6e6)/rai).toFixed(2)+' kWh/'+t('rai'):'—');
  set('rw',S.t>30&&rai>0?(rai/(S.t/3600)).toFixed(2)+' '+t('rai')+'/h':'—');
@@ -733,7 +926,7 @@ function bind(){
  $('iMot').oninput=function(e){CFG.pmot=+e.target.value;syncLabels()};$('iLim').oninput=function(e){CFG.vlim=e.target.value/100;syncLabels()};
  $('sGnss').onchange=function(e){CFG.gnss=e.target.value};
  $('iHill').oninput=function(e){HILLSP=e.target.value/1000;resetSim();syncButtons();syncLabels()};$('bRefill').onclick=function(){S.used=0;S.noMat=false};
- $('bExp').onclick=function(){EXPT=EXPT?0:1;$('bExp').classList.toggle('on',!!EXPT);if(EXPT)setCamMode('orbit')};$('bDraw').onclick=showDraw;$('bPl').onclick=showPlanter;
+ $('bExp').onclick=function(){asmToggle(!ASMON)};bindAsm();$('bDraw').onclick=showDraw;$('bPl').onclick=showPlanter;
  $('bReset').onclick=function(){resetSim();S.mode='manual';CFG.mode='manual';CFG.planter=false;syncButtons()};
  $('bRep').onclick=showReport;$('bInfo').onclick=showInfo;$('info').onclick=function(e){if(e.target.id==='info')$('info').style.display='none'};
  window.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(e.target.tagName==='SELECT')return;
@@ -961,14 +1154,14 @@ function showFw(){
  openBig(LANG==='th'?'เฟิร์มแวร์บอร์ดควบคุม (ชุดเริ่มต้นให้แก้เอง)':'Controller firmware (starter kit to edit yourself)',body,'<button id="fwZip">'+(LANG==='th'?'ดาวน์โหลดทั้งชุด (.zip)':'Download all (.zip)')+'</button>');
  var bb=document.getElementById('bigB');bb.querySelectorAll('.tree button').forEach(function(b){b.onclick=function(){fwCur=b.getAttribute('data-f');showFw()}});
  document.getElementById('fwDl').onclick=function(){dl(fwCur,FW_FILES[fwCur])};document.getElementById('fwZip').onclick=dlZip}
-document.getElementById('bBom').onclick=showBom;document.getElementById('bFw').onclick=showFw;document.getElementById('bigX').onclick=function(){document.getElementById('big').style.display='none'};
+document.getElementById('bBom').onclick=showBom;document.getElementById('bFw').onclick=showFw;document.getElementById('bEl').onclick=function(){location.href='rice-rover-electronics.html'};document.getElementById('bigX').onclick=function(){document.getElementById('big').style.display='none'};
 window.ROVER_FW=FW_FILES;
 
 /* init */
 resize();buildWheel();resetSim();bind();applyLang();syncButtons();buildLabels();
 function setTH(){var e=document.getElementById('top');document.documentElement.style.setProperty('--th',(e.getBoundingClientRect().bottom+8)+'px')}setTH();window.addEventListener('resize',setTH);
 wheelGroups.forEach(function(w){var wp=wheelWorld(w);w.x=wp.x;w.z=wp.z;w.y=groundH(w.x,w.z)+CFG.r});
-window.ROVER={buildLabels:buildLabels,setCamMode:setCamMode,svg:svgDrawing,setExp:function(v){EXPT=v},S:function(){return S},CFG:CFG,setMode:setMode,step:stepPhysics,reset:resetSim,buildWheel:buildWheel,PATH:function(){return PATH},WHEELS:WHEELS};
+window.ROVER={coverage:coverage,grid:function(){return plantGrid},autoStep:function(){gnssUpdate(DT);stepPhysics(DT)},buildLabels:buildLabels,setCamMode:setCamMode,svg:svgDrawing,setExp:function(v){ASM.forEach(function(p){p.locks.forEach(function(l){l.on=!v});p.t=v?1:0})},ASM:function(){return ASM},asmToggle:asmToggle,asmSeq:asmSeqStart,asmLimits:asmLimits,asmSetLock:asmSetLock,asmSetT:asmSetT,S:function(){return S},CFG:CFG,setMode:setMode,step:stepPhysics,reset:resetSim,buildWheel:buildWheel,PATH:function(){return PATH},WHEELS:WHEELS};
 requestAnimationFrame(frame);
 </script>
 </body>
