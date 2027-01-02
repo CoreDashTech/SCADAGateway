@@ -13,7 +13,7 @@ html[data-theme=light] code{background:#e6edf7}html[data-theme=light] header{bac
 html[data-theme=light] .warn{color:#7a4a00;background:#fff3d6;border-color:#efc56d}
 html[data-theme=light] #cvbox{background:#e7edf6}html[data-theme=light] .cvbar button,html[data-theme=light] .manbtns button{background:rgba(255,255,255,.95);color:#1b2433}
 html[data-theme=light] .cvbar button:hover,html[data-theme=light] .manbtns button:hover{background:var(--am);color:#1a1200}
-html[data-theme=light] .modebtn{background:#0e9f8e!important;color:#fff!important}
+html[data-theme=light] .pintip{position:absolute;z-index:6;max-width:240px;background:rgba(15,23,38,.96);color:#eaf2ff;border:1px solid #39506f;border-radius:8px;padding:.45rem .6rem;font-size:13px;line-height:1.45;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}.pintip span{color:#9fb3c8;font-size:12px}.pintip .tp-go{color:#7ee0a0}.pintip b{color:#fff}.modebtn{background:#0e9f8e!important;color:#fff!important}
 html[data-theme=light] .manbar{background:rgba(255,255,255,.97)}
 html[data-theme=light] .wtab .ok{color:#1a8f3a}html[data-theme=light] .wtab .no{color:#d43b2f}html[data-theme=light] .wtab .wt{color:#b36b00}
 html[data-theme=light] .hold,html[data-theme=light] .btn{background:#e4ebf6}html[data-theme=light] .btn.go{background:#1f9a48;color:#fff;border-color:#1f9a48}html[data-theme=light] .btn.stp{background:#d9463a;color:#fff;border-color:#d9463a}
@@ -1848,11 +1848,11 @@ function build3D(S,bd,parts,group,opts){
     var RH={gnd:0x555555,vcc:0xff5a4a,v5:0xff8a3a};
     info.slots={};
     Object.keys(rails).forEach(function(k){if(k==='ext')return;var arr=[];for(var x=px0+3.5;x<px0+plateW-2;x+=2.6)arr.push(x);info.slots[k]=arr;
-      arr.forEach(function(x,i2){addHot([x,1.25,railPoint(k,0)[2]],'rail',{node:'r:'+k+'@'+i2,k:k},RH[k]||0xffffff,0.62)})});
+      arr.forEach(function(x,i2){addHot([x,1.25,railPoint(k,0)[2]],'rail',{node:'r:'+k+'@'+i2,k:k},RH[k]||0xffffff,0.4)})});
     list.forEach(function(p){if(p.i<0)return;
       var pn=(p.def.sig||[]).concat(Object.keys(p.def.rail||{}).filter(function(k){var r=railOf(p,k,bd);return r&&r!=='ext'&&r!=='extsrc'}));
-      pn.forEach(function(nm){var q=p.built.pin[nm];if(!q)return;addHot([p.cx+q[0],1.0+q[1],p.cz+q[2]],'part',{i:p.i,nm:nm,key:p.i+':'+nm,node:'p:'+p.i+':'+nm},0xffa62b,0.95)})});
-    Object.keys(B.pin).forEach(function(L){addHot(B.pin[L],'board',{label:L,node:'b:'+L},0x00e5ff,0.72)});
+      pn.forEach(function(nm){var q=p.built.pin[nm];if(!q)return;addHot([p.cx+q[0],1.0+q[1],p.cz+q[2]],'part',{i:p.i,nm:nm,key:p.i+':'+nm,node:'p:'+p.i+':'+nm,role:p.roles&&p.roles[nm]},0xffa62b,0.5)})});
+    Object.keys(B.pin).forEach(function(L){addHot(B.pin[L],'board',{label:L,node:'b:'+L},0x00e5ff,0.34)});
     var nodePos=function(n){var m;
       if(n[0]==='b')return B.pin[n.slice(2)]||null;
       if(n[0]==='p'){m=/^p:(\d+):(\w+)$/.exec(n);var p=list.filter(function(x){return x.i===+m[1]})[0];var q=p&&p.built.pin[m[2]];return q?[p.cx+q[0],1.0+q[1],p.cz+q[2]]:null}
@@ -2599,6 +2599,30 @@ function wiringManual(){
   var sum=tot&&ok===tot?'🎉 '+L('ต่อครบถูกต้องแล้ว กด ▶ รันได้เลย','All wires are correct. Press ▶ Run'):L('ต่อถูกแล้ว '+ok+' จาก '+tot+' เส้น','Correct wires: '+ok+' of '+tot);
   return '<div class="wsum">'+esc(sum)+'</div><table class="tb wtab"><tr><th>'+L('อุปกรณ์','Part')+'</th><th>'+L('ขาอุปกรณ์','Part pin')+'</th><th>'+L('ต่อกับ','Connected to')+'</th><th>'+L('ควรต่อ','Should be')+'</th><th>'+L('สถานะ','Status')+'</th><th></th></tr>'+rows+'</table>'+(warns?'<ul class="nt">'+warns+'</ul>':'')+'<p class="mut">'+L('"ควรต่อ" ดูจากค่า const int ในโค้ดด้านบน ถ้าคุณแก้เลขขาในโค้ด ตารางนี้จะเปลี่ยนตาม','"Should be" follows the const int values in the code above; change a pin number there and this table follows.')+'</p>'}
 function wiring(){return S.manual?wiringManual():wiringAuto()}
+
+/* ---------- manual wiring: hover tooltip + clear pin names ---------- */
+var PINHELP={vcc:['ไฟ + (VCC)','Power + (VCC)'],gnd:['GND (ไฟ −)','GND (power −)'],neg:['ขั้ว −','Negative −'],pos:['ขั้ว +','Positive +'],a:['ขา A (แอโนด +)','Pin A (anode +)'],k:['ขา K (แคโทด −)','Pin K (cathode −)'],sig:['สัญญาณ','Signal'],out:['ขาออก (OUT)','Output (OUT)'],ao:['ขาออกอนาล็อก (AO)','Analog out (AO)'],dout:['ขาออกดิจิทัล (DO)','Digital out (DO)'],din:['ข้อมูลเข้า (DIN)','Data in (DIN)'],cs:['เลือกชิป (CS)','Chip select (CS)'],clk:['สัญญาณนาฬิกา (CLK)','Clock (CLK)'],sda:['ข้อมูล I²C (SDA)','I²C data (SDA)'],scl:['นาฬิกา I²C (SCL)','I²C clock (SCL)'],tx:['ส่งข้อมูล (TX)','Transmit (TX)'],rx:['รับข้อมูล (RX)','Receive (RX)'],trig:['สั่งยิงคลื่น (TRIG)','Trigger (TRIG)'],echo:['รับเสียงสะท้อน (ECHO)','Echo (ECHO)'],r:['แดง (R)','Red (R)'],g:['เขียว (G)','Green (G)'],b:['น้ำเงิน (B)','Blue (B)'],en:['เปิด/ปิด (EN)','Enable (EN)'],in:['ขาสั่งงาน (IN)','Control input (IN)'],btn:['ปุ่ม','Button'],wiper:['ขากลาง (ปรับค่า)','Wiper (middle)'],com:['ขาร่วม (COM)','Common (COM)'],no:['ปกติเปิด (NO)','Normally open (NO)'],nc:['ปกติปิด (NC)','Normally closed (NC)']};
+function nodeName(n){var m;
+  if(n[0]==='b')return L('บอร์ด ','Board ')+n.slice(2).replace(/#\d+$/,'');
+  if(n[0]==='p'){m=/^p:(\d+):(\w+)$/.exec(n);var p=m&&S.parts[+m[1]];return p?T(p.def.nm).split(/[(（]/)[0].trim()+' · '+m[2].toUpperCase():n}
+  m=/^r:(\w+)@/.exec(n);var k=m&&m[1];return L('ราง ','Rail ')+(k==='gnd'?'GND':k==='v5'?'5V':(S.board.v>4?'5V':'3V3'))}
+function pinTip(h){var u=h.userData,d=u.hot,s='';
+  if(u.side==='part'){var p=S.parts[d.i],hp=PINHELP[d.nm];s='<b>'+esc(T(p.def.nm).split(/[(（]/)[0].trim())+'</b><br>'+L('ขา ','Pin ')+'<b>'+esc(d.nm.toUpperCase())+'</b>'+(hp?' — '+esc(L(hp[0],hp[1])):'')+(d.role?'<br><span>'+L('ใช้กับสัญญาณ: ','For signal: ')+'<b>'+esc(d.role)+'</b></span>':'')}
+  else if(u.side==='board'){var lb=d.label.replace(/#\d+$/,''),pw=/^(5V|3V3|3V3E|VIN|VBUS|VSYS)$/.test(lb),gd=/^A?GND$/.test(lb);
+    s='<b>'+esc(S.board.n)+'</b><br>'+L('ขา ','Pin ')+'<b>'+esc(lb)+'</b>'+(pw?' — '+L('จ่ายไฟ +','power +'):gd?' — '+L('กราวด์ (−)','ground (−)'):'')+(!pw&&!gd?(function(){try{var id=G3.idOfLabel?G3.idOfLabel(S.board.id,lb):null;return ''}catch(e){return ''}})():'')}
+  else{var k=d.k;s='<b>'+L('รางไฟบนแผ่น','Power rail')+'</b><br>'+(k==='gnd'?'GND ('+L('ลบ','−')+')':k==='v5'?'5V (+)':(S.board.v>4?'5V (+)':'3V3 (+)'))+'<br><span>'+L('จุดไหนบนรางเดียวกันก็เหมือนกันหมด','Every dot on the same rail is the same wire')+'</span>'}
+  if(S.pick)s+='<br><span class="tp-go">'+L('คลิกเพื่อต่อสายจาก ','Click to wire from ')+'<b>'+esc(nodeName(S.pick.node))+'</b> → '+esc(nodeName(d.node))+'</span>';
+  else if(u.side==='part'&&u.on)s+='<br><span class="tp-go">'+L('คลิกเพื่อถอดสาย','Click to remove the wire')+'</span>';
+  else s+='<br><span class="tp-go">'+L('คลิกเพื่อเริ่มต่อสายจากขานี้','Click to start a wire from this pin')+'</span>';
+  return s}
+(function(){var cv=$('#cv'),box=$('#cvbox'),tip=document.createElement('div');tip.id='pintip';tip.className='pintip';tip.hidden=true;box.appendChild(tip);var hv=null,t0=0;
+  function clear(){if(hv){hv.scale.setScalar(1);hv=null}tip.hidden=true;cv.style.cursor=''}
+  cv.addEventListener('pointermove',function(e){if(!S.manual||!S.circ||!S.circ.hot||S.drag||e.buttons){if(hv)clear();return}var t=performance.now();if(t-t0<40)return;t0=t;
+    var r=cv.getBoundingClientRect(),m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);R.ray.setFromCamera(m,R.cam);
+    var hh=R.ray.intersectObjects(S.circ.hot,false);if(!hh.length){clear();return}var h=hh[0].object;
+    if(hv!==h){if(hv)hv.scale.setScalar(1);hv=h;h.scale.setScalar(1.9)}cv.style.cursor='pointer';tip.innerHTML=pinTip(h);tip.hidden=false;
+    var br=box.getBoundingClientRect(),x=e.clientX-br.left+16,y=e.clientY-br.top+16;if(x>br.width-250)x=e.clientX-br.left-250;if(y>br.height-130)y=e.clientY-br.top-110;tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,y)+'px'});
+  cv.addEventListener('pointerleave',clear)})();
 function manMsg(t){$('#manmsg').textContent=t}
 function manHint(){
   if(S.pick){manMsg(S.pick.side==='part'?L('เลือกขา '+S.pick.nm.toUpperCase()+' ของ '+T(S.parts[S.pick.i].def.nm)+' แล้ว → คลิกปลายสายอีกด้าน (ขาบอร์ด หรือรางไฟ)','Selected '+S.pick.nm.toUpperCase()+' of '+T(S.parts[S.pick.i].def.nm)+' → click the other end (board pin or rail)'):S.pick.side==='rail'?L('เลือกรางไฟแล้ว → คลิกขาบอร์ด (ฟ้า) หรือขาอุปกรณ์ (ส้ม)','Rail selected → click a board pin (blue) or part pin (orange)'):L('เลือกขา '+S.pick.label+' ของบอร์ดแล้ว → คลิกขาอุปกรณ์ (ส้ม) หรือรางไฟ','Selected board pin '+S.pick.label+' → click a part pin (orange) or a rail'))}
@@ -2635,7 +2659,7 @@ function hotClick(h){
   if(S.pick.node===n){S.pick=null;hiPick();manHint();return}
   if(S.pick.side==='board'&&u.side==='board'){manMsg(L('ต่อขาบอร์ดเข้าด้วยกันโดยตรงไม่ได้ ให้ต่อผ่านอุปกรณ์หรือราง','Two board pins cannot be joined directly; go through a part or a rail'));return}
   if(S.pick.side==='rail'&&u.side==='rail'){manMsg(L('ต่อรางเข้าด้วยกันไม่ได้','Rails cannot be joined together'));return}
-  addWire(S.pick.node,n);S.pick=null;afterConn();
+  var fromN=S.pick.node;addWire(S.pick.node,n);S.pick=null;afterConn();manMsg(L('ต่อแล้ว: ','Wired: ')+nodeName(fromN)+'  →  '+nodeName(n));
   var bad=(S.shorts||[]).length?L('⚠ ลัดวงจร: '+S.shorts.join(' ; '),'⚠ Short circuit: '+S.shorts.join(' ; ')):'';
   if(bad)manMsg(bad)}
 function setMode(man){
