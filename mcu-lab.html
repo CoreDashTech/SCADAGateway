@@ -16,8 +16,8 @@ html[data-theme=light] .cvbar button:hover,html[data-theme=light] .manbtns butto
 html[data-theme=light] .ttabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.ttabs .btn.on,.fsel .btn.on{background:var(--am);color:#1b1200;border-color:var(--am)}
 .tbody h5{margin:.8rem 0 .2rem}.tbody ul,.tbody ol{margin:.2rem 0 .4rem 1.1rem;padding:0}.tsteps li{margin:.25rem 0}
 .flwrap{overflow:auto;max-height:640px;border:1px solid var(--line);border-radius:12px;background:var(--pbg);padding:8px;margin-top:8px;text-align:center}.fsel{display:flex;gap:6px;flex-wrap:wrap}
-svg.fl{max-width:100%;height:auto}.fl-b{stroke:var(--line);stroke-width:1.3;fill:var(--soft)}.fl-in{fill:#1d4d7a22;stroke:#3b8fd6}.fl-out{fill:#f5a62322;stroke:#e8920b}.fl-wait{fill:#88888822;stroke:#888}.fl-calc{fill:#34c75922;stroke:#34a853}.fl-cfg{fill:#a06bd922;stroke:#9a63d6}.fl-st{fill:var(--card);stroke:var(--tx)}
-.fl-d{fill:#ffd27a33;stroke:var(--am);stroke-width:1.5}.fl-lp{fill:#5ac8fa22;stroke:var(--cy)}.fl-a,.fl-l{fill:none;stroke:var(--mut);stroke-width:1.4}.fl-back{stroke-dasharray:5 4}.fl-ah{fill:var(--mut)}
+svg.fl{max-width:100%;height:auto}.fl-b{stroke:var(--line);stroke-width:1.5;fill:var(--soft);filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))}.tn{display:inline-block;min-width:20px;height:20px;line-height:20px;border-radius:50%;background:var(--pbg);color:var(--tx);font-weight:800;font-size:12px;text-align:center}.btn.on .tn{background:#1b1200;color:var(--am)}.fl-tg{stroke:none}.fl-ty{fill:var(--ok)}.fl-tn{fill:var(--bad)}.fl-tt{fill:#fff;font:bold 11px sans-serif}.fl-jn{fill:var(--mut)}.fl-b2{font-weight:700}.fl-mu{fill:var(--mut)}.fl-in{fill:#1d4d7a22;stroke:#3b8fd6}.fl-out{fill:#f5a62322;stroke:#e8920b}.fl-wait{fill:#88888822;stroke:#888}.fl-calc{fill:#34c75922;stroke:#34a853}.fl-cfg{fill:#a06bd922;stroke:#9a63d6}.fl-st{fill:var(--card);stroke:var(--tx)}
+.fl-d{fill:#ffd27a33;stroke:var(--am);stroke-width:1.5}.fl-lp{fill:#5ac8fa22;stroke:var(--cy)}.fl-a,.fl-l{fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linejoin:round}.fl-back{stroke-dasharray:5 4}.fl-ah{fill:var(--mut)}
 .fl-t{fill:var(--tx);font:12.5px "Noto Sans Thai",system-ui,sans-serif}.fl-sm{font-size:11px}.fl-y{fill:var(--ok);font:bold 11px sans-serif}.fl-n{fill:var(--bad);font:bold 11px sans-serif}
 .fnc{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--soft)}.fnc code,.tbody code{background:var(--pbg);padding:1px 5px;border-radius:5px;font-size:.92em}.fnx{font-size:.9em;color:var(--mut)}.fnw{font-size:.9em;color:var(--bad)}
 .blk{border:1px solid var(--line);border-radius:10px;margin:6px 0;padding:4px 10px;background:var(--soft)}.blk summary{cursor:pointer;font-weight:600}.blk pre,.pseudo{white-space:pre-wrap;background:var(--pbg);padding:8px;border-radius:8px;overflow:auto;font-size:.88em}.blk .cm{color:var(--mut);list-style:square}
@@ -140,6 +140,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 80px;color:var(--mut);fon
 <div class="wsh"><h2 id="ws-title"></h2><span class="lvtag" id="ws-lv"></span></div>
 <p id="ws-desc" style="color:var(--mut);margin:.2rem 0"></p><p id="ws-note" class="warn" style="display:none"></p>
 <div id="ws-intro" class="panel"></div>
+<div class="panel" id="teach" hidden style="margin:12px 0"></div>
 <div class="wsgrid">
 <div><div id="cvbox"><canvas id="cv"></canvas><div class="cvbar"><button data-v="all" data-t="ทั้งหมด§All"></button><button data-v="board" data-t="ซูมบอร์ด§Board"></button><button data-v="plate" data-t="ซูมวงจร§Circuit"></button><button data-v="top" data-t="มองจากบน§Top view"></button><button id="bMode" class="modebtn"></button><button id="bFull"></button><button id="fRun" class="fullonly">▶</button><button id="fStop" class="fullonly">■</button></div><div id="manbar" class="manbar" hidden><div id="manmsg" class="manmsg"></div><div class="manbtns"><button id="mAuto" data-t="ต่อไฟ GND/VCC ให้§Wire power for me"></button><button id="mSolve" data-t="เฉลย (ต่อให้ครบ)§Show answer (wire all)"></button><button id="mClear" data-t="ล้างสาย§Clear wires"></button></div></div><div id="pop" class="pop" hidden></div><div class="cvtip" data-t="ลากที่ว่างเพื่อหมุนภาพ · ลากที่ตัวอุปกรณ์ (LDR, ปุ่มหมุน, เซนเซอร์) เพื่อปรับค่า · คลิกเพื่อดูค่า§Drag empty space to rotate · drag a part (LDR, knob, sensor) to change its value · click to inspect"></div></div>
 <div class="panel" style="margin-top:12px"><h4 data-t="อุปกรณ์ในวงจร (แก้ค่าได้)§Circuit parts (edit the values)"></h4><div id="panel"></div></div></div>
@@ -150,7 +151,6 @@ footer{border-top:1px solid var(--line);padding:22px 0 80px;color:var(--mut);fon
 <div class="edbar" style="margin-top:10px"><b data-t="Serial Monitor§Serial Monitor"></b><button class="btn" id="bClr" data-t="ล้าง§Clear"></button></div><pre id="ser"></pre><div class="sinbar"><input id="sIn" autocomplete="off" data-ph="พิมพ์ข้อความส่งเข้าบอร์ด แล้วกด Enter§Type text to send to the board, then Enter"><button class="btn" id="bSend" data-t="ส่ง§Send"></button></div>
 <div id="netbox" class="panel" hidden style="margin-top:10px"></div></div></div>
 <div class="cols"><div class="panel"><h4 data-t="ผังการต่อสาย (ขาจริงของบอร์ด)§Wiring (real board pins)"></h4><div id="ws-wire"></div><div id="ws-board-note"></div></div><div class="panel"><h4 data-t="อ่านโค้ดให้เข้าใจ§Understand the code"></h4><ul class="nt" id="ws-notes"></ul></div></div>
-<div class="panel" id="teach" hidden style="margin:12px 0"></div>
 <div class="cols"><div class="panel"><h4 data-t="อุปกรณ์ที่ต้องใช้§Parts you need"></h4><div id="ws-parts"></div></div><div class="panel"><h4 data-t="ต่อยอดสู่งานจริง§Taking it to real work"></h4><div id="ws-next"></div></div></div>
 </section>
 <section id="bridge"><h2 data-t="ต่อยอดที่ CoreDash§Keep going at CoreDash"></h2><p data-t="จบที่เดียว: เรียน เขียนโค้ด จำลอง เลือกอุปกรณ์ แล้วขยายไปงานอุตสาหกรรม§One place: learn, code, simulate, choose parts, then grow into industrial work."></p>
@@ -2582,7 +2582,7 @@ function parseBody(body){var p=new P(stripBlock(body));return norm(p.list('EOF')
 /* ---------- human label for a statement ---------- */
 function stmtLabel(n){
   var t=n.txt,m;
-  if(n.cm)return {l:clip(n.cm.replace(/^[-=>\s]+/,''),32),c:kindOf(t),full:n.cm+'   ['+t+']'};
+  if(n.cm)return {l:clip(n.cm.replace(/^[-=>\s]+/,''),80),c:kindOf(t),full:n.cm+'   ['+t+']'};
   if((m=t.match(/^delay\s*\((.*)\)$/)))return {l:L('รอ ','Wait ')+clip(m[1],14)+' ms',c:'wait',full:t};
   if((m=t.match(/^digitalWrite\s*\(\s*([^,]+),\s*(.+)\)$/)))return {l:L('เขียนขา ','Write ')+clip(m[1],10)+' = '+clip(m[2],12),c:'out',full:t};
   if((m=t.match(/^analogWrite\s*\(\s*([^,]+),\s*(.+)\)$/)))return {l:'PWM '+clip(m[1],8)+' = '+clip(m[2],14),c:'out',full:t};
@@ -2596,63 +2596,67 @@ function stmtLabel(n){
 function kindOf(t){if(/analogRead|digitalRead|Serial\.read|pulseIn/.test(t))return 'in';if(/digitalWrite|analogWrite|Serial\.print|tone|servo\.write|lcd\./.test(t))return 'out';if(/delay/.test(t))return 'wait';if(/pinMode|\.begin|\.attach/.test(t))return 'cfg';return 'calc'}
 
 /* ---------- SVG flowchart layout ---------- */
-var BW=210,BH=32,DW=200,DH=50,GV=20,GH=26,LANE=34;
+var BW=230,DW=250,DH=66,GV=26,GH=34,LANE=40,LH=15;
+function wrap(s,n,maxL){s=String(s).replace(/\s+/g,' ').trim();var words=s.split(' '),lines=[],cur='';
+  words.forEach(function(wd){while(wd.length>n){if(cur){lines.push(cur);cur=''}lines.push(wd.slice(0,n));wd=wd.slice(n)}
+    if((cur+' '+wd).trim().length>n){lines.push(cur);cur=wd}else cur=(cur+' '+wd).trim()});
+  if(cur)lines.push(cur);if(lines.length>maxL){lines=lines.slice(0,maxL);lines[maxL-1]=lines[maxL-1].slice(0,Math.max(1,lines[maxL-1].length-1))+'…'}return lines.length?lines:['']}
+function sh(n){if(n.k!=='s')return 0;if(!n._l)n._l=stmtLabel(n);n._lines=wrap(n._l.l,30,3);return 22+LH*n._lines.length}
 function w(nodes){var m=BW;nodes.forEach(function(n){m=Math.max(m,wn(n))});return m}
 function wn(n){
-  if(n.k==='if'){var a=n.t.length?w(n.t):0,b=n.e.length?w(n.e):0;var tw=(a||BW*0.5)+(b||BW*0.5)+GH;return Math.max(DW,tw)}
+  if(n.k==='if'){var a=n.t.length?w(n.t):0,b=n.e.length?w(n.e):0;return Math.max(DW,(a||BW*0.5)+(b||BW*0.5)+GH)}
   if(n.k==='loop')return Math.max(w(n.body.length?n.body:[{k:'s'}]),DW)+2*LANE;
   return BW}
-function arrow(o,x,y1,y2){o.push('<path class="fl-a" d="M'+x+' '+y1+' L'+x+' '+y2+'" marker-end="url(#fl-ar)"/>')}
+function arrow(o,x,y1,y2){o.push('<path class="fl-a" d="M'+x+' '+y1+' L'+x+' '+(y2)+'" marker-end="url(#fl-ar)"/>')}
 function txt(o,x,y,s,cls,full){o.push('<text x="'+x+'" y="'+y+'" class="'+(cls||'fl-t')+'" text-anchor="middle"><title>'+esc(full||s)+'</title>'+esc(s)+'</text>')}
-function seq(o,nodes,cx,y){
-  var first=true;
-  nodes.forEach(function(n){
-    if(!first){arrow(o,cx,y,y+GV);y+=GV}first=false;
-    y=one(o,n,cx,y)});
-  return y}
+function tag(o,x,y,s,cls){o.push('<g><rect class="fl-tg '+cls+'" x="'+(x-16)+'" y="'+(y-11)+'" width="32" height="17" rx="8.5"/><text x="'+x+'" y="'+(y+2)+'" class="fl-tt" text-anchor="middle">'+esc(s)+'</text></g>')}
+function multi(o,cx,y,h,lines,cls,full){var n=lines.length,y0=y+h/2-(n-1)*LH/2+4.5;o.push('<text class="'+cls+'" text-anchor="middle"><title>'+esc(full)+'</title>'+lines.map(function(l,i){return '<tspan x="'+cx+'" y="'+(y0+i*LH)+'">'+esc(l)+'</tspan>'}).join('')+'</text>')}
+function seq(o,nodes,cx,y){var first=true;nodes.forEach(function(n){if(!first){arrow(o,cx,y,y+GV);y+=GV}first=false;y=one(o,n,cx,y)});return y}
 function one(o,n,cx,y){
-  var i,lab;
-  if(n.k==='s'){lab=stmtLabel(n);o.push('<rect class="fl-b fl-'+lab.c+'" x="'+(cx-BW/2)+'" y="'+y+'" width="'+BW+'" height="'+BH+'" rx="7"/>');txt(o,cx,y+BH/2+4,lab.l,'fl-t',lab.full);return y+BH}
-  if(n.k==='if'){
-    o.push('<path class="fl-d" d="M'+cx+' '+y+' L'+(cx+DW/2)+' '+(y+DH/2)+' L'+cx+' '+(y+DH)+' L'+(cx-DW/2)+' '+(y+DH/2)+' Z"/>');
-    txt(o,cx,y+DH/2+4,clip(n.c,20),'fl-t fl-sm',(n.cm?n.cm+'   ':'')+'if ('+n.c+')');
-    var wt=n.t.length?w(n.t):BW*0.5,we=n.e.length?w(n.e):BW*0.5,tot=wt+we+GH,x0=cx-tot/2,cT=x0+wt/2,cE=x0+wt+GH+we/2;
-    var top=y+DH+GV;
-    o.push('<path class="fl-a" d="M'+(cx-DW/2)+' '+(y+DH/2)+' L'+cT+' '+(y+DH/2)+' L'+cT+' '+(n.t.length?top:top)+'" marker-end="url(#fl-ar)"/>');
-    o.push('<path class="fl-a" d="M'+(cx+DW/2)+' '+(y+DH/2)+' L'+cE+' '+(y+DH/2)+' L'+cE+' '+top+'" marker-end="url(#fl-ar)"/>');
-    txt(o,cx-DW/2-12,y+DH/2-6,L('ใช่','Yes'),'fl-y');txt(o,cx+DW/2+14,y+DH/2-6,L('ไม่','No'),'fl-n');
-    var bt=n.t.length?seq(o,n.t,cT,top):top,be=n.e.length?seq(o,n.e,cE,top):top;
-    var m=Math.max(bt,be)+GV;
-    o.push('<path class="fl-l" d="M'+cT+' '+bt+' L'+cT+' '+m+' L'+cx+' '+m+'"/>');
-    o.push('<path class="fl-l" d="M'+cE+' '+be+' L'+cE+' '+m+' L'+cx+' '+m+'"/>');
-    return m}
-  if(n.k==='loop'){
-    var isFor=!!n.f,bw=w(n.body.length?n.body:[{k:'s'}]);
-    var ytop=y;
-    if(isFor&&n.pre){o.push('<rect class="fl-b fl-cfg" x="'+(cx-BW/2)+'" y="'+y+'" width="'+BW+'" height="'+BH+'" rx="7"/>');txt(o,cx,y+BH/2+4,clip(n.pre,30),'fl-t',n.pre);arrow(o,cx,y+BH,y+BH+GV);y+=BH+GV}
-    var yd=y;
-    o.push('<path class="fl-d fl-lp" d="M'+cx+' '+yd+' L'+(cx+DW/2)+' '+(yd+DH/2)+' L'+cx+' '+(yd+DH)+' L'+(cx-DW/2)+' '+(yd+DH/2)+' Z"/>');
-    txt(o,cx,yd+DH/2+4,(isFor?'for: ':L('ทำซ้ำขณะ ','while '))+clip(n.c,14),'fl-t fl-sm',(n.cm?n.cm+'   ':'')+(isFor?'for':'while')+' ('+n.c+')');
-    var top2=yd+DH+GV;arrow(o,cx,yd+DH,top2);txt(o,cx+14,yd+DH+13,L('ใช่','Yes'),'fl-y');
+  var lab;
+  if(n.k==='s'){
+    var h=sh(n);lab=n._l;var x=cx-BW/2;
+    if(lab.c==='in'||lab.c==='out'){var sk=12;o.push('<path class="fl-b fl-'+lab.c+'" d="M'+(x+sk)+' '+y+' L'+(x+BW)+' '+y+' L'+(x+BW-sk)+' '+(y+h)+' L'+x+' '+(y+h)+' Z"/>')}
+    else o.push('<rect class="fl-b fl-'+lab.c+'" x="'+x+'" y="'+y+'" width="'+BW+'" height="'+h+'" rx="'+(lab.c==='cfg'?h/2:5)+'"/>');
+    multi(o,cx,y,h,n._lines,'fl-t',lab.full);return y+h}
+  if(n.k==='if'||n.k==='loop'){
+    var isL=n.k==='loop',isFor=!!n.f,yd=y,pre=0;
+    if(isL&&isFor&&n.pre){pre=1;var hh=34;o.push('<rect class="fl-b fl-cfg" x="'+(cx-BW/2)+'" y="'+y+'" width="'+BW+'" height="'+hh+'" rx="17"/>');multi(o,cx,y,hh,wrap(n.pre,30,1),'fl-t',n.pre);arrow(o,cx,y+hh,y+hh+GV);yd=y+hh+GV}
+    var cond=isL?(isFor?'for ':L('ขณะที่ ','while '))+n.c:n.c;
+    o.push('<path class="fl-d'+(isL?' fl-lp':'')+'" d="M'+cx+' '+yd+' L'+(cx+DW/2)+' '+(yd+DH/2)+' L'+cx+' '+(yd+DH)+' L'+(cx-DW/2)+' '+(yd+DH/2)+' Z"/>');
+    multi(o,cx,yd,DH,wrap(cond,24,2),'fl-t fl-sm',(n.cm?n.cm+'   ':'')+cond);
+    var vy=yd+DH/2;
+    if(!isL){
+      var wt=n.t.length?w(n.t):BW*0.5,we=n.e.length?w(n.e):BW*0.5,tot=wt+we+GH,x0=cx-tot/2,cT=x0+wt/2,cE=x0+wt+GH+we/2,top=yd+DH+GV;
+      var bt,be;
+      o.push('<path class="fl-a" d="M'+(cx-DW/2)+' '+vy+' L'+cT+' '+vy+' L'+cT+' '+(n.t.length?top:top)+'"'+(n.t.length?' marker-end="url(#fl-ar)"':'')+'/>');
+      o.push('<path class="fl-a" d="M'+(cx+DW/2)+' '+vy+' L'+cE+' '+vy+' L'+cE+' '+top+'"'+(n.e.length?' marker-end="url(#fl-ar)"':'')+'/>');
+      bt=n.t.length?seq(o,n.t,cT,top):yd+DH+6;be=n.e.length?seq(o,n.e,cE,top):yd+DH+6;
+      var m=Math.max(bt,be)+GV;
+      o.push('<path class="fl-l" d="M'+cT+' '+bt+' L'+cT+' '+m+' L'+cE+' '+m+' L'+cE+' '+be+'"/>');
+      o.push('<circle class="fl-jn" cx="'+cx+'" cy="'+m+'" r="3"/>');
+      tag(o,cx-DW/2-22,vy-6,L('ใช่','Yes'),'fl-ty');tag(o,cx+DW/2+22,vy-6,L('ไม่','No'),'fl-tn');
+      return m}
+    var bw=w(n.body.length?n.body:[{k:'s'}]),top2=yd+DH+GV;arrow(o,cx,yd+DH,top2);tag(o,cx+24,yd+DH+13,L('ใช่','Yes'),'fl-ty');
     var bb=n.body.length?seq(o,n.body,cx,top2):top2;
-    if(isFor&&n.step){arrow(o,cx,bb,bb+GV);bb+=GV;o.push('<rect class="fl-b fl-calc" x="'+(cx-BW/2)+'" y="'+bb+'" width="'+BW+'" height="'+BH+'" rx="7"/>');txt(o,cx,bb+BH/2+4,clip(n.step,30),'fl-t',n.step);bb+=BH}
-    var lx=cx-Math.max(bw,DW)/2-LANE/2,rx=cx+Math.max(bw,DW)/2+LANE/2,yb=bb+GV;
-    o.push('<path class="fl-l" d="M'+cx+' '+bb+' L'+cx+' '+yb+' L'+lx+' '+yb+' L'+lx+' '+(yd+DH/2)+' L'+(cx-DW/2-2)+' '+(yd+DH/2)+'" marker-end="url(#fl-ar)"/>');
-    var ex=yb+GV;
-    o.push('<path class="fl-l" d="M'+(cx+DW/2)+' '+(yd+DH/2)+' L'+rx+' '+(yd+DH/2)+' L'+rx+' '+ex+' L'+cx+' '+ex+'"/>');
-    txt(o,cx+DW/2+14,yd+DH/2-5,L('ไม่','No'),'fl-n');
+    if(isFor&&n.step){arrow(o,cx,bb,bb+GV);bb+=GV;o.push('<rect class="fl-b fl-calc" x="'+(cx-BW/2)+'" y="'+bb+'" width="'+BW+'" height="34" rx="5"/>');multi(o,cx,bb,34,wrap(n.step,30,1),'fl-t',n.step);bb+=34}
+    var half=Math.max(bw,DW)/2,lx=cx-half-LANE/2,rx=cx+half+LANE/2,yb=bb+GV,ex=yb+GV;
+    o.push('<path class="fl-l fl-back" d="M'+cx+' '+bb+' L'+cx+' '+yb+' L'+lx+' '+yb+' L'+lx+' '+vy+' L'+(cx-DW/2-2)+' '+vy+'" marker-end="url(#fl-ar)"/>');
+    o.push('<path class="fl-l" d="M'+(cx+DW/2)+' '+vy+' L'+rx+' '+vy+' L'+rx+' '+ex+' L'+cx+' '+ex+'"/>');
+    o.push('<circle class="fl-jn" cx="'+cx+'" cy="'+ex+'" r="3"/>');
+    tag(o,cx+DW/2+22,vy-6,L('ไม่','No'),'fl-tn');
     return ex}
   return y}
 function chartSvg(fn,nodes,isLoop){
-  var o=[],W=Math.max(w(nodes),BW)+40,cx=W/2,y=8;
-  o.push('<rect class="fl-b fl-st" x="'+(cx-70)+'" y="'+y+'" width="140" height="28" rx="14"/>');
-  txt(o,cx,y+18,isLoop?L('เริ่มรอบใหม่','Start of each loop'):L('เริ่ม ','Start ')+fn+'()','fl-t');
-  arrow(o,cx,y+28,y+28+GV);y+=28+GV;
-  y=seq(o,nodes.length?nodes:[{k:'s',txt:L('(ว่าง)','(empty)'),cm:''}],cx,y);
+  var o=[],W=Math.max(w(nodes),BW)+80,cx=W/2,y=12;
+  o.push('<rect class="fl-b fl-st" x="'+(cx-95)+'" y="'+y+'" width="190" height="30" rx="15"/>');
+  txt(o,cx,y+19.5,isLoop?L('เริ่มรอบใหม่ของ loop()','Start of loop()'):L('เริ่ม ','Start ')+fn+'()','fl-t fl-b2');
+  arrow(o,cx,y+30,y+30+GV);y+=30+GV;
+  y=seq(o,nodes.length?nodes:[{k:'s',txt:L('(ไม่มีคำสั่ง)','(no statements)'),cm:''}],cx,y);
   var H;
-  if(isLoop){var lx=cx-W/2+10;o.push('<path class="fl-l fl-back" d="M'+cx+' '+y+' L'+cx+' '+(y+GV)+' L'+lx+' '+(y+GV)+' L'+lx+' 22 L'+(cx-70)+' 22" marker-end="url(#fl-ar)"/>');txt(o,cx+30,y+GV+14,L('กลับไปเริ่มใหม่ (loop วนตลอด)','Back to the top (loop runs forever)'),'fl-t fl-sm');H=y+GV+24}
-  else{arrow(o,cx,y,y+GV);y+=GV;o.push('<rect class="fl-b fl-st" x="'+(cx-50)+'" y="'+y+'" width="100" height="26" rx="13"/>');txt(o,cx,y+17,L('จบ','End'),'fl-t');H=y+34}
-  return '<svg class="fl" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="fl-ah"/></marker></defs>'+o.join('')+'</svg>'}
+  if(isLoop){var lx=cx-W/2+14;o.push('<path class="fl-l fl-back" d="M'+cx+' '+y+' L'+cx+' '+(y+GV)+' L'+lx+' '+(y+GV)+' L'+lx+' 27 L'+(cx-95)+' 27" marker-end="url(#fl-ar)"/>');txt(o,cx,y+GV+16,L('วนกลับไปทำซ้ำตลอดเวลา','Repeats forever'),'fl-t fl-sm fl-mu');H=y+GV+28}
+  else{arrow(o,cx,y,y+GV);y+=GV;o.push('<rect class="fl-b fl-st" x="'+(cx-55)+'" y="'+y+'" width="110" height="28" rx="14"/>');txt(o,cx,y+18.5,L('จบ','End'),'fl-t fl-b2');H=y+42}
+  return '<svg class="fl" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 1L10 5L0 9z" class="fl-ah"/></marker></defs>'+o.join('')+'</svg>'}
 
 /* ---------- pseudo-code ---------- */
 function pseudo(nodes,ind){
@@ -2696,7 +2700,7 @@ function blocks(code){
   return out.join('')||'<p class="mut">—</p>'}
 
 /* ---------- main render ---------- */
-var TS={tab:'flow',fn:'loop'};
+var TS={tab:'think',fn:'loop'};
 var code0='';
 function currentCode(){var c=$('#code');return c?c.value:''}
 function listIO(lab){
@@ -2712,9 +2716,9 @@ function steps(lab){
 function thinkHtml(lab){
   var t=lab.teach||TEACH_OF(lab.id),h='';
   if(!t){return '<p class="mut">'+L('บทนี้ยังไม่มีโจทย์เฉพาะ ลองตอบคำถามทั่วไป: ถ้าเซนเซอร์ค้างที่ค่าสูงสุด ระบบควรทำอย่างไร? ถ้าไฟดับแล้วมาใหม่ ระบบเริ่มจากสถานะไหน?','No specific exercises yet. General questions: what should happen if the sensor sticks at its maximum? After a power cut, what state should it start in?')+'</p>'}
-  if(t.think&&t.think.length)h+='<h5>🤔 '+L('คิดก่อนลงมือ','Think first')+'</h5><ul>'+t.think.map(function(q){return '<li>'+esc(T(q))+'</li>'}).join('')+'</ul>';
-  if(t.challenge&&t.challenge.length)h+='<h5>🎯 '+L('โจทย์ท้าทาย (แก้โค้ดแล้วกดรัน)','Challenges (edit the code and run)')+'</h5><ul>'+t.challenge.map(function(c){return '<li>'+esc(T(c.q))+(c.h?'<details class="hint"><summary>'+L('คำใบ้','Hint')+'</summary>'+esc(T(c.h))+'</details>':'')+'</li>'}).join('')+'</ul>';
-  if(t.real)h+='<h5>🏭 '+L('เชื่อมกับงานจริง','Link to real work')+'</h5><p>'+esc(T(t.real))+'</p>';
+  if(t.think&&t.think.length)h+='<h5>'+L('คิดก่อนลงมือ','Think first')+'</h5><ul>'+t.think.map(function(q){return '<li>'+esc(T(q))+'</li>'}).join('')+'</ul>';
+  if(t.challenge&&t.challenge.length)h+='<h5>'+L('โจทย์ท้าทาย (แก้โค้ดแล้วกดรัน)','Challenges (edit the code and run)')+'</h5><ul>'+t.challenge.map(function(c){return '<li>'+esc(T(c.q))+(c.h?'<details class="hint"><summary>'+L('คำใบ้','Hint')+'</summary>'+esc(T(c.h))+'</details>':'')+'</li>'}).join('')+'</ul>';
+  if(t.real)h+='<h5>'+L('เชื่อมกับงานจริง','Link to real work')+'</h5><p>'+esc(T(t.real))+'</p>';
   return h}
 function TEACH_OF(id){return (typeof TEACH!=='undefined'&&TEACH[id])||null}
 
@@ -2725,7 +2729,7 @@ function flowHtml(code){
   if(!fs[TS.fn])TS.fn=fs.loop?'loop':names[0];
   var sel='<div class="fsel">'+names.map(function(n){return '<button class="btn'+(n===TS.fn?' on':'')+'" data-tfn="'+esc(n)+'">'+esc(n)+'()</button>'}).join('')+'</div>';
   var f=fs[TS.fn],nodes=parseBody(f.body);
-  return sel+'<div class="flwrap">'+chartSvg(TS.fn,nodes,TS.fn==='loop')+'</div><p class="mut sm">'+L('สีกล่อง: ฟ้า = อ่านค่า (input) · ส้ม = สั่งงาน (output) · เทา = รอเวลา · เขียว = คำนวณ · ม่วง = ตั้งค่า  |  เลื่อนเมาส์ชี้กล่องเพื่อดูโค้ดเต็ม','Box colours: blue = read (input), orange = act (output), grey = wait, green = compute, purple = configure. Hover a box to see the full code.')+'</p>'}
+  return sel+'<div class="flwrap">'+chartSvg(TS.fn,nodes,TS.fn==='loop')+'</div><p class="mut sm">'+L('สีกล่อง: สี่เหลี่ยมคางหมูสีฟ้า = อ่านค่า (input) · สีส้ม = สั่งงาน (output) · สี่เหลี่ยมเขียว = คำนวณ · แคปซูลม่วง = ตั้งค่า · เทา = รอเวลา · ข้าวหลามตัด = ตัดสินใจ  |  ชี้เมาส์ที่กล่องเพื่อดูโค้ดเต็ม','Blue parallelogram = read (input), orange = act (output), green box = compute, purple pill = configure, grey = wait, diamond = decision. Hover a box for the full code.')+'</p>'}
 function pseudoHtml(code){
   var src=stripBlock(code),fs=findFuncs(src),o=[];
   ['setup','loop'].concat(Object.keys(fs).filter(function(n){return n!=='setup'&&n!=='loop'})).forEach(function(n){if(!fs[n])return;o.push((n==='loop'?L('วนซ้ำตลอดไป: loop()','FOREVER: loop()'):n==='setup'?L('ครั้งเดียวตอนเริ่ม: setup()','ONCE at start: setup()'):L('ฟังก์ชัน ','FUNCTION ')+n+'()'));o=o.concat(pseudo(parseBody(fs[n].body),1));o.push('')});
@@ -2734,10 +2738,10 @@ function pseudoHtml(code){
 function render(){
   var host=$('#teach');if(!host)return;var lab=S.lab;if(!lab){host.hidden=true;return}
   host.hidden=false;var code=currentCode();code0=code;
-  var tabs=[['flow','🧭',L('ผังงาน','Flowchart')],['pseudo','📝',L('ซูโดโค้ด','Pseudo-code')],['think','🧠',L('คิด · ท้าทาย · งานจริง','Think · Challenge · Real')],['fn','📖',L('ฟังก์ชันที่ใช้','Functions used')],['blk','🧩',L('อ่านทีละบล็อก','Block by block')]];
+  var tabs=[['think','1',L('วิเคราะห์โจทย์','Analyse the task')],['pseudo','2',L('เขียนซูโดโค้ด','Pseudo-code')],['flow','3',L('วาดผังงาน','Flowchart')],['fn','4',L('ฟังก์ชันที่จะใช้','Functions you need')],['blk','5',L('อ่านโค้ดทีละบล็อก','Read the code')]];
   var body='';
   if(TS.tab==='flow')body=flowHtml(code);else if(TS.tab==='pseudo')body=pseudoHtml(code);else if(TS.tab==='think')body=steps(lab)+thinkHtml(lab);else if(TS.tab==='fn')body=glossary(code);else body=blocks(code);
-  host.innerHTML='<h4>'+L('คิดก่อนเขียนโค้ด (Algorithm)','Think before you code (Algorithm)')+'</h4><div class="ttabs">'+tabs.map(function(t){return '<button class="btn'+(t[0]===TS.tab?' on':'')+'" data-ttab="'+t[0]+'">'+t[1]+' '+t[2]+'</button>'}).join('')+'</div><div class="tbody">'+body+'</div>';
+  host.innerHTML='<h4>'+L('ขั้นที่ 1 · คิดก่อนเขียนโค้ด (Algorithm)','Step 1 · Think before you code (Algorithm)')+'</h4><p class="mut sm" style="margin:0 0 6px">'+L('เรียนตามลำดับ 1 → 5 แล้วค่อยลงมือเขียนและรันโค้ดด้านล่าง ผังงานและซูโดโค้ดสร้างจากโค้ดด้านล่างและอัปเดตเมื่อคุณแก้โค้ด','Work through 1 → 5, then write and run the code below. The flowchart and pseudo-code are generated from the code below and update as you edit it.')+'</p><div class="ttabs">'+tabs.map(function(t){return '<button class="btn'+(t[0]===TS.tab?' on':'')+'" data-ttab="'+t[0]+'"><span class="tn">'+t[1]+'</span> '+t[2]+'</button>'}).join('')+'</div><div class="tbody">'+body+'</div>';
 }
 var tm=0;function later(){clearTimeout(tm);tm=setTimeout(render,450)}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ttab]');if(b){TS.tab=b.dataset.ttab;render();return}b=e.target.closest&&e.target.closest('[data-tfn]');if(b){TS.fn=b.dataset.tfn;render()}});
